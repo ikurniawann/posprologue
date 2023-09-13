@@ -14,6 +14,12 @@ const SidebarMenuMain = () => {
         title={intl.formatMessage({id: 'MENU.HOME'})}
         fontIcon='bi-app-indicator'
       />
+      <SidebarMenuItem
+        to='/sales-forecast'
+        icon='element-11'
+        title='Sales vs Forecast'
+        fontIcon='bi-app-indicator'
+      />
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>User Management</span>

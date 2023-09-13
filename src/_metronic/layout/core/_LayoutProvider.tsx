@@ -25,6 +25,7 @@ export interface LayoutContextModel {
   setLayout: (config: LayoutSetup) => void
   setLayoutType: (layoutType: LayoutType) => void
   setToolbarType: (toolbarType: ToolbarType) => void
+  updateConfig: (config: LayoutSetup) => void
 }
 
 const LayoutContext = createContext<LayoutContextModel>({
@@ -35,6 +36,7 @@ const LayoutContext = createContext<LayoutContextModel>({
   setLayout: (config: LayoutSetup) => {},
   setLayoutType: (layoutType: LayoutType) => {},
   setToolbarType: (toolbarType: ToolbarType) => {},
+  updateConfig: (config: LayoutSetup) => {},
 })
 
 const enableSplashScreen = () => {
@@ -56,6 +58,11 @@ const LayoutProvider: FC<WithChildren> = ({children}) => {
   const [classes, setClasses] = useState(LayoutSetup.classes)
   const [attributes, setAttributes] = useState(LayoutSetup.attributes)
   const [cssVariables, setCSSVariables] = useState(LayoutSetup.cssVariables)
+
+  const updateConfig = (_themeConfig: Partial<ILayout>) => {
+    const updatedConfig = LayoutSetup.updatePartialConfig(_themeConfig)
+    setConfig(Object.assign({}, updatedConfig))
+  }
 
   const setLayout = (_themeConfig: Partial<ILayout>) => {
     enableSplashScreen()
@@ -95,6 +102,7 @@ const LayoutProvider: FC<WithChildren> = ({children}) => {
     setLayout,
     setLayoutType,
     setToolbarType,
+    updateConfig,
   }
 
   useEffect(() => {
