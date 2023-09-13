@@ -1,0 +1,46 @@
+stages:
+  - build-dev
+  - deploy-dev
+
+variables:
+  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+  # Tell 'docker:dind' to enable TLS (recommended)
+  # and generate certificates in the specified directory.
+  DOCKER_TLS_CERTDIR: "/certs"
+
+Build DEV Env:
+  stage: build-dev
+  # Specify a Docker image to run the job in.
+  image: docker:latest
+  # Specify an additional image 'docker:dind' ("Docker-in-Docker") that
+  # will start up the Docker daemon when it is brought up by a runner.
+  services:
+    - docker:dind
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build -t $IMAGE_TAG .
+    - docker push $IMAGE_TAG
+  only:
+    - development
+
+Deploy DEV Env:
+  stage: deploy-dev
+  image: alpine:3.7
+  before_script:
+    - apk add openssh-client # Add SSH client for alpine
+    - eval $(ssh-agent -s) # Run the SSH client
+    # Adding environment's variable SSH_PRIVATE_KEY to the SSH client's agent that manages the private keys
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    # Create the SSH directory and give it the right permissions
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+  script:
+    # Connecting to the server using SSH and executing commands like pulling updates to the cloned repo
+    #- ssh -o StrictHostKeyChecking=no root@192.53.175.254 "cd /project && git pull"
+    # -o StrictHostKeyCheking=no is to disable strict host key checking in SSH
+    - ssh -o StrictHostKeyChecking=no root@34.101.222.158 "docker pull $IMAGE_TAG"
+    - ssh -o StrictHostKeyChecking=no root@34.101.222.158 "docker stop alaya-dashboard || true && docker rm alaya-dashboard || true"
+    - ssh -o StrictHostKeyChecking=no root@34.101.222.158 "docker run -p 3000:3000 -d --name alaya-dashboard --restart=always registry.gitlab.com/wit-id/alaya-dashboard:development"
+    - ssh -o StrictHostKeyChecking=no root@34.101.222.158 "docker system prune -f"
+  only:
+    - development
