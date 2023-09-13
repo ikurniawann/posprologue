@@ -87,7 +87,7 @@ export const DefaultConfig: ILayout = {
       // custom settings,
       filterButton: true,
       daterangepickerButton: true,
-      primaryButton: true,
+      primaryButton: false,
       primaryButtonLabel: 'Create',
       primaryButtonModal: 'create-app',
     },

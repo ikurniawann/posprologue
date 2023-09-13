@@ -61,7 +61,12 @@ const AuthLayout = () => {
         <div className='d-flex flex-column flex-center py-15 px-5 px-md-15 w-100'>
           {/* begin::Logo */}
           <Link to='/' className='mb-12'>
-            <img alt='Logo' src={toAbsoluteUrl('/media/logos/custom-1.png')} className='h-75px' />
+            <img
+              alt='Logo'
+              src={toAbsoluteUrl('/media/logos/wit.png')}
+              className='w-175px'
+              style={{filter: 'brightness(0) invert(1)'}}
+            />
           </Link>
           {/* end::Logo */}
 
