@@ -6,14 +6,14 @@ import {UsersTable} from './table/UsersTable'
 import {UserEditModal} from './user-edit-modal/UserEditModal'
 import {KTCard} from '../../../../../_metronic/helpers'
 import {useLayout} from '../../../../../_metronic/layout/core'
-import {useEffect} from 'react'
+import {useLayoutEffect} from 'react'
 
 const UsersList = () => {
   const {itemIdForUpdate} = useListView()
-  const {config, setLayout} = useLayout()
+  const {config, updateConfig} = useLayout()
 
-  useEffect(() => {
-    setLayout({
+  useLayoutEffect(() => {
+    updateConfig({
       ...config,
       app: {
         ...config.app,

@@ -1,13 +1,13 @@
-import {useEffect} from 'react'
+import {useLayoutEffect} from 'react'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useLayout} from '../../../../_metronic/layout/core'
 import {ListViewProvider} from '../user-management/users-list/core/ListViewProvider'
 
 const PosList = () => {
-  const {config, setLayout} = useLayout()
+  const {config, updateConfig} = useLayout()
 
-  useEffect(() => {
-    setLayout({
+  useLayoutEffect(() => {
+    updateConfig({
       ...config,
       app: {
         ...config.app,

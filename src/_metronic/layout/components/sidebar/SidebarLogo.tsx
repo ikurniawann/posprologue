@@ -75,7 +75,7 @@ const SidebarLogo = (props: PropsType) => {
 
         <img
           alt='Logo'
-          src={toAbsoluteUrl('/media/logos/wit.png')}
+          src={toAbsoluteUrl('/media/logos/wit-small.png')}
           className='h-20px app-sidebar-logo-minimize'
         />
       </Link>
