@@ -1,0 +1,43 @@
+/* eslint-disable react/jsx-no-target-blank */
+import React from 'react'
+import {useIntl} from 'react-intl'
+import {SidebarMenuItem} from './SidebarMenuItem'
+
+const SidebarMenuMain = () => {
+  const intl = useIntl()
+
+  return (
+    <>
+      <SidebarMenuItem
+        to='/dashboard'
+        icon='element-11'
+        title={intl.formatMessage({id: 'MENU.HOME'})}
+        fontIcon='bi-app-indicator'
+      />
+      <div className='menu-item'>
+        <div className='menu-content pt-8 pb-2'>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>User Management</span>
+        </div>
+      </div>
+      <SidebarMenuItem
+        to='/apps/user-management/users'
+        icon='people'
+        title='User management'
+        fontIcon='bi-layers'
+      />
+      <div className='menu-item'>
+        <div className='menu-content pt-8 pb-2'>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Store Management</span>
+        </div>
+      </div>
+      <SidebarMenuItem
+        to='/apps/store/pos'
+        icon='finance-calculator'
+        title='Point of Sale'
+        fontIcon='bi-shop'
+      />
+    </>
+  )
+}
+
+export {SidebarMenuMain}
