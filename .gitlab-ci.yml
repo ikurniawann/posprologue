@@ -17,6 +17,8 @@ Build DEV Env:
   services:
     - docker:dind
   script:
+    - touch .env
+    - echo "$DEV_ENV" > .env
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $IMAGE_TAG .
     - docker push $IMAGE_TAG
@@ -36,11 +38,11 @@ Deploy DEV Env:
     - chmod 700 ~/.ssh
   script:
     # Connecting to the server using SSH and executing commands like pulling updates to the cloned repo
-    #- ssh -o StrictHostKeyChecking=no root@192.53.175.254 "cd /project && git pull"
+    #- ssh -o StrictHostKeyChecking=no blade@192.53.175.254 "cd /project && git pull"
     # -o StrictHostKeyCheking=no is to disable strict host key checking in SSH
-    - ssh -o StrictHostKeyChecking=no root@34.101.222.158 "docker pull $IMAGE_TAG"
-    - ssh -o StrictHostKeyChecking=no root@34.101.222.158 "docker stop alaya-dashboard || true && docker rm alaya-dashboard || true"
-    - ssh -o StrictHostKeyChecking=no root@34.101.222.158 "docker run -p 3000:3000 -d --name alaya-dashboard --restart=always registry.gitlab.com/wit-id/alaya-dashboard:development"
-    - ssh -o StrictHostKeyChecking=no root@34.101.222.158 "docker system prune -f"
+    - ssh -o StrictHostKeyChecking=no blade@34.101.139.187 "docker pull $IMAGE_TAG"
+    - ssh -o StrictHostKeyChecking=no blade@34.101.139.187 "docker stop alaya-dashboard || true && docker rm alaya-dashboard || true"
+    - ssh -o StrictHostKeyChecking=no blade@34.101.139.187 "docker run -p 3000:3000 -d --name alaya-dashboard --restart=always registry.gitlab.com/wit-id/alaya-dashboard:development"
+    - ssh -o StrictHostKeyChecking=no blade@34.101.139.187 "docker system prune -f"
   only:
     - development
