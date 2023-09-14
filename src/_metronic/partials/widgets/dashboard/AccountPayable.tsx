@@ -182,7 +182,7 @@ const AccountPayable = () => {
           {/*begin::Chart*/}
           <div
             id='kt_charts_mixed_widget_18_chart'
-            className='card-rounded-bottom'
+            className='card-rounded-bottom w-100'
             ref={chartRef}
             style={{height: 150}}
           />
