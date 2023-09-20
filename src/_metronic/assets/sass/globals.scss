@@ -1,0 +1,138 @@
+$prefix: bs- !default;
+
+.fc-button {
+  padding: 0.75rem 1.25rem;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0.475rem;
+  vertical-align: middle;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.fc-button-primary {
+  margin: 0;
+
+  // Icon
+  .fc-icon {
+    font-size: 1.35rem;
+    margin-bottom: 0.15rem;
+  }
+
+  &:not(:disabled):not(.fc-button-active) {
+    &:focus,
+    &:hover,
+    &:active {
+      color: var(--#{$prefix}gray-900);
+
+      .fc-icon {
+        color: var(--#{$prefix}gray-900);
+      }
+    }
+  }
+
+  &:not(:disabled).fc-button-active {
+    color: var(--#{$prefix}gray-900);
+
+    .fc-icon {
+      color: var(--#{$prefix}gray-900);
+    }
+  }
+}
+
+// Button group
+.fc-button-group {
+  .fc-button {
+    margin: 0 !important;
+  }
+}
+
+.fc-button-primary {
+  margin: 0;
+  height: max-content;
+
+  // Icon
+  .fc-icon {
+    font-size: 1.35rem;
+    margin-bottom: 0.15rem;
+  }
+
+  &:not(:disabled):not(.fc-button-active) {
+    &:focus,
+    &:hover,
+    &:active {
+      color: var(--#{$prefix}gray-900);
+
+      .fc-icon {
+        color: var(--#{$prefix}gray-900);
+      }
+    }
+  }
+
+  &:not(:disabled).fc-button-active {
+    color: var(--#{$prefix}gray-900);
+
+    .fc-icon {
+      color: var(--#{$prefix}gray-900);
+    }
+  }
+}
+
+.fc-header-toolbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rbc-header {
+  border-bottom: 1px solid #e9ecef;
+}
+
+.rbc-time-view {
+  border: 1px solid #e9ecef;
+}
+
+.rbc-time-header-gutter {
+  border-right: 1px solid #e9ecef !important;
+}
+
+.rbc-time-header-content {
+  border-left: 1px solid #e9ecef;
+}
+
+.rbc-time-content {
+  border-top: 1px solid #e9ecef;
+}
+
+.rbc-timeslot-group {
+  border-bottom: 1px solid #e9ecef;
+}
+
+.rbc-time-header-content {
+  > .rbc-row.rbc-row-resource {
+    border-bottom: 1px solid #e9ecef;
+  }
+}
+
+.rbc-day-slot {
+  .rbc-time-slot {
+    border-top: 1px solid #e9ecef;
+  }
+}
+
+.rbc-time-content {
+  > * {
+    + {
+      * {
+        > * {
+          border-left: 1px solid #e9ecef;
+        }
+      }
+    }
+  }
+}
+
+.rbc-event {
+  overflow-y: auto !important;
+}
