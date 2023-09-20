@@ -17,6 +17,7 @@ const PrivateRoutes = () => {
   const ChatPage = lazy(() => import('../modules/apps/chat/ChatPage'))
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
   const PosPage = lazy(() => import('../modules/apps/pos/PosPage'))
+  const BookOrderPage = lazy(() => import('../../app/modules/book-order/BookOrder'))
 
   return (
     <Routes>
@@ -28,6 +29,7 @@ const PrivateRoutes = () => {
         <Route path='sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
+        <Route path='book-order' element={<BookOrderPage />} />
         {/* Lazy Modules */}
         <Route
           path='crafted/pages/profile/*'
