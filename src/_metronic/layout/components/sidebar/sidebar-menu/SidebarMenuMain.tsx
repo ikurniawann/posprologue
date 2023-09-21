@@ -55,6 +55,7 @@ const SidebarMenuMain = () => {
         title='Transaction Report'
         fontIcon='bi-shop'
       />
+      <SidebarMenuItem to='/apps/order/list' icon='cheque' title='Order List' fontIcon='bi-shop' />
     </>
   )
 }
