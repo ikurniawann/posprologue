@@ -42,7 +42,7 @@ const TransactionReportInvoice = () => {
                       <div className='fw-semibold fs-7 text-gray-600 mb-1'>Date:</div>
                       {/*end::Label*/}
                       {/*end::Col*/}
-                      <div className='fw-bold fs-6 text-gray-800'>20 September 2023 17:00</div>
+                      <div className='fw-bold fs-6 text-gray-800'>20 September 2023</div>
                       {/*end::Col*/}
                     </div>
                     {/*end::Col*/}
