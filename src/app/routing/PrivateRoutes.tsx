@@ -18,6 +18,8 @@ const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
   const PosPage = lazy(() => import('../modules/apps/pos/PosPage'))
   const BookOrderPage = lazy(() => import('../../app/modules/book-order/BookOrder'))
+  const TransactionHistoryPage = lazy(() => import('../modules/apps/transaction-history/TransactionHistoryPage'))
+  const TransactionReportPage = lazy(() => import('../modules/apps/report-transaction/TransactionReportPage'))
 
   return (
     <Routes>
@@ -84,6 +86,15 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <PosPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/*'
+          element={
+            <SuspensedView>
+              <TransactionReportPage />
+              <TransactionHistoryPage />
             </SuspensedView>
           }
         />
