@@ -1,3 +1,5 @@
+import {Treatment} from '../../order/core/_Mocks'
+
 export interface Appoinment {
   id: number
   status: string
@@ -13,3 +15,61 @@ export interface EventItem {
   isResizable?: boolean
   resourceId?: number
 }
+
+export type Therapist = {
+  id: number
+  name: string
+  isAvailable: boolean
+}
+
+export type Order = {
+  id: number
+  booking_date: string
+  treatment: Treatment[]
+  therapist: string
+  room_type: string
+  note: string
+  status?: string
+}
+
+export const AVAILABLE_THERAPIST: Therapist[] = [
+  {
+    id: 1,
+    name: 'Arie Anggono',
+    isAvailable: true,
+  },
+  {id: 2, name: 'Banu Rusman', isAvailable: false},
+  {id: 3, name: 'Ilham Kurniawan', isAvailable: false},
+  {id: 4, name: 'Vinza', isAvailable: true},
+  {id: 5, name: 'Yogie Nugroho', isAvailable: true},
+]
+
+export const ORDER: Order[] = [
+  {
+    id: 1,
+    booking_date: '2023-09-21 20:00:00',
+    treatment: [{id: 1, name: 'Body Scrub', price: 350000, duration: 120}],
+    therapist: 'Arie Anggono',
+    room_type: 'cabin',
+    note: '',
+    status: 'unassign',
+  },
+  {
+    id: 2,
+    booking_date: '2023-09-21 20:00:00',
+    treatment: [{id: 1, name: 'Body Scrub', price: 350000, duration: 120}],
+    therapist: 'Banu Rusman',
+    room_type: 'non-cabin',
+    note: '',
+    status: 'assigned',
+  },
+  {
+    id: 3,
+    booking_date: '2023-09-21 12:00:00',
+    treatment: [{id: 1, name: 'Body Scrub', price: 350000, duration: 120}],
+    therapist: 'Vinza',
+    room_type: 'cabin',
+    note: '',
+    status: 'need-confirm',
+  },
+]
