@@ -6,10 +6,10 @@ import { ListViewProvider } from '../user-management/users-list/core/ListViewPro
 import { ProductListWrapper } from './product-list/ProductList'
 import { CartListWrapper } from './cart-list/CartList'
 import { CartProvider, useCartContext } from './cart-list/core/CartProvider'
+import { CalculateCart } from './cart-list/components/calculate/CalculateCart'
 
 const PosList = () => {
   const { config, updateConfig } = useLayout()
-  const { cartData } = useCartContext();
 
   useLayoutEffect(() => {
     updateConfig({
@@ -108,40 +108,7 @@ const PosList = () => {
             </div>
             <div className='card-body pt-0'>
               <CartListWrapper />
-              <div className='d-flex flex-stack bg-success rounded-3 p-6 mb-11'>
-                <div className='fs-6 fw-bold text-white'>
-                  <span className='d-block lh-1 mb-2 fs-4'>Quantity</span>
-                  <span className='d-block lh-1 mb-2 fs-4'>Subtotal</span>
-                  <span className='d-block lh-1 mb-2 fs-4'>Discounts</span>
-                  <span className='d-block lh-1 mb-2 fs-4'>Shipping</span>
-                  <span className='d-block lh-1 mb-2 fs-4'>Tax</span>
-                  <span className='d-block lh-1 mb-9 fs-4'>Service</span>
-                  <span className='d-block fs-2 lh-1'>Grandtotal</span>
-                </div>
-                <div className='fs-6 fw-bold text-white text-end'>
-                  <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='total'>
-                    $100.50
-                  </span>
-                  <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='total'>
-                    $100.50
-                  </span>
-                  <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='total'>
-                    $100.50
-                  </span>
-                  <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='discount'>
-                    -$8.00
-                  </span>
-                  <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='tax'>
-                    $11.20
-                  </span>
-                  <span className='d-block lh-1 mb-9 fs-3' data-kt-pos-element='tax'>
-                    $11.20
-                  </span>
-                  <span className='d-block fs-2 lh-1' data-kt-pos-element='grant-total'>
-                    $93.46
-                  </span>
-                </div>
-              </div>
+              <CalculateCart/>
               <div className='m-0'>
                 <h1 className='fw-bold text-gray-800 mb-5'>Actions</h1>
                 <div

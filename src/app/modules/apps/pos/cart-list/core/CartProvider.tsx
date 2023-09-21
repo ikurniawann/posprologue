@@ -1,9 +1,10 @@
 import { ReactNode, createContext, useContext, useState } from 'react';
-import { Cart } from './_models';
+import { CalculateCart, Cart, initialCalculateCart } from './_models';
 
 type CartContextType = {
-    methodCartData: (cart: Cart) => void;
-    cartData: Cart[];
+    method_cart_data: (cart: Cart) => void;
+    cart_data: Cart[];
+    calculate: CalculateCart;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -21,14 +22,33 @@ type CartProviderProps = {
 };
 
 export function CartProvider({ children }: CartProviderProps) {
-    const [cartData, setCartData] = useState<Cart[]>([]);
-    const methodCartData = (cart: Cart) => {
-        // Define the method's logic here
-        setCartData([...cartData, cart]);
+    const [cart_data, setCartData] = useState<Cart[]>([]);
+    const [calculate, setCalculate] = useState<CalculateCart>(initialCalculateCart);
+    const method_cart_data = (cart: Cart) => {
+        const index = cart_data.findIndex((item) => item.product_id === cart.product_id);
+        let updatedItemsCart = cart_data;
+        if (index !== -1) {
+            const qty_current = updatedItemsCart.filter((item) => {
+                return item.product_id!.includes(cart.product_id!);
+            }).reduce((accumulator, currentValue) => accumulator + currentValue.qty!, 0);
+            const updatedItems = [...cart_data];
+            cart.qty = cart.qty! + qty_current;
+            updatedItems[index] = cart;
+            updatedItemsCart = updatedItems;
+            setCartData(updatedItemsCart);
+        } else {
+            updatedItemsCart = [...cart_data, cart];
+            setCartData([...cart_data, cart]);
+        }
+        const total_qty = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + currentValue.qty!, 0);
+        const subtotal = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + (currentValue.product_price! * currentValue.qty!)!, 0);
+        setCalculate({
+            ...calculate, subtotal, total_qty
+        })
     };
 
     return (
-        <CartContext.Provider value={{ cartData, methodCartData }}>
+        <CartContext.Provider value={{ cart_data, method_cart_data, calculate }}>
             {children}
         </CartContext.Provider>
     );

@@ -7,4 +7,24 @@ export type Cart = {
   cart_product_name?: string
 }
 
+export type CalculateCart = {
+  total_qty: number;
+  subtotal: number;
+  total_discount: number;
+  total_shipping: number;
+  total_tax: number;
+  total_service: number;
+  total_grand_total: number;
+}
+
 export type UsersQueryResponse = Response<Array<Cart>>
+
+export const initialCalculateCart: CalculateCart = {
+  total_qty: 0,
+  subtotal: 0,
+  total_discount: 0,
+  total_shipping: 0,
+  total_tax: 0,
+  total_service: 0,
+  total_grand_total: 0,
+}

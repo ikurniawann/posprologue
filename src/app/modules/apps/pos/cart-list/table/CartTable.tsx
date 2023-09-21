@@ -1,6 +1,5 @@
 import {useMemo} from 'react'
 import {ColumnInstance, Row, useTable} from 'react-table'
-import { useQueryResponseData } from '../../../user-management/users-list/core/QueryResponseProvider'
 import { useCartContext } from '../core/CartProvider'
 import { cartColumns } from './columns/_columns'
 import { CustomHeaderColumn } from '../../../user-management/users-list/table/columns/CustomHeaderColumn'
@@ -8,8 +7,8 @@ import { Cart } from '../core/_models'
 import { CustomRow } from './columns/CustomRow'
 
 const CartTable = () => {
-  const { cartData } = useCartContext();
-  const data = useMemo(() => cartData, [cartData])
+  const { cart_data } = useCartContext();
+  const data = useMemo(() => cart_data, [cart_data])
   const columns = useMemo(() => cartColumns, [])
   const {getTableProps, getTableBodyProps, rows, headers, prepareRow} = useTable({
     columns,
@@ -17,7 +16,7 @@ const CartTable = () => {
   })
 
   return (
-    <div className='table-responsive mb-8'>
+    <div className='table-responsive mb-8' style={{ maxHeight: '400px' }}>
         <table
           id='kt_table_cart'
           className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
