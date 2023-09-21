@@ -1,0 +1,267 @@
+import moment, {Moment} from 'moment'
+import {FC, useState} from 'react'
+import {Modal} from 'react-bootstrap'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Treatment} from '../../order/core/_Mocks'
+import Select, {components} from 'react-select'
+import {AVAILABLE_THERAPIST, Order} from '../core/_models'
+import {SelectTreatmentModal} from '../../order/components/SelectTreatmentModal'
+import {useSelectTreatmentModal} from '../../order/core/_ModalProvider'
+
+type Props = {
+  show: boolean
+  closeModal: () => void
+  order?: Order
+}
+
+type AssignTherapistModel = {
+  booking_date: Moment
+  booking_time: string
+  treatment: Treatment[]
+  therapist?: string
+  cabin?: string
+  note?: string
+}
+
+const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
+  const [form, setForm] = useState<AssignTherapistModel>({
+    booking_date: moment(order?.booking_date) || moment(),
+    booking_time: moment(order?.booking_date).format('HH:mm') || '',
+    treatment: order?.treatment || [],
+    therapist: order?.therapist || '',
+    cabin: order?.room_type || '',
+    note: order?.note,
+  })
+  const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
+
+  const getTherapist = () => {
+    const therapist = AVAILABLE_THERAPIST.find((x) => x.name === form.therapist)
+    return {
+      label: therapist?.name,
+      value: therapist?.id,
+      isAvailable: therapist?.isAvailable,
+    }
+  }
+
+  return (
+    <>
+      <Modal className='modal fade' dialogClassName='modal-xl' show={show} onHide={closeModal}>
+        <div className='modal-content'>
+          <div className='modal-body'>
+            <div className='row'>
+              <div className='col-12'>
+                <h1>Assign Terapis - Order #1293</h1>
+                <p>Booking Time : 18 September 2023 21:38:45</p>
+                <hr />
+              </div>
+              <div className='col-12'>
+                <div className='row'>
+                  <div className='col-4'>
+                    <div className='mb-5'>
+                      <label htmlFor='book_date' className='required form-label'>
+                        Tanggal Booking
+                      </label>
+                      <DateRangePicker
+                        initialSettings={{
+                          singleDatePicker: true,
+                          showDropdowns: true,
+                          startDate: moment().format('MM/dd/yyyy'),
+                        }}
+                        onCallback={(start) => {
+                          setForm({...form, booking_date: start})
+                        }}
+                      >
+                        <div className='d-flex align-items-center position-relative w-100'>
+                          <input
+                            type='text'
+                            id='book_date'
+                            className='form-control form-control-solid w-100 pe-10'
+                            placeholder={moment().format('DD MMMM yyyy')}
+                            value={form.booking_date?.format('DD MMMM yyyy')}
+                            readOnly
+                          />
+                          <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                        </div>
+                      </DateRangePicker>
+                    </div>
+                  </div>
+                  <div className='col-4'>
+                    <div className='mb-5'>
+                      <label htmlFor='book_date' className='required form-label'>
+                        Jam Booking
+                      </label>
+
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='time'
+                          id='book_date'
+                          className='form-control form-control-solid w-100'
+                          placeholder={moment().format('HH:mm')}
+                          value={form.booking_time}
+                          onChange={(e) => setForm({...form, booking_time: e.target.value})}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className='col-4'>
+                    <div className='mb-5'>
+                      <label htmlFor='book_date' className='required form-label'>
+                        Jam Booking
+                      </label>
+
+                      <h2>In Room / 072</h2>
+                    </div>
+                  </div>
+                  <div className='col-12'>
+                    {form.treatment?.length > 0 && (
+                      <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
+                        {/* begin::Table head */}
+                        <thead>
+                          <tr className='fw-bold text-muted'>
+                            <th className='min-w-150px'>Treatment</th>
+                            <th className='min-w-140px'>Durasi</th>
+                            <th className='min-w-120px'>Harga</th>
+                            <th className='min-w-120px'></th>
+                          </tr>
+                        </thead>
+                        {/* end::Table head */}
+                        {/* begin::Table body */}
+                        <tbody>
+                          {form.treatment.map((treat) => (
+                            <tr key={treat.id}>
+                              <td>{treat.name}</td>
+                              <td>{treat.duration} menit</td>
+                              <td>
+                                <IntlProvider locale='id'>
+                                  Rp. <FormattedNumber value={treat.price || 0} />
+                                </IntlProvider>
+                              </td>
+                              <td>
+                                <button className='btn btn-sm'>
+                                  <i className='fa fa-close fs-4 text-danger'></i>
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                          <tr>
+                            <td colSpan={2} className='text-end fw-bold'>
+                              Total
+                            </td>
+                            <td className='fw-bold'>
+                              <IntlProvider locale='id'>
+                                Rp.{' '}
+                                <FormattedNumber
+                                  value={
+                                    form.treatment.reduce(
+                                      (partialSum, a) => partialSum + (a.price || 0),
+                                      0
+                                    ) || 0
+                                  }
+                                />
+                              </IntlProvider>
+                            </td>
+                          </tr>
+                        </tbody>
+                        {/* end::Table body */}
+                      </table>
+                    )}
+                    <div className='d-flex justify-content-center mt-5'>
+                      <button className='btn btn-primary w-25 btn-sm' onClick={() => showModal()}>
+                        Tambah Treatment
+                      </button>
+                    </div>
+                  </div>
+                  <div className='col-12'>
+                    <label htmlFor='name' className='required form-label mt-5'>
+                      Pilih Terapis
+                    </label>
+                    <Select
+                      options={AVAILABLE_THERAPIST.map((tr) => ({
+                        label: tr.name,
+                        value: tr.id,
+                        isAvailable: tr.isAvailable,
+                      }))}
+                      isOptionDisabled={(opt) => opt.isAvailable || false}
+                      placeholder='Search'
+                      value={form.therapist ? getTherapist() : null}
+                      onChange={(value) => setForm({...form, therapist: value?.label})}
+                      components={{
+                        IndicatorSeparator: null,
+                        Option: (props) => {
+                          return (
+                            <components.Option {...props}>
+                              <div className='d-flex flex-row justify-content-between'>
+                                {props.children}
+                                {props.data?.isAvailable && (
+                                  <span className='text-danger text-xs'>Tidak Tersedia</span>
+                                )}
+                              </div>
+                            </components.Option>
+                          )
+                        },
+                      }}
+                    />
+                  </div>
+                  <div className='col-12'>
+                    <div className='my-5'>
+                      <label htmlFor='name' className='required form-label'>
+                        Cabin
+                      </label>
+                      <input
+                        type='text'
+                        id='name'
+                        className='form-control form-control-solid'
+                        placeholder='Tag'
+                        value={form.cabin}
+                        onChange={(e) => setForm({...form, cabin: e.target.value})}
+                      />
+                    </div>
+                  </div>
+                  <div className='col-12'>
+                    <div className='mb-5'>
+                      <label htmlFor='name' className='required form-label'>
+                        Keterangan
+                      </label>
+                      <textarea
+                        id='name'
+                        className='form-control form-control-solid'
+                        placeholder='Type here'
+                        onChange={(e) => setForm({...form, note: e.target.value})}
+                      >
+                        {form.note}
+                      </textarea>
+                    </div>
+                  </div>
+                  <hr />
+                  <div className='col-12'>
+                    <div className='row'>
+                      <div className='col-6'></div>
+                      <div className='col-6'>
+                        <div className='d-flex justify-content-end gap-3'>
+                          <button className='btn btn-primary'>Assign</button>
+                          <button className='btn btn-secondary' onClick={closeModal}>
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      <SelectTreatmentModal
+        prevData={form.treatment}
+        onSave={(data: Treatment[]) => {
+          setForm({...form, treatment: data})
+          closeSelectTreatment()
+        }}
+      />
+    </>
+  )
+}
+
+export {AssignTherapistModal}
