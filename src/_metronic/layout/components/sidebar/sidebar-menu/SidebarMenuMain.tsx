@@ -1,7 +1,6 @@
 /* eslint-disable react/jsx-no-target-blank */
-import React from 'react'
-import {useIntl} from 'react-intl'
-import {SidebarMenuItem} from './SidebarMenuItem'
+import { useIntl } from 'react-intl'
+import { SidebarMenuItem } from './SidebarMenuItem'
 
 const SidebarMenuMain = () => {
   const intl = useIntl()
@@ -18,6 +17,12 @@ const SidebarMenuMain = () => {
         to='/sales-forecast'
         icon='element-11'
         title='Sales vs Forecast'
+        fontIcon='bi-app-indicator'
+      />
+      <SidebarMenuItem
+        to='/pegawai'
+        icon='element-11'
+        title='Human Resources'
         fontIcon='bi-app-indicator'
       />
       <div className='menu-item'>
@@ -60,4 +65,5 @@ const SidebarMenuMain = () => {
   )
 }
 
-export {SidebarMenuMain}
+export { SidebarMenuMain }
+

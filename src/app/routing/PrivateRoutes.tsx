@@ -18,6 +18,7 @@ const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
   const PosPage = lazy(() => import('../modules/apps/pos/PosPage'))
   const BookOrderPage = lazy(() => import('../../app/modules/book-order/BookOrder'))
+  const PegawaiListPage = lazy(() => import('../modules/apps/human-resources/pegawai/PegawaiList'))
   const TransactionHistoryPage = lazy(
     () => import('../modules/apps/transaction-history/TransactionHistoryPage')
   )
@@ -37,6 +38,7 @@ const PrivateRoutes = () => {
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
         <Route path='book-order' element={<BookOrderPage />} />
+        <Route path='pegawai' element={<PegawaiListPage />} />
         {/* Lazy Modules */}
         <Route
           path='crafted/pages/profile/*'
