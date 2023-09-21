@@ -42,6 +42,20 @@ const SidebarMenuMain = () => {
         title='Point of Sale'
         fontIcon='bi-shop'
       />
+      <SidebarMenuItem to='/book-order' icon='finance-calculator' title='Book Order' />
+      <SidebarMenuItem
+        to='/apps/transaction-history'
+        icon='cheque'
+        title='Transaction History'
+        fontIcon='bi-shop'
+      />
+      <SidebarMenuItem
+        to='/apps/report-transaction'
+        icon='cheque'
+        title='Transaction Report'
+        fontIcon='bi-shop'
+      />
+      <SidebarMenuItem to='/apps/order/list' icon='cheque' title='Order List' fontIcon='bi-shop' />
     </>
   )
 }
