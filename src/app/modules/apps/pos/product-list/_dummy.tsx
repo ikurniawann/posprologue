@@ -38,6 +38,7 @@ export const dummyProduct: {
     title: string;
     image: string;
     price: number;
+    discount?: number;
 }[] = [
         {
             id: '1',
@@ -45,6 +46,7 @@ export const dummyProduct: {
             title: 'T-Bone Stake',
             image: toAbsoluteUrl('/media/stock/food/img-2.jpg'),
             price: 10000,
+            discount: 5000,
         },
         {
             id: '2',

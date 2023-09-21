@@ -14,7 +14,7 @@ const TabProduct: FC<Props> = ({ row, index }) => (
             {dummyProduct.filter((item: any) =>
                 item.category_id.includes(row.id.toLowerCase())
             ).map((item, index) => (
-                <CustomGrid key={index} row={item} />
+                <CustomGrid key={index} index={index} row={item} />
             ))}
         </div>
     </div >

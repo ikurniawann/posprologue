@@ -1,18 +1,21 @@
 import { FC } from 'react'
 import { toAbsoluteUrl } from '../../../../../../../_metronic/helpers'
 import { useCartContext } from '../../../cart-list/core/CartProvider'
+import { IntlProvider, FormattedNumber } from 'react-intl'
 
 type Props = {
-    row: any
+    row: any,
+    index: number
 }
 
-const CustomGrid: FC<Props> = ({ row }) => {
+const CustomGrid: FC<Props> = ({ row, index }) => {
     const { method_cart_data } = useCartContext();
     const addCart = () => {
         method_cart_data({
-            id: 1,
+            id: index + 1,
             product_id: row.id,
             qty: 1,
+            discount: row.discount ?? 0,
             product_price: row.price,
             cart_product_name: row.title,
         });
@@ -40,7 +43,14 @@ const CustomGrid: FC<Props> = ({ row }) => {
             </div>
             {/*end::Info*/}
             {/*begin::Total*/}
-            <span className='text-success text-end fw-bold fs-1'>{row.price}</span>
+            <span className='text-success text-end fw-bold fs-1'><IntlProvider locale='id'>
+                Rp.{' '}
+                <FormattedNumber
+                    value={
+                        row.price || 0
+                    }
+                />
+            </IntlProvider></span>
             {/*end::Total*/}
         </div>
         {/*end::Body*/}

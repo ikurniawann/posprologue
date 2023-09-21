@@ -8,6 +8,7 @@ import { UsersListHeader } from '../../user-management/users-list/components/hea
 import { UsersTable } from '../../user-management/users-list/table/UsersTable'
 import { UserEditModal } from '../../user-management/users-list/user-edit-modal/UserEditModal'
 import { ProductGrid } from './grid/ProductGrid'
+import { ProductListHeader } from './components/header/ProductListHeader'
 
 const ProductList = () => {
     const { config, updateConfig } = useLayout()
@@ -30,7 +31,7 @@ const ProductList = () => {
     return (
         <>
             <KTCard>
-                <UsersListHeader />
+                <ProductListHeader />
                 <ProductGrid />
             </KTCard>
             {/* {itemIdForUpdate !== undefined && <UserEditModal />} */}

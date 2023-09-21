@@ -22,7 +22,6 @@ const CartList = () => {
   return (
     <>
       <CartTable />
-      {/* {cartValue !== undefined && <UserEditModal />} */}
     </>
   )
 }

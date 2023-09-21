@@ -1,15 +1,20 @@
-import { useContext, useLayoutEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import React from 'react'
 import { KTIcon, toAbsoluteUrl } from '../../../../_metronic/helpers'
 import { useLayout } from '../../../../_metronic/layout/core'
-import { ListViewProvider } from '../user-management/users-list/core/ListViewProvider'
 import { ProductListWrapper } from './product-list/ProductList'
 import { CartListWrapper } from './cart-list/CartList'
-import { CartProvider, useCartContext } from './cart-list/core/CartProvider'
+import { CartProvider } from './cart-list/core/CartProvider'
 import { CalculateCart } from './cart-list/components/calculate/CalculateCart'
+import { CartListHeader } from './cart-list/components/header/CarttListHeader'
+import { CartTotalDiscountFormModal } from './cart-list/components/modal/CartTotalDiskonFormModal'
+import { CartNoteFormModal } from './cart-list/components/modal/CartNoteFormModal'
 
 const PosList = () => {
   const { config, updateConfig } = useLayout()
+  const [showShippingModal, setShowShippingModal] = useState<boolean>(false)
+  const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
+  const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
 
   useLayoutEffect(() => {
     updateConfig({
@@ -98,43 +103,44 @@ const PosList = () => {
             </div>
           </div>
           <div className='card card-flush bg-body' id='kt_pos_form'>
-            <div className='card-header pt-5'>
-              <h3 className='card-title fw-bold text-gray-800 fs-2qx'>Current Order</h3>
-              <div className='card-toolbar'>
-                <a href='#' className='btn btn-light-primary fs-4 fw-bold py-4'>
-                  Clear All
-                </a>
-              </div>
-            </div>
+            <CartListHeader />
             <div className='card-body pt-0'>
               <CartListWrapper />
-              <CalculateCart/>
+              <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
+                <div className='card-header'>
+                  <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center' onClick={() => setShowDiscountTotalModal(true)}>Discount</h1>
+                  {/* <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'>Tax</h1> */}
+                  {/* <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'>Service</h1> */}
+                  <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center' onClick={() => setShowNoteModal(true)}>Note</h1>
+                </div>
+              </div>
+              <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
+                <div className='card-header'>
+                  <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'>Shipping</h1>
+                </div>
+              </div>
+              <CalculateCart />
               <div className='m-0'>
                 <h1 className='fw-bold text-gray-800 mb-5'>Actions</h1>
                 <div
-                  className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-5'
-                >
-                  <button className='btn btn-info fs-2 w-50 py-4'>Customer</button>
-                  <button className='btn btn-dark fs-2 w-50 py-4'>Shipping</button>
-                </div>
-                <div
-                  className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-5'
-                >
-                  <button className='btn btn-secondary fs-2 w-50 py-4'>Keterangan</button>
-                  <button className='btn btn-primary fs-2 w-50 py-4'>Discount</button>
-                </div>
-                <div
                   className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-12'
                 >
-                  <button className='btn btn-danger fs-2 w-50 py-4'>Empty Cart</button>
-                  <button className='btn btn-success fs-2 w-50 py-4'>Order</button>
+                  <button className='btn btn-success fs-3 w-50 py-4'>Order</button>
+                  <button className='btn btn-primary fs-2 w-50 py-4'>Payment</button>
                 </div>
-                <button className='btn btn-primary fs-1 w-100 py-4'>Payment</button>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <CartTotalDiscountFormModal
+        show={showDiscountTotalModal}
+        closeModal={() => setShowDiscountTotalModal(false)}
+      />
+      <CartNoteFormModal
+        show={showNoteModal}
+        closeModal={() => setShowNoteModal(false)}
+      />
     </>
   )
 }
@@ -142,7 +148,7 @@ const PosList = () => {
 const PosListWrapper = () => {
   return (
     <CartProvider>
-        <PosList />
+      <PosList />
     </CartProvider>
   )
 }

@@ -1,3 +1,4 @@
+import { IntlProvider, FormattedNumber } from 'react-intl'
 import { useCartContext } from '../../core/CartProvider'
 const CalculateCart = () => {
     const { calculate } = useCartContext()
@@ -17,22 +18,58 @@ const CalculateCart = () => {
                     {calculate.total_qty}
                 </span>
                 <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='subtotal'>
-                    {calculate.subtotal}
+                    <IntlProvider locale='id'>
+                        <FormattedNumber
+                            value={
+                                calculate.subtotal || 0
+                            }
+                        />
+                    </IntlProvider>
                 </span>
                 <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='discount'>
-                    {calculate.total_discount}
+                    <IntlProvider locale='id'>
+                        <FormattedNumber
+                            value={
+                                calculate.total_discount || 0
+                            }
+                        />
+                    </IntlProvider>
                 </span>
                 <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='shipping'>
-                    {calculate.total_shipping}
+                    <IntlProvider locale='id'>
+                        <FormattedNumber
+                            value={
+                                calculate.total_shipping || 0
+                            }
+                        />
+                    </IntlProvider>
                 </span>
                 <span className='d-block lh-1 mb-2 fs-3' data-kt-pos-element='tax'>
-                    {calculate.total_tax}
+                    <IntlProvider locale='id'>
+                        <FormattedNumber
+                            value={
+                                calculate.total_tax || 0
+                            }
+                        />
+                    </IntlProvider>
                 </span>
                 <span className='d-block lh-1 mb-9 fs-3' data-kt-pos-element='service'>
-                    {calculate.total_service}
+                    <IntlProvider locale='id'>
+                        <FormattedNumber
+                            value={
+                                calculate.total_service || 0
+                            }
+                        />
+                    </IntlProvider>
                 </span>
                 <span className='d-block fs-2 lh-1' data-kt-pos-element='grand_total'>
-                    {calculate.total_grand_total}
+                    <IntlProvider locale='id'>
+                        <FormattedNumber
+                            value={
+                                calculate.grand_total || 0
+                            }
+                        />
+                    </IntlProvider>
                 </span>
             </div>
         </div>
