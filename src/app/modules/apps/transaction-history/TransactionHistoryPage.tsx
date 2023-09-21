@@ -26,7 +26,8 @@ const TransactionHistoryPage = () => {
           path='transaction-history'
           element={
             <>
-              <PageTitle breadcrumbs={usersBreadcrumbs}>Transaction History list</PageTitle>
+              {/* <PageTitle breadcrumbs={usersBreadcrumbs}>Transaction History list</PageTitle> */}
+              <PageTitle>Transaction History list</PageTitle>
               <TransactionHistoryListWrapper />
               {/* <TransactionReportWrapper /> */}
             </>

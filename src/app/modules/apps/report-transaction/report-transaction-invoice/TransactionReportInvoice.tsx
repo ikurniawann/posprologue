@@ -295,75 +295,31 @@ const TransactionReportInvoice = () => {
             <div className='m-0'>
               {/*begin::Invoice 2 sidebar*/}
               <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten'>
-                {/*begin::Labels*/}
-                <div className='mb-8'>
-                  <span className='badge badge-light-success me-2'>Approved</span>
-                  <span className='badge badge-light-warning'>Pending Payment</span>
-                </div>
-                {/*end::Labels*/}
                 {/*begin::Title*/}
-                <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>PAYMENT DETAILS</h6>
+                <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>DETAILS</h6>
                 {/*end::Title*/}
                 {/*begin::Item*/}
                 <div className='mb-6'>
-                  <div className='fw-semibold text-gray-600 fs-7'>Paypal:</div>
-                  <div className='fw-bold text-gray-800 fs-6'>codelabpay@codelab.co</div>
+                  <div className='fw-semibold text-gray-600 fs-7'>Outlet Name:</div>
+                  <div className='fw-bold text-gray-800 fs-6'>WIT.ID - Bandung</div>
                 </div>
                 {/*end::Item*/}
                 {/*begin::Item*/}
                 <div className='mb-6'>
-                  <div className='fw-semibold text-gray-600 fs-7'>Account:</div>
-                  <div className='fw-bold text-gray-800 fs-6'>
-                    Nl24IBAN34553477847370033
-                    <br />
-                    AMB NLANBZTC
-                  </div>
-                </div>
-                {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='mb-15'>
-                  <div className='fw-semibold text-gray-600 fs-7'>Payment Term:</div>
-                  <div className='fw-bold fs-6 text-gray-800 d-flex align-items-center'>
-                    14 days
-                    <span className='fs-7 text-danger d-flex align-items-center'>
-                      <span className='bullet bullet-dot bg-danger mx-2' />
-                      Due in 7 days
-                    </span>
-                  </div>
-                </div>
-                {/*end::Item*/}
-                {/*begin::Title*/}
-                <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>
-                  PROJECT OVERVIEW
-                </h6>
-                {/*end::Title*/}
-                {/*begin::Item*/}
-                <div className='mb-6'>
-                  <div className='fw-semibold text-gray-600 fs-7'>Project Name</div>
-                  <div className='fw-bold fs-6 text-gray-800'>
-                    SaaS App Quickstarter
-                    <a href='#' className='link-primary ps-1'>
-                      View Project
-                    </a>
-                  </div>
+                  <div className='fw-semibold text-gray-600 fs-7'>Address Outlet:</div>
+                  <div className='fw-bold text-gray-800 fs-6'>Jl. Sukakarya II No. 40, Kota Bandung</div>
                 </div>
                 {/*end::Item*/}
                 {/*begin::Item*/}
                 <div className='mb-6'>
-                  <div className='fw-semibold text-gray-600 fs-7'>Completed By:</div>
-                  <div className='fw-bold text-gray-800 fs-6'>Mr. Dewonte Paul</div>
+                  <div className='fw-semibold text-gray-600 fs-7'>Print Date:</div>
+                  <div className='fw-bold text-gray-800 fs-6'>20 September 2023 17:00</div>
                 </div>
                 {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='m-0'>
-                  <div className='fw-semibold text-gray-600 fs-7'>Time Spent:</div>
-                  <div className='fw-bold fs-6 text-gray-800 d-flex align-items-center'>
-                    230 Hours
-                    <span className='fs-7 text-success d-flex align-items-center'>
-                      <span className='bullet bullet-dot bg-success mx-2' />
-                      35$/h Rate
-                    </span>
-                  </div>
+                 {/*begin::Item*/}
+                 <div className='mb-6'>
+                  <div className='fw-semibold text-gray-600 fs-7'>Employee Print:</div>
+                  <div className='fw-bold text-gray-800 fs-6'>Jane</div>
                 </div>
                 {/*end::Item*/}
               </div>
