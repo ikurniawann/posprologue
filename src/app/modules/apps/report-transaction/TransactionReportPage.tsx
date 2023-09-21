@@ -25,7 +25,8 @@ const TransactionReportPage = () => {
           path='report-transaction'
           element={
             <>
-              <PageTitle breadcrumbs={usersBreadcrumbs}>Transaction Report</PageTitle>
+              {/* <PageTitle breadcrumbs={usersBreadcrumbs}>Transaction Report</PageTitle> */}
+              <PageTitle>Transaction Report</PageTitle>
               <TransactionReportWrapper />
             </>
           }

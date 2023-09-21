@@ -50,7 +50,7 @@ const UserActionsCell: FC<Props> = ({id}) => {
       >
         {/* begin::Menu item */}
         <div className='menu-item px-3'>
-          <a className='menu-link px-3' href='/apps/report-transaction'>
+          <a className='menu-link px-3'>
             View
           </a>
         </div>
