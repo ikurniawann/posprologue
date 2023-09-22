@@ -15,6 +15,7 @@ export interface EventItem {
   isDraggable?: boolean
   isResizable?: boolean
   resourceId?: number
+  color?: string
 }
 
 export type Therapist = {
@@ -31,6 +32,7 @@ export type Order = {
   room_type: string
   note: string
   status?: string
+  color?: string
 }
 
 export const AVAILABLE_THERAPIST: Therapist[] = [
@@ -55,6 +57,7 @@ export const ORDER: Order[] = [
     room_type: 'cabin',
     note: '',
     status: 'unassign',
+    color: '#dbdfe9',
   },
   {
     id: 2,
@@ -64,6 +67,7 @@ export const ORDER: Order[] = [
     room_type: 'non-cabin',
     note: '',
     status: 'assigned',
+    color: '#50cd89',
   },
   {
     id: 3,
@@ -73,5 +77,6 @@ export const ORDER: Order[] = [
     room_type: 'cabin',
     note: '',
     status: 'need-confirm',
+    color: '#ffc700',
   },
 ]
