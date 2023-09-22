@@ -1,22 +1,20 @@
 import { FC, useState } from 'react'
-import { CartQtyFormModal } from '../../components/modal/CartQtyFormModal'
+import { Cart } from '../../core/_models'
+import { useCartContext } from '../../core/CartProvider'
 
 type Props = {
+  cart: Cart,
   qty?: number
 }
 
-const CartQtyCell: FC<Props> = ({ qty }) => {
-  const [showModal, setShowModal] = useState<boolean>(false)
+const CartQtyCell: FC<Props> = ({ cart, qty }) => {
+  const { set_cart } = useCartContext()
   return <><div
     className='fw-bold text-dark fs-6 cursor-pointer text-hover-primary justify-center'
-    onClick={() => setShowModal(true)}
+    onClick={() => set_cart(cart)}
   >
     X{' '}{qty}
   </div>
-    <CartQtyFormModal
-      show={showModal}
-      closeModal={() => setShowModal(false)}
-    />
   </>
 }
 

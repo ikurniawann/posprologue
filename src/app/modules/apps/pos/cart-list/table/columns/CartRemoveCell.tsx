@@ -17,7 +17,7 @@ const CartRemoveCell: FC<Props> = ({ cart }) => {
   return <button
     onClick={deleteItem}
     type='button'
-    className='btn btn-icon btn-sm btn-light btn-icon-gray-400 me-3'
+    className='btn btn-icon btn-sm btn-light btn-icon-danger me-3'
     data-kt-dialer-control='increase'
   >
     <i className="ki-solid ki-cross-square fs-2x" />

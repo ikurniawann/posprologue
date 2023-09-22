@@ -4,17 +4,27 @@ import { KTIcon, toAbsoluteUrl } from '../../../../_metronic/helpers'
 import { useLayout } from '../../../../_metronic/layout/core'
 import { ProductListWrapper } from './product-list/ProductList'
 import { CartListWrapper } from './cart-list/CartList'
-import { CartProvider } from './cart-list/core/CartProvider'
+import { CartProvider, useCartContext } from './cart-list/core/CartProvider'
 import { CalculateCart } from './cart-list/components/calculate/CalculateCart'
 import { CartListHeader } from './cart-list/components/header/CarttListHeader'
 import { CartTotalDiscountFormModal } from './cart-list/components/modal/CartTotalDiskonFormModal'
 import { CartNoteFormModal } from './cart-list/components/modal/CartNoteFormModal'
-
+import { CartPriceFormModal } from './cart-list/components/cart-edit-modal/CartEditFormModal'
+import { SelectCustomerModal } from './component/SelectCustomerModal'
+import { Treatment } from '../../order/core/_Mocks'
+import { ModalProvider, useSelectTreatmentModal } from '../../order/core/_ModalProvider'
+import { Customer } from './customer/_Mocks'
+import { PaymentModal } from './payment/component/PaymentModal'
+ 
 const PosList = () => {
   const { config, updateConfig } = useLayout()
+  const {cart} = useCartContext()
   const [showShippingModal, setShowShippingModal] = useState<boolean>(false)
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
+  const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false)
+  const {showModal, closeModal} = useSelectTreatmentModal()
+  const [customers, setCustomers] = useState<Treatment[]>([])
 
   useLayoutEffect(() => {
     updateConfig({
@@ -92,12 +102,9 @@ const PosList = () => {
                   alt=''
                 /> Guest</h1>
               <div className='card-toolbar'>
-                <button
-                  type='button'
-                  className='btn btn-icon btn-sm btn-light btn-icon-gray-400 me-3'
-                  data-kt-dialer-control='increase'
-                >
-                  <KTIcon iconName='magnifier' className='fs-1' />
+                <button type='button' className='btn btn-primary' onClick={() => showModal()}>
+                  <KTIcon iconName='plus' className='fs-2' />
+                  Add Customer
                 </button>
               </div>
             </div>
@@ -109,16 +116,14 @@ const PosList = () => {
               <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
                 <div className='card-header'>
                   <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center' onClick={() => setShowDiscountTotalModal(true)}>Discount</h1>
-                  {/* <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'>Tax</h1> */}
-                  {/* <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'>Service</h1> */}
                   <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center' onClick={() => setShowNoteModal(true)}>Note</h1>
                 </div>
               </div>
-              <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
+              {/* <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
                 <div className='card-header'>
                   <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'>Shipping</h1>
                 </div>
-              </div>
+              </div> */}
               <CalculateCart />
               <div className='m-0'>
                 <h1 className='fw-bold text-gray-800 mb-5'>Actions</h1>
@@ -126,13 +131,17 @@ const PosList = () => {
                   className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-12'
                 >
                   <button className='btn btn-success fs-3 w-50 py-4'>Order</button>
-                  <button className='btn btn-primary fs-2 w-50 py-4'>Payment</button>
+                  <button className='btn btn-primary fs-2 w-50 py-4' onClick={() => setShowPaymentModal(true)}>Payment</button>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+      <PaymentModal
+        show={showPaymentModal}
+        closeModal={() => setShowPaymentModal(false)}
+      />
       <CartTotalDiscountFormModal
         show={showDiscountTotalModal}
         closeModal={() => setShowDiscountTotalModal(false)}
@@ -141,6 +150,14 @@ const PosList = () => {
         show={showNoteModal}
         closeModal={() => setShowNoteModal(false)}
       />
+      <SelectCustomerModal
+        prevData={customers}
+        onSave={(data: Customer[]) => {
+          setCustomers(data)
+          closeModal()
+        }}
+      />
+      {cart !== undefined && <CartPriceFormModal />}
     </>
   )
 }
@@ -148,7 +165,9 @@ const PosList = () => {
 const PosListWrapper = () => {
   return (
     <CartProvider>
-      <PosList />
+      <ModalProvider>
+        <PosList />
+      </ModalProvider>
     </CartProvider>
   )
 }
