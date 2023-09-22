@@ -53,7 +53,7 @@ const GuestForm: FC = () => {
               <div className='col-6'>
                 <div className='mb-5'>
                   <label htmlFor='name' className='form-label'>
-                    Nama
+                    Nama (Optional)
                   </label>
                   <input
                     type='text'
@@ -76,7 +76,7 @@ const GuestForm: FC = () => {
               <div className='col-6'>
                 <div className='mb-5'>
                   <label htmlFor='phone' className='form-label'>
-                    No. HP
+                    No. HP (Optional)
                   </label>
                   <input
                     type='text'
