@@ -227,6 +227,7 @@ const WalkInForm: FC = () => {
             <BookingSuccessModal
               onReserve={() => {
                 handleReset()
+                setTreatments([])
                 closeSuccessModal()
               }}
             />
