@@ -1,3 +1,4 @@
+import moment from 'moment'
 import {Treatment} from '../../order/core/_Mocks'
 
 export interface Appoinment {
@@ -44,10 +45,11 @@ export const AVAILABLE_THERAPIST: Therapist[] = [
   {id: 5, name: 'Yogie Nugroho', isAvailable: true},
 ]
 
+const momentToday = moment().format('yyyy-MM-DD')
 export const ORDER: Order[] = [
   {
     id: 1,
-    booking_date: '2023-09-21 20:00:00',
+    booking_date: `${momentToday} 14:00:00`,
     treatment: [{id: 3, name: 'Body Scrub', price: 350000, duration: 120}],
     therapist: 'Arie Anggono',
     room_type: 'cabin',
@@ -56,7 +58,7 @@ export const ORDER: Order[] = [
   },
   {
     id: 2,
-    booking_date: '2023-09-21 20:00:00',
+    booking_date: `${momentToday} 20:00:00`,
     treatment: [{id: 3, name: 'Body Scrub', price: 350000, duration: 120}],
     therapist: 'Banu Rusman',
     room_type: 'non-cabin',
@@ -65,7 +67,7 @@ export const ORDER: Order[] = [
   },
   {
     id: 3,
-    booking_date: '2023-09-21 12:00:00',
+    booking_date: `${momentToday} 12:00:00`,
     treatment: [{id: 3, name: 'Body Scrub', price: 350000, duration: 120}],
     therapist: 'Vinza',
     room_type: 'cabin',

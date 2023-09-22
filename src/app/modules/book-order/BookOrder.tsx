@@ -90,18 +90,24 @@ const BookOrderPage: FC = () => {
 
   useEffect(() => {
     const orders = ORDER.map((order) => {
-      const startTime = moment(order.booking_date)
+      const startTime = moment(order.booking_date, 'yyyy-MM-DD HH:mm:ss')
       const totalDuration = order.treatment.reduce(
         (partialSum, a) => partialSum + (a.duration || 0),
         0
       )
-      const endTime = startTime.add(totalDuration, 'minutes')
+      const endTime = moment(order.booking_date, 'yyyy-MM-DD HH:mm:ss')
+      endTime.add(totalDuration, 'minutes')
       return {
         start: startTime.toDate(),
         end: endTime.toDate(),
         isDraggable: false,
         isResizable: false,
         resourceId: order.id,
+        data: {
+          appoinment: {
+            treatments: order.treatment?.map((x) => x.name),
+          },
+        },
       } as EventItem
     })
     setEvents(orders)
@@ -348,6 +354,7 @@ const BookOrderPage: FC = () => {
                     },
                     day: {
                       event: (props: any) => {
+                        console.log(props)
                         return (
                           <div>
                             <p>
