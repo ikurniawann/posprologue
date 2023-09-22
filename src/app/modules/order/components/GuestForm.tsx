@@ -53,7 +53,7 @@ const GuestForm: FC = () => {
               <div className='col-6'>
                 <div className='mb-5'>
                   <label htmlFor='name' className='form-label'>
-                    Nama
+                    Nama <i className='text-muted'>(Optional)</i>
                   </label>
                   <input
                     type='text'
@@ -76,7 +76,7 @@ const GuestForm: FC = () => {
               <div className='col-6'>
                 <div className='mb-5'>
                   <label htmlFor='phone' className='form-label'>
-                    No. HP
+                    No. HP <i className='text-muted'>(Optional)</i>
                   </label>
                   <input
                     type='text'
@@ -295,6 +295,7 @@ const GuestForm: FC = () => {
             <BookingSuccessModal
               onReserve={() => {
                 handleReset()
+                setTreatments([])
                 closeSuccessModal()
               }}
             />
