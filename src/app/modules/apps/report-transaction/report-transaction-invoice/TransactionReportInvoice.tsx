@@ -13,7 +13,7 @@ const TransactionReportInvoice = () => {
               {/*begin::Invoice 2 content*/}
               <div className='mt-n1'>
                 {/*begin::Top*/}
-                <div className='d-flex flex-stack pb-3'>
+                <div className='d-flex flex-stack pb-12'>
                   {/*begin::Logo*/}
                   <a href='#'>
                     <img
@@ -30,17 +30,14 @@ const TransactionReportInvoice = () => {
                   {/*end::Label*/}
                 </div>
                 {/*end::Top*/}
-                {/*begin::Label*/}
-                <div className='fw-bold fs-5 text-gray-800 mb-8'>WIT.ID - Bandung</div>
-                {/*end::Label*/}
                 {/*begin::Wrapper*/}
                 <div className='m-0'>
                   {/*begin::Row*/}
-                  <div className='row g-5 mb-11'>
+                  <div className='row g-5 mb-12'>
                     {/*end::Col*/}
                     <div className='col-sm-6'>
                       {/*end::Label*/}
-                      <div className='fw-semibold fs-7 text-gray-600 mb-1'>Date:</div>
+                      <div className='fw-semibold fs-7 text-gray-600 mb-1'>Report Date:</div>
                       {/*end::Label*/}
                       {/*end::Col*/}
                       <div className='fw-bold fs-6 text-gray-800'>20 September 2023</div>
@@ -75,7 +72,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td className='pt-6'></td>
                             <td className='pt-6'>45</td>
-                            <td className='pt-6 text-dark fw-bolder'>12.200.000</td>
+                            <td className='pt-6 text-dark fw-bolder'>Rp. 12.200.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -84,7 +81,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td>5</td>
-                            <td className='fs-5 text-dark fw-bolder'>1.000.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>Rp. 1.000.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -93,7 +90,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td>20</td>
-                            <td className='fs-5 text-dark fw-bolder'>5.000.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>Rp. 5.000.000</td>
                           </tr>
                         </tbody>
                       </table>
@@ -127,7 +124,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td className='pt-6'></td>
                             <td className='pt-6'></td>
-                            <td className='pt-6 text-dark fw-bolder'>20.162.000</td>
+                            <td className='pt-6 text-dark fw-bolder'>Rp. 20.162.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -137,7 +134,7 @@ const TransactionReportInvoice = () => {
 
                             <td></td>
                             <td></td>
-                            <td className='fs-5 text-dark fw-bolder'>750.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>Rp. 750.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -146,7 +143,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td></td>
-                            <td className='fs-5 text-dark fw-bolder'>200.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>Rp. 200.000</td>
                           </tr>
                         </tbody>
                       </table>
@@ -180,7 +177,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td className='pt-6'></td>
                             <td className='pt-6'></td>
-                            <td className='pt-6 text-dark fw-bolder'>12.200.000</td>
+                            <td className='pt-6 text-dark fw-bolder'>Rp. 12.200.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -189,7 +186,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td></td>
-                            <td className='fs-5 text-dark fw-bolder'>1.000.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>Rp. 1.000.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -198,7 +195,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td></td>
-                            <td className='fs-5 text-dark fw-bolder'>7.912.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>Rp. 7.912.000</td>
                           </tr>
                         </tbody>
                       </table>
@@ -241,7 +238,7 @@ const TransactionReportInvoice = () => {
                 {/*end::Item*/}
                 {/*begin::Item*/}
                 <div className='m-0'>
-                  <div className='fw-semibold text-gray-600 fs-7'>Employee Print:</div>
+                  <div className='fw-semibold text-gray-600 fs-7'>Printed by:</div>
                   <div className='fw-bold text-gray-800 fs-6'>Jane</div>
                 </div>
                 {/*end::Item*/}
@@ -278,7 +275,7 @@ const TransactionReportInvoice = () => {
                   <div className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</div>
                   {/*end::Accountnumber*/}
                   {/*begin::Number*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>18.200.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 18.200.000</div>
                   {/*end::Number*/}
                 </div>
                 {/*end::Item*/}
@@ -288,7 +285,7 @@ const TransactionReportInvoice = () => {
                   <div className='fw-semibold pe-10 text-gray-600 fs-7'>Discount</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>200.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 200.000</div>
                   {/*end::Label*/}
                 </div>
                 {/*end::Item*/}
@@ -298,7 +295,7 @@ const TransactionReportInvoice = () => {
                   <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>2.002.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 2.002.000</div>
                   {/*end::Label*/}
                 </div>
                 {/*end::Item*/}
@@ -308,7 +305,7 @@ const TransactionReportInvoice = () => {
                   <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>910.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
                   {/*end::Label*/}
                 </div>
                 {/*end::Item*/}
@@ -318,7 +315,7 @@ const TransactionReportInvoice = () => {
                   <div className='fw-semibold pe-10 text-gray-600 fs-4'>Grand Total</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-3 text-gray-800'>21.112.000</div>
+                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
                   {/*end::Label*/}
                 </div>
                 {/*end::Item*/}
