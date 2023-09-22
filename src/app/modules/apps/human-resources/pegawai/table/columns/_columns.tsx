@@ -42,7 +42,7 @@ const pegawaiColumns: ReadonlyArray<Column<IPegawai>> = [
   },
   {
     Header: (props) => (
-      <PegawaiCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
+      <PegawaiCustomHeader tableProps={props} title='Actions' className='text-center min-w-100px' />
     ),
     id: 'actions',
     Cell: ({...props}) => <PegawaiActionCell id={props.data[props.row.index].id} />,
