@@ -90,18 +90,25 @@ const BookOrderPage: FC = () => {
 
   useEffect(() => {
     const orders = ORDER.map((order) => {
-      const startTime = moment(order.booking_date)
+      const startTime = moment(order.booking_date, 'yyyy-MM-DD HH:mm:ss')
       const totalDuration = order.treatment.reduce(
         (partialSum, a) => partialSum + (a.duration || 0),
         0
       )
-      const endTime = startTime.add(totalDuration, 'minutes')
+      const endTime = moment(order.booking_date, 'yyyy-MM-DD HH:mm:ss')
+      endTime.add(totalDuration, 'minutes')
       return {
         start: startTime.toDate(),
         end: endTime.toDate(),
         isDraggable: false,
         isResizable: false,
         resourceId: order.id,
+        data: {
+          appoinment: {
+            treatments: order.treatment?.map((x) => x.name),
+            room: order.room_type === 'cabin' ? 'Cabin' : 'In Room',
+          },
+        },
       } as EventItem
     })
     setEvents(orders)
@@ -202,7 +209,7 @@ const BookOrderPage: FC = () => {
                           <h4 className='text-gray-800 fw-bold text-hover-primary mb-1'>
                             {startTime} - {endTime}
                           </h4>
-                          <span>{x.room_type === 'cabin' ? 'In Room' : 'Not In Room'}</span>
+                          <span>{x.room_type === 'cabin' ? 'Cabin' : 'In Room'}</span>
                         </div>
                         <button
                           className='btn btn-secondary btn-sm'
@@ -348,13 +355,12 @@ const BookOrderPage: FC = () => {
                     },
                     day: {
                       event: (props: any) => {
+                        console.log(props)
                         return (
                           <div>
                             <p>
                               <b>{props.event?.data?.appoinment?.status}</b>
-                              <span className='ms-3'>
-                                Room {props.event?.data?.appoinment?.room}
-                              </span>
+                              <span className='ms-3'>{props.event?.data?.appoinment?.room}</span>
                             </p>
                             <ul>
                               {props.event?.data?.appoinment?.treatments?.map((tr) => (
