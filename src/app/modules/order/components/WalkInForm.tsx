@@ -18,7 +18,7 @@ const WalkInForm: FC = () => {
   return (
     <>
       <div className='row'>
-        <div className='col-6'>
+        <div className='col-12 col-md-6'>
           <div className='mb-5'>
             <label htmlFor='name' className='required form-label'>
               Nama
@@ -31,7 +31,7 @@ const WalkInForm: FC = () => {
             />
           </div>
         </div>
-        <div className='col-6'>
+        <div className='col-12 col-md-6'>
           <div className='mb-5'>
             <label htmlFor='phone' className='required form-label'>
               No. HP
@@ -42,19 +42,6 @@ const WalkInForm: FC = () => {
               id='phone'
               className='form-control form-control-solid'
               placeholder='628000xxxxxx'
-            />
-          </div>
-        </div>
-        <div className='col-12'>
-          <div className='mb-5'>
-            <label htmlFor='room_number' className='required form-label'>
-              Nomor Kamar Hotel
-            </label>
-            <input
-              type='text'
-              id='room_number'
-              className='form-control form-control-solid'
-              placeholder='701'
             />
           </div>
         </div>
@@ -76,7 +63,7 @@ const WalkInForm: FC = () => {
             </select>
           </div>
         </div>
-        <div className='col-6'>
+        <div className='col-12 col-md-6'>
           <div className='mb-5'>
             <label htmlFor='book_date' className='required form-label'>
               Tanggal Booking
@@ -105,7 +92,7 @@ const WalkInForm: FC = () => {
             </DateRangePicker>
           </div>
         </div>
-        <div className='col-6'>
+        <div className='col-12 col-md-6'>
           <div className='mb-5'>
             <label htmlFor='book_date' className='required form-label'>
               Jam Booking

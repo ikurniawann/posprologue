@@ -10,8 +10,8 @@ import {Formik, FormikValues} from 'formik'
 import {BookingSuccessModal} from './BookingSuccessModal'
 
 const guestFormSchemes = Yup.object().shape({
-  name: Yup.string().required('Nama tidak boleh kosong'),
-  phone_number: Yup.string().required('No HP tidak boleh kosong'),
+  name: Yup.string().nullable(),
+  phone_number: Yup.string().nullable(),
   room_number: Yup.string().required('Nomor kamar tidak boleh kosong'),
   room_type: Yup.string().required('Jenis kamar tidak boleh kosong'),
   booking_date: Yup.string().required('Tanggal booking tidak boleh kosong'),

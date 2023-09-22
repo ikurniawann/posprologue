@@ -1,5 +1,5 @@
 import moment, {Moment} from 'moment'
-import {FC, useState} from 'react'
+import {FC, useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {FormattedNumber, IntlProvider} from 'react-intl'
@@ -26,14 +26,28 @@ type AssignTherapistModel = {
 
 const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
   const [form, setForm] = useState<AssignTherapistModel>({
-    booking_date: moment(order?.booking_date) || moment(),
-    booking_time: moment(order?.booking_date).format('HH:mm') || '',
+    booking_date: moment(),
+    booking_time: '',
     treatment: order?.treatment || [],
     therapist: order?.therapist || '',
     cabin: order?.room_type || '',
     note: order?.note,
   })
   const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
+
+  useEffect(() => {
+    if (order) {
+      setForm({
+        ...form,
+        booking_date: moment(order.booking_date),
+        booking_time: moment(order.booking_date).format('HH:mm'),
+        treatment: order?.treatment || [],
+        therapist: order?.therapist || '',
+        cabin: order?.room_type || '',
+        note: order?.note,
+      })
+    }
+  }, [order])
 
   const getTherapist = () => {
     const therapist = AVAILABLE_THERAPIST.find((x) => x.name === form.therapist)
@@ -110,7 +124,7 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
                         Jam Booking
                       </label>
 
-                      <h2>In Room / 072</h2>
+                      <h2>{form.cabin === 'cabin' ? 'Cabin' : 'In Room'} / 072</h2>
                     </div>
                   </div>
                   <div className='col-12'>
