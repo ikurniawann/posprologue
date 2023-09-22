@@ -70,13 +70,14 @@ const WalkInForm: FC = () => {
                     No. HP
                   </label>
                   <input
-                    type='phone'
-                    inputMode='tel'
+                    type='text'
                     id='phone'
                     className='form-control form-control-solid'
                     placeholder='628000xxxxxx'
                     value={values.phone_number}
-                    onChange={handleChange}
+                    onChange={(e) => {
+                      setFieldValue('phone_number', e.target.value)
+                    }}
                   />
                 </div>
               </div>

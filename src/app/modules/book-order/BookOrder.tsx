@@ -29,6 +29,7 @@ export const EVENTS: EventItem[] = [
         room: '702',
       },
     },
+    color: 'blue',
     isDraggable: true,
     resourceId: 1,
   },
@@ -43,6 +44,7 @@ export const EVENTS: EventItem[] = [
         room: '703',
       },
     },
+    color: 'red',
     isDraggable: true,
     isResizable: true,
     resourceId: 2,
@@ -103,6 +105,7 @@ const BookOrderPage: FC = () => {
         isDraggable: false,
         isResizable: false,
         resourceId: order.id,
+        color: order.color,
         data: {
           appoinment: {
             treatments: order.treatment?.map((x) => x.name),
@@ -243,6 +246,14 @@ const BookOrderPage: FC = () => {
                   onSelectEvent={(item) => {
                     const order = ORDER.find((x) => x.id === item.resourceId)
                     setSelectedOrder(order)
+                  }}
+                  eventPropGetter={(event) => {
+                    return {
+                      style: {
+                        color: '#252f4a',
+                        backgroundColor: event.color,
+                      },
+                    }
                   }}
                   components={{
                     toolbar: (props: any) => {
