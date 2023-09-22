@@ -1,21 +1,23 @@
 import { FC, useState } from 'react'
 import { IntlProvider, FormattedNumber } from 'react-intl'
-import { CartPriceFormModal } from '../../components/modal/CartPriceFormModal'
+import { useCartContext } from '../../core/CartProvider'
+import { Cart } from '../../core/_models'
 
 type Props = {
+  cart: Cart,
   cart_price?: number,
   cart_price_discount?: number,
 }
 
-const CartPriceCell: FC<Props> = ({ cart_price, cart_price_discount }) => {
-  const [showModal, setShowModal] = useState<boolean>(false)
+const CartPriceCell: FC<Props> = ({ cart, cart_price, cart_price_discount }) => {
+  const { set_cart } = useCartContext()
   return <>
     <span
-      className='fw-bold text-primary fs-3 cursor-pointer text-hover-primary justify-center'
+      className='fw-bold fs-3 cursor-pointer text-hover-primary justify-center'
       data-kt-pos-element='item-total'
-      onClick={() => setShowModal(true)}
+      onClick={() => set_cart(cart)}
     >
-      <div>
+      <div className='text-primary'>
         <IntlProvider locale='id'>
           <FormattedNumber
             value={
@@ -24,7 +26,7 @@ const CartPriceCell: FC<Props> = ({ cart_price, cart_price_discount }) => {
           />
         </IntlProvider>
       </div>
-      {cart_price_discount! > 0 && <div style={{ textDecoration: 'line-through' }}>
+      {cart_price_discount! > 0 && <div className='fs-6' style={{ textDecoration: 'line-through' }}>
         <IntlProvider locale='id'>
           <FormattedNumber
             value={
@@ -34,10 +36,6 @@ const CartPriceCell: FC<Props> = ({ cart_price, cart_price_discount }) => {
         </IntlProvider>
       </div>}
     </span>
-    <CartPriceFormModal
-      show={showModal}
-      closeModal={() => setShowModal(false)}
-    />
   </>
 }
 

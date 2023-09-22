@@ -1,7 +1,5 @@
 import { FC } from 'react'
 import { Modal } from 'react-bootstrap'
-import CartQtyForm from '../calculate/CartQtyForm'
-import CartPriceForm from '../calculate/CartPriceForm'
 import CartNoteForm from '../calculate/CartNoteForm'
 
 type Props = {

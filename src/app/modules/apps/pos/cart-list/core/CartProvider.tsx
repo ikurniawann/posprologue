@@ -4,6 +4,8 @@ import { CalculateCart, Cart, initialCalculateCart } from './_models';
 type CartContextType = {
     method_cart_data: (cart: Cart) => void;
     remove_data: (cart?: Cart) => void;
+    cart?: Cart;
+    set_cart: (cart: Cart) => void;
     cart_data: Cart[];
     calculate: CalculateCart;
 };
@@ -24,6 +26,7 @@ type CartProviderProps = {
 
 export function CartProvider({ children }: CartProviderProps) {
     const [cart_data, setCartData] = useState<Cart[]>([]);
+    const [cart, setCartEdit] = useState<Cart>();
     const [calculate, setCalculate] = useState<CalculateCart>(initialCalculateCart);
 
     const method_cart_data = (cart: Cart) => {
@@ -68,10 +71,14 @@ export function CartProvider({ children }: CartProviderProps) {
         })
     }
 
+    const set_cart = (cart: Cart) => {
+        setCartEdit(cart);
+    }
+
 
 
     return (
-        <CartContext.Provider value={{ cart_data, method_cart_data, calculate, remove_data }}>
+        <CartContext.Provider value={{ cart_data, method_cart_data, cart, set_cart, calculate, remove_data }}>
             {children}
         </CartContext.Provider>
     );
