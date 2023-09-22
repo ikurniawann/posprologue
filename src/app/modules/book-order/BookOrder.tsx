@@ -106,6 +106,7 @@ const BookOrderPage: FC = () => {
         data: {
           appoinment: {
             treatments: order.treatment?.map((x) => x.name),
+            room: order.room_type === 'cabin' ? 'Cabin' : 'In Room',
           },
         },
       } as EventItem
@@ -208,7 +209,7 @@ const BookOrderPage: FC = () => {
                           <h4 className='text-gray-800 fw-bold text-hover-primary mb-1'>
                             {startTime} - {endTime}
                           </h4>
-                          <span>{x.room_type === 'cabin' ? 'In Room' : 'Not In Room'}</span>
+                          <span>{x.room_type === 'cabin' ? 'Cabin' : 'In Room'}</span>
                         </div>
                         <button
                           className='btn btn-secondary btn-sm'
@@ -359,9 +360,7 @@ const BookOrderPage: FC = () => {
                           <div>
                             <p>
                               <b>{props.event?.data?.appoinment?.status}</b>
-                              <span className='ms-3'>
-                                Room {props.event?.data?.appoinment?.room}
-                              </span>
+                              <span className='ms-3'>{props.event?.data?.appoinment?.room}</span>
                             </p>
                             <ul>
                               {props.event?.data?.appoinment?.treatments?.map((tr) => (

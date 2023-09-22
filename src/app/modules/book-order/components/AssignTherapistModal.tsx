@@ -28,10 +28,10 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
   const [form, setForm] = useState<AssignTherapistModel>({
     booking_date: moment(),
     booking_time: '',
-    treatment: order?.treatment || [],
-    therapist: order?.therapist || '',
-    cabin: order?.room_type || '',
-    note: order?.note,
+    treatment: [],
+    therapist: '',
+    cabin: '',
+    note: '',
   })
   const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
 
@@ -42,7 +42,7 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
         booking_date: moment(order.booking_date),
         booking_time: moment(order.booking_date).format('HH:mm'),
         treatment: order?.treatment || [],
-        therapist: order?.therapist || '',
+        therapist: order?.therapist === 'cabin' ? 'cabin' : 'in room',
         cabin: order?.room_type || '',
         note: order?.note,
       })
