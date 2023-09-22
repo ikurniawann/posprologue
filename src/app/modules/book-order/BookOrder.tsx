@@ -12,13 +12,15 @@ import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {AssignTherapistModal} from './components/AssignTherapistModal'
 import {BookingFormModal} from './components/BookingFormModal'
 import {ModalProvider} from '../order/core/_ModalProvider'
+import {OutletListModal} from './components/OutletListModal'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
+const momentToday = moment().format('yyyy-MM-DD')
 export const EVENTS: EventItem[] = [
   {
-    start: moment('2023-09-21T09:00:00').toDate(),
-    end: moment('2023-09-21T10:00:00').toDate(),
+    start: moment(`${momentToday}T09:00:00`).toDate(),
+    end: moment(`${momentToday}T10:00:00`).toDate(),
     data: {
       appoinment: {
         id: 1,
@@ -31,8 +33,8 @@ export const EVENTS: EventItem[] = [
     resourceId: 1,
   },
   {
-    start: moment('2023-09-21T10:30:00').toDate(),
-    end: moment('2023-09-21T11:00:00').toDate(),
+    start: moment(`${momentToday}T10:30:00`).toDate(),
+    end: moment(`${momentToday}T11:00:00`).toDate(),
     data: {
       appoinment: {
         id: 2,
@@ -53,6 +55,8 @@ const BookOrderPage: FC = () => {
   const [showNewReservation, setShowNewReservation] = useState<boolean>(false)
   const [showAssignTherapist, setShowAssignTherapist] = useState<boolean>(false)
   const [selectedOrder, setSelectedOrder] = useState<Order | undefined>(undefined)
+  const [showSelectOutlet, setShowSelectOutlet] = useState(false)
+  const [selectedOutlet, setSelectedOutlet] = useState<string>('Hotel Vio Simatupang Jakarta')
 
   const {config, updateConfig} = useLayout()
 
@@ -134,8 +138,11 @@ const BookOrderPage: FC = () => {
             </button>
           </div>
           <div className='col-9'>
-            <div className='d-flex flex-row justify-content-end align-items-center gap-2'>
-              <h3>Hotel Vio Simatupang Jakarta</h3>
+            <div
+              className='d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
+              onClick={() => setShowSelectOutlet(true)}
+            >
+              <h3>{selectedOutlet}</h3>
               <i className='fa fa-location-dot fs-3 mb-1'></i>
             </div>
           </div>
@@ -372,6 +379,14 @@ const BookOrderPage: FC = () => {
         <BookingFormModal
           show={showNewReservation}
           closeModal={() => setShowNewReservation(false)}
+        />
+        <OutletListModal
+          show={showSelectOutlet}
+          closeModal={() => setShowSelectOutlet(false)}
+          onSelect={(data) => {
+            setShowSelectOutlet(false)
+            setSelectedOutlet(data?.name)
+          }}
         />
       </>
     </ModalProvider>

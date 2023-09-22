@@ -41,13 +41,19 @@ const MonthlyTransaction: React.FC<Props> = ({className}) => {
       {/* begin::Header */}
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3 mb-1'>Sales (Amount)</span>
+          <span className='card-label fw-bold fs-3 mb-1'>Sales</span>
         </h3>
       </div>
       {/* end::Header */}
 
       {/* begin::Body */}
       <div className='card-body'>
+        <div className='d-flex align-items-center mb-5'>
+          <span className='fs-4 fw-semibold text-gray-400 me-1 align-self-start'>Rp</span>
+
+          <span className='fs-2hx fw-bold text-dark me-2 lh-1 ls-n2'>1.526.050</span>
+        </div>
+
         {/* begin::Chart */}
         <div ref={chartRef} id='kt_charts_widget_3_chart' style={{height: '350px'}}></div>
         {/* end::Chart */}

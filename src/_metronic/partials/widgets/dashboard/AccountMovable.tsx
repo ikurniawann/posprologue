@@ -40,7 +40,7 @@ const AccountMovable = () => {
         {/*begin::Beader*/}
         <div className='card-header border-0 py-5'>
           <h3 className='card-title align-items-start flex-column'>
-            <span className='card-label fw-bold fs-3 mb-1'>Account Movable</span>
+            <span className='card-label fw-bold fs-3 mb-1'>Account Receivables</span>
           </h3>
         </div>
         {/*end::Header*/}
@@ -65,7 +65,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Petty Cash Padang
+                    Hotel Padang
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp500.000</span>
@@ -91,7 +91,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Petty Cash Pekanbaru
+                    Hotel Pekanbaru
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp1.500.000</span>
@@ -117,7 +117,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Petty Cash Stockis Bogor
+                    Hotel Stockis Bogor
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp500.000</span>
@@ -143,7 +143,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Petty Cash Padang
+                    Hotel Padang
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp500.000</span>
@@ -169,7 +169,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Petty Cash Pekanbaru
+                    Hotel Pekanbaru
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp500.000</span>

@@ -91,7 +91,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData}) => {
                         <span>{x.duration} menit</span>
                       </span>
                     </div>
-                    {selectedTreatment.includes(x) && (
+                    {selectedTreatment.find((v) => v.id == x.id) && (
                       <i className='bi bi-check-circle-fill text-success fs-1' />
                     )}
                   </div>
