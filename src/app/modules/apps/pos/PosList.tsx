@@ -61,16 +61,16 @@ const PosList = () => {
           <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
             <div className='card-header'>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>Lorem Ipsum</h1>
                 <span className='text-muted text-hover-primary'>Nama Outlet</span>
+                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>Outlet 1</h1>                
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>19-09-2023</h1>
-                <span className='text-muted text-hover-primary'>Tanggal</span>
-              </div>
-              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>Jhon Doe</h1>
                 <span className='text-muted text-hover-primary'>Nama User</span>
+                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>Jhon Doe</h1>
+              </div>
+              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
+                <span className='text-muted text-hover-primary'>Tanggal</span>
+                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>19-09-2023</h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <select
@@ -83,9 +83,9 @@ const PosList = () => {
                 // onChange={(e) => setLastLogin(e.target.value)}
                 // value={lastLogin}
                 >
-                  <option value='Yesterday'>Type 1</option>
-                  <option value='20 mins ago'>Type 2</option>
-                  <option value='5 hours ago'>Type 3</option>
+                  <option value='Yesterday'>POS</option>
+                  <option value='20 mins ago'>Gojek</option>
+                  <option value='5 hours ago'>Grab</option>
                 </select>
               </div>
             </div>
@@ -130,7 +130,7 @@ const PosList = () => {
                 <div
                   className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-12'
                 >
-                  <button className='btn btn-success fs-3 w-50 py-4'>Order</button>
+                  <button className='btn btn-warning fs-2 w-50 py-4'>Order</button>
                   <button className='btn btn-primary fs-2 w-50 py-4' onClick={() => setShowPaymentModal(true)}>Payment</button>
                 </div>
               </div>

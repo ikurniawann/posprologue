@@ -14,13 +14,13 @@ const CustomRow: FC<Props> = ({ row, index }) => (
             href={'#' + row.id}
             style={{ height: 40 }}
         >
-            <div className='nav-icon me-2'>
+            {/* <div className='nav-icon me-2'>
                 <img
                     src={row.image}
                     className='w-30px'
                     alt=''
                 />
-            </div>
+            </div> */}
             <div className=''>
                 <span className='text-gray-800 fw-bold fs-4 d-block'>{row.title}</span>
             </div>
