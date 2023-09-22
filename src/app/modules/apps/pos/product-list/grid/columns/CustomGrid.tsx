@@ -11,8 +11,11 @@ type Props = {
 const CustomGrid: FC<Props> = ({ row, index }) => {
     const { method_cart_data } = useCartContext();
     const addCart = () => {
+
+        const randomNumber = Math.floor(Math.random() * 100) + 1;
+
         method_cart_data({
-            id: index + 1,
+            id: randomNumber,
             product_id: row.id,
             qty: 1,
             discount: row.discount ?? 0,

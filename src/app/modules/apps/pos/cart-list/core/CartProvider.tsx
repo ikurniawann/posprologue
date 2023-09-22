@@ -32,19 +32,19 @@ export function CartProvider({ children }: CartProviderProps) {
     const method_cart_data = (cart: Cart) => {
         const index = cart_data.findIndex((item) => item.product_id === cart.product_id);
         let updatedItemsCart = cart_data;
-        if (index !== -1) {
-            const qty_current = updatedItemsCart.filter((item) => {
-                return item.product_id!.includes(cart.product_id!);
-            }).reduce((accumulator, currentValue) => accumulator + currentValue.qty!, 0);
-            const updatedItems = [...cart_data];
-            cart.qty = cart.qty! + qty_current;
-            updatedItems[index] = cart;
-            updatedItemsCart = updatedItems;
-            setCartData(updatedItemsCart);
-        } else {
+        // if (index !== -1) {
+        //     const qty_current = updatedItemsCart.filter((item) => {
+        //         return item.product_id!.includes(cart.product_id!);
+        //     }).reduce((accumulator, currentValue) => accumulator + currentValue.qty!, 0);
+        //     const updatedItems = [...cart_data];
+        //     cart.qty = cart.qty! + qty_current;
+        //     updatedItems[index] = cart;
+        //     updatedItemsCart = updatedItems;
+        //     setCartData(updatedItemsCart);
+        // } else {
             updatedItemsCart = [...cart_data, cart];
             setCartData([...cart_data, cart]);
-        }
+        // }
 
         calculate_data(updatedItemsCart);
 
