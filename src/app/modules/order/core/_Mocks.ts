@@ -18,4 +18,10 @@ export const TREATMENTS: Treatment[] = [
     price: 150000,
     duration: 60,
   },
+  {
+    id: 3,
+    name: 'Body Scrub',
+    price: 350000,
+    duration: 120,
+  },
 ]

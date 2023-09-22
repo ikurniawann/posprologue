@@ -48,7 +48,7 @@ export const ORDER: Order[] = [
   {
     id: 1,
     booking_date: '2023-09-21 20:00:00',
-    treatment: [{id: 1, name: 'Body Scrub', price: 350000, duration: 120}],
+    treatment: [{id: 3, name: 'Body Scrub', price: 350000, duration: 120}],
     therapist: 'Arie Anggono',
     room_type: 'cabin',
     note: '',
@@ -57,7 +57,7 @@ export const ORDER: Order[] = [
   {
     id: 2,
     booking_date: '2023-09-21 20:00:00',
-    treatment: [{id: 1, name: 'Body Scrub', price: 350000, duration: 120}],
+    treatment: [{id: 3, name: 'Body Scrub', price: 350000, duration: 120}],
     therapist: 'Banu Rusman',
     room_type: 'non-cabin',
     note: '',
@@ -66,7 +66,7 @@ export const ORDER: Order[] = [
   {
     id: 3,
     booking_date: '2023-09-21 12:00:00',
-    treatment: [{id: 1, name: 'Body Scrub', price: 350000, duration: 120}],
+    treatment: [{id: 3, name: 'Body Scrub', price: 350000, duration: 120}],
     therapist: 'Vinza',
     room_type: 'cabin',
     note: '',
