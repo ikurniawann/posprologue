@@ -13,7 +13,7 @@ const TransactionReportInvoice = () => {
               {/*begin::Invoice 2 content*/}
               <div className='mt-n1'>
                 {/*begin::Top*/}
-                <div className='d-flex flex-stack pb-3'>
+                <div className='d-flex flex-stack pb-12'>
                   {/*begin::Logo*/}
                   <a href='#'>
                     <img
