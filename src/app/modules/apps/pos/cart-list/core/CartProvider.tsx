@@ -64,7 +64,7 @@ export function CartProvider({ children }: CartProviderProps) {
 
     const calculate_data = (updatedItemsCart: Cart[]) => {
         const total_qty = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + currentValue.qty!, 0);
-        const subtotal = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + (currentValue.product_price! * currentValue.qty!)!, 0);
+        const subtotal = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + ((currentValue.product_price! - (currentValue.discount ?? 0))* currentValue.qty!)!, 0);
         const grand_total = subtotal;
         setCalculate({
             ...calculate, subtotal, total_qty, grand_total
