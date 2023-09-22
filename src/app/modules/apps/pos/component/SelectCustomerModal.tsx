@@ -82,12 +82,9 @@ const SelectCustomerModal: FC<Props> = ({onSave, prevData}) => {
                     <div className='d-flex flex-column'>
                       <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
                         {x.name || ''}
-                        <span className='mx-3'>·</span>
-                        {x.group || ''}
-                        <span className='mx-3'>·</span>
+                      </span>
+                      <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
                         {x.phone || ''}
-                        <span className='mx-3'>·</span>
-                        {x.benefit || ''}
                       </span>
                     </div>
                     {selectedCustomer.includes(x) && (

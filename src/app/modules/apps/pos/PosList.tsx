@@ -70,7 +70,7 @@ const PosList = () => {
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Tanggal</span>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>19-09-2023</h1>
+                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>22 September 2023</h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <select
@@ -126,7 +126,6 @@ const PosList = () => {
               </div> */}
               <CalculateCart />
               <div className='m-0'>
-                <h1 className='fw-bold text-gray-800 mb-5'>Actions</h1>
                 <div
                   className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-12'
                 >
