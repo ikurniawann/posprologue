@@ -18,7 +18,7 @@ const TransactionReportInvoice = () => {
                   <a href='#'>
                     <img
                       alt='Logo'
-                      src={toAbsoluteUrl('/media/logos/wit.png')}
+                      src={toAbsoluteUrl('/media/logos/logo-alaya.png')}
                       className='w-150px'
                     />
                   </a>
@@ -219,14 +219,14 @@ const TransactionReportInvoice = () => {
                 {/*begin::Item*/}
                 <div className='mb-6'>
                   <div className='fw-semibold text-gray-600 fs-7'>Outlet Name:</div>
-                  <div className='fw-bold text-gray-800 fs-6'>WIT.ID - Bandung</div>
+                  <div className='fw-bold text-gray-800 fs-6'>Hotel VIO Simatupang Jakarta</div>
                 </div>
                 {/*end::Item*/}
                 {/*begin::Item*/}
                 <div className='mb-6'>
                   <div className='fw-semibold text-gray-600 fs-7'>Address Outlet:</div>
                   <div className='fw-bold text-gray-800 fs-6'>
-                    Jl. Sukakarya II No. 40, Kota Bandung
+                    Simatupang, Jakarta
                   </div>
                 </div>
                 {/*end::Item*/}

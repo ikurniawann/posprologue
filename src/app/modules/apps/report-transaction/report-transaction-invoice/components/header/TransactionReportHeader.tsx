@@ -37,7 +37,6 @@ const TransactionReportHeader = () => {
             <option value='Shift'>Shift</option>
             <option value='End of Day'>End of Day</option>
           </select>
-          {/* end::Input group */}
         </div>
         <div className='card-toolbar col-lg-6'>
           <div className='d-flex justify-content-end'>
