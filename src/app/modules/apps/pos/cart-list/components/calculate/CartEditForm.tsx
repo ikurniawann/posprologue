@@ -1,12 +1,11 @@
 import { FC, useState } from 'react'
 import { ModalProvider } from '../../../../../order/core/_ModalProvider'
-import clsx from 'clsx'
 import { useCartContext } from '../../core/CartProvider'
 
 const CartEditForm: FC = () => {
 
   const [discountType, setDiscountType] = useState('money')
-  const { set_cart } = useCartContext()
+  const { method_cart_data, set_cart, cart } = useCartContext()
 
   const [qty, setQty] = useState<number>(1)
 
@@ -21,9 +20,51 @@ const CartEditForm: FC = () => {
     setQty(qty - 1)
   }
 
+  const handleSave = () => {
+
+    if (cart?.id) {
+      set_cart(undefined!)
+      return
+    }
+
+    const randomNumber = Math.floor(Math.random() * 100) + 1
+
+    const cart_data = {
+      id: randomNumber,
+      product_id: cart?.product_id,
+      qty: qty,
+      discount: cart?.discount ?? 0,
+      product_price: cart?.product_price,
+      cart_product_name: cart?.cart_product_name,
+    };
+    method_cart_data(cart_data)
+    set_cart(undefined!)
+  }
+
   return (
     <ModalProvider>
       <div className='row'>
+        <div className='col-12'>
+          <div className="mb-5">
+            <label htmlFor='name' className='form-label col-12'>
+              Variant
+            </label>
+            <div className='row'>
+              <div className='col-3'>
+                <button type="button" className="btn btn-outline btn-outline btn-outline-primary">30 Minutes</button>
+              </div>
+              <div className='col-3'>
+                <button type="button" className="btn btn-outline btn-outline btn-outline-primary">40 Minutes</button>
+              </div>
+              <div className='col-3'>
+                <button type="button" className="btn btn-outline btn-outline btn-outline-primary">50 Minutes</button>
+              </div>
+              <div className='col-3'>
+                <button type="button" className="btn btn-outline btn-outline btn-outline-primary">60 Minutes</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div className='col-6'>
           <div className='mb-5'>
             <label htmlFor='name' className='form-label'>
@@ -67,73 +108,35 @@ const CartEditForm: FC = () => {
             </td>
           </div>
         </div>
-        <div className='col-6'>
-          <div className='mb-5'>
-            <label htmlFor='name' className='form-label'>
-              Open Price
-            </label>
-            <input
-              type='number'
-              id='open_price'
-              className='form-control form-control-solid'
-              placeholder='0'
-            />
-          </div>
-        </div>
         <div className='col-12'>
-          <label htmlFor='name' className='form-label'>
-            Discount Type
-          </label>
-          <div className='row mt-2'>
-            <div className='col-lg-2'>
-              <div
-                className='position-relative overflow-hidden cursor-pointer'
-                onClick={() => setDiscountType('percent')}
-              >
-                <label
-                  className={clsx(
-                    'btn btn-outline btn-outline-dashed btn-outline-default p-2 d-flex align-items-center mb-10',
-                    {
-                      'border-primary text-primary bi-primary': discountType === 'percent',
-                      bi: discountType !== 'percent',
-                    }
-                  )}
-                  htmlFor='kt_create_account_form_account_type_personal'
-                >
-                  <i className='ki-solid ki-percentage fs-3x me-5'></i>
-                </label>
-              </div>
-            </div>
-
-            <div className='col-lg-2'>
-              <div
-                className='position-relative overflow-hidden cursor-pointer'
-                onClick={() => setDiscountType('money')}
-              >
-                <label
-                  className={clsx(
-                    'btn btn-outline btn-outline-dashed btn-outline-default p-2 d-flex align-items-center mb-10',
-                    {
-                      'border-primary text-primary bi-primary': discountType === 'money',
-                      bi: discountType !== 'money',
-                    }
-                  )}
-                  htmlFor='kt_create_account_form_account_type_personal'
-                >
-                  <i className='ki-solid ki-dollar fs-3x me-5'></i>
-                </label>
-              </div>
-            </div>
-          </div>
           <div className='mb-5'>
             <label htmlFor='name' className='form-label'>
               Discount
             </label>
+            <div className='row align-items-center'>
+              <div className={`col-1 btn ${discountType === 'percent' ? 'btn-icon-primary' : 'btn-icon-gray-400'} col-1 cursor-pointer me-3`} onClick={() => setDiscountType('percent')}><i className='ki-solid ki-percentage fs-3x'></i></div>
+              <div className={`col-1 btn ${discountType === 'money' ? 'btn-icon-primary' : 'btn-icon-gray-400'} col-1 cursor-pointer me-3`} onClick={() => setDiscountType('money')}><i className='ki-solid ki-dollar fs-3x'></i></div>
+              <div className='col-9 mx-3'>
+                <input
+                  type='number'
+                  id='open_price'
+                  className='form-control form-control-solid'
+                  placeholder='0'
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className='col-12'>
+          <div className='mb-5'>
+            <label htmlFor='name' className='form-label'>
+              Note
+            </label>
             <input
-              type='number'
-              id='open_price'
+              type='text'
+              id='note'
               className='form-control form-control-solid'
-              placeholder='0'
+              placeholder='-'
             />
           </div>
         </div>
@@ -142,7 +145,7 @@ const CartEditForm: FC = () => {
             <div className='col-6'></div>
             <div className='col-6'>
               <div className='d-flex justify-content-end gap-3'>
-                <button className='btn btn-primary' onClick={() => set_cart(undefined!)}>Save</button>
+                <button className='btn btn-primary' onClick={handleSave}>Save</button>
                 <button className='btn btn-secondary' onClick={() => set_cart(undefined!)}>
                   Cancel
                 </button>
