@@ -9,19 +9,17 @@ type Props = {
 }
 
 const CustomGrid: FC<Props> = ({ row, index }) => {
-    const { method_cart_data } = useCartContext();
+    const { set_cart } = useCartContext();
     const addCart = () => {
 
-        const randomNumber = Math.floor(Math.random() * 100) + 1;
-
-        method_cart_data({
-            id: randomNumber,
+        const cart = {
             product_id: row.id,
             qty: 1,
             discount: row.discount ?? 0,
             product_price: row.price,
             cart_product_name: row.title,
-        });
+        };
+        set_cart(cart)
     }
 
     return <div className='card card-flush flex-row-fluid p-6 pb-5 mw-100 cursor-pointer' onClick={addCart}>

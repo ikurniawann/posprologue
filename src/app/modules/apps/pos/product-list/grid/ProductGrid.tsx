@@ -34,8 +34,6 @@ const ProductGrid = () => {
                     </div>
                 </div>
             </div>
-            {/* <UsersListPagination /> */}
-            {/* {isLoading && <UsersListLoading />} */}
         </KTCardBody>
     )
 }
