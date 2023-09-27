@@ -82,7 +82,7 @@ export const profileDetailsInitValues: IProfileDetails = {
   timeZone: '',
   currency: '',
   communications: {
-    email: false,
+    email: true,
     phone: false,
   },
   allowMarketing: false,
