@@ -10,7 +10,7 @@ type Props = {
   title?: string
   tableProps: PropsWithChildren<HeaderProps<IPegawai>>
 }
-const PegawaiCustomHeader: FC<Props> = ({className, title, tableProps}) => {
+const EmployeeCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
   const {state, updateState} = useQueryRequest()
 
@@ -58,5 +58,5 @@ const PegawaiCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   )
 }
 
-export { PegawaiCustomHeader }
+export { EmployeeCustomHeader }
 
