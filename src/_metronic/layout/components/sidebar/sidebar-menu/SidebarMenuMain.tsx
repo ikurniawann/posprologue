@@ -25,6 +25,12 @@ const SidebarMenuMain = () => {
         title='Human Resources'
         fontIcon='bi-app-indicator'
       />
+      <SidebarMenuItem
+        to='/apps/partner-organization/partners'
+        icon='element-11'
+        title='Partner Organization'
+        fontIcon='bi-app-indicator'
+      />
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>User Management</span>

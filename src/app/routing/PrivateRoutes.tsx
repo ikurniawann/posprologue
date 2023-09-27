@@ -8,6 +8,7 @@ import {getCSSVariableValue} from '../../_metronic/assets/ts/_utils'
 import {WithChildren} from '../../_metronic/helpers'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {DashboardForecastWrapper} from '../pages/dashboard-forecast/DashboardForecastWrapper'
+import PartnerOrganizationPage from '../modules/apps/partner-organization/PartnerOrganizationPage'
 import EmployeeListWrapper from '../modules/apps/human-resources/employee/EmployeeList'
 import AddEmployeeWrapper from '../modules/apps/human-resources/employee/add/AddEmployee'
 import EditEmployeeWrapper from '../modules/apps/human-resources/employee/edit/EditEmployee'
@@ -115,6 +116,14 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <OrderPage />
+            </SuspensedView>
+          }
+        />
+         <Route
+          path='apps/partner-organization/*'
+          element={
+            <SuspensedView>
+              <PartnerOrganizationPage />
             </SuspensedView>
           }
         />
