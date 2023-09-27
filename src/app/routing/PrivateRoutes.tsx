@@ -8,6 +8,7 @@ import {getCSSVariableValue} from '../../_metronic/assets/ts/_utils'
 import {WithChildren} from '../../_metronic/helpers'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {DashboardForecastWrapper} from '../pages/dashboard-forecast/DashboardForecastWrapper'
+import PartnerOrganizationPage from '../modules/apps/partner-organization/PartnerOrganizationPage'
 
 const PrivateRoutes = () => {
   const ProfilePage = lazy(() => import('../modules/profile/ProfilePage'))
@@ -110,6 +111,14 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <OrderPage />
+            </SuspensedView>
+          }
+        />
+         <Route
+          path='apps/partner-organization/*'
+          element={
+            <SuspensedView>
+              <PartnerOrganizationPage />
             </SuspensedView>
           }
         />
