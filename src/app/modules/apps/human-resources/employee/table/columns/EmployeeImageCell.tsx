@@ -6,7 +6,7 @@ type Props = {
   data: string
 }
 
-const PegawaiImageCell: FC<Props> = ({data}) => (
+const EmployeeImageCell: FC<Props> = ({data}) => (
   <div className='d-flex align-items-center'>
     <div className='symbol symbol-circle symbol-50px overflow-hidden me-3'>
       <a href='#'>
@@ -22,5 +22,5 @@ const PegawaiImageCell: FC<Props> = ({data}) => (
   </div>
 )
 
-export { PegawaiImageCell }
+export { EmployeeImageCell }
 

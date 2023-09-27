@@ -20,7 +20,7 @@ const SidebarMenuMain = () => {
         fontIcon='bi-app-indicator'
       />
       <SidebarMenuItem
-        to='/pegawai'
+        to='/human-resource/employee'
         icon='element-11'
         title='Human Resources'
         fontIcon='bi-app-indicator'

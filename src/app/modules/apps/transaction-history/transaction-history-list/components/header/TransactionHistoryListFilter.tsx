@@ -72,7 +72,7 @@ const TransactionHistoryListFilter = () => {
       >
         {/* begin::Header */}
         <div className='px-7 py-5'>
-          <div className='fs-5 text-dark fw-bolder'>Filter</div>
+          <div className='fs-5 text-dark fw-bolder'>Advanced Filter</div>
         </div>
         {/* end::Header */}
 

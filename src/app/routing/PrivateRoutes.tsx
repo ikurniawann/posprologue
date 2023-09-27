@@ -9,6 +9,9 @@ import {WithChildren} from '../../_metronic/helpers'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {DashboardForecastWrapper} from '../pages/dashboard-forecast/DashboardForecastWrapper'
 import PartnerOrganizationPage from '../modules/apps/partner-organization/PartnerOrganizationPage'
+import EmployeeListWrapper from '../modules/apps/human-resources/employee/EmployeeList'
+import AddEmployeeWrapper from '../modules/apps/human-resources/employee/add/AddEmployee'
+import EditEmployeeWrapper from '../modules/apps/human-resources/employee/edit/EditEmployee'
 
 const PrivateRoutes = () => {
   const ProfilePage = lazy(() => import('../modules/profile/ProfilePage'))
@@ -19,7 +22,6 @@ const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
   const PosPage = lazy(() => import('../modules/apps/pos/PosPage'))
   const BookOrderPage = lazy(() => import('../../app/modules/book-order/BookOrder'))
-  const PegawaiListPage = lazy(() => import('../modules/apps/human-resources/pegawai/PegawaiList'))
   const TransactionHistoryPage = lazy(
     () => import('../modules/apps/transaction-history/TransactionHistoryPage')
   )
@@ -39,7 +41,9 @@ const PrivateRoutes = () => {
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
         <Route path='book-order' element={<BookOrderPage />} />
-        <Route path='pegawai' element={<PegawaiListPage />} />
+        <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
+        <Route path='human-resource/employee/add' element={<AddEmployeeWrapper />} />
+        <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} />
         {/* Lazy Modules */}
         <Route
           path='crafted/pages/profile/*'
@@ -101,6 +105,7 @@ const PrivateRoutes = () => {
           path='apps/*'
           element={
             <SuspensedView>
+              {/* Transaction */}
               <TransactionReportPage />
               <TransactionHistoryPage />
             </SuspensedView>
