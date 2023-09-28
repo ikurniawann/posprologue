@@ -42,7 +42,7 @@ const employeeColumns: ReadonlyArray<Column<IPegawai>> = [
   },
   {
     Header: (props) => (
-      <EmployeeCustomHeader tableProps={props} title='Actions' className='text-center min-w-100px' />
+      <EmployeeCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
     Cell: ({...props}) => <EmployeeActionCell id={props.data[props.row.index].id} />,

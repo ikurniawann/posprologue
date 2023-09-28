@@ -12,6 +12,9 @@ import PartnerOrganizationPage from '../modules/apps/partner-organization/Partne
 import EmployeeListWrapper from '../modules/apps/human-resources/employee/EmployeeList'
 import AddEmployeeWrapper from '../modules/apps/human-resources/employee/add/AddEmployee'
 import EditEmployeeWrapper from '../modules/apps/human-resources/employee/edit/EditEmployee'
+import OutletListWrapper from '../modules/apps/outlet/outlet-list/OutletList'
+import EditOutletWrapper from '../modules/apps/outlet/outlet-edit/EditOutlet'
+import AddOutletWrapper from '../modules/apps/outlet/outlet-add/AddOutlet'
 
 const PrivateRoutes = () => {
   const ProfilePage = lazy(() => import('../modules/profile/ProfilePage'))
@@ -44,6 +47,9 @@ const PrivateRoutes = () => {
         <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
         <Route path='human-resource/employee/add' element={<AddEmployeeWrapper />} />
         <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} />
+        <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
+        <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
+        <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
         {/* Lazy Modules */}
         <Route
           path='crafted/pages/profile/*'

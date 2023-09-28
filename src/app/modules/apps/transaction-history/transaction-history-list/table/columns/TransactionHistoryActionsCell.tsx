@@ -36,9 +36,10 @@ const UserActionsCell: FC<Props> = ({id}) => {
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
         <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-          <i className='ki-duotone ki-switch fs-3'>
-            <span className='path1' />
-            <span className='path2' />
+          <i className='ki-duotone ki-eye fs-3'>
+            <span className='path1'></span>
+            <span className='path2'></span>
+            <span className='path3'></span>
           </i>
         </a>
         <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
