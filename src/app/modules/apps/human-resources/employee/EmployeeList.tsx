@@ -93,7 +93,7 @@ const EmployeeListPage: FC = () => {
                     })
                   ) : (
                     <tr>
-                      <td colSpan={12}>
+                      <td colSpan={9}>
                         <div className='d-flex text-center w-100 align-content-center justify-content-center'>
                           No matching records found
                         </div>

@@ -1,5 +1,5 @@
 import {FC, useEffect, useLayoutEffect} from 'react'
-import {KTCard, toAbsoluteUrl} from '../../../../../../_metronic/helpers'
+import {KTCard, KTSVG, toAbsoluteUrl} from '../../../../../../_metronic/helpers'
 import {PageLink, PageTitle, useLayout} from '../../../../../../_metronic/layout/core'
 import {ModalProvider} from '../../../../order/core/_ModalProvider'
 import {Link, useParams} from 'react-router-dom'
@@ -117,13 +117,14 @@ const EditEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='d-flex my-0'>
-                  <a
-                    href='/human-resource/employee'
-                    className='btn btn-sm btn-light me-2'
-                    id='kt_user_follow_button'
-                  >
-                    <i className='ki-duotone ki-check fs-3 d-none' />
-                    <span className='indicator-label'>Back</span>
+                  <a href='/human-resource/employee' className='btn btn-active-icon-primary btn-active-text-primary'>
+                    <span className='svg-icon svg-icon-1'>
+                    <KTSVG
+                        path='/media/icons/duotune/arrows/arr002.svg'
+                        className='svg-icon-muted svg-icon-1hx me-3'
+                      />
+                    </span>
+                    Back
                   </a>
                 </div>
               </div>
