@@ -6,11 +6,11 @@ import { PageTitle } from '../../../../../_metronic/layout/core'
 import { ModalProvider } from '../../../order/core/_ModalProvider'
 import { OutletListFilter } from './components/header/OutletListFilter'
 import { OutletSearchComponent } from './components/header/OutletSearchComponent'
-import { OutletListPagination } from './components/pagination/OutletListPagination'
 import { IOutlet, IOutletDummyState } from './core/_models'
 import { CustomHeaderColumn } from './table/columns/CustomHeaderColumn'
 import { CustomRow } from './table/columns/CustomRow'
 import { outletColumns } from './table/columns/_columns'
+import { OutletListPagination } from './components/pagination/OutletListPagination'
 
 const OutletListPage: FC = () => {
   const columns = useMemo(() => outletColumns, [])
