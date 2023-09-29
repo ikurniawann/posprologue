@@ -34,49 +34,30 @@ const UserActionsCell: FC<Props> = ({id}) => {
 
   return (
     <>
-      <a
-        href='#'
-        className='btn btn-light btn-active-light-primary btn-sm'
-        data-kt-menu-trigger='click'
-        data-kt-menu-placement='bottom-end'
-      >
-        Actions
-        <KTIcon iconName='down' className='fs-5 m-0' />
-      </a>
-      {/* begin::Menu */}
-      <div
-        className='menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-bold fs-7 w-125px py-4'
-        data-kt-menu='true'
-      >
-        {/* begin::Menu item */}
-        <div className='menu-item px-3'>
-          <a className='menu-link px-3'>
-            View
-          </a>
-        </div>
-        {/* end::Menu item */}
-
-        {/* begin::Menu item */}
-        <div className='menu-item px-3'>
-          <a className='menu-link px-3' onClick={() => {}}>
-            Edit
-          </a>
-        </div>
-        {/* end::Menu item */}
-
-        {/* begin::Menu item */}
-        <div className='menu-item px-3'>
-          <a
-            className='menu-link px-3'
-            data-kt-users-table-filter='delete_row'
-            onClick={async () => {}}
-          >
-            Cancel
-          </a>
-        </div>
-        {/* end::Menu item */}
+      <div className='d-flex justify-content-end flex-shrink-0'>
+        <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+          <i className='ki-duotone ki-eye fs-3'>
+            <span className='path1'></span>
+            <span className='path2'></span>
+            <span className='path3'></span>
+          </i>
+        </a>
+        <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+          <i className='ki-duotone ki-pencil fs-3'>
+            <span className='path1' />
+            <span className='path2' />
+          </i>
+        </a>
+        <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
+          <i className='ki-duotone ki-trash fs-3'>
+            <span className='path1' />
+            <span className='path2' />
+            <span className='path3' />
+            <span className='path4' />
+            <span className='path5' />
+          </i>
+        </a>
       </div>
-      {/* end::Menu */}
     </>
   )
 }

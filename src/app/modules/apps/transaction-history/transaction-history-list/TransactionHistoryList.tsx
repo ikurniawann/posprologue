@@ -1,15 +1,14 @@
-import {useLayoutEffect} from 'react'
-import {KTCard} from '../../../../../_metronic/helpers'
-import {useLayout} from '../../../../../_metronic/layout/core'
-import {TransactionHistoryListHeader} from './components/header/TransactionHistoryListHeader'
-import {ListViewProvider, useListView} from './core/ListViewProvider'
-import {QueryRequestProvider} from './core/QueryRequestProvider'
-import {QueryResponseProvider} from './core/QueryResponseProvider'
-import {TransactionHistoryTable} from './table/TransactionHistoryTable'
-import {TransactionHistoryEditModal} from './transaction-history-edit-modal/TransactionHistoryEditModal'
+import { KTCard } from '../../../../../_metronic/helpers'
+import { TransactionHistoryListHeader } from './components/header/TransactionHistoryListHeader'
+import { ListViewProvider, useListView } from './core/ListViewProvider'
+import { QueryRequestProvider } from './core/QueryRequestProvider'
+import { QueryResponseProvider } from './core/QueryResponseProvider'
+import { TransactionHistoryTable } from './table/TransactionHistoryTable'
+import { TransactionHistoryEditModal } from './transaction-history-edit-modal/TransactionHistoryEditModal'
 
 const TransactionHistoryList = () => {
   const {itemIdForUpdate} = useListView()
+
   return (
     <>
       <KTCard>
@@ -31,4 +30,5 @@ const TransactionHistoryListWrapper = () => (
   </QueryRequestProvider>
 )
 
-export {TransactionHistoryListWrapper}
+export { TransactionHistoryListWrapper }
+

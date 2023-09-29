@@ -1,12 +1,12 @@
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
-import {initialQueryState, KTIcon} from '../../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../core/QueryResponseProvider'
 import clsx from 'clsx'
 import moment from 'moment'
+import { useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {useLayout} from '../../../../../../../_metronic/layout/core'
+import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
+import { KTIcon, initialQueryState } from '../../../../../../../_metronic/helpers'
+import { useLayout } from '../../../../../../../_metronic/layout/core'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../core/QueryResponseProvider'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -25,9 +25,9 @@ const TransactionHistoryListFilter = () => {
     start: moment().subtract(29, 'days'),
     end: moment(),
   })
-  const daterangepickerButtonClass = config.toolbar?.fixed?.desktop
-    ? 'btn-light'
-    : 'bg-body btn-color-gray-700 btn-active-color-primary'
+  // const daterangepickerButtonClass = config.app?.toolbar?.fixed?.desktop
+  //   ? 'btn-light'
+  //   : 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
     setState({start, end})
@@ -72,7 +72,7 @@ const TransactionHistoryListFilter = () => {
       >
         {/* begin::Header */}
         <div className='px-7 py-5'>
-          <div className='fs-5 text-dark fw-bolder'>Filter</div>
+          <div className='fs-5 text-dark fw-bolder'>Advanced Filter</div>
         </div>
         {/* end::Header */}
 
@@ -112,41 +112,40 @@ const TransactionHistoryListFilter = () => {
           <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Order Date:</label>
             <DateRangePicker
-              initialSettings={{
-                startDate: state.start.toDate(),
-                endDate: state.end.toDate(),
-                ranges: {
-                  Today: [moment().toDate(), moment().toDate()],
-                  Yesterday: [
-                    moment().subtract(1, 'days').toDate(),
-                    moment().subtract(1, 'days').toDate(),
-                  ],
-                  'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
-                  'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
-                  'This Month': [
-                    moment().startOf('month').toDate(),
-                    moment().endOf('month').toDate(),
-                  ],
-                  'Last Month': [
-                    moment().subtract(1, 'month').startOf('month').toDate(),
-                    moment().subtract(1, 'month').endOf('month').toDate(),
-                  ],
-                },
-              }}
-              onCallback={handleCallback}
-            >
-              <div
-                data-kt-daterangepicker='true'
-                data-kt-daterangepicker-opens='left'
-                className={clsx(
-                  'btn btn-sm fw-bold  d-flex align-items-center px-4',
-                  daterangepickerButtonClass
-                )}
+                initialSettings={{
+                  startDate: state.start.toDate(),
+                  endDate: state.end.toDate(),
+                  ranges: {
+                    Today: [moment().toDate(), moment().toDate()],
+                    Yesterday: [
+                      moment().subtract(1, 'days').toDate(),
+                      moment().subtract(1, 'days').toDate(),
+                    ],
+                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                    'This Month': [
+                      moment().startOf('month').toDate(),
+                      moment().endOf('month').toDate(),
+                    ],
+                    'Last Month': [
+                      moment().subtract(1, 'month').startOf('month').toDate(),
+                      moment().subtract(1, 'month').endOf('month').toDate(),
+                    ],
+                  },
+                }}
+                onCallback={handleCallback}
               >
-                <div className='text-gray-600 fw-bold'>{label}</div>
-                <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
-              </div>
-            </DateRangePicker>
+                <div
+                  data-kt-daterangepicker='true'
+                  data-kt-daterangepicker-opens='left'
+                  className={clsx(
+                    'btn btn-sm fw-bold  d-flex align-items-center px-4 btn-light'
+                  )}
+                >
+                  <div className='text-gray-600 fw-bold'>{label}</div>
+                  <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
+                </div>
+              </DateRangePicker>
           </div>
           {/* end::Input group */}
 
@@ -281,4 +280,5 @@ const TransactionHistoryListFilter = () => {
   )
 }
 
-export {TransactionHistoryListFilter}
+export { TransactionHistoryListFilter }
+
