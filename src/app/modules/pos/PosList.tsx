@@ -1,7 +1,7 @@
-import {useLayoutEffect, useState} from 'react'
+import {useEffect, useState} from 'react'
 import React from 'react'
 import {KTIcon, toAbsoluteUrl} from '../../../_metronic/helpers'
-import {useLayout} from '../../../_metronic/layout/core'
+import {getLayout, ILayout, useLayout} from '../../../_metronic/layout/core'
 import {ProductListWrapper} from './product-list/ProductList'
 import {CartListWrapper} from './cart-list/CartList'
 import {CartProvider, useCartContext} from './cart-list/core/CartProvider'
@@ -18,11 +18,53 @@ import {PaymentModal} from './payment/component/PaymentModal'
 
 const PosList = () => {
   const {cart} = useCartContext()
+  const {setLayout} = useLayout()
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false)
   const {showModal, closeModal} = useSelectTreatmentModal()
   const [customers, setCustomers] = useState<Treatment[]>([])
+
+  const [config, setConfig] = useState<ILayout>(getLayout())
+
+  const updateData = (fieldsToUpdate: Partial<ILayout>) => {
+    const updatedData = {...config, ...fieldsToUpdate}
+    setConfig(updatedData)
+  }
+
+  useEffect(() => {
+    setLayout(config)
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [config])
+
+  useEffect(() => {
+    const toggleAside = document.getElementById('kt_aside_toggle')
+    // if (toggleAside) {
+    //   toggleAside.click()
+    // }
+
+    // change header
+    updateData({
+      header: {
+        ...config.header,
+        posPage: true,
+      },
+      aside: {
+        ...config.aside,
+        minimized: true,
+      },
+    })
+
+    return () => {
+      if (toggleAside) {
+        toggleAside.click()
+      }
+      setLayout({...config, header: {...config.header, posPage: false}})
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <>
