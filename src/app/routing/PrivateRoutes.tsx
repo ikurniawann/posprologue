@@ -28,6 +28,15 @@ const PrivateRoutes = () => {
   )
   const BookOrderPage = lazy(() => import('../modules/apps/book-order/BookOrder'))
 
+  const KpiDashboard = lazy(() => import('../../app/modules/kpi-home/KpiDashboard'))
+
+  const KpiDetailTherapist = lazy(() => import('../modules/kpi-home/KpiDetailTherapist'))
+
+  const KpiDetailManager = lazy(() => import('../modules/kpi-home/KpiDetailManager'))
+
+  const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
+
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -95,6 +104,38 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <UsersPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/KPI/home'
+          element={
+            <SuspensedView>
+              <KpiDashboard />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/KPI/therapist'
+          element={
+            <SuspensedView>
+              <KpiDetailTherapist />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/KPI/manager'
+          element={
+            <SuspensedView>
+              <KpiDetailManager />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/KPI/manager/detail'
+          element={
+            <SuspensedView>
+              <KpiEmployeeDetail />
             </SuspensedView>
           }
         />
