@@ -1,10 +1,12 @@
-import React, {useState} from 'react'
+import React, {FC, useEffect, useState} from 'react'
 import * as Yup from 'yup'
 import {useFormik} from 'formik'
 import {
   IProfileDetails,
   profileDetailsInitValues as initialValues,
 } from '../../../../accounts/components/settings/SettingsModel'
+import { useNavigate } from 'react-router-dom';
+
 
 const profileDetailsSchema = Yup.object().shape({
   fName: Yup.string().required('First name is required'),
@@ -18,12 +20,18 @@ const profileDetailsSchema = Yup.object().shape({
   currency: Yup.string().required('Currency is required'),
 })
 
-const PersoninChargeTab: React.FC = () => {
+type Props = {
+  id?: string,
+  isView?: boolean,
+}
+
+const PersoninChargeTab: FC<Props> = ({ id, isView }) => {
   const [data, setData] = useState<IProfileDetails>(initialValues)
   const updateData = (fieldsToUpdate: Partial<IProfileDetails>): void => {
     const updatedData = Object.assign(data, fieldsToUpdate)
     setData(updatedData)
   }
+  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false)
   const formik = useFormik<IProfileDetails>({
@@ -41,6 +49,32 @@ const PersoninChargeTab: React.FC = () => {
       }, 1000)
     },
   })
+
+  useEffect(
+    () => {
+      // Update debounced value after delay
+      if (!id) {
+        formik.setValues({
+          avatar: '',
+          fName: '',
+          lName: '',
+          company: '',
+          contactPhone: '',
+          companySite: '',
+          country: '',
+          language: '',
+          timeZone: '',
+          currency: '',
+          communications: {
+            email: true,
+            phone: false,
+          },
+          allowMarketing: false,
+        })
+      }
+    },
+    [] // Only re-call effect if value or delay changes
+  )
 
   return (
     <div className='card mb-5 mb-xl-10'>
@@ -69,6 +103,7 @@ const PersoninChargeTab: React.FC = () => {
                       name='communication[]'
                       type='radio'
                       defaultChecked={data.communications?.email}
+                      disabled={isView ?? false}
                       onChange={() => {
                         updateData({
                           communications: {
@@ -87,6 +122,7 @@ const PersoninChargeTab: React.FC = () => {
                       name='communication[]'
                       type='radio'
                       defaultChecked={data.communications?.phone}
+                      disabled={isView ?? false}
                       onChange={() => {
                         updateData({
                           communications: {
@@ -112,6 +148,7 @@ const PersoninChargeTab: React.FC = () => {
                       type='text'
                       className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                       placeholder='First name'
+                      disabled={isView ?? false}
                       {...formik.getFieldProps('fName')}
                     />
                     {formik.touched.fName && formik.errors.fName && (
@@ -132,6 +169,7 @@ const PersoninChargeTab: React.FC = () => {
                   type='text'
                   className='form-control form-control-lg form-control-solid'
                   placeholder='Company name'
+                  disabled={isView ?? false}
                   {...formik.getFieldProps('company')}
                 />
                 {formik.touched.company && formik.errors.company && (
@@ -143,9 +181,9 @@ const PersoninChargeTab: React.FC = () => {
             </div>
           </div>
 
-          <div className='card-footer d-flex justify-content-end py-6 px-9'>
+          {!isView &&  <div className='card-footer d-flex justify-content-end py-6 px-9'>
             {/*begin::Button*/}
-            <a href='#' id='kt_ecommerce_add_product_cancel' className='btn btn-light me-5'>
+            <a href='#' id='kt_ecommerce_add_product_cancel' className='btn btn-light me-5' onClick={() => navigate(-1)}>
               Cancel
             </a>
             {/*end::Button*/}
@@ -158,7 +196,7 @@ const PersoninChargeTab: React.FC = () => {
                 </span>
               )}
             </button>
-          </div>
+          </div>}
         </form>
       </div>
     </div>

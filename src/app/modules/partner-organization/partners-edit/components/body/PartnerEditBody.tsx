@@ -1,7 +1,13 @@
+import { FC } from "react"
 import { PartnerGeneralInformationTab } from "../tab/GeneralInformationTab"
 import { PersoninChargeTab } from "../tab/PersoninChargeTab"
 
-const PartnerEditBody = () => {
+type Props = {
+  id?: string,
+  isView?: boolean,
+}
+
+const PartnerEditBody : FC<Props> = ({ id, isView}) => {
   return (
     <div id='kt_content_container' className='flex-lg-row-fluid mb-10 mb-xl-0'>
           {/*begin::Form*/}
@@ -21,7 +27,7 @@ const PartnerEditBody = () => {
                     data-bs-toggle='tab'
                     href='#kt_ecommerce_add_product_general'
                   >
-                    General Information
+                    General
                   </a>
                 </li>
                 {/*end:::Tab item*/}
@@ -46,7 +52,7 @@ const PartnerEditBody = () => {
                   id='kt_ecommerce_add_product_general'
                   role='tab-panel'
                 >
-                 <PartnerGeneralInformationTab/>
+                 <PartnerGeneralInformationTab id={id} isView={isView}/>
                 </div>
                 {/*end::Tab pane*/}
                 {/*begin::Tab pane*/}
@@ -55,7 +61,7 @@ const PartnerEditBody = () => {
                   id='kt_ecommerce_add_product_advanced'
                   role='tab-panel'
                 >
-                  <PersoninChargeTab/> 
+                  <PersoninChargeTab id={id} isView={isView}/> 
                 </div>
                 {/*end::Tab pane*/}
               </div>

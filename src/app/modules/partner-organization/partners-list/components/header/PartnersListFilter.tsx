@@ -40,10 +40,13 @@ const PartnersListFilter = () => {
       </button>
       {/* end::Filter Button */}
       {/* begin::SubMenu */}
-      <div className='menu menu-sub menu-sub-dropdown w-300px w-md-325px' data-kt-menu='true'>
+      <div
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-500px'
+        data-kt-menu='true'
+      >
         {/* begin::Header */}
         <div className='px-7 py-5'>
-          <div className='fs-5 text-dark fw-bolder'>Filter Options</div>
+          <div className='fs-5 text-dark fw-bolder'>Advanced Filter</div>
         </div>
         {/* end::Header */}
 
@@ -55,54 +58,60 @@ const PartnersListFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Role:</label>
-            <select
-              className='form-select form-select-solid fw-bolder'
-              data-kt-select2='true'
-              data-placeholder='Select option'
-              data-allow-clear='true'
-              data-kt-user-table-filter='role'
-              data-hide-search='true'
-              onChange={(e) => setRole(e.target.value)}
-              value={role}
-            >
-              <option value=''></option>
-              <option value='Administrator'>Administrator</option>
-              <option value='Analyst'>Analyst</option>
-              <option value='Developer'>Developer</option>
-              <option value='Support'>Support</option>
-              <option value='Trial'>Trial</option>
-            </select>
+            <label className='form-label fs-6 fw-bold'>Name:</label>
+            <input
+              type='text'
+              data-kt-user-table-filter='search'
+              className='form-control form-control-solid'
+              placeholder='Name'
+              // value={searchTerm}
+              // onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
           {/* end::Input group */}
-
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Last login:</label>
-            <select
-              className='form-select form-select-solid fw-bolder'
-              data-kt-select2='true'
-              data-placeholder='Select option'
-              data-allow-clear='true'
-              data-kt-user-table-filter='two-step'
-              data-hide-search='true'
-              onChange={(e) => setLastLogin(e.target.value)}
-              value={lastLogin}
-            >
-              <option value=''></option>
-              <option value='Yesterday'>Yesterday</option>
-              <option value='20 mins ago'>20 mins ago</option>
-              <option value='5 hours ago'>5 hours ago</option>
-              <option value='2 days ago'>2 days ago</option>
-            </select>
+            <label className='form-label fs-6 fw-bold'>Organization:</label>
+            <input
+              type='text'
+              data-kt-user-table-filter='search'
+              className='form-control form-control-solid'
+              placeholder='Organization'
+              // value={searchTerm}
+              // onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
           {/* end::Input group */}
-
+          {/* begin::Input group */}
+          <div className='mb-10'>
+            <label className='form-label fs-6 fw-bold'>Person In Charger:</label>
+            <input
+              type='text'
+              data-kt-user-table-filter='search'
+              className='form-control form-control-solid'
+              placeholder='Person In Charger'
+              // value={searchTerm}
+              // onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          {/* end::Input group */}
+          {/* begin::Input group */}
+          <div className='mb-10'>
+            <label className='form-label fs-6 fw-bold'>Position:</label>
+            <input
+              type='text'
+              data-kt-user-table-filter='search'
+              className='form-control form-control-solid'
+              placeholder='Position'
+              // value={searchTerm}
+              // onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
             <button
               type='button'
-              disabled={isLoading}
+              // disabled={isLoading}
               onClick={filterData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
@@ -111,7 +120,7 @@ const PartnersListFilter = () => {
               Reset
             </button>
             <button
-              disabled={isLoading}
+              // disabled={isLoading}
               type='button'
               onClick={resetData}
               className='btn btn-primary fw-bold px-6'
