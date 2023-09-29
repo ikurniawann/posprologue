@@ -2,6 +2,8 @@ import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {PageLink, PageTitle} from '../../../_metronic/layout/core'
 import {PartnerEditWrapper} from './partners-edit/PartnerEdit'
 import {PartnerListWrapper} from './partners-list/PartnerList'
+import { PartnerAddWrapper } from './partners-add/PartnerAdd'
+import { PartnerDetailWrapper } from './partners-detail/PartnerDetail'
 
 const usersBreadcrumbs: Array<PageLink> = [
   {
@@ -28,6 +30,24 @@ const PartnerOrganizationPage = () => {
             <>
               <PageTitle>Partner Organization list</PageTitle>
               <PartnerListWrapper />
+            </>
+          }
+        />
+        <Route
+          path='partners/partner-add'
+          element={
+            <>
+              <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Add</PageTitle>
+              <PartnerAddWrapper />
+            </>
+          }
+        />
+        <Route
+          path='partners/partner-detail'
+          element={
+            <>
+              <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Detail</PageTitle>
+              <PartnerDetailWrapper />
             </>
           }
         />
