@@ -1,4 +1,5 @@
-import { KTCardBody, toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import {table} from 'console'
+import {KTCardBody, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 
 const TransactionReportInvoice = () => {
   return (
@@ -13,34 +14,35 @@ const TransactionReportInvoice = () => {
               {/*begin::Invoice 2 content*/}
               <div className='mt-n1'>
                 {/*begin::Top*/}
-                <div className='d-flex flex-stack pb-12'>
+                <div className='d-flex flex-stack pb-3'>
                   {/*begin::Logo*/}
                   <a href='#'>
                     <img
                       alt='Logo'
-                      src={toAbsoluteUrl('/media/logos/logo-alaya.png')}
+                      src={toAbsoluteUrl('/media/logos/wit.png')}
                       className='w-150px'
                     />
                   </a>
                   {/*end::Logo*/}
                   {/*begin::Label*/}
-                  <div className='fw-bold fs-1 text-gray-800 mb-8'>
-                    Laporan Tutup Kasir Keseluruhan
-                  </div>
+                  <div className='fw-bold fs-1 text-gray-800 mb-8'>Laporan Tutup Kasir Keseluruhan</div>
                   {/*end::Label*/}
                 </div>
                 {/*end::Top*/}
+                  {/*begin::Label*/}
+                  <div className='fw-bold fs-5 text-gray-800 mb-8'>WIT.ID - Bandung</div>
+                  {/*end::Label*/}
                 {/*begin::Wrapper*/}
                 <div className='m-0'>
                   {/*begin::Row*/}
-                  <div className='row g-5 mb-12'>
+                  <div className='row g-5 mb-11'>
                     {/*end::Col*/}
                     <div className='col-sm-6'>
                       {/*end::Label*/}
-                      <div className='fw-semibold fs-7 text-gray-600 mb-1'>Report Date:</div>
+                      <div className='fw-semibold fs-7 text-gray-600 mb-1'>Date:</div>
                       {/*end::Label*/}
                       {/*end::Col*/}
-                      <div className='fw-bold fs-6 text-gray-800'>20 September 2023</div>
+                      <div className='fw-bold fs-6 text-gray-800'>20 September 2023 17:00</div>
                       {/*end::Col*/}
                     </div>
                     {/*end::Col*/}
@@ -72,7 +74,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td className='pt-6'></td>
                             <td className='pt-6'>45</td>
-                            <td className='pt-6 text-dark fw-bolder'>Rp. 12.200.000</td>
+                            <td className='pt-6 text-dark fw-bolder'>12.200.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -81,7 +83,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td>5</td>
-                            <td className='fs-5 text-dark fw-bolder'>Rp. 1.000.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>1.000.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -90,21 +92,99 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td>20</td>
-                            <td className='fs-5 text-dark fw-bolder'>Rp. 5.000.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>5.000.000</td>
                           </tr>
                         </tbody>
                       </table>
                     </div>
                     {/*end::Table*/}
+                    {/*begin::Container*/}
+                    <div className='d-flex justify-content-end'>
+                      {/*begin::Section*/}
+                      <div className='mw-300px'>
+                        {/*begin::Item*/}
+                        <div className='d-flex flex-stack mb-3'>
+                          {/*begin::Accountname*/}
+                          <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</div>
+                          {/*end::Accountname*/}
+                          {/*begin::Label*/}
+                          <div className='text-end fw-bold fs-6 text-gray-800'>70</div>
+                          {/*end::Label*/}
+                        </div>
+                        {/*end::Item*/}
+                        {/*begin::Item*/}
+                        <div className='d-flex flex-stack mb-3'>
+                          {/*begin::Accountname*/}
+                          <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Transaction</div>
+                          {/*end::Accountname*/}
+                          {/*begin::Label*/}
+                          <div className='text-end fw-bold fs-6 text-gray-800'>46</div>
+                          {/*end::Label*/}
+                        </div>
+                        {/*end::Item*/}
+                        {/*begin::Item*/}
+                        <div className='d-flex flex-stack mb-3'>
+                          {/*begin::Accountnumber*/}
+                          <div className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</div>
+                          {/*end::Accountnumber*/}
+                          {/*begin::Number*/}
+                          <div className='text-end fw-bold fs-6 text-gray-800'>18.200.000</div>
+                          {/*end::Number*/}
+                        </div>
+                        {/*end::Item*/}
+                        {/*begin::Item*/}
+                        <div className='d-flex flex-stack'>
+                          {/*begin::Code*/}
+                          <div className='fw-semibold pe-10 text-gray-600 fs-7'>Discount</div>
+                          {/*end::Code*/}
+                          {/*begin::Label*/}
+                          <div className='text-end fw-bold fs-6 text-gray-800'>200.000</div>
+                          {/*end::Label*/}
+                        </div>
+                        {/*end::Item*/}
+                        {/*begin::Item*/}
+                        <div className='d-flex flex-stack'>
+                          {/*begin::Code*/}
+                          <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
+                          {/*end::Code*/}
+                          {/*begin::Label*/}
+                          <div className='text-end fw-bold fs-6 text-gray-800'>2.002.000</div>
+                          {/*end::Label*/}
+                        </div>
+                        {/*end::Item*/}
+                        {/*begin::Item*/}
+                        <div className='d-flex flex-stack'>
+                          {/*begin::Code*/}
+                          <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
+                          {/*end::Code*/}
+                          {/*begin::Label*/}
+                          <div className='text-end fw-bold fs-6 text-gray-800'>910.000</div>
+                          {/*end::Label*/}
+                        </div>
+                        {/*end::Item*/}
+                        {/*begin::Item*/}
+                        <div className='d-flex flex-stack'>
+                          {/*begin::Code*/}
+                          <div className='fw-semibold pe-10 text-gray-600 fs-4'>Grand Total</div>
+                          {/*end::Code*/}
+                          {/*begin::Label*/}
+                          <div className='text-end fw-bold fs-3 text-gray-800'>21.112.000</div>
+                          {/*end::Label*/}
+                        </div>
+                        {/*end::Item*/}
+                      </div>
+                      {/*end::Section*/}
+                    </div>
+                    {/*end::Container*/}
                   </div>
                   {/*end::Content*/}
 
-                  {/*begin::Label*/}
-                  <div className='fw-bold fs-3 text-gray-800 mt-12'>Type</div>
+                    {/*begin::Label*/}
+                    <div className='fw-bold fs-3 text-gray-800 mt-12'>Type</div>
                   {/*end::Label*/}
 
-                  {/*begin::Content*/}
-                  <div className='flex-grow-1'>
+                    {/*begin::Content*/}
+                    <div className='flex-grow-1'>
                     {/*begin::Table*/}
                     <div className='table-responsive border-bottom mb-9'>
                       <table className='table mb-3'>
@@ -124,7 +204,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td className='pt-6'></td>
                             <td className='pt-6'></td>
-                            <td className='pt-6 text-dark fw-bolder'>Rp. 20.162.000</td>
+                            <td className='pt-6 text-dark fw-bolder'>20.162.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -134,7 +214,7 @@ const TransactionReportInvoice = () => {
 
                             <td></td>
                             <td></td>
-                            <td className='fs-5 text-dark fw-bolder'>Rp. 750.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>750.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -143,7 +223,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td></td>
-                            <td className='fs-5 text-dark fw-bolder'>Rp. 200.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>200.000</td>
                           </tr>
                         </tbody>
                       </table>
@@ -152,8 +232,9 @@ const TransactionReportInvoice = () => {
                   </div>
                   {/*end::Content*/}
 
-                  {/*begin::Label*/}
-                  <div className='fw-bold fs-3 text-gray-800 mt-12'>Method Payment</div>
+
+                    {/*begin::Label*/}
+                    <div className='fw-bold fs-3 text-gray-800 mt-12'>Method Payment</div>
                   {/*end::Label*/}
 
                   {/*begin::Content*/}
@@ -177,7 +258,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td className='pt-6'></td>
                             <td className='pt-6'></td>
-                            <td className='pt-6 text-dark fw-bolder'>Rp. 12.200.000</td>
+                            <td className='pt-6 text-dark fw-bolder'>12.200.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -186,7 +267,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td></td>
-                            <td className='fs-5 text-dark fw-bolder'>Rp. 1.000.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>1.000.000</td>
                           </tr>
                           <tr className='fw-bold text-gray-700 fs-5 text-end'>
                             <td className='d-flex align-items-center'>
@@ -195,7 +276,7 @@ const TransactionReportInvoice = () => {
                             </td>
                             <td></td>
                             <td></td>
-                            <td className='fs-5 text-dark fw-bolder'>Rp. 7.912.000</td>
+                            <td className='fs-5 text-dark fw-bolder'>7.912.000</td>
                           </tr>
                         </tbody>
                       </table>
@@ -203,6 +284,7 @@ const TransactionReportInvoice = () => {
                     {/*end::Table*/}
                   </div>
                   {/*end::Content*/}
+
                 </div>
                 {/*end::Wrapper*/}
               </div>
@@ -219,15 +301,13 @@ const TransactionReportInvoice = () => {
                 {/*begin::Item*/}
                 <div className='mb-6'>
                   <div className='fw-semibold text-gray-600 fs-7'>Outlet Name:</div>
-                  <div className='fw-bold text-gray-800 fs-6'>Hotel VIO Simatupang Jakarta</div>
+                  <div className='fw-bold text-gray-800 fs-6'>WIT.ID - Bandung</div>
                 </div>
                 {/*end::Item*/}
                 {/*begin::Item*/}
                 <div className='mb-6'>
                   <div className='fw-semibold text-gray-600 fs-7'>Address Outlet:</div>
-                  <div className='fw-bold text-gray-800 fs-6'>
-                    Simatupang, Jakarta
-                  </div>
+                  <div className='fw-bold text-gray-800 fs-6'>Jl. Sukakarya II No. 40, Kota Bandung</div>
                 </div>
                 {/*end::Item*/}
                 {/*begin::Item*/}
@@ -236,91 +316,14 @@ const TransactionReportInvoice = () => {
                   <div className='fw-bold text-gray-800 fs-6'>20 September 2023 17:00</div>
                 </div>
                 {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='m-0'>
-                  <div className='fw-semibold text-gray-600 fs-7'>Printed by:</div>
+                 {/*begin::Item*/}
+                 <div className='mb-6'>
+                  <div className='fw-semibold text-gray-600 fs-7'>Employee Print:</div>
                   <div className='fw-bold text-gray-800 fs-6'>Jane</div>
                 </div>
                 {/*end::Item*/}
               </div>
               {/*end::Invoice 2 sidebar*/}
-              {/*begin::Section*/}
-              <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten mt-8'>
-                {/*begin::Title*/}
-                <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>TOTAL</h6>
-                {/*end::Title*/}
-                {/*begin::Item*/}
-                <div className='d-flex flex-stack mb-3'>
-                  {/*begin::Accountname*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</div>
-                  {/*end::Accountname*/}
-                  {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>70</div>
-                  {/*end::Label*/}
-                </div>
-                {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='d-flex flex-stack mb-3'>
-                  {/*begin::Accountname*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Transaction</div>
-                  {/*end::Accountname*/}
-                  {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>46</div>
-                  {/*end::Label*/}
-                </div>
-                {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='d-flex flex-stack mb-3'>
-                  {/*begin::Accountnumber*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</div>
-                  {/*end::Accountnumber*/}
-                  {/*begin::Number*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 18.200.000</div>
-                  {/*end::Number*/}
-                </div>
-                {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='d-flex flex-stack mb-3'>
-                  {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Discount</div>
-                  {/*end::Code*/}
-                  {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 200.000</div>
-                  {/*end::Label*/}
-                </div>
-                {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='d-flex flex-stack mb-3'>
-                  {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
-                  {/*end::Code*/}
-                  {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 2.002.000</div>
-                  {/*end::Label*/}
-                </div>
-                {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='d-flex flex-stack mb-3'>
-                  {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
-                  {/*end::Code*/}
-                  {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
-                  {/*end::Label*/}
-                </div>
-                {/*end::Item*/}
-                {/*begin::Item*/}
-                <div className='d-flex flex-stack'>
-                  {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Grand Total</div>
-                  {/*end::Code*/}
-                  {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
-                  {/*end::Label*/}
-                </div>
-                {/*end::Item*/}
-              </div>
-              {/*end::Section*/}
             </div>
             {/*end::Sidebar*/}
           </div>
@@ -332,5 +335,4 @@ const TransactionReportInvoice = () => {
   )
 }
 
-export { TransactionReportInvoice }
-
+export {TransactionReportInvoice}

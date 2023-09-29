@@ -1,51 +1,40 @@
 import {useEffect} from 'react'
 import {Outlet, useLocation} from 'react-router-dom'
-import {HeaderWrapper} from './components/header'
-import {RightToolbar} from '../partials/layout/RightToolbar'
-import {ScrollTop} from './components/scroll-top'
-import {Content} from './components/content'
-import {FooterWrapper} from './components/footer'
-import {Sidebar} from './components/sidebar'
-import {ActivityDrawer, DrawerMessenger, InviteUsers, UpgradePlan} from '../partials'
+import {AsideDefault} from './components/aside/AsideDefault'
+import {Footer} from './components/Footer'
+import {HeaderWrapper} from './components/header/HeaderWrapper'
+import {ScrollTop} from './components/ScrollTop'
+import {Content} from './components/Content'
 import {PageDataProvider} from './core'
-import {reInitMenu} from '../helpers'
-import {ToolbarWrapper} from './components/toolbar'
+import {MenuComponent} from '../assets/ts/components'
 
 const MasterLayout = () => {
   const location = useLocation()
+
   useEffect(() => {
-    reInitMenu()
+    setTimeout(() => {
+      MenuComponent.reinitialization()
+    }, 500)
   }, [location.key])
 
   return (
     <PageDataProvider>
-      <div className='d-flex flex-column flex-root app-root' id='kt_app_root'>
-        <div className='app-page flex-column flex-column-fluid' id='kt_app_page'>
+      <div className='page d-flex flex-row flex-column-fluid'>
+        <AsideDefault />
+        <div className='wrapper d-flex flex-column flex-row-fluid' id='kt_wrapper'>
           <HeaderWrapper />
-          <div className='app-wrapper flex-column flex-row-fluid' id='kt_app_wrapper'>
-            <Sidebar />
-            <div className='app-main flex-column flex-row-fluid' id='kt_app_main'>
-              <div className='d-flex flex-column flex-column-fluid'>
-                <ToolbarWrapper />
-                <Content>
-                  <Outlet />
-                </Content>
-              </div>
-              <FooterWrapper />
+
+          <div id='kt_content' className='content d-flex flex-column flex-column-fluid'>
+            <div className='post d-flex flex-column-fluid' id='kt_post'>
+              <Content>
+                <Outlet />
+              </Content>
             </div>
           </div>
+          <Footer />
         </div>
       </div>
 
-      {/* begin:: Drawers */}
-      <ActivityDrawer />
-      <DrawerMessenger />
-      {/* end:: Drawers */}
-
-      {/* begin:: Modals */}
-      <InviteUsers />
-      <UpgradePlan />
-      {/* end:: Modals */}
       <ScrollTop />
     </PageDataProvider>
   )

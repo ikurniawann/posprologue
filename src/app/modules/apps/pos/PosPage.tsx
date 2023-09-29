@@ -10,7 +10,7 @@ const PosPage = () => {
           path='pos'
           element={
             <>
-              {/* <PageTitle breadcrumbs={[]}>POS</PageTitle> */}
+              <PageTitle breadcrumbs={[]}>POS</PageTitle>
               <PosListWrapper />
             </>
           }
