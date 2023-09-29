@@ -57,4 +57,5 @@ const TransactionReportHeader = () => {
   )
 }
 
-export {TransactionReportHeader}
+export { TransactionReportHeader }
+

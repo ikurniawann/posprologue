@@ -1,40 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
+import React from 'react'
 
-const provinces = [
-  'Aceh',
-  'Bali',
-  'Banten',
-  'Bengkulu',
-  'Gorontalo',
-  'Irian Jaya Barat',
-  'Jakarta Raya',
-  'Jambi',
-  'Jawa Barat',
-  'Jawa Tengah',
-  'Jawa Timur',
-  'Kalimantan Barat',
-  'Kalimantan Selatan',
-  'Kalimantan Tengah',
-  'Kalimantan Timur',
-  'Kepulauan Bangka Belitung',
-  'Kepulauan Riau',
-  'Lampung',
-  'Maluku',
-  'Maluku Utara',
-  'Nusa Tenggara Barat',
-  'Nusa Tenggara Timur',
-  'Papua',
-  'Riau',
-  'Sulawesi Barat',
-  'Sulawesi Selatan',
-  'Sulawesi Tengah',
-  'Sulawesi Tenggara',
-  'Sulawesi Utara',
-  'Sumatera Barat',
-  'Sumatera Selatan',
-  'Sumatera Utara',
-  'Yogyakarta',
-]
 export function Dropdown1() {
   return (
     <div className='menu menu-sub menu-sub-dropdown w-250px w-md-300px' data-kt-menu='true'>
@@ -46,7 +12,7 @@ export function Dropdown1() {
 
       <div className='px-7 py-5'>
         <div className='mb-10'>
-          <label className='form-label fw-bold'>Area:</label>
+          <label className='form-label fw-bold'>Status:</label>
 
           <div>
             <select
@@ -57,50 +23,42 @@ export function Dropdown1() {
               defaultValue={'1'}
             >
               <option></option>
-              <option value='1'>WIB</option>
-              <option value='2'>WITA</option>
-              <option value='3'>WIT</option>
+              <option value='1'>Approved</option>
+              <option value='2'>Pending</option>
+              <option value='3'>In Process</option>
+              <option value='4'>Rejected</option>
             </select>
           </div>
         </div>
 
         <div className='mb-10'>
-          <label className='form-label fw-bold'>Provinces:</label>
+          <label className='form-label fw-bold'>Member Type:</label>
 
-          <div>
-            <select
-              className='form-select form-select-solid'
-              data-kt-select2='true'
-              data-placeholder='Select option'
-              data-allow-clear='true'
-              defaultValue={'1'}
-            >
-              <option></option>
-              {provinces.map((province, index) => (
-                <option key={index} value={index}>
-                  {province}
-                </option>
-              ))}
-            </select>
+          <div className='d-flex'>
+            <label className='form-check form-check-sm form-check-custom form-check-solid me-5'>
+              <input className='form-check-input' type='checkbox' value='1' />
+              <span className='form-check-label'>Author</span>
+            </label>
+
+            <label className='form-check form-check-sm form-check-custom form-check-solid'>
+              <input className='form-check-input' type='checkbox' value='2' defaultChecked={true} />
+              <span className='form-check-label'>Customer</span>
+            </label>
           </div>
         </div>
 
         <div className='mb-10'>
-          <label className='form-label fw-bold'>Cities:</label>
+          <label className='form-label fw-bold'>Notifications:</label>
 
-          <div>
-            <select
-              className='form-select form-select-solid'
-              data-kt-select2='true'
-              data-placeholder='Select option'
-              data-allow-clear='true'
-              defaultValue={'1'}
-            >
-              <option></option>
-              <option value='Jakarta'>Jakarta</option>
-              <option value='Bandung'>Bandung</option>
-              <option value='Medan'>Medan</option>
-            </select>
+          <div className='form-check form-switch form-switch-sm form-check-custom form-check-solid'>
+            <input
+              className='form-check-input'
+              type='checkbox'
+              value=''
+              name='notifications'
+              defaultChecked={true}
+            />
+            <label className='form-check-label'>Enabled</label>
           </div>
         </div>
 

@@ -3,7 +3,6 @@ import GuestForm from './GuestForm'
 import clsx from 'clsx'
 import {ModalProvider} from '../core/_ModalProvider'
 import WalkInForm from './WalkInForm'
-import {BookingSuccessModal} from './BookingSuccessModal'
 
 const BookingForm: FC = () => {
   const [bookingType, setBookingType] = useState('guest')

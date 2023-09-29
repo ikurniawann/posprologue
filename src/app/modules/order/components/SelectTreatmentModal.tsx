@@ -2,7 +2,7 @@ import {Modal} from 'react-bootstrap'
 import {FC, useEffect, useState} from 'react'
 import {useSelectTreatmentModal} from '../core/_ModalProvider'
 import {TREATMENTS, Treatment} from '../core/_Mocks'
-import {FormattedNumber, IntlProvider, useIntl} from 'react-intl'
+import {FormattedNumber, IntlProvider} from 'react-intl'
 import clsx from 'clsx'
 import {KTIcon} from '../../../../_metronic/helpers'
 
@@ -91,7 +91,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData}) => {
                         <span>{x.duration} menit</span>
                       </span>
                     </div>
-                    {selectedTreatment.find((v) => v.id == x.id) && (
+                    {selectedTreatment.find((v) => v.id === x.id) && (
                       <i className='bi bi-check-circle-fill text-success fs-1' />
                     )}
                   </div>

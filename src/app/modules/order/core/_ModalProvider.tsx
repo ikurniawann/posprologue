@@ -1,5 +1,4 @@
 import {FC, createContext, useContext, useState} from 'react'
-import {Treatment} from './_Mocks'
 import {WithChildren} from '../../../../_metronic/helpers'
 
 type ModalContextModel = {

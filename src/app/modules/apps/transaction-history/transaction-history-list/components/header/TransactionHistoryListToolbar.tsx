@@ -24,9 +24,9 @@ const TransactionHistoryListToolbar = () => {
     start: moment().subtract(29, 'days'),
     end: moment(),
   })
-  const daterangepickerButtonClass = config.app?.toolbar?.fixed?.desktop
-    ? 'btn-light'
-    : 'bg-body btn-color-gray-700 btn-active-color-primary'
+  // const daterangepickerButtonClass = config.app?.toolbar?.fixed?.desktop
+  //   ? 'btn-light'
+  //   : 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
     setState({start, end})
@@ -63,8 +63,7 @@ const TransactionHistoryListToolbar = () => {
             data-kt-daterangepicker='true'
             data-kt-daterangepicker-opens='left'
             className={clsx(
-              'btn btn-sm fw-bold  d-flex align-items-center px-4',
-              daterangepickerButtonClass
+              'btn btn-sm fw-bold  d-flex align-items-center px-4 btn-light'
             )}
           >
             <div className='text-gray-600 fw-bold'>{label}</div>

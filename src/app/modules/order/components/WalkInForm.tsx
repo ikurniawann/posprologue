@@ -28,16 +28,15 @@ const guestFormInitialValues = {
 }
 
 const WalkInForm: FC = () => {
-  const {showModal, closeModal, showSuccess, showSuccessModal, closeSuccessModal} =
-    useSelectTreatmentModal()
+  const {showModal, closeModal, showSuccessModal, closeSuccessModal} = useSelectTreatmentModal()
   const [treatments, setTreatments] = useState<Treatment[]>([])
-  const [bookDate, setBookDate] = useState(null)
+  const [bookDate] = useState(null)
 
   const onClickShowTreatment = () => {
     showModal()
   }
 
-  const onSubmit = (values) => {}
+  const onSubmit = (_values) => {}
 
   return (
     <>

@@ -30,7 +30,6 @@ const guestFormInitialValues = {
 const GuestForm: FC = () => {
   const {showModal, showSuccessModal, closeModal, closeSuccessModal} = useSelectTreatmentModal()
   const [treatments, setTreatments] = useState<Treatment[]>([])
-  const [bookDate, setBookDate] = useState(null)
 
   const onClickShowTreatment = () => {
     showModal()
