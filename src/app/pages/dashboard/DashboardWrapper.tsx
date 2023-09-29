@@ -1,108 +1,142 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC, useLayoutEffect} from 'react'
 import {useIntl} from 'react-intl'
-import {PageTitle, useLayout} from '../../../_metronic/layout/core'
+import {PageTitle} from '../../../_metronic/layout/core'
+import {
+  ListsWidget1,
+  ListsWidget2,
+  ListsWidget3,
+  ListsWidget4,
+  ListsWidget5,
+  ListsWidget6,
+  MixedWidget10,
+  MixedWidget11,
+  MixedWidget2,
+  StatisticsWidget5,
+  TablesWidget10,
+  TablesWidget5,
+} from '../../../_metronic/partials/widgets'
 
-import {MonthlyTransaction} from '../../../_metronic/partials/widgets/dashboard/MonthlyTransaction'
-import {MonthlyQtyTransaction} from '../../../_metronic/partials/widgets/dashboard/MonthlyQtyTransaction'
-import {AccountPayable} from '../../../_metronic/partials/widgets/dashboard/AccountPayable'
-import {AccountMovable} from '../../../_metronic/partials/widgets/dashboard/AccountMovable'
-import {TopEmployees} from '../../../_metronic/partials/widgets/dashboard/TopEmployee'
-import {InventoryAsset} from '../../../_metronic/partials/widgets/dashboard/InventoryAsset'
-import {InventoryCategory} from '../../../_metronic/partials/widgets/dashboard/InventoryCategory'
-import {InventoryRestock} from '../../../_metronic/partials/widgets/dashboard/InventoryRestorck'
-
-const DashboardPage: FC = () => {
-  const {config, updateConfig} = useLayout()
-
-  useLayoutEffect(() => {
-    updateConfig({
-      ...config,
-      app: {
-        ...config.app,
-        toolbar: {
-          ...config.app?.toolbar,
-          daterangepickerButton: true,
-          filterButton: true,
-          primaryButton: false,
-        },
-        sidebar: {
-          ...config.app?.sidebar,
-          default: {
-            ...config.app?.sidebar?.default,
-            minimize: {
-              ...config.app?.sidebar?.default?.minimize,
-              desktop: {
-                ...config.app?.sidebar?.default?.minimize?.desktop,
-                default: true,
-              },
-            },
-          },
-        },
-      },
-    })
-  }, [])
-  return (
-    <>
-      {/* begin::Row */}
-      <div className='row g-5 g-xl-10 mb-5 mb-xl-10'>
-        {/* begin::Col */}
-        <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3'>
-          <MonthlyTransaction className='col-12' />
-        </div>
-        {/* end::Col */}
-
-        {/* begin::Col */}
-        <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3'>
-          <MonthlyQtyTransaction className='col-12' />
-        </div>
-        {/* end::Col */}
-
-        {/* begin::Col */}
-        <div className='col-12 mb-md-5 mb-xl-3'>
-          <TopEmployees className='card-xxl-stretch mb-3 mb-xl-8' />
-        </div>
-        {/* end::Col */}
-
-        {/* begin::Col */}
-        <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3 mt-0'>
-          <AccountPayable />
-        </div>
-        {/* end::Col */}
-
-        {/* begin::Col */}
-        <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3 mt-0'>
-          <AccountMovable />
-        </div>
-        {/* end::Col */}
-
-        <div className='col-4 mb-md-5 mb-xl-3'>
-          {/* begin::Col */}
-          <InventoryAsset
-            className='card-xl mb-xl-8'
-            // className='card-xl-stretch mb-xl-8'
-            svgIcon='chart-simple'
-            color='white'
-            iconColor='primary'
-            title='Rp500M'
-            description='Inventory Asset'
-          />
-          <InventoryCategory className='mb-5 mb-xl-10' />
-          {/*   end::Col */}
-        </div>
-        <div className='col-8 mb-md-5 mb-xl-3'>
-          <InventoryRestock className='card-xxl-stretch mb-3 mb-xl-8' />
-        </div>
+const DashboardPage = () => (
+  <>
+    {/* begin::Row */}
+    <div className='row g-5 g-xl-8'>
+      <div className='col-xl-4'>
+        <StatisticsWidget5
+          className='card-xl-stretch mb-xl-8'
+          svgIcon='basket'
+          color='body-white'
+          iconColor='primary'
+          title='Shopping Cart'
+          description='Lands, Houses, Ranchos, Farms'
+          titleColor='gray-900'
+          descriptionColor='gray-400'
+        />
       </div>
-      {/* end::Row */}
-    </>
-  )
-}
-const DashboardWrapper: FC = () => {
+
+      <div className='col-xl-4'>
+        <StatisticsWidget5
+          className='card-xl-stretch mb-xl-8'
+          svgIcon='element-11'
+          color='primary'
+          iconColor='white'
+          title='Appartments'
+          description='Flats, Shared Rooms, Duplex'
+          titleColor='white'
+          descriptionColor='white'
+        />
+      </div>
+
+      <div className='col-xl-4'>
+        <StatisticsWidget5
+          className='card-xl-stretch mb-5 mb-xl-8'
+          svgIcon='left'
+          color='dark'
+          iconColor='gray-100'
+          title='Sales Stats'
+          description='50% Increased for FY20'
+          titleColor='gray-100'
+          descriptionColor='gray-100'
+        />
+      </div>
+    </div>
+    {/* end::Row */}
+
+    {/* begin::Row */}
+    <div className='row g-5 g-xl-8'>
+      {/* begin::Col */}
+      <div className='col-xl-4'>
+        <ListsWidget1 className='card-xl-stretch mb-xl-8' />
+      </div>
+      {/* end::Col */}
+
+      {/* begin::Col */}
+      <div className='col-xl-8'>
+        <TablesWidget5 className='card-xl-stretch mb-5 mb-xl-8' />
+      </div>
+      {/* end::Col */}
+    </div>
+    {/* end::Row */}
+
+    {/* begin::Row */}
+    <div className='row gy-5 g-xl-8'>
+      <div className='col-xxl-4'>
+        <MixedWidget2
+          className='card-xl-stretch mb-xl-8'
+          chartColor='danger'
+          chartHeight='200px'
+          strokeColor='#cb1e46'
+        />
+      </div>
+      <div className='col-xxl-4'>
+        <ListsWidget5 className='card-xxl-stretch' />
+      </div>
+      <div className='col-xxl-4'>
+        <MixedWidget10
+          className='card-xxl-stretch-50 mb-5 mb-xl-8'
+          chartColor='primary'
+          chartHeight='150px'
+        />
+        <MixedWidget11
+          className='card-xxl-stretch-50 mb-5 mb-xl-8'
+          chartColor='primary'
+          chartHeight='175px'
+        />
+      </div>
+    </div>
+    {/* end::Row */}
+
+    {/* begin::Row */}
+    <div className='row gy-5 gx-xl-8'>
+      <div className='col-xxl-4'>
+        <ListsWidget3 className='card-xxl-stretch mb-xl-3' />
+      </div>
+      <div className='col-xl-8'>
+        <TablesWidget10 className='card-xxl-stretch mb-5 mb-xl-8' />
+      </div>
+    </div>
+    {/* end::Row */}
+
+    {/* begin::Row */}
+    <div className='row gy-5 g-xl-8'>
+      <div className='col-xl-4'>
+        <ListsWidget2 className='card-xl-stretch mb-xl-8' />
+      </div>
+      <div className='col-xl-4'>
+        <ListsWidget6 className='card-xl-stretch mb-xl-8' />
+      </div>
+      <div className='col-xl-4'>
+        <ListsWidget4 className='card-xl-stretch mb-5 mb-xl-8' items={5} />
+        {/* partials/widgets/lists/_widget-4', 'class' => 'card-xl-stretch mb-5 mb-xl-8', 'items' => '5' */}
+      </div>
+    </div>
+    {/* end::Row */}
+  </>
+)
+
+const DashboardWrapper = () => {
   const intl = useIntl()
   return (
     <>
-      <PageTitle breadcrumbs={[]}>{intl.formatMessage({id: 'MENU.HOME'})}</PageTitle>
+      <PageTitle breadcrumbs={[]}>{intl.formatMessage({id: 'MENU.DASHBOARD'})}</PageTitle>
       <DashboardPage />
     </>
   )

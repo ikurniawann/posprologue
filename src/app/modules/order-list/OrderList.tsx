@@ -1,53 +1,21 @@
-import {FC, useLayoutEffect, useMemo, useState} from 'react'
-import {PageTitle, useLayout} from '../../../_metronic/layout/core'
-import {KTCard, KTIcon} from '../../../_metronic/helpers'
+import {FC, useMemo, useState} from 'react'
+import {PageTitle} from '../../../_metronic/layout/core'
+import {KTCard} from '../../../_metronic/helpers'
 import {ColumnInstance, Row, useTable} from 'react-table'
 import {orderListColumns} from './table/columns/_columns'
-import {ORDER, Order} from '../book-order/core/_models'
 import {ModalProvider} from '../order/core/_ModalProvider'
 import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import clsx from 'clsx'
-import {Dropdown1} from '../../../_metronic/partials'
+import {ORDER, Order} from '../apps/book-order/core/_models'
 
 const OrderListPage: FC = () => {
   const columns = useMemo(() => orderListColumns, [])
-  const {updateConfig, config} = useLayout()
   const {getTableBodyProps, getTableProps, headers, rows, prepareRow} = useTable({
     columns,
     data: ORDER,
   })
-  const daterangepickerButtonClass = 'btn-color-gray-700 btn-active-color-primary'
 
   const [selectedDate, setSelectedDate] = useState(moment())
-
-  useLayoutEffect(() => {
-    updateConfig({
-      ...config,
-      app: {
-        ...config.app,
-        toolbar: {
-          ...config.app?.toolbar,
-          daterangepickerButton: false,
-          filterButton: false,
-          primaryButton: false,
-        },
-        sidebar: {
-          ...config.app?.sidebar,
-          default: {
-            ...config.app?.sidebar?.default,
-            minimize: {
-              ...config.app?.sidebar?.default?.minimize,
-              desktop: {
-                ...config.app?.sidebar?.default?.minimize?.desktop,
-                default: true,
-              },
-            },
-          },
-        },
-      },
-    })
-  }, [])
 
   return (
     <>

@@ -1,0 +1,41 @@
+/* eslint-disable react/jsx-no-target-blank */
+import {useIntl} from 'react-intl'
+import {AsideMenuItem} from './AsideMenuItem'
+
+export function AsideMenuMain() {
+  const intl = useIntl()
+
+  return (
+    <>
+      <AsideMenuItem
+        to='/dashboard'
+        icon='element-11'
+        title={intl.formatMessage({id: 'MENU.DASHBOARD'})}
+      />
+      <AsideMenuItem to='/sales-forecast' icon='element-11' title='Sales vs Forecast' />
+      <AsideMenuItem to='/human-resource/employee' icon='element-11' title='Human Resources' />
+      <AsideMenuItem
+        to='/apps/partner-organization/partners'
+        icon='element-11'
+        title='Partner Organization'
+      />
+      <AsideMenuItem to='/outlet/outlet-list' icon='element-11' title='Outlet' />
+      <div className='menu-item'>
+        <div className='menu-content pt-8 pb-2'>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>User Management</span>
+        </div>
+      </div>
+      <AsideMenuItem to='/apps/user-management/users' icon='people' title='User management' />
+      <div className='menu-item'>
+        <div className='menu-content pt-8 pb-2'>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Store Management</span>
+        </div>
+      </div>
+      <AsideMenuItem to='/apps/store/pos' icon='finance-calculator' title='Point of Sale' />
+      <AsideMenuItem to='/apps/transaction-history' icon='cheque' title='Transaction History' />
+      <AsideMenuItem to='/apps/report-transaction' icon='cheque' title='Transaction Report' />
+      <AsideMenuItem to='/apps/order/book-order' icon='lots-shopping' title='Book Order' />
+      <AsideMenuItem to='/apps/order/list' icon='lots-shopping' title='Order List' />
+    </>
+  )
+}

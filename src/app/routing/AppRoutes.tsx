@@ -11,7 +11,7 @@ import {PrivateRoutes} from './PrivateRoutes'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Logout, AuthPage, useAuth} from '../modules/auth'
 import {App} from '../App'
-import OrderWrapper from '../modules/order/Order'
+import OrderWrapper from '../modules/apps/order/Order'
 
 /**
  * Base URL of the website.

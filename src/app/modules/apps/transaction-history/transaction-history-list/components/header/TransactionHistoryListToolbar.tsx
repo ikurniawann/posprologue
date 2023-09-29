@@ -1,11 +1,11 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import { useState } from 'react'
+import {useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { KTIcon } from '../../../../../../../_metronic/helpers'
-import { useLayout } from '../../../../../../../_metronic/layout/core'
-import { useListView } from '../../core/ListViewProvider'
-import { TransactionHistoryListFilter } from './TransactionHistoryListFilter'
+import {KTIcon} from '../../../../../../../_metronic/helpers'
+import {useLayout} from '../../../../../../../_metronic/layout/core'
+import {useListView} from '../../core/ListViewProvider'
+import {TransactionHistoryListFilter} from './TransactionHistoryListFilter'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -24,7 +24,7 @@ const TransactionHistoryListToolbar = () => {
     start: moment().subtract(29, 'days'),
     end: moment(),
   })
-  const daterangepickerButtonClass = config.app?.toolbar?.fixed?.desktop
+  const daterangepickerButtonClass = config.toolbar?.fixed?.desktop
     ? 'btn-light'
     : 'bg-body btn-color-gray-700 btn-active-color-primary'
 
@@ -78,5 +78,4 @@ const TransactionHistoryListToolbar = () => {
   )
 }
 
-export { TransactionHistoryListToolbar }
-
+export {TransactionHistoryListToolbar}
