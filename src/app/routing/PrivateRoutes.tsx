@@ -18,13 +18,13 @@ import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrga
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
-  const PosPage = lazy(() => import('../modules/apps/pos/PosPage'))
+  const PosPage = lazy(() => import('../modules/pos/PosPage'))
   const OrderPage = lazy(() => import('../modules/apps/order-list/OrderPage'))
   const TransactionHistoryPage = lazy(
-    () => import('../modules/apps/transaction-history/TransactionHistoryPage')
+    () => import('../modules/transaction-history/TransactionHistoryPage')
   )
   const TransactionReportPage = lazy(
-    () => import('../modules/apps/report-transaction/TransactionReportPage')
+    () => import('../modules/report-transaction/TransactionReportPage')
   )
   const BookOrderPage = lazy(() => import('../modules/apps/book-order/BookOrder'))
 
@@ -89,15 +89,6 @@ const PrivateRoutes = () => {
           }
         />
 
-        <Route
-          path='builder'
-          element={
-            <SuspensedView>
-              <BuilderPageWrapper />
-            </SuspensedView>
-          }
-        />
-        <Route path='menu-test' element={<MenuTestPage />} />
         {/* Lazy Modules */}
         <Route
           path='apps/user-management/*'

@@ -1,12 +1,12 @@
 /* eslint-disable react/jsx-no-target-blank */
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC} from 'react'
-import {useLayout} from '../../core'
-import {AsideMenu} from './AsideMenu'
-import {AsideToolbar} from './AsideToolbar'
+import { FC } from 'react'
+import { useLayout } from '../../core'
+import { AsideMenu } from './AsideMenu'
+import { AsideToolbar } from './AsideToolbar'
 
 const AsideDefault: FC = () => {
-  const {classes} = useLayout()
+  const { classes } = useLayout()
 
   return (
     <div
@@ -38,4 +38,4 @@ const AsideDefault: FC = () => {
   )
 }
 
-export {AsideDefault}
+export { AsideDefault }

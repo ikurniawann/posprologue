@@ -16,6 +16,7 @@ export interface IHeader {
     tabletAndMobile: boolean
   }
   menuIcon?: 'svg' | 'font'
+  posPage?: boolean
 }
 
 export interface IMegaMenu {

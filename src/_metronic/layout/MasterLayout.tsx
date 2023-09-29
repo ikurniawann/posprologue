@@ -5,11 +5,13 @@ import {Footer} from './components/Footer'
 import {HeaderWrapper} from './components/header/HeaderWrapper'
 import {ScrollTop} from './components/ScrollTop'
 import {Content} from './components/Content'
-import {PageDataProvider} from './core'
+import {PageDataProvider, useLayout} from './core'
 import {MenuComponent} from '../assets/ts/components'
 
 const MasterLayout = () => {
   const location = useLocation()
+  const {config} = useLayout()
+  const {header} = config
 
   useEffect(() => {
     setTimeout(() => {
@@ -20,7 +22,7 @@ const MasterLayout = () => {
   return (
     <PageDataProvider>
       <div className='page d-flex flex-row flex-column-fluid'>
-        <AsideDefault />
+        {!header?.posPage && <AsideDefault />}
         <div className='wrapper d-flex flex-column flex-row-fluid' id='kt_wrapper'>
           <HeaderWrapper />
 
