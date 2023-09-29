@@ -1,7 +1,6 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { PageLink, PageTitle } from '../../../../_metronic/layout/core'
 import { TransactionHistoryListWrapper } from './transaction-history-list/TransactionHistoryList'
-import { TransactionReportWrapper } from '../report-transaction/TransactionReport'
 
 const usersBreadcrumbs: Array<PageLink> = [
   {
