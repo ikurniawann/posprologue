@@ -22,7 +22,7 @@ $content-border-radius: 1.5rem !default;
 $content-spacing: (
   desktop: 30px,
   // Padding for desktop mode
-  tablet-and-mobile: 15px // Padding for tablet and mobile modes,
+  tablet-and-mobile: 15px // Padding for tablet and mobile modes,,,
 ) !default;
 
 // Header
@@ -62,3 +62,169 @@ $footer-config: (
   bg-color: $white,
   bg-color-dark: #1b1b28,
 ) !default;
+
+// Header base
+$app-header-base-transition: none !default;
+$app-header-base-height: 70px !default;
+$app-header-base-height-mobile: 70px !default;
+$app-header-base-z-index: null !default;
+$app-header-base-z-index-mobile: null !default;
+$app-header-base-bg-color: null !default;
+$app-header-base-bg-color-dark: null !default;
+$app-header-base-box-shadow: null !default;
+$app-header-base-box-shadow-dark: null !default;
+$app-header-base-border-bottom: null !default;
+$app-header-base-border-bottom-dark: null !default;
+
+// Header fixed
+$app-header-fixed-z-index: 100 !default;
+$app-header-fixed-z-index-mobile: 100 !default;
+
+// Header minimize
+$app-header-minimize-height: 70px !default;
+$app-header-minimize-height-mobile: 70px !default;
+$app-header-minimize-z-index: 100 !default;
+$app-header-minimize-z-index-mobile: 100 !default;
+$app-header-minimize-backdrop-filter: null !default;
+$app-header-minimize-backdrop-filter-mobile: null !default;
+$app-header-minimize-bg-color: null !default;
+$app-header-minimize-bg-color-dark: null !default;
+$app-header-minimize-box-shadow: null !default;
+$app-header-minimize-box-shadow-dark: null !default;
+$app-header-minimize-border-bottom: null !default;
+$app-header-minimize-border-bottom-dark: null !default;
+
+// Header sticky
+$app-header-sticky-height: 70px !default;
+$app-header-sticky-height-mobile: 70px !default;
+$app-header-sticky-z-index: 100 !default;
+$app-header-sticky-z-index-mobile: 100 !default;
+$app-header-sticky-backdrop-filter: null !default;
+$app-header-sticky-backdrop-filter-mobile: null !default;
+$app-header-sticky-bg-color: null !default;
+$app-header-sticky-bg-color-dark: null !default;
+$app-header-sticky-box-shadow: null !default;
+$app-header-sticky-box-shadow-dark: null !default;
+$app-header-sticky-border-bottom: null !default;
+$app-header-sticky-border-bottom-dark: null !default;
+
+// Header primary
+$app-header-primary-base-transition: none !default;
+$app-header-primary-base-height: 70px !default;
+$app-header-primary-base-height-mobile: 60px !default;
+$app-header-primary-base-z-index: null !default;
+$app-header-primary-base-z-index-mobile: null !default;
+$app-header-primary-base-bg-color: null !default;
+$app-header-primary-base-bg-color-dark: null !default;
+$app-header-primary-base-box-shadow: null !default;
+$app-header-primary-base-box-shadow-dark: null !default;
+$app-header-primary-base-border-bottom: null !default;
+$app-header-primary-base-border-bottom-dark: null !default;
+
+$app-header-primary-fixed-z-index: 100 !default;
+
+$app-header-primary-minimize-height: 70px !default;
+$app-header-primary-minimize-height-mobile: 60px !default;
+$app-header-primary-minimize-z-index: 100 !default;
+$app-header-primary-minimize-bg-color: null !default;
+$app-header-primary-minimize-bg-color-dark: null !default;
+$app-header-primary-minimize-box-shadow: null !default;
+$app-header-primary-minimize-box-shadow-dark: null !default;
+$app-header-primary-minimize-border-top: null !default;
+$app-header-primary-minimize-border-top-dark: null !default;
+$app-header-primary-minimize-border-bottom: null !default;
+$app-header-primary-minimize-border-bottom-dark: null !default;
+
+$app-header-primary-sticky-height: 70px !default;
+$app-header-primary-sticky-height-mobile: 60px !default;
+$app-header-primary-sticky-z-index: 100 !default;
+$app-header-primary-sticky-bg-color: null !default;
+$app-header-primary-sticky-bg-color-dark: null !default;
+$app-header-primary-sticky-box-shadow: null !default;
+$app-header-primary-sticky-box-shadow-dark: null !default;
+$app-header-primary-sticky-border-top: null !default;
+$app-header-primary-sticky-border-top-dark: null !default;
+$app-header-primary-sticky-border-bottom: null !default;
+$app-header-primary-sticky-border-bottom-dark: null !default;
+
+// Header secondary
+$app-header-secondary-base-transition: none !default;
+$app-header-secondary-base-height: 70px !default;
+$app-header-secondary-base-height-mobile: 60px !default;
+$app-header-secondary-base-z-index: null !default;
+$app-header-secondary-base-z-index-mobile: null !default;
+$app-header-secondary-base-bg-color: null !default;
+$app-header-secondary-base-bg-color-dark: null !default;
+$app-header-secondary-base-box-shadow: null !default;
+$app-header-secondary-base-box-shadow-dark: null !default;
+$app-header-secondary-base-border-top: null !default;
+$app-header-secondary-base-border-top-dark: null !default;
+$app-header-secondary-base-border-bottom: null !default;
+$app-header-secondary-base-border-bottom-dark: null !default;
+
+$app-header-secondary-fixed-z-index: 100 !default;
+
+$app-header-secondary-minimize-height: 70px !default;
+$app-header-secondary-minimize-height-mobile: 60px !default;
+$app-header-secondary-minimize-z-index: 100 !default;
+$app-header-secondary-minimize-bg-color: null !default;
+$app-header-secondary-minimize-bg-color-dark: null !default;
+$app-header-secondary-minimize-box-shadow: null !default;
+$app-header-secondary-minimize-box-shadow-dark: null !default;
+$app-header-secondary-minimize-border-top: null !default;
+$app-header-secondary-minimize-border-top-dark: null !default;
+$app-header-secondary-minimize-border-bottom: null !default;
+$app-header-secondary-minimize-border-bottom-dark: null !default;
+
+$app-header-secondary-sticky-height: 70px !default;
+$app-header-secondary-sticky-height-mobile: 60px !default;
+$app-header-secondary-sticky-z-index: 100 !default;
+$app-header-secondary-sticky-bg-color: null !default;
+$app-header-secondary-sticky-bg-color-dark: null !default;
+$app-header-secondary-sticky-box-shadow: null !default;
+$app-header-secondary-sticky-box-shadow-dark: null !default;
+$app-header-secondary-sticky-border-top: null !default;
+$app-header-secondary-sticky-border-top-dark: null !default;
+$app-header-secondary-sticky-border-bottom: null !default;
+$app-header-secondary-sticky-border-bottom-dark: null !default;
+
+// Header tertiary
+$app-header-tertiary-base-transition: none !default;
+$app-header-tertiary-base-height: 70px !default;
+$app-header-tertiary-base-height-mobile: 70px !default;
+$app-header-tertiary-base-z-index: null !default;
+$app-header-tertiary-base-z-index-mobile: null !default;
+$app-header-tertiary-base-bg-color: null !default;
+$app-header-tertiary-base-bg-color-dark: null !default;
+$app-header-tertiary-base-box-shadow: null !default;
+$app-header-tertiary-base-box-shadow-dark: null !default;
+$app-header-tertiary-base-border-top: null !default;
+$app-header-tertiary-base-border-top-dark: null !default;
+$app-header-tertiary-base-border-bottom: null !default;
+$app-header-tertiary-base-border-bottom-dark: null !default;
+
+$app-header-tertiary-fixed-z-index: 100 !default;
+
+$app-header-tertiary-minimize-height: 70px !default;
+$app-header-tertiary-minimize-height-mobile: 60px !default;
+$app-header-tertiary-minimize-z-index: 100 !default;
+$app-header-tertiary-minimize-bg-color: null !default;
+$app-header-tertiary-minimize-bg-color-dark: null !default;
+$app-header-tertiary-minimize-box-shadow: null !default;
+$app-header-tertiary-minimize-box-shadow-dark: null !default;
+$app-header-tertiary-minimize-border-top: null !default;
+$app-header-tertiary-minimize-border-top-dark: null !default;
+$app-header-tertiary-minimize-border-bottom: null !default;
+$app-header-tertiary-minimize-border-bottom-dark: null !default;
+
+$app-header-tertiary-sticky-height: 70px !default;
+$app-header-tertiary-sticky-height-mobile: 60px !default;
+$app-header-tertiary-sticky-z-index: 100 !default;
+$app-header-tertiary-sticky-bg-color: null !default;
+$app-header-tertiary-sticky-bg-color-dark: null !default;
+$app-header-tertiary-sticky-box-shadow: null !default;
+$app-header-tertiary-sticky-box-shadow-dark: null !default;
+$app-header-tertiary-sticky-border-top: null !default;
+$app-header-tertiary-sticky-border-top-dark: null !default;
+$app-header-tertiary-sticky-border-bottom: null !default;
+$app-header-tertiary-sticky-border-bottom-dark: null !default;

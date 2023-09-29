@@ -1,31 +1,35 @@
-import {FC} from 'react'
+import {FC, useEffect} from 'react'
+import {useLayout} from '../../core'
 import {MenuInner} from './MenuInner'
 
 const Header: FC = () => {
+  const {config} = useLayout()
+  useEffect(() => {
+    updateDOM()
+  }, [config])
+
   return (
     <div
-      id='kt_header_menu'
-      className='header-menu align-items-stretch'
-      data-kt-drawer='true'
-      data-kt-drawer-name='header-menu'
-      data-kt-drawer-activate='{default: true, lg: false}'
-      data-kt-drawer-overlay='true'
-      data-kt-drawer-width="{default:'200px', '300px': '250px'}"
-      data-kt-drawer-direction='end'
-      data-kt-drawer-toggle='#kt_header_menu_mobile_toggle'
-      data-kt-swapper='true'
-      data-kt-swapper-mode='prepend'
-      data-kt-swapper-parent="{default: '#kt_body', lg: '#kt_header_nav'}"
+      id='kt_app_header_menu'
+      className='
+        menu
+        menu-rounded
+        menu-column
+        menu-lg-row
+        my-5
+        my-lg-0
+        align-items-stretch
+        fw-semibold
+        px-2 px-lg-0
+    '
     >
-      <div
-        className='menu menu-lg-rounded menu-column menu-lg-row menu-state-bg menu-title-gray-700 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-400 fw-bold my-5 my-lg-0 align-items-stretch'
-        id='#kt_header_menu'
-        data-kt-menu='true'
-      >
-        <MenuInner />
-      </div>
+      <MenuInner />
     </div>
   )
+}
+
+const updateDOM = () => {
+  document.body.setAttribute('data-kt-app-header-fixed', 'true')
 }
 
 export {Header}

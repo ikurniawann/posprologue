@@ -1,13 +1,69 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import clsx from 'clsx'
-import {Link} from 'react-router-dom'
+import {useEffect} from 'react'
+import {Link, useLocation} from 'react-router-dom'
+import {MenuComponent} from '../../../assets/ts/components'
 import {KTIcon, toAbsoluteUrl} from '../../../helpers'
 import {useLayout} from '../../core'
 import {HeaderToolbar} from './HeaderToolbar'
+import {MenuInner} from './MenuInner'
+import {Navbar} from './Navbar'
 
 export function HeaderWrapper() {
   const {config, classes, attributes} = useLayout()
-  const {aside} = config
+  const {aside, header} = config
+  const location = useLocation()
+  useEffect(() => {
+    MenuComponent.reinitialization()
+  }, [location])
+
+  if (header?.posPage) {
+    return (
+      <div
+        id='kt_header'
+        className={clsx('header', classes.header.join(' '), 'align-items-stretch')}
+      >
+        <div
+          className='d-flex align-items-center flex-grow-1 flex-lg-grow-0 me-lg-15'
+          style={{
+            paddingLeft: '25px',
+          }}
+        >
+          <Link to='/dashboard'>
+            <img
+              alt='Logo'
+              src={toAbsoluteUrl('/media/logos/logo-alaya.png')}
+              className='h-20px h-lg-30px app-sidebar-logo-default'
+            />
+          </Link>
+        </div>
+        <div
+          id='kt_app_header_wrapper'
+          className='d-flex align-items-stretch justify-content-between flex-lg-grow-1'
+          style={{
+            paddingRight: '25px',
+          }}
+        >
+          <div
+            className='
+              menu
+              menu-rounded
+              menu-column
+              menu-lg-row
+              my-5
+              my-lg-0
+              align-items-stretch
+              fw-semibold
+              px-2
+              px-lg-0'
+          >
+            <MenuInner />
+          </div>
+          <Navbar />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div
