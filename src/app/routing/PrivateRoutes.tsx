@@ -35,15 +35,11 @@ const PrivateRoutes = () => {
     () => import('../modules/report-transaction/TransactionReportPage')
   )
   const BookOrderPage = lazy(() => import('../modules/apps/book-order/BookOrder'))
-
   const KpiDashboard = lazy(() => import('../../app/modules/kpi-home/KpiDashboard'))
-
   const KpiDetailTherapist = lazy(() => import('../modules/kpi-home/KpiDetailTherapist'))
-
   const KpiDetailManager = lazy(() => import('../modules/kpi-home/KpiDetailManager'))
-
   const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
-
+  const ProductPage = lazy(() => import('../modules/product/ProductPage'))
 
   return (
     <Routes>
@@ -70,6 +66,14 @@ const PrivateRoutes = () => {
         <Route path='report/sales/revenue-sharing' element={<RevenueSharingWrapper />} />
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
+        <Route
+          path='master-data/product/*'
+          element={
+            <SuspensedView>
+              <ProductPage />
+            </SuspensedView>
+          }
+        />
         <Route
           path='apps/store/*'
           element={
