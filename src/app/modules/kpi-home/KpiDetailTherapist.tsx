@@ -7,11 +7,6 @@ import { ProfileHeader } from './components/ProfileHeader'
 const KpiDetailTherapist = () => {
     return (
         <>
-            <Routes>
-                <Route element={<Outlet />}>
-                    <Route index element={<Navigate to='/apps/KPI/therapist' />} />
-                </Route>
-            </Routes>
             <div className='app-container  container-xxxl '>
                 <div className='row g-5 g-xl-8'>
                     <ProfileHeader nama='Cahyo Febrianto' jabatan='Therapist' targetPersen={60} foto='/media/avatars/300-2.jpg' />
