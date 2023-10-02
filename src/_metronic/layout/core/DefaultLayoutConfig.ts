@@ -24,16 +24,17 @@ export const DefaultLayoutConfig: ILayout = {
       desktop: false,
       tabletAndMobile: true, // Set true|false to set fixed Header for tablet and mobile modes
     },
+    posPage: false,
   },
   megaMenu: {
-    display: false, // Set true|false to show or hide Mega Menu
+    display: true, // Set true|false to show or hide Mega Menu
   },
   aside: {
     minimized: false,
     minimize: true,
   },
   content: {
-    width: 'fixed', // Set fixed|fluid to change width
+    width: 'fluid', // Set fixed|fluid to change width
   },
   footer: {
     width: 'fluid', // Set fixed|fluid to change width type

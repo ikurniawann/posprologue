@@ -18,15 +18,24 @@ import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrga
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
-  const PosPage = lazy(() => import('../modules/apps/pos/PosPage'))
+  const PosPage = lazy(() => import('../modules/pos/PosPage'))
   const OrderPage = lazy(() => import('../modules/apps/order-list/OrderPage'))
   const TransactionHistoryPage = lazy(
-    () => import('../modules/apps/transaction-history/TransactionHistoryPage')
+    () => import('../modules/transaction-history/TransactionHistoryPage')
   )
   const TransactionReportPage = lazy(
-    () => import('../modules/apps/report-transaction/TransactionReportPage')
+    () => import('../modules/report-transaction/TransactionReportPage')
   )
   const BookOrderPage = lazy(() => import('../modules/apps/book-order/BookOrder'))
+
+  const KpiDashboard = lazy(() => import('../../app/modules/kpi-home/KpiDashboard'))
+
+  const KpiDetailTherapist = lazy(() => import('../modules/kpi-home/KpiDetailTherapist'))
+
+  const KpiDetailManager = lazy(() => import('../modules/kpi-home/KpiDetailManager'))
+
+  const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
+
 
   return (
     <Routes>
@@ -80,21 +89,44 @@ const PrivateRoutes = () => {
           }
         />
 
-        <Route
-          path='builder'
-          element={
-            <SuspensedView>
-              <BuilderPageWrapper />
-            </SuspensedView>
-          }
-        />
-        <Route path='menu-test' element={<MenuTestPage />} />
         {/* Lazy Modules */}
         <Route
           path='apps/user-management/*'
           element={
             <SuspensedView>
               <UsersPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/KPI/home'
+          element={
+            <SuspensedView>
+              <KpiDashboard />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/KPI/therapist'
+          element={
+            <SuspensedView>
+              <KpiDetailTherapist />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/KPI/manager'
+          element={
+            <SuspensedView>
+              <KpiDetailManager />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='apps/KPI/manager/detail'
+          element={
+            <SuspensedView>
+              <KpiEmployeeDetail />
             </SuspensedView>
           }
         />
