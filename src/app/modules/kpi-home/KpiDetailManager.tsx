@@ -8,11 +8,6 @@ import { SimpleLineChart } from './components/SimpleLineChart'
 const KpiDetailManager = () => {
     return (
         <>
-            <Routes>
-                <Route element={<Outlet />}>
-                    <Route index element={<Navigate to='/apps/KPI/manager' />} />
-                </Route>
-            </Routes>
             <div className='app-container  container-xxxl '>
                 <div className='row g-5 g-xl-8'>
                     <ProfileHeader nama='Ilham Kurniawan' jabatan='Manager' targetPersen={30} foto='/media/avatars/300-6.jpg' />
