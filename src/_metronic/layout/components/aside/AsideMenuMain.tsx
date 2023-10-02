@@ -44,6 +44,12 @@ export function AsideMenuMain() {
       <AsideMenuItem to='/apps/KPI/Home'  title='KPI' icon='bi-shop' />
       <AsideMenuItem to='/apps/KPI/therapist'  title='KPI Therapist' icon='bi-shop' />
       <AsideMenuItem to='/apps/KPI/manager'  title='KPI Manager' icon='bi-shop' />
+      <div className='menu-item'>
+        <div className='menu-content pt-8 pb-2'>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Sales & Marketing</span>
+        </div>
+      </div>
+      <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Customer' />
     </>
   )
 }

@@ -15,6 +15,9 @@ import AddOutletWrapper from '../modules/outlet/outlet-add/AddOutlet'
 import EditOutletWrapper from '../modules/outlet/outlet-edit/EditOutlet'
 import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
+import CustomerListWrapper from '../modules/sales-marketing/customer/customer-list/CustomerList'
+import AddCustomerWrapper from '../modules/sales-marketing/customer/customer-add/AddCustomer'
+import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-edit/EditCustomer'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -54,6 +57,9 @@ const PrivateRoutes = () => {
         <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
         <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
         <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
+        <Route path='sales-marketing/customer/customer-list' element={<CustomerListWrapper />} />
+        <Route path='sales-marketing/customer/customer-list/add' element={<AddCustomerWrapper />} />
+        <Route path='sales-marketing/customer/customer-list/edit/:isView' element={<EditCustomerWrapper />} />
         <Route
           path='apps/store/*'
           element={
