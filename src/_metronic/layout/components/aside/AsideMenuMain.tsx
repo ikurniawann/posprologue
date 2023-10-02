@@ -1,6 +1,7 @@
 /* eslint-disable react/jsx-no-target-blank */
 import {useIntl} from 'react-intl'
 import {AsideMenuItem} from './AsideMenuItem'
+import {AsideMenuItemWithSub} from './AsideMenuItemWithSub'
 
 export function AsideMenuMain() {
   const intl = useIntl()
@@ -13,7 +14,9 @@ export function AsideMenuMain() {
         title={intl.formatMessage({id: 'MENU.DASHBOARD'})}
       />
       <AsideMenuItem to='/sales-forecast' icon='element-11' title='Sales vs Forecast' />
-      <AsideMenuItem to='/human-resource/employee' icon='element-11' title='Human Resources' />
+      <AsideMenuItemWithSub to='/human-resource/employee' icon='element-11' title='Human Resources'>
+        <AsideMenuItem to='/human-resource/employee' icon='people' title='Pegawai' />
+      </AsideMenuItemWithSub>
       <AsideMenuItem
         to='/apps/partner-organization/partners'
         icon='element-11'
@@ -41,9 +44,9 @@ export function AsideMenuMain() {
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>KPI</span>
         </div>
       </div>
-      <AsideMenuItem to='/apps/KPI/Home'  title='KPI' icon='bi-shop' />
-      <AsideMenuItem to='/apps/KPI/therapist'  title='KPI Therapist' icon='bi-shop' />
-      <AsideMenuItem to='/apps/KPI/manager'  title='KPI Manager' icon='bi-shop' />
+      <AsideMenuItem to='/apps/KPI/Home' title='KPI' icon='bi-shop' />
+      <AsideMenuItem to='/apps/KPI/therapist' title='KPI Therapist' icon='bi-shop' />
+      <AsideMenuItem to='/apps/KPI/manager' title='KPI Manager' icon='bi-shop' />
     </>
   )
 }
