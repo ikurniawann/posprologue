@@ -89,6 +89,23 @@ function groupingOnSelectAll<T>(
   setSelected(data.filter((item) => item.id).map((item) => item.id))
 }
 
+function groupingOnSelectAllV2<T>(
+  isAllSelected: boolean,
+  setSelected: Dispatch<SetStateAction<Array<ID>>>,
+  data?: Array<T & {id: any}>
+) {
+  if (isAllSelected) {
+    setSelected([])
+    return
+  }
+
+  if (!data || !data.length) {
+    return
+  }
+
+  setSelected(data.filter((item) => item.id).map((item) => item.id))
+}
+
 // Hook
 function useDebounce(value: string | undefined, delay: number) {
   // State and setters for debounced value
@@ -119,6 +136,7 @@ export {
   calculateIsAllDataSelected,
   groupingOnSelect,
   groupingOnSelectAll,
+  groupingOnSelectAllV2,
   useDebounce,
   isNotEmpty,
 }

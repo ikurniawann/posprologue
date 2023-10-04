@@ -21,10 +21,15 @@ const HeaderToolbar = () => {
       <div
         className={`${classes.headerContainer.join(
           ' '
-        )} py-6 py-lg-0 d-flex flex-column flex-lg-row align-items-lg-stretch justify-content-lg-between`}
+        )} py-6 py-lg-0 d-flex flex-row align-items-center justify-content-lg-between`}
       >
-        <DefaultTitle />
-        <div className='d-flex align-items-stretch overflow-auto pt-3 pt-lg-0'>
+        <div style={{flex: 1}}>
+          <DefaultTitle />
+        </div>
+        <div
+          className='d-flex align-items-stretch overflow-auto pt-3 pt-lg-0'
+          style={{flex: 'none'}}
+        >
           {/* begin::Action wrapper */}
           <div className='d-flex align-items-center me-5'>
             {/* begin::Actions */}

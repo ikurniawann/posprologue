@@ -1,0 +1,83 @@
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+
+export type FilterProduct = {
+  set_brand_partnership_id?: boolean
+  brand_partnership_id?: string
+  set_category_id?: boolean
+  category_id?: string
+  set_code_product?: boolean
+  code_product?: string
+  set_name?: boolean
+  name?: string
+  set_tags?: boolean
+  tags?: string[]
+  set_description?: boolean
+  description?: string
+  set_order_number?: boolean
+  order_number?: number
+}
+
+export type Product = {
+  id?: string
+  name?: string
+  tags?: string[]
+  category?: Category
+  created_at?: string
+  created_by?: string
+  images_url?: string[]
+  updated_at?: string
+  updated_by?: string
+  description?: string
+  code_product?: string
+  image_thumbnail_url?: string
+  brand_partnership_id?: string
+}
+
+export type Category = {
+  id?: string
+  name?: string
+  created_at?: string
+  created_by?: string
+  updated_at?: string
+  updated_by?: string
+  description?: string
+  order_number?: number
+  code_category?: string
+  image_thumbnail_url?: string
+}
+
+export type ProductQueryResponse = BaseResponse<Array<Product>>
+
+export const initialProduct: Product = {
+  image_thumbnail_url: 'https://picsum.photos/400x400',
+  name: 'Product A',
+  category: {
+    name: 'Category A',
+  },
+  description:
+    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+}
+
+export const initialFilter: BaseRequest<FilterProduct> = {
+  filter: {
+    set_brand_partnership_id: false,
+    brand_partnership_id: '',
+    set_category_id: false,
+    category_id: '',
+    set_code_product: false,
+    code_product: '',
+    set_name: false,
+    name: '',
+    set_tags: false,
+    tags: [''],
+    set_description: false,
+    description: '',
+    set_order_number: false,
+    order_number: 0,
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'DESC',
+}
