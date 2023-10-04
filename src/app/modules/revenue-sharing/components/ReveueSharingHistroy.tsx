@@ -76,8 +76,8 @@ const RevenueSharingHistory: React.FC<Props> = ({ className }) => {
             <div className="d-flex flex-wrap d-grid gap-5 px-9 mb-5">
               <div className="me-md-2">
                 <div className="d-flex mb-2">
-                    <span className="fs-4 fw-semibold text-gray-400 me-1">$</span>
-                    <span className="fs-2hx fw-bold text-gray-800 me-2 lh-1 ls-n2">12,706</span>
+                    <span className="fs-4 fw-semibold text-gray-400 me-1">Rp.</span>
+                    <span className="fs-2hx fw-bold text-gray-800 me-2 lh-1 ls-n2">2.706.000.000</span>
                 </div>
                 <span className="fs-6 fw-semibold text-gray-400">Transactions in April</span>
               </div>
