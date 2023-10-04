@@ -3,6 +3,9 @@ import {KTCard, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {PageLink, PageTitle, useLayout} from '../../../../../_metronic/layout/core'
 import {ModalProvider} from '../../../order/core/_ModalProvider'
 import {Link} from 'react-router-dom'
+import Select from 'react-select'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import moment from 'moment'
 
 const employeeBreadcrumbs: Array<PageLink> = [
   {
@@ -17,6 +20,21 @@ const employeeBreadcrumbs: Array<PageLink> = [
     isSeparator: true,
     isActive: false,
   },
+]
+
+const optionsMonth = [
+  { value: 'Januari', label: 'Januari' },
+  { value: 'Februari', label: 'Februari' },
+  { value: 'Maret', label: 'Maret' },
+  { value: 'April', label: 'April' },
+  { value: 'Mei', label: 'Mei' },
+  { value: 'Juni', label: 'Juni' },
+  { value: 'Juli', label: 'Juli' },
+  { value: 'Agustus', label: 'Agustus' },
+  { value: 'September', label: 'September' },
+  { value: 'Oktober', label: 'Oktober' },
+  { value: 'November', label: 'November' },
+  { value: 'Desember', label: 'Desember' },
 ]
 
 const AddEmployeePage: FC = () => {
@@ -114,26 +132,10 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8'>
                     <div className='row'>
                       <div className='col-lg-6 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='brand'
-                        >
-                          <option value=''>Select Brand...</option>
-                          <option value='brand-1'>Brand 1</option>
-                          <option value='brand-2'>Brand 2</option>
-                          <option value='brand-3'>Brand 3</option>
-                        </select>
+                        <Select options={optionsMonth} placeholder='Select Brand' />
                       </div>
                       <div className='col-lg-6 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='sub-brand'
-                        >
-                          <option value=''>Select Sub Brand...</option>
-                          <option value='sub-brand-1'>Sub Brand 1</option>
-                          <option value='sub-brand-2'>Sub Brand 2</option>
-                          <option value='sub-brand-3'>Sub Brand 3</option>
-                        </select>
+                        <Select options={optionsMonth} placeholder='Select Sub Brand' />
                       </div>
                     </div>
                   </div>
@@ -141,15 +143,7 @@ const AddEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Outlet</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='outlet'
-                    >
-                      <option value=''>Select Outlet...</option>
-                      <option value='outlet-1'>Outlet 1</option>
-                      <option value='outlet-2'>Outlet 2</option>
-                      <option value='outlet-3'>Outlet 3</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Outlet' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -161,7 +155,7 @@ const AddEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                          className='form-control form-control-lg  mb-3 mb-lg-0'
                           placeholder='Fullname'
                           name='fName'
                         />
@@ -169,7 +163,7 @@ const AddEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg '
                           placeholder='Nickname'
                           name='lName'
                         />
@@ -180,15 +174,7 @@ const AddEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Job Title</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='job-title'
-                    >
-                      <option value=''>Select Job Title...</option>
-                      <option value='outlet-1'>Job Title 1</option>
-                      <option value='outlet-2'>Job Title 2</option>
-                      <option value='outlet-3'>Job Title 3</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Job Title' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -196,25 +182,34 @@ const AddEmployeePage: FC = () => {
                     Date of Birth
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <input
-                      type='date'
-                      className='form-control form-control-lg form-control-solid'
-                      placeholder='Date of Birth'
-                      name='dob'
-                    />
+                  <DateRangePicker
+                        initialSettings={{
+                          singleDatePicker: true,
+                          showDropdowns: true,
+                          startDate: moment().format('MM/dd/yyyy'),
+                        }}
+                        onCallback={(start) => {
+                          // setForm({...form, booking_date: start})
+                        }}
+                      >
+                        <div className='d-flex align-items-center position-relative w-100'>
+                          <input
+                            type='text'
+                            id='book_date'
+                            className='form-control w-100 pe-10'
+                            placeholder={'Select Date of Birth'}
+                            // value={form.booking_date?.format('DD MMMM yyyy')}
+                            readOnly
+                          />
+                          <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                        </div>
+                      </DateRangePicker>
                   </div>
                 </div>
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Gender</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='gender'
-                    >
-                      <option value=''>Select Gender...</option>
-                      <option value='pria'>Pria</option>
-                      <option value='wanita'>Wanita</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Gender' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -224,7 +219,7 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg '
                       placeholder='Phone Number'
                       name='phone-number'
                     />
@@ -235,17 +230,7 @@ const AddEmployeePage: FC = () => {
                     Marital Status
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='marital-status'
-                    >
-                      <option value=''>Select Marital Status...</option>
-                      <option value='marital-status-1'>Marital Status 1</option>
-                      <option value='marital-status-2'>Marital Status 2</option>
-                      <option value='marital-status-3'>Marital Status 3</option>
-                      <option value='marital-status-4'>Marital Status 4</option>
-                      <option value='marital-status-5'>Marital Status 5</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Marital Status' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -255,7 +240,7 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg '
                       placeholder='Email'
                       name='email'
                     />
@@ -268,7 +253,7 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg '
                       placeholder='Address (ID Card)'
                       name='address-id-card'
                     />
@@ -281,7 +266,7 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg '
                       placeholder='Address (Domicile)'
                       name='address-domicile'
                     />
@@ -292,12 +277,28 @@ const AddEmployeePage: FC = () => {
                     Join Date
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <input
-                      type='date'
-                      className='form-control form-control-lg form-control-solid'
-                      placeholder='Join Date'
-                      name='join-date'
-                    />
+                  <DateRangePicker
+                        initialSettings={{
+                          singleDatePicker: true,
+                          showDropdowns: true,
+                          startDate: moment().format('MM/dd/yyyy'),
+                        }}
+                        onCallback={(start) => {
+                          // setForm({...form, booking_date: start})
+                        }}
+                      >
+                        <div className='d-flex align-items-center position-relative w-100'>
+                          <input
+                            type='text'
+                            id='book_date'
+                            className='form-control w-100 pe-10'
+                            placeholder={'Select Join Date'}
+                            // value={form.booking_date?.format('DD MMMM yyyy')}
+                            readOnly
+                          />
+                          <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                        </div>
+                      </DateRangePicker>
                   </div>
                 </div>
               </div>
@@ -329,7 +330,7 @@ const AddEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                          className='form-control form-control-lg  mb-3 mb-lg-0'
                           placeholder='Nomor Induk Karyawan (NIK)'
                           name='fName'
                         />
@@ -337,7 +338,7 @@ const AddEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg '
                           placeholder='Nickname'
                           name='lName'
                         />
@@ -352,7 +353,7 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg '
                       placeholder='NPWP'
                       name='npwp'
                     />
@@ -361,20 +362,7 @@ const AddEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='marital-status'
-                    >
-                      <option value=''>Select Bank...</option>
-                      <option value='bri'>Bank Rakyat Indonesia (BRI)</option>
-                      <option value='marital-status-2'>Bank Mandiri</option>
-                      <option value='marital-status-3'>Bank Negara Indonesia (BNI)</option>
-                      <option value='marital-status-4'>Bank Central Asia (BCA)</option>
-                      <option value='marital-status-5'>Bank Danamon</option>
-                      <option value='marital-status-5'>Bank CIMB Niaga</option>
-                      <option value='marital-status-5'>Bank Panin</option>
-                      <option value='marital-status-5'>Bank Permata</option>
-                    </select>
+                  <Select options={optionsMonth} placeholder='Select Bank' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -384,7 +372,7 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg '
                       placeholder='Bank Account'
                       name='bank-account'
                     />
@@ -393,17 +381,7 @@ const AddEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Insurance</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='marital-status'
-                    >
-                      <option value=''>Select Insurance...</option>
-                      <option value='insurance-1'>Insurance Company 1</option>
-                      <option value='insurance-2'>Insurance Company 2</option>
-                      <option value='insurance-3'>Insurance Company 3</option>
-                      <option value='insurance-4'>Insurance Company 4</option>
-                      <option value='insurance-5'>Insurance Company 5</option>
-                    </select>
+                  <Select options={optionsMonth} placeholder='Select Insurance' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -413,7 +391,7 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg '
                       placeholder='Insurance Number'
                       name='insurance-number'
                     />
@@ -426,7 +404,7 @@ const AddEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg '
                       placeholder='BPJS Ketenagakerjaan'
                       name='bpjs-ketenagakerjaan'
                     />
@@ -435,14 +413,7 @@ const AddEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Social Media</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='marital-status'
-                    >
-                      <option value=''>Select Social Media...</option>
-                      <option value='instagram'>Instagram</option>
-                      <option value='tik-tok'>Tik-tok</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Social Media' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -452,7 +423,7 @@ const AddEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                          className='form-control form-control-lg  mb-3 mb-lg-0'
                           placeholder='Username'
                           name='fName'
                         />
@@ -460,7 +431,7 @@ const AddEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg '
                           placeholder='Url'
                           name='lName'
                         />
