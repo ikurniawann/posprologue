@@ -1,21 +1,95 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC} from 'react'
-import {PageTitle} from '../../../_metronic/layout/core'
+import {FC, useState} from 'react'
+import {PageLink, PageTitle} from '../../../_metronic/layout/core'
+import { optionsBrand, optionsMonth, optionsOutlet, optionsSubBrand, optionsYear } from '../../utils'
+import Select from 'react-select'
 
-import {ChartsWidget1} from '../../../_metronic/partials/widgets'
+const usersBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'Report',
+    path: '',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+  {
+    title: 'Sales',
+    path: '',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
 
 const DashboardForecastPage: FC = () => {
+  const [activeTab, setActiveTab] = useState<string>("overview")
+
   return (
     <>
-      {/* begin::Row */}
-      <div className='row g-5 g-xl-10 mb-5 mb-xl-10'>
-        {/* begin::Col */}
-        <div className='col-12 mb-md-5 mb-xl-10'>
-          <ChartsWidget1 className='card-xl-stretch mb-xl-8' />
-        </div>
-        {/* end::Col */}
+      <PageTitle breadcrumbs={usersBreadcrumbs}>Dashboard Sales vs Forecast</PageTitle>
+      <div className="bg-white px-8">
+        <ul className="nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bold">
+          <li className="nav-item mt-2">
+            <a onClick={() => setActiveTab("overview")} className={`cursor-pointer nav-link text-active-primary ms-0 me-10 py-5 ${activeTab === 'overview' ? "active" : ""}`}>
+              Overview
+            </a>
+          </li>
+          <li className="nav-item mt-2">
+            <a onClick={() => setActiveTab("detail")} className={`cursor-pointer nav-link text-active-primary ms-0 me-10 py-5 ${activeTab === 'detail' ? "active" : ""}`}>
+              Detail
+            </a>
+          </li>
+        </ul>
       </div>
-      {/* end::Row */}
+
+      <div className="bg-white p-8 border border-secondary rounded-4 mt-8 mb-8">
+        <div className="d-flex align-items-center">
+          <div>
+            <div className='me-4 text-primary fs-3'>
+              <span
+                className='bi fs-3 bi-chevron-left'
+              />
+              Back
+            </div>
+          </div>
+          <div className="me-4">
+            <Select options={optionsBrand} placeholder="All Brand" />
+          </div>
+          <div className="me-4">
+            <Select options={optionsSubBrand} placeholder="All Sub Brand" />
+          </div>
+          <div className="me-4">
+            <Select options={optionsOutlet} placeholder="All Outlet" />
+          </div>
+          <div className="me-4">
+            <Select options={optionsMonth} placeholder="Select Month" />
+          </div>
+          <div className="me-4">
+            <Select options={optionsYear} placeholder="Select Year" />
+          </div>
+          <div className="me-4">
+            <button className='border border-primary py-1 px-6 bg-primary rounded-1 text-white'>Search</button>
+          </div>
+        </div>
+      </div>
+
+      {/* {
+        activeTab === "overview" ? (
+          <Overview />
+        ) : (
+          <Detail />
+        )
+      } */}
     </>
   )
 }
