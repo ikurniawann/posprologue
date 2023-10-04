@@ -18,6 +18,9 @@ import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrga
 import CustomerListWrapper from '../modules/sales-marketing/customer/customer-list/CustomerList'
 import AddCustomerWrapper from '../modules/sales-marketing/customer/customer-add/AddCustomer'
 import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-edit/EditCustomer'
+import ContractEmployeeListWrapper from '../modules/human-resources/contract-employee/contract-employee-list/ContractEmployeeList'
+import AddContractEmployeeWrapper from '../modules/human-resources/contract-employee/contract-employee-add/AddContractEmployee'
+import EditContractEmployeeWrapper from '../modules/human-resources/contract-employee/contract-employee-edit/EditContractEmployee'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -54,6 +57,9 @@ const PrivateRoutes = () => {
         <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
         <Route path='human-resource/employee/add' element={<AddEmployeeWrapper />} />
         <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} />
+        <Route path='human-resource/contract-employee' element={<ContractEmployeeListWrapper />} />
+        <Route path='human-resource/contract-employee/add' element={<AddContractEmployeeWrapper />} />
+        <Route path='human-resource/contract-employee/edit/:isView' element={<EditContractEmployeeWrapper />} />
         <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
         <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
         <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
