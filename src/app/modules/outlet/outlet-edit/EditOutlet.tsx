@@ -1,8 +1,11 @@
-import {FC, useEffect, useLayoutEffect} from 'react'
-import {Link, useParams} from 'react-router-dom'
-import {KTCard, toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {PageLink, PageTitle, useLayout} from '../../../../_metronic/layout/core'
-import {ModalProvider} from '../../order/core/_ModalProvider'
+import { FC, useEffect, useLayoutEffect } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { KTCard, toAbsoluteUrl } from '../../../../_metronic/helpers'
+import { PageLink, PageTitle, useLayout } from '../../../../_metronic/layout/core'
+import { ModalProvider } from '../../order/core/_ModalProvider'
+import Select from 'react-select'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import moment from 'moment'
 
 const outletBreadcrumbs: Array<PageLink> = [
   {
@@ -19,8 +22,66 @@ const outletBreadcrumbs: Array<PageLink> = [
   },
 ]
 
+const optionsMailType = [
+  { value: 'daily-sales', label: 'Daily Sales' },
+  { value: 'inventory-alert', label: 'Inventory Alert' },
+  { value: 'account-receivable-notification', label: 'Account Receivable Notification' },
+  { value: 'employee-contract-notification', label: 'Employee Contract Notification' },
+  { value: 'outlet-partnership-contract', label: 'Outlet Partnership Contract' },
+]
+
+const optionsOrganization = [
+  { value: 'organization_1', label: 'Organization 1' },
+  { value: 'organization_2', label: 'Organization 2' },
+  { value: 'organization_3', label: 'Organization 3' },
+]
+
+const optionsArea = [
+  { value: 'area_1', label: 'Area 1' },
+  { value: 'area_2', label: 'Area 2' },
+  { value: 'area_3', label: 'Area 3' },
+]
+
+const optionsBrand = [
+  { value: 'brand_1', label: 'Brand 1' },
+  { value: 'brand_2', label: 'Brand 2' },
+  { value: 'brand_3', label: 'Brand 3' },
+]
+
+const optionsSubBrand = [
+  { value: 'sub_brand_1', label: 'Sub Brand 1' },
+  { value: 'sub_brand_2', label: 'Sub Brand 2' },
+  { value: 'sub_brand_3', label: 'Sub Brand 3' },
+]
+
+const optionsRegion = [
+  { value: 'region_1', label: 'Region 1' },
+  { value: 'region_2', label: 'Region 2' },
+  { value: 'region_3', label: 'Region 3' },
+]
+
+const optionsCity = [
+  { value: 'city_1', label: 'City 1' },
+  { value: 'city_2', label: 'City 2' },
+  { value: 'city_3', label: 'City 3' },
+]
+
+const optionsPartnerOrganization = [
+  { value: 'partner_organization_1', label: 'Partner Organization 1' },
+  { value: 'partner_organization_2', label: 'Partner Organization 2' },
+  { value: 'partner_organization_3', label: 'Partner Organization 3' },
+]
+
+const optionsBank = [
+  { value: 'bri', label: 'Bank Rakyat Indonesia (BRI)' },
+  { value: 'mandiri', label: 'Bank Mandiri' },
+  { value: 'bca', label: 'Bank Central Asia (BCA)' },
+  { value: 'danamon', label: 'Bank Danamon' },
+  { value: 'cimb-niaga', label: 'Bank CIMB Niaga' },
+]
+
 const EditOutletPage: FC = () => {
-  const {isView} = useParams() // Access the user ID from the URL
+  const { isView } = useParams() // Access the user ID from the URL
   const date = new Date()
 
   useEffect(() => {
@@ -31,7 +92,7 @@ const EditOutletPage: FC = () => {
   return (
     <>
       <ModalProvider>
-      <KTCard className='py-0 pt-0 ps-9 pe-9'>
+        <KTCard className='py-0 pt-0 ps-9 pe-9'>
           <div className='d-flex overflow-auto h-55px'>
             <ul className='nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bolder flex-nowrap'>
               <li className='nav-item'>
@@ -178,26 +239,10 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
-                            <select
-                              className='form-select form-select-solid form-select-lg fw-bold'
-                              name='brand'
-                              disabled={isView === 'true' ? true : false}
-                            >
-                              <option value='brand-1'>Brand 1</option>
-                              <option value='brand-2'>Brand 2</option>
-                              <option value='brand-3'>Brand 3</option>
-                            </select>
+                            <Select isDisabled={isView === 'true' ? true : false} options={optionsBrand} placeholder='Select Brand' />
                           </div>
                           <div className='col-lg-6 fv-row'>
-                            <select
-                              className='form-select form-select-solid form-select-lg fw-bold'
-                              name='sub-brand'
-                              disabled={isView === 'true' ? true : false}
-                            >
-                              <option value='sub-brand-1'>Sub Brand 1</option>
-                              <option value='sub-brand-2'>Sub Brand 2</option>
-                              <option value='sub-brand-3'>Sub Brand 3</option>
-                            </select>
+                            <Select isDisabled={isView === 'true' ? true : false} options={optionsSubBrand} placeholder='Select Sub Brand' />
                           </div>
                         </div>
                       </div>
@@ -205,15 +250,7 @@ const EditOutletPage: FC = () => {
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Area</label>
                       <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='area'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='wib'>WIB</option>
-                          <option value='wita'>WITA</option>
-                          <option value='wit'>WIT</option>
-                        </select>
+                        <Select isDisabled={isView === 'true' ? true : false} options={optionsArea} placeholder='Select Area' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -221,29 +258,13 @@ const EditOutletPage: FC = () => {
                         Region
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='region'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='region-1'>Region 1</option>
-                          <option value='region-2'>Region 2</option>
-                          <option value='region-2'>Region 3</option>
-                        </select>
+                        <Select isDisabled={isView === 'true' ? true : false} options={optionsRegion} placeholder='Select Region' />
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6 required'>City</label>
                       <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='city'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='city-1'>Bandung</option>
-                          <option value='city-2'>Jakarta</option>
-                          <option value='city-2'>Bogor</option>
-                        </select>
+                        <Select isDisabled={isView === 'true' ? true : false} options={optionsCity} placeholder='Select City' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -253,7 +274,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Outlet Name'
                           name='outlet-name'
                           defaultValue={'Hotel Vio Bandung'}
@@ -266,7 +287,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Address'
                           name='outlet-name'
                           defaultValue={'Jalan Pasteur, Bandung'}
@@ -279,7 +300,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Phone Number'
                           name='phone-number'
                           defaultValue={'081122334455'}
@@ -294,7 +315,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Email'
                           name='email'
                           defaultValue={'vio.bandung@gmail.com'}
@@ -309,7 +330,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Url Website'
                           name='url-website'
                           defaultValue={'vio.bandung.com'}
@@ -324,7 +345,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Url Instagram'
                           name='url-instagram'
                           defaultValue={'instagram.com/vio.bandung'}
@@ -339,7 +360,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Url Tiktok'
                           name='url-tiktok'
                           defaultValue={'tiktok.com/vio.bandung'}
@@ -379,34 +400,13 @@ const EditOutletPage: FC = () => {
                         Organization Name
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='organization-name'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='organization-1'>Organization 1</option>
-                          <option value='organization-2'>Organization 2</option>
-                          <option value='organization-3'>Organization 3</option>
-                        </select>
+                        <Select isDisabled={isView === 'true' ? true : false} options={optionsOrganization} placeholder='Select Organization Name' />
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
                       <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='marital-status'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='bri'>Bank Rakyat Indonesia (BRI)</option>
-                          <option value='marital-status-2'>Bank Mandiri</option>
-                          <option value='marital-status-3'>Bank Negara Indonesia (BNI)</option>
-                          <option value='marital-status-4'>Bank Central Asia (BCA)</option>
-                          <option value='marital-status-5'>Bank Danamon</option>
-                          <option value='marital-status-5'>Bank CIMB Niaga</option>
-                          <option value='marital-status-5'>Bank Panin</option>
-                          <option value='marital-status-5'>Bank Permata</option>
-                        </select>
+                        <Select isDisabled={isView === 'true' ? true : false} options={optionsBank} placeholder='Select Bank' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -416,7 +416,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Bank Account'
                           name='bank-account'
                           defaultValue={'1234567'}
@@ -458,7 +458,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Tax (%)'
                           name='tax'
                           defaultValue={'0.11'}
@@ -473,7 +473,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Services (%)'
                           name='services'
                           defaultValue={'0.05'}
@@ -488,7 +488,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Tax Order Number'
                           name='tax-order-number'
                           defaultValue={'1'}
@@ -499,24 +499,7 @@ const EditOutletPage: FC = () => {
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
                       <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='pushmail-type'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='daily-sales'>Daily Sales</option>
-                          <option value='inventory-alert'>Inventory Alert</option>
-                          <option value='account-receivable-notification'>
-                            Account Receivable Notification
-                          </option>
-                          <option value='employee-contract-notification'>
-                            Employee Contract Notification
-                          </option>
-                          <option value='outlet-partnership-contract'>
-                            Outlet Partnership Contract
-                          </option>
-                          \
-                        </select>
+                        <Select isDisabled={isView === 'true' ? true : false} options={optionsMailType} placeholder='Select Pushmail Type' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -526,7 +509,7 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Email'
                           name='email'
                           defaultValue={'vio.bandung@gmail.com'}
@@ -555,156 +538,167 @@ const EditOutletPage: FC = () => {
                 aria-controls='kt_detail_information'
               >
                 <div className='card-title m-0'>
-                  <h3 className='fw-bolder m-0'>Configuration</h3>
+                  <h3 className='fw-bolder m-0'>Partnership Contract</h3>
                 </div>
               </div>
               <div id='kt_detail_information' className='collapse show'>
                 <form noValidate className='form'>
                   <div className='card-body border-top p-9'>
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span className=''>Nomor Induk Karyawan (NIK)</span>
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>
+                        <span className=''>Partner Organization</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg form-control-solid'
-                          placeholder='Nomor Induk Karyawan (NIK)'
-                          name='nik'
-                          defaultValue={'1234567890'}
-                          readOnly={isView === 'true' ? true : false}
-                        />
+                        <Select isDisabled={isView === 'true' ? true : false} options={optionsPartnerOrganization} placeholder='Select Partner Organization' />
                       </div>
                     </div>
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span className=''>NPWP</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg form-control-solid'
-                          placeholder='NPWP'
-                          name='npwp'
-                          defaultValue={'1234567890'}
-                          readOnly={isView === 'true' ? true : false}
-                        />
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>Start / End Date</label>
+                      <div className='col-lg-8'>
+                        <div className='row'>
+                          <div className='col-lg-6 fv-row'>
+                            <DateRangePicker
+                              initialSettings={{
+                                singleDatePicker: true,
+                                showDropdowns: true,
+                                startDate: moment().format('MM/dd/yyyy'),
+                              }}
+                              onCallback={(start) => {
+                                // setForm({...form, booking_date: start})
+                              }}
+                            >
+                              <div className='d-flex align-items-center position-relative w-100'>
+                                <input
+                                  type='text'
+                                  id='book_date'
+                                  className='form-control w-100 pe-10'
+                                  placeholder={'Start Date'}
+                                  // value={form.booking_date?.format('DD MMMM yyyy')}
+                                  readOnly
+                                />
+                                <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                              </div>
+                            </DateRangePicker>
+                          </div>
+                          <div className='col-lg-6 fv-row'>
+                            <DateRangePicker
+                              initialSettings={{
+                                singleDatePicker: true,
+                                showDropdowns: true,
+                                startDate: moment().format('MM/dd/yyyy'),
+                              }}
+                              onCallback={(start) => {
+                                // setForm({...form, booking_date: start})
+                              }}
+                            >
+                              <div className='d-flex align-items-center position-relative w-100'>
+                                <input
+                                  type='text'
+                                  id='book_date'
+                                  className='form-control w-100 pe-10'
+                                  placeholder={'End Date'}
+                                  // value={form.booking_date?.format('DD MMMM yyyy')}
+                                  readOnly
+                                />
+                                <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                              </div>
+                            </DateRangePicker>
+                          </div>
+                        </div>
                       </div>
                     </div>
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
-                      <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='marital-status'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='bri'>Bank Rakyat Indonesia (BRI)</option>
-                          <option value='marital-status-2'>Bank Mandiri</option>
-                          <option value='marital-status-3'>Bank Negara Indonesia (BNI)</option>
-                          <option value='marital-status-4'>Bank Central Asia (BCA)</option>
-                          <option value='marital-status-5'>Bank Danamon</option>
-                          <option value='marital-status-5'>Bank CIMB Niaga</option>
-                          <option value='marital-status-5'>Bank Panin</option>
-                          <option value='marital-status-5'>Bank Permata</option>
-                        </select>
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>Outlet / Partner Profit Sharing (%)</label>
+                      <div className='col-lg-8'>
+                        <div className='row'>
+                          <div className='col-lg-6 fv-row'>
+                            <input
+                              type='number'
+                              step='0.01'
+                              className='form-control form-control-lg mb-3 mb-lg-0'
+                              placeholder='Outlet Profit Sharing'
+                              name='fName'
+                              readOnly={isView === 'true' ? true : false}
+                            />
+                          </div>
+                          <div className='col-lg-6 fv-row'>
+                            <input
+                              type='number'
+                              step='0.01'
+                              className='form-control form-control-lg mb-3 mb-lg-0'
+                              placeholder='Partner Profit Sharing'
+                              name='fName'
+                              readOnly={isView === 'true' ? true : false}
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span>Bank Account</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg form-control-solid'
-                          placeholder='Bank Account'
-                          name='bank-account'
-                          defaultValue={'1234567'}
-                          readOnly={isView === 'true' ? true : false}
-                        />
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>Outlet / Partner Service Charge Sharing (%)</label>
+                      <div className='col-lg-8'>
+                        <div className='row'>
+                          <div className='col-lg-6 fv-row'>
+                            <input
+                              type='number'
+                              step='0.01'
+                              className='form-control form-control-lg mb-3 mb-lg-0'
+                              placeholder='Outlet Service Charge Sharing'
+                              name='fName'
+                              readOnly={isView === 'true' ? true : false}
+                            />
+                          </div>
+                          <div className='col-lg-6 fv-row'>
+                            <input
+                              type='number'
+                              step='0.01'
+                              className='form-control form-control-lg mb-3 mb-lg-0'
+                              placeholder='Partner Service Charge Sharing'
+                              name='fName'
+                              readOnly={isView === 'true' ? true : false}
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
+
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>Insurance</label>
-                      <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='marital-status'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='insurance-1'>Insurance Company 1</option>
-                          <option value='insurance-2'>Insurance Company 2</option>
-                          <option value='insurance-3'>Insurance Company 3</option>
-                          <option value='insurance-4'>Insurance Company 4</option>
-                          <option value='insurance-5'>Insurance Company 5</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span>Insurance Number</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg form-control-solid'
-                          placeholder='Insurance Number'
-                          name='insurance-number'
-                          defaultValue={'1234567'}
-                          readOnly={isView === 'true' ? true : false}
-                        />
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span>BPJS Ketenagakerjaan</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg form-control-solid'
-                          placeholder='BPJS Ketenagakerjaan'
-                          name='bpjs-ketenagakerjaan'
-                          defaultValue={'1234567890'}
-                          readOnly={isView === 'true' ? true : false}
-                        />
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>Social Media</label>
-                      <div className='col-lg-8 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='marital-status'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='instagram'>Instagram</option>
-                          <option value='tik-tok'>Tik-tok</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'></label>
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>Signed By</label>
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
                             <input
                               type='text'
-                              className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                              placeholder='Username'
+                              className='form-control form-control-lg mb-3 mb-lg-0'
+                              placeholder='Full Name'
                               name='fName'
-                              defaultValue={'john'}
                               readOnly={isView === 'true' ? true : false}
                             />
                           </div>
                           <div className='col-lg-6 fv-row'>
                             <input
                               type='text'
-                              className='form-control form-control-lg form-control-solid'
-                              placeholder='Url'
-                              name='lName'
-                              defaultValue={'instagram.com/john'}
+                              className='form-control form-control-lg mb-3 mb-lg-0'
+                              placeholder='Position'
+                              name='fName'
+                              readOnly={isView === 'true' ? true : false}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className='row mb-6'>
+                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                        Remarks
+                      </label>
+                      <div className='col-lg-8'>
+                        <div className='row'>
+                          <div className='col-lg-12 fv-row'>
+                            <input
+                              type='text'
+                              className='form-control form-control-lg mb-3 mb-lg-0'
+                              placeholder='Remarks'
+                              name='fName'
                               readOnly={isView === 'true' ? true : false}
                             />
                           </div>
@@ -840,7 +834,7 @@ const EditOutletPage: FC = () => {
 }
 
 const EditOutletWrapper: FC = () => {
-  const {isView} = useParams() // Access the user ID from the URL
+  const { isView } = useParams() // Access the user ID from the URL
   return (
     <>
       <PageTitle breadcrumbs={outletBreadcrumbs}>
