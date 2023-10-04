@@ -21,6 +21,7 @@ import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-ed
 import ContractEmployeeListWrapper from '../modules/human-resources/contract-employee/contract-employee-list/ContractEmployeeList'
 import AddContractEmployeeWrapper from '../modules/human-resources/contract-employee/contract-employee-add/AddContractEmployee'
 import EditContractEmployeeWrapper from '../modules/human-resources/contract-employee/contract-employee-edit/EditContractEmployee'
+import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -51,7 +52,6 @@ const PrivateRoutes = () => {
         {/* Pages */}
         <Route path='dashboard' element={<DashboardWrapper />} />
         <Route path='book-order' element={<BookOrderPage />} />
-        <Route path='sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
         <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
@@ -66,6 +66,8 @@ const PrivateRoutes = () => {
         <Route path='sales-marketing/customer/customer-list' element={<CustomerListWrapper />} />
         <Route path='sales-marketing/customer/customer-list/add' element={<AddCustomerWrapper />} />
         <Route path='sales-marketing/customer/customer-list/edit/:isView' element={<EditCustomerWrapper />} />
+        <Route path='report/sales/revenue-sharing' element={<RevenueSharingWrapper />} />
+        <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route
           path='apps/store/*'
           element={
