@@ -15,7 +15,7 @@ export function AsideMenuMain() {
       />
       <AsideMenuItem to='/sales-forecast' icon='element-11' title='Sales vs Forecast' />
       <AsideMenuItemWithSub to='/human-resource/employee' icon='element-11' title='Human Resources'>
-        <AsideMenuItem to='/human-resource/employee' icon='people' title='Pegawai' />
+        <AsideMenuItem to='/human-resource/employee' icon='people' title='Employee' />
       </AsideMenuItemWithSub>
       <AsideMenuItem
         to='/apps/partner-organization/partners'

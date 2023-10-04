@@ -23,7 +23,7 @@ const usersColumns: ReadonlyArray<Column<User>> = [
     accessor: 'email',
   },
   {
-    Header: (props) => <PartnerCustomHeader tableProps={props} title='Person in Charger' className='min-w-125px' />,
+    Header: (props) => <PartnerCustomHeader tableProps={props} title='Person in Charge' className='min-w-125px' />,
     id: 'person-in-charger',
     Cell: ({...props}) => <PartnerPersonInChargeCell user={props.data[props.row.index]} />,
   },

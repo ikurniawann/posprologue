@@ -6,6 +6,7 @@ import {
   profileDetailsInitValues as initialValues,
 } from '../../../../accounts/components/settings/SettingsModel'
 import { useNavigate } from 'react-router-dom'
+import Select from 'react-select'
 
 const profileDetailsSchema = Yup.object().shape({
   fName: Yup.string().required('First name is required'),
@@ -18,6 +19,14 @@ const profileDetailsSchema = Yup.object().shape({
   timeZone: Yup.string().required('Time zone is required'),
   currency: Yup.string().required('Currency is required'),
 })
+
+const optionsMonth = [
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' },
+  { value: '4', label: '4' },
+  { value: '5', label: '5' },
+]
 
 type Props = {
   id?: string,
@@ -100,7 +109,7 @@ const PartnerGeneralInformationTab: FC<Props> = ({ id, isView }) => {
               <div className='col-lg-8 fv-row'>
                 <input
                   type='text'
-                  className='form-control form-control-lg form-control-solid'
+                  className='form-control form-control-lg'
                   placeholder='Company name'
                   disabled={isView ?? false}
                   {...formik.getFieldProps('company')}
@@ -119,7 +128,7 @@ const PartnerGeneralInformationTab: FC<Props> = ({ id, isView }) => {
               <div className='col-lg-8 fv-row'>
                 <input
                   type='text'
-                  className='form-control form-control-lg form-control-solid'
+                  className='form-control form-control-lg'
                   placeholder='Name'
                   disabled={isView ?? false}
                   {...formik.getFieldProps('fName')}
@@ -140,7 +149,7 @@ const PartnerGeneralInformationTab: FC<Props> = ({ id, isView }) => {
               <div className='col-lg-8 fv-row'>
                 <input
                   type='text'
-                  className='form-control form-control-lg form-control-solid'
+                  className='form-control form-control-lg'
                   placeholder='Company website'
                   disabled={isView ?? false}
                   {...formik.getFieldProps('companySite')}
@@ -161,7 +170,7 @@ const PartnerGeneralInformationTab: FC<Props> = ({ id, isView }) => {
               <div className='col-lg-8 fv-row'>
                 <input
                   type='tel'
-                  className='form-control form-control-lg form-control-solid'
+                  className='form-control form-control-lg'
                   placeholder='Phone number'
                   disabled={isView ?? false}
                   {...formik.getFieldProps('contactPhone')}
@@ -182,7 +191,7 @@ const PartnerGeneralInformationTab: FC<Props> = ({ id, isView }) => {
               <div className='col-lg-8 fv-row'>
                 <input
                   type='email'
-                  className='form-control form-control-lg form-control-solid'
+                  className='form-control form-control-lg'
                   placeholder='Email'
                   disabled={isView ?? false}
                   {...formik.getFieldProps('lName')}
@@ -199,18 +208,7 @@ const PartnerGeneralInformationTab: FC<Props> = ({ id, isView }) => {
               <label className='col-lg-4 col-form-label required fw-bold fs-6'>Brand Cluster</label>
 
               <div className='col-lg-8 fv-row'>
-                <select
-                  className='form-select form-select-solid form-select-lg'
-                  disabled={isView ?? false}
-                  {...formik.getFieldProps('currency')}
-                >
-                  <option value=''>Select a brand cluster..</option>
-                  <option value='USD'>1</option>
-                  <option value='GBP'>2</option>
-                  <option value='AUD'>3</option>
-                  <option value='JPY'>4</option>
-                  <option value='SEK'>5</option>
-                </select>
+              <Select options={optionsMonth} placeholder='Select Brand Cluster' />
                 {formik.touched.currency && formik.errors.currency && (
                   <div className='fv-plugins-message-container'>
                     <div className='fv-help-block'>{formik.errors.currency}</div>

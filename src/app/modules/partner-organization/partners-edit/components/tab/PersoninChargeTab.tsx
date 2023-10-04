@@ -146,7 +146,7 @@ const PersoninChargeTab: FC<Props> = ({ id, isView }) => {
                   <div className='col-lg-12 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                      className='form-control form-control-lg mb-3 mb-lg-0'
                       placeholder='First name'
                       disabled={isView ?? false}
                       {...formik.getFieldProps('fName')}
@@ -167,7 +167,7 @@ const PersoninChargeTab: FC<Props> = ({ id, isView }) => {
               <div className='col-lg-8 fv-row'>
                 <input
                   type='text'
-                  className='form-control form-control-lg form-control-solid'
+                  className='form-control form-control-lg'
                   placeholder='Company name'
                   disabled={isView ?? false}
                   {...formik.getFieldProps('company')}
