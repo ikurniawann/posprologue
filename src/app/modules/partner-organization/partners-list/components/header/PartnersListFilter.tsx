@@ -84,12 +84,12 @@ const PartnersListFilter = () => {
           {/* end::Input group */}
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Person In Charger:</label>
+            <label className='form-label fs-6 fw-bold'>Person In Charge:</label>
             <input
               type='text'
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
-              placeholder='Person In Charger'
+              placeholder='Person In Charge'
               // value={searchTerm}
               // onChange={(e) => setSearchTerm(e.target.value)}
             />

@@ -1,13 +1,15 @@
-import {FC, useEffect, useLayoutEffect} from 'react'
-import {KTCard, KTSVG, toAbsoluteUrl} from '../../../../../_metronic/helpers'
-import {PageLink, PageTitle, useLayout} from '../../../../../_metronic/layout/core'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
-import {Link, useParams} from 'react-router-dom'
+import { FC, useEffect, useLayoutEffect } from 'react'
+import { KTCard, KTSVG, toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { PageLink, PageTitle, useLayout } from '../../../../../_metronic/layout/core'
+import { ModalProvider } from '../../../order/core/_ModalProvider'
+import { Link, useParams } from 'react-router-dom'
 import moment from 'moment'
+import Select from 'react-select'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
 
 const employeeBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Pegawai',
+    title: 'Employee',
     path: '/human-resource/employee',
     isSeparator: false,
     isActive: false,
@@ -20,8 +22,23 @@ const employeeBreadcrumbs: Array<PageLink> = [
   },
 ]
 
+const optionsMonth = [
+  { value: 'Januari', label: 'Januari' },
+  { value: 'Februari', label: 'Februari' },
+  { value: 'Maret', label: 'Maret' },
+  { value: 'April', label: 'April' },
+  { value: 'Mei', label: 'Mei' },
+  { value: 'Juni', label: 'Juni' },
+  { value: 'Juli', label: 'Juli' },
+  { value: 'Agustus', label: 'Agustus' },
+  { value: 'September', label: 'September' },
+  { value: 'Oktober', label: 'Oktober' },
+  { value: 'November', label: 'November' },
+  { value: 'Desember', label: 'Desember' },
+]
+
 const EditEmployeePage: FC = () => {
-  const {isView} = useParams() // Access the user ID from the URL
+  const { isView } = useParams() // Access the user ID from the URL
   const date = new Date()
 
   useEffect(() => {
@@ -136,7 +153,7 @@ const EditEmployeePage: FC = () => {
                     <div
                       className='bg-success rounded h-5px'
                       role='progressbar'
-                      style={{width: '100%'}}
+                      style={{ width: '100%' }}
                     />
                   </div>
                 </div>
@@ -239,26 +256,10 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8'>
                     <div className='row'>
                       <div className='col-lg-6 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='brand'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='brand-1'>Brand 1</option>
-                          <option value='brand-2'>Brand 2</option>
-                          <option value='brand-3'>Brand 3</option>
-                        </select>
+                        <Select options={optionsMonth} placeholder='Select Brand' />
                       </div>
                       <div className='col-lg-6 fv-row'>
-                        <select
-                          className='form-select form-select-solid form-select-lg fw-bold'
-                          name='sub-brand'
-                          disabled={isView === 'true' ? true : false}
-                        >
-                          <option value='sub-brand-1'>Sub Brand 1</option>
-                          <option value='sub-brand-2'>Sub Brand 2</option>
-                          <option value='sub-brand-3'>Sub Brand 3</option>
-                        </select>
+                        <Select options={optionsMonth} placeholder='Select Sub Brand' />
                       </div>
                     </div>
                   </div>
@@ -266,15 +267,7 @@ const EditEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Outlet</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='outlet'
-                      disabled={isView === 'true' ? true : false}
-                    >
-                      <option value='outlet-1'>Outlet 1</option>
-                      <option value='outlet-2'>Outlet 2</option>
-                      <option value='outlet-3'>Outlet 3</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Outlet' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -286,7 +279,7 @@ const EditEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                          className='form-control form-control-lg mb-3 mb-lg-0'
                           placeholder='Fullname'
                           defaultValue={'Max Smith'}
                           name='fName'
@@ -296,7 +289,7 @@ const EditEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Nickname'
                           name='lName'
                           defaultValue={'John'}
@@ -309,15 +302,7 @@ const EditEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Job Title</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='job-title'
-                      disabled={isView === 'true' ? true : false}
-                    >
-                      <option value='outlet-1'>Job Title 1</option>
-                      <option value='outlet-2'>Job Title 2</option>
-                      <option value='outlet-3'>Job Title 3</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Job Title' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -325,26 +310,34 @@ const EditEmployeePage: FC = () => {
                     Date of Birth
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <input
-                      type='date'
-                      className='form-control form-control-lg form-control-solid'
-                      placeholder='Date of Birth'
-                      name='dob'
-                      readOnly={isView === 'true' ? true : false}
-                    />
+                    <DateRangePicker
+                      initialSettings={{
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        startDate: moment().format('MM/dd/yyyy'),
+                      }}
+                      onCallback={(start) => {
+                        // setForm({...form, booking_date: start})
+                      }}
+                    >
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='book_date'
+                          className='form-control w-100 pe-10'
+                          placeholder={'Select Date of Birth'}
+                          // value={form.booking_date?.format('DD MMMM yyyy')}
+                          readOnly
+                        />
+                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                      </div>
+                    </DateRangePicker>
                   </div>
                 </div>
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Gender</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='gender'
-                      disabled={isView === 'true' ? true : false}
-                    >
-                      <option value='pria'>Pria</option>
-                      <option value='wanita'>Wanita</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Gender' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -354,7 +347,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Phone Number'
                       name='phone-number'
                       defaultValue={'081122334455'}
@@ -367,17 +360,7 @@ const EditEmployeePage: FC = () => {
                     Marital Status
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='marital-status'
-                      disabled={isView === 'true' ? true : false}
-                    >
-                      <option value='marital-status-1'>Marital Status 1</option>
-                      <option value='marital-status-2'>Marital Status 2</option>
-                      <option value='marital-status-3'>Marital Status 3</option>
-                      <option value='marital-status-4'>Marital Status 4</option>
-                      <option value='marital-status-5'>Marital Status 5</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Marital Status' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -387,7 +370,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Email'
                       name='email'
                       defaultValue={'max.smith@gmail.com'}
@@ -402,7 +385,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Address (ID Card)'
                       name='address-id-card'
                       defaultValue={'Jl Sukakarya II no. 40'}
@@ -417,7 +400,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Address (Domicile)'
                       name='address-domicile'
                       defaultValue={'Bandung'}
@@ -430,13 +413,28 @@ const EditEmployeePage: FC = () => {
                     Join Date
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <input
-                      type='date'
-                      className='form-control form-control-lg form-control-solid'
-                      placeholder='Join Date'
-                      name='join-date'
-                      readOnly={isView === 'true' ? true : false}
-                    />
+                    <DateRangePicker
+                      initialSettings={{
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        startDate: moment().format('MM/dd/yyyy'),
+                      }}
+                      onCallback={(start) => {
+                        // setForm({...form, booking_date: start})
+                      }}
+                    >
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='book_date'
+                          className='form-control w-100 pe-10'
+                          placeholder={'Select Join Date'}
+                          // value={form.booking_date?.format('DD MMMM yyyy')}
+                          readOnly
+                        />
+                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                      </div>
+                    </DateRangePicker>
                   </div>
                 </div>
               </div>
@@ -466,7 +464,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Nomor Induk Karyawan (NIK)'
                       name='nik'
                       defaultValue={'1234567890'}
@@ -481,7 +479,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='NPWP'
                       name='npwp'
                       defaultValue={'1234567890'}
@@ -492,20 +490,7 @@ const EditEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='marital-status'
-                      disabled={isView === 'true' ? true : false}
-                    >
-                      <option value='bri'>Bank Rakyat Indonesia (BRI)</option>
-                      <option value='marital-status-2'>Bank Mandiri</option>
-                      <option value='marital-status-3'>Bank Negara Indonesia (BNI)</option>
-                      <option value='marital-status-4'>Bank Central Asia (BCA)</option>
-                      <option value='marital-status-5'>Bank Danamon</option>
-                      <option value='marital-status-5'>Bank CIMB Niaga</option>
-                      <option value='marital-status-5'>Bank Panin</option>
-                      <option value='marital-status-5'>Bank Permata</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Bank' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -515,7 +500,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Bank Account'
                       name='bank-account'
                       defaultValue={'1234567'}
@@ -526,17 +511,7 @@ const EditEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Insurance</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='marital-status'
-                      disabled={isView === 'true' ? true : false}
-                    >
-                      <option value='insurance-1'>Insurance Company 1</option>
-                      <option value='insurance-2'>Insurance Company 2</option>
-                      <option value='insurance-3'>Insurance Company 3</option>
-                      <option value='insurance-4'>Insurance Company 4</option>
-                      <option value='insurance-5'>Insurance Company 5</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Insurance' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -546,7 +521,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Insurance Number'
                       name='insurance-number'
                       defaultValue={'1234567'}
@@ -561,7 +536,7 @@ const EditEmployeePage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='BPJS Ketenagakerjaan'
                       name='bpjs-ketenagakerjaan'
                       defaultValue={'1234567890'}
@@ -572,14 +547,7 @@ const EditEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Social Media</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-bold'
-                      name='marital-status'
-                      disabled={isView === 'true' ? true : false}
-                    >
-                      <option value='instagram'>Instagram</option>
-                      <option value='tik-tok'>Tik-tok</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Social Media' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -589,7 +557,7 @@ const EditEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                          className='form-control form-control-lg mb-3 mb-lg-0'
                           placeholder='Username'
                           name='fName'
                           defaultValue={'john'}
@@ -599,7 +567,7 @@ const EditEmployeePage: FC = () => {
                       <div className='col-lg-6 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid'
+                          className='form-control form-control-lg'
                           placeholder='Url'
                           name='lName'
                           defaultValue={'instagram.com/john'}
@@ -736,11 +704,11 @@ const EditEmployeePage: FC = () => {
 }
 
 const EditEmployeeWrapper: FC = () => {
-  const {isView} = useParams() // Access the user ID from the URL
+  const { isView } = useParams() // Access the user ID from the URL
   return (
     <>
       <PageTitle breadcrumbs={employeeBreadcrumbs}>
-        {isView === 'false' ? 'Edit Pegawai' : 'Pegawai'}
+        {isView === 'false' ? 'Edit Employee' : 'Employee'}
       </PageTitle>
       <EditEmployeePage />
     </>

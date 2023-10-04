@@ -1,15 +1,15 @@
-import {FC, useLayoutEffect} from 'react'
-import {KTCard, toAbsoluteUrl} from '../../../../../_metronic/helpers'
-import {PageLink, PageTitle, useLayout} from '../../../../../_metronic/layout/core'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
-import {Link} from 'react-router-dom'
+import { FC, useLayoutEffect } from 'react'
+import { KTCard, toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { PageLink, PageTitle, useLayout } from '../../../../../_metronic/layout/core'
+import { ModalProvider } from '../../../order/core/_ModalProvider'
+import { Link } from 'react-router-dom'
 import Select from 'react-select'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import moment from 'moment'
 
 const employeeBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Pegawai',
+    title: 'Employee',
     path: '/human-resource/employee',
     isSeparator: false,
     isActive: false,
@@ -182,28 +182,28 @@ const AddEmployeePage: FC = () => {
                     Date of Birth
                   </label>
                   <div className='col-lg-8 fv-row'>
-                  <DateRangePicker
-                        initialSettings={{
-                          singleDatePicker: true,
-                          showDropdowns: true,
-                          startDate: moment().format('MM/dd/yyyy'),
-                        }}
-                        onCallback={(start) => {
-                          // setForm({...form, booking_date: start})
-                        }}
-                      >
-                        <div className='d-flex align-items-center position-relative w-100'>
-                          <input
-                            type='text'
-                            id='book_date'
-                            className='form-control w-100 pe-10'
-                            placeholder={'Select Date of Birth'}
-                            // value={form.booking_date?.format('DD MMMM yyyy')}
-                            readOnly
-                          />
-                          <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                        </div>
-                      </DateRangePicker>
+                    <DateRangePicker
+                      initialSettings={{
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        startDate: moment().format('MM/dd/yyyy'),
+                      }}
+                      onCallback={(start) => {
+                        // setForm({...form, booking_date: start})
+                      }}
+                    >
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='book_date'
+                          className='form-control w-100 pe-10'
+                          placeholder={'Select Date of Birth'}
+                          // value={form.booking_date?.format('DD MMMM yyyy')}
+                          readOnly
+                        />
+                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                      </div>
+                    </DateRangePicker>
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -277,28 +277,28 @@ const AddEmployeePage: FC = () => {
                     Join Date
                   </label>
                   <div className='col-lg-8 fv-row'>
-                  <DateRangePicker
-                        initialSettings={{
-                          singleDatePicker: true,
-                          showDropdowns: true,
-                          startDate: moment().format('MM/dd/yyyy'),
-                        }}
-                        onCallback={(start) => {
-                          // setForm({...form, booking_date: start})
-                        }}
-                      >
-                        <div className='d-flex align-items-center position-relative w-100'>
-                          <input
-                            type='text'
-                            id='book_date'
-                            className='form-control w-100 pe-10'
-                            placeholder={'Select Join Date'}
-                            // value={form.booking_date?.format('DD MMMM yyyy')}
-                            readOnly
-                          />
-                          <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                        </div>
-                      </DateRangePicker>
+                    <DateRangePicker
+                      initialSettings={{
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        startDate: moment().format('MM/dd/yyyy'),
+                      }}
+                      onCallback={(start) => {
+                        // setForm({...form, booking_date: start})
+                      }}
+                    >
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='book_date'
+                          className='form-control w-100 pe-10'
+                          placeholder={'Select Join Date'}
+                          // value={form.booking_date?.format('DD MMMM yyyy')}
+                          readOnly
+                        />
+                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                      </div>
+                    </DateRangePicker>
                   </div>
                 </div>
               </div>
@@ -362,7 +362,7 @@ const AddEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
                   <div className='col-lg-8 fv-row'>
-                  <Select options={optionsMonth} placeholder='Select Bank' />
+                    <Select options={optionsMonth} placeholder='Select Bank' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -381,7 +381,7 @@ const AddEmployeePage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Insurance</label>
                   <div className='col-lg-8 fv-row'>
-                  <Select options={optionsMonth} placeholder='Select Insurance' />
+                    <Select options={optionsMonth} placeholder='Select Insurance' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -564,7 +564,7 @@ const AddEmployeePage: FC = () => {
 const AddEmployeeWrapper: FC = () => {
   return (
     <>
-      <PageTitle breadcrumbs={employeeBreadcrumbs}>Add Pegawai</PageTitle>
+      <PageTitle breadcrumbs={employeeBreadcrumbs}>Add Employee</PageTitle>
       <AddEmployeePage />
     </>
   )

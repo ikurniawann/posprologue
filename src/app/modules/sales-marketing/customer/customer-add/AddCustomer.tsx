@@ -1,8 +1,11 @@
-import {FC, useLayoutEffect} from 'react'
-import {Link} from 'react-router-dom'
+import { FC, useLayoutEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { KTCard, toAbsoluteUrl } from '../../../../../_metronic/helpers'
 import { PageLink, PageTitle } from '../../../../../_metronic/layout/core'
 import { ModalProvider } from '../../../order/core/_ModalProvider'
+import Select from 'react-select'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import moment from 'moment'
 
 const outletBreadcrumbs: Array<PageLink> = [
   {
@@ -17,6 +20,21 @@ const outletBreadcrumbs: Array<PageLink> = [
     isSeparator: true,
     isActive: false,
   },
+]
+
+const optionsMonth = [
+  { value: 'Januari', label: 'Januari' },
+  { value: 'Februari', label: 'Februari' },
+  { value: 'Maret', label: 'Maret' },
+  { value: 'April', label: 'April' },
+  { value: 'Mei', label: 'Mei' },
+  { value: 'Juni', label: 'Juni' },
+  { value: 'Juli', label: 'Juli' },
+  { value: 'Agustus', label: 'Agustus' },
+  { value: 'September', label: 'September' },
+  { value: 'Oktober', label: 'Oktober' },
+  { value: 'November', label: 'November' },
+  { value: 'Desember', label: 'Desember' },
 ]
 
 const AddCustomerPage: FC = () => {
@@ -112,15 +130,7 @@ const AddCustomerPage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6'>Outlet</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-normal'
-                      name='outlet'
-                    >
-                      <option value=''>Select Outlet...</option>
-                      <option value='outlet-1'>Outlet 1</option>
-                      <option value='outlet-2'>Outlet 2</option>
-                      <option value='outlet-3'>Outlet 3</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Outlet' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -132,7 +142,7 @@ const AddCustomerPage: FC = () => {
                       <div className='col-lg-12 fv-row'>
                         <input
                           type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                          className='form-control form-control-lg mb-3 mb-lg-0'
                           placeholder='Fullname'
                           name='fName'
                         />
@@ -147,7 +157,7 @@ const AddCustomerPage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Phone Number'
                       name='phone-number'
                     />
@@ -160,7 +170,7 @@ const AddCustomerPage: FC = () => {
                   <div className='col-lg-8 fv-row'>
                     <input
                       type='text'
-                      className='form-control form-control-lg form-control-solid'
+                      className='form-control form-control-lg'
                       placeholder='Email'
                       name='email'
                     />
@@ -169,14 +179,7 @@ const AddCustomerPage: FC = () => {
                 <div className='row mb-6'>
                   <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Gender</label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-normal'
-                      name='gender'
-                    >
-                      <option value=''>Select Gender...</option>
-                      <option value='pria'>Laki-laki</option>
-                      <option value='wanita'>Perempuan</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Gender' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -184,12 +187,28 @@ const AddCustomerPage: FC = () => {
                     Date of Birth
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <input
-                      type='date'
-                      className='form-control form-control-lg form-control-solid'
-                      placeholder='Date of Birth'
-                      name='dob'
-                    />
+                    <DateRangePicker
+                      initialSettings={{
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        startDate: moment().format('MM/dd/yyyy'),
+                      }}
+                      onCallback={(start) => {
+                        // setForm({...form, booking_date: start})
+                      }}
+                    >
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='book_date'
+                          className='form-control w-100 pe-10'
+                          placeholder={'Select Date of Birth'}
+                          // value={form.booking_date?.format('DD MMMM yyyy')}
+                          readOnly
+                        />
+                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                      </div>
+                    </DateRangePicker>
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -197,17 +216,7 @@ const AddCustomerPage: FC = () => {
                     Province
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-normal'
-                      name='province'
-                    >
-                      <option value=''>Select Province...</option>
-                      <option value='province-1'>Province 1</option>
-                      <option value='province-2'>Province 2</option>
-                      <option value='province-3'>Province 3</option>
-                      <option value='province-4'>Province 4</option>
-                      <option value='province-5'>Province 5</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select Province' />
                   </div>
                 </div>
                 <div className='row mb-6'>
@@ -215,17 +224,7 @@ const AddCustomerPage: FC = () => {
                     City
                   </label>
                   <div className='col-lg-8 fv-row'>
-                    <select
-                      className='form-select form-select-solid form-select-lg fw-normal'
-                      name='city'
-                    >
-                      <option value=''>Select City...</option>
-                      <option value='city-1'>City 1</option>
-                      <option value='city-2'>City 2</option>
-                      <option value='city-3'>City 3</option>
-                      <option value='city-4'>City 4</option>
-                      <option value='city-5'>City 5</option>
-                    </select>
+                    <Select options={optionsMonth} placeholder='Select City' />
                   </div>
                 </div>
               </div>
