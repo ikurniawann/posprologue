@@ -18,6 +18,7 @@ import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrga
 import CustomerListWrapper from '../modules/sales-marketing/customer/customer-list/CustomerList'
 import AddCustomerWrapper from '../modules/sales-marketing/customer/customer-add/AddCustomer'
 import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-edit/EditCustomer'
+import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -60,6 +61,7 @@ const PrivateRoutes = () => {
         <Route path='sales-marketing/customer/customer-list' element={<CustomerListWrapper />} />
         <Route path='sales-marketing/customer/customer-list/add' element={<AddCustomerWrapper />} />
         <Route path='sales-marketing/customer/customer-list/edit/:isView' element={<EditCustomerWrapper />} />
+        <Route path='report/sales/revenue-sharing' element={<RevenueSharingWrapper />} />
         <Route
           path='apps/store/*'
           element={
