@@ -38,26 +38,18 @@ const TopCities = () => {
               <tr>
                 <td>
                   <div className='d-flex align-items-center'>
-                    <div className='symbol symbol-circle symbol-40px me-3'>
-                      <img
-                        src={process.env.PUBLIC_URL + '/media/avatars/300-1.jpg'}
-                        className=''
-                        alt=''
-                      />
-                    </div>
-
                     <div className='d-flex justify-content-start flex-column'>
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
-                        Brooklyn Simmons
+                        DKI Jakarta
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Zuid Area</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
-                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>5.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Sales</span>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
                 </td>
 
                 <td className='text-end'>
@@ -65,65 +57,36 @@ const TopCities = () => {
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    28
+                    Rp. 45.000.000
                   </a>
-                  <span className='text-gray-400 fw-semibold d-block fs-7'>Treatments</span>
-                </td>
-
-                <td className='float-end text-end border-0'>
-                  <div className='rating'>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                  </div>
-
-                  <span className='text-gray-400 fw-semibold d-block fs-7 mt-1'>Rating: 4.7</span>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
                 </td>
 
                 <td className='text-end'>
                   <a
                     href='#'
-                    className='btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-25px h-25px'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    <i className='ki-duotone ki-black-right fs-2 text-gray-500'></i>{' '}
+                    Rp. 5.000.000
                   </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
                 </td>
               </tr>
               <tr>
                 <td>
                   <div className='d-flex align-items-center'>
-                    <div className='symbol symbol-circle symbol-40px me-3'>
-                      <img
-                        src={process.env.PUBLIC_URL + '/media/avatars/300-2.jpg'}
-                        className=''
-                        alt=''
-                      />
-                    </div>
-
                     <div className='d-flex justify-content-start flex-column'>
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
-                        Annette Black
+                        Bandung
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Zuid Area</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
-                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>28.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Sales</span>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
                 </td>
 
                 <td className='text-end'>
@@ -131,65 +94,36 @@ const TopCities = () => {
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    120
+                    Rp. 45.000.000
                   </a>
-                  <span className='text-gray-400 fw-semibold d-block fs-7'>Treatments</span>
-                </td>
-
-                <td className='float-end text-end border-0'>
-                  <div className='rating'>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                  </div>
-
-                  <span className='text-gray-400 fw-semibold d-block fs-7 mt-1'>Rating: 4.6</span>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
                 </td>
 
                 <td className='text-end'>
                   <a
                     href='#'
-                    className='btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-25px h-25px'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    <i className='ki-duotone ki-black-right fs-2 text-gray-500'></i>{' '}
+                    Rp. 5.000.000
                   </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
                 </td>
               </tr>
               <tr>
                 <td>
                   <div className='d-flex align-items-center'>
-                    <div className='symbol symbol-circle symbol-40px me-3'>
-                      <img
-                        src={process.env.PUBLIC_URL + '/media/avatars/300-12.jpg'}
-                        className=''
-                        alt=''
-                      />
-                    </div>
-
                     <div className='d-flex justify-content-start flex-column'>
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
-                        Esther Howard
+                        Surabaya
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Zuid Area</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
-                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 9.300.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Sales</span>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
                 </td>
 
                 <td className='text-end'>
@@ -197,65 +131,36 @@ const TopCities = () => {
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    67
+                    Rp. 45.000.000
                   </a>
-                  <span className='text-gray-400 fw-semibold d-block fs-7'>Treatments</span>
-                </td>
-
-                <td className='float-end text-end border-0'>
-                  <div className='rating'>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                  </div>
-
-                  <span className='text-gray-400 fw-semibold d-block fs-7 mt-1'>Rating: 4.5</span>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
                 </td>
 
                 <td className='text-end'>
                   <a
                     href='#'
-                    className='btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-25px h-25px'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    <i className='ki-duotone ki-black-right fs-2 text-gray-500'></i>{' '}
+                    Rp. 5.000.000
                   </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
                 </td>
               </tr>
               <tr>
                 <td>
                   <div className='d-flex align-items-center'>
-                    <div className='symbol symbol-circle symbol-40px me-3'>
-                      <img
-                        src={process.env.PUBLIC_URL + '/media/avatars/300-11.jpg'}
-                        className=''
-                        alt=''
-                      />
-                    </div>
-
                     <div className='d-flex justify-content-start flex-column'>
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
-                        Guy Hawkins
+                       Padang
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Zuid Area</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
-                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 8.150.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Sales</span>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
                 </td>
 
                 <td className='text-end'>
@@ -263,65 +168,36 @@ const TopCities = () => {
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    51
+                    Rp. 45.000.000
                   </a>
-                  <span className='text-gray-400 fw-semibold d-block fs-7'>Treatments</span>
-                </td>
-
-                <td className='float-end text-end border-0'>
-                  <div className='rating'>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label '>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                  </div>
-
-                  <span className='text-gray-400 fw-semibold d-block fs-7 mt-1'>Rating : 4</span>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
                 </td>
 
                 <td className='text-end'>
                   <a
                     href='#'
-                    className='btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-25px h-25px'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    <i className='ki-duotone ki-black-right fs-2 text-gray-500'></i>{' '}
+                    Rp. 5.000.000
                   </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
                 </td>
               </tr>
               <tr>
                 <td>
                   <div className='d-flex align-items-center'>
-                    <div className='symbol symbol-circle symbol-40px me-3'>
-                      <img
-                        src={process.env.PUBLIC_URL + '/media/avatars/300-3.jpg'}
-                        className=''
-                        alt=''
-                      />
-                    </div>
-
                     <div className='d-flex justify-content-start flex-column'>
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
-                        Marvin McKinney
+                        Makassar
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Zuid Area</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
-                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 15.500.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Sales</span>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
                 </td>
 
                 <td className='text-end'>
@@ -329,40 +205,204 @@ const TopCities = () => {
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    70
+                    Rp. 45.000.000
                   </a>
-                  <span className='text-gray-400 fw-semibold d-block fs-7'>Treatments</span>
-                </td>
-
-                <td className='float-end text-end border-0'>
-                  <div className='rating'>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                    <div className='rating-label checked'>
-                      <i className='ki-duotone ki-star fs-6'></i>{' '}
-                    </div>
-                  </div>
-
-                  <span className='text-gray-400 fw-semibold d-block fs-7 mt-1'>Rating: 4.8</span>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
                 </td>
 
                 <td className='text-end'>
                   <a
                     href='#'
-                    className='btn btn-sm btn-icon btn-bg-light btn-active-color-primary w-25px h-25px'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
                   >
-                    <i className='ki-duotone ki-black-right fs-2 text-gray-500'></i>{' '}
+                    Rp. 5.000.000
                   </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div className='d-flex align-items-center'>
+                    <div className='d-flex justify-content-start flex-column'>
+                      <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
+                        Pekanbaru
+                      </a>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td className='text-end'>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 45.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 5.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div className='d-flex align-items-center'>
+                    <div className='d-flex justify-content-start flex-column'>
+                      <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
+                        Pontianak
+                      </a>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td className='text-end'>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 45.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 5.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div className='d-flex align-items-center'>
+                    <div className='d-flex justify-content-start flex-column'>
+                      <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
+                        Semarang
+                      </a>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td className='text-end'>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 45.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 5.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div className='d-flex align-items-center'>
+                    <div className='d-flex justify-content-start flex-column'>
+                      <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
+                       Salatiga
+                      </a>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td className='text-end'>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 45.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 5.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div className='d-flex align-items-center'>
+                    <div className='d-flex justify-content-start flex-column'>
+                      <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
+                        Madiun
+                      </a>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td className='text-end'>
+                  <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
+                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 45.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Revenue Sharing</span>
+                </td>
+
+                <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    Rp. 5.000.000
+                  </a>
+                  <span className='text-gray-400 fw-semibold d-block fs-7'>Service Sharing</span>
                 </td>
               </tr>
             </tbody>

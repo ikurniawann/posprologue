@@ -3,6 +3,8 @@ import {FC, useState} from 'react'
 import {PageLink, PageTitle} from '../../../_metronic/layout/core'
 import { optionsBrand, optionsMonth, optionsOutlet, optionsSubBrand, optionsYear } from '../../utils'
 import Select from 'react-select'
+import ForecastOverview from './ForecastOverview'
+import { ForecastListWrapper } from './forecast-list/ForecastList'
 
 const usersBreadcrumbs: Array<PageLink> = [
   {
@@ -83,13 +85,13 @@ const DashboardForecastPage: FC = () => {
         </div>
       </div>
 
-      {/* {
+      {
         activeTab === "overview" ? (
-          <Overview />
+          <ForecastOverview />
         ) : (
-          <Detail />
+          <ForecastListWrapper />
         )
-      } */}
+      }
     </>
   )
 }
