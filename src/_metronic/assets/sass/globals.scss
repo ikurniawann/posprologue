@@ -136,3 +136,11 @@ $prefix: bs- !default;
 .rbc-event {
   overflow-y: auto !important;
 }
+
+// style for react-select placeholder by asep
+.css-1jqq78o-placeholder {
+  color: var(--bs-gray-500) !important;
+  font-weight: 500;
+  line-height: 1.5;
+  font-size: 1.15rem;
+}
