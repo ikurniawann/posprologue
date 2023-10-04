@@ -64,7 +64,18 @@ export function AsideMenuMain() {
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Master Data</span>
         </div>
       </div>
-      <AsideMenuItem to='/master-data/product/list' icon='finance-calculator' title='Product' />
+      <AsideMenuItemWithSub
+        to='/master-data/product/list'
+        icon='finance-calculator'
+        title='Product'
+      >
+        <AsideMenuItem to='/master-data/product/list' icon='finance-calculator' title='Product' />
+        <AsideMenuItem
+          to='/master-data/product/category/list'
+          icon='finance-calculator'
+          title='Category'
+        />
+      </AsideMenuItemWithSub>
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>KPI</span>

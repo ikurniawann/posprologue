@@ -6,6 +6,7 @@ import {ProductCustomHeader} from './ProductCustomHeader'
 import {Product} from '../../core/_models'
 import {ProductSelectionHeader} from './ProductSelectionHeader'
 import {ProductActionsCell} from './ProductActionsCell'
+import {ProductCategoryCell} from './ProductCategoryCell'
 
 const productsColumns: ReadonlyArray<Column<Product>> = [
   {
@@ -17,8 +18,8 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Photo' className='min-w-125px' />
     ),
-    id: 'photo',
-    Cell: ({...props}) => <ProductInfoCell user={props.data[props.row.index]} />,
+    id: 'image_thumbnail_url',
+    Cell: ({...props}) => <ProductInfoCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
@@ -30,13 +31,18 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Category' className='min-w-125px' />
     ),
-    accessor: 'category',
+    id: 'category',
+    Cell: ({...props}) => <ProductCategoryCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Brand' className='min-w-125px' />
     ),
-    accessor: 'brand',
+    // accessor: 'brand',
+    id: 'brand',
+    Cell: ({props}) => {
+      return <></>
+    },
   },
   {
     Header: (props) => (

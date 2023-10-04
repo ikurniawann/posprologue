@@ -87,6 +87,7 @@ const EditOutletPage: FC = () => {
   useEffect(() => {
     console.log(isView)
     console.log(date)
+    console.log('huwiw')
   }, [])
 
   return (

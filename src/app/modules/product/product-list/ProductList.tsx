@@ -1,8 +1,8 @@
 import {KTCard} from '../../../../_metronic/helpers'
 import {ProductListHeader} from './components/header/ProductListHeader'
-import {ListViewProvider} from './core/ListViewProvider'
-import {QueryRequestProvider} from './core/QueryRequestProvider'
-import {QueryResponseProvider} from './core/QueryResponseProvider'
+import {ListViewProvider} from './../core/ListViewProvider'
+import {QueryRequestProvider} from './../core/QueryRequestProvider'
+import {QueryResponseProvider} from './../core/QueryResponseProvider'
 import {ProductTable} from './table/ProductListTable'
 
 const ProductList = () => {

@@ -1,8 +1,11 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import clsx from 'clsx'
-import {useQueryResponseLoading, useQueryResponsePagination} from '../../core/QueryResponseProvider'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
-import {PaginationState} from '../../../../../../_metronic/helpers'
+import {
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../../core/QueryResponseProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {PaginationState} from '@/_metronic/helpers'
 import {useMemo} from 'react'
 
 const mappedLabel = (label: string): string => {
@@ -26,7 +29,7 @@ const ProductListPagination = () => {
       return
     }
 
-    updateState({page, items_per_page: pagination.items_per_page || 10})
+    updateState({page, limit: pagination.items_per_page || 10})
   }
 
   const PAGINATION_PAGES_COUNT = 5

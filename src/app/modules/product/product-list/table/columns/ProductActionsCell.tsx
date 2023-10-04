@@ -2,10 +2,10 @@
 import {FC, useEffect} from 'react'
 import {useMutation, useQueryClient} from 'react-query'
 import {Link} from 'react-router-dom'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {ID, KTIcon, QUERIES} from '../../../../../../_metronic/helpers'
-import {useListView} from '../../core/ListViewProvider'
-import {useQueryResponse} from '../../core/QueryResponseProvider'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {ID, KTIcon} from '@/_metronic/helpers'
+import {useListView} from '../../../core/ListViewProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
 // import {deleteUser} from '../../core/_requests'
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
 
 const ProductActionsCell: FC<Props> = ({id}) => {
   const {setItemIdForUpdate} = useListView()
-  const {query} = useQueryResponse()
+  const {request} = useQueryResponse()
   const queryClient = useQueryClient()
 
   useEffect(() => {
@@ -36,7 +36,7 @@ const ProductActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link to='/outlet/outlet-list/edit/true' className='link-primary'>
+        <Link to={`/master-data/product/edit/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='eye' className='fs-3' />
           </a>

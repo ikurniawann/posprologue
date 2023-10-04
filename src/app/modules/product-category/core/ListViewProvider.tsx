@@ -6,9 +6,9 @@ import {
   groupingOnSelect,
   initialListView,
   ListViewContextProps,
-  groupingOnSelectAll,
   WithChildren,
-} from '../../../../../_metronic/helpers'
+  groupingOnSelectAllV2,
+} from '@/_metronic/helpers'
 import {useQueryResponse, useQueryResponseData} from './QueryResponseProvider'
 
 const ListViewContext = createContext<ListViewContextProps>(initialListView)
@@ -33,7 +33,7 @@ const ListViewProvider: FC<WithChildren> = ({children}) => {
           groupingOnSelect(id, selected, setSelected)
         },
         onSelectAll: () => {
-          groupingOnSelectAll(isAllSelected, setSelected, data)
+          groupingOnSelectAllV2(isAllSelected, setSelected, data as any)
         },
         clearSelected: () => {
           setSelected([])

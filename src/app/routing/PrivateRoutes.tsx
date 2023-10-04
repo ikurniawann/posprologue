@@ -40,6 +40,7 @@ const PrivateRoutes = () => {
   const KpiDetailManager = lazy(() => import('../modules/kpi-home/KpiDetailManager'))
   const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
   const ProductPage = lazy(() => import('../modules/product/ProductPage'))
+  const ProductCategoryPage = lazy(() => import('../modules/product-category/ProductCategoryPage'))
 
   return (
     <Routes>
@@ -71,6 +72,7 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <ProductPage />
+              <ProductCategoryPage />
             </SuspensedView>
           }
         />

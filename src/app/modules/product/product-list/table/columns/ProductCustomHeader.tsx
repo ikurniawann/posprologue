@@ -2,8 +2,8 @@ import clsx from 'clsx'
 import {FC, PropsWithChildren, useMemo} from 'react'
 import {HeaderProps} from 'react-table'
 import {initialQueryState} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
-import {Product} from '../../core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter, Product} from '../../../core/_models'
 
 type Props = {
   className?: string
@@ -17,7 +17,7 @@ const ProductCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const isSelectedForSorting = useMemo(() => {
     return state.sort && state.sort === id
   }, [state, id])
-  const order: 'asc' | 'desc' | undefined = useMemo(() => state.order, [state])
+  const sort: 'ASC' | 'DESC' | undefined = useMemo(() => state.sort, [state])
 
   const sortColumn = () => {
     // avoid sorting for these columns
@@ -27,19 +27,19 @@ const ProductCustomHeader: FC<Props> = ({className, title, tableProps}) => {
 
     if (!isSelectedForSorting) {
       // enable sort asc
-      updateState({sort: id, order: 'asc', ...initialQueryState})
+      updateState({order: id, sort: 'ASC', ...initialFilter})
       return
     }
 
-    if (isSelectedForSorting && order !== undefined) {
-      if (order === 'asc') {
+    if (isSelectedForSorting && sort !== undefined) {
+      if (sort === 'ASC') {
         // enable sort desc
-        updateState({sort: id, order: 'desc', ...initialQueryState})
+        updateState({order: id, sort: 'DESC', ...initialFilter})
         return
       }
 
       // disable sort
-      updateState({sort: undefined, order: undefined, ...initialQueryState})
+      updateState({sort: undefined, order: undefined, ...initialFilter})
     }
   }
 
@@ -48,7 +48,7 @@ const ProductCustomHeader: FC<Props> = ({className, title, tableProps}) => {
       {...tableProps.column.getHeaderProps()}
       className={clsx(
         className,
-        isSelectedForSorting && order !== undefined && `table-sort-${order}`
+        isSelectedForSorting && sort !== undefined && `table-sort-${sort}`
       )}
       style={{cursor: 'pointer'}}
       onClick={sortColumn}

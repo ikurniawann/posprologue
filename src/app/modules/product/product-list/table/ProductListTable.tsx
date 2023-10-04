@@ -1,18 +1,19 @@
-import {useMemo} from 'react'
+import {useEffect, useMemo} from 'react'
 import {useTable, ColumnInstance, Row} from 'react-table'
-import {useQueryResponseData, useQueryResponseLoading} from '../core/QueryResponseProvider'
-import {KTCardBody} from '../../../../../_metronic/helpers'
-import {Product} from '../core/_models'
+import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
+import {Product} from '../../core/_models'
 import {ProductListPagination} from '../components/pagination/ProductListPagination'
-import {ProductListLoading} from '../components/loading/ProductListLoading'
 import {productsColumns} from './columns/_columns'
 import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import axios from 'axios'
+import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
+import {KTCardBody} from '@/_metronic/helpers'
 
 const ProductTable = () => {
-  const users = useQueryResponseData()
+  const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  const data = useMemo(() => users, [users])
+  const data = useMemo(() => products, [products])
   const columns = useMemo(() => productsColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
     columns,
@@ -53,7 +54,7 @@ const ProductTable = () => {
         </table>
       </div>
       <ProductListPagination />
-      {isLoading && <ProductListLoading />}
+      {isLoading && <TableLoading />}
     </KTCardBody>
   )
 }
