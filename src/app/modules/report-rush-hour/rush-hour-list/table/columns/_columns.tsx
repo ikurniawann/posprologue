@@ -1,6 +1,7 @@
 // @ts-nocheck
 import {Column} from 'react-table'
 import {UserCustomHeader} from './UserCustomHeader'
+import {SalesCell} from './SalesCell'
 import {User} from '../../core/_models'
 
 const usersColumns: ReadonlyArray<Column<User>> = [
@@ -39,7 +40,8 @@ const usersColumns: ReadonlyArray<Column<User>> = [
     Header: (props) => (
       <UserCustomHeader tableProps={props} title='Sales' className='min-w-125px' />
     ),
-    accessor: 'sales',
+    id: 'sales',
+    Cell: ({ ...props }) => <SalesCell total={props.data[props.row.index].sales} />,
   },
   {
     Header: (props) => (
