@@ -24,6 +24,7 @@ import EditContractEmployeeWrapper from '../modules/human-resources/contract-emp
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 import { RushHourWrapper } from '../modules/report-rush-hour/RushHourWrapper'
 import { TrendAnalysisWrapper } from '../modules/report-trend-analysis/TrendAnalysisWrapper'
+import OutletPage from '../modules/outlet/OutletPage'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -42,6 +43,7 @@ const PrivateRoutes = () => {
   const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
   const ProductPage = lazy(() => import('../modules/product/ProductPage'))
   const ProductCategoryPage = lazy(() => import('../modules/product-category/ProductCategoryPage'))
+  const OutletPage = lazy(() => import('../modules/outlet/OutletPage'))
 
   return (
     <Routes>
@@ -59,9 +61,6 @@ const PrivateRoutes = () => {
         <Route path='human-resource/contract-employee' element={<ContractEmployeeListWrapper />} />
         <Route path='human-resource/contract-employee/add' element={<AddContractEmployeeWrapper />} />
         <Route path='human-resource/contract-employee/edit/:isView' element={<EditContractEmployeeWrapper />} />
-        <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
-        <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
-        <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
         <Route path='sales-marketing/customer/customer-list' element={<CustomerListWrapper />} />
         <Route path='sales-marketing/customer/customer-list/add' element={<AddCustomerWrapper />} />
         <Route path='sales-marketing/customer/customer-list/edit/:isView' element={<EditCustomerWrapper />} />
@@ -75,6 +74,14 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <ProductPage />
               <ProductCategoryPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='master-data/outlet/*'
+          element={
+            <SuspensedView>
+              <OutletPage />
             </SuspensedView>
           }
         />

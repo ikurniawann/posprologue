@@ -1,26 +1,10 @@
-import {FC, useLayoutEffect} from 'react'
-import {Link} from 'react-router-dom'
-import {KTCard, toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {PageLink, PageTitle, useLayout} from '../../../../_metronic/layout/core'
-import {ModalProvider} from '../../order/core/_ModalProvider'
-import Select from 'react-select'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
 import moment from 'moment'
-
-const outletBreadcrumbs: Array<PageLink> = [
-  {
-    title: 'Outlet',
-    path: '/outlet/outlet-list/add',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-]
+import { FC } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { Link } from 'react-router-dom'
+import Select from 'react-select'
+import { KTCard, toAbsoluteUrl } from '../../../../_metronic/helpers'
+import { ModalProvider } from '../../order/core/_ModalProvider'
 
 const optionsMailType = [
   { value: 'daily-sales', label: 'Daily Sales' },
@@ -796,7 +780,6 @@ const AddOutletPage: FC = () => {
 const AddOutletWrapper: FC = () => {
   return (
     <>
-      <PageTitle breadcrumbs={outletBreadcrumbs}>Add Outlet</PageTitle>
       <AddOutletPage />
     </>
   )

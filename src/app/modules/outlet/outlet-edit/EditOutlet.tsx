@@ -1,26 +1,10 @@
-import { FC, useEffect, useLayoutEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { KTCard, toAbsoluteUrl } from '../../../../_metronic/helpers'
-import { PageLink, PageTitle, useLayout } from '../../../../_metronic/layout/core'
-import { ModalProvider } from '../../order/core/_ModalProvider'
-import Select from 'react-select'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
 import moment from 'moment'
-
-const outletBreadcrumbs: Array<PageLink> = [
-  {
-    title: 'Outlet',
-    path: '/outlet/outlet-list',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-]
+import { FC, useEffect } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { Link, useParams } from 'react-router-dom'
+import Select from 'react-select'
+import { KTCard, toAbsoluteUrl } from '../../../../_metronic/helpers'
+import { ModalProvider } from '../../order/core/_ModalProvider'
 
 const optionsMailType = [
   { value: 'daily-sales', label: 'Daily Sales' },
@@ -81,13 +65,12 @@ const optionsBank = [
 ]
 
 const EditOutletPage: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
+  const { id } = useParams() // Access the user ID from the URL
   const date = new Date()
 
   useEffect(() => {
-    console.log(isView)
+    console.log(id)
     console.log(date)
-    console.log('huwiw')
   }, [])
 
   return (
@@ -178,7 +161,7 @@ const EditOutletPage: FC = () => {
                           />
                           {/*end::Preview existing avatar*/}
                           {/*begin::Label*/}
-                          {isView === 'false' ? (
+                          {id === 'false' ? (
                             <label
                               className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                               data-kt-image-input-action='change'
@@ -240,10 +223,10 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
-                            <Select isDisabled={isView === 'true' ? true : false} defaultValue={{ value: 'brand_1', label: 'Brand 1' }} options={optionsBrand} placeholder='Select Brand' />
+                            <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'brand_1', label: 'Brand 1' }} options={optionsBrand} placeholder='Select Brand' />
                           </div>
                           <div className='col-lg-6 fv-row'>
-                            <Select isDisabled={isView === 'true' ? true : false} defaultValue={{ value: 'sub_brand_1', label: 'Sub Brand 1' }} options={optionsSubBrand} placeholder='Select Sub Brand' />
+                            <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'sub_brand_1', label: 'Sub Brand 1' }} options={optionsSubBrand} placeholder='Select Sub Brand' />
                           </div>
                         </div>
                       </div>
@@ -251,7 +234,7 @@ const EditOutletPage: FC = () => {
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Area</label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={isView === 'true' ? true : false} defaultValue={{ value: 'area_1', label: 'Area 1' }} options={optionsArea} placeholder='Select Area' />
+                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'area_1', label: 'Area 1' }} options={optionsArea} placeholder='Select Area' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -259,13 +242,13 @@ const EditOutletPage: FC = () => {
                         Region
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={isView === 'true' ? true : false} defaultValue={{ value: 'region_1', label: 'Region 1' }} options={optionsRegion} placeholder='Select Region' />
+                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'region_1', label: 'Region 1' }} options={optionsRegion} placeholder='Select Region' />
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6 required'>City</label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={isView === 'true' ? true : false} options={optionsCity} defaultValue={{ value: 'city_1', label: 'City 1' }} placeholder='Select City' />
+                        <Select isDisabled={id === 'true' ? true : false} options={optionsCity} defaultValue={{ value: 'city_1', label: 'City 1' }} placeholder='Select City' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -279,7 +262,7 @@ const EditOutletPage: FC = () => {
                           placeholder='Outlet Name'
                           name='outlet-name'
                           defaultValue={'Hotel Vio Bandung'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
@@ -292,7 +275,7 @@ const EditOutletPage: FC = () => {
                           placeholder='Address'
                           name='outlet-name'
                           defaultValue={'Jalan Pasteur, Bandung'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
@@ -305,7 +288,7 @@ const EditOutletPage: FC = () => {
                           placeholder='Phone Number'
                           name='phone-number'
                           defaultValue={'081122334455'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
@@ -320,7 +303,7 @@ const EditOutletPage: FC = () => {
                           placeholder='Email'
                           name='email'
                           defaultValue={'vio.bandung@gmail.com'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
@@ -335,7 +318,7 @@ const EditOutletPage: FC = () => {
                           placeholder='Url Website'
                           name='url-website'
                           defaultValue={'vio.bandung.com'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
@@ -350,7 +333,7 @@ const EditOutletPage: FC = () => {
                           placeholder='Url Instagram'
                           name='url-instagram'
                           defaultValue={'instagram.com/vio.bandung'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
@@ -365,12 +348,12 @@ const EditOutletPage: FC = () => {
                           placeholder='Url Tiktok'
                           name='url-tiktok'
                           defaultValue={'tiktok.com/vio.bandung'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
                   </div>
-                  ({isView === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                  ({id === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
                     <Link to='#' className='link-primary'>
                       <button type='submit' className='btn btn-primary'>
                         Save
@@ -401,13 +384,13 @@ const EditOutletPage: FC = () => {
                         Organization Name
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={isView === 'true' ? true : false} defaultValue={{ value: 'organization_1', label: 'Organization 1' }}  options={optionsOrganization} placeholder='Select Organization Name' />
+                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'organization_1', label: 'Organization 1' }}  options={optionsOrganization} placeholder='Select Organization Name' />
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={isView === 'true' ? true : false} defaultValue={{ value: 'bri', label: 'Bank Rakyat Indonesia (BRI)'}} options={optionsBank} placeholder='Select Bank' />
+                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'bri', label: 'Bank Rakyat Indonesia (BRI)'}} options={optionsBank} placeholder='Select Bank' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -421,12 +404,12 @@ const EditOutletPage: FC = () => {
                           placeholder='Bank Account'
                           name='bank-account'
                           defaultValue={'1234567'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
                   </div>
-                  ({isView === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                  ({id === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
                     <Link to='#' className='link-primary'>
                       <button type='submit' className='btn btn-primary'>
                         Save
@@ -463,7 +446,7 @@ const EditOutletPage: FC = () => {
                           placeholder='Tax (%)'
                           name='tax'
                           defaultValue={'0.11'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
@@ -478,7 +461,7 @@ const EditOutletPage: FC = () => {
                           placeholder='Services (%)'
                           name='services'
                           defaultValue={'0.05'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
@@ -493,14 +476,14 @@ const EditOutletPage: FC = () => {
                           placeholder='Tax Order Number'
                           name='tax-order-number'
                           defaultValue={'1'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={isView === 'true' ? true : false} defaultValue={{ value: 'daily-sales', label: 'Daily Sales' }} options={optionsMailType} placeholder='Select Pushmail Type' />
+                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'daily-sales', label: 'Daily Sales' }} options={optionsMailType} placeholder='Select Pushmail Type' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -514,12 +497,12 @@ const EditOutletPage: FC = () => {
                           placeholder='Email'
                           name='email'
                           defaultValue={'vio.bandung@gmail.com'}
-                          readOnly={isView === 'true' ? true : false}
+                          readOnly={id === 'true' ? true : false}
                         />
                       </div>
                     </div>
                   </div>
-                  ({isView === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                  ({id === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
                     <Link to='#' className='link-primary'>
                       <button type='submit' className='btn btn-primary'>
                         Save
@@ -550,7 +533,7 @@ const EditOutletPage: FC = () => {
                         <span className=''>Partner Organization</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={isView === 'true' ? true : false} defaultValue={{ value: 'partner_organization_1', label: 'Partner Organization 1' }} options={optionsPartnerOrganization} placeholder='Select Partner Organization' />
+                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'partner_organization_1', label: 'Partner Organization 1' }} options={optionsPartnerOrganization} placeholder='Select Partner Organization' />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -622,7 +605,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Outlet Profit Sharing'
                               defaultValue={0.4}
                               name='fName'
-                              readOnly={isView === 'true' ? true : false}
+                              readOnly={id === 'true' ? true : false}
                             />
                           </div>
                           <div className='col-lg-6 fv-row'>
@@ -633,7 +616,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Partner Profit Sharing'
                               defaultValue={0.4}
                               name='fName'
-                              readOnly={isView === 'true' ? true : false}
+                              readOnly={id === 'true' ? true : false}
                             />
                           </div>
                         </div>
@@ -651,7 +634,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Outlet Service Charge Sharing'
                               name='fName'
                               defaultValue={0.4}
-                              readOnly={isView === 'true' ? true : false}
+                              readOnly={id === 'true' ? true : false}
                             />
                           </div>
                           <div className='col-lg-6 fv-row'>
@@ -662,7 +645,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Partner Service Charge Sharing'
                               name='fName'
                               defaultValue={0.4}
-                              readOnly={isView === 'true' ? true : false}
+                              readOnly={id === 'true' ? true : false}
                             />
                           </div>
                         </div>
@@ -680,7 +663,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Full Name'
                               name='fName'
                               defaultValue={'Jhon Doe'}
-                              readOnly={isView === 'true' ? true : false}
+                              readOnly={id === 'true' ? true : false}
                             />
                           </div>
                           <div className='col-lg-6 fv-row'>
@@ -690,7 +673,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Position'
                               name='fName'
                               defaultValue={'Director of Operation'}
-                              readOnly={isView === 'true' ? true : false}
+                              readOnly={id === 'true' ? true : false}
                             />
                           </div>
                         </div>
@@ -709,7 +692,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Remarks'
                               name='fName'
                               defaultValue={'Lorem Ipsum'}
-                              readOnly={isView === 'true' ? true : false}
+                              readOnly={id === 'true' ? true : false}
                             />
                           </div>
                         </div>
@@ -734,7 +717,7 @@ const EditOutletPage: FC = () => {
                           />
                           {/*end::Preview existing avatar*/}
                           {/*begin::Label*/}
-                          {isView === 'false' ? (
+                          {id === 'false' ? (
                             <label
                               className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                               data-kt-image-input-action='change'
@@ -826,7 +809,7 @@ const EditOutletPage: FC = () => {
                   </div>
                 </div> */}
                   </div>
-                  ({isView === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                  ({id === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
                     <Link to='#' className='link-primary'>
                       <button type='submit' className='btn btn-primary'>
                         Save
@@ -844,12 +827,9 @@ const EditOutletPage: FC = () => {
 }
 
 const EditOutletWrapper: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
+  const { id } = useParams() // Access the user ID from the URL
   return (
     <>
-      <PageTitle breadcrumbs={outletBreadcrumbs}>
-        {isView === 'false' ? 'Edit Outlet' : 'Outlet'}
-      </PageTitle>
       <EditOutletPage />
     </>
   )
