@@ -1,19 +1,21 @@
 import { FC, useLayoutEffect, useMemo } from 'react'
-import { Link } from 'react-router-dom'
 import { ColumnInstance, Row, useTable } from 'react-table'
-import { KTCardBody } from '../../../../../../_metronic/helpers'
 import { OutletListPagination } from '../components/pagination/OutletListPagination'
-import { IContractEmployee, IContractEmployeeDummyState } from '../core/_models'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
-import { outletColumns } from './columns/_columns'
+import { contractEmployeeColumns } from './columns/_columns'
+import { useQueryResponseData, useQueryResponseLoading } from '../../core/QueryResponseProvider'
+import { ContractEmployee } from '../../core/_models'
 
 const ContractEmployeeTable: FC = () => {
 
-  const columns = useMemo(() => outletColumns, [])
-  const { getTableBodyProps, getTableProps, headers, rows, prepareRow } = useTable({
+  const contractEmployees = useQueryResponseData()
+  const isLoading = useQueryResponseLoading()
+  const data = useMemo(() => contractEmployees, [contractEmployees])
+  const columns = useMemo(() => contractEmployeeColumns, [])
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
     columns,
-    data: IContractEmployeeDummyState,
+    data,
   })
 
   return (
@@ -33,14 +35,14 @@ const ContractEmployeeTable: FC = () => {
           >
             <thead>
               <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                {headers.map((column: ColumnInstance<IContractEmployee>) => (
+                {headers.map((column: ColumnInstance<ContractEmployee>) => (
                   <CustomHeaderColumn key={column.id} column={column} />
                 ))}
               </tr>
             </thead>
             <tbody className='text-gray-600 fw-bold' {...getTableBodyProps()}>
               {rows.length > 0 ? (
-                rows.map((row: Row<IContractEmployee>, i) => {
+                rows.map((row: Row<ContractEmployee>, i) => {
                   prepareRow(row)
                   return <CustomRow row={row} key={`row-${i}-${row.id}`} />
                 })

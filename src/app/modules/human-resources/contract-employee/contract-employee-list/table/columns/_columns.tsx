@@ -1,37 +1,31 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { IContractEmployee } from '../../core/_models'
+import { ContractEmployee } from '../../../core/_models'
 import { ContractEmployeeActionCell } from './ContractEmployeeActionsCell'
 import { ContractEmployeeCustomHeader } from './ContractEmployeeCustomHeader'
 import { ContractEmployeeInfoCell } from './ContractEmployeeInfoCell'
+import { OutletCell } from './OutletCell'
 
-const outletColumns: ReadonlyArray<Column<IContractEmployee>> = [
+const contractEmployeeColumns: ReadonlyArray<Column<ContractEmployee>> = [
   {
     Header: (props) => <ContractEmployeeCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
-    Cell: (props) => <label>{props.data[props.row.index].id}</label>
+    Cell: (props) => <label>{props.row.index + 1}</label>
   },
   {
     Header: (props) => <ContractEmployeeCustomHeader tableProps={props} title='Name' className='min-w-125px' />,
     id: 'name',
-    Cell: ({...props}) => <ContractEmployeeInfoCell user={props.data[props.row.index]} />,
+    Cell: ({...props}) => <ContractEmployeeInfoCell contractEmployee={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <ContractEmployeeCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />,
-    accessor: 'outlet_name',
+    id: 'outlet',
+    Cell: ({...props}) => <OutletCell contractEmployee={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <ContractEmployeeCustomHeader tableProps={props} title='Contract Type' className='min-w-125px' />,
     accessor: 'contract_type',
   },
-  // {
-  //   Header: (props) => <ContractEmployeeCustomHeader tableProps={props} title='Contract Status' className='min-w-125px' />,
-  //   accessor: 'contract_status',
-  // },
-  // {
-  //   Header: (props) => <ContractEmployeeCustomHeader tableProps={props} title='Department' className='min-w-125px' />,
-  //   accessor: 'department',
-  // },
   {
     Header: (props) => <ContractEmployeeCustomHeader tableProps={props} title='Job Title' className='min-w-125px' />,
     accessor: 'job_title',
@@ -53,5 +47,5 @@ const outletColumns: ReadonlyArray<Column<IContractEmployee>> = [
   },
 ]
 
-export { outletColumns }
+export { contractEmployeeColumns }
 

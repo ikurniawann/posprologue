@@ -1,14 +1,14 @@
 import clsx from 'clsx'
 import {FC, PropsWithChildren, useMemo} from 'react'
 import {HeaderProps} from 'react-table'
-import {IContractEmployee} from '../../core/_models'
+import { ContractEmployee } from '../../../core/_models'
 import { initialQueryState } from '../../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../../../transaction-history/transaction-history-list/core/QueryRequestProvider'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<IContractEmployee>>
+  tableProps: PropsWithChildren<HeaderProps<ContractEmployee>>
 }
 const ContractEmployeeCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id

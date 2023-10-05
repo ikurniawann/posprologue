@@ -1,26 +1,17 @@
-import { FC, useLayoutEffect, useMemo } from 'react'
+import { FC } from 'react'
 import { Link } from 'react-router-dom'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { KTCard, KTCardBody, KTIcon } from '../../../../../_metronic/helpers'
-import { PageTitle, useLayout } from '../../../../../_metronic/layout/core'
+import { KTCard, KTIcon } from '../../../../../_metronic/helpers'
+import { PageTitle } from '../../../../../_metronic/layout/core'
 import { ModalProvider } from '../../../order/core/_ModalProvider'
 import { CustomerListFilter } from './components/header/CustomerListFilter'
 import { CustomerSearchComponent } from './components/header/CustomerSearchComponent'
-import { OutletListPagination } from './components/pagination/OutletListPagination'
-import { IContractEmployee, IContractEmployeeDummyState } from './core/_models'
-import { CustomHeaderColumn } from './table/columns/CustomHeaderColumn'
-import { CustomRow } from './table/columns/CustomRow'
-import { outletColumns } from './table/columns/_columns'
 import ContractEmployeeTable from './table/ContractEmployeeTable'
 import { ExpiringContract } from './components/expiring_contract/ExpiringContract'
+import { ListViewProvider } from '../core/ListViewProvider'
+import { QueryRequestProvider } from '../core/QueryRequestProvider'
+import { QueryResponseProvider } from '../core/QueryResponseProvider'
 
 const ContractEmployeeListPage: FC = () => {
-  const columns = useMemo(() => outletColumns, [])
-  const { getTableBodyProps, getTableProps, headers, rows, prepareRow } = useTable({
-    columns,
-    data: IContractEmployeeDummyState,
-  })
-
   return (
     <>
       <ModalProvider>
@@ -46,13 +37,13 @@ const ContractEmployeeListPage: FC = () => {
           </div>
         </KTCard>
         <div className='row py-5'>
-            <div className='col-md-4'>
-              <ExpiringContract />
-            </div>
-            <div className='col-md-8'>
-              <ContractEmployeeTable />
-            </div>
+          <div className='col-md-4'>
+            <ExpiringContract />
           </div>
+          <div className='col-md-8'>
+            <ContractEmployeeTable />
+          </div>
+        </div>
       </ModalProvider>
     </>
   )
@@ -60,10 +51,14 @@ const ContractEmployeeListPage: FC = () => {
 
 const ContractEmployeeListWrapper: FC = () => {
   return (
-    <>
-      <PageTitle breadcrumbs={[]}>Contract Employee</PageTitle>
-      <ContractEmployeeListPage />
-    </>
+    <QueryRequestProvider>
+      <QueryResponseProvider>
+        <ListViewProvider>
+          <PageTitle breadcrumbs={[]}>Contract Employee</PageTitle>
+          <ContractEmployeeListPage />
+        </ListViewProvider>
+      </QueryResponseProvider>
+    </QueryRequestProvider>
   )
 }
 
