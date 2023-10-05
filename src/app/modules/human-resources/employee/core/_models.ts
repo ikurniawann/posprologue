@@ -1,49 +1,8 @@
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { Response, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-export interface IPegawai {
-  id?: number
-  url_image?: string
-  fullname?: string
-  nickname?: string
-  job_title?: string
-  phone_number?: string
-  email?: string
-  join_date?: string
-}
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response';
 
-export const IPegawaiDummyState: IPegawai[] = [
-  {
-    id: 1,
-    url_image: '300-1.jpg',
-    fullname: 'Dewi Ningsih',
-    nickname: 'Icha',
-    job_title: 'Therapist',
-    phone_number: '081122334455',
-    email: 'icha.alaya@gmail.com',
-    join_date: '20 September 2020',
-  },
-  {
-    id: 2,
-    url_image: '300-2.jpg',
-    fullname: 'Santi Astuti',
-    nickname: 'Lisa',
-    job_title: 'Therapist',
-    phone_number: '081122334455',
-    email: 'lisa.alaya@gmail.com',
-    join_date: '2 February 2020',
-  },
-  {
-    id: 3,
-    url_image: '300-3.jpg',
-    fullname: 'Lila Astrid',
-    nickname: 'Jane',
-    job_title: 'Therapist',
-    phone_number: '081122334455',
-    email: 'jane.alaya@gmail.com',
-    join_date: '11 January 2021',
-  },
-]
-
-export interface EmployeeModel {
+export interface Employee {
   job: Job;
   guid: string;
   npwp: string;
@@ -98,15 +57,7 @@ export interface URLSocialMedia {
   usernames: string;
 }
 
-export interface FilterModel {
-  filter: Filter;
-  limit: number;
-  page: number;
-  order: string;
-  sort: string;
-}
-
-export interface Filter {
+export interface FilterEmployee {
   set_guid: boolean;
   guid: string;
   set_fullname: boolean;
@@ -141,10 +92,9 @@ export interface Filter {
   status: string;
 }
 
-export type FilterQueryResponse = Response<Array<EmployeeModel>>
+export type EmployeeQueryResponse = BaseResponse<Array<Employee>>
 
-
-export const IEmployeeDummyState: EmployeeModel[] = [
+export const IEmployeeDummyState: Employee[] = [
   {
     job: {
       nik: '2000010101',
@@ -668,3 +618,44 @@ export const IEmployeeDummyState: EmployeeModel[] = [
     insurance_institution: 'BJPS'
   }
 ]
+
+export const initialFilter: BaseRequest<FilterEmployee> = {
+  filter: {
+    "set_guid": false,
+    "guid": "",
+    "set_fullname": false,
+    "fullname": "",
+    "set_nickname": false,
+    "nickname": "",
+    "set_gender": false,
+    "gender": "Laki-laki",
+    "set_marital": false,
+    "marital": "Kawin",
+    "set_education": false,
+    "education": "SMA",
+    "set_join_date": false,
+    "join_date": "",
+    "set_nik": false,
+    "nik": "",
+    "set_id_card": false,
+    "id_card": "",
+    "set_email": false,
+    "email": "",
+    "set_phone_number": false,
+    "phone_number": "",
+    "set_job_id": false,
+    "job_id": "",
+    "set_department_id": false,
+    "department_id": "",
+    "set_group_id": false,
+    "group_id": "",
+    "set_brand_id": false,
+    "brand_id": "",
+    "set_status": false,
+    "status": ""
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'DESC',
+}

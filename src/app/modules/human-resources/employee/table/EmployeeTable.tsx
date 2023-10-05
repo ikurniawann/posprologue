@@ -7,7 +7,7 @@ import {EmployeeListLoading} from '../components/loading/EmployeeListLoading'
 import {EmployeeListPagination} from '../components/pagination/EmployeeListPagination'
 import {KTCardBody} from '../../../../../_metronic/helpers'
 import { employeeColumns } from './columns/_columns'
-import { EmployeeModel, IEmployeeDummyState } from '../core/_models'
+import { Employee } from '../core/_models'
 
 const EmployeeTable = () => {
   const users = useQueryResponseData()
@@ -16,7 +16,7 @@ const EmployeeTable = () => {
   const columns = useMemo(() => employeeColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
     columns,
-    data: IEmployeeDummyState,
+    data,
   })
 
   return (
@@ -29,14 +29,14 @@ const EmployeeTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<EmployeeModel>) => (
+              {headers.map((column: ColumnInstance<Employee>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-gray-600 fw-bold' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<EmployeeModel>, i) => {
+              rows.map((row: Row<Employee>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })

@@ -1,11 +1,11 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { EmployeeModel } from '../../core/_models'
+import { Employee } from '../../core/_models'
 import { EmployeeActionCell } from './EmployeeActionsCell'
 import { EmployeeCustomHeader } from './EmployeeCustomHeader'
 import { EmployeeImageCell } from './EmployeeImageCell'
 
-const employeeColumns: ReadonlyArray<Column<EmployeeModel>> = [
+const employeeColumns: ReadonlyArray<Column<Employee>> = [
   {
     Header: (props) => <EmployeeCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',

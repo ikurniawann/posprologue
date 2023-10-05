@@ -1,28 +1,53 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {FC, useContext, useState, useEffect, useMemo} from 'react'
+import {FC, useContext, useState, useEffect, useMemo, createContext} from 'react'
 import {useQuery} from 'react-query'
 import {
-  createResponseContext,
-  initialQueryResponse,
   initialQueryState,
   PaginationState,
   QUERIES,
-  stringifyRequestQuery,
   WithChildren,
 } from '../../../../../_metronic/helpers'
 import {useQueryRequest} from './QueryRequestProvider'
-import { EmployeeModel, FilterModel } from './_models'
+import { Employee, FilterEmployee, initialFilter } from './_models'
 import { getEmployees } from './_requests'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
-const QueryResponseContext = createResponseContext<EmployeeModel>(initialQueryResponse)
+/**
+ * Begin: Initial Values
+ */
+export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilter}
+
+/**
+ * Begin: Response Context
+ *
+ * It used for context response wrapper, so the response can
+ * called everywhere, as long as it wrapped inside the context
+ */
+type ProductQueryResponseContextProps = {
+  response?: BaseResponse<Array<Employee>> | undefined
+  refetch: () => void
+  isLoading: boolean
+  request: BaseRequest<FilterEmployee>
+}
+
+function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
+  return createContext(initialState)
+}
+
+const QueryResponseContext = createResponseContext<Employee>(initialQueryResponse)
+
+/**
+ * Begin: The Provider
+ */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [query, setQuery] = useState<string>(stringifyRequestQuery(state))
-  const updatedQuery = useMemo(() => stringifyRequestQuery(state), [state])
+  const [request, setRequest] = useState<BaseRequest<FilterEmployee>>(state)
+  const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
-    if (query !== updatedQuery) {
-      setQuery(updatedQuery)
+    if (request !== updatedQuery) {
+      setRequest(updatedQuery)
     }
   }, [updatedQuery])
 
@@ -31,54 +56,15 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.USERS_LIST}-${query}`,
+    `${QUERIES.EMPLOYEE_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getEmployees({
-        filter: {
-          set_guid: false,
-          guid: '',
-          set_fullname: false,
-          fullname: '',
-          set_nickname: false,
-          nickname: '',
-          set_gender: false,
-          gender: '',
-          set_marital: false,
-          marital: '',
-          set_education: false,
-          education: '',
-          set_join_date: false,
-          join_date: '',
-          set_nik: false,
-          nik: '',
-          set_id_card: false,
-          id_card: '',
-          set_email: false,
-          email: '',
-          set_phone_number: false,
-          phone_number: '',
-          set_job_id: false,
-          job_id: '',
-          set_department_id: false,
-          department_id: '',
-          set_group_id: false,
-          group_id: '',
-          set_brand_id: false,
-          brand_id: '',
-          set_status: false,
-          status: ''
-        },
-        limit: 10,
-        page: 1,
-        order: 'created_at',
-        sort: 'DESC'
-      })
+      return getEmployees(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
 
   return (
-    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, query}}>
+    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
       {children}
     </QueryResponseContext.Provider>
   )
@@ -92,7 +78,7 @@ const useQueryResponseData = () => {
     return []
   }
 
-  return response?.data || []
+  return response?.response?.data || []
 }
 
 const useQueryResponsePagination = () => {
@@ -101,12 +87,14 @@ const useQueryResponsePagination = () => {
     ...initialQueryState,
   }
 
-  const {response} = useQueryResponse()
-  if (!response || !response.payload || !response.payload.pagination) {
-    return defaultPaginationState
-  }
+  return defaultPaginationState
 
-  return response.payload.pagination
+  // const {response} = useQueryResponse()
+  // if (!response || !response.payload || !response.payload.pagination) {
+  //   return defaultPaginationState
+  // }
+
+  // return response.payload.pagination
 }
 
 const useQueryResponseLoading = (): boolean => {

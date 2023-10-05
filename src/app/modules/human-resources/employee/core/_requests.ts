@@ -1,25 +1,43 @@
-import axios, {AxiosResponse} from 'axios'
-import { EmployeeModel, FilterModel, FilterQueryResponse } from './_models'
-import {Response} from '../../../../../_metronic/helpers'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { FilterEmployee, EmployeeQueryResponse, Employee } from './_models'
+import {AxiosResponse} from 'axios'
+import {axios} from '@/_metronic/helpers/network/Axios'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 
-const API_URL = 'https://kong-alaya.wit.id/hr-services'
-// const API_URL = process.env.REACT_APP_API_URL2
+const HR_API_URL = '/hr-services'
+const GET_EMPLOYEE = '/employee/list'
+const GET_EMPLOYEE_BY_ID_URL = '/employee'
 
-const GET_EMPLOYEE_URL = `${API_URL}/hr-services/employee/list`
-
-const getEmployees = (filter: FilterModel): Promise<FilterQueryResponse | undefined> => {
+const getEmployees = (
+  body: BaseRequest<FilterEmployee>
+): Promise<EmployeeQueryResponse> => {
   return axios
-    .post(`${GET_EMPLOYEE_URL}`, filter, {
-      headers: {
-        // 'application/json' is the modern content-type for JSON, but some
-        // older servers may use 'text/json'.
-        // See: http://bit.ly/text-json
-        'Content-Type': 'application/x-www-form-urlencoded',
-        'token': ''
-      }
-    })
-    .then((response: AxiosResponse<Response<FilterQueryResponse>>) => response.data)
-    .then((response: Response<FilterQueryResponse>) => response.data)
+    .post(`${HR_API_URL}${GET_EMPLOYEE}`, body)
+    .then((d: AxiosResponse<EmployeeQueryResponse>) => d.data)
 }
 
-export {getEmployees}
+const getEmployeeById = (id: string | undefined): Promise<BaseResponse<Employee>> => {
+  return axios
+    .get(`${HR_API_URL}${GET_EMPLOYEE_BY_ID_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<Employee>>) => d.data)
+}
+
+const createEmployee = (body: Employee): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${HR_API_URL}${GET_EMPLOYEE_BY_ID_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updateEmployee = (id: string, body: Employee): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${HR_API_URL}${GET_EMPLOYEE_BY_ID_URL}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const deleteEmployee = (id: string): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${HR_API_URL}${GET_EMPLOYEE_BY_ID_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+export {getEmployees, getEmployeeById, updateEmployee, deleteEmployee}
