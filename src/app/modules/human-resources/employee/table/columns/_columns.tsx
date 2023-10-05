@@ -9,12 +9,12 @@ const employeeColumns: ReadonlyArray<Column<EmployeeModel>> = [
   {
     Header: (props) => <EmployeeCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
-    Cell: (props) => <label>{props.data[props.row.index].id}</label>
+    Cell: (props) => <label>{props.row.index + 1}</label>
   },
   {
     Header: (props) => <EmployeeCustomHeader tableProps={props} title='Profile Picture' className='min-w-125px' />,
     id: 'url_image',
-    Cell: ({...props}) => <EmployeeImageCell data={props.data[props.row.index].url_image} />,
+    Cell: ({...props}) => <EmployeeImageCell data={props.data[props.row.index].url_profile_picture} />,
   },
   {
     Header: (props) => <EmployeeCustomHeader tableProps={props} title='Fullname' className='min-w-125px' />,
