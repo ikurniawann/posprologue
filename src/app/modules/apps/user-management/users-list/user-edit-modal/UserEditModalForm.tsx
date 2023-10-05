@@ -235,7 +235,7 @@ const UserEditModalForm: FC<Props> = ({user, isUserLoading}) => {
                 {/* end::Input */}
                 {/* begin::Label */}
                 <label className='form-check-label' htmlFor='kt_modal_update_role_option_0'>
-                  <div className='fw-bolder text-gray-800'>Administrator</div>
+                  <div className='fw-bolder text-gray-800'>Owner</div>
                   <div className='text-gray-600'>
                     Best for business owners and company administrators
                   </div>
@@ -264,7 +264,7 @@ const UserEditModalForm: FC<Props> = ({user, isUserLoading}) => {
                 {/* end::Input */}
                 {/* begin::Label */}
                 <label className='form-check-label' htmlFor='kt_modal_update_role_option_1'>
-                  <div className='fw-bolder text-gray-800'>Developer</div>
+                  <div className='fw-bolder text-gray-800'>Administrator</div>
                   <div className='text-gray-600'>
                     Best for developers or people primarily using the API
                   </div>
@@ -294,7 +294,7 @@ const UserEditModalForm: FC<Props> = ({user, isUserLoading}) => {
                 {/* end::Input */}
                 {/* begin::Label */}
                 <label className='form-check-label' htmlFor='kt_modal_update_role_option_2'>
-                  <div className='fw-bolder text-gray-800'>Analyst</div>
+                  <div className='fw-bolder text-gray-800'>Finance</div>
                   <div className='text-gray-600'>
                     Best for people who need full access to analytics data, but don't need to update
                     business settings
@@ -324,7 +324,7 @@ const UserEditModalForm: FC<Props> = ({user, isUserLoading}) => {
                 {/* end::Input */}
                 {/* begin::Label */}
                 <label className='form-check-label' htmlFor='kt_modal_update_role_option_3'>
-                  <div className='fw-bolder text-gray-800'>Support</div>
+                  <div className='fw-bolder text-gray-800'>Manager</div>
                   <div className='text-gray-600'>
                     Best for employees who regularly refund payments and respond to disputes
                   </div>
@@ -353,7 +353,37 @@ const UserEditModalForm: FC<Props> = ({user, isUserLoading}) => {
                 {/* end::Input */}
                 {/* begin::Label */}
                 <label className='form-check-label' htmlFor='kt_modal_update_role_option_4'>
-                  <div className='fw-bolder text-gray-800'>Trial</div>
+                  <div className='fw-bolder text-gray-800'>Supervisor</div>
+                  <div className='text-gray-600'>
+                    Best for people who need to preview content data, but don't need to make any
+                    updates
+                  </div>
+                </label>
+                {/* end::Label */}
+              </div>
+              {/* end::Radio */}
+            </div>
+            {/* end::Input row */}
+            <div className='separator separator-dashed my-5'></div>
+            {/* begin::Input row */}
+            <div className='d-flex fv-row'>
+              {/* begin::Radio */}
+              <div className='form-check form-check-custom form-check-solid'>
+                {/* begin::Input */}
+                <input
+                  className='form-check-input me-3'
+                  {...formik.getFieldProps('role')}
+                  name='role'
+                  type='radio'
+                  id='kt_modal_update_role_option_4'
+                  value='Resepsionis'
+                  checked={formik.values.role === 'Resepsionis'}
+                  disabled={formik.isSubmitting || isUserLoading}
+                />
+                {/* end::Input */}
+                {/* begin::Label */}
+                <label className='form-check-label' htmlFor='kt_modal_update_role_option_4'>
+                  <div className='fw-bolder text-gray-800'>Resepsionis</div>
                   <div className='text-gray-600'>
                     Best for people who need to preview content data, but don't need to make any
                     updates

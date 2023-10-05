@@ -14,27 +14,27 @@ export function AsideMenuMain() {
         title={intl.formatMessage({id: 'MENU.DASHBOARD'})}
       />
       {/* <AsideMenuItem to='/sales-forecast' icon='element-11' title='Sales vs Forecast' /> */}
-      <AsideMenuItemWithSub to='/human-resource/employee' icon='element-11' title='Human Resources'>
-        <AsideMenuItem to='/human-resource/employee' icon='people' title='Employee' />
+      <AsideMenuItemWithSub to='/human-resource/employee' icon='people' title='Human Resources'>
+        <AsideMenuItem to='/human-resource/employee' icon='profile-user' title='Employee' />
         <AsideMenuItem
           to='/human-resource/contract-employee'
-          icon='people'
+          icon='book-open'
           title='Contract Employee'
         />
       </AsideMenuItemWithSub>
       <AsideMenuItem
         to='/apps/partner-organization/partners'
-        icon='element-11'
+        icon='delivery-door'
         title='Partner Organization'
       />
-      <AsideMenuItem to='/outlet/outlet-list' icon='element-11' title='Outlet' />
+      <AsideMenuItem to='/outlet/outlet-list' icon='shop' title='Outlet' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Report</span>
         </div>
       </div>
-      <AsideMenuItemWithSub to='/report/sales' icon='element-11' title='Sales'>
+      <AsideMenuItemWithSub to='/report/sales' icon='chart-simple-3' title='Sales'>
         <AsideMenuItem to='/report/sales/revenue-sharing' icon='dollar' title='Revenue Sharing' />
         <AsideMenuItem to='/report/sales/sales-forecast' icon='dollar' title='Sales vs Forevast' />
         <AsideMenuItem to='/report/sales/rush-hour' icon='dollar' title='Rush Hour' />
@@ -46,7 +46,7 @@ export function AsideMenuMain() {
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>User Management</span>
         </div>
       </div>
-      <AsideMenuItem to='/apps/user-management/users' icon='people' title='User management' />
+      <AsideMenuItem to='/apps/user-management/users' icon='setting' title='User management' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
@@ -54,10 +54,10 @@ export function AsideMenuMain() {
         </div>
       </div>
       <AsideMenuItem to='/apps/store/pos' icon='finance-calculator' title='Point of Sale' />
-      <AsideMenuItem to='/apps/transaction-history' icon='cheque' title='Transaction History' />
-      <AsideMenuItem to='/apps/report-transaction' icon='cheque' title='Transaction Report' />
-      <AsideMenuItem to='/apps/order/book-order' icon='lots-shopping' title='Book Order' />
-      <AsideMenuItem to='/apps/order/list' icon='lots-shopping' title='Order List' />
+      <AsideMenuItem to='/apps/transaction-history' icon='note-2' title='Transaction History' />
+      <AsideMenuItem to='/apps/report-transaction' icon='book' title='Transaction Report' />
+      <AsideMenuItem to='/apps/order/book-order' icon='tablet-book' title='Book Order' />
+      <AsideMenuItem to='/apps/order/list' icon='notepad' title='Order List' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
@@ -66,13 +66,13 @@ export function AsideMenuMain() {
       </div>
       <AsideMenuItemWithSub
         to='/master-data/product/list'
-        icon='finance-calculator'
+        icon='package'
         title='Product'
       >
-        <AsideMenuItem to='/master-data/product/list' icon='finance-calculator' title='Product' />
+        <AsideMenuItem to='/master-data/product/list' icon='tag' title='Product' />
         <AsideMenuItem
           to='/master-data/product/category/list'
-          icon='finance-calculator'
+          icon='category'
           title='Category'
         />
       </AsideMenuItemWithSub>
@@ -81,9 +81,9 @@ export function AsideMenuMain() {
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>KPI</span>
         </div>
       </div>
-      <AsideMenuItem to='/apps/KPI/Home' title='KPI' icon='bi-shop' />
-      <AsideMenuItem to='/apps/KPI/therapist' title='KPI Therapist' icon='bi-shop' />
-      <AsideMenuItem to='/apps/KPI/manager' title='KPI Manager' icon='bi-shop' />
+      <AsideMenuItem to='/apps/KPI/Home' title='KPI' icon='chart-line' />
+      <AsideMenuItem to='/apps/KPI/therapist' title='KPI Therapist' icon='chart-line-up' />
+      <AsideMenuItem to='/apps/KPI/manager' title='KPI Manager' icon='chart-line-down' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
