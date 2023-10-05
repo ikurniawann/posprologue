@@ -43,28 +43,6 @@ const TransactionAnalysisChart: React.FC<Props> = ({className}) => {
         <h3 className='card-title align-items-start flex-column'>
           <span className='card-label fw-bold fs-3'>Transaction</span>
         </h3>
-        <div className='card-toolbar' data-kt-buttons='true'>
-          <a
-            className='btn btn-sm btn-color-muted btn-active btn-active-primary active px-4 me-1'
-            id='kt_charts_widget_2_year_btn'
-          >
-            Year
-          </a>
-
-          <a
-            className='btn btn-sm btn-color-muted btn-active btn-active-primary px-4 me-1'
-            id='kt_charts_widget_2_month_btn'
-          >
-            Month
-          </a>
-
-          <a
-            className='btn btn-sm btn-color-muted btn-active btn-active-primary px-4'
-            id='kt_charts_widget_2_week_btn'
-          >
-            Week
-          </a>
-        </div>
       </div>
       {/* end::Header */}  
 
@@ -193,7 +171,7 @@ function getChartOptions(height: number): ApexOptions {
       },
       y: {
         formatter: function (val) {
-          return '$' + val + ' thousands'
+          return 'Rp' + val
         },
       },
     },

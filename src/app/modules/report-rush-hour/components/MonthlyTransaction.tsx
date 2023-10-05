@@ -76,7 +76,7 @@ const MonthlyTransaction: React.FC<Props> = ({className}) => {
           <span className='fs-2hx fw-bold text-dark me-2 lh-1 ls-n2'>1.526.050</span>
         </div>
         {/* begin::Chart */}
-        <div ref={chartRef} id='kt_charts_widget_3_chart' style={{height: '350px'}}></div>
+        <div ref={chartRef} id='kt_charts_widget_3_chart' style={{height: '196px'}}></div>
         {/* end::Chart */}
       </div>
       {/* end::Body */}
@@ -105,7 +105,7 @@ function getChartOptions(height: number): ApexOptions {
     chart: {
       fontFamily: 'inherit',
       type: 'area',
-      height: 350,
+      height: 170,
       toolbar: {
         show: false,
       },
@@ -193,7 +193,7 @@ function getChartOptions(height: number): ApexOptions {
       },
       y: {
         formatter: function (val) {
-          return '$' + val + ' thousands'
+          return 'Rp ' + val
         },
       },
     },

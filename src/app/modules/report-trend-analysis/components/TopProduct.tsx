@@ -1,32 +1,33 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React from 'react'
 import { toAbsoluteUrl } from '../../../../_metronic/helpers'
+import { IntlProvider, FormattedNumber } from 'react-intl'
 
 const topProduct = [
   {
     product: 'Product Dummy',
     qty: 27,
-    sales: 50,
+    sales: 5000000,
   },
   {
     product: 'Product Dummy',
     qty: 39,
-    sales: 48,
+    sales: 1000000,
   },
   {
     product: 'Product Dummy',
     qty: 11,
-    sales: 23,
+    sales: 2300000,
   },
   {
     product: 'Product Dummy',
     qty: 18,
-    sales: 20,
+    sales: 2000000,
   },
   {
     product: 'Product Dummy',
     qty: 20,
-    sales: 15,
+    sales: 1500000,
   },
 ]
 
@@ -34,7 +35,7 @@ type Props = {
   className: string
 }
 
-const TopProduct: React.FC<Props> = ({className}) => {
+const TopProduct: React.FC<Props> = ({ className }) => {
   return (
     <div className={`card ${className}`}>
       {/* begin::Header */}
@@ -58,7 +59,7 @@ const TopProduct: React.FC<Props> = ({className}) => {
           </a>
         </div>
       </div>
-      {/* end::Header */}  
+      {/* end::Header */}
 
       {/* begin::Body */}
       <div className='card-body'>
@@ -80,7 +81,7 @@ const TopProduct: React.FC<Props> = ({className}) => {
             <tbody>
               {topProduct.map((therapist, index) => (
                 <tr key={index}>
-                    <td>
+                  <td>
                     <a href='#' className='text-dark fw-bold text-hover-primary d-block fs-6'>
                       {index + 1}
                     </a>
@@ -101,8 +102,14 @@ const TopProduct: React.FC<Props> = ({className}) => {
                   </td>
                   <td className='text-end'>
                     <div className='d-flex flex-column w-100 me-2'>
-                      <div className='d-flex flex-stack mb-2'>
-                        <span className='text-dark me-2 fs-7 fw-semibold'>{therapist.sales}</span>
+                      <div className='d-flex flex-stack mb-2 text-dark me-2 fs-7 fw-semibold'>
+                        Rp.  <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              therapist.sales || 0
+                            }
+                          />
+                        </IntlProvider>
                       </div>
                     </div>
                   </td>
@@ -120,4 +127,4 @@ const TopProduct: React.FC<Props> = ({className}) => {
   )
 }
 
-export {TopProduct}
+export { TopProduct }
