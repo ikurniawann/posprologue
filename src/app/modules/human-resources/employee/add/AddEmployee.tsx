@@ -58,8 +58,8 @@ const AddEmployeePage: FC = () => {
             <form noValidate className='form'>
               <div className='card-body border-top p-9'>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Profile Picture</label>
-                  <div className='col-lg-8'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Profile Picture</label>
+                  <div className='col-lg-9'>
                     <div
                       className='image-input image-input-outline'
                       data-kt-image-input='true'
@@ -128,8 +128,8 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Brand/Sub Brand</label>
-                  <div className='col-lg-8'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Brand/Sub Brand</label>
+                  <div className='col-lg-9'>
                     <div className='row'>
                       <div className='col-lg-6 fv-row'>
                         <Select options={optionsMonth} placeholder='Select Brand' />
@@ -141,16 +141,16 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Outlet</label>
-                  <div className='col-lg-8 fv-row'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Outlet</label>
+                  <div className='col-lg-9 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Outlet' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label required fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label required fw-bold fs-6'>
                     Full Name/Nickname
                   </label>
-                  <div className='col-lg-8'>
+                  <div className='col-lg-9'>
                     <div className='row'>
                       <div className='col-lg-6 fv-row'>
                         <input
@@ -172,16 +172,16 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Job Title</label>
-                  <div className='col-lg-8 fv-row'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6 required'>Job Title</label>
+                  <div className='col-lg-9 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Job Title' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label required fw-bold fs-6 required'>
+                  <label className='col-lg-3 col-form-label required fw-bold fs-6 required'>
                     Date of Birth
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <DateRangePicker
                       initialSettings={{
                         singleDatePicker: true,
@@ -207,16 +207,16 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Gender</label>
-                  <div className='col-lg-8 fv-row'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6 required'>Gender</label>
+                  <div className='col-lg-9 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Gender' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     <span className='required'>Phone Number</span>
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg '
@@ -226,18 +226,18 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6 required'>
                     Marital Status
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Marital Status' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     <span>Email</span>
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg '
@@ -247,10 +247,10 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     <span>Address (ID Card)</span>
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg '
@@ -260,10 +260,10 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     <span>Address (Domicile)</span>
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg '
@@ -273,10 +273,10 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row'>
-                  <label className='col-lg-4 col-form-label required fw-bold fs-6 required'>
+                  <label className='col-lg-3 col-form-label required fw-bold fs-6 required'>
                     Join Date
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <DateRangePicker
                       initialSettings={{
                         singleDatePicker: true,
@@ -322,10 +322,10 @@ const AddEmployeePage: FC = () => {
             <form noValidate className='form'>
               <div className='card-body border-top p-9'>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     Nomor Induk Karyawan (NIK)
                   </label>
-                  <div className='col-lg-8'>
+                  <div className='col-lg-9'>
                     <div className='row'>
                       <div className='col-lg-6 fv-row'>
                         <input
@@ -347,10 +347,10 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     <span className=''>NPWP</span>
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg '
@@ -360,16 +360,16 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
-                  <div className='col-lg-8 fv-row'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Bank</label>
+                  <div className='col-lg-9 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Bank' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     <span>Bank Account</span>
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg '
@@ -379,16 +379,16 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Insurance</label>
-                  <div className='col-lg-8 fv-row'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Insurance</label>
+                  <div className='col-lg-9 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Insurance' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     <span>Insurance Number</span>
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg '
@@ -398,10 +398,10 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
                     <span>BPJS Ketenagakerjaan</span>
                   </label>
-                  <div className='col-lg-8 fv-row'>
+                  <div className='col-lg-9 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg '
@@ -411,14 +411,14 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Social Media</label>
-                  <div className='col-lg-8 fv-row'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Social Media</label>
+                  <div className='col-lg-9 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Social Media' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'></label>
-                  <div className='col-lg-8'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'></label>
+                  <div className='col-lg-9'>
                     <div className='row'>
                       <div className='col-lg-6 fv-row'>
                         <input
@@ -440,8 +440,8 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Upload CV</label>
-                  <div className='col-lg-8'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Upload CV</label>
+                  <div className='col-lg-9'>
                     <div
                       className='image-input image-input-outline'
                       data-kt-image-input='true'
@@ -510,8 +510,8 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 {/* <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Communication</label>
-                  <div className='col-lg-8 fv-row'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Communication</label>
+                  <div className='col-lg-9 fv-row'>
                     <div className='d-flex align-items-center mt-3'>
                       <label className='form-check form-check-inline form-check-solid me-5'>
                         <input
@@ -533,8 +533,8 @@ const AddEmployeePage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-0'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Allow Marketing</label>
-                  <div className='col-lg-8 d-flex align-items-center'>
+                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Allow Marketing</label>
+                  <div className='col-lg-9 d-flex align-items-center'>
                     <div className='form-check form-check-solid form-switch fv-row'>
                       <input
                         className='form-check-input w-45px h-30px'
