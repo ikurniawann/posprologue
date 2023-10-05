@@ -156,7 +156,7 @@ export const IEmployeeDummyState: EmployeeModel[] = [
     },
     guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
     npwp: '123456789012345',
-    email: 'asep@gmail.com',
+    email: 'jhon@gmail.com',
     gender: 'Laki-laki',
     outlet: {
       brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
@@ -173,8 +173,472 @@ export const IEmployeeDummyState: EmployeeModel[] = [
     status: 'active',
     id_card: '32000101900001',
     about_me: 'Hallo world',
-    fullname: 'Asep Dayat',
-    nickname: 'Asep',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
+    bank_name: 'BCA',
+    education: 'Sarjana',
+    expertise: '',
+    interests: 'memancing',
+    cv_file_url: '',
+    bank_account: '3245678',
+    phone_number: '08111222333',
+    date_of_birth: '1990-01-01',
+    marital_status: 'Kawin',
+    address_id_card: 'Jl.Bandung No.10',
+    address_domicile: 'Jl.Jakarta No.10',
+    insurance_number: '123456789',
+    url_social_media: [
+      {
+        url: 'http://instagram.com/asep.insta',
+        platform: 'instagram',
+        usernames: ''
+      },
+      {
+        url: 'http://tiktok.com/asep.tiktok',
+        platform: 'tiktok',
+        usernames: ''
+      }
+    ],
+    url_profile_picture: toAbsoluteUrl('/media/avatars/300-1.jpg'),
+    bpjs_ketenagakerjaan: '123456789',
+    insurance_institution: 'BJPS'
+  },
+  {
+    job: {
+      nik: '2000010101',
+      job_id: 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265',
+      job_name: 'Job 1',
+      join_date: '2000-01-01',
+      department_id: '089831a9-384c-423d-97ff-0ea3b3dd63b2',
+      department_name: 'Department 1'
+    },
+    guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
+    npwp: '123456789012345',
+    email: 'jhon@gmail.com',
+    gender: 'Laki-laki',
+    outlet: {
+      brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
+      group_id: '33c9f220-af1b-47cf-b0ae-d02da4b23c77',
+      outlet_id: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
+      brand_name: 'Spa Alaya',
+      group_name: 'Alaya',
+      outlet_name: 'Spa Alaya Sudirman'
+    },
+    skills: [
+      'hardware',
+      'software'
+    ],
+    status: 'active',
+    id_card: '32000101900001',
+    about_me: 'Hallo world',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
+    bank_name: 'BCA',
+    education: 'Sarjana',
+    expertise: '',
+    interests: 'memancing',
+    cv_file_url: '',
+    bank_account: '3245678',
+    phone_number: '08111222333',
+    date_of_birth: '1990-01-01',
+    marital_status: 'Kawin',
+    address_id_card: 'Jl.Bandung No.10',
+    address_domicile: 'Jl.Jakarta No.10',
+    insurance_number: '123456789',
+    url_social_media: [
+      {
+        url: 'http://instagram.com/asep.insta',
+        platform: 'instagram',
+        usernames: ''
+      },
+      {
+        url: 'http://tiktok.com/asep.tiktok',
+        platform: 'tiktok',
+        usernames: ''
+      }
+    ],
+    url_profile_picture: toAbsoluteUrl('/media/avatars/300-1.jpg'),
+    bpjs_ketenagakerjaan: '123456789',
+    insurance_institution: 'BJPS'
+  },
+  {
+    job: {
+      nik: '2000010101',
+      job_id: 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265',
+      job_name: 'Job 1',
+      join_date: '2000-01-01',
+      department_id: '089831a9-384c-423d-97ff-0ea3b3dd63b2',
+      department_name: 'Department 1'
+    },
+    guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
+    npwp: '123456789012345',
+    email: 'jhon@gmail.com',
+    gender: 'Laki-laki',
+    outlet: {
+      brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
+      group_id: '33c9f220-af1b-47cf-b0ae-d02da4b23c77',
+      outlet_id: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
+      brand_name: 'Spa Alaya',
+      group_name: 'Alaya',
+      outlet_name: 'Spa Alaya Sudirman'
+    },
+    skills: [
+      'hardware',
+      'software'
+    ],
+    status: 'active',
+    id_card: '32000101900001',
+    about_me: 'Hallo world',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
+    bank_name: 'BCA',
+    education: 'Sarjana',
+    expertise: '',
+    interests: 'memancing',
+    cv_file_url: '',
+    bank_account: '3245678',
+    phone_number: '08111222333',
+    date_of_birth: '1990-01-01',
+    marital_status: 'Kawin',
+    address_id_card: 'Jl.Bandung No.10',
+    address_domicile: 'Jl.Jakarta No.10',
+    insurance_number: '123456789',
+    url_social_media: [
+      {
+        url: 'http://instagram.com/asep.insta',
+        platform: 'instagram',
+        usernames: ''
+      },
+      {
+        url: 'http://tiktok.com/asep.tiktok',
+        platform: 'tiktok',
+        usernames: ''
+      }
+    ],
+    url_profile_picture: toAbsoluteUrl('/media/avatars/300-1.jpg'),
+    bpjs_ketenagakerjaan: '123456789',
+    insurance_institution: 'BJPS'
+  },
+  {
+    job: {
+      nik: '2000010101',
+      job_id: 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265',
+      job_name: 'Job 1',
+      join_date: '2000-01-01',
+      department_id: '089831a9-384c-423d-97ff-0ea3b3dd63b2',
+      department_name: 'Department 1'
+    },
+    guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
+    npwp: '123456789012345',
+    email: 'jhon@gmail.com',
+    gender: 'Laki-laki',
+    outlet: {
+      brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
+      group_id: '33c9f220-af1b-47cf-b0ae-d02da4b23c77',
+      outlet_id: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
+      brand_name: 'Spa Alaya',
+      group_name: 'Alaya',
+      outlet_name: 'Spa Alaya Sudirman'
+    },
+    skills: [
+      'hardware',
+      'software'
+    ],
+    status: 'active',
+    id_card: '32000101900001',
+    about_me: 'Hallo world',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
+    bank_name: 'BCA',
+    education: 'Sarjana',
+    expertise: '',
+    interests: 'memancing',
+    cv_file_url: '',
+    bank_account: '3245678',
+    phone_number: '08111222333',
+    date_of_birth: '1990-01-01',
+    marital_status: 'Kawin',
+    address_id_card: 'Jl.Bandung No.10',
+    address_domicile: 'Jl.Jakarta No.10',
+    insurance_number: '123456789',
+    url_social_media: [
+      {
+        url: 'http://instagram.com/asep.insta',
+        platform: 'instagram',
+        usernames: ''
+      },
+      {
+        url: 'http://tiktok.com/asep.tiktok',
+        platform: 'tiktok',
+        usernames: ''
+      }
+    ],
+    url_profile_picture: toAbsoluteUrl('/media/avatars/300-1.jpg'),
+    bpjs_ketenagakerjaan: '123456789',
+    insurance_institution: 'BJPS'
+  },
+  {
+    job: {
+      nik: '2000010101',
+      job_id: 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265',
+      job_name: 'Job 1',
+      join_date: '2000-01-01',
+      department_id: '089831a9-384c-423d-97ff-0ea3b3dd63b2',
+      department_name: 'Department 1'
+    },
+    guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
+    npwp: '123456789012345',
+    email: 'jhon@gmail.com',
+    gender: 'Laki-laki',
+    outlet: {
+      brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
+      group_id: '33c9f220-af1b-47cf-b0ae-d02da4b23c77',
+      outlet_id: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
+      brand_name: 'Spa Alaya',
+      group_name: 'Alaya',
+      outlet_name: 'Spa Alaya Sudirman'
+    },
+    skills: [
+      'hardware',
+      'software'
+    ],
+    status: 'active',
+    id_card: '32000101900001',
+    about_me: 'Hallo world',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
+    bank_name: 'BCA',
+    education: 'Sarjana',
+    expertise: '',
+    interests: 'memancing',
+    cv_file_url: '',
+    bank_account: '3245678',
+    phone_number: '08111222333',
+    date_of_birth: '1990-01-01',
+    marital_status: 'Kawin',
+    address_id_card: 'Jl.Bandung No.10',
+    address_domicile: 'Jl.Jakarta No.10',
+    insurance_number: '123456789',
+    url_social_media: [
+      {
+        url: 'http://instagram.com/asep.insta',
+        platform: 'instagram',
+        usernames: ''
+      },
+      {
+        url: 'http://tiktok.com/asep.tiktok',
+        platform: 'tiktok',
+        usernames: ''
+      }
+    ],
+    url_profile_picture: toAbsoluteUrl('/media/avatars/300-1.jpg'),
+    bpjs_ketenagakerjaan: '123456789',
+    insurance_institution: 'BJPS'
+  },
+  {
+    job: {
+      nik: '2000010101',
+      job_id: 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265',
+      job_name: 'Job 1',
+      join_date: '2000-01-01',
+      department_id: '089831a9-384c-423d-97ff-0ea3b3dd63b2',
+      department_name: 'Department 1'
+    },
+    guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
+    npwp: '123456789012345',
+    email: 'jhon@gmail.com',
+    gender: 'Laki-laki',
+    outlet: {
+      brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
+      group_id: '33c9f220-af1b-47cf-b0ae-d02da4b23c77',
+      outlet_id: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
+      brand_name: 'Spa Alaya',
+      group_name: 'Alaya',
+      outlet_name: 'Spa Alaya Sudirman'
+    },
+    skills: [
+      'hardware',
+      'software'
+    ],
+    status: 'active',
+    id_card: '32000101900001',
+    about_me: 'Hallo world',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
+    bank_name: 'BCA',
+    education: 'Sarjana',
+    expertise: '',
+    interests: 'memancing',
+    cv_file_url: '',
+    bank_account: '3245678',
+    phone_number: '08111222333',
+    date_of_birth: '1990-01-01',
+    marital_status: 'Kawin',
+    address_id_card: 'Jl.Bandung No.10',
+    address_domicile: 'Jl.Jakarta No.10',
+    insurance_number: '123456789',
+    url_social_media: [
+      {
+        url: 'http://instagram.com/asep.insta',
+        platform: 'instagram',
+        usernames: ''
+      },
+      {
+        url: 'http://tiktok.com/asep.tiktok',
+        platform: 'tiktok',
+        usernames: ''
+      }
+    ],
+    url_profile_picture: toAbsoluteUrl('/media/avatars/300-1.jpg'),
+    bpjs_ketenagakerjaan: '123456789',
+    insurance_institution: 'BJPS'
+  },
+  {
+    job: {
+      nik: '2000010101',
+      job_id: 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265',
+      job_name: 'Job 1',
+      join_date: '2000-01-01',
+      department_id: '089831a9-384c-423d-97ff-0ea3b3dd63b2',
+      department_name: 'Department 1'
+    },
+    guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
+    npwp: '123456789012345',
+    email: 'jhon@gmail.com',
+    gender: 'Laki-laki',
+    outlet: {
+      brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
+      group_id: '33c9f220-af1b-47cf-b0ae-d02da4b23c77',
+      outlet_id: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
+      brand_name: 'Spa Alaya',
+      group_name: 'Alaya',
+      outlet_name: 'Spa Alaya Sudirman'
+    },
+    skills: [
+      'hardware',
+      'software'
+    ],
+    status: 'active',
+    id_card: '32000101900001',
+    about_me: 'Hallo world',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
+    bank_name: 'BCA',
+    education: 'Sarjana',
+    expertise: '',
+    interests: 'memancing',
+    cv_file_url: '',
+    bank_account: '3245678',
+    phone_number: '08111222333',
+    date_of_birth: '1990-01-01',
+    marital_status: 'Kawin',
+    address_id_card: 'Jl.Bandung No.10',
+    address_domicile: 'Jl.Jakarta No.10',
+    insurance_number: '123456789',
+    url_social_media: [
+      {
+        url: 'http://instagram.com/asep.insta',
+        platform: 'instagram',
+        usernames: ''
+      },
+      {
+        url: 'http://tiktok.com/asep.tiktok',
+        platform: 'tiktok',
+        usernames: ''
+      }
+    ],
+    url_profile_picture: toAbsoluteUrl('/media/avatars/300-1.jpg'),
+    bpjs_ketenagakerjaan: '123456789',
+    insurance_institution: 'BJPS'
+  },
+  {
+    job: {
+      nik: '2000010101',
+      job_id: 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265',
+      job_name: 'Job 1',
+      join_date: '2000-01-01',
+      department_id: '089831a9-384c-423d-97ff-0ea3b3dd63b2',
+      department_name: 'Department 1'
+    },
+    guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
+    npwp: '123456789012345',
+    email: 'jhon@gmail.com',
+    gender: 'Laki-laki',
+    outlet: {
+      brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
+      group_id: '33c9f220-af1b-47cf-b0ae-d02da4b23c77',
+      outlet_id: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
+      brand_name: 'Spa Alaya',
+      group_name: 'Alaya',
+      outlet_name: 'Spa Alaya Sudirman'
+    },
+    skills: [
+      'hardware',
+      'software'
+    ],
+    status: 'active',
+    id_card: '32000101900001',
+    about_me: 'Hallo world',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
+    bank_name: 'BCA',
+    education: 'Sarjana',
+    expertise: '',
+    interests: 'memancing',
+    cv_file_url: '',
+    bank_account: '3245678',
+    phone_number: '08111222333',
+    date_of_birth: '1990-01-01',
+    marital_status: 'Kawin',
+    address_id_card: 'Jl.Bandung No.10',
+    address_domicile: 'Jl.Jakarta No.10',
+    insurance_number: '123456789',
+    url_social_media: [
+      {
+        url: 'http://instagram.com/asep.insta',
+        platform: 'instagram',
+        usernames: ''
+      },
+      {
+        url: 'http://tiktok.com/asep.tiktok',
+        platform: 'tiktok',
+        usernames: ''
+      }
+    ],
+    url_profile_picture: toAbsoluteUrl('/media/avatars/300-1.jpg'),
+    bpjs_ketenagakerjaan: '123456789',
+    insurance_institution: 'BJPS'
+  },
+  {
+    job: {
+      nik: '2000010101',
+      job_id: 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265',
+      job_name: 'Job 1',
+      join_date: '2000-01-01',
+      department_id: '089831a9-384c-423d-97ff-0ea3b3dd63b2',
+      department_name: 'Department 1'
+    },
+    guid: '63ef9b13-ad48-45c6-b227-9fcdd04b15de',
+    npwp: '123456789012345',
+    email: 'jhon@gmail.com',
+    gender: 'Laki-laki',
+    outlet: {
+      brand_id: 'e851b05d-0a11-442c-9c90-0821bc42f012',
+      group_id: '33c9f220-af1b-47cf-b0ae-d02da4b23c77',
+      outlet_id: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
+      brand_name: 'Spa Alaya',
+      group_name: 'Alaya',
+      outlet_name: 'Spa Alaya Sudirman'
+    },
+    skills: [
+      'hardware',
+      'software'
+    ],
+    status: 'active',
+    id_card: '32000101900001',
+    about_me: 'Hallo world',
+    fullname: 'Jhon Doe',
+    nickname: 'Jhon',
     bank_name: 'BCA',
     education: 'Sarjana',
     expertise: '',
