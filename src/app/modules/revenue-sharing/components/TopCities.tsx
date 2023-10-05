@@ -9,7 +9,7 @@ const TopCities = () => {
         </h3>
 
         <div className='card-toolbar'>
-          <div className='card-toolbar'>
+          {/* <div className='card-toolbar'>
             <input
               type='text'
               data-kt-user-table-filter='search'
@@ -17,7 +17,7 @@ const TopCities = () => {
               placeholder='Search user'
               value=''
             />
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -26,6 +26,7 @@ const TopCities = () => {
           <table className='table table-row-dashed align-middle gs-0 gy-4 my-0'>
             <thead>
               <tr className='fs-7 fw-bold text-gray-500 border-bottom-0'>
+                <th className='p-0 min-w-20px'></th>
                 <th className='p-0 min-w-200px'></th>
                 <th className='p-0 min-w-150px'></th>
                 <th className='p-0 min-w-125px'></th>
@@ -36,6 +37,14 @@ const TopCities = () => {
 
             <tbody>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    1
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -73,6 +82,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    2
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -110,6 +127,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    3
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -147,6 +172,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    4
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -184,6 +217,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    5
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -221,6 +262,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    6
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -258,6 +307,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    7
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -295,6 +352,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    8
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -332,6 +397,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    9
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
@@ -369,6 +442,14 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
+              <td className='text-end'>
+                  <a
+                    href='#'
+                    className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
+                  >
+                    10
+                  </a>
+                </td>
                 <td>
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
