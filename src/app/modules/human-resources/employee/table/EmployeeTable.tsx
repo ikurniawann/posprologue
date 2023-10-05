@@ -7,7 +7,7 @@ import {EmployeeListLoading} from '../components/loading/EmployeeListLoading'
 import {EmployeeListPagination} from '../components/pagination/EmployeeListPagination'
 import {KTCardBody} from '../../../../../_metronic/helpers'
 import { employeeColumns } from './columns/_columns'
-import { EmployeeModel } from '../core/_models'
+import { EmployeeModel, IEmployeeDummyState } from '../core/_models'
 
 const EmployeeTable = () => {
   const users = useQueryResponseData()
@@ -16,7 +16,7 @@ const EmployeeTable = () => {
   const columns = useMemo(() => employeeColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
     columns,
-    data,
+    data: IEmployeeDummyState,
   })
 
   return (

@@ -12,7 +12,7 @@ const EmployeeImageCell: FC<Props> = ({data}) => (
       <a href='#'>
         {data ? (
           <div className='symbol-label'>
-            <img src={toAbsoluteUrl(`/media/avatars/${data}`)} alt={'No Photo'} className='w-100' />
+            <img src={data} alt={'No Photo'} className='w-100' />
           </div>
         ) : (
           <></>
