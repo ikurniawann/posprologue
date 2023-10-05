@@ -40,3 +40,10 @@ export const optionsSubBrand = [
   { value: 'subBrand_c', label: 'Sub Brand C' },
   { value: 'subBrand_d', label: 'Sub Brand D' },
 ]
+
+export const optionsPeriod = [
+  { value: 'annualy', label: 'Annualy' },
+  { value: 'monthly', label: 'Monthly' },
+  { value: 'quarterly', label: 'Quarterly' },
+  { value: 'semesterly', label: 'Semesterly' },
+]

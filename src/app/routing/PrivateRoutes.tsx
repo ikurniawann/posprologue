@@ -23,6 +23,7 @@ import AddContractEmployeeWrapper from '../modules/human-resources/contract-empl
 import EditContractEmployeeWrapper from '../modules/human-resources/contract-employee/contract-employee-edit/EditContractEmployee'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 import { RushHourWrapper } from '../modules/report-rush-hour/RushHourWrapper'
+import { TrendAnalysisWrapper } from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -70,6 +71,7 @@ const PrivateRoutes = () => {
         <Route path='report/sales/revenue-sharing' element={<RevenueSharingWrapper />} />
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
+        <Route path='report/sales/trend-analysis' element={<TrendAnalysisWrapper />} />
         <Route
           path='apps/store/*'
           element={

@@ -1,8 +1,5 @@
-import { StatisticsWidget5 } from '../../../_metronic/partials/widgets'
-import { AchievementProgress } from './components/AchievementProgress'
 import { AverageCard } from './components/AverageCard'
 import { MonthlyTransaction } from './components/MonthlyTransaction'
-import { StatisticChart } from './components/StatisticChart'
 
 const RushHourOverview = () => {
   return (
