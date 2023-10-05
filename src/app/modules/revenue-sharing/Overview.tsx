@@ -53,7 +53,7 @@ const Overview = () => {
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
               svgIcon='chart-pie-simple'
-              color='secondary'
+              color='warning'
               iconColor='white'
               title='Rp 2.603.305.785,12'
               titleColor='white'
