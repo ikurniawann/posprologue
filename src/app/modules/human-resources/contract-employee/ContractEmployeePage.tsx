@@ -5,7 +5,7 @@ import ContractEmployeeEditWrapper from './contract-employee-edit/ContractEmploy
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Product',
-    path: '/human-resource/contract-employee/list',
+    path: '/human-resources/contract-employee/list',
     isSeparator: false,
     isActive: false,
   },
@@ -20,7 +20,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Product',
-    path: '/human-resource/contract-employee/list',
+    path: '/human-resources/contract-employee/list',
     isSeparator: false,
     isActive: false,
   },
@@ -32,7 +32,7 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   },
   {
     title: 'Category',
-    path: '/human-resource/contract-employee/contract-employee/list',
+    path: '/human-resources/contract-employee/contract-employee/list',
     isSeparator: false,
     isActive: false,
   },
@@ -86,7 +86,7 @@ const ContractEmployeePage = () => {
             </>
           }
         />
-        <Route index element={<Navigate to='/human-resource/contract-employee/list' />} />
+        <Route index element={<Navigate to='/human-resources/contract-employee/list' />} />
       </Route>
     </Routes>
   )

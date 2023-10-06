@@ -14,10 +14,10 @@ export function AsideMenuMain() {
         title={intl.formatMessage({id: 'MENU.DASHBOARD'})}
       />
       {/* <AsideMenuItem to='/sales-forecast' icon='element-11' title='Sales vs Forecast' /> */}
-      <AsideMenuItemWithSub to='/human-resource/employee' icon='people' title='Human Resources'>
+      <AsideMenuItemWithSub to='/human-resources/employee' icon='people' title='Human Resources'>
         <AsideMenuItem to='/human-resource/employee' icon='profile-user' title='Employee' />
         <AsideMenuItem
-          to='/human-resource/contract-employee'
+          to='/human-resources/contract-employee/list'
           icon='book-open'
           title='Contract Employee'
         />

@@ -18,7 +18,7 @@ const getContractEmployees = (
 
 const getContractEmployeeById = (id: string | undefined): Promise<BaseResponse<ContractEmployee>> => {
   return axios
-    .get(`${HR_API_URL}${GET_CONTRACT_EMPLOYEE_BY_ID_URL}/${id}`)
+    .get(`${HR_API_URL}${GET_CONTRACT_EMPLOYEE_BY_ID_URL}/detail/${id}`)
     .then((d: AxiosResponse<BaseResponse<ContractEmployee>>) => d.data)
 }
 

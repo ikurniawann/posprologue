@@ -7,6 +7,9 @@ import ReactQuill from 'react-quill'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { createContractEmployee, getContractEmployeeById, updateContractEmployee } from '../../core/_requests'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import moment from 'moment'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
 
 const categoryScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -32,11 +35,39 @@ const categoryInitialValue = {
   company: ''
 }
 
+const optionsOutlet = [
+  { value: 'outlet_1', label: 'Outlet 1' },
+  { value: 'outlet_2', label: 'Outlet 2' },
+  { value: 'outlet_3', label: 'Outlet 3' },
+]
+
+const optionsContractType = [
+  { value: 'outlet_1', label: 'Contract Type 1' },
+  { value: 'outlet_2', label: 'Contract Type 2' },
+  { value: 'outlet_3', label: 'Contract Type 3' },
+]
+
+const optionsDepartment = [
+  { value: 'outlet_1', label: 'Department 1' },
+  { value: 'outlet_2', label: 'Department 2' },
+  { value: 'outlet_3', label: 'Department 3' },
+]
+
+const optionsJobTitle = [
+  { value: 'outlet_1', label: 'Job Title 1' },
+  { value: 'outlet_2', label: 'Job Title 2' },
+  { value: 'outlet_3', label: 'Job Title 3' },
+]
+
 const ContractEmployeeForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
+  const [outlets, setOutlets] = useState(optionsOutlet)
+  const [contractsType, setContractsType] = useState(optionsContractType)
+  const [departments, setDepartments] = useState(optionsDepartment)
+  const [jobs, setJobs] = useState(optionsJobTitle)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -102,68 +133,6 @@ const ContractEmployeeForm = () => {
 
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
-      <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
-        <div className='card card-flush py-4'>
-          <div className='card-header'>
-            <div className='card-title'>
-              <h2>Thumbnail</h2>
-            </div>
-          </div>
-          <div className='card-body text-center pt-0'>
-            <style
-              dangerouslySetInnerHTML={{
-                __html:
-                  ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
-              }}
-            />
-            <div
-              className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
-              data-kt-image-input='true'
-            >
-              <div className='image-input-wrapper w-150px h-150px' />
-              <label
-                className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                data-kt-image-input-action='change'
-                data-bs-toggle='tooltip'
-                title='Change avatar'
-              >
-                <i className='ki-duotone ki-pencil fs-7'>
-                  <span className='path1' />
-                  <span className='path2' />
-                </i>
-                <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} />
-                <input type='hidden' name='avatar_remove' disabled={isReadOnly} />
-              </label>
-              <span
-                className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                data-kt-image-input-action='cancel'
-                data-bs-toggle='tooltip'
-                title='Cancel avatar'
-              >
-                <i className='ki-duotone ki-cross fs-2'>
-                  <span className='path1' />
-                  <span className='path2' />
-                </i>
-              </span>
-              <span
-                className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                data-kt-image-input-action='remove'
-                data-bs-toggle='tooltip'
-                title='Remove avatar'
-              >
-                <i className='ki-duotone ki-cross fs-2'>
-                  <span className='path1' />
-                  <span className='path2' />
-                </i>
-              </span>
-            </div>
-            <div className='text-muted fs-7'>
-              Set the category thumbnail image. Only *.png, *.jpg and *.jpeg image files are
-              accepted
-            </div>
-          </div>
-        </div>
-      </div>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
         <div className='card card-flush py-4'>
           <div className='card-header'>
@@ -171,43 +140,126 @@ const ContractEmployeeForm = () => {
               <h2>General</h2>
             </div>
           </div>
-          {/* <div className='card-body pt-0'>
+          <div className='card-body pt-0'>
             <div className='row'>
-              <div className='col-12 col-lg-6 mb-10'>
+              <div className='col-12 mb-10'>
+                <label className='required form-label'>Outlet</label>
+                <DropdownSelect
+                  options={outlets}
+                  placeholder='Select Outlet'
+                />
+              </div>
+              <div className='col-12 mb-10'>
+                <label className='required form-label'>Contract Type</label>
+                <DropdownSelect
+                  options={contractsType}
+                  placeholder='Select Contract Type'
+                />
+              </div>
+              <div className='col-12 mb-10'>
+                <label className='required form-label'>Department</label>
+                <DropdownSelect
+                  options={departments}
+                  placeholder='Select Department'
+                />
+              </div>
+              <div className='col-12 mb-10'>
+                <label className='required form-label'>Job Title</label>
+                <DropdownSelect
+                  options={jobs}
+                  placeholder='Select Job Title'
+                  isOptionDisabled={(opt) => false}
+                />
+              </div>
+              <div className='col-12 mb-10'>
+                <label className='required form-label'>Join Date</label>
+                <DateRangePicker
+                  initialSettings={{
+                    singleDatePicker: true,
+                    showDropdowns: true,
+                    startDate: moment().format('MM/dd/yyyy'),
+                  }}
+                  onCallback={(start) => {
+                    // setForm({...form, booking_date: start})
+                  }}
+                >
+                  <div className='d-flex align-items-center position-relative w-100'>
+                    <input
+                      type='text'
+                      id='join_date'
+                      className='form-control w-100 pe-10'
+                      placeholder={'Select Join Date'}
+                      // value={form.booking_date?.format('DD MMMM yyyy')}
+                      readOnly
+                    />
+                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                  </div>
+                </DateRangePicker>
+              </div>
+              <div className='col-6 mb-10'>
+                <label className='required form-label'>Start of Contract</label>
+                <DateRangePicker
+                  initialSettings={{
+                    singleDatePicker: true,
+                    showDropdowns: true,
+                    startDate: moment().format('MM/dd/yyyy'),
+                  }}
+                  onCallback={(start) => {
+                    // setForm({...form, booking_date: start})
+                  }}
+                >
+                  <div className='d-flex align-items-center position-relative w-100'>
+                    <input
+                      type='text'
+                      id='start_contract'
+                      className='form-control w-100 pe-10'
+                      placeholder={'Select Start of Contract'}
+                      // value={form.booking_date?.format('MM/dd/yyyy')}
+                      readOnly
+                    />
+                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                  </div>
+                </DateRangePicker>
+              </div>
+              <div className='col-6 mb-10'>
+                <label className='required form-label'>End of Contract</label>
+                <DateRangePicker
+                  initialSettings={{
+                    singleDatePicker: true,
+                    showDropdowns: true,
+                    startDate: moment().format('MM/dd/yyyy'),
+                  }}
+                  onCallback={(start) => {
+                    // setForm({...form, booking_date: start})
+                  }}
+                >
+                  <div className='d-flex align-items-center position-relative w-100'>
+                    <input
+                      type='text'
+                      id='start_contract'
+                      className='form-control w-100 pe-10'
+                      placeholder={'Select End of Contract'}
+                      // value={form.booking_date?.format('DD MMMM yyyy')}
+                      readOnly
+                    />
+                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                  </div>
+                </DateRangePicker>
+              </div>
+              <div className='col-12 mb-10'>
                 <InputGroup
-                  label='Name'
-                  isValid={!Boolean(errors?.name)}
-                  errorMessage={errors?.name}
-                  value={values.name}
+                  type='number'
+                  label='Basic Sallary'
+                  isValid={!Boolean(errors?.basic_salary)}
+                  errorMessage={errors?.basic_salary}
+                  value={values.basic_salary}
                   onChange={handleChange('name')}
                   onBlur={handleBlur('name')}
                   readOnly={isReadOnly}
                 />
               </div>
-              <div className='col-12 col-lg-6 mb-10'>
-                <InputGroup
-                  label='Code'
-                  isValid={!Boolean(errors?.code_category)}
-                  errorMessage={errors?.code_category}
-                  value={values.code_category}
-                  onChange={handleChange('code_category')}
-                  onBlur={handleBlur('code_category')}
-                  readOnly={isReadOnly}
-                />
-              </div>
             </div>
-            <div className='row'>
-              <div className='col-12'>
-                <label className='required form-label'>Description</label>
-                <ReactQuill
-                  theme='snow'
-                  value={values.description}
-                  onChange={handleChange('description')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-          </div> */}
+          </div>
         </div>
         {!isReadOnly && (
           <div className='d-flex justify-content-end'>

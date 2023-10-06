@@ -43,7 +43,7 @@ const contractEmployeeColumns: ReadonlyArray<Column<ContractEmployee>> = [
       <ContractEmployeeCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <ContractEmployeeActionCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <ContractEmployeeActionCell id={props.data[props.row.index].guid} />,
   },
 ]
 

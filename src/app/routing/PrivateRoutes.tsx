@@ -42,6 +42,7 @@ const PrivateRoutes = () => {
   const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
   const ProductPage = lazy(() => import('../modules/product/ProductPage'))
   const ProductCategoryPage = lazy(() => import('../modules/product-category/ProductCategoryPage'))
+  const ContractEmployeePage = lazy(() => import('../modules/human-resources/contract-employee/ContractEmployeePage'))
 
   return (
     <Routes>
@@ -56,9 +57,9 @@ const PrivateRoutes = () => {
         <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
         <Route path='human-resource/employee/add' element={<AddEmployeeWrapper />} />
         <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} />
-        <Route path='human-resource/contract-employee' element={<ContractEmployeeListWrapper />} />
+        {/* <Route path='human-resource/contract-employee' element={<ContractEmployeeListWrapper />} />
         <Route path='human-resource/contract-employee/add' element={<AddContractEmployeeWrapper />} />
-        <Route path='human-resource/contract-employee/edit/:isView' element={<EditContractEmployeeWrapper />} />
+        <Route path='human-resource/contract-employee/edit/:isView' element={<EditContractEmployeeWrapper />} /> */}
         <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
         <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
         <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
@@ -75,6 +76,15 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <ProductPage />
               <ProductCategoryPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='human-resources/*'
+          element={
+            <SuspensedView>
+              {/* <ProductPage /> */}
+              <ContractEmployeePage />
             </SuspensedView>
           }
         />
@@ -103,7 +113,6 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
-
         <Route
           path='apps/partner-organization/*'
           element={
