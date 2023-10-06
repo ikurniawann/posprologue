@@ -40,4 +40,4 @@ const deleteEmployee = (id: string): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-export {getEmployees, getEmployeeById, updateEmployee, deleteEmployee}
+export {getEmployees, createEmployee, getEmployeeById, updateEmployee, deleteEmployee}

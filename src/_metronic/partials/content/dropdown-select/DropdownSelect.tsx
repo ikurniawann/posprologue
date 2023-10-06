@@ -13,6 +13,7 @@ type Props = {
   value?: any
   isOptionDisabled?: (option: any, selectValue: Options<any>) => boolean
   isClearable?: boolean
+  isDisabled?: boolean
 }
 
 const DropdownSelect: FC<Props> = ({
@@ -25,6 +26,7 @@ const DropdownSelect: FC<Props> = ({
   value,
   isOptionDisabled,
   isClearable,
+  isDisabled,
 }) => {
   if (isCreatable) {
     return (
@@ -52,6 +54,7 @@ const DropdownSelect: FC<Props> = ({
         value={value}
         isOptionDisabled={isOptionDisabled}
         isClearable={isClearable}
+        isDisabled={isDisabled}
       />
     )
   }
@@ -76,6 +79,7 @@ const DropdownSelect: FC<Props> = ({
       placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
       value={value}
       isClearable={isClearable}
+      isDisabled={isDisabled}
     />
   )
 }

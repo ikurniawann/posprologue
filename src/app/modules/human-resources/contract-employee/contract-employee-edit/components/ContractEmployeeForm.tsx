@@ -1,24 +1,40 @@
-import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { isNotEmpty, KTIcon, QUERIES } from '@/_metronic/helpers'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useQuery } from 'react-query'
-import ReactQuill from 'react-quill'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { createContractEmployee, getContractEmployeeById, updateContractEmployee } from '../../core/_requests'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import { getJobDropdown } from '@/app/core/master-data/job/_requests'
+import { useDropzone } from 'react-dropzone'
 
-const categoryScheme = Yup.object().shape({
-  name: Yup.string().required('Nama tidak boleh kosong'),
-  code_category: Yup.string().required('Kode tidak boleh kosong'),
-  image_thumbnail_url: Yup.string().nullable().default(''),
-  description: Yup.string().nullable().default(''),
+const contractEmployeeScheme = Yup.object().shape({
+  employee_guid: Yup.string().required('Nama tidak boleh kosong'),
+  outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
+  contract_type: Yup.string().required('Contract type tidak boleh kosong'),
+  department: Yup.string().required('Department tidak boleh kosong'),
+  job_title: Yup.string().required('Job title tidak boleh kosong'),
+  job_level: Yup.string().required('Job level tidak boleh kosong'),
+  join_date: Yup.string().required('Join date tidak boleh kosong'),
+  start_of_contract: Yup.string().required('Start of contract tidak boleh kosong'),
+  end_of_contract: Yup.string().required('End of contract tidak boleh kosong'),
+  contract_status: Yup.string().required('Contract status tidak boleh kosong'),
+  basic_salary: Yup.string().required('Basic Salary tidak boleh kosong'),
+  // allowances: Yup.string().required('Allowances tidak boleh kosong'),
+  // company: Yup.string().required('Company tidak boleh kosong'),
 })
 
-const categoryInitialValue = {
+const contractEmployeeInitialValue = {
   employee_guid: '',
   outlet_guid: '',
   contract_type: '',
@@ -35,28 +51,12 @@ const categoryInitialValue = {
   company: ''
 }
 
-const optionsOutlet = [
-  { value: 'outlet_1', label: 'Outlet 1' },
-  { value: 'outlet_2', label: 'Outlet 2' },
-  { value: 'outlet_3', label: 'Outlet 3' },
-]
-
 const optionsContractType = [
-  { value: 'outlet_1', label: 'Contract Type 1' },
-  { value: 'outlet_2', label: 'Contract Type 2' },
-  { value: 'outlet_3', label: 'Contract Type 3' },
-]
-
-const optionsDepartment = [
-  { value: 'outlet_1', label: 'Department 1' },
-  { value: 'outlet_2', label: 'Department 2' },
-  { value: 'outlet_3', label: 'Department 3' },
-]
-
-const optionsJobTitle = [
-  { value: 'outlet_1', label: 'Job Title 1' },
-  { value: 'outlet_2', label: 'Job Title 2' },
-  { value: 'outlet_3', label: 'Job Title 3' },
+  { value: 'pkwt', label: 'PKWTT' },
+  { value: 'pkwtt', label: 'PKWT' },
+  { value: 'daily_worker', label: 'Daily Worker' },
+  { value: 'outsourcing', label: 'Outsourcing' },
+  { value: 'consultant', label: 'Consultant' },
 ]
 
 const ContractEmployeeForm = () => {
@@ -64,12 +64,11 @@ const ContractEmployeeForm = () => {
   const navigate = useNavigate()
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const [outlets, setOutlets] = useState(optionsOutlet)
-  const [contractsType, setContractsType] = useState(optionsContractType)
-  const [departments, setDepartments] = useState(optionsDepartment)
-  const [jobs, setJobs] = useState(optionsJobTitle)
+  const [contractsType] = useState(optionsContractType)
+  const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+
 
   const { data: response } = useQuery(
     `${QUERIES.CONTRACT_EMPLOYEE_LIST}-employee-${id}`,
@@ -82,9 +81,73 @@ const ContractEmployeeForm = () => {
     }
   )
 
+  const loadOutlet = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterOutlet;
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 50;
+      const data = await getOutletDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
+  const loadDepartment = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterMasterData;
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Department'
+      const data = await getMasterDataDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.value,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
+  const loadJobs = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterJob;
+      requestBody!.filter!.set_job_title = inputValue !== ''
+      requestBody!.filter!.job_title = inputValue
+      const data = await getJobDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.job_title,
+        job_level: item.level,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
   const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
-    validationSchema: categoryScheme,
-    initialValues: categoryInitialValue,
+    validationSchema: contractEmployeeScheme,
+    initialValues: contractEmployeeInitialValue,
     onSubmit: (values) => {
       if (!id) {
         createContractEmployee(values)
@@ -131,6 +194,31 @@ const ContractEmployeeForm = () => {
     }
   }, [location])
 
+  const onDrop = useCallback((acceptedFiles) => {
+    processFile(acceptedFiles)
+  }, [])
+
+  const { getInputProps } = useDropzone({ onDrop })
+
+  const processFile = async (acceptedFiles) => {
+    const arrFiles: any = await Promise.all(
+      acceptedFiles.map((file) => {
+        return new Promise((resolve) => {
+          const reader = new FileReader()
+
+          reader.onabort = () => console.log('file reading was aborted')
+          reader.onerror = () => console.log('file reading has failed')
+          reader.onload = () => {
+            const binaryStr = reader.result
+            resolve(binaryStr)
+          }
+          reader.readAsDataURL(file)
+        })
+      })
+    )
+    setFiles(arrFiles)
+  }
+
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
@@ -144,9 +232,11 @@ const ContractEmployeeForm = () => {
             <div className='row'>
               <div className='col-12 mb-10'>
                 <label className='required form-label'>Outlet</label>
-                <DropdownSelect
-                  options={outlets}
+                <DropdownAsyncSelect
+                  loadOptions={loadOutlet}
                   placeholder='Select Outlet'
+                  isDisabled={isReadOnly}
+                // onChange={(e) => setEmployee(e)}
                 />
               </div>
               <div className='col-12 mb-10'>
@@ -154,21 +244,23 @@ const ContractEmployeeForm = () => {
                 <DropdownSelect
                   options={contractsType}
                   placeholder='Select Contract Type'
+                  isDisabled={isReadOnly}
                 />
               </div>
               <div className='col-12 mb-10'>
                 <label className='required form-label'>Department</label>
-                <DropdownSelect
-                  options={departments}
+                <DropdownAsyncSelect
+                  loadOptions={loadDepartment}
                   placeholder='Select Department'
+                  isDisabled={isReadOnly}
                 />
               </div>
               <div className='col-12 mb-10'>
                 <label className='required form-label'>Job Title</label>
-                <DropdownSelect
-                  options={jobs}
+                <DropdownAsyncSelect
+                  loadOptions={loadJobs}
                   placeholder='Select Job Title'
-                  isOptionDisabled={(opt) => false}
+                  isDisabled={isReadOnly}
                 />
               </div>
               <div className='col-12 mb-10'>
@@ -177,10 +269,10 @@ const ContractEmployeeForm = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
+                    startDate: moment().format('DD/MM/yyyy'),
                   }}
-                  onCallback={(start) => {
-                    // setForm({...form, booking_date: start})
+                  onCallback={(join_date) => {
+                    setValues({ ...values, join_date: moment(join_date).format('DD/MM/yyyy') })
                   }}
                 >
                   <div className='d-flex align-items-center position-relative w-100'>
@@ -189,7 +281,7 @@ const ContractEmployeeForm = () => {
                       id='join_date'
                       className='form-control w-100 pe-10'
                       placeholder={'Select Join Date'}
-                      // value={form.booking_date?.format('DD MMMM yyyy')}
+                      value={values.join_date}
                       readOnly
                     />
                     <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
@@ -202,10 +294,10 @@ const ContractEmployeeForm = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
+                    startDate: moment().format('DD/MM/yyyy'),
                   }}
                   onCallback={(start) => {
-                    // setForm({...form, booking_date: start})
+                    setValues({ ...values, start_of_contract: moment(start).format('DD/MM/yyyy') })
                   }}
                 >
                   <div className='d-flex align-items-center position-relative w-100'>
@@ -214,7 +306,7 @@ const ContractEmployeeForm = () => {
                       id='start_contract'
                       className='form-control w-100 pe-10'
                       placeholder={'Select Start of Contract'}
-                      // value={form.booking_date?.format('MM/dd/yyyy')}
+                      value={values.start_of_contract}
                       readOnly
                     />
                     <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
@@ -227,10 +319,10 @@ const ContractEmployeeForm = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
+                    startDate: moment().format('DD/MM/yyyy'),
                   }}
-                  onCallback={(start) => {
-                    // setForm({...form, booking_date: start})
+                  onCallback={(end) => {
+                    setValues({ ...values, end_of_contract: moment(end).format('DD/MM/yyyy') })
                   }}
                 >
                   <div className='d-flex align-items-center position-relative w-100'>
@@ -239,7 +331,7 @@ const ContractEmployeeForm = () => {
                       id='start_contract'
                       className='form-control w-100 pe-10'
                       placeholder={'Select End of Contract'}
-                      // value={form.booking_date?.format('DD MMMM yyyy')}
+                      value={values.end_of_contract}
                       readOnly
                     />
                     <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
@@ -257,6 +349,60 @@ const ContractEmployeeForm = () => {
                   onBlur={handleBlur('name')}
                   readOnly={isReadOnly}
                 />
+              </div>
+              <div className='col-6 mb-10'>
+                <label className='form-label'>Media</label>
+                <div className='card-body pt-0'>
+                  <div className='fv-row mb-2 position-relative'>
+                    <input
+                      {...getInputProps()}
+                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                      style={{ display: 'block' }}
+                    />
+                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                      {files?.length === 0 && (
+                        <div className='dz-message needsclick'>
+                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>
+                          <div className='ms-4'>
+                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                              Drop files here or click to upload.
+                            </h3>
+                            <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
+                          </div>
+                        </div>
+                      )}
+                      {files?.length > 0 && (
+                        <div className='row'>
+                          {files?.map((file, index) => (
+                            <div className='col-2' key={`file-${index}`}>
+                              <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                <div className='ratio ratio-1x1 w-100'>
+                                  <img src={file} className='rounded object-fit-cover' />
+                                </div>
+                                <button
+                                  className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                  data-kt-image-input-action='change'
+                                  data-bs-toggle='tooltip'
+                                  title='Change avatar'
+                                  onClick={() => {
+                                    const copyFiles = [...files]
+                                    setFiles(copyFiles.filter((_, i) => i !== index))
+                                  }}
+                                >
+                                  <KTIcon iconName='abstract-11' />
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className='text-muted fs-7'>Set the product media gallery.</div>
+                </div>
               </div>
             </div>
           </div>

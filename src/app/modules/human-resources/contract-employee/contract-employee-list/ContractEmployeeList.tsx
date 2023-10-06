@@ -25,7 +25,7 @@ const ContractEmployeeListPage: FC = () => {
               {<CustomerListFilter />}
               {/* end::Group actions */}
               {/* begin::Add user */}
-              <Link to='/human-resource/contract-employee/add' className='link-primary'>
+              <Link to='/human-resources/contract-employee/add' className='link-primary'>
                 <button type='button' className='btn btn-primary ms-5'>
                   <KTIcon iconName='plus' className='fs-2' />
                   Add Contract Employee

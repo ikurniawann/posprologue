@@ -4,7 +4,7 @@ import ContractEmployeeListWrapper from './contract-employee-list/ContractEmploy
 import ContractEmployeeEditWrapper from './contract-employee-edit/ContractEmployeeEdit'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Product',
+    title: 'Human Resource',
     path: '/human-resources/contract-employee/list',
     isSeparator: false,
     isActive: false,
@@ -19,7 +19,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Product',
+    title: 'Human Resource',
     path: '/human-resources/contract-employee/list',
     isSeparator: false,
     isActive: false,
@@ -31,7 +31,7 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: 'Category',
+    title: 'Contract Employee',
     path: '/human-resources/contract-employee/contract-employee/list',
     isSeparator: false,
     isActive: false,
@@ -53,7 +53,7 @@ const ContractEmployeePage = () => {
           element={
             <>
               <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>
-                Product Category List
+                Contract Employee List
               </PageTitle>
               <ContractEmployeeListWrapper />
             </>
@@ -63,7 +63,7 @@ const ContractEmployeePage = () => {
           path='/contract-employee/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Category</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Contract Employee</PageTitle>
               <ContractEmployeeEditWrapper />
             </>
           }
@@ -72,7 +72,7 @@ const ContractEmployeePage = () => {
           path='/contract-employee/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Category</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Contract Employee</PageTitle>
               <ContractEmployeeEditWrapper />
             </>
           }
@@ -81,7 +81,7 @@ const ContractEmployeePage = () => {
           path='/contract-employee/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Category Detail</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Contract Employee Detail</PageTitle>
               <ContractEmployeeEditWrapper />
             </>
           }

@@ -1,15 +1,14 @@
-import { FC, useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { KTCard, KTCardBody, KTIcon } from '../../../../_metronic/helpers'
-import { PageTitle } from '../../../../_metronic/layout/core'
-import { ModalProvider } from '../../order/core/_ModalProvider'
+import { FC } from 'react'
+import { KTCard, KTIcon } from '../../../../../_metronic/helpers'
+import { PageTitle } from '../../../../../_metronic/layout/core'
+import { ModalProvider } from '../../../order/core/_ModalProvider'
 import { EmployeeListFilter } from './components/header/EmployeeListFilter'
 import { EmployeeSearchComponent } from './components/header/EmployeeSearchComponent'
 import { Link } from 'react-router-dom'
-import { ListViewProvider, useListView } from './core/ListViewProvider'
-import { QueryRequestProvider } from './core/QueryRequestProvider'
-import { QueryResponseProvider } from './core/QueryResponseProvider'
-import { EmployeeTable } from './table/EmployeeTable'
+import { ListViewProvider } from '../core/ListViewProvider'
+import { QueryRequestProvider } from '../core/QueryRequestProvider'
+import { QueryResponseProvider } from '../core/QueryResponseProvider'
+import { EmployeeTable } from '../table/EmployeeTable'
 
 const EmployeeListPage: FC = () => {
 
@@ -22,11 +21,10 @@ const EmployeeListPage: FC = () => {
             {/* begin::Card toolbar */}
             <div className='card-toolbar'>
               {/* begin::Group actions */}
-              {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
               {<EmployeeListFilter />}
               {/* end::Group actions */}
               {/* begin::Add user */}
-              <Link to='/human-resource/employee/add' className='link-primary'>
+              <Link to='/human-resources/employee/add' className='link-primary'>
                 <button type='button' className='btn btn-primary ms-5'>
                   <KTIcon iconName='plus' className='fs-2' />
                   Add Employee

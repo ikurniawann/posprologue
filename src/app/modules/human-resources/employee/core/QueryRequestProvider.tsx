@@ -1,7 +1,5 @@
 import {FC, useState, createContext, useContext} from 'react'
 import {
-  QueryState,
-  QueryRequestContextProps,
   WithChildren,
 } from '../../../../../_metronic/helpers'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
