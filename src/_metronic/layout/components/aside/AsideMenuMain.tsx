@@ -27,7 +27,6 @@ export function AsideMenuMain() {
         icon='delivery-door'
         title='Partner Organization'
       />
-      <AsideMenuItem to='/outlet/outlet-list' icon='shop' title='Outlet' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
@@ -76,6 +75,7 @@ export function AsideMenuMain() {
           title='Category'
         />
       </AsideMenuItemWithSub>
+      <AsideMenuItem to='/master-data/outlet/list' icon='shop' title='Outlet' />
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>KPI</span>

@@ -24,6 +24,7 @@ import EditContractEmployeeWrapper from '../modules/human-resources/contract-emp
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 import { RushHourWrapper } from '../modules/report-rush-hour/RushHourWrapper'
 import { TrendAnalysisWrapper } from '../modules/report-trend-analysis/TrendAnalysisWrapper'
+import OutletPage from '../modules/outlet/OutletPage'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -43,6 +44,7 @@ const PrivateRoutes = () => {
   const ProductPage = lazy(() => import('../modules/product/ProductPage'))
   const ProductCategoryPage = lazy(() => import('../modules/product-category/ProductCategoryPage'))
   const ContractEmployeePage = lazy(() => import('../modules/human-resources/contract-employee/ContractEmployeePage'))
+  const OutletPage = lazy(() => import('../modules/outlet/OutletPage'))
 
   return (
     <Routes>
@@ -59,7 +61,8 @@ const PrivateRoutes = () => {
         <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} />
         {/* <Route path='human-resource/contract-employee' element={<ContractEmployeeListWrapper />} />
         <Route path='human-resource/contract-employee/add' element={<AddContractEmployeeWrapper />} />
-        <Route path='human-resource/contract-employee/edit/:isView' element={<EditContractEmployeeWrapper />} /> */}
+        <Route path='human-resource/contract-employee/edit/:isView' element={<EditContractEmployeeWrapper />} /> 
+        <Route path='human-resource/contract-employee/edit/:isView' element={<EditContractEmployeeWrapper />} />*/}
         <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
         <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
         <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
@@ -83,11 +86,18 @@ const PrivateRoutes = () => {
           path='human-resources/*'
           element={
             <SuspensedView>
-              {/* <ProductPage /> */}
               <ContractEmployeePage />
             </SuspensedView>
+           } 
+           />    
+          <Route 
+          path='master-data/outlet/*'
+          element={
+            <SuspensedView>
+              <OutletPage />
+            </SuspensedView>
           }
-        />
+          />  
         <Route
           path='apps/store/*'
           element={
