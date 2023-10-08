@@ -7,7 +7,7 @@ import {getCSSVariableValue} from '../../_metronic/assets/ts/_utils'
 import {WithChildren} from '../../_metronic/helpers'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
-import EmployeeListWrapper from '../modules/human-resources/employee/EmployeeList'
+import EmployeeListWrapper from '../modules/human-resources/employee/employee-list/EmployeeList'
 import AddEmployeeWrapper from '../modules/human-resources/employee/add/AddEmployee'
 import EditEmployeeWrapper from '../modules/human-resources/employee/edit/EditEmployee'
 import OutletListWrapper from '../modules/outlet/outlet-list/OutletList'
@@ -18,13 +18,11 @@ import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrga
 import CustomerListWrapper from '../modules/sales-marketing/customer/customer-list/CustomerList'
 import AddCustomerWrapper from '../modules/sales-marketing/customer/customer-add/AddCustomer'
 import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-edit/EditCustomer'
-import ContractEmployeeListWrapper from '../modules/human-resources/contract-employee/contract-employee-list/ContractEmployeeList'
-import AddContractEmployeeWrapper from '../modules/human-resources/contract-employee/contract-employee-add/AddContractEmployee'
-import EditContractEmployeeWrapper from '../modules/human-resources/contract-employee/contract-employee-edit/EditContractEmployee'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 import { RushHourWrapper } from '../modules/report-rush-hour/RushHourWrapper'
 import { TrendAnalysisWrapper } from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 import OutletPage from '../modules/outlet/OutletPage'
+import EmployeePage from '../modules/human-resources/employee/EmployeePage'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -43,6 +41,7 @@ const PrivateRoutes = () => {
   const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
   const ProductPage = lazy(() => import('../modules/product/ProductPage'))
   const ProductCategoryPage = lazy(() => import('../modules/product-category/ProductCategoryPage'))
+  const ContractEmployeePage = lazy(() => import('../modules/human-resources/contract-employee/ContractEmployeePage'))
   const OutletPage = lazy(() => import('../modules/outlet/OutletPage'))
 
   return (
@@ -55,12 +54,12 @@ const PrivateRoutes = () => {
         <Route path='book-order' element={<BookOrderPage />} />
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
-        <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
+        {/* <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
         <Route path='human-resource/employee/add' element={<AddEmployeeWrapper />} />
-        <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} />
-        <Route path='human-resource/contract-employee' element={<ContractEmployeeListWrapper />} />
-        <Route path='human-resource/contract-employee/add' element={<AddContractEmployeeWrapper />} />
-        <Route path='human-resource/contract-employee/edit/:isView' element={<EditContractEmployeeWrapper />} />
+        <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} /> */}
+        <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
+        <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
+        <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
         <Route path='sales-marketing/customer/customer-list' element={<CustomerListWrapper />} />
         <Route path='sales-marketing/customer/customer-list/add' element={<AddCustomerWrapper />} />
         <Route path='sales-marketing/customer/customer-list/edit/:isView' element={<EditCustomerWrapper />} />
@@ -78,13 +77,22 @@ const PrivateRoutes = () => {
           }
         />
         <Route
+          path='human-resources/*'
+          element={
+            <SuspensedView>
+              <EmployeePage />
+              <ContractEmployeePage />
+            </SuspensedView>
+           } 
+           />    
+          <Route 
           path='master-data/outlet/*'
           element={
             <SuspensedView>
               <OutletPage />
             </SuspensedView>
           }
-        />
+          />  
         <Route
           path='apps/store/*'
           element={
@@ -110,7 +118,6 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
-
         <Route
           path='apps/partner-organization/*'
           element={

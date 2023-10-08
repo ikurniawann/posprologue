@@ -1,11 +1,13 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { EmployeeModel } from '../../core/_models'
+import { Employee } from '../../core/_models'
 import { EmployeeActionCell } from './EmployeeActionsCell'
 import { EmployeeCustomHeader } from './EmployeeCustomHeader'
 import { EmployeeImageCell } from './EmployeeImageCell'
+import { JobTitleCell } from './JobTitleCell'
+import { JoinDateCell } from './JoinDateCell'
 
-const employeeColumns: ReadonlyArray<Column<EmployeeModel>> = [
+const employeeColumns: ReadonlyArray<Column<Employee>> = [
   {
     Header: (props) => <EmployeeCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
@@ -26,7 +28,8 @@ const employeeColumns: ReadonlyArray<Column<EmployeeModel>> = [
   },
   {
     Header: (props) => <EmployeeCustomHeader tableProps={props} title='Job Title' className='min-w-125px' />,
-    accessor: 'job_title',
+    id: 'job_title',
+    Cell: ({...props}) => <JobTitleCell employee={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <EmployeeCustomHeader tableProps={props} title='Phone Number' className='min-w-125px' />,
@@ -38,14 +41,15 @@ const employeeColumns: ReadonlyArray<Column<EmployeeModel>> = [
   },
   {
     Header: (props) => <EmployeeCustomHeader tableProps={props} title='Join Date' className='min-w-125px' />,
-    accessor: 'join_date',
+    id: 'join_date',
+    Cell: ({...props}) => <JoinDateCell employee={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
       <EmployeeCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <EmployeeActionCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <EmployeeActionCell id={props.data[props.row.index].guid} />,
   },
 ]
 

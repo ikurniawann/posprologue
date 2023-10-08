@@ -58,8 +58,8 @@ const AddCustomerPage: FC = () => {
             <form noValidate className='form'>
               <div className='card-body border-top p-9'>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Profile Picture</label>
-                  <div className='col-lg-9'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>Profile Picture</label>
+                  <div className='col-lg-9 col-xxl-10'>
                     <div
                       className='image-input image-input-outline'
                       data-kt-image-input='true'
@@ -128,16 +128,16 @@ const AddCustomerPage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Outlet</label>
-                  <div className='col-lg-9 fv-row'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>Outlet</label>
+                  <div className='col-lg-9 col-xxl-10 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Outlet' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label required fw-bold fs-6'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label required fw-bold fs-6'>
                     Full Name
                   </label>
-                  <div className='col-lg-9'>
+                  <div className='col-lg-9 col-xxl-10'>
                     <div className='row'>
                       <div className='col-lg-12 fv-row'>
                         <input
@@ -151,10 +151,10 @@ const AddCustomerPage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>
                     <span className=''>Phone Number</span>
                   </label>
-                  <div className='col-lg-9 fv-row'>
+                  <div className='col-lg-9 col-xxl-10 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg'
@@ -164,10 +164,10 @@ const AddCustomerPage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>
                     <span>Email</span>
                   </label>
-                  <div className='col-lg-9 fv-row'>
+                  <div className='col-lg-9 col-xxl-10 fv-row'>
                     <input
                       type='text'
                       className='form-control form-control-lg'
@@ -177,16 +177,16 @@ const AddCustomerPage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6 required'>Gender</label>
-                  <div className='col-lg-9 fv-row'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6 required'>Gender</label>
+                  <div className='col-lg-9 col-xxl-10 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Gender' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>
                     Date of Birth
                   </label>
-                  <div className='col-lg-9 fv-row'>
+                  <div className='col-lg-9 col-xxl-10 fv-row'>
                     <DateRangePicker
                       initialSettings={{
                         singleDatePicker: true,
@@ -212,25 +212,25 @@ const AddCustomerPage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>
                     Province
                   </label>
-                  <div className='col-lg-9 fv-row'>
+                  <div className='col-lg-9 col-xxl-10 fv-row'>
                     <Select options={optionsMonth} placeholder='Select Province' />
                   </div>
                 </div>
                 <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>
                     City
                   </label>
-                  <div className='col-lg-9 fv-row'>
+                  <div className='col-lg-9 col-xxl-10 fv-row'>
                     <Select options={optionsMonth} placeholder='Select City' />
                   </div>
                 </div>
               </div>
               {/* <div className='row mb-6'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Communication</label>
-                  <div className='col-lg-9 fv-row'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>Communication</label>
+                  <div className='col-lg-9 col-xxl-10 fv-row'>
                     <div className='d-flex align-items-center mt-3'>
                       <label className='form-check form-check-inline form-check-solid me-5'>
                         <input
@@ -252,8 +252,8 @@ const AddCustomerPage: FC = () => {
                   </div>
                 </div>
                 <div className='row mb-0'>
-                  <label className='col-lg-3 col-form-label fw-bold fs-6'>Allow Marketing</label>
-                  <div className='col-lg-9 d-flex align-items-center'>
+                  <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>Allow Marketing</label>
+                  <div className='col-lg-9 col-xxl-10 d-flex align-items-center'>
                     <div className='form-check form-check-solid form-switch fv-row'>
                       <input
                         className='form-check-input w-45px h-30px'

@@ -11,6 +11,7 @@ type Props = {
   isValid?: boolean
   errorMessage?: string
   readOnly?: boolean
+  required?: boolean
 }
 
 const InputGroup: FC<Props> = ({
@@ -24,10 +25,11 @@ const InputGroup: FC<Props> = ({
   isValid,
   errorMessage,
   readOnly,
+  required = true,
 }) => {
   return (
     <>
-      {label && <label className='required form-label'>{label}</label>}
+      {label && <label className={`${required ? 'required' : ''} form-label`}>{label}</label>}
       <input
         type={type}
         name={name}
