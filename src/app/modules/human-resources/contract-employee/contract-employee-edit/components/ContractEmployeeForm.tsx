@@ -19,12 +19,10 @@ import { getJobDropdown } from '@/app/core/master-data/job/_requests'
 import { useDropzone } from 'react-dropzone'
 
 const contractEmployeeScheme = Yup.object().shape({
-  employee_guid: Yup.string().required('Nama tidak boleh kosong'),
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
   contract_type: Yup.string().required('Contract type tidak boleh kosong'),
   department: Yup.string().required('Department tidak boleh kosong'),
   job_title: Yup.string().required('Job title tidak boleh kosong'),
-  job_level: Yup.string().required('Job level tidak boleh kosong'),
   join_date: Yup.string().required('Join date tidak boleh kosong'),
   start_of_contract: Yup.string().required('Start of contract tidak boleh kosong'),
   end_of_contract: Yup.string().required('End of contract tidak boleh kosong'),
@@ -37,6 +35,7 @@ const contractEmployeeScheme = Yup.object().shape({
 const contractEmployeeInitialValue = {
   employee_guid: '',
   outlet_guid: '',
+  outlet_name: '',
   contract_type: '',
   department: '',
   job_title: '',
@@ -152,7 +151,7 @@ const ContractEmployeeForm = () => {
       if (!id) {
         createContractEmployee(values)
           .then((data) => {
-            navigate('/master-data/product/category/list')
+            navigate('/human-resources/contract-employee/list')
           })
           .catch((err) => console.error(err))
         return
@@ -160,7 +159,7 @@ const ContractEmployeeForm = () => {
 
       updateContractEmployee(id, values)
         .then((data) => {
-          navigate('/master-data/product/category/list')
+          navigate('/human-resources/contract-employee/list')
         })
         .catch((err) => console.error(err))
     },
@@ -172,6 +171,7 @@ const ContractEmployeeForm = () => {
       setValues({
         employee_guid: data?.employee_guid || '',
         outlet_guid: data?.outlet_guid || '',
+        outlet_name: data?.outlet_data?.name || '',
         contract_type: data?.contract_type || '',
         department: data?.employee_data?.department_id || '',
         job_title: data?.job_title || '',
@@ -236,7 +236,8 @@ const ContractEmployeeForm = () => {
                   loadOptions={loadOutlet}
                   placeholder='Select Outlet'
                   isDisabled={isReadOnly}
-                // onChange={(e) => setEmployee(e)}
+                  value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
+                  onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
                 />
               </div>
               <div className='col-12 mb-10'>
@@ -245,6 +246,8 @@ const ContractEmployeeForm = () => {
                   options={contractsType}
                   placeholder='Select Contract Type'
                   isDisabled={isReadOnly}
+                  value={values.contract_type ? { label: values.contract_type, value: values.contract_type } : null}
+                  onChange={(e: any) => setValues({ ...values, contract_type: e.label })}
                 />
               </div>
               <div className='col-12 mb-10'>
@@ -253,6 +256,8 @@ const ContractEmployeeForm = () => {
                   loadOptions={loadDepartment}
                   placeholder='Select Department'
                   isDisabled={isReadOnly}
+                  value={values.department ? { label: values.department, value: values.department } : null}
+                  onChange={(e: any) => setValues({ ...values, department: e.label })}
                 />
               </div>
               <div className='col-12 mb-10'>
@@ -261,6 +266,8 @@ const ContractEmployeeForm = () => {
                   loadOptions={loadJobs}
                   placeholder='Select Job Title'
                   isDisabled={isReadOnly}
+                  value={values.job_title ? { label: values.job_title, value: values.job_title } : null}
+                  onChange={(e: any) => setValues({ ...values, job_title: e.label, job_level: e.job_level })}
                 />
               </div>
               <div className='col-12 mb-10'>

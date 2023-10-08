@@ -3,34 +3,34 @@ import { Response, toAbsoluteUrl } from '../../../../../_metronic/helpers'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response';
 
 export interface Employee {
-  job: Job;
-  guid: string;
-  npwp: string;
-  email: string;
-  gender: string;
-  outlet: Outlet;
-  skills: string[];
-  status: string;
-  id_card: string;
-  about_me: string;
-  fullname: string;
-  nickname: string;
-  bank_name: string;
-  education: string;
-  expertise: string;
-  interests: string;
-  cv_file_url: string;
-  bank_account: string;
-  phone_number: string;
-  date_of_birth: string;
-  marital_status: string;
-  address_id_card: string;
-  address_domicile: string;
-  insurance_number: string;
-  url_social_media: URLSocialMedia[];
-  url_profile_picture: string;
-  bpjs_ketenagakerjaan: string;
-  insurance_institution: string;
+  job?: Job;
+  guid?: string;
+  npwp?: string;
+  email?: string;
+  gender?: string;
+  outlet?: Outlet;
+  skills?: string[];
+  status?: string;
+  id_card?: string;
+  about_me?: string;
+  fullname?: string;
+  nickname?: string;
+  bank_name?: string;
+  education?: string;
+  expertise?: string;
+  interests?: string;
+  cv_file_url?: string;
+  bank_account?: string;
+  phone_number?: string;
+  date_of_birth?: string;
+  marital_status?: string;
+  address_id_card?: string;
+  address_domicile?: string;
+  insurance_number?: string;
+  url_social_media?: URLSocialMedia[];
+  url_profile_picture?: string;
+  bpjs_ketenagakerjaan?: string;
+  insurance_institution?: string;
 }
 
 export interface Job {

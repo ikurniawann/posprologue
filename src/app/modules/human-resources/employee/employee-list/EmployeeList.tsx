@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 import { ListViewProvider } from '../core/ListViewProvider'
 import { QueryRequestProvider } from '../core/QueryRequestProvider'
 import { QueryResponseProvider } from '../core/QueryResponseProvider'
-import { EmployeeTable } from '../table/EmployeeTable'
+import { EmployeeTable } from './table/EmployeeTable'
 
 const EmployeeListPage: FC = () => {
 

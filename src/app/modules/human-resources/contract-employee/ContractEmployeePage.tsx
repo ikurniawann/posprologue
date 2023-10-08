@@ -32,7 +32,7 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   },
   {
     title: 'Contract Employee',
-    path: '/human-resources/contract-employee/contract-employee/list',
+    path: '/human-resources/contract-employee/list',
     isSeparator: false,
     isActive: false,
   },

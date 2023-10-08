@@ -6,7 +6,7 @@ type Props = {
 }
 
 const JobTitleCell: FC<Props> = ({employee}) => {
-  return <div className='d-flex align-items-center'>{employee?.job.job_name || '-'}</div>
+  return <div className='d-flex align-items-center'>{employee?.job?.job_name || '-'}</div>
 }
 
 export {JobTitleCell}
