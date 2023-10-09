@@ -7,9 +7,10 @@ import {ProductHeader} from './components/ProductHeader'
 import {TabProvider} from './core/TabProvider'
 
 const ProductEdit = () => {
+  const {id} = useParams()
   return (
     <>
-      <ProductHeader />
+      {id && <ProductHeader />}
       <ProductContent />
     </>
   )

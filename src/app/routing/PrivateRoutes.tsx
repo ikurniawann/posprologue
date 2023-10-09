@@ -19,8 +19,8 @@ import CustomerListWrapper from '../modules/sales-marketing/customer/customer-li
 import AddCustomerWrapper from '../modules/sales-marketing/customer/customer-add/AddCustomer'
 import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-edit/EditCustomer'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
-import { RushHourWrapper } from '../modules/report-rush-hour/RushHourWrapper'
-import { TrendAnalysisWrapper } from '../modules/report-trend-analysis/TrendAnalysisWrapper'
+import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
+import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 import OutletPage from '../modules/outlet/OutletPage'
 import EmployeePage from '../modules/human-resources/employee/EmployeePage'
 
@@ -41,8 +41,13 @@ const PrivateRoutes = () => {
   const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
   const ProductPage = lazy(() => import('../modules/product/ProductPage'))
   const ProductCategoryPage = lazy(() => import('../modules/product-category/ProductCategoryPage'))
-  const ContractEmployeePage = lazy(() => import('../modules/human-resources/contract-employee/ContractEmployeePage'))
+  const ContractEmployeePage = lazy(
+    () => import('../modules/human-resources/contract-employee/ContractEmployeePage')
+  )
   const OutletPage = lazy(() => import('../modules/outlet/OutletPage'))
+  const ProductCollectionPage = lazy(
+    () => import('../modules/product-collection/ProductCollectionPage')
+  )
 
   return (
     <Routes>
@@ -62,7 +67,10 @@ const PrivateRoutes = () => {
         <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
         <Route path='sales-marketing/customer/customer-list' element={<CustomerListWrapper />} />
         <Route path='sales-marketing/customer/customer-list/add' element={<AddCustomerWrapper />} />
-        <Route path='sales-marketing/customer/customer-list/edit/:isView' element={<EditCustomerWrapper />} />
+        <Route
+          path='sales-marketing/customer/customer-list/edit/:isView'
+          element={<EditCustomerWrapper />}
+        />
         <Route path='report/sales/revenue-sharing' element={<RevenueSharingWrapper />} />
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
@@ -73,6 +81,7 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <ProductPage />
               <ProductCategoryPage />
+              <ProductCollectionPage />
             </SuspensedView>
           }
         />
@@ -83,16 +92,16 @@ const PrivateRoutes = () => {
               <EmployeePage />
               <ContractEmployeePage />
             </SuspensedView>
-           } 
-           />    
-          <Route 
+          }
+        />
+        <Route
           path='master-data/outlet/*'
           element={
             <SuspensedView>
               <OutletPage />
             </SuspensedView>
           }
-          />  
+        />
         <Route
           path='apps/store/*'
           element={

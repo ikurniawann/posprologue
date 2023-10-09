@@ -21,10 +21,10 @@ const ProductListToolbar = () => {
       {/* end::Export */}
 
       {/* begin::Add user */}
-      <Link to='/master-data/product/category/add'>
+      <Link to='/master-data/product/add'>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
-          Add Category
+          Add Product
         </button>
       </Link>
       {/* end::Add user */}
