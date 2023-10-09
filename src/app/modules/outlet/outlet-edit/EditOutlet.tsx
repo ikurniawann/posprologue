@@ -1,16 +1,19 @@
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useFormik} from 'formik'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { useFormik } from 'formik'
 import moment from 'moment'
-import {FC, useEffect, useState} from 'react'
+import { FC, useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import Select from 'react-select'
 import * as Yup from 'yup'
-import {KTCard, QUERIES, isNotEmpty, toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {ModalProvider} from '../../order/core/_ModalProvider'
-import {getOutletById} from '../core/_requests'
+import { KTCard, QUERIES, isNotEmpty, toAbsoluteUrl } from '../../../../_metronic/helpers'
+import { ModalProvider } from '../../order/core/_ModalProvider'
+import { getOutletById } from '../core/_requests'
 
 const optionsMailType = [
   {value: 'daily-sales', label: 'Daily Sales'},
@@ -27,21 +30,9 @@ const optionsOrganization = [
 ]
 
 const optionsArea = [
-  {value: 'area_1', label: 'Area 1'},
-  {value: 'area_2', label: 'Area 2'},
-  {value: 'area_3', label: 'Area 3'},
-]
-
-const optionsBrand = [
-  {value: 'brand_1', label: 'Brand 1'},
-  {value: 'brand_2', label: 'Brand 2'},
-  {value: 'brand_3', label: 'Brand 3'},
-]
-
-const optionsSubBrand = [
-  {value: 'sub_brand_1', label: 'Sub Brand 1'},
-  {value: 'sub_brand_2', label: 'Sub Brand 2'},
-  {value: 'sub_brand_3', label: 'Sub Brand 3'},
+  {value: 'WIB', label: 'WIB'},
+  {value: 'WITA', label: 'WITA'},
+  {value: 'WIT', label: 'WIT'},
 ]
 
 const optionsRegion = [
@@ -63,11 +54,54 @@ const optionsPartnerOrganization = [
 ]
 
 const optionsBank = [
-  {value: 'bri', label: 'Bank Rakyat Indonesia (BRI)'},
-  {value: 'mandiri', label: 'Bank Mandiri'},
-  {value: 'bca', label: 'Bank Central Asia (BCA)'},
-  {value: 'danamon', label: 'Bank Danamon'},
-  {value: 'cimb-niaga', label: 'Bank CIMB Niaga'},
+  {value: 'Bank Mandiri', label: 'Bank Mandiri'},
+  {value: 'Bank Negara Indonesia (BNI)', label: 'Bank Negara Indonesia (BNI)'},
+  {value: 'Bank Central Asia (BCA)', label: 'Bank Central Asia (BCA)'},
+  {value: 'Bank Rakyat Indonesia (BRI)', label: 'Bank Rakyat Indonesia (BRI)'},
+  {value: 'Bank Tabungan Negara (BTN)', label: 'Bank Tabungan Negara (BTN)'},
+  {value: 'CIMB Niaga', label: 'CIMB Niaga'},
+  {value: 'Bank Danamon', label: 'Bank Danamon'},
+  {value: 'Bank Permata', label: 'Bank Permata'},
+  {value: 'Bank Panin', label: 'Bank Panin'},
+  {value: 'Bank Mega', label: 'Bank Mega'},
+  {value: 'Bank OCBC NISP', label: 'Bank OCBC NISP'},
+  {value: 'Bank Maybank Indonesia', label: 'Bank Maybank Indonesia'},
+  {value: 'Bank BTPN', label: 'Bank BTPN'},
+  {value: 'Bank Bukopin', label: 'Bank Bukopin'},
+  {value: 'Bank Syariah Mandiri', label: 'Bank Syariah Mandiri'},
+  {value: 'Bank Victoria International', label: 'Bank Victoria International'},
+  {value: 'Bank Mestika Dharma', label: 'Bank Mestika Dharma'},
+  {value: 'Bank Sinarmas', label: 'Bank Sinarmas'},
+  {value: 'Bank Jatim', label: 'Bank Jatim'},
+  {value: 'Bank DKI', label: 'Bank DKI'},
+  {value: 'Bank Kaltimtara', label: 'Bank Kaltimtara'},
+  {value: 'Bank Lampung', label: 'Bank Lampung'},
+  {value: 'Bank Sulselbar', label: 'Bank Sulselbar'},
+  {value: 'Bank Kalteng', label: 'Bank Kalteng'},
+  {value: 'Bank Papua', label: 'Bank Papua'},
+  {value: 'Bank BJB', label: 'Bank BJB'},
+  {value: 'Bank Sumsel Babel', label: 'Bank Sumsel Babel'},
+  {value: 'Bank Jateng', label: 'Bank Jateng'},
+  {value: 'Bank Kalbar', label: 'Bank Kalbar'},
+  {value: 'Bank Kalsel', label: 'Bank Kalsel'},
+  {value: 'Bank DIY', label: 'Bank DIY'},
+  {value: 'Bank Kaltara', label: 'Bank Kaltara'},
+  {value: 'Bank SulutGo', label: 'Bank SulutGo'},
+  {value: 'Bank Sultra', label: 'Bank Sultra'},
+  {value: 'Bank NTB', label: 'Bank NTB'},
+  {value: 'Bank NTT', label: 'Bank NTT'},
+  {value: 'Bank Maluku Malut', label: 'Bank Maluku Malut'},
+  {value: 'Bank Aceh', label: 'Bank Aceh'},
+  {value: 'Bank Nagari', label: 'Bank Nagari'},
+  {value: 'Bank Jambi', label: 'Bank Jambi'},
+  {value: 'Bank Bengkulu', label: 'Bank Bengkulu'},
+  {value: 'Bank Lampung', label: 'Bank Lampung'},
+  {value: 'Bank Papua Barat', label: 'Bank Papua Barat'},
+  {value: 'Bank Sulawesi Tenggara', label: 'Bank Sulawesi Tenggara'},
+  {value: 'Bank Kaltara', label: 'Bank Kaltara'},
+  {value: 'Bank Daerah Bali', label: 'Bank Daerah Bali'},
+  {value: 'Bank Bengkalis', label: 'Bank Bengkalis'},
+  {value: 'Bank Jago', label: 'Bank Jago'},
 ]
 
 const outletScheme = Yup.object().shape({
@@ -90,6 +124,7 @@ const outletScheme = Yup.object().shape({
   service_amount: Yup.number().nullable().default(0),
   tax_order_number: Yup.number().nullable().default(0),
   email_configuration: Yup.string().nullable().default(''),
+  custom_field: Yup.string().nullable().default(''),
   organization_name: Yup.string().nullable().default(''),
   bank_name: Yup.string().nullable().default(''),
 })
@@ -114,6 +149,7 @@ const outletInitialValue = {
   service_amount: 0,
   tax_order_number: 0,
   email_configuration: '',
+  custom_field: '',
   organization_name: '',
   bank_name: '',
 }
@@ -144,6 +180,50 @@ const EditOutletPage: FC = () => {
     }
   )
 
+  const loadBrand = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterMasterData
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Group'
+      const data = await getMasterDataDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.value,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
+  const loadSubBrand = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterMasterData
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Brand'
+      const data = await getMasterDataDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.value,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
   const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: outletScheme,
     initialValues: outletInitialValue,
@@ -157,6 +237,7 @@ const EditOutletPage: FC = () => {
   })
 
   const onChangeSelected = (name: string) => (value) => {
+    console.log(value)
     if (name === 'organization_name') setSelectedOrganizationName(value)
     else if (name === 'bank_name') setSelectedBankName(value)
     else if (name === 'group_name') setSelectedGroupName(value)
@@ -192,6 +273,7 @@ const EditOutletPage: FC = () => {
         service_amount: data?.outlet_configuration?.service_amount || 0,
         tax_order_number: data?.outlet_configuration?.tax_order_number || 0,
         email_configuration: data?.outlet_configuration?.email || '',
+        custom_field: '',
       })
       if (data?.outlet_organization?.outlet_organization_data?.organization_name) {
         setSelectedOrganizationName((prevs) => [
@@ -430,9 +512,8 @@ const EditOutletPage: FC = () => {
                                 readOnly={isReadOnly}
                               />
                             ) : (
-                              <DropdownSelect
-                                options={optionsBrand}
-                                isCreatable
+                              <DropdownAsyncSelect
+                                loadOptions={loadBrand}
                                 value={selectedGroupName}
                                 onChange={onChangeSelected('group_name')}
                                 placeholder='Select Brand'
@@ -451,9 +532,8 @@ const EditOutletPage: FC = () => {
                                 readOnly={isReadOnly}
                               />
                             ) : (
-                              <DropdownSelect
-                                options={optionsSubBrand}
-                                isCreatable
+                              <DropdownAsyncSelect
+                                loadOptions={loadSubBrand}
                                 value={selectedBrandName}
                                 onChange={onChangeSelected('brand_name')}
                                 placeholder='Select Sub Brand'
@@ -696,7 +776,7 @@ const EditOutletPage: FC = () => {
                             value={selectedOrganizationName}
                             onChange={onChangeSelected('organization_name')}
                             onCreateOption={(inputValue) => {
-                              const newValue = {label: inputValue, value: ''}
+                              const newValue = {label: inputValue, value: inputValue}
                               setSelectedOrganizationName(newValue)
                               // setSelectedOrganizationName((prevs) => [
                               //   ...prevs,
@@ -725,9 +805,19 @@ const EditOutletPage: FC = () => {
                         ) : (
                           <DropdownSelect
                             options={optionsBank}
+                            isCreatable
                             value={selectedBankName}
                             onChange={onChangeSelected('bank_name')}
-                            placeholder='Select Bank'
+                            onCreateOption={(inputValue) => {
+                              const newValue = {label: inputValue, value: inputValue}
+                              setSelectedBankName(newValue)
+                              // setSelectedOrganizationName((prevs) => [
+                              //   ...prevs,
+                              //   {label: inputValue, value: ''},
+                              // ])
+                              optionsOrganization.push(newValue)
+                            }}
+                            placeholder='Select/Create Bank'
                           />
                         )}
                       </div>
@@ -848,6 +938,22 @@ const EditOutletPage: FC = () => {
                           value={values.email_configuration}
                           onChange={handleChange('email_configuration')}
                           onBlur={handleBlur('email_configuration')}
+                          readOnly={isReadOnly}
+                        />
+                      </div>
+                    </div>
+                    <div className='row mb-6'>
+                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                        <span>Custom Field</span>
+                      </label>
+                      <div className='col-lg-8 fv-row'>
+                        <InputGroup
+                          placeholder='Custom Field'
+                          isValid={!Boolean(errors?.custom_field)}
+                          errorMessage={errors?.custom_field}
+                          value={values.custom_field}
+                          onChange={handleChange('custom_field')}
+                          onBlur={handleBlur('custom_field')}
                           readOnly={isReadOnly}
                         />
                       </div>
