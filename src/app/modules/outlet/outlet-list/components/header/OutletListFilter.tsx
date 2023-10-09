@@ -1,23 +1,41 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import {useEffect} from 'react'
+import {useEffect, useState} from 'react'
 import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
 import {KTIcon} from '../../../../../../_metronic/helpers'
+import { initialFilterOutlet } from '../../../core/_models'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
 
 const OutletListFilter = () => {
+  const {updateState} = useQueryRequest()
+  const {isLoading} = useQueryResponse()
+
+  const [outletName, setOutletName] = useState<string>('')
+  const [area, setArea] = useState<string>('')
+  const [region, setRegion] = useState<string>('')
+  const [city, setCity] = useState<string>('')
+  
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    // updateState({filter: undefined, ...initialQueryState})
+    setOutletName('')
+    setArea('')
+    setRegion('')
+    setCity('')
+    updateState({
+      filter: {...initialFilterOutlet.filter, name: outletName, set_name: Boolean(outletName)},
+      ...updateState,
+    })
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: {role, status: status},
-    //   ...initialQueryState,
-    // })
+    updateState({
+      filter: {...initialFilterOutlet.filter, name: outletName, set_name: Boolean(outletName), },
+      ...updateState,
+    })
   }
 
   return (
@@ -59,8 +77,8 @@ const OutletListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Outlet Name'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={outletName}
+              onChange={(e) => setOutletName(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -98,8 +116,8 @@ const OutletListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Area'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={area}
+              onChange={(e) => setArea(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -111,8 +129,8 @@ const OutletListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Region'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={region}
+              onChange={(e) => setRegion(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -124,8 +142,8 @@ const OutletListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='City'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -133,7 +151,7 @@ const OutletListFilter = () => {
           <div className='d-flex justify-content-end'>
             <button
               type='button'
-              // disabled={isLoading}
+              disabled={isLoading}
               onClick={filterData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
@@ -142,7 +160,7 @@ const OutletListFilter = () => {
               Reset
             </button>
             <button
-              // disabled={isLoading}
+              disabled={isLoading}
               type='button'
               onClick={resetData}
               className='btn btn-primary fw-bold px-6'

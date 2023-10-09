@@ -1,10 +1,12 @@
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { axios } from '@/_metronic/helpers/network/Axios'
 import { AxiosResponse } from 'axios'
-import { FilterOutlet, OutletResponse } from './_models'
+import { FilterOutlet, Outlet, OutletResponse } from './_models'
 
 const OUTLET_API_URL = '/outlet-services'
 const GET_OUTLET_LIST = '/outlet/list'
+const GET_OUTLET_BY_ID_URL = '/outlet'
 
 const getOutlets = (body: BaseRequest<FilterOutlet>): Promise<OutletResponse> => {
   return axios
@@ -12,5 +14,11 @@ const getOutlets = (body: BaseRequest<FilterOutlet>): Promise<OutletResponse> =>
     .then((d: AxiosResponse<OutletResponse>) => d.data)
 }
 
-export { getOutlets }
+const getOutletById = (id: string | undefined): Promise<BaseResponse<Outlet>> => {
+  return axios
+    .get(`${OUTLET_API_URL}${GET_OUTLET_BY_ID_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<Outlet>>) => d.data)
+}
+
+export { getOutletById, getOutlets }
 

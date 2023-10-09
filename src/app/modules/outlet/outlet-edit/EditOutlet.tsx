@@ -1,76 +1,272 @@
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useFormik} from 'formik'
 import moment from 'moment'
-import { FC, useEffect } from 'react'
+import {FC, useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { Link, useParams } from 'react-router-dom'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import Select from 'react-select'
-import { KTCard, toAbsoluteUrl } from '../../../../_metronic/helpers'
-import { ModalProvider } from '../../order/core/_ModalProvider'
+import * as Yup from 'yup'
+import {KTCard, QUERIES, isNotEmpty, toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {ModalProvider} from '../../order/core/_ModalProvider'
+import {getOutletById} from '../core/_requests'
 
 const optionsMailType = [
-  { value: 'daily-sales', label: 'Daily Sales' },
-  { value: 'inventory-alert', label: 'Inventory Alert' },
-  { value: 'account-receivable-notification', label: 'Account Receivable Notification' },
-  { value: 'employee-contract-notification', label: 'Employee Contract Notification' },
-  { value: 'outlet-partnership-contract', label: 'Outlet Partnership Contract' },
+  {value: 'daily-sales', label: 'Daily Sales'},
+  {value: 'inventory-alert', label: 'Inventory Alert'},
+  {value: 'account-receivable-notification', label: 'Account Receivable Notification'},
+  {value: 'employee-contract-notification', label: 'Employee Contract Notification'},
+  {value: 'outlet-partnership-contract', label: 'Outlet Partnership Contract'},
 ]
 
 const optionsOrganization = [
-  { value: 'organization_1', label: 'Organization 1' },
-  { value: 'organization_2', label: 'Organization 2' },
-  { value: 'organization_3', label: 'Organization 3' },
+  {value: 'organization_1', label: 'Organization 1'},
+  {value: 'organization_2', label: 'Organization 2'},
+  {value: 'organization_3', label: 'Organization 3'},
 ]
 
 const optionsArea = [
-  { value: 'area_1', label: 'Area 1' },
-  { value: 'area_2', label: 'Area 2' },
-  { value: 'area_3', label: 'Area 3' },
+  {value: 'area_1', label: 'Area 1'},
+  {value: 'area_2', label: 'Area 2'},
+  {value: 'area_3', label: 'Area 3'},
 ]
 
 const optionsBrand = [
-  { value: 'brand_1', label: 'Brand 1' },
-  { value: 'brand_2', label: 'Brand 2' },
-  { value: 'brand_3', label: 'Brand 3' },
+  {value: 'brand_1', label: 'Brand 1'},
+  {value: 'brand_2', label: 'Brand 2'},
+  {value: 'brand_3', label: 'Brand 3'},
 ]
 
 const optionsSubBrand = [
-  { value: 'sub_brand_1', label: 'Sub Brand 1' },
-  { value: 'sub_brand_2', label: 'Sub Brand 2' },
-  { value: 'sub_brand_3', label: 'Sub Brand 3' },
+  {value: 'sub_brand_1', label: 'Sub Brand 1'},
+  {value: 'sub_brand_2', label: 'Sub Brand 2'},
+  {value: 'sub_brand_3', label: 'Sub Brand 3'},
 ]
 
 const optionsRegion = [
-  { value: 'region_1', label: 'Region 1' },
-  { value: 'region_2', label: 'Region 2' },
-  { value: 'region_3', label: 'Region 3' },
+  {value: 'region_1', label: 'Region 1'},
+  {value: 'region_2', label: 'Region 2'},
+  {value: 'region_3', label: 'Region 3'},
 ]
 
 const optionsCity = [
-  { value: 'city_1', label: 'City 1' },
-  { value: 'city_2', label: 'City 2' },
-  { value: 'city_3', label: 'City 3' },
+  {value: 'city_1', label: 'City 1'},
+  {value: 'city_2', label: 'City 2'},
+  {value: 'city_3', label: 'City 3'},
 ]
 
 const optionsPartnerOrganization = [
-  { value: 'partner_organization_1', label: 'Partner Organization 1' },
-  { value: 'partner_organization_2', label: 'Partner Organization 2' },
-  { value: 'partner_organization_3', label: 'Partner Organization 3' },
+  {value: 'partner_organization_1', label: 'Partner Organization 1'},
+  {value: 'partner_organization_2', label: 'Partner Organization 2'},
+  {value: 'partner_organization_3', label: 'Partner Organization 3'},
 ]
 
 const optionsBank = [
-  { value: 'bri', label: 'Bank Rakyat Indonesia (BRI)' },
-  { value: 'mandiri', label: 'Bank Mandiri' },
-  { value: 'bca', label: 'Bank Central Asia (BCA)' },
-  { value: 'danamon', label: 'Bank Danamon' },
-  { value: 'cimb-niaga', label: 'Bank CIMB Niaga' },
+  {value: 'bri', label: 'Bank Rakyat Indonesia (BRI)'},
+  {value: 'mandiri', label: 'Bank Mandiri'},
+  {value: 'bca', label: 'Bank Central Asia (BCA)'},
+  {value: 'danamon', label: 'Bank Danamon'},
+  {value: 'cimb-niaga', label: 'Bank CIMB Niaga'},
 ]
 
+const outletScheme = Yup.object().shape({
+  name: Yup.string().required('Nama Outlet tidak boleh kosong'),
+  image_url: Yup.string().nullable().default(''),
+  group_name: Yup.string().nullable().default(''),
+  brand_name: Yup.string().nullable().default(''),
+  area: Yup.string().nullable().default(''),
+  region_name: Yup.string().nullable().default(''),
+  city_name: Yup.string().nullable().default(''),
+  description: Yup.string().nullable().default(''),
+  address: Yup.string().nullable().default(''),
+  phone_number: Yup.string().nullable().default(''),
+  email: Yup.string().nullable().default(''),
+  url_website: Yup.string().nullable().default(''),
+  url_instagram: Yup.string().nullable().default(''),
+  url_tiktok: Yup.string().nullable().default(''),
+  bank_account: Yup.string().nullable().default(''),
+  tax_amount: Yup.number().nullable().default(0),
+  service_amount: Yup.number().nullable().default(0),
+  tax_order_number: Yup.number().nullable().default(0),
+  email_configuration: Yup.string().nullable().default(''),
+  organization_name: Yup.string().nullable().default(''),
+  bank_name: Yup.string().nullable().default(''),
+})
+
+const outletInitialValue = {
+  name: '',
+  group_name: '',
+  brand_name: '',
+  area: '',
+  region_name: '',
+  city_name: '',
+  image_url: '',
+  description: '',
+  address: '',
+  phone_number: '',
+  email: '',
+  url_website: '',
+  url_instagram: '',
+  url_tiktok: '',
+  bank_account: '',
+  tax_amount: 0,
+  service_amount: 0,
+  tax_order_number: 0,
+  email_configuration: '',
+  organization_name: '',
+  bank_name: '',
+}
+
 const EditOutletPage: FC = () => {
-  const { id } = useParams() // Access the user ID from the URL
-  const date = new Date()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const {id} = useParams() // Access the user ID from the URL
+  const enabledQuery: boolean = isNotEmpty(id)
+
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [selectedOrganizationName, setSelectedOrganizationName] = useState<any>([])
+  const [selectedBankName, setSelectedBankName] = useState<any>([])
+  const [selectedBrandName, setSelectedBrandName] = useState<any>([])
+  const [selectedGroupName, setSelectedGroupName] = useState<any>([])
+  const [selectedArea, setSelectedArea] = useState<any>([])
+  const [selectedRegionName, setSelectedRegionName] = useState<any>([])
+  const [selectedCityName, setSelectedCityName] = useState<any>([])
+
+  const {data: response} = useQuery(
+    `${QUERIES.OUTLET_LIST}-outlet-${id}`,
+    () => {
+      return getOutletById(id)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+    }
+  )
+
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
+    validationSchema: outletScheme,
+    initialValues: outletInitialValue,
+    onSubmit: (values) => {
+      // updateProductCategory(id, values)
+      //   .then((data) => {
+      //     navigate('/master-data/product/category/list')
+      //   })
+      //   .catch((err) => console.error(err))
+    },
+  })
+
+  const onChangeSelected = (name: string) => (value) => {
+    if (name === 'organization_name') setSelectedOrganizationName(value)
+    else if (name === 'bank_name') setSelectedBankName(value)
+    else if (name === 'group_name') setSelectedGroupName(value)
+    else if (name === 'brand_name') setSelectedBrandName(value)
+    else if (name === 'area') setSelectedArea(value)
+    else if (name === 'region_name') setSelectedRegionName(value)
+    else if (name === 'city_name') setSelectedCityName(value)
+  }
+
+  useEffect(() => {
+    if (response) {
+      const data = response?.response?.data
+      setValues({
+        name: data?.name || '',
+        group_name: data?.group_name || '',
+        brand_name: data?.brand_name || '',
+        area: data?.region?.area || '',
+        region_name: data?.region?.region_name || '',
+        city_name: data?.region?.city_name || '',
+        image_url: data?.image_url || '',
+        description: data?.description || '',
+        address: data?.region?.address || '',
+        phone_number: data?.phone_number || '',
+        email: data?.email || '',
+        url_website: data?.url_website || '',
+        url_instagram: data?.url_instagram || '',
+        url_tiktok: data?.url_tiktok || '',
+        organization_name:
+          data?.outlet_organization?.outlet_organization_data?.organization_name || '',
+        bank_name: data?.outlet_organization?.outlet_organization_data?.bank_name || '',
+        bank_account: data?.outlet_organization?.outlet_organization_data?.bank_account || '',
+        tax_amount: data?.outlet_configuration?.tax_amount || 0,
+        service_amount: data?.outlet_configuration?.service_amount || 0,
+        tax_order_number: data?.outlet_configuration?.tax_order_number || 0,
+        email_configuration: data?.outlet_configuration?.email || '',
+      })
+      if (data?.outlet_organization?.outlet_organization_data?.organization_name) {
+        setSelectedOrganizationName((prevs) => [
+          ...prevs,
+          {
+            label: data?.outlet_organization?.outlet_organization_data?.organization_name,
+            value: data?.outlet_organization?.outlet_organization_data?.organization_name,
+          },
+        ])
+      }
+      if (data?.outlet_organization?.outlet_organization_data?.bank_name) {
+        setSelectedBankName((prevs) => [
+          ...prevs,
+          {
+            label: data?.outlet_organization?.outlet_organization_data?.bank_name,
+            value: data?.outlet_organization?.outlet_organization_data?.bank_name,
+          },
+        ])
+      }
+      if (data?.group_id) {
+        setSelectedGroupName((prevs) => [
+          ...prevs,
+          {
+            label: data?.group_name,
+            value: data?.group_id,
+          },
+        ])
+      }
+      if (data?.brand_id) {
+        setSelectedBrandName((prevs) => [
+          ...prevs,
+          {
+            label: data?.brand_name,
+            value: data?.brand_id,
+          },
+        ])
+      }
+      if (data?.region?.area) {
+        setSelectedArea((prevs) => [
+          ...prevs,
+          {
+            label: data?.region?.area,
+            value: data?.region?.area,
+          },
+        ])
+      }
+      if (data?.region?.region_name) {
+        setSelectedRegionName((prevs) => [
+          ...prevs,
+          {
+            label: data?.region?.region_name,
+            value: data?.region?.region_id,
+          },
+        ])
+      }
+      if (data?.region?.city_name) {
+        setSelectedCityName((prevs) => [
+          ...prevs,
+          {
+            label: data?.region?.city_name,
+            value: data?.region?.city_id,
+          },
+        ])
+      }
+    }
+  }, [response])
+
+  useEffect(() => {
+    if (location?.pathname?.includes('/detail')) {
+      setIsReadOnly(true)
+    }
+  }, [location])
 
   useEffect(() => {
     console.log(id)
-    console.log(date)
   }, [])
 
   return (
@@ -150,18 +346,18 @@ const EditOutletPage: FC = () => {
                           data-kt-image-input='true'
                           style={{
                             backgroundImage:
-                              'url("/metronic8/demo1/assets/media/svg/avatars/blank.svg")',
+                              'url("/metronic8/demo1/assets/media/svg/files/blank-image.svg")',
                           }}
                         >
                           {/*begin::Preview existing avatar*/}
                           <img
-                            src={toAbsoluteUrl(`/media/svg/avatars/blank.svg`)}
+                            src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
                             alt={'No Photo'}
                             className='image-input-wrapper w-125px h-125px'
                           />
                           {/*end::Preview existing avatar*/}
                           {/*begin::Label*/}
-                          {id === 'false' ? (
+                          {!isReadOnly ? (
                             <label
                               className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                               data-kt-image-input-action='change'
@@ -223,10 +419,46 @@ const EditOutletPage: FC = () => {
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
-                            <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'brand_1', label: 'Brand 1' }} options={optionsBrand} placeholder='Select Brand' />
+                            {isReadOnly ? (
+                              <InputGroup
+                                placeholder='Brand'
+                                isValid={!Boolean(errors?.group_name)}
+                                errorMessage={errors?.group_name}
+                                value={values.group_name}
+                                onChange={handleChange('group_name')}
+                                onBlur={handleBlur('group_name')}
+                                readOnly={isReadOnly}
+                              />
+                            ) : (
+                              <DropdownSelect
+                                options={optionsBrand}
+                                isCreatable
+                                value={selectedGroupName}
+                                onChange={onChangeSelected('group_name')}
+                                placeholder='Select Brand'
+                              />
+                            )}
                           </div>
                           <div className='col-lg-6 fv-row'>
-                            <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'sub_brand_1', label: 'Sub Brand 1' }} options={optionsSubBrand} placeholder='Select Sub Brand' />
+                            {isReadOnly ? (
+                              <InputGroup
+                                placeholder='Sub Brand'
+                                isValid={!Boolean(errors?.brand_name)}
+                                errorMessage={errors?.brand_name}
+                                value={values.brand_name}
+                                onChange={handleChange('brand_name')}
+                                onBlur={handleBlur('brand_name')}
+                                readOnly={isReadOnly}
+                              />
+                            ) : (
+                              <DropdownSelect
+                                options={optionsSubBrand}
+                                isCreatable
+                                value={selectedBrandName}
+                                onChange={onChangeSelected('brand_name')}
+                                placeholder='Select Sub Brand'
+                              />
+                            )}
                           </div>
                         </div>
                       </div>
@@ -234,7 +466,25 @@ const EditOutletPage: FC = () => {
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Area</label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'area_1', label: 'Area 1' }} options={optionsArea} placeholder='Select Area' />
+                        {isReadOnly ? (
+                          <InputGroup
+                            placeholder='Area'
+                            isValid={!Boolean(errors?.area)}
+                            errorMessage={errors?.area}
+                            value={values.area}
+                            onChange={handleChange('area')}
+                            onBlur={handleBlur('area')}
+                            readOnly={isReadOnly}
+                          />
+                        ) : (
+                          <DropdownSelect
+                            options={optionsArea}
+                            isCreatable
+                            value={selectedArea}
+                            onChange={onChangeSelected('area')}
+                            placeholder='Select Area'
+                          />
+                        )}
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -242,13 +492,49 @@ const EditOutletPage: FC = () => {
                         Region
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'region_1', label: 'Region 1' }} options={optionsRegion} placeholder='Select Region' />
+                        {isReadOnly ? (
+                          <InputGroup
+                            placeholder='Region'
+                            isValid={!Boolean(errors?.region_name)}
+                            errorMessage={errors?.region_name}
+                            value={values.region_name}
+                            onChange={handleChange('region_name')}
+                            onBlur={handleBlur('region_name')}
+                            readOnly={isReadOnly}
+                          />
+                        ) : (
+                          <DropdownSelect
+                            options={optionsRegion}
+                            isCreatable
+                            value={selectedRegionName}
+                            onChange={onChangeSelected('region_name')}
+                            placeholder='Select Region'
+                          />
+                        )}
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6 required'>City</label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={id === 'true' ? true : false} options={optionsCity} defaultValue={{ value: 'city_1', label: 'City 1' }} placeholder='Select City' />
+                        {isReadOnly ? (
+                          <InputGroup
+                            placeholder='City'
+                            isValid={!Boolean(errors?.city_name)}
+                            errorMessage={errors?.city_name}
+                            value={values.city_name}
+                            onChange={handleChange('city_name')}
+                            onBlur={handleBlur('city_name')}
+                            readOnly={isReadOnly}
+                          />
+                        ) : (
+                          <DropdownSelect
+                            options={optionsCity}
+                            isCreatable
+                            value={selectedCityName}
+                            onChange={onChangeSelected('city_name')}
+                            placeholder='Select City'
+                          />
+                        )}
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -256,39 +542,42 @@ const EditOutletPage: FC = () => {
                         <span>Outlet Name</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Outlet Name'
-                          name='outlet-name'
-                          defaultValue={'Hotel Vio Bandung'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.name)}
+                          errorMessage={errors?.name}
+                          value={values.name}
+                          onChange={handleChange('name')}
+                          onBlur={handleBlur('name')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6'>Address</label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Address'
-                          name='outlet-name'
-                          defaultValue={'Jalan Pasteur, Bandung'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.address)}
+                          errorMessage={errors?.address}
+                          value={values.address}
+                          onChange={handleChange('address')}
+                          onBlur={handleBlur('address')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6'>Phone Number</label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Phone Number'
-                          name='phone-number'
-                          defaultValue={'081122334455'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.phone_number)}
+                          errorMessage={errors?.phone_number}
+                          value={values.phone_number}
+                          onChange={handleChange('phone_number')}
+                          onBlur={handleBlur('phone_number')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
@@ -297,13 +586,14 @@ const EditOutletPage: FC = () => {
                         <span>Email</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Email'
-                          name='email'
-                          defaultValue={'vio.bandung@gmail.com'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.email)}
+                          errorMessage={errors?.email}
+                          value={values.email}
+                          onChange={handleChange('email')}
+                          onBlur={handleBlur('email')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
@@ -312,13 +602,14 @@ const EditOutletPage: FC = () => {
                         <span>Url Website</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Url Website'
-                          name='url-website'
-                          defaultValue={'vio.bandung.com'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.url_website)}
+                          errorMessage={errors?.url_website}
+                          value={values.url_website}
+                          onChange={handleChange('url_website')}
+                          onBlur={handleBlur('url_website')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
@@ -327,13 +618,14 @@ const EditOutletPage: FC = () => {
                         <span>Url Instagram</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Url Instagram'
-                          name='url-instagram'
-                          defaultValue={'instagram.com/vio.bandung'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.url_instagram)}
+                          errorMessage={errors?.url_instagram}
+                          value={values.url_instagram}
+                          onChange={handleChange('url_instagram')}
+                          onBlur={handleBlur('url_instagram')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
@@ -342,24 +634,27 @@ const EditOutletPage: FC = () => {
                         <span>Url Tiktok</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Url Tiktok'
-                          name='url-tiktok'
-                          defaultValue={'tiktok.com/vio.bandung'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.url_tiktok)}
+                          errorMessage={errors?.url_tiktok}
+                          value={values.url_tiktok}
+                          onChange={handleChange('url_tiktok')}
+                          onBlur={handleBlur('url_tiktok')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
                   </div>
-                  ({id === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
-                    <Link to='#' className='link-primary'>
-                      <button type='submit' className='btn btn-primary'>
-                        Save
-                      </button>
-                    </Link>
-                  </div>})
+                  {!isReadOnly && (
+                    <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                      <Link to='#' className='link-primary'>
+                        <button type='submit' className='btn btn-primary'>
+                          Save
+                        </button>
+                      </Link>
+                    </div>
+                  )}
                 </form>
               </div>
             </div>
@@ -384,13 +679,57 @@ const EditOutletPage: FC = () => {
                         Organization Name
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'organization_1', label: 'Organization 1' }}  options={optionsOrganization} placeholder='Select Organization Name' />
+                        {isReadOnly ? (
+                          <InputGroup
+                            placeholder='Organization Name'
+                            isValid={!Boolean(errors?.organization_name)}
+                            errorMessage={errors?.organization_name}
+                            value={values.organization_name}
+                            onChange={handleChange('organization_name')}
+                            onBlur={handleBlur('organization_name')}
+                            readOnly={isReadOnly}
+                          />
+                        ) : (
+                          <DropdownSelect
+                            options={optionsOrganization}
+                            isCreatable
+                            value={selectedOrganizationName}
+                            onChange={onChangeSelected('organization_name')}
+                            onCreateOption={(inputValue) => {
+                              const newValue = {label: inputValue, value: ''}
+                              setSelectedOrganizationName(newValue)
+                              // setSelectedOrganizationName((prevs) => [
+                              //   ...prevs,
+                              //   {label: inputValue, value: ''},
+                              // ])
+                              optionsOrganization.push(newValue)
+                            }}
+                            placeholder='Select/Create Organization Name'
+                          />
+                        )}
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'bri', label: 'Bank Rakyat Indonesia (BRI)'}} options={optionsBank} placeholder='Select Bank' />
+                        {isReadOnly ? (
+                          <InputGroup
+                            placeholder='Bank'
+                            isValid={!Boolean(errors?.bank_name)}
+                            errorMessage={errors?.bank_name}
+                            value={values.bank_name}
+                            onChange={handleChange('bank_name')}
+                            onBlur={handleBlur('bank_name')}
+                            readOnly={isReadOnly}
+                          />
+                        ) : (
+                          <DropdownSelect
+                            options={optionsBank}
+                            value={selectedBankName}
+                            onChange={onChangeSelected('bank_name')}
+                            placeholder='Select Bank'
+                          />
+                        )}
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -398,24 +737,27 @@ const EditOutletPage: FC = () => {
                         <span>Bank Account</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Bank Account'
-                          name='bank-account'
-                          defaultValue={'1234567'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.bank_account)}
+                          errorMessage={errors?.bank_account}
+                          value={values.bank_account}
+                          onChange={handleChange('bank_account')}
+                          onBlur={handleBlur('bank_account')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
                   </div>
-                  ({id === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
-                    <Link to='#' className='link-primary'>
-                      <button type='submit' className='btn btn-primary'>
-                        Save
-                      </button>
-                    </Link>
-                  </div>})
+                  {!isReadOnly && (
+                    <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                      <Link to='#' className='link-primary'>
+                        <button type='submit' className='btn btn-primary'>
+                          Save
+                        </button>
+                      </Link>
+                    </div>
+                  )}
                 </form>
               </div>
             </div>
@@ -440,13 +782,14 @@ const EditOutletPage: FC = () => {
                         <span className=''>Tax (%)</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Tax (%)'
-                          name='tax'
-                          defaultValue={'0.11'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.tax_amount)}
+                          errorMessage={errors?.tax_amount}
+                          value={values.tax_amount}
+                          onChange={handleChange('tax_amount')}
+                          onBlur={handleBlur('tax_amount')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
@@ -455,13 +798,14 @@ const EditOutletPage: FC = () => {
                         <span className=''>Services (%)</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Services (%)'
-                          name='services'
-                          defaultValue={'0.05'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.service_amount)}
+                          errorMessage={errors?.service_amount}
+                          value={values.service_amount}
+                          onChange={handleChange('service_amount')}
+                          onBlur={handleBlur('service_amount')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
@@ -470,20 +814,26 @@ const EditOutletPage: FC = () => {
                         <span className=''>Tax Order Number</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Tax Order Number'
-                          name='tax-order-number'
-                          defaultValue={'1'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.tax_order_number)}
+                          errorMessage={errors?.tax_order_number}
+                          value={values.tax_order_number}
+                          onChange={handleChange('tax_order_number')}
+                          onBlur={handleBlur('tax_order_number')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
                     <div className='row mb-6'>
                       <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'daily-sales', label: 'Daily Sales' }} options={optionsMailType} placeholder='Select Pushmail Type' />
+                        <Select
+                          isDisabled={isReadOnly}
+                          defaultValue={{value: 'daily-sales', label: 'Daily Sales'}}
+                          options={optionsMailType}
+                          placeholder='Select Pushmail Type'
+                        />
                       </div>
                     </div>
                     <div className='row mb-6'>
@@ -491,24 +841,27 @@ const EditOutletPage: FC = () => {
                         <span>Email</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <input
-                          type='text'
-                          className='form-control form-control-lg'
+                        <InputGroup
                           placeholder='Email'
-                          name='email'
-                          defaultValue={'vio.bandung@gmail.com'}
-                          readOnly={id === 'true' ? true : false}
+                          isValid={!Boolean(errors?.email_configuration)}
+                          errorMessage={errors?.email_configuration}
+                          value={values.email_configuration}
+                          onChange={handleChange('email_configuration')}
+                          onBlur={handleBlur('email_configuration')}
+                          readOnly={isReadOnly}
                         />
                       </div>
                     </div>
                   </div>
-                  ({id === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
-                    <Link to='#' className='link-primary'>
-                      <button type='submit' className='btn btn-primary'>
-                        Save
-                      </button>
-                    </Link>
-                  </div>})
+                  {!isReadOnly && (
+                    <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                      <Link to='#' className='link-primary'>
+                        <button type='submit' className='btn btn-primary'>
+                          Save
+                        </button>
+                      </Link>
+                    </div>
+                  )}
                 </form>
               </div>
             </div>
@@ -533,11 +886,21 @@ const EditOutletPage: FC = () => {
                         <span className=''>Partner Organization</span>
                       </label>
                       <div className='col-lg-8 fv-row'>
-                        <Select isDisabled={id === 'true' ? true : false} defaultValue={{ value: 'partner_organization_1', label: 'Partner Organization 1' }} options={optionsPartnerOrganization} placeholder='Select Partner Organization' />
+                        <Select
+                          isDisabled={isReadOnly}
+                          defaultValue={{
+                            value: 'partner_organization_1',
+                            label: 'Partner Organization 1',
+                          }}
+                          options={optionsPartnerOrganization}
+                          placeholder='Select Partner Organization'
+                        />
                       </div>
                     </div>
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>Start / End Date</label>
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>
+                        Start / End Date
+                      </label>
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
@@ -594,7 +957,9 @@ const EditOutletPage: FC = () => {
                       </div>
                     </div>
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>Outlet / Partner Profit Sharing (%)</label>
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>
+                        Outlet / Partner Profit Sharing (%)
+                      </label>
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
@@ -605,7 +970,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Outlet Profit Sharing'
                               defaultValue={0.4}
                               name='fName'
-                              readOnly={id === 'true' ? true : false}
+                              readOnly={isReadOnly}
                             />
                           </div>
                           <div className='col-lg-6 fv-row'>
@@ -616,14 +981,16 @@ const EditOutletPage: FC = () => {
                               placeholder='Partner Profit Sharing'
                               defaultValue={0.4}
                               name='fName'
-                              readOnly={id === 'true' ? true : false}
+                              readOnly={isReadOnly}
                             />
                           </div>
                         </div>
                       </div>
                     </div>
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>Outlet / Partner Service Charge Sharing (%)</label>
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>
+                        Outlet / Partner Service Charge Sharing (%)
+                      </label>
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
@@ -634,7 +1001,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Outlet Service Charge Sharing'
                               name='fName'
                               defaultValue={0.4}
-                              readOnly={id === 'true' ? true : false}
+                              readOnly={isReadOnly}
                             />
                           </div>
                           <div className='col-lg-6 fv-row'>
@@ -645,7 +1012,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Partner Service Charge Sharing'
                               name='fName'
                               defaultValue={0.4}
-                              readOnly={id === 'true' ? true : false}
+                              readOnly={isReadOnly}
                             />
                           </div>
                         </div>
@@ -653,7 +1020,9 @@ const EditOutletPage: FC = () => {
                     </div>
 
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>Signed By</label>
+                      <label className='col-lg-4 col-form-label required fw-bold fs-6'>
+                        Signed By
+                      </label>
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
@@ -663,7 +1032,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Full Name'
                               name='fName'
                               defaultValue={'Jhon Doe'}
-                              readOnly={id === 'true' ? true : false}
+                              readOnly={isReadOnly}
                             />
                           </div>
                           <div className='col-lg-6 fv-row'>
@@ -673,16 +1042,14 @@ const EditOutletPage: FC = () => {
                               placeholder='Position'
                               name='fName'
                               defaultValue={'Director of Operation'}
-                              readOnly={id === 'true' ? true : false}
+                              readOnly={isReadOnly}
                             />
                           </div>
                         </div>
                       </div>
                     </div>
                     <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        Remarks
-                      </label>
+                      <label className='col-lg-4 col-form-label fw-bold fs-6'>Remarks</label>
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-12 fv-row'>
@@ -692,7 +1059,7 @@ const EditOutletPage: FC = () => {
                               placeholder='Remarks'
                               name='fName'
                               defaultValue={'Lorem Ipsum'}
-                              readOnly={id === 'true' ? true : false}
+                              readOnly={isReadOnly}
                             />
                           </div>
                         </div>
@@ -717,7 +1084,7 @@ const EditOutletPage: FC = () => {
                           />
                           {/*end::Preview existing avatar*/}
                           {/*begin::Label*/}
-                          {id === 'false' ? (
+                          {!isReadOnly ? (
                             <label
                               className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                               data-kt-image-input-action='change'
@@ -772,50 +1139,16 @@ const EditOutletPage: FC = () => {
                         </div>
                       </div>
                     </div>
-                    {/* <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Communication</label>
-                  <div className='col-lg-8 fv-row'>
-                    <div className='d-flex align-items-center mt-3'>
-                      <label className='form-check form-check-inline form-check-solid me-5'>
-                        <input
-                          className='form-check-input'
-                          name='communication[]'
-                          type='checkbox'
-                        />
-                        <span className='fw-bold ps-2 fs-6'>Email</span>
-                      </label>
-                      <label className='form-check form-check-inline form-check-solid'>
-                        <input
-                          className='form-check-input'
-                          name='communication[]'
-                          type='checkbox'
-                        />
-                        <span className='fw-bold ps-2 fs-6'>Phone</span>
-                      </label>
+                  </div>
+                  {!isReadOnly && (
+                    <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                      <Link to='#' className='link-primary'>
+                        <button type='submit' className='btn btn-primary'>
+                          Save
+                        </button>
+                      </Link>
                     </div>
-                  </div>
-                </div>
-                <div className='row mb-0'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Allow Marketing</label>
-                  <div className='col-lg-8 d-flex align-items-center'>
-                    <div className='form-check form-check-solid form-switch fv-row'>
-                      <input
-                        className='form-check-input w-45px h-30px'
-                        type='checkbox'
-                        id='allowmarketing'
-                      />
-                      <label className='form-check-label' />
-                    </div>
-                  </div>
-                </div> */}
-                  </div>
-                  ({id === 'false' && <div className='card-footer d-flex justify-content-end py-6 px-9'>
-                    <Link to='#' className='link-primary'>
-                      <button type='submit' className='btn btn-primary'>
-                        Save
-                      </button>
-                    </Link>
-                  </div>})
+                  )}
                 </form>
               </div>
             </div>
@@ -827,7 +1160,7 @@ const EditOutletPage: FC = () => {
 }
 
 const EditOutletWrapper: FC = () => {
-  const { id } = useParams() // Access the user ID from the URL
+  const {id} = useParams() // Access the user ID from the URL
   return (
     <>
       <EditOutletPage />
