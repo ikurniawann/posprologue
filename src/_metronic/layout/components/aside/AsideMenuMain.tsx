@@ -63,16 +63,13 @@ export function AsideMenuMain() {
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Master Data</span>
         </div>
       </div>
-      <AsideMenuItemWithSub
-        to='/master-data/product/list'
-        icon='package'
-        title='Product'
-      >
+      <AsideMenuItemWithSub to='/master-data/product/list' icon='package' title='Product'>
         <AsideMenuItem to='/master-data/product/list' icon='tag' title='Product' />
+        <AsideMenuItem to='/master-data/product/category/list' icon='category' title='Category' />
         <AsideMenuItem
-          to='/master-data/product/category/list'
+          to='/master-data/product/collection/list'
           icon='category'
-          title='Category'
+          title='Collection'
         />
       </AsideMenuItemWithSub>
       <AsideMenuItem to='/master-data/outlet/list' icon='shop' title='Outlet' />
