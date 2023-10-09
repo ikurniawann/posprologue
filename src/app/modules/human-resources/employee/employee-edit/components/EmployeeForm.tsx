@@ -1,0 +1,903 @@
+import { isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES, toAbsoluteUrl } from '@/_metronic/helpers'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useFormik } from 'formik'
+import { useCallback, useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import * as Yup from 'yup'
+import { createEmployee, getEmployeeById, updateEmployee } from '../../core/_requests'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import moment from 'moment'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import { getJobDropdown } from '@/app/core/master-data/job/_requests'
+import { useDropzone } from 'react-dropzone'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+
+const employeeScheme = Yup.object().shape({
+  fullname: Yup.string().required('Fullname tidak boleh kosong'),
+  nickname: Yup.string().required('Nickname tidak boleh kosong'),
+  date_of_birth: Yup.string().required('Date of birth tidak boleh kosong'),
+  gender: Yup.string().required('Gender tidak boleh kosong'), // Look at the api commons
+  address_id_card: Yup.string().required('Address id card tidak boleh kosong'),
+  address_domicile: Yup.string().required('Address domicile tidak boleh kosong'),
+  marital_status: Yup.string().required('Marital status tidak boleh kosong'), // Look at the api commons
+  education: Yup.string().required('Education tidak boleh kosong'), // Look at the api commons
+  email: Yup.string().required('Email tidak boleh kosong'),
+  phone_number: Yup.string().required('Phone number tidak boleh kosong'),
+  join_date: Yup.string().required('Join date tidak boleh kosong'),
+  url_profile_picture: Yup.string().required('Profile picture tidak boleh kosong'),
+  job_id: Yup.string().required('Job title tidak boleh kosong'),
+  department_id: Yup.string().required('Department tidak boleh kosong'),
+  outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
+  brand_id: Yup.string().required('Sub brand tidak boleh kosong'),
+  group_id: Yup.string().required('Brand'),
+})
+
+const employeeInitialValue = {
+  guid: '',
+  fullname: "",
+  nickname: "",
+  date_of_birth: "",
+  gender: "", // Look at the api commons
+  address_id_card: "",
+  address_domicile: "",
+  marital_status: "", // Look at the api commons
+  education: "", // Look at the api commons
+  email: "",
+  phone_number: "",
+  id_card: "",
+  npwp: "",
+  join_date: "",
+  nik: "",
+  bank_name: "",
+  bank_account: "",
+  insurance_number: "",
+  insurance_institution: "",
+  bpjs_ketenagakerjaan: "",
+  url_profile_picture: "",
+  about_me: "",
+  skills: [''],
+  interests: "",
+  expertise: "",
+  cv_file_url: "",
+  url_social_media: [
+    {
+      url: '',
+      platform: '',
+      usernames: '',
+    }
+  ],
+  job_id: "",
+  job_name: "",
+  department_id: "",
+  department_name: "",
+  outlet_id: "",
+  outlet_name: "",
+  brand_id: "",
+  brand_name: "",
+  group_id: "",
+  group_name: ""
+}
+
+const optionsGender = [
+  { value: 'laki-laki', label: 'Laki-laki' },
+  { value: 'perempuan', label: 'Perempuan' },
+]
+
+const optionsMaritalStatus = [
+  { value: 'Belum kawin', label: 'Belum kawin' },
+  { value: 'Kawin', label: 'Kawin' },
+  { value: 'Cerai hidup', label: 'Cerai hidup' },
+  { value: 'Cerai mati', label: 'Cerai mati' },
+]
+
+const optionsEducations = [
+  { value: 'SD', label: 'SD' },
+  { value: 'SMP', label: 'SMP' },
+  { value: 'SMA', label: 'SMA' },
+  { value: 'Diploman', label: 'Diploman' },
+  { value: 'Sarjana', label: 'Sarjana' },
+  { value: 'Magister', label: 'Magister' },
+  { value: 'Doctor', label: 'Doctor' },
+]
+
+const EmployeeForm = () => {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { id } = useParams()
+  const enabledQuery: boolean = isNotEmpty(id)
+  const [genders] = useState(optionsGender)
+  const [maritalStatus] = useState(optionsMaritalStatus)
+  const [educations] = useState(optionsEducations)
+  const [files, setFiles] = useState([])
+
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+
+
+  const { data: response } = useQuery(
+    `${QUERIES.EMPLOYEE_LIST}-employee-${id}`,
+    () => {
+      return getEmployeeById(id)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+    }
+  )
+
+  const loadOutlet = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterOutlet;
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 50;
+      const data = await getOutletDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
+  const loadBrand = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterMasterData;
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Group'
+      const data = await getMasterDataDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.value,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
+  const loadSubBrand = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterMasterData;
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Brand'
+      const data = await getMasterDataDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.value,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
+  const loadJobs = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterJob;
+      requestBody!.filter!.set_job_title = inputValue !== ''
+      requestBody!.filter!.job_title = inputValue
+      const data = await getJobDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.job_title,
+        job_level: item.level,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+    validationSchema: employeeScheme,
+    initialValues: employeeInitialValue,
+    onSubmit: (values) => {
+      if (!id) {
+        createEmployee(values)
+          .then((data) => {
+            navigate('/master-data/product/category/list')
+          })
+          .catch((err) => console.error(err))
+        return
+      }
+
+      updateEmployee(id, values)
+        .then((data) => {
+          navigate('/human-resources/employee/list')
+        })
+        .catch((err) => console.error(err))
+    },
+  })
+
+  useEffect(() => {
+    if (response) {
+      const data = response?.response?.data
+      setValues({
+        guid: data?.guid || '',
+        fullname: data?.fullname || '',
+        nickname: data?.nickname || '',
+        date_of_birth: data?.date_of_birth || '',
+        gender: data?.gender || "", // Look at the api commons
+        address_id_card: data?.address_id_card || '',
+        address_domicile: data?.address_domicile || '',
+        marital_status: data?.marital_status || "", // Look at the api commons
+        education: data?.education || "", // Look at the api commons
+        email: data?.email || '',
+        phone_number: data?.phone_number || '',
+        id_card: data?.id_card || '',
+        npwp: data?.npwp || '',
+        join_date: data?.job?.join_date || '',
+        nik: data?.job?.nik || '',
+        bank_name: data?.bank_name || '',
+        bank_account: data?.bank_account || '',
+        insurance_number: data?.insurance_number || '',
+        insurance_institution: data?.insurance_institution || '',
+        bpjs_ketenagakerjaan: data?.bpjs_ketenagakerjaan || '',
+        url_profile_picture: data?.url_profile_picture || '',
+        about_me: data?.about_me || '',
+        skills: data?.skills ?? [],
+        interests: data?.interests || '',
+        expertise: data?.expertise || '',
+        cv_file_url: data?.cv_file_url || '',
+        url_social_media: data?.url_social_media || [],
+        job_id: data?.job?.job_id || '',
+        job_name: data?.job?.job_name || '',
+        department_id: data?.job?.department_id || '',
+        department_name: data?.job?.department_name || '',
+        outlet_id: data?.outlet?.outlet_id || '',
+        outlet_name: data?.outlet?.outlet_name || '',
+        brand_id: data?.outlet?.brand_id || '',
+        brand_name: data?.outlet?.brand_name || '',
+        group_id: data?.outlet?.group_id || '',
+        group_name: data?.outlet?.group_name || ''
+      })
+    }
+  }, [response])
+
+  useEffect(() => {
+    if (location?.pathname?.includes('/detail')) {
+      setIsReadOnly(true)
+    }
+  }, [location])
+
+  const onDrop = useCallback((acceptedFiles) => {
+    processFile(acceptedFiles)
+  }, [])
+
+  const { getInputProps } = useDropzone({ onDrop })
+
+  const processFile = async (acceptedFiles) => {
+    const arrFiles: any = await Promise.all(
+      acceptedFiles.map((file) => {
+        return new Promise((resolve) => {
+          const reader = new FileReader()
+
+          reader.onabort = () => console.log('file reading was aborted')
+          reader.onerror = () => console.log('file reading has failed')
+          reader.onload = () => {
+            const binaryStr = reader.result
+            resolve(binaryStr)
+          }
+          reader.readAsDataURL(file)
+        })
+      })
+    )
+    setFiles(arrFiles)
+  }
+
+  return (
+    <div className='row'>
+      {values.guid && <div className='col-12 mb-8'>
+        <KTCard className='py-4 pt-9 ps-9 pe-9'>
+          <div className='d-flex flex-wrap flex-sm-nowrap'>
+            <div className='me-7 mb-4'>
+              <div className='symbol symbol-100px symbol-lg-160px symbol-fixed position-relative'>
+                <img src={values.url_profile_picture} alt={values.fullname} />
+              </div>
+            </div>
+            <div className='flex-grow-1'>
+              <div className='d-flex justify-content-between align-items-start flex-wrap mb-2'>
+                <div className='d-flex flex-column'>
+                  <div className='d-flex align-items-center mb-2'>
+                    <a href='#' className='text-gray-800 text-hover-primary fs-2 fw-bolder me-1'>
+                      {values.fullname}
+                    </a>
+                    <a
+                      href='#'
+                      className='btn btn-sm btn-light-success fw-bolder ms-2 fs-8 py-1 px-3'
+                    >
+                      Therapist
+                    </a>
+                  </div>
+                  <div className='d-flex flex-wrap fw-bold fs-6 mb-4 pe-2'>
+                    <a
+                      href='#'
+                      className='d-flex align-items-center text-gray-400 text-hover-primary me-5 mb-2'
+                    >
+                      <i className='ki-duotone ki-geolocation fs-4 me-1'>
+                        <span className='path1' />
+                        <span className='path2' />
+                        <span className='path3' />
+                      </i>
+                      {values.group_name}
+                    </a>
+                    <a
+                      href='#'
+                      className='d-flex align-items-center text-gray-400 text-hover-primary me-5 mb-2'
+                    >
+                      <i className='ki-duotone ki-geolocation fs-4 me-1'>
+                        <span className='path1' />
+                        <span className='path2' />
+                      </i>
+                      {values.brand_name}
+                    </a>
+                    <a
+                      href='#'
+                      className='d-flex align-items-center text-gray-400 text-hover-primary mb-2'
+                    >
+                      <i className='ki-duotone ki-geolocation fs-4 me-1'>
+                        <span className='path1' />
+                        <span className='path2' />
+                      </i>
+                      {values.department_name}
+                    </a>
+                  </div>
+                </div>
+                <div className='d-flex my-0'>
+                  <a
+                    href='/human-resource/employee'
+                    className='btn btn-active-icon-primary btn-active-text-primary'
+                  >
+                    <span className='svg-icon svg-icon-1'>
+                      <KTSVG
+                        path='/media/icons/duotune/arrows/arr002.svg'
+                        className='svg-icon-muted svg-icon-1hx me-3'
+                      />
+                    </span>
+                    Back
+                  </a>
+                </div>
+              </div>
+              <div className='d-flex flex-wrap flex-stack'>
+                <div className='d-flex flex-column flex-grow-1 pe-8'>
+                  <div className='d-flex flex-wrap'>
+                    <div className='border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3'>
+                      <div className='d-flex align-items-center'>
+                        <i className='ki-duotone ki-arrow-up fs-3 text-success me-2'>
+                          <span className='path1' />
+                          <span className='path2' />
+                        </i>
+                        <div className='fs-2 fw-bolder'>Rp. 2.700.000</div>
+                      </div>
+                      <div className='fw-bold fs-6 text-gray-400'>Total Sales</div>
+                    </div>
+                    <div className='border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3'>
+                      <div className='d-flex align-items-center'>
+                        <i className='ki-duotone ki-arrow-up fs-3 text-success me-2'>
+                          <span className='path1' />
+                          <span className='path2' />
+                        </i>
+                        <div className='fs-2 fw-bolder'>78</div>
+                      </div>
+                      <div className='fw-bold fs-6 text-gray-400'>Total Product</div>
+                    </div>
+                  </div>
+                </div>
+                <div className='d-flex align-items-center w-200px w-sm-300px flex-column mt-3'>
+                  <div className='d-flex justify-content-between w-100 mt-auto mb-2'>
+                    <span className='fw-bold fs-6 text-gray-400'>Profile Compleation</span>
+                    <span className='fw-bolder fs-6'>100%</span>
+                  </div>
+                  <div className='h-5px mx-3 w-100 bg-light mb-3'>
+                    <div
+                      className='bg-success rounded h-5px'
+                      role='progressbar'
+                      style={{ width: '100%' }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </KTCard>
+      </div>}
+      <div className='col-12'>
+        <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
+          <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
+            <div className='card card-flush py-4'>
+              <div className='card-header'>
+                <div className='card-title'>
+                  <h2>Thumbnail</h2>
+                </div>
+              </div>
+              <div className='card-body text-center pt-0'>
+                <style
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
+                  }}
+                />
+                <div
+                  className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
+                  data-kt-image-input='true'
+                >
+                  <div className='image-input-wrapper w-150px h-150px' />
+                  <label
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='change'
+                    data-bs-toggle='tooltip'
+                    title='Change avatar'
+                  >
+                    <i className='ki-duotone ki-pencil fs-7'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} />
+                    <input type='hidden' name='avatar_remove' disabled={isReadOnly} />
+                  </label>
+                  <span
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='cancel'
+                    data-bs-toggle='tooltip'
+                    title='Cancel avatar'
+                  >
+                    <i className='ki-duotone ki-cross fs-2'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                  </span>
+                  <span
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='remove'
+                    data-bs-toggle='tooltip'
+                    title='Remove avatar'
+                  >
+                    <i className='ki-duotone ki-cross fs-2'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                  </span>
+                </div>
+                <div className='text-muted fs-7'>
+                  Set the category thumbnail image. Only *.png, *.jpg and *.jpeg image files are
+                  accepted
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
+            <div className='card card-flush py-4'>
+              <div className='card-header'>
+                <div className='card-title'>
+                  <h2>General</h2>
+                </div>
+              </div>
+              <div className='card-body pt-0'>
+                <div className='row'>
+                  <div className='col-12 mb-10'>
+                    <label className='required form-label'>Outlet</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadOutlet}
+                      placeholder='Select Outlet'
+                      isDisabled={isReadOnly}
+                      value={values.outlet_id ? { label: values.outlet_name, value: values.outlet_id } : null}
+                      onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_id: e.value })}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <label className='required form-label'>Brand</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadBrand}
+                      placeholder='Select Brand'
+                      isDisabled={isReadOnly}
+                      value={values.group_id ? { label: values.group_name, value: values.group_id } : null}
+                      onChange={(e: any) => setValues({ ...values, group_name: e.label, group_id: e.value })}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <label className='required form-label'>Sub Brand</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadSubBrand}
+                      placeholder='Select Sub Brand'
+                      isDisabled={isReadOnly}
+                      value={values.brand_id ? { label: values.brand_name, value: values.brand_id } : null}
+                      onChange={(e: any) => setValues({ ...values, brand_name: e.label, brand_id: e.value })}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Full Name'
+                      isValid={!Boolean(errors?.fullname)}
+                      errorMessage={errors?.fullname}
+                      value={values.fullname}
+                      onChange={handleChange('fullname')}
+                      onBlur={handleBlur('fullname')}
+                      readOnly={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Nick Name'
+                      isValid={!Boolean(errors?.nickname)}
+                      errorMessage={errors?.nickname}
+                      value={values.nickname}
+                      onChange={handleChange('nickname')}
+                      onBlur={handleBlur('nickname')}
+                      readOnly={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <label className='required form-label'>Job Title</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadJobs}
+                      placeholder='Select Job Title'
+                      isDisabled={isReadOnly}
+                      value={values.job_id ? { label: values.job_name, value: values.job_id } : null}
+                      onChange={(e: any) => setValues({ ...values, job_name: e.label, job_id: e.value })}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <label className='required form-label'>Date of Birth</label>
+                    <DateRangePicker
+                      initialSettings={{
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        startDate: moment().format('DD/MM/yyyy'),
+                      }}
+                      onCallback={(join_date) => {
+                        setValues({ ...values, join_date: moment(join_date).format('DD/MM/yyyy') })
+                      }}
+                    >
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='join_date'
+                          className='form-control w-100 pe-10'
+                          placeholder={'Select Date of Birth'}
+                          value={values.join_date}
+                          readOnly
+                        />
+                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                      </div>
+                    </DateRangePicker>
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <label className='required form-label'>Gender</label>
+                    <DropdownSelect
+                      options={genders}
+                      placeholder='Select Gender'
+                      isDisabled={isReadOnly}
+                      value={values.gender ? { label: values.gender, value: values.gender } : null}
+                      onChange={(e: any) => setValues({ ...values, gender: e.label })}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <InputGroup
+                      label='Phone Number'
+                      isValid={!Boolean(errors?.phone_number)}
+                      errorMessage={errors?.phone_number}
+                      value={values.phone_number}
+                      onChange={handleChange('phone_number')}
+                      onBlur={handleBlur('phone_number')}
+                      readOnly={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <label className='required form-label'>Marital Status</label>
+                    <DropdownSelect
+                      options={maritalStatus}
+                      placeholder='Select Marital Status'
+                      isDisabled={isReadOnly}
+                      value={values.marital_status ? { label: values.marital_status, value: values.marital_status } : null}
+                      onChange={(e: any) => setValues({ ...values, marital_status: e.label })}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <label className='required form-label'>Education</label>
+                    <DropdownSelect
+                      options={educations}
+                      placeholder='Select Education'
+                      isDisabled={isReadOnly}
+                      value={values.education ? { label: values.education, value: values.education } : null}
+                      onChange={(e: any) => setValues({ ...values, education: e.label })}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <InputGroup
+                      label='Email'
+                      isValid={!Boolean(errors?.email)}
+                      errorMessage={errors?.email}
+                      value={values.email}
+                      onChange={handleChange('email')}
+                      onBlur={handleBlur('email')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <InputGroup
+                      label='Address (ID Card)'
+                      isValid={!Boolean(errors?.address_id_card)}
+                      errorMessage={errors?.address_id_card}
+                      value={values.address_id_card}
+                      onChange={handleChange('address_id_card')}
+                      onBlur={handleBlur('address_id_card')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <InputTextAreaGroup
+                      label='Address (Domicile)'
+                      isValid={!Boolean(errors?.address_domicile)}
+                      errorMessage={errors?.address_domicile}
+                      value={values.address_domicile}
+                      onChange={handleChange('address_domicile')}
+                      onBlur={handleBlur('address_domicile')}
+                      readOnly={isReadOnly}
+                      rows={4}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <label className='required form-label'>Join Date</label>
+                    <DateRangePicker
+                      initialSettings={{
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        startDate: moment().format('DD/MM/yyyy'),
+                      }}
+                      onCallback={(start) => {
+                        setValues({ ...values, join_date: moment(start).format('DD/MM/yyyy') })
+                      }}
+                    >
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='start_contract'
+                          className='form-control w-100 pe-10'
+                          placeholder={'Select Join Date'}
+                          value={values.join_date}
+                          readOnly
+                        />
+                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                      </div>
+                    </DateRangePicker>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className='card card-flush py-4'>
+              <div className='card-header'>
+                <div className='card-title'>
+                  <h2>Detail</h2>
+                </div>
+              </div>
+              <div className='card-body pt-0'>
+                <div className='row'>
+                  <div className='col-12 mb-10'>
+                    <InputGroup
+                      label='Nomor Induk Karyawan (NIK)'
+                      isValid={!Boolean(errors?.nik)}
+                      errorMessage={errors?.nik}
+                      value={values.nik}
+                      onChange={handleChange('nik')}
+                      onBlur={handleBlur('nik')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <InputGroup
+                      label='NPWP'
+                      isValid={!Boolean(errors?.npwp)}
+                      errorMessage={errors?.npwp}
+                      value={values.npwp}
+                      onChange={handleChange('npwp')}
+                      onBlur={handleBlur('npwp')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <label className='form-label'>Bank</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadBrand}
+                      placeholder='Select Bank'
+                      isDisabled={isReadOnly}
+                      value={values.bank_name ? { label: values.bank_name, value: values.bank_name } : null}
+                      onChange={(e: any) => setValues({ ...values, bank_name: e.label })}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Bank Account'
+                      isValid={!Boolean(errors?.bank_account)}
+                      errorMessage={errors?.bank_account}
+                      value={values.bank_account}
+                      onChange={handleChange('bank_account')}
+                      onBlur={handleBlur('bank_account')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Insurance Number'
+                      isValid={!Boolean(errors?.insurance_number)}
+                      errorMessage={errors?.insurance_number}
+                      value={values.insurance_number}
+                      onChange={handleChange('insurance_number')}
+                      onBlur={handleBlur('insurance_number')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='BPJS Ketenagakerjaan'
+                      isValid={!Boolean(errors?.bpjs_ketenagakerjaan)}
+                      errorMessage={errors?.bpjs_ketenagakerjaan}
+                      value={values.bpjs_ketenagakerjaan}
+                      onChange={handleChange('bpjs_ketenagakerjaan')}
+                      onBlur={handleBlur('bpjs_ketenagakerjaan')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='form-label'>Social Media</label>
+                    <DropdownSelect
+                      options={genders}
+                      placeholder='Select Social Media'
+                      isDisabled={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      label='Username'
+                      // isValid={!Boolean(errors?.basic_salary)}
+                      // errorMessage={errors?.basic_salary}
+                      // value={values.basic_salary}
+                      onChange={handleChange('name')}
+                      onBlur={handleBlur('name')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      label='Url'
+                      // isValid={!Boolean(errors?.basic_salary)}
+                      // errorMessage={errors?.basic_salary}
+                      // value={values.basic_salary}
+                      onChange={handleChange('name')}
+                      onBlur={handleBlur('name')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <label className='form-label'>CV</label>
+                    <div className='col-lg-8'>
+                      <div
+                        className='image-input image-input-outline'
+                        data-kt-image-input='true'
+                        style={{
+                          backgroundImage:
+                            'url("/metronic8/demo1/assets/media/svg/avatars/blank.svg")',
+                        }}
+                      >
+                        {/*begin::Preview existing avatar*/}
+                        <img
+                          src={toAbsoluteUrl(`/media/svg/files/pdf.svg`)}
+                          alt={'No Photo'}
+                          className='image-input-wrapper w-125px h-125px'
+                        />
+                        {/*end::Preview existing avatar*/}
+                        {/*begin::Label*/}
+                        {isReadOnly ? (
+                          <label
+                            className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                            data-kt-image-input-action='change'
+                            data-bs-toggle='tooltip'
+                            aria-label='Change avatar'
+                            data-bs-original-title='Change avatar'
+                            data-kt-initialized={1}
+                          >
+                            <i className='ki-duotone ki-pencil fs-7'>
+                              <span className='path1' />
+                              <span className='path2' />
+                            </i>
+                            {/*begin::Inputs*/}
+                            <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+                            <input type='hidden' name='avatar_remove' />
+                            {/*end::Inputs*/}
+                          </label>
+                        ) : (
+                          <></>
+                        )}
+                        {/*end::Label*/}
+                        {/*begin::Cancel*/}
+                        <span
+                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                          data-kt-image-input-action='cancel'
+                          data-bs-toggle='tooltip'
+                          aria-label='Cancel avatar'
+                          data-bs-original-title='Cancel avatar'
+                          data-kt-initialized={1}
+                        >
+                          <i className='ki-duotone ki-cross fs-2'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>{' '}
+                        </span>
+                        {/*end::Cancel*/}
+                        {/*begin::Remove*/}
+                        {/* <span
+                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                        data-kt-image-input-action='remove'
+                        data-bs-toggle='tooltip'
+                        aria-label='Remove avatar'
+                        data-bs-original-title='Remove avatar'
+                        data-kt-initialized={1}
+                      >
+                        <i className='ki-duotone ki-cross fs-2'>
+                          <span className='path1' />
+                          <span className='path2' />
+                        </i>{' '}
+                      </span> */}
+                        {/*end::Remove*/}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {!isReadOnly && (
+              <div className='d-flex justify-content-end'>
+                <Link to='/master-data/product/category/list'>
+                  <a href='#' className='btn btn-light me-5'>
+                    Cancel
+                  </a>
+                </Link>
+                <button className='btn btn-primary'>Save Changes</button>
+              </div>
+            )}
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+export { EmployeeForm }

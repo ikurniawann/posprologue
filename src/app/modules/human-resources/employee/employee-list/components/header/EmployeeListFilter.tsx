@@ -2,8 +2,8 @@ import clsx from 'clsx'
 import moment from 'moment'
 import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../_metronic/helpers'
+import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../../_metronic/helpers'
 
 type DatePickerProps = {
   start: moment.Moment
