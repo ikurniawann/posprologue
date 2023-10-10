@@ -54,7 +54,7 @@ const outletBreadcrumbs: Array<PageLink> = [
             element={
               <>
                 <PageTitle breadcrumbs={addOutletBreadcrumbs}>Add Outlet</PageTitle>
-                <AddOutletWrapper />
+                <EditOutletWrapper />
               </>
             }
           />
