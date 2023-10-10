@@ -5,6 +5,7 @@ const QUERIES = {
   PRODUCT_COLLECTION_LIST: 'product-categories-list',
   EMPLOYEE_LIST: 'employee-list',
   CONTRACT_EMPLOYEE_LIST: 'contract-employee-list',
+  OUTLET_LIST: 'outlets-list',
 }
 
 export {QUERIES}

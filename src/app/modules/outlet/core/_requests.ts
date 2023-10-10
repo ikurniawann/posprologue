@@ -1,10 +1,23 @@
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { axios } from '@/_metronic/helpers/network/Axios'
 import { AxiosResponse } from 'axios'
-import { FilterOutlet, OutletResponse } from './_models'
+import {
+  CreateOutletRequest,
+  FilterOutlet,
+  FilterOutletOrganization,
+  OrganizationRequest,
+  OrganizationResponse,
+  Outlet,
+  OutletRequest,
+  OutletResponse,
+} from './_models'
 
 const OUTLET_API_URL = '/outlet-services'
 const GET_OUTLET_LIST = '/outlet/list'
+const GET_OUTLET_BY_ID_URL = '/outlet'
+const GET_OUTLET_ORGANIZATION_URL = '/outlet-organization'
+const GET_OUTLET_ORGANIZATION_LIST = '/outlet-organization/list'
 
 const getOutlets = (body: BaseRequest<FilterOutlet>): Promise<OutletResponse> => {
   return axios
@@ -12,5 +25,61 @@ const getOutlets = (body: BaseRequest<FilterOutlet>): Promise<OutletResponse> =>
     .then((d: AxiosResponse<OutletResponse>) => d.data)
 }
 
-export { getOutlets }
+const getOutletOrganizations = (
+  body: BaseRequest<FilterOutletOrganization>
+): Promise<OrganizationResponse> => {
+  return axios
+    .post(`${OUTLET_API_URL}${GET_OUTLET_ORGANIZATION_LIST}`, body)
+    .then((d: AxiosResponse<OrganizationResponse>) => d.data)
+}
+
+const getOutletById = (id: string | undefined): Promise<BaseResponse<Outlet>> => {
+  return axios
+    .get(`${OUTLET_API_URL}${GET_OUTLET_BY_ID_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<Outlet>>) => d.data)
+}
+
+const createOutlet = (body: CreateOutletRequest): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${OUTLET_API_URL}${GET_OUTLET_BY_ID_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updateOutlet = (id: string | undefined, body: OutletRequest): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${OUTLET_API_URL}${GET_OUTLET_BY_ID_URL}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const createOutletOrganization = (body: OrganizationRequest): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${OUTLET_API_URL}${GET_OUTLET_ORGANIZATION_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updateOutletOrganization = (
+  id: string | undefined,
+  body: OrganizationRequest
+): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${OUTLET_API_URL}${GET_OUTLET_ORGANIZATION_URL}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const deleteOutlet = (id: string): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${OUTLET_API_URL}${GET_OUTLET_BY_ID_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+export {
+  createOutlet,
+  createOutletOrganization,
+  getOutletById,
+  getOutletOrganizations,
+  getOutlets,
+  updateOutlet,
+  updateOutletOrganization,
+  deleteOutlet
+}
 

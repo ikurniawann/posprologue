@@ -8,7 +8,7 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   {
     Header: (props) => <OutletCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
-    Cell: (props) => <label>{props.row.index}</label>,
+    Cell: (props) => <label>{props.row.index+1}</label>,
   },
   {
     Header: (props) => (
