@@ -16,12 +16,6 @@ import {
     updateOutletOrganization,
 } from '../../core/_requests'
 
-const optionsOrganization = [
-  {value: 'organization_1', label: 'Organization 1'},
-  {value: 'organization_2', label: 'Organization 2'},
-  {value: 'organization_3', label: 'Organization 3'},
-]
-
 const optionsBank = [
   {value: 'Bank Mandiri', label: 'Bank Mandiri'},
   {value: 'Bank Negara Indonesia (BNI)', label: 'Bank Negara Indonesia (BNI)'},
