@@ -1,19 +1,19 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import { initialFilterOutletOrganization } from '../../core/_models'
+import {QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
+import {ModalProvider} from '../../../order/core/_ModalProvider'
+import {initialFilterOutletOrganization} from '../../core/_models'
 import {
-    createOutletOrganization,
-    getOutletById,
-    getOutletOrganizations,
-    updateOutletOrganization,
+  createOutletOrganization,
+  getOutletById,
+  getOutletOrganizations,
+  updateOutletOrganization,
 } from '../../core/_requests'
 
 const optionsBank = [
@@ -206,7 +206,6 @@ const OrganizationFormPage = () => {
               <label className='col-lg-4 col-form-label fw-bold fs-6'>Organization Name</label>
               <div className='col-lg-8 fv-row'>
                 <DropdownAsyncSelect
-                  loadOptions={loadOutletOrganization}
                   options={organizationList}
                   value={selectedOrganizationName}
                   onChange={onChangeSelected('organization_name')}
@@ -264,8 +263,21 @@ const OrganizationFormPage = () => {
               </div>
             </div>
           </div>
-          {!isReadOnly && (
+          {isReadOnly ? (
             <div className='card-footer d-flex justify-content-end py-6 px-9'>
+              <Link to='/master-data/outlet/list'>
+                <a href='#' className='btn btn-light'>
+                  {isReadOnly ? 'Back' : 'Cancel'}
+                </a>
+              </Link>
+            </div>
+          ) : (
+            <div className='card-footer d-flex justify-content-end py-6 px-9'>
+              <Link to='/master-data/outlet/list'>
+                <a href='#' className='btn btn-light me-5'>
+                  {isReadOnly ? 'Back' : 'Cancel'}
+                </a>
+              </Link>
               <button type='submit' className='btn btn-primary'>
                 Save
               </button>
@@ -277,5 +289,4 @@ const OrganizationFormPage = () => {
   )
 }
 
-export { OrganizationFormPage }
-
+export {OrganizationFormPage}
