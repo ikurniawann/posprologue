@@ -3,7 +3,7 @@ import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {useFormik} from 'formik'
 import {useEffect, useState} from 'react'
 import {useQuery} from 'react-query'
-import {useLocation, useNavigate, useParams} from 'react-router-dom'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 import {KTIcon, KTSVG, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
 import {ModalProvider} from '../../../order/core/_ModalProvider'
@@ -210,8 +210,21 @@ const ConfigurationFormPage = () => {
               </a>
             </div>
           </div>
-          {!isReadOnly && (
+          {isReadOnly ? (
             <div className='card-footer d-flex justify-content-end py-6 px-9'>
+              <Link to='/master-data/outlet/list'>
+                <a href='#' className='btn btn-light'>
+                  {isReadOnly ? 'Back' : 'Cancel'}
+                </a>
+              </Link>
+            </div>
+          ) : (
+            <div className='card-footer d-flex justify-content-end py-6 px-9'>
+              <Link to='/master-data/outlet/list'>
+                <a href='#' className='btn btn-light me-5'>
+                  {isReadOnly ? 'Back' : 'Cancel'}
+                </a>
+              </Link>
               <button type='submit' className='btn btn-primary'>
                 Save
               </button>

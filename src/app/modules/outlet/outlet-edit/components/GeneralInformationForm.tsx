@@ -1,20 +1,20 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {initialFilterCity} from '@/app/core/commons/city/_models'
+import {getCity} from '@/app/core/commons/city/_requests'
+import {initialFilterProvince} from '@/app/core/commons/province/_models'
+import {getProvince} from '@/app/core/commons/province/_requests'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { QUERIES, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import { createOutlet, getOutletById, updateOutlet } from '../../core/_requests'
+import {QUERIES, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {ModalProvider} from '../../../order/core/_ModalProvider'
+import {createOutlet, getOutletById, updateOutlet} from '../../core/_requests'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong'),
@@ -373,19 +373,23 @@ const GeneralInformationFormPage = () => {
                   </span>
                   {/*end::Cancel*/}
                   {/*begin::Remove*/}
-                  {/* <span
-                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                        data-kt-image-input-action='remove'
-                        data-bs-toggle='tooltip'
-                        aria-label='Remove avatar'
-                        data-bs-original-title='Remove avatar'
-                        data-kt-initialized={1}
-                      >
-                        <i className='ki-duotone ki-cross fs-2'>
-                          <span className='path1' />
-                          <span className='path2' />
-                        </i>{' '}
-                      </span> */}
+                  {!isReadOnly ? (
+                    <span
+                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                      data-kt-image-input-action='remove'
+                      data-bs-toggle='tooltip'
+                      aria-label='Remove avatar'
+                      data-bs-original-title='Remove avatar'
+                      data-kt-initialized={1}
+                    >
+                      <i className='ki-duotone ki-cross fs-2'>
+                        <span className='path1' />
+                        <span className='path2' />
+                      </i>{' '}
+                    </span>
+                  ) : (
+                    <></>
+                  )}
                   {/*end::Remove*/}
                 </div>
               </div>
@@ -564,8 +568,21 @@ const GeneralInformationFormPage = () => {
               </div>
             </div>
           </div>
-          {!isReadOnly && (
+          {isReadOnly ? (
             <div className='card-footer d-flex justify-content-end py-6 px-9'>
+              <Link to='/master-data/outlet/list'>
+                <a href='#' className='btn btn-light'>
+                  {isReadOnly ? 'Back' : 'Cancel'}
+                </a>
+              </Link>
+            </div>
+          ) : (
+            <div className='card-footer d-flex justify-content-end py-6 px-9'>
+              <Link to='/master-data/outlet/list'>
+                <a href='#' className='btn btn-light me-5'>
+                  {isReadOnly ? 'Back' : 'Cancel'}
+                </a>
+              </Link>
               <button type='submit' className='btn btn-primary'>
                 Save
               </button>
@@ -577,5 +594,4 @@ const GeneralInformationFormPage = () => {
   )
 }
 
-export { GeneralInformationFormPage }
-
+export {GeneralInformationFormPage}
