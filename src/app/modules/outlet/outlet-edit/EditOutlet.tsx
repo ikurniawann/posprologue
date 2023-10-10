@@ -20,14 +20,7 @@ import {ModalProvider} from '../../order/core/_ModalProvider'
 import {getOutletById} from '../core/_requests'
 import {OrganizationFormPage} from './components/OrganizationForm'
 import { GeneralInformationFormPage } from './components/GeneralInformationForm'
-
-const optionsMailType = [
-  {value: 'daily-sales', label: 'Daily Sales'},
-  {value: 'inventory-alert', label: 'Inventory Alert'},
-  {value: 'account-receivable-notification', label: 'Account Receivable Notification'},
-  {value: 'employee-contract-notification', label: 'Employee Contract Notification'},
-  {value: 'outlet-partnership-contract', label: 'Outlet Partnership Contract'},
-]
+import { ConfigurationFormPage } from './components/ConfigurationForm'
 
 const optionsPartnerOrganization = [
   {value: 'partner_organization_1', label: 'Partner Organization 1'},
@@ -94,11 +87,11 @@ const EditOutletPage: FC = () => {
     if (response) {
       const data = response?.response?.data
       setValues({
-        tax_amount: data?.outlet_configuration?.tax_amount || 0,
-        service_amount: data?.outlet_configuration?.service_amount || 0,
-        tax_order_number: data?.outlet_configuration?.tax_order_number || 0,
-        email_configuration: data?.outlet_configuration?.email || '',
-        custom_field: '',
+          tax_amount: data?.outlet_configuration?.tax_amount || 0,
+          service_amount: data?.outlet_configuration?.service_amount || 0,
+          tax_order_number: data?.outlet_configuration?.tax_order_number || 0,
+          email_configuration: data?.outlet_configuration?.email || '',
+          custom_field: '',
       })
     }
   }, [response])
@@ -212,110 +205,7 @@ const EditOutletPage: FC = () => {
                 </div>
               </div>
               <div id='kt_detail_information' className='collapse show'>
-                <form noValidate className='form'>
-                  <div className='card-body border-top p-9'>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span className=''>Tax (%)</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <InputGroup
-                          placeholder='Tax (%)'
-                          isValid={!Boolean(errors?.tax_amount)}
-                          errorMessage={errors?.tax_amount}
-                          value={values.tax_amount}
-                          onChange={handleChange('tax_amount')}
-                          onBlur={handleBlur('tax_amount')}
-                          readOnly={isReadOnly}
-                        />
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span className=''>Services (%)</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <InputGroup
-                          placeholder='Services (%)'
-                          isValid={!Boolean(errors?.service_amount)}
-                          errorMessage={errors?.service_amount}
-                          value={values.service_amount}
-                          onChange={handleChange('service_amount')}
-                          onBlur={handleBlur('service_amount')}
-                          readOnly={isReadOnly}
-                        />
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span className=''>Tax Order Number</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <InputGroup
-                          placeholder='Tax Order Number'
-                          isValid={!Boolean(errors?.tax_order_number)}
-                          errorMessage={errors?.tax_order_number}
-                          value={values.tax_order_number}
-                          onChange={handleChange('tax_order_number')}
-                          onBlur={handleBlur('tax_order_number')}
-                          readOnly={isReadOnly}
-                        />
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
-                      <div className='col-lg-8 fv-row'>
-                        <Select
-                          isDisabled={isReadOnly}
-                          defaultValue={{value: 'daily-sales', label: 'Daily Sales'}}
-                          options={optionsMailType}
-                          placeholder='Select Pushmail Type'
-                        />
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span>Email</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <InputGroup
-                          placeholder='Email'
-                          isValid={!Boolean(errors?.email_configuration)}
-                          errorMessage={errors?.email_configuration}
-                          value={values.email_configuration}
-                          onChange={handleChange('email_configuration')}
-                          onBlur={handleBlur('email_configuration')}
-                          readOnly={isReadOnly}
-                        />
-                      </div>
-                    </div>
-                    <div className='row mb-6'>
-                      <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                        <span>Custom Field</span>
-                      </label>
-                      <div className='col-lg-8 fv-row'>
-                        <InputGroup
-                          placeholder='Custom Field'
-                          isValid={!Boolean(errors?.custom_field)}
-                          errorMessage={errors?.custom_field}
-                          value={values.custom_field}
-                          onChange={handleChange('custom_field')}
-                          onBlur={handleBlur('custom_field')}
-                          readOnly={isReadOnly}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  {!isReadOnly && (
-                    <div className='card-footer d-flex justify-content-end py-6 px-9'>
-                      <Link to='#' className='link-primary'>
-                        <button type='submit' className='btn btn-primary'>
-                          Save
-                        </button>
-                      </Link>
-                    </div>
-                  )}
-                </form>
+                <ConfigurationFormPage />
               </div>
             </div>
             <div className='tab-pane fade' id='kt_tab_partnership_contract' role='tabpanel'>
