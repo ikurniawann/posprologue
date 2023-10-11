@@ -93,6 +93,16 @@ export function AsideMenuMain() {
         </div>
       </div>
       <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Customer' />
+      <div className='menu-item'>
+        <div className='menu-content pt-8 pb-2'>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>
+            Finance of Accounting
+          </span>
+        </div>
+      </div>
+      <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Chart of Account' />
+      <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Purchase Order (PO) Invoice' />
+      <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Sales Invoice' />
     </>
   )
 }
