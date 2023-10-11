@@ -1,5 +1,6 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {type} from 'os'
 
 export type FilterOutlet = {
   set_name?: boolean
@@ -191,14 +192,54 @@ export type Organization = {
   organization_name?: string
 }
 
-export type ConfigurationRequest = {
+export type CreateConfigurationRequest = {
   outlet_guid?: string
-  email?: string
-  tax_amount?: string
+  email?: EmailConfiguration[]
+  tax_amount?: string | undefined
   buffer_time?: number
   expired_time?: number
   service_amount?: string
   tax_order_number?: number
+}
+
+export type UpdateConfigurationRequest = {
+  email?: EmailConfiguration[]
+  tax_amount?: string | undefined
+  buffer_time?: number
+  expired_time?: number
+  service_amount?: string
+  tax_order_number?: number
+}
+
+export type EmailConfiguration = {
+  type?: string
+  email?: string
+  custom_field?: string | null
+}
+
+export const initialCreateOutletConfiguration: CreateConfigurationRequest = {
+  outlet_guid: '',
+  email: [],
+  tax_amount: '',
+  tax_order_number: 1,
+  service_amount: '',
+  buffer_time: 0,
+  expired_time: 0,
+}
+
+export const initialUpdateOutletConfiguration: UpdateConfigurationRequest = {
+  email: [],
+  tax_amount: '',
+  tax_order_number: 1,
+  service_amount: '',
+  buffer_time: 0,
+  expired_time: 0,
+}
+
+export const initialEmailConfiguration: EmailConfiguration = {
+  type: '',
+  email: '',
+  custom_field: null,
 }
 
 export type OutletResponse = BaseResponse<Array<Outlet>>

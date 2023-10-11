@@ -3,6 +3,7 @@ import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { axios } from '@/_metronic/helpers/network/Axios'
 import { AxiosResponse } from 'axios'
 import {
+  CreateConfigurationRequest,
   CreateOutletRequest,
   FilterOutlet,
   FilterOutletOrganization,
@@ -11,12 +12,14 @@ import {
   Outlet,
   OutletRequest,
   OutletResponse,
+  UpdateConfigurationRequest
 } from './_models'
 
 const OUTLET_API_URL = '/outlet-services'
 const GET_OUTLET_LIST = '/outlet/list'
 const GET_OUTLET_BY_ID_URL = '/outlet'
 const GET_OUTLET_ORGANIZATION_URL = '/outlet-organization'
+const GET_OUTLET_CONFIGURATION_URL = '/outlet/configuration'
 const GET_OUTLET_ORGANIZATION_LIST = '/outlet-organization/list'
 
 const getOutlets = (body: BaseRequest<FilterOutlet>): Promise<OutletResponse> => {
@@ -72,14 +75,25 @@ const deleteOutlet = (id: string): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
+const createOutletConfiguration = (body: CreateConfigurationRequest): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${OUTLET_API_URL}${GET_OUTLET_CONFIGURATION_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updateOutletConfiguration = (
+  id: string | undefined,
+  body: UpdateConfigurationRequest
+): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${OUTLET_API_URL}${GET_OUTLET_CONFIGURATION_URL}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 export {
-  createOutlet,
-  createOutletOrganization,
-  getOutletById,
+  createOutlet, createOutletConfiguration, createOutletOrganization, deleteOutlet, getOutletById,
   getOutletOrganizations,
   getOutlets,
-  updateOutlet,
-  updateOutletOrganization,
-  deleteOutlet
+  updateOutlet, updateOutletConfiguration, updateOutletOrganization
 }
 
