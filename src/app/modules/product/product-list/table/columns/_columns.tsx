@@ -7,6 +7,7 @@ import {Product} from '../../core/_models'
 import {ProductSelectionHeader} from './ProductSelectionHeader'
 import {ProductActionsCell} from './ProductActionsCell'
 import {ProductCategoryCell} from './ProductCategoryCell'
+import {ProductDescriptionCell} from './ProductDescriptionCell'
 
 const productsColumns: ReadonlyArray<Column<Product>> = [
   {
@@ -36,19 +37,10 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Brand' className='min-w-125px' />
-    ),
-    // accessor: 'brand',
-    id: 'brand',
-    Cell: ({props}) => {
-      return <></>
-    },
-  },
-  {
-    Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Description' className='min-w-125px' />
     ),
-    accessor: 'description',
+    id: 'description',
+    Cell: ({...props}) => <ProductDescriptionCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

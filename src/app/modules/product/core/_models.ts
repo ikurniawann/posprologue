@@ -32,6 +32,23 @@ export type Product = {
   code_product?: string
   image_thumbnail_url?: string
   brand_partnership_id?: string
+  variant?: Variant[]
+}
+
+export type Variant = {
+  id?: string
+  sku?: string
+  barcode?: string
+  type?: string
+  variant?: string
+  weight?: number
+  length?: number
+  width?: number
+  height?: number
+  created_at?: Date
+  created_by?: string
+  updated_at?: null
+  updated_by?: null
 }
 
 export type Category = {
@@ -45,6 +62,10 @@ export type Category = {
   order_number?: number
   code_category?: string
   image_thumbnail_url?: string
+}
+
+export type VariantType = {
+  product_variant_type?: string
 }
 
 export type ProductQueryResponse = BaseResponse<Array<Product>>

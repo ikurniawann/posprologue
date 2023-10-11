@@ -1,25 +1,125 @@
-import React, {useCallback, useState} from 'react'
+import {useCallback, useEffect, useState} from 'react'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {useDropzone} from 'react-dropzone'
 import {KTIcon} from '@/_metronic/helpers'
 import ReactQuill from 'react-quill'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {ProductCategory} from './ProductCategory'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import * as Yup from 'yup'
+import {useFormik} from 'formik'
+import {Link, useNavigate, useParams} from 'react-router-dom'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {createProduct} from '../../core/_requests'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {useProductForm} from '../core/ProductFormProvider'
 
-const creatableBrand = [
-  {
-    label: 'Brand A',
-    value: 'Brand A',
-  },
-  {
-    label: 'Brand B',
-    value: 'Brand B',
-  },
-]
+const productScheme = Yup.object().shape({
+  name: Yup.string().required('Nama tidak boleh kosong'),
+  tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
+  description: Yup.string().nullable().default(''),
+  code_product: Yup.string().required('Kode produk tidak boleh kosong'),
+  category: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Kategori tidak boleh kosong'),
+})
+
+type ProductInitialValue = {
+  name: string
+  code_product: string
+  description: string
+  tags: any[]
+  category: any
+}
+
+const productInitialValue: ProductInitialValue = {
+  name: '',
+  code_product: '',
+  description: '',
+  tags: [],
+  category: null,
+}
 
 const ProductGeneral = () => {
   const [files, setFiles] = useState([])
-  const [value, setValue] = useState('')
-  const [brands, setBrands] = useState(creatableBrand)
+  const [tags, setTags] = useState<OptionType[]>([])
+
+  const {id} = useParams()
+  const {data, refetch} = useDetailResponse()
+  const navigate = useNavigate()
+  const {generatedVariants, collections, updateGeneralFormValid, updateGeneralFormValue} =
+    useProductForm()
+
+  const {
+    handleBlur,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+    values,
+    errors,
+    touched,
+    isValid,
+  } = useFormik({
+    validationSchema: productScheme,
+    initialValues: productInitialValue,
+    validateOnMount: false,
+    validateOnBlur: true,
+    onSubmit: (values) => {
+      const body = {
+        brand_partnership_id: '',
+        category_id: values?.category?.value,
+        code_product: values?.code_product,
+        name: values?.name,
+        image_thumbnail_url: '',
+        images_url: [],
+        tags: values?.tags?.map((x) => x.value),
+        description: values?.description,
+        product_variant: [],
+        collections: collections?.map((x) => x.value),
+      }
+
+      if (id) {
+        return
+      }
+
+      createProduct(body)
+        .then((data) => {
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/master-data/product/list')
+          }
+        })
+        .catch((err) => {
+          console.error(err)
+        })
+    },
+  })
+
+  useEffect(() => {
+    if (id) {
+      refetch()
+    }
+  }, [id])
+
+  useEffect(() => {
+    if (id && data) {
+      setValues({
+        name: data?.name || '',
+        code_product: data?.code_product || '',
+        category: {label: data?.category?.name, value: data?.category?.id},
+        description: data?.description || '',
+        tags: data?.tags?.map((x) => ({label: x, value: x})) || [],
+      })
+    }
+  }, [id, data])
+
+  useEffect(() => {
+    updateGeneralFormValid(isValid)
+    updateGeneralFormValue(values)
+  }, [values, isValid])
 
   const onDrop = useCallback((acceptedFiles) => {
     processFile(acceptedFiles)
@@ -46,126 +146,252 @@ const ProductGeneral = () => {
     setFiles(arrFiles)
   }
 
+  const isGeneratedVariantsValid = useCallback(() => {
+    if (!generatedVariants) {
+      /**
+       * if generated variant is undefined, it will send empty array when create
+       */
+      return true
+    }
+
+    let isValid = true
+    generatedVariants?.forEach((combination) => {
+      if (!combination?.sku) {
+        isValid = false
+      }
+      if (!combination?.barcode) {
+        isValid = false
+      }
+      if (!combination?.result?.length) {
+        isValid = false
+      }
+    })
+
+    return isValid
+  }, [generatedVariants])
+
   return (
     <>
-      <div className='card card-flush'>
-        <div className='card-header'>
-          <div className='card-title'>
-            <h2>General</h2>
-          </div>
-        </div>
-        <div className='card-body pt-0'>
-          <div className='row'>
-            <div className='mb-10 col-12 col-lg-6'>
-              <InputGroup label='Product Name' placeholder='Product name' />
-            </div>
-            <div className='mb-10 col-12 col-lg-6'>
-              <InputGroup label='Product Code' placeholder='Product code' />
-            </div>
-          </div>
-          <div className='row'>
-            <div className='col-12 mb-10'>
-              <label className='required form-label'>Product Category</label>
-              <DropdownSelect
-                options={[
-                  {label: 'Category A', value: 0},
-                  {label: 'Category B', value: 1},
-                ]}
-                placeholder='Select Category'
-              />
-            </div>
-          </div>
-          <div className='row'>
-            <div className='col-6 mb-10'>
-              <label className='required form-label'>Brand</label>
-              <DropdownSelect
-                options={brands}
-                isCreatable
-                onCreateOption={(inputValue) => {
-                  setBrands((prevs) => [...prevs, {label: inputValue, value: inputValue}])
-                }}
-                placeholder='Select/create brand'
-              />
-            </div>
-            <div className='col-6 mb-10'>
-              <label className='required form-label'>Tags</label>
-              <DropdownSelect
-                options={brands}
-                isCreatable
-                isMulti
-                onCreateOption={(inputValue) => {
-                  setBrands((prevs) => [...prevs, {label: inputValue, value: inputValue}])
-                }}
-                placeholder='Select/create brand'
-              />
-            </div>
-          </div>
-          <div className='row'>
-            <div className='col-12'>
-              <label className='required form-label'>Description</label>
-              <ReactQuill theme='snow' value={value} onChange={setValue} />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className='card card-flush py-4 mt-5'>
-        <div className='card-header'>
-          <div className='card-title'>
-            <h2>Media</h2>
-          </div>
-        </div>
-        <div className='card-body pt-0'>
-          <div className='fv-row mb-2 position-relative'>
-            <input
-              {...getInputProps()}
-              className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-              style={{display: 'block'}}
-            />
-            <div className='dropzone' id='kt_ecommerce_add_product_media'>
-              {files?.length === 0 && (
-                <div className='dz-message needsclick'>
-                  <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                    <span className='path1' />
-                    <span className='path2' />
-                  </i>
-                  <div className='ms-4'>
-                    <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                      Drop files here or click to upload.
-                    </h3>
-                    <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
-                  </div>
+      <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
+        {!id && (
+          <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
+            <div className='card card-flush pb-4 pt-0'>
+              <div className='card-header'>
+                <div className='card-title'>
+                  <h2>Thumbnail</h2>
                 </div>
-              )}
-              {files?.length > 0 && (
-                <div className='row'>
-                  {files?.map((file, index) => (
-                    <div className='col-2' key={`file-${index}`}>
-                      <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
-                        <div className='ratio ratio-1x1 w-100'>
-                          <img src={file} className='rounded object-fit-cover' />
-                        </div>
-                        <button
-                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                          data-kt-image-input-action='change'
-                          data-bs-toggle='tooltip'
-                          title='Change avatar'
-                          onClick={() => {
-                            const copyFiles = [...files]
-                            setFiles(copyFiles.filter((_, i) => i !== index))
-                          }}
-                        >
-                          <KTIcon iconName='abstract-11' />
-                        </button>
+              </div>
+              <div className='card-body text-center pt-0'>
+                <style
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
+                  }}
+                />
+                <div
+                  className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
+                  data-kt-image-input='true'
+                >
+                  <div className='image-input-wrapper w-150px h-150px' />
+                  <label
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='change'
+                    data-bs-toggle='tooltip'
+                    title='Change avatar'
+                  >
+                    <i className='ki-duotone ki-pencil fs-7'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+                    <input type='hidden' name='avatar_remove' />
+                  </label>
+                  <span
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='cancel'
+                    data-bs-toggle='tooltip'
+                    title='Cancel avatar'
+                  >
+                    <i className='ki-duotone ki-cross fs-2'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                  </span>
+                  <span
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='remove'
+                    data-bs-toggle='tooltip'
+                    title='Remove avatar'
+                  >
+                    <i className='ki-duotone ki-cross fs-2'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                  </span>
+                </div>
+                <div className='text-muted fs-7'>
+                  Set the category thumbnail image. Only *.png, *.jpg and *.jpeg image files are
+                  accepted
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+        <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
+          <div className='card card-flush'>
+            <div className='card-header'>
+              <div className='card-title'>
+                <h2>General</h2>
+              </div>
+            </div>
+            <div className='card-body pt-0'>
+              <div className='row'>
+                <div className='mb-10 col-12 col-lg-6'>
+                  <InputGroup
+                    label='Product Name'
+                    placeholder='Product name'
+                    onChange={handleChange('name')}
+                    onBlur={handleBlur('name')}
+                    value={values.name}
+                    isValid={!Boolean(errors.name)}
+                    errorMessage={touched?.name ? errors.name : ''}
+                  />
+                </div>
+                <div className='mb-10 col-12 col-lg-6'>
+                  <InputGroup
+                    label='Product Code'
+                    placeholder='Product code'
+                    onChange={handleChange('code_product')}
+                    onBlur={handleBlur('code_product')}
+                    value={values.code_product}
+                    isValid={!Boolean(errors.code_product)}
+                    errorMessage={touched?.code_product ? errors.code_product : ''}
+                  />
+                </div>
+              </div>
+              <div className='row'>
+                <ProductCategory
+                  currentValue={values.category}
+                  onValueChange={(newValue) => {
+                    console.log(newValue)
+                    setFieldValue('category', newValue)
+                  }}
+                  onBlur={handleBlur('category')}
+                  errorMessage={touched?.category ? errors?.category?.toString() : ''}
+                  isValid={!Boolean(errors.category)}
+                />
+                <div className='col-6 mb-10'>
+                  <label className='required form-label'>Tags</label>
+                  <DropdownSelect
+                    options={tags}
+                    isCreatable
+                    isMulti
+                    onCreateOption={(inputValue) => {
+                      setTags((prevs) => [...prevs, {label: inputValue, value: inputValue}])
+                      setFieldValue('tags', [
+                        ...values.tags,
+                        {label: inputValue, value: inputValue},
+                      ])
+                    }}
+                    onChange={(newValue) => setFieldValue('tags', newValue)}
+                    onBlur={handleBlur('tags')}
+                    value={values.tags}
+                    placeholder='Select/create tags'
+                  />
+                  {touched.tags && errors?.tags && (
+                    <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
+                  )}
+                </div>
+              </div>
+              <div className='row'>
+                <div className='col-12'>
+                  <label className='required form-label'>Description</label>
+                  <ReactQuill
+                    theme='snow'
+                    value={values.description}
+                    onChange={handleChange('description')}
+                    // onBlur={handleBlur('description')}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className='card card-flush py-4 mt-5'>
+            <div className='card-header'>
+              <div className='card-title'>
+                <h2>Media</h2>
+              </div>
+            </div>
+            <div className='card-body pt-0'>
+              <div className='fv-row mb-2 position-relative'>
+                <input
+                  {...getInputProps()}
+                  className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                  style={{display: 'block'}}
+                />
+                <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                  {files?.length === 0 && (
+                    <div className='dz-message needsclick'>
+                      <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                        <span className='path1' />
+                        <span className='path2' />
+                      </i>
+                      <div className='ms-4'>
+                        <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                          Drop files here or click to upload.
+                        </h3>
+                        <span className='fs-7 fw-semibold text-gray-400'>
+                          Upload up to 10 files
+                        </span>
                       </div>
                     </div>
-                  ))}
+                  )}
+                  {files?.length > 0 && (
+                    <div className='row'>
+                      {files?.map((file, index) => (
+                        <div className='col-2' key={`file-${index}`}>
+                          <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                            <div className='ratio ratio-1x1 w-100'>
+                              <img src={file} className='rounded object-fit-cover' />
+                            </div>
+                            <button
+                              className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                              data-kt-image-input-action='change'
+                              data-bs-toggle='tooltip'
+                              title='Change avatar'
+                              onClick={() => {
+                                const copyFiles = [...files]
+                                setFiles(copyFiles.filter((_, i) => i !== index))
+                              }}
+                            >
+                              <KTIcon iconName='abstract-11' />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
+              <div className='text-muted fs-7'>Set the product media gallery.</div>
             </div>
           </div>
-          <div className='text-muted fs-7'>Set the product media gallery.</div>
+          <div className='d-flex justify-content-end mt-5'>
+            <Link to='/master-data/product/list'>
+              <a href='#' className='btn btn-light me-5'>
+                Cancel
+              </a>
+            </Link>
+            <button
+              className='btn btn-primary'
+              disabled={!isValid || !isGeneratedVariantsValid()}
+              type='submit'
+            >
+              Save Changes
+            </button>
+          </div>
         </div>
-      </div>
+      </form>
     </>
   )
 }
