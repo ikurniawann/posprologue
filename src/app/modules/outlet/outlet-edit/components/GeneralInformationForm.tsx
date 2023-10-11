@@ -1,0 +1,597 @@
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {initialFilterCity} from '@/app/core/commons/city/_models'
+import {getCity} from '@/app/core/commons/city/_requests'
+import {initialFilterProvince} from '@/app/core/commons/province/_models'
+import {getProvince} from '@/app/core/commons/province/_requests'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import * as Yup from 'yup'
+import {QUERIES, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {ModalProvider} from '../../../order/core/_ModalProvider'
+import {createOutlet, getOutletById, updateOutlet} from '../../core/_requests'
+
+const generalInformationScheme = Yup.object().shape({
+  name: Yup.string().required('Nama Outlet tidak boleh kosong'),
+  image_url: Yup.string().nullable().default(''),
+  sub_brand_name: Yup.string().nullable().default(''),
+  brand_name: Yup.string().nullable().default(''),
+  area: Yup.string().nullable().default(''),
+  region_id: Yup.string().nullable().default(''),
+  city_id: Yup.string().nullable().default(''),
+  address: Yup.string().nullable().default(''),
+  phone_number: Yup.string().nullable().default(''),
+  email: Yup.string().nullable().default(''),
+  url_website: Yup.string().nullable().default(''),
+  url_instagram: Yup.string().nullable().default(''),
+  url_tiktok: Yup.string().nullable().default(''),
+})
+
+const generalInformationInitialValue = {
+  name: '',
+  sub_brand_id: '',
+  brand_id: '',
+  area: '',
+  region_id: '',
+  city_id: '',
+  image_url: '',
+  address: '',
+  phone_number: '',
+  email: '',
+  url_website: '',
+  url_instagram: '',
+  url_tiktok: '',
+}
+
+const optionsArea = [
+  {value: 'WIB', label: 'WIB'},
+  {value: 'WITA', label: 'WITA'},
+  {value: 'WIT', label: 'WIT'},
+]
+
+const GeneralInformationFormPage = () => {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const {id} = useParams() // Access the user ID from the URL
+  const enabledQuery: boolean = isNotEmpty(id)
+
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [selectedBrandName, setSelectedBrandName] = useState<any>([])
+  const [selectedSubBrandName, setSelectedSubBrandName] = useState<any>([])
+  const [selectedArea, setSelectedArea] = useState<any>([])
+  const [selectedRegionName, setSelectedRegionName] = useState<any>([])
+  const [selectedCityName, setSelectedCityName] = useState<any>([])
+  const [cityRequest, setCityRequest] = useState({
+    set_provinsi_id: false,
+    provinsi_id: '',
+    set_city_id: false,
+    city_id: '',
+  })
+
+  const loadProvince = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterProvince
+      requestBody!.filter!.set_provinsi_id = inputValue !== ''
+      requestBody!.filter!.provinsi_id = inputValue
+      const data = await getProvince(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.provinsi_id,
+        label: item.name,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
+  const loadCity = async (inputValue: any) => {
+    console.log(selectedRegionName.value)
+    try {
+      const requestBody = initialFilterCity
+      requestBody!.filter! = cityRequest
+      const data = await getCity(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.city_id,
+        label: item.name,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
+  const loadBrand = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterMasterData
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Group'
+      const data = await getMasterDataDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.value,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
+  const loadSubBrand = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterMasterData
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Brand'
+      const data = await getMasterDataDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.value,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
+  const {data: response} = useQuery(
+    `${QUERIES.OUTLET_LIST}-outlet-${id}`,
+    () => {
+      return getOutletById(id)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+    }
+  )
+
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
+    validationSchema: generalInformationScheme,
+    initialValues: generalInformationInitialValue,
+    onSubmit: (values) => {
+      if (!id) {
+        createOutlet(values)
+          .then((data) => {
+            navigate('/master-data/outlet/list')
+          })
+          .catch((err) => console.error(err))
+        return
+      }
+      updateOutlet(id, values)
+        .then((data) => {
+          navigate('/master-data/outlet/list')
+        })
+        .catch((err) => console.error(err))
+    },
+  })
+
+  const onChangeSelected = (name: string) => (value) => {
+    if (name === 'brand_id') {
+      setSelectedBrandName(value)
+      setValues({
+        ...values,
+        brand_id: value.value || '',
+      })
+    } else if (name === 'sub_brand_id') {
+      setSelectedSubBrandName(value)
+      setValues({
+        ...values,
+        sub_brand_id: value.value || '',
+      })
+    } else if (name === 'area') {
+      setSelectedArea(value)
+      setValues({
+        ...values,
+        area: value.label || '',
+      })
+    } else if (name === 'region_id') {
+      setSelectedRegionName(value)
+      setCityRequest({
+        ...cityRequest,
+        set_provinsi_id: value.value !== 'undefined',
+        provinsi_id: value.value,
+      })
+      setSelectedCityName('')
+      setValues({
+        ...values,
+        region_id: value.value || '',
+      })
+    } else if (name === 'city_id') {
+      setSelectedCityName(value)
+      setValues({
+        ...values,
+        city_id: value.value || '',
+      })
+    }
+  }
+
+  useEffect(() => {
+    if (response) {
+      const data = response?.response?.data
+      setValues({
+        name: data?.name || '',
+        brand_id: data?.group_id || '',
+        sub_brand_id: data?.brand_id || '',
+        area: data?.region?.area || '',
+        region_id: data?.region?.region_id || '',
+        city_id: data?.region?.city_id || '',
+        image_url: data?.image_url || '',
+        address: data?.region?.address || '',
+        phone_number: data?.phone_number || '',
+        email: data?.email || '',
+        url_website: data?.url_website || '',
+        url_instagram: data?.url_instagram || '',
+        url_tiktok: data?.url_tiktok || '',
+      })
+      if (data?.group_id) {
+        setSelectedBrandName((prevs) => [
+          ...prevs,
+          {
+            label: data?.group_name,
+            value: data?.group_id,
+          },
+        ])
+      }
+      if (data?.brand_id) {
+        setSelectedSubBrandName((prevs) => [
+          ...prevs,
+          {
+            label: data?.brand_name,
+            value: data?.brand_id,
+          },
+        ])
+      }
+      if (data?.region?.area) {
+        setSelectedArea((prevs) => [
+          ...prevs,
+          {
+            label: data?.region?.area,
+            value: data?.region?.area,
+          },
+        ])
+      }
+      if (data?.region?.region_id) {
+        setSelectedRegionName((prevs) => [
+          ...prevs,
+          {
+            label: data?.region?.region_name,
+            value: data?.region?.region_id,
+          },
+        ])
+        setCityRequest({
+          ...cityRequest,
+          set_provinsi_id: data?.region?.region_id !== '',
+          provinsi_id: data?.region?.region_id,
+        })
+      }
+      if (data?.region?.city_id) {
+        setSelectedCityName((prevs) => [
+          ...prevs,
+          {
+            label: data?.region?.city_name,
+            value: data?.region?.city_id,
+          },
+        ])
+      }
+    }
+  }, [response])
+
+  useEffect(() => {
+    if (location?.pathname?.includes('/detail')) {
+      setIsReadOnly(true)
+    }
+  }, [location])
+
+  useEffect(() => {
+    console.log(id)
+  }, [])
+
+  return (
+    <>
+      <ModalProvider>
+        <form className='form' onSubmit={handleSubmit}>
+          <div className='card-body border-top p-9'>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                <span className=''>Profile Picture</span>
+              </label>
+              <div className='col-lg-8'>
+                <div
+                  className='image-input image-input-outline'
+                  data-kt-image-input='true'
+                  style={{
+                    backgroundImage:
+                      'url("/metronic8/demo1/assets/media/svg/files/blank-image.svg")',
+                  }}
+                >
+                  {/*begin::Preview existing avatar*/}
+                  <img
+                    src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
+                    alt={'No Photo'}
+                    className='image-input-wrapper w-125px h-125px'
+                  />
+                  {/*end::Preview existing avatar*/}
+                  {/*begin::Label*/}
+                  {!isReadOnly ? (
+                    <label
+                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                      data-kt-image-input-action='change'
+                      data-bs-toggle='tooltip'
+                      aria-label='Change avatar'
+                      data-bs-original-title='Change avatar'
+                      data-kt-initialized={1}
+                    >
+                      <i className='ki-duotone ki-pencil fs-7'>
+                        <span className='path1' />
+                        <span className='path2' />
+                      </i>
+                      {/*begin::Inputs*/}
+                      <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+                      <input type='hidden' name='avatar_remove' />
+                      {/*end::Inputs*/}
+                    </label>
+                  ) : (
+                    <></>
+                  )}
+                  {/*end::Label*/}
+                  {/*begin::Cancel*/}
+                  <span
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='cancel'
+                    data-bs-toggle='tooltip'
+                    aria-label='Cancel avatar'
+                    data-bs-original-title='Cancel avatar'
+                    data-kt-initialized={1}
+                  >
+                    <i className='ki-duotone ki-cross fs-2'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>{' '}
+                  </span>
+                  {/*end::Cancel*/}
+                  {/*begin::Remove*/}
+                  {!isReadOnly ? (
+                    <span
+                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                      data-kt-image-input-action='remove'
+                      data-bs-toggle='tooltip'
+                      aria-label='Remove avatar'
+                      data-bs-original-title='Remove avatar'
+                      data-kt-initialized={1}
+                    >
+                      <i className='ki-duotone ki-cross fs-2'>
+                        <span className='path1' />
+                        <span className='path2' />
+                      </i>{' '}
+                    </span>
+                  ) : (
+                    <></>
+                  )}
+                  {/*end::Remove*/}
+                </div>
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                Brand/Sub Brand
+              </label>
+              <div className='col-lg-8'>
+                <div className='row'>
+                  <div className='col-lg-6 fv-row'>
+                    <DropdownAsyncSelect
+                      loadOptions={loadBrand}
+                      value={selectedBrandName}
+                      onChange={onChangeSelected('brand_id')}
+                      placeholder='Select Brand'
+                      isDisabled={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-lg-6 fv-row'>
+                    <DropdownAsyncSelect
+                      loadOptions={loadSubBrand}
+                      value={selectedSubBrandName}
+                      onChange={onChangeSelected('sub_brand_id')}
+                      placeholder='Select Sub Brand'
+                      isDisabled={isReadOnly}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Area</label>
+              <div className='col-lg-8 fv-row'>
+                <DropdownSelect
+                  options={optionsArea}
+                  isCreatable
+                  value={selectedArea}
+                  onChange={onChangeSelected('area')}
+                  placeholder='Select Area'
+                  isDisabled={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Region</label>
+              <div className='col-lg-8 fv-row'>
+                <DropdownAsyncSelect
+                  loadOptions={loadProvince}
+                  value={selectedRegionName}
+                  onChange={onChangeSelected('region_id')}
+                  placeholder='Select Region'
+                  isDisabled={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>City</label>
+              <div className='col-lg-8 fv-row'>
+                <DropdownAsyncSelect
+                  key={JSON.stringify(selectedRegionName)}
+                  loadOptions={loadCity}
+                  value={selectedCityName}
+                  onChange={onChangeSelected('city_id')}
+                  placeholder='Select City'
+                  isDisabled={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                <span>Outlet Name</span>
+              </label>
+              <div className='col-lg-8 fv-row'>
+                <InputGroup
+                  placeholder='Outlet Name'
+                  isValid={!Boolean(errors?.name)}
+                  errorMessage={errors?.name}
+                  value={values.name}
+                  onChange={handleChange('name')}
+                  onBlur={handleBlur('name')}
+                  readOnly={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6'>Address</label>
+              <div className='col-lg-8 fv-row'>
+                <InputGroup
+                  placeholder='Address'
+                  isValid={!Boolean(errors?.address)}
+                  errorMessage={errors?.address}
+                  value={values.address}
+                  onChange={handleChange('address')}
+                  onBlur={handleBlur('address')}
+                  readOnly={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6'>Phone Number</label>
+              <div className='col-lg-8 fv-row'>
+                <InputGroup
+                  placeholder='Phone Number'
+                  isValid={!Boolean(errors?.phone_number)}
+                  errorMessage={errors?.phone_number}
+                  value={values.phone_number}
+                  onChange={handleChange('phone_number')}
+                  onBlur={handleBlur('phone_number')}
+                  readOnly={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                <span>Email</span>
+              </label>
+              <div className='col-lg-8 fv-row'>
+                <InputGroup
+                  placeholder='Email'
+                  isValid={!Boolean(errors?.email)}
+                  errorMessage={errors?.email}
+                  value={values.email}
+                  onChange={handleChange('email')}
+                  onBlur={handleBlur('email')}
+                  readOnly={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                <span>Url Website</span>
+              </label>
+              <div className='col-lg-8 fv-row'>
+                <InputGroup
+                  placeholder='Url Website'
+                  isValid={!Boolean(errors?.url_website)}
+                  errorMessage={errors?.url_website}
+                  value={values.url_website}
+                  onChange={handleChange('url_website')}
+                  onBlur={handleBlur('url_website')}
+                  readOnly={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                <span>Url Instagram</span>
+              </label>
+              <div className='col-lg-8 fv-row'>
+                <InputGroup
+                  placeholder='Url Instagram'
+                  isValid={!Boolean(errors?.url_instagram)}
+                  errorMessage={errors?.url_instagram}
+                  value={values.url_instagram}
+                  onChange={handleChange('url_instagram')}
+                  onBlur={handleBlur('url_instagram')}
+                  readOnly={isReadOnly}
+                />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                <span>Url Tiktok</span>
+              </label>
+              <div className='col-lg-8 fv-row'>
+                <InputGroup
+                  placeholder='Url Tiktok'
+                  isValid={!Boolean(errors?.url_tiktok)}
+                  errorMessage={errors?.url_tiktok}
+                  value={values.url_tiktok}
+                  onChange={handleChange('url_tiktok')}
+                  onBlur={handleBlur('url_tiktok')}
+                  readOnly={isReadOnly}
+                />
+              </div>
+            </div>
+          </div>
+          {isReadOnly ? (
+            <div className='card-footer d-flex justify-content-end py-6 px-9'>
+              <Link to='/master-data/outlet/list'>
+                <a href='#' className='btn btn-light'>
+                  {isReadOnly ? 'Back' : 'Cancel'}
+                </a>
+              </Link>
+            </div>
+          ) : (
+            <div className='card-footer d-flex justify-content-end py-6 px-9'>
+              <Link to='/master-data/outlet/list'>
+                <a href='#' className='btn btn-light me-5'>
+                  {isReadOnly ? 'Back' : 'Cancel'}
+                </a>
+              </Link>
+              <button type='submit' className='btn btn-primary'>
+                Save
+              </button>
+            </div>
+          )}
+        </form>
+      </ModalProvider>
+    </>
+  )
+}
+
+export {GeneralInformationFormPage}

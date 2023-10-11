@@ -1,11 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
+import { KTIcon, QUERIES } from '@/_metronic/helpers'
 import { useSwal } from '@/app/core/SwalProvider'
 import { FC, useEffect } from 'react'
-import { useQueryClient } from 'react-query'
+import { useMutation, useQueryClient } from 'react-query'
 import { Link } from 'react-router-dom'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { deleteOutlet } from '../../../core/_requests'
 
 type Props = {
   id: string
@@ -22,13 +23,13 @@ const OutletActionsCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  // const deleteItem = useMutation(() => deleteProductCategory(id), {
-  //   // 💡 response of the mutation is passed to onSuccess
-  //   onSuccess: () => {
-  //     // ✅ update detail view directly
-  //     queryClient.invalidateQueries([`${QUERIES.PRODUCT_CATEGORY_LIST}-${JSON.stringify(request)}`])
-  //   },
-  // })
+  const deleteItem = useMutation(() => deleteOutlet(id), {
+    // 💡 response of the mutation is passed to onSuccess
+    onSuccess: () => {
+      // ✅ update detail view directly
+      queryClient.invalidateQueries([`${QUERIES.OUTLET_LIST}-${JSON.stringify(request)}`])
+    },
+  })
 
   return (
     <>
@@ -62,7 +63,7 @@ const OutletActionsCell: FC<Props> = ({id}) => {
               })
               .then(async (value) => {
                 if (value.isConfirmed) {
-                  // await deleteItem.mutateAsync()
+                  await deleteItem.mutateAsync()
                   swal.fire({
                     title: 'Data berhasil dihapus',
                     icon: 'success',

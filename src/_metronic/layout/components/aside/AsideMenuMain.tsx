@@ -14,10 +14,10 @@ export function AsideMenuMain() {
         title={intl.formatMessage({id: 'MENU.DASHBOARD'})}
       />
       {/* <AsideMenuItem to='/sales-forecast' icon='element-11' title='Sales vs Forecast' /> */}
-      <AsideMenuItemWithSub to='/human-resource/employee' icon='people' title='Human Resources'>
-        <AsideMenuItem to='/human-resource/employee' icon='profile-user' title='Employee' />
+      <AsideMenuItemWithSub to='/human-resources/employee' icon='people' title='Human Resources'>
+        <AsideMenuItem to='/human-resources/employee/list' icon='profile-user' title='Employee' />
         <AsideMenuItem
-          to='/human-resource/contract-employee'
+          to='/human-resources/contract-employee/list'
           icon='book-open'
           title='Contract Employee'
         />
@@ -63,16 +63,13 @@ export function AsideMenuMain() {
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Master Data</span>
         </div>
       </div>
-      <AsideMenuItemWithSub
-        to='/master-data/product/list'
-        icon='package'
-        title='Product'
-      >
+      <AsideMenuItemWithSub to='/master-data/product/list' icon='package' title='Product'>
         <AsideMenuItem to='/master-data/product/list' icon='tag' title='Product' />
+        <AsideMenuItem to='/master-data/product/category/list' icon='category' title='Category' />
         <AsideMenuItem
-          to='/master-data/product/category/list'
+          to='/master-data/product/collection/list'
           icon='category'
-          title='Category'
+          title='Collection'
         />
       </AsideMenuItemWithSub>
       <AsideMenuItem to='/master-data/outlet/list' icon='shop' title='Outlet' />

@@ -116,62 +116,80 @@ export type OutletConfiguration = {
   tax_order_number?: number
 }
 
+export type OutletRequest = {
+  outlet_code?: string
+  name?: string
+  area?: string
+  region_id?: string
+  city_id?: string
+  address?: string
+  phone_number?: string
+  email?: string
+  url_website?: string
+  url_instagram?: string
+  url_tiktok?: string
+  description?: string
+  image_url?: string
+}
+
+export type CreateOutletRequest = {
+  group_id?: string
+  brand_id?: string
+  outlet_code?: string
+  name?: string
+  area?: string
+  region_id?: string
+  city_id?: string
+  address?: string
+  phone_number?: string
+  email?: string
+  url_website?: string
+  url_instagram?: string
+  url_tiktok?: string
+  description?: string
+  image_url?: string
+}
+
+export type FilterOutletOrganization = {
+  set_organization_name?: boolean
+  organization_name?: string
+  set_bank_name?: boolean
+  bank_name?: string
+  set_bank_account?: boolean
+  bank_account?: string
+}
+
+export const initialFilterOutletOrganization: BaseRequest<FilterOutletOrganization> = {
+  filter: {
+    set_organization_name: false,
+    organization_name: '',
+    set_bank_name: false,
+    bank_name: '',
+    set_bank_account: false,
+    bank_account: '',
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'ASC',
+}
+
+export type OrganizationRequest = {
+  organization_name?: string
+  bank_name?: string
+  bank_account?: string
+}
+
+export type Organization = {
+  guid?: string
+  bank_name?: string
+  created_at?: Date
+  created_by?: string
+  updated_at?: Date
+  updated_by?: string
+  bank_account?: string
+  organization_name?: string
+}
+
 export type OutletResponse = BaseResponse<Array<Outlet>>
-
-// export interface IOutlet {
-//   id?: number
-//   brand?: string
-//   sub_brand?: string
-//   area?: string
-//   region?: string
-//   city?: string
-//   outlet_name?: string
-// }
-
-// export const IOutletDummyState: IOutlet[] = [
-//   {
-//     id: 1,
-//     brand: 'Brand 1',
-//     sub_brand: 'Sub Brand 1',
-//     area: 'Area 1',
-//     region: 'Region 1',
-//     city: 'Bandung',
-//     outlet_name: 'Hotel Bandung 1',
-//   },
-//   {
-//     id: 2,
-//     brand: 'Brand 2',
-//     sub_brand: 'Sub Brand 2',
-//     area: 'Area 2',
-//     region: 'Region 2',
-//     city: 'Jakarta',
-//     outlet_name: 'Hotel Jakarta',
-//   },
-//   {
-//     id: 3,
-//     brand: 'Brand 1',
-//     sub_brand: 'Sub Brand 1',
-//     area: 'Area 1',
-//     region: 'Region 1',
-//     city: 'Bandung',
-//     outlet_name: 'Hotel Bandung 2',
-//   },
-//   {
-//     id: 4,
-//     brand: 'Brand 3',
-//     sub_brand: 'Sub Brand 3',
-//     area: 'Area 3',
-//     region: 'Region 3',
-//     city: 'Bogor',
-//     outlet_name: 'Hotel Bogor 1',
-//   },
-//   {
-//     id: 5,
-//     brand: 'Brand 3',
-//     sub_brand: 'Sub Brand 3',
-//     area: 'Area 3',
-//     region: 'Region 3',
-//     city: 'Bogor',
-//     outlet_name: 'Hotel Bogor 2',
-//   },
-// ]
+export type OrganizationResponse = BaseResponse<Array<Organization>>

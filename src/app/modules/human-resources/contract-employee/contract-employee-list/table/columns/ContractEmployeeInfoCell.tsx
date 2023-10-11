@@ -1,31 +1,30 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import clsx from 'clsx'
 import {FC} from 'react'
-import {IContractEmployee} from '../../core/_models'
-import { toAbsoluteUrl } from '../../../../../../../_metronic/helpers'
+import { ContractEmployee } from '../../../core/_models'
 
 type Props = {
-  user: IContractEmployee
+  contractEmployee: ContractEmployee
 }
 
-const ContractEmployeeInfoCell: FC<Props> = ({user}) => (
+const ContractEmployeeInfoCell: FC<Props> = ({contractEmployee}) => (
   <div className='d-flex align-items-center'>
     {/* begin:: Avatar */}
     <div className='symbol symbol-circle symbol-50px overflow-hidden me-3'>
       <a href='/apps/partner-organization/partners/partner-edit'>
-        {user.avatar ? (
+        {contractEmployee?.employee_data?.url_profile_picture ? (
           <div className='symbol-label'>
-            <img src={toAbsoluteUrl(`/media/${user.avatar}`)} alt={user.name} className='w-100' />
+            <img src={contractEmployee?.employee_data?.url_profile_picture} alt={contractEmployee?.employee_data?.fullname} className='w-100' />
           </div>
         ) : (
           <div
             className={clsx(
               'symbol-label fs-3',
-              `bg-light-${user.initials?.state}`,
-              `text-${user.initials?.state}`
+              // `bg-light-${contractEmployee.initials?.state}`,
+              // `text-${contractEmployee.initials?.state}`
             )}
           >
-            {user.initials?.label}
+            {contractEmployee?.employee_data?.fullname}
           </div>
         )}
       </a>
@@ -35,7 +34,7 @@ const ContractEmployeeInfoCell: FC<Props> = ({user}) => (
         href='/apps/partner-organization/partners/partner-edit'
         className='text-gray-800 text-hover-primary'
       >
-        {user.name}
+        {contractEmployee.employee_data?.fullname}
       </a>
     </div>
   </div>
