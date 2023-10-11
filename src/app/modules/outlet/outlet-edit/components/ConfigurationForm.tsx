@@ -3,11 +3,19 @@ import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {useFormik} from 'formik'
 import {ChangeEvent, useEffect, useMemo, useState} from 'react'
 import {useQuery} from 'react-query'
-import {Link, useLocation, useParams} from 'react-router-dom'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 import {KTIcon, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
 import {ModalProvider} from '../../../order/core/_ModalProvider'
-import {getOutletById} from '../../core/_requests'
+import {
+  initialCreateOutletConfiguration,
+  initialUpdateOutletConfiguration,
+} from '../../core/_models'
+import {
+  createOutletConfiguration,
+  getOutletById,
+  updateOutletConfiguration,
+} from '../../core/_requests'
 
 const optionsMailType = [
   {value: 'Daily Sales', label: 'Daily Sales'},
@@ -49,6 +57,7 @@ const initialFormDynamic: Array<FormDynamicProps> = [
 
 const ConfigurationFormPage = () => {
   const location = useLocation()
+  const navigate = useNavigate()
   const {id} = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
@@ -125,30 +134,55 @@ const ConfigurationFormPage = () => {
       values.service_amount = parseFloat(values.service_amount).toFixed(2)
     },
     onSubmit: (values) => {
-      console.log(values)
-      console.log(formDynamic)
+      if (!id) {
+        const createRequestBody = initialCreateOutletConfiguration
+
+        createRequestBody.outlet_guid = id
+        createRequestBody.tax_order_number = values.tax_order_number
+        createRequestBody.service_amount = values.service_amount
+        createRequestBody.tax_amount = values.tax_amount
+
+        formDynamic.forEach((element) => {
+          const req = {
+            type: element.pushmailType?.label || '',
+            email: element.email || '',
+            custom_field: element.customField || null,
+          }
+          if (req.type) createRequestBody?.email?.push(req)
+        })
+
+        console.log(createRequestBody)
+
+        createOutletConfiguration(createRequestBody)
+          .then((data) => {
+            navigate('/master-data/outlet/list')
+          })
+          .catch((err) => console.error(err))
+        return
+      }
+
+      const updateRequestBody = initialUpdateOutletConfiguration
+
+      updateRequestBody.tax_order_number = values.tax_order_number
+      updateRequestBody.service_amount = values.service_amount
+      updateRequestBody.tax_amount = values.tax_amount
+
       formDynamic.forEach((element) => {
         const req = {
-          pushmailType: element.pushmailType?.label || '',
+          type: element.pushmailType?.label || '',
           email: element.email || '',
           custom_field: element.customField || null,
         }
-        console.log(req)
+        updateRequestBody?.email?.push(req)
       })
 
-        // if (!id) {
-        //   createOutletConfiguration(values)
-        //     .then((data) => {
-        //       navigate('/master-data/outlet/list')
-        //     })
-        //     .catch((err) => console.error(err))
-        //   return
-        // }
-        // updateOutletConfiguration(id, values)
-        //   .then((data) => {
-        //     navigate('/master-data/outlet/list')
-        //   })
-        //   .catch((err) => console.error(err))
+      console.log(updateRequestBody)
+
+      updateOutletConfiguration(id, updateRequestBody)
+        .then((data) => {
+          navigate('/master-data/outlet/list')
+        })
+        .catch((err) => console.error(err))
     },
   })
 
@@ -214,6 +248,7 @@ const ConfigurationFormPage = () => {
               </label>
               <div className='col-lg-8 fv-row'>
                 <InputGroup
+                  type='number'
                   placeholder='Tax Order Number'
                   isValid={!Boolean(errors?.tax_order_number)}
                   errorMessage={errors?.tax_order_number}
