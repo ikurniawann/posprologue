@@ -15,6 +15,7 @@ import * as Yup from 'yup'
 import {QUERIES, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {ModalProvider} from '../../../order/core/_ModalProvider'
 import {createOutlet, getOutletById, updateOutlet} from '../../core/_requests'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong'),
@@ -478,7 +479,7 @@ const GeneralInformationFormPage = () => {
             <div className='row mb-6'>
               <label className='col-lg-4 col-form-label fw-bold fs-6'>Address</label>
               <div className='col-lg-8 fv-row'>
-                <InputGroup
+                <InputTextAreaGroup
                   placeholder='Address'
                   isValid={!Boolean(errors?.address)}
                   errorMessage={errors?.address}

@@ -193,7 +193,6 @@ const OrganizationFormPage = () => {
   }, [location])
 
   useEffect(() => {
-    console.log(id)
     loadOutletOrganization()
   }, [])
 

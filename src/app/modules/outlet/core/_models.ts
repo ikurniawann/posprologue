@@ -191,5 +191,15 @@ export type Organization = {
   organization_name?: string
 }
 
+export type ConfigurationRequest = {
+  outlet_guid?: string
+  email?: string
+  tax_amount?: string
+  buffer_time?: number
+  expired_time?: number
+  service_amount?: string
+  tax_order_number?: number
+}
+
 export type OutletResponse = BaseResponse<Array<Outlet>>
 export type OrganizationResponse = BaseResponse<Array<Organization>>
