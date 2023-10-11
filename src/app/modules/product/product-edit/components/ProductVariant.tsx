@@ -1,34 +1,138 @@
-import React, {useCallback, useMemo, useState} from 'react'
+import {useCallback, useEffect, useMemo, useState} from 'react'
 import {KTIcon} from '@/_metronic/helpers'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {getProductVariantType} from '../../core/_requests'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {Variant} from '../../core/_models'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {uniqBy, update} from 'lodash'
+import {useProductForm} from '../core/ProductFormProvider'
 
-const variants = [
-  {label: 'Color', value: 'color'},
-  {label: 'Size', value: 'size'},
-  {label: 'Duration', value: 'duration'},
-]
-
-type BaseOption = {
-  label: string
-  value: any
+interface VariantOptionType extends OptionType {
+  sku_code?: string
+  barcode?: string
 }
-type FormVariantProps = {
-  variantType: BaseOption | undefined
-  variants: Array<BaseOption | undefined>
+
+export type FormVariantProps = {
+  variantType: OptionType | undefined
+  variants: Array<VariantOptionType | undefined>
+  sku?: string
+  barcode?: string
 }
 
 const initialFormVariant: Array<FormVariantProps> = [
   {
     variantType: undefined,
     variants: [],
+    sku: '',
+    barcode: '',
   },
 ]
 
 const ProductVariant = () => {
-  const [formVariant, setFormVariant] = useState(initialFormVariant)
-  const [generated, setGenerated] = useState<boolean>(false)
-  const [generatedCombination, setGeneratedCombination] = useState([])
+  const [variantTypes, setVariantTypes] = useState<Array<OptionType>>([])
+  // const [formVariant, setFormVariant] = useState(initialFormVariant)
+  // const [generated, setGenerated] = useState<boolean>(false)
+  // const [generatedCombination, setGeneratedCombination] = useState<any[]>([])
+
+  const {data} = useDetailResponse()
+  const {
+    generatedVariants,
+    isVariantGenerated,
+    formVariant,
+    updateGeneratedVariants,
+    setIsVariantGenerated,
+    setFormVariant,
+  } = useProductForm()
+  console.log({formVariant, data})
+
+  const populateVariantTypes = (variants: Variant[]) => {
+    const types: Array<OptionType> = []
+    if (variants?.length) {
+      variants?.forEach((variant) => {
+        const oneVariant = variantTypes?.find((x) => x.value === variant.type)
+        if (oneVariant && !types.includes(oneVariant)) {
+          types.push(oneVariant)
+        }
+      })
+    }
+
+    if (types.length) {
+      const tmpFormVariant: FormVariantProps[] = []
+      types.forEach((x) => {
+        const rawProductVariants = variants
+          ?.filter((v) => v.type === x.value)
+          .map(
+            (x) =>
+              ({
+                label: x.variant,
+                value: x.variant,
+                sku_code: x.sku,
+                barcode: x.barcode,
+              } as VariantOptionType)
+          )
+
+        let sku = '',
+          barcode = ''
+
+        const productVariants = uniqBy(rawProductVariants, (x) => x.value)
+
+        const obj: FormVariantProps = {
+          variantType: x,
+          variants: productVariants,
+          sku,
+          barcode,
+        }
+        tmpFormVariant.push(obj)
+      })
+
+      setFormVariant(tmpFormVariant)
+      onGenerateCombinations(tmpFormVariant)
+    }
+  }
+
+  // useEffect(() => {
+  //   if (formVariant && formVariant?.length) {
+  //     let canGenerate = true
+  //     formVariant?.forEach((x) => {
+  //       if (!x?.variantType || !x?.variants?.length) {
+  //         canGenerate = false
+  //       }
+  //     })
+
+  //     if (canGenerate) {
+  //       onGenerateCombinations()
+  //     }
+  //   }
+  // }, [formVariant])
+
+  useEffect(() => {
+    if (data && variantTypes?.length) {
+      populateVariantTypes(data?.variant || [])
+    }
+  }, [data, variantTypes])
+
+  const getVariantType = () => {
+    getProductVariantType()
+      .then((data) => {
+        const datas = data?.response?.data?.map(
+          (x) =>
+            ({
+              label: x.product_variant_type,
+              value: x.product_variant_type?.toLowerCase(),
+            } as OptionType)
+        )
+        setVariantTypes(datas || [])
+      })
+      .catch((err) => {
+        console.error(err)
+      })
+  }
+
+  useEffect(() => {
+    getVariantType()
+  }, [])
 
   const addAnotherVariant = () => {
     setFormVariant((prevValue) => [
@@ -57,7 +161,7 @@ const ProductVariant = () => {
     setFormVariant(copyVariant)
   }
 
-  const onGenerateCombinations = () => {
+  const onGenerateCombinations = (variants = formVariant) => {
     const generateVariantCombinations = (
       data: any,
       index: number,
@@ -76,23 +180,51 @@ const ProductVariant = () => {
         currentCombination.pop()
       }
     }
-    const copyFormVariant = [...formVariant]
+    const copyFormVariant = [...variants]
     const combinationResult = []
     generateVariantCombinations(copyFormVariant, 0, [], combinationResult)
-    setGeneratedCombination(combinationResult)
 
-    setGenerated(true)
+    const generateSkuWithResult: any = []
+    /**
+     * If there is a new variant, the new combination will not have
+     * a SKU, so we need to check using __isNew__
+     */
+    combinationResult?.forEach((arrResult: any[]) => {
+      let isNew = false
+      arrResult?.forEach((v) => {
+        if (v.__isNew__) {
+          isNew = true
+        }
+      })
+
+      const obj = {
+        result: arrResult,
+        sku: '',
+        barcode: '',
+      }
+      if (!isNew) {
+        obj.sku = arrResult[0].sku_code
+        obj.barcode = arrResult[0].barcode
+      }
+      generateSkuWithResult.push(obj)
+    })
+    updateGeneratedVariants(generateSkuWithResult)
+
+    setIsVariantGenerated(true)
   }
 
   const getOptions = () => {
     const currentVariantTypes = formVariant
       .filter((x) => Boolean(x.variantType))
       .map((x) => x.variantType?.value)
-    return variants?.filter((variant) => !currentVariantTypes?.includes(variant?.value))
+    return variantTypes?.filter((variant) => !currentVariantTypes?.includes(variant?.value))
   }
 
   const canDeleteVariant = useMemo(() => formVariant?.length > 1, [formVariant])
-  const canAddAnotherVariant = useMemo(() => formVariant?.length < variants?.length, [formVariant])
+  const canAddAnotherVariant = useMemo(
+    () => formVariant?.length < variantTypes?.length,
+    [formVariant]
+  )
   const canGenerate = useCallback(() => {
     let isCanGenerate = true
 
@@ -116,6 +248,22 @@ const ProductVariant = () => {
 
     return isCanGenerate
   }, [formVariant])
+
+  // useEffect(() => {
+  //   updateGeneratedVariants(generatedCombination)
+  // }, [generatedCombination])
+
+  const onChangeSku = (index: number) => (e) => {
+    const tmpGeneratedVariants = [...generatedVariants]
+    tmpGeneratedVariants[index].sku = e.target.value
+    updateGeneratedVariants(tmpGeneratedVariants)
+  }
+
+  const onChangeBarcode = (index: number) => (e) => {
+    const tmpGeneratedVariants = [...generatedVariants]
+    tmpGeneratedVariants[index].barcode = e.target.value
+    updateGeneratedVariants(tmpGeneratedVariants)
+  }
 
   return (
     <div className='d-flex flex-column gap-5'>
@@ -179,16 +327,25 @@ const ProductVariant = () => {
           </div>
           <div className='d-flex justify-content-end'>
             <button
+              className='btn btn-light btn-sm me-3'
+              onClick={() => {
+                updateGeneratedVariants([])
+                setIsVariantGenerated(false)
+              }}
+            >
+              Discard
+            </button>
+            <button
               className='btn btn-primary btn-sm'
               disabled={!canGenerate()}
-              onClick={onGenerateCombinations}
+              onClick={() => onGenerateCombinations()}
             >
               Generate
             </button>
           </div>
         </div>
       </div>
-      {generated && (
+      {isVariantGenerated && (
         <div className='card card-flush'>
           <div className='card-header'>
             <div className='card-title'>
@@ -201,26 +358,35 @@ const ProductVariant = () => {
                 <thead>
                   <tr className='text-start fw-bolder fs-7 text-uppercase gs-0'>
                     <th>No</th>
-                    <th>Combination</th>
+                    {formVariant
+                      ?.filter((x) => x?.variantType && x.variants?.length)
+                      .map((fv) => (
+                        <td key={fv.variantType?.value}>{fv.variantType?.label}</td>
+                      ))}
                     <th>SKU</th>
-                    <th>Price</th>
-                    <th>Action</th>
+                    <th>Barcode</th>
                   </tr>
                 </thead>
                 <tbody className='text-gray-600 fw-bold'>
-                  {generatedCombination?.map((x: any[], genIndex: number) => {
+                  {generatedVariants?.map((x: any, genIndex: number) => {
                     return (
                       <>
                         <tr key={`variant-${genIndex}`}>
                           <td>{genIndex + 1}</td>
 
-                          <td>{x?.map((v) => v?.label).join(', ')}</td>
+                          {/* <td>{x?.map((v) => v?.label).join(', ')}</td> */}
+                          {x?.result?.map((v) => (
+                            <td>{v?.label}</td>
+                          ))}
 
                           <td>
-                            <InputGroup />
+                            <InputGroup value={x?.sku || ''} onChange={onChangeSku(genIndex)} />
                           </td>
                           <td>
-                            <InputGroup />
+                            <InputGroup
+                              value={x?.barcode || ''}
+                              onChange={onChangeBarcode(genIndex)}
+                            />
                           </td>
                         </tr>
                       </>

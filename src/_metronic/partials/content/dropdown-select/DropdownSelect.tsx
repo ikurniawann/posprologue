@@ -1,11 +1,11 @@
 import clsx from 'clsx'
-import {FC, ReactNode} from 'react'
+import {FC, FocusEventHandler, ReactNode} from 'react'
 import Select, {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
 import Creatable from 'react-select/creatable'
 
 type Props = {
   options?: OptionsOrGroups<unknown, GroupBase<unknown>> | undefined
-  onChange?: (newValue: unknown, actionMeta: ActionMeta<unknown>) => void
+  onChange?: any
   placeholder?: ReactNode
   isMulti?: any
   isCreatable?: boolean
@@ -14,6 +14,7 @@ type Props = {
   isOptionDisabled?: (option: any, selectValue: Options<any>) => boolean
   isClearable?: boolean
   isDisabled?: boolean
+  onBlur?: FocusEventHandler<HTMLInputElement>
 }
 
 const DropdownSelect: FC<Props> = ({
@@ -27,6 +28,7 @@ const DropdownSelect: FC<Props> = ({
   isOptionDisabled,
   isClearable,
   isDisabled,
+  onBlur,
 }) => {
   if (isCreatable) {
     return (
@@ -46,6 +48,7 @@ const DropdownSelect: FC<Props> = ({
             />
           ),
         }}
+        onBlur={onBlur}
         isMulti={isMulti}
         options={options}
         onChange={onChange}
@@ -76,6 +79,7 @@ const DropdownSelect: FC<Props> = ({
       isMulti={isMulti}
       options={options}
       onChange={onChange}
+      onBlur={onBlur}
       placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
       value={value}
       isClearable={isClearable}

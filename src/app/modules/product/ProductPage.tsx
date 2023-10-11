@@ -5,6 +5,21 @@ import {ProductListWrapper} from './product-list/ProductList'
 
 const productsBreadcrumbs: Array<PageLink> = []
 
+const addProductsBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'Product',
+    path: '/master-data/product/list',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
+
 const ProductPage = () => {
   return (
     <Routes>
@@ -18,7 +33,15 @@ const ProductPage = () => {
             </>
           }
         />
-        <Route path='add' element={<></>} />
+        <Route
+          path='add'
+          element={
+            <>
+              <PageTitle breadcrumbs={addProductsBreadcrumbs}>Add Product</PageTitle>
+              <ProductEditWrapper />
+            </>
+          }
+        />
         <Route
           path='edit/:id'
           element={

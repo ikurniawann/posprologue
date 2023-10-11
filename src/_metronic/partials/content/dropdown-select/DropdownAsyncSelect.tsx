@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import {FC, ReactNode} from 'react'
-import Select, {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
+import {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
 import AsyncSelect from 'react-select/async'
 import Creatable from 'react-select/creatable'
 
