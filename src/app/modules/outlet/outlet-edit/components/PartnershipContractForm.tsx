@@ -102,10 +102,6 @@ const PartnershipContractFormPage = () => {
     }
   }, [location])
 
-  useEffect(() => {
-    console.log(id)
-  }, [])
-
   return (
     <>
       <ModalProvider>

@@ -1,11 +1,11 @@
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
+import {ChangeEvent, useEffect, useMemo, useState} from 'react'
 import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import {Link, useLocation, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import {KTIcon, KTSVG, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
+import {KTIcon, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
 import {ModalProvider} from '../../../order/core/_ModalProvider'
 import {getOutletById} from '../../core/_requests'
 
@@ -18,29 +18,41 @@ const optionsMailType = [
 ]
 
 const configurationScheme = Yup.object().shape({
-  tax_amount: Yup.number().nullable().default(0),
-  service_amount: Yup.number().nullable().default(0),
-  tax_order_number: Yup.number().nullable().default(0),
-  email_configuration: Yup.string().nullable().default(''),
-  custom_field: Yup.string().nullable().default(''),
+  tax_amount: Yup.string().nullable().default('0'),
+  service_amount: Yup.string().nullable().default('0'),
+  tax_order_number: Yup.number().nullable().default(1),
 })
 
 const configurationInitialValue = {
-  tax_amount: 0,
-  service_amount: 0,
-  tax_order_number: 0,
-  email_configuration: '',
-  custom_field: '',
+  tax_amount: '0',
+  service_amount: '0',
+  tax_order_number: 1,
 }
+
+type BaseOption = {
+  label: string
+  value: any
+}
+type FormDynamicProps = {
+  pushmailType: BaseOption | undefined
+  email: string
+  customField: string
+}
+
+const initialFormDynamic: Array<FormDynamicProps> = [
+  {
+    pushmailType: undefined,
+    email: '',
+    customField: '',
+  },
+]
 
 const ConfigurationFormPage = () => {
   const location = useLocation()
-  const navigate = useNavigate()
   const {id} = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
-
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [selectedPushmailType, setSelectedPushmailType] = useState<any>([])
+  const [formDynamic, setFormDynamic] = useState(initialFormDynamic)
 
   const {data: response} = useQuery(
     `${QUERIES.OUTLET_LIST}-outlet-${id}`,
@@ -53,45 +65,100 @@ const ConfigurationFormPage = () => {
     }
   )
 
+  const addAnotherVariant = () => {
+    setFormDynamic((prevValue) => [
+      ...prevValue,
+      {
+        pushmailType: undefined,
+        email: '',
+        customField: '',
+      },
+    ])
+  }
+
+  const deleteForm = (index: number) => {
+    const copyFormVariant = [...formDynamic]
+    setFormDynamic(copyFormVariant.filter((_, ix) => ix !== index))
+  }
+
+  const onChangePushmailType = (index: number) => (newValue) => {
+    const copyVariant = [...formDynamic]
+    copyVariant[index].pushmailType = newValue
+    setFormDynamic(copyVariant)
+  }
+
+  const onChangeDynamicForm =
+    (index: number) =>
+    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+      const {name, value} = event.target
+
+      if (name === 'email') {
+        const copyVariant = [...formDynamic]
+        copyVariant[index].email = value
+        setFormDynamic(copyVariant)
+      } else if (name === 'customField') {
+        const copyVariant = [...formDynamic]
+        copyVariant[index].customField = value
+        setFormDynamic(copyVariant)
+      }
+    }
+
+  const getOptions = () => {
+    const currentVariantTypes = formDynamic
+      .filter((x) => Boolean(x.pushmailType))
+      .map((x) => x.pushmailType?.value)
+    return optionsMailType?.filter((variant) => !currentVariantTypes?.includes(variant?.value))
+  }
+
+  const canDeleteVariant = useMemo(() => formDynamic?.length > 1, [formDynamic])
+  const canAddAnotherVariant = useMemo(
+    () => formDynamic?.length < optionsMailType?.length,
+    [formDynamic]
+  )
+
   const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: configurationScheme,
     initialValues: configurationInitialValue,
+    validateOnChange: true,
+    validate(values) {
+      values.tax_amount = parseFloat(values.tax_amount).toFixed(2)
+      values.service_amount = parseFloat(values.service_amount).toFixed(2)
+    },
     onSubmit: (values) => {
-      //   if (!id) {
-      //     createOutletOrganization(values)
-      //       .then((data) => {
-      //         navigate('/master-data/outlet/list')
-      //       })
-      //       .catch((err) => console.error(err))
-      //     return
-      //   }
-      //   updateOutletOrganization(id, values)
-      //     .then((data) => {
-      //       navigate('/master-data/outlet/list')
-      //     })
-      //     .catch((err) => console.error(err))
+      console.log(values)
+      console.log(formDynamic)
+      formDynamic.forEach((element) => {
+        const req = {
+          pushmailType: element.pushmailType?.label || '',
+          email: element.email || '',
+          custom_field: element.customField || null,
+        }
+        console.log(req)
+      })
+
+        // if (!id) {
+        //   createOutletConfiguration(values)
+        //     .then((data) => {
+        //       navigate('/master-data/outlet/list')
+        //     })
+        //     .catch((err) => console.error(err))
+        //   return
+        // }
+        // updateOutletConfiguration(id, values)
+        //   .then((data) => {
+        //     navigate('/master-data/outlet/list')
+        //   })
+        //   .catch((err) => console.error(err))
     },
   })
-
-  const onChangeSelected = (name: string) => (value) => {
-    if (name === 'pushmail_type') {
-      setSelectedPushmailType(value)
-      //   setValues({
-      //     ...values,
-      //     organization_name: value.label || '',
-      //   })
-    }
-  }
 
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
       setValues({
-        tax_amount: data?.outlet_configuration?.tax_amount || 0,
-        service_amount: data?.outlet_configuration?.service_amount || 0,
-        tax_order_number: data?.outlet_configuration?.tax_order_number || 0,
-        email_configuration: data?.outlet_configuration?.email || '',
-        custom_field: '',
+        tax_amount: data?.outlet_configuration?.tax_amount?.toString() || '0',
+        service_amount: data?.outlet_configuration?.service_amount?.toString() || '0',
+        tax_order_number: data?.outlet_configuration?.tax_order_number || 1,
       })
     }
   }, [response])
@@ -101,10 +168,6 @@ const ConfigurationFormPage = () => {
       setIsReadOnly(true)
     }
   }, [location])
-
-  useEffect(() => {
-    console.log(id)
-  }, [])
 
   return (
     <>
@@ -117,6 +180,7 @@ const ConfigurationFormPage = () => {
               </label>
               <div className='col-lg-8 fv-row'>
                 <InputGroup
+                  type='number'
                   placeholder='Tax (%)'
                   isValid={!Boolean(errors?.tax_amount)}
                   errorMessage={errors?.tax_amount}
@@ -133,6 +197,7 @@ const ConfigurationFormPage = () => {
               </label>
               <div className='col-lg-8 fv-row'>
                 <InputGroup
+                  type='number'
                   placeholder='Services (%)'
                   isValid={!Boolean(errors?.service_amount)}
                   errorMessage={errors?.service_amount}
@@ -159,56 +224,78 @@ const ConfigurationFormPage = () => {
                 />
               </div>
             </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
-              <div className='col-lg-8 fv-row'>
-                <DropdownSelect
-                  isDisabled={isReadOnly}
-                  options={optionsMailType}
-                  value={selectedPushmailType}
-                  onChange={onChangeSelected('pushmail_type')}
-                  placeholder='Select Pushmail Type'
-                />
+            {formDynamic.map((form, ix) => (
+              <div key={ix} data-repeater-item=''>
+                <div className='row mb-6'>
+                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
+                  <div className='col-lg-8 fv-row'>
+                    <DropdownSelect
+                      key={`variant-type-${JSON.stringify(form)}`}
+                      options={getOptions()}
+                      placeholder='Select a Pushmail Type'
+                      value={form?.pushmailType}
+                      onChange={onChangePushmailType(ix)}
+                      isClearable
+                    />
+                  </div>
+                </div>
+                <div className='row mb-6'>
+                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                    <span>Email</span>
+                  </label>
+                  <div className='col-lg-8 fv-row'>
+                    <InputGroup
+                      name='email'
+                      placeholder='Email'
+                      value={form.email}
+                      onChange={onChangeDynamicForm(ix)}
+                      readOnly={isReadOnly}
+                    />
+                  </div>
+                </div>
+                <div className='row mb-2'>
+                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                    <span>Custom Field</span>
+                  </label>
+                  <div className='col-lg-8 fv-row'>
+                    <InputGroup
+                      name='customField'
+                      placeholder='Custom Field'
+                      value={form.customField}
+                      onChange={onChangeDynamicForm(ix)}
+                      readOnly={isReadOnly}
+                    />
+                  </div>
+                </div>
+                {!isReadOnly && (
+                  <div className='d-flex justify-content-end mb-6'>
+                    <button
+                      type='button'
+                      data-repeater-delete=''
+                      disabled={!canDeleteVariant}
+                      onClick={() => deleteForm(ix)}
+                      className='btn btn-sm btn-light-danger'
+                    >
+                      <KTIcon iconName='cross' className='fs-1' />
+                      Delete
+                    </button>
+                  </div>
+                )}
               </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span>Email</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Email'
-                  isValid={!Boolean(errors?.email_configuration)}
-                  errorMessage={errors?.email_configuration}
-                  value={values.email_configuration}
-                  onChange={handleChange('email_configuration')}
-                  onBlur={handleBlur('email_configuration')}
-                  readOnly={isReadOnly}
-                />
+            ))}
+            {!isReadOnly && (
+              <div className='form-group mt-5'>
+                <button
+                  type='button'
+                  data-repeater-create=''
+                  className='btn btn-sm btn-light-primary'
+                  onClick={addAnotherVariant}
+                  disabled={!canAddAnotherVariant}
+                >
+                  <i className='ki-duotone ki-plus fs-2'></i>Add More
+                </button>
               </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span>Custom Field</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Custom Field'
-                  isValid={!Boolean(errors?.custom_field)}
-                  errorMessage={errors?.custom_field}
-                  value={values.custom_field}
-                  onChange={handleChange('custom_field')}
-                  onBlur={handleBlur('custom_field')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='d-flex justify-content-end'>
-              <a href='#' className='btn btn-active-icon-primary btn-active-text-primary'>
-                <KTIcon iconName='plus' className='fs-2' />
-                Add More
-              </a>
-            </div>
+            )}
           </div>
           {isReadOnly ? (
             <div className='card-footer d-flex justify-content-end py-6 px-9'>
