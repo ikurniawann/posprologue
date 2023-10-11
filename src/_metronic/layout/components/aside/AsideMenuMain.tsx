@@ -97,9 +97,9 @@ export function AsideMenuMain() {
           </span>
         </div>
       </div>
-      <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Chart of Account' />
-      <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Purchase Order (PO) Invoice' />
-      <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Sales Invoice' />
+      <AsideMenuItem to='/finance-of-accounting/chart-of-account/list' icon='people' title='Chart of Account' />
+      <AsideMenuItem to='/finance-of-accounting/purchase-order-invoice/list' icon='people' title='Purchase Order (PO) Invoice' />
+      <AsideMenuItem to='/finance-of-accounting/sales-invoice/list' icon='people' title='Sales Invoice' />
     </>
   )
 }

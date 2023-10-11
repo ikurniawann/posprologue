@@ -1,33 +1,37 @@
 // @ts-nocheck
 import { Column } from 'react-table'
 import { IOutlet } from '../../core/_models'
-import { CustomerActionsCell } from './ChartOfAccountActionsCell'
-import { CustomerCustomHeader } from './ChartOfAccountCustomHeader'
+import { ChartOfAccountActionsCell } from './ChartOfAccountActionsCell'
+import { ChartOfAccountCustomHeader } from './ChartOfAccountCustomHeader'
 
 const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   {
-    Header: (props) => <CustomerCustomHeader tableProps={props} title='No' className='min-w-50px' />,
+    Header: (props) => <ChartOfAccountCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
     Cell: (props) => <label>{props.data[props.row.index].id}</label>
   },
   {
-    Header: (props) => <CustomerCustomHeader tableProps={props} title='Fullname' className='min-w-125px' />,
+    Header: (props) => <ChartOfAccountCustomHeader tableProps={props} title='Account Code' className='min-w-125px' />,
     accessor: 'brand',
   },
   {
-    Header: (props) => <CustomerCustomHeader tableProps={props} title='Phone Number' className='min-w-125px' />,
+    Header: (props) => <ChartOfAccountCustomHeader tableProps={props} title='Account Name' className='min-w-125px' />,
     accessor: 'sub_brand',
   },
   {
-    Header: (props) => <CustomerCustomHeader tableProps={props} title='Email' className='min-w-125px' />,
+    Header: (props) => <ChartOfAccountCustomHeader tableProps={props} title='Account Category' className='min-w-125px' />,
     accessor: 'area',
   },
   {
+    Header: (props) => <ChartOfAccountCustomHeader tableProps={props} title='Balance' className='min-w-125px' />,
+    accessor: 'outlet_name',
+  },
+  {
     Header: (props) => (
-      <CustomerCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
+      <ChartOfAccountCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <CustomerActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <ChartOfAccountActionsCell id={props.data[props.row.index].id} />,
   },
 ]
 

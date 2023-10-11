@@ -32,10 +32,10 @@ const ChartOfAccountListPage: FC = () => {
               {<ChartOfAccountListFilter />}
               {/* end::Group actions */}
               {/* begin::Add user */}
-              <Link to='/sales-marketing/customer/customer-list/add' className='link-primary'>
+              <Link to='/finance-of-accounting/chart-of-account/add' className='link-primary'>
                 <button type='button' className='btn btn-primary ms-5'>
                   <KTIcon iconName='plus' className='fs-2' />
-                  Add Customer
+                  Add Account
                 </button>
               </Link>
               {/* end::Add user */}
@@ -82,7 +82,7 @@ const ChartOfAccountListPage: FC = () => {
   )
 }
 
-const CustomerListWrapper: FC = () => {
+const ChartOfAccountListWrapper: FC = () => {
   return (
     <>
       <PageTitle breadcrumbs={[]}>Chart Of Account</PageTitle>
@@ -91,4 +91,4 @@ const CustomerListWrapper: FC = () => {
   )
 }
 
-export default CustomerListWrapper
+export default ChartOfAccountListWrapper

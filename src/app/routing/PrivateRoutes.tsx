@@ -48,6 +48,15 @@ const PrivateRoutes = () => {
   const ProductCollectionPage = lazy(
     () => import('../modules/product-collection/ProductCollectionPage')
   )
+  const ChartOfAccountPage = lazy(
+    () => import('../modules/chart-of-account/ChartOfAccountPage')
+  )
+  const SalesInvoicePage = lazy(
+    () => import('../modules/sales-invoice/SalesInvoicePage')
+  )
+  const PurchaseOrderInvoicePage = lazy(
+    () => import('../modules/purchase-order-invoice/PurchaseOrderInvoicePage')
+  )
 
   return (
     <Routes>
@@ -99,6 +108,16 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <OutletPage />
+            </SuspensedView>
+          }
+        />
+         <Route
+          path='finance-of-accounting/*'
+          element={
+            <SuspensedView>
+              <ChartOfAccountPage />
+              <PurchaseOrderInvoicePage />
+              <SalesInvoicePage />
             </SuspensedView>
           }
         />

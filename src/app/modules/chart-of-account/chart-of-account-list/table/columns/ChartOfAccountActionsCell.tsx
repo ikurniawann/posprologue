@@ -8,7 +8,7 @@ type Props = {
   id: ID
 }
 
-const CustomerActionsCell: FC<Props> = ({id}) => {
+const ChartOfAccountActionsCell: FC<Props> = ({id}) => {
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
@@ -16,7 +16,7 @@ const CustomerActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link to='/sales-marketing/customer/customer-list/edit/true' className='link-primary'>
+        <Link to='/finance-of-accounting/chart-of-account/edit/true' className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <i className='ki-duotone ki-eye fs-3'>
               <span className='path1'></span>
@@ -25,7 +25,7 @@ const CustomerActionsCell: FC<Props> = ({id}) => {
             </i>
           </a>
         </Link>
-        <Link to='/sales-marketing/customer/customer-list/edit/false' className='link-primary'>
+        <Link to='/finance-of-accounting/chart-of-account/edit/false' className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <i className='ki-duotone ki-pencil fs-3'>
               <span className='path1' />
@@ -47,4 +47,4 @@ const CustomerActionsCell: FC<Props> = ({id}) => {
   )
 }
 
-export {CustomerActionsCell}
+export {ChartOfAccountActionsCell}
