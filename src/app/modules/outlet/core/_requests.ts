@@ -7,12 +7,14 @@ import {
   CreateOutletRequest,
   FilterOutlet,
   FilterOutletOrganization,
+  FilterPartnerOrganization,
   OrganizationRequest,
   OrganizationResponse,
   Outlet,
   OutletRequest,
   OutletResponse,
-  UpdateConfigurationRequest
+  PartnerOrganizationResponse,
+  UpdateConfigurationRequest,
 } from './_models'
 
 const OUTLET_API_URL = '/outlet-services'
@@ -21,6 +23,7 @@ const GET_OUTLET_BY_ID_URL = '/outlet'
 const GET_OUTLET_ORGANIZATION_URL = '/outlet-organization'
 const GET_OUTLET_CONFIGURATION_URL = '/outlet/configuration'
 const GET_OUTLET_ORGANIZATION_LIST = '/outlet-organization/list'
+const GET_PARTNER_ORGANIZATION_LIST = '/partner-organization/list'
 
 const getOutlets = (body: BaseRequest<FilterOutlet>): Promise<OutletResponse> => {
   return axios
@@ -75,7 +78,9 @@ const deleteOutlet = (id: string): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const createOutletConfiguration = (body: CreateConfigurationRequest): Promise<BaseResponse<any>> => {
+const createOutletConfiguration = (
+  body: CreateConfigurationRequest
+): Promise<BaseResponse<any>> => {
   return axios
     .post(`${OUTLET_API_URL}${GET_OUTLET_CONFIGURATION_URL}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
@@ -90,10 +95,23 @@ const updateOutletConfiguration = (
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
+const getPartnerOrganizations = (
+  body: BaseRequest<FilterPartnerOrganization>
+): Promise<PartnerOrganizationResponse> => {
+  return axios
+    .post(`${OUTLET_API_URL}${GET_PARTNER_ORGANIZATION_LIST}`, body)
+    .then((d: AxiosResponse<PartnerOrganizationResponse>) => d.data)
+}
+
 export {
-  createOutlet, createOutletConfiguration, createOutletOrganization, deleteOutlet, getOutletById,
+  createOutlet,
+  createOutletConfiguration,
+  createOutletOrganization,
+  deleteOutlet,
+  getOutletById,
   getOutletOrganizations,
-  getOutlets,
-  updateOutlet, updateOutletConfiguration, updateOutletOrganization
+  getOutlets, getPartnerOrganizations, updateOutlet,
+  updateOutletConfiguration,
+  updateOutletOrganization
 }
 

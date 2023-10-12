@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {FC, ReactNode} from 'react'
+import {FC, FocusEventHandler, ReactNode} from 'react'
 import {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
 import AsyncSelect from 'react-select/async'
 import Creatable from 'react-select/creatable'
@@ -16,6 +16,7 @@ type Props = {
   isClearable?: boolean
   isDisabled?: boolean
   loadOptions?: any
+  onBlur?: FocusEventHandler<HTMLInputElement>
 }
 
 const DropdownAsyncSelect: FC<Props> = ({
@@ -30,6 +31,7 @@ const DropdownAsyncSelect: FC<Props> = ({
   isClearable,
   isDisabled,
   loadOptions,
+  onBlur,
 }) => {
   if (isCreatable) {
     return (
@@ -49,6 +51,7 @@ const DropdownAsyncSelect: FC<Props> = ({
             />
           ),
         }}
+        onBlur={onBlur}
         isMulti={isMulti}
         options={options}
         onChange={onChange}
@@ -78,6 +81,7 @@ const DropdownAsyncSelect: FC<Props> = ({
       }}
       isMulti={isMulti}
       onChange={onChange}
+      onBlur={onBlur}
       placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
       value={value}
       isSearchable

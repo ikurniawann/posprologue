@@ -1,14 +1,15 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useProductForm } from '@/app/modules/product/product-edit/core/ProductFormProvider'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
-import {initialFilterOutletOrganization} from '../../core/_models'
+import { QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
+import { ModalProvider } from '../../../order/core/_ModalProvider'
+import { initialFilterOutletOrganization } from '../../core/_models'
 import {
   createOutletOrganization,
   getOutletById,
@@ -89,6 +90,7 @@ const OrganizationFormPage = () => {
   const [selectedOrganizationName, setSelectedOrganizationName] = useState<any>([])
   const [selectedBankName, setSelectedBankName] = useState<any>([])
   const [organizationList, setOrganizationList] = useState<any>([])
+  const {updateGeneralFormValid, updateGeneralFormValue} = useProductForm()
 
   const {data: response} = useQuery(
     `${QUERIES.OUTLET_LIST}-outlet-${id}`,
@@ -120,7 +122,17 @@ const OrganizationFormPage = () => {
     }
   }
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
+  const {
+    handleChange,
+    handleBlur,
+    handleSubmit,
+    setValues,
+    setFieldValue,
+    values,
+    errors,
+    touched,
+    isValid,
+  } = useFormik({
     validationSchema: organizationScheme,
     initialValues: organizationInitialValue,
     onSubmit: (values) => {
@@ -143,16 +155,10 @@ const OrganizationFormPage = () => {
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'organization_name') {
       setSelectedOrganizationName(value)
-      setValues({
-        ...values,
-        organization_name: value.label || '',
-      })
+      setFieldValue('organization_name', value.label || '')
     } else if (name === 'bank_name') {
       setSelectedBankName(value)
-      setValues({
-        ...values,
-        bank_name: value.label || '',
-      })
+      setFieldValue('bank_name', value.label || '')
     }
   }
 
@@ -196,6 +202,11 @@ const OrganizationFormPage = () => {
     loadOutletOrganization()
   }, [])
 
+  useEffect(() => {
+    updateGeneralFormValid(isValid)
+    updateGeneralFormValue(values)
+  }, [values, isValid])
+
   return (
     <>
       <ModalProvider>
@@ -212,7 +223,7 @@ const OrganizationFormPage = () => {
                   isDisabled={isReadOnly}
                   isCreatable
                   onCreateOption={(inputValue) => {
-                    const newValue = {label: inputValue, value: inputValue}
+                    const newValue = {label: inputValue, value: ''}
                     setSelectedOrganizationName(newValue)
                     setValues({
                       ...values,
@@ -288,4 +299,5 @@ const OrganizationFormPage = () => {
   )
 }
 
-export {OrganizationFormPage}
+export { OrganizationFormPage }
+

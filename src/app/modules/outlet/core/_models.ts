@@ -1,6 +1,5 @@
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {type} from 'os'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
 export type FilterOutlet = {
   set_name?: boolean
@@ -242,5 +241,65 @@ export const initialEmailConfiguration: EmailConfiguration = {
   custom_field: null,
 }
 
+export type FilterPartnerOrganization = {
+  set_organization_name?: boolean
+  organization_name?: string
+  set_name?: boolean
+  name?: string
+  set_phone_number?: boolean
+  phone_number?: string
+  set_email?: boolean
+  email?: string
+  set_brand_cluster?: boolean
+  brand_cluster?: string
+}
+
+export const initialFilterPartnerOrganization: BaseRequest<FilterPartnerOrganization> = {
+  filter: {
+    set_organization_name: false,
+    organization_name: '',
+    set_name: false,
+    name: '',
+    set_phone_number: false,
+    phone_number: '',
+    set_email: false,
+    email: '',
+    set_brand_cluster: false,
+    brand_cluster: '',
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'ASC',
+}
+
+export type PartnerOrganization = {
+  guid?: string
+  name?: string
+  email?: string
+  address?: string
+  created_at?: Date
+  created_by?: string
+  updated_at?: Date
+  updated_by?: string
+  phone_number?: string
+  brand_cluster?: string
+  organization_name?: string
+  pic_partner_organization?: PicPartnerOrganization
+}
+
+export type PicPartnerOrganization = {
+  guid?: string
+  surname?: string
+  full_name?: string
+  job_title?: string
+  created_at?: Date
+  created_by?: string
+  updated_at?: Date
+  updated_by?: string
+  partner_organization_guid?: string
+}
+
 export type OutletResponse = BaseResponse<Array<Outlet>>
 export type OrganizationResponse = BaseResponse<Array<Organization>>
+export type PartnerOrganizationResponse = BaseResponse<Array<PartnerOrganization>>

@@ -1,30 +1,31 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {initialFilterCity} from '@/app/core/commons/city/_models'
-import {getCity} from '@/app/core/commons/city/_requests'
-import {initialFilterProvince} from '@/app/core/commons/province/_models'
-import {getProvince} from '@/app/core/commons/province/_requests'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import * as Yup from 'yup'
-import {QUERIES, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
-import {createOutlet, getOutletById, updateOutlet} from '../../core/_requests'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { initialFilterCity } from '@/app/core/commons/city/_models'
+import { getCity } from '@/app/core/commons/city/_requests'
+import { initialFilterProvince } from '@/app/core/commons/province/_models'
+import { getProvince } from '@/app/core/commons/province/_requests'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { useProductForm } from '@/app/modules/product/product-edit/core/ProductFormProvider'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import * as Yup from 'yup'
+import { QUERIES, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { ModalProvider } from '../../../order/core/_ModalProvider'
+import { createOutlet, getOutletById, updateOutlet } from '../../core/_requests'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong'),
   image_url: Yup.string().nullable().default(''),
-  sub_brand_name: Yup.string().nullable().default(''),
-  brand_name: Yup.string().nullable().default(''),
-  area: Yup.string().nullable().default(''),
-  region_id: Yup.string().nullable().default(''),
-  city_id: Yup.string().nullable().default(''),
+  sub_brand_id: Yup.string().required('Brand tidak boleh kosong'),
+  brand_id: Yup.string().required('Brand tidak boleh kosong'),
+  area: Yup.string().required('Area tidak boleh kosong'),
+  region_id: Yup.string().required('Region tidak boleh kosong'),
+  city_id: Yup.string().required('City tidak boleh kosong'),
   address: Yup.string().nullable().default(''),
   phone_number: Yup.string().nullable().default(''),
   email: Yup.string().nullable().default(''),
@@ -34,6 +35,7 @@ const generalInformationScheme = Yup.object().shape({
 })
 
 const generalInformationInitialValue = {
+  outlet_code: '',
   name: '',
   sub_brand_id: '',
   brand_id: '',
@@ -73,6 +75,7 @@ const GeneralInformationFormPage = () => {
     set_city_id: false,
     city_id: '',
   })
+  const {updateGeneralFormValid, updateGeneralFormValue} = useProductForm()
 
   const loadProvince = async (inputValue: any) => {
     try {
@@ -169,7 +172,17 @@ const GeneralInformationFormPage = () => {
     }
   )
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
+  const {
+    handleChange,
+    handleBlur,
+    handleSubmit,
+    setValues,
+    setFieldValue,
+    values,
+    errors,
+    touched,
+    isValid,
+  } = useFormik({
     validationSchema: generalInformationScheme,
     initialValues: generalInformationInitialValue,
     onSubmit: (values) => {
@@ -192,16 +205,10 @@ const GeneralInformationFormPage = () => {
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'brand_id') {
       setSelectedBrandName(value)
-      setValues({
-        ...values,
-        brand_id: value.value || '',
-      })
+      setFieldValue('brand_id', value.value || '')
     } else if (name === 'sub_brand_id') {
       setSelectedSubBrandName(value)
-      setValues({
-        ...values,
-        sub_brand_id: value.value || '',
-      })
+      setFieldValue('sub_brand_id', value.value || '')
     } else if (name === 'area') {
       setSelectedArea(value)
       setValues({
@@ -216,23 +223,23 @@ const GeneralInformationFormPage = () => {
         provinsi_id: value.value,
       })
       setSelectedCityName('')
-      setValues({
-        ...values,
-        region_id: value.value || '',
-      })
+      setFieldValue('region_id', value.value || '')
     } else if (name === 'city_id') {
       setSelectedCityName(value)
-      setValues({
-        ...values,
-        city_id: value.value || '',
-      })
+      setFieldValue('city_id', value.value || '')
     }
   }
+
+  useEffect(() => {
+    updateGeneralFormValid(isValid)
+    updateGeneralFormValue(values)
+  }, [values, isValid])
 
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
       setValues({
+        outlet_code: data?.outlet_code || '',
         name: data?.name || '',
         brand_id: data?.group_id || '',
         sub_brand_id: data?.brand_id || '',
@@ -305,10 +312,6 @@ const GeneralInformationFormPage = () => {
       setIsReadOnly(true)
     }
   }, [location])
-
-  useEffect(() => {
-    console.log(id)
-  }, [])
 
   return (
     <>
@@ -407,8 +410,12 @@ const GeneralInformationFormPage = () => {
                       value={selectedBrandName}
                       onChange={onChangeSelected('brand_id')}
                       placeholder='Select Brand'
+                      onBlur={handleBlur('brand_id')}
                       isDisabled={isReadOnly}
                     />
+                    {touched.brand_id && errors?.brand_id && (
+                      <span className='text-danger mt-2'>{errors?.brand_id?.toString()}</span>
+                    )}
                   </div>
                   <div className='col-lg-6 fv-row'>
                     <DropdownAsyncSelect
@@ -416,8 +423,12 @@ const GeneralInformationFormPage = () => {
                       value={selectedSubBrandName}
                       onChange={onChangeSelected('sub_brand_id')}
                       placeholder='Select Sub Brand'
+                      onBlur={handleBlur('sub_brand_id')}
                       isDisabled={isReadOnly}
                     />
+                    {touched.sub_brand_id && errors?.sub_brand_id && (
+                      <span className='text-danger mt-2'>{errors?.sub_brand_id?.toString()}</span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -431,8 +442,12 @@ const GeneralInformationFormPage = () => {
                   value={selectedArea}
                   onChange={onChangeSelected('area')}
                   placeholder='Select Area'
+                  onBlur={handleBlur('area')}
                   isDisabled={isReadOnly}
                 />
+                {touched.area && errors?.area && (
+                  <span className='text-danger mt-2'>{errors?.area?.toString()}</span>
+                )}
               </div>
             </div>
             <div className='row mb-6'>
@@ -443,8 +458,12 @@ const GeneralInformationFormPage = () => {
                   value={selectedRegionName}
                   onChange={onChangeSelected('region_id')}
                   placeholder='Select Region'
+                  onBlur={handleBlur('region_id')}
                   isDisabled={isReadOnly}
                 />
+                {touched.region_id && errors?.region_id && (
+                  <span className='text-danger mt-2'>{errors?.region_id?.toString()}</span>
+                )}
               </div>
             </div>
             <div className='row mb-6'>
@@ -456,8 +475,12 @@ const GeneralInformationFormPage = () => {
                   value={selectedCityName}
                   onChange={onChangeSelected('city_id')}
                   placeholder='Select City'
+                  onBlur={handleBlur('city_id')}
                   isDisabled={isReadOnly}
                 />
+                {touched.city_id && errors?.city_id && (
+                  <span className='text-danger mt-2'>{errors?.city_id?.toString()}</span>
+                )}
               </div>
             </div>
             <div className='row mb-6'>
@@ -595,4 +618,5 @@ const GeneralInformationFormPage = () => {
   )
 }
 
-export {GeneralInformationFormPage}
+export { GeneralInformationFormPage }
+
