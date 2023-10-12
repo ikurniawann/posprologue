@@ -137,6 +137,10 @@ $prefix: bs- !default;
   overflow-y: auto !important;
 }
 
+
+/* CUSTOM WIT */
+
+
 // style for react-select placeholder by asep
 .css-1jqq78o-placeholder {
   color: var(--bs-gray-500) !important;
@@ -179,4 +183,7 @@ $prefix: bs- !default;
 .css-1dimb5e-singleValue {
   color: var(--bs-gray-700)!important;
   font-size: 1.15rem!important;
+}
+.table:not(.table-bordered).table-row-dashed tr {
+  border-color:#ccc;
 }
