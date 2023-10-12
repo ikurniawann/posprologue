@@ -1,12 +1,13 @@
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useFormik} from 'formik'
-import {ChangeEvent, useEffect, useMemo, useState} from 'react'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useProductForm } from '@/app/modules/product/product-edit/core/ProductFormProvider'
+import { useFormik } from 'formik'
+import { ChangeEvent, useEffect, useMemo, useState } from 'react'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {KTIcon, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
+import { KTIcon, QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
+import { ModalProvider } from '../../../order/core/_ModalProvider'
 import {
   initialCreateOutletConfiguration,
   initialUpdateOutletConfiguration,
@@ -62,6 +63,7 @@ const ConfigurationFormPage = () => {
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [formDynamic, setFormDynamic] = useState(initialFormDynamic)
+  const {updateGeneralFormValid, updateGeneralFormValue} = useProductForm()
 
   const {data: response} = useQuery(
     `${QUERIES.OUTLET_LIST}-outlet-${id}`,
@@ -125,7 +127,17 @@ const ConfigurationFormPage = () => {
     [formDynamic]
   )
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
+  const {
+    handleChange,
+    handleBlur,
+    handleSubmit,
+    setValues,
+    setFieldValue,
+    values,
+    errors,
+    touched,
+    isValid,
+  } = useFormik({
     validationSchema: configurationScheme,
     initialValues: configurationInitialValue,
     validateOnChange: true,
@@ -202,6 +214,11 @@ const ConfigurationFormPage = () => {
       setIsReadOnly(true)
     }
   }, [location])
+
+  useEffect(() => {
+    updateGeneralFormValid(isValid)
+    updateGeneralFormValue(values)
+  }, [values, isValid])
 
   return (
     <>
@@ -358,4 +375,5 @@ const ConfigurationFormPage = () => {
   )
 }
 
-export {ConfigurationFormPage}
+export { ConfigurationFormPage }
+
