@@ -12,28 +12,39 @@ import * as Yup from 'yup'
 import { KTIcon, QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
 import { ModalProvider } from '../../../order/core/_ModalProvider'
 import { initialFilterPartnerOrganization } from '../../core/_models'
-import { getOutletById, getPartnerOrganizations } from '../../core/_requests'
+import {
+  createPartnershipContract,
+  getOutletById,
+  getPartnerOrganizations,
+  updatePartnershipContract,
+} from '../../core/_requests'
 
 const configurationScheme = Yup.object().shape({
-  organization_name: Yup.string().required('Partner Organization tidak boleh kosong'),
-  name: Yup.string().nullable().default(''),
-  address: Yup.string().nullable().default(''),
-  phone_number: Yup.string().nullable().default(''),
-  email: Yup.string().nullable().default(''),
-  brand_cluster: Yup.string().nullable().default(''),
+  partner_organization: Yup.string().required('Partner Organization tidak boleh kosong'),
   start_date: Yup.string().nullable().default(''),
   end_date: Yup.string().nullable().default(''),
+  share_profit_outlet: Yup.string().required('Outlet Profit Sharing tidak boleh kosong'),
+  share_profit_partner: Yup.string().required('Partner Profit Sharing tidak boleh kosong'),
+  service_charge_outlet: Yup.string().required('Outlet Service Charge Sharing tidak boleh kosong'),
+  service_charge_partner: Yup.string().required(
+    'Partner Service Charge Sharing tidak boleh kosong'
+  ),
+  signed_by: Yup.string().required('Signed By tidak boleh kosong'),
+  position: Yup.string().required('Position tidak boleh kosong'),
+  remarks: Yup.string().nullable().default(''),
 })
 
 const configurationInitialValue = {
-  organization_name: '',
-  name: '',
-  address: '',
-  phone_number: '',
-  email: '',
-  brand_cluster: '',
+  partner_organization: '',
   start_date: '',
   end_date: '',
+  share_profit_outlet: '',
+  share_profit_partner: '',
+  service_charge_outlet: '',
+  service_charge_partner: '',
+  signed_by: '',
+  position: '',
+  remarks: '',
 }
 
 const PartnershipContractFormPage = () => {
@@ -117,29 +128,55 @@ const PartnershipContractFormPage = () => {
     validationSchema: configurationScheme,
     initialValues: configurationInitialValue,
     onSubmit: (values) => {
-      //   if (!id) {
-      //     createOutletOrganization(values)
-      //       .then((data) => {
-      //         navigate('/master-data/outlet/list')
-      //       })
-      //       .catch((err) => console.error(err))
-      //     return
-      //   }
-      //   updateOutletOrganization(id, values)
-      //     .then((data) => {
-      //       navigate('/master-data/outlet/list')
-      //     })
-      //     .catch((err) => console.error(err))
+      if (!id) {
+        const createRequestBody = {
+          outlet_guid: id,
+          partner_organization_guid: values.partner_organization,
+          start_date: values.start_date,
+          end_date: values.end_date,
+          share_profit_outlet: values.share_profit_outlet,
+          share_profit_partner: values.share_profit_partner,
+          service_charge_outlet: values.service_charge_outlet,
+          service_charge_partner: values.service_charge_partner,
+          signed_by: values.signed_by,
+          remarks: values.remarks,
+          file_upload: null,
+          additional: null,
+        }
+
+        createPartnershipContract(createRequestBody)
+          .then((data) => {
+            navigate('/master-data/outlet/list')
+          })
+          .catch((err) => console.error(err))
+        return
+      }
+
+      const updateRequestBody = {
+        start_date: values.start_date,
+        end_date: values.end_date,
+        share_profit_outlet: values.share_profit_outlet,
+        share_profit_partner: values.share_profit_partner,
+        service_charge_outlet: values.service_charge_outlet,
+        service_charge_partner: values.service_charge_partner,
+        signed_by: values.signed_by,
+        remarks: values.remarks,
+        file_upload: null,
+        additional: null,
+      }
+
+      updatePartnershipContract(id, updateRequestBody)
+        .then((data) => {
+          navigate('/master-data/outlet/list')
+        })
+        .catch((err) => console.error(err))
     },
   })
 
   const onChangeSelected = (name: string) => (value) => {
-    if (name === 'organization_name') {
+    if (name === 'partner_organization') {
       setSelectedPartnerOrganization(value)
-      //   setValues({
-      //     ...values,
-      //     organization_name: value.label || '',
-      //   })
+      setFieldValue('partner_organization', value.value || '')
     }
   }
 
@@ -147,15 +184,17 @@ const PartnershipContractFormPage = () => {
     if (response) {
       const data = response?.response?.data
       setValues({
-        organization_name:
+        partner_organization:
           data?.outlet_organization?.outlet_organization_data?.organization_name || '',
-        name: '',
-        address: '',
-        phone_number: '',
-        email: '',
-        brand_cluster: '',
         start_date: '',
         end_date: '',
+        share_profit_outlet: '',
+        share_profit_partner: '',
+        service_charge_outlet: '',
+        service_charge_partner: '',
+        signed_by: '',
+        position: '',
+        remarks: '',
       })
     }
   }, [response])
@@ -188,23 +227,22 @@ const PartnershipContractFormPage = () => {
                 <DropdownAsyncSelect
                   options={partnerOrganizationList}
                   value={selectedPartnerOrganization}
-                  onChange={onChangeSelected('organization_name')}
+                  onChange={onChangeSelected('partner_organization')}
                   placeholder='Select/Create Partner Organization Name'
-                  onBlur={handleBlur('organization_name')}
+                  onBlur={handleBlur('partner_organization')}
                   isDisabled={isReadOnly}
                   isCreatable
                   onCreateOption={(inputValue) => {
                     const newValue = {label: inputValue, value: ''}
                     setSelectedPartnerOrganization(newValue)
-                    setValues({
-                      ...values,
-                      name: inputValue || '',
-                    })
+                    setFieldValue('partner_organization', inputValue || '')
                     partnerOrganizationList.push(newValue)
                   }}
                 />
-                {touched.organization_name && errors?.organization_name && (
-                  <span className='text-danger mt-2'>{errors?.organization_name?.toString()}</span>
+                {touched.partner_organization && errors?.partner_organization && (
+                  <span className='text-danger mt-2'>
+                    {errors?.partner_organization?.toString()}
+                  </span>
                 )}
               </div>
             </div>
@@ -277,6 +315,11 @@ const PartnershipContractFormPage = () => {
                     <InputGroup
                       type='number'
                       placeholder='Outlet Profit Sharing'
+                      isValid={!Boolean(errors?.share_profit_outlet)}
+                      errorMessage={errors?.share_profit_outlet}
+                      value={values.share_profit_outlet}
+                      onChange={handleChange('share_profit_outlet')}
+                      onBlur={handleBlur('share_profit_outlet')}
                       readOnly={isReadOnly}
                     />
                   </div>
@@ -284,6 +327,11 @@ const PartnershipContractFormPage = () => {
                     <InputGroup
                       type='number'
                       placeholder='Partner Profit Sharing'
+                      isValid={!Boolean(errors?.share_profit_partner)}
+                      errorMessage={errors?.share_profit_partner}
+                      value={values.share_profit_partner}
+                      onChange={handleChange('share_profit_partner')}
+                      onBlur={handleBlur('share_profit_partner')}
                       readOnly={isReadOnly}
                     />
                   </div>
@@ -300,13 +348,23 @@ const PartnershipContractFormPage = () => {
                     <InputGroup
                       type='number'
                       placeholder='Outlet Service Charge Sharing'
+                      isValid={!Boolean(errors?.service_charge_outlet)}
+                      errorMessage={errors?.service_charge_outlet}
+                      value={values.service_charge_outlet}
+                      onChange={handleChange('service_charge_outlet')}
+                      onBlur={handleBlur('service_charge_outlet')}
                       readOnly={isReadOnly}
                     />
                   </div>
                   <div className='col-lg-6 fv-row'>
                     <InputGroup
                       type='number'
-                      placeholder='Partner Service Charge Sharing'
+                      placeholder='Outlet Service Charge Sharing'
+                      isValid={!Boolean(errors?.service_charge_partner)}
+                      errorMessage={errors?.service_charge_partner}
+                      value={values.service_charge_partner}
+                      onChange={handleChange('service_charge_partner')}
+                      onBlur={handleBlur('service_charge_partner')}
                       readOnly={isReadOnly}
                     />
                   </div>
@@ -319,10 +377,26 @@ const PartnershipContractFormPage = () => {
               <div className='col-lg-8'>
                 <div className='row'>
                   <div className='col-lg-6 fv-row'>
-                    <InputGroup type='text' placeholder='Full Name' readOnly={isReadOnly} />
+                    <InputGroup
+                      placeholder='Signed By'
+                      isValid={!Boolean(errors?.signed_by)}
+                      errorMessage={errors?.signed_by}
+                      value={values.signed_by}
+                      onChange={handleChange('signed_by')}
+                      onBlur={handleBlur('signed_by')}
+                      readOnly={isReadOnly}
+                    />
                   </div>
                   <div className='col-lg-6 fv-row'>
-                    <InputGroup type='text' placeholder='Position' readOnly={isReadOnly} />
+                    <InputGroup
+                      placeholder='Position'
+                      isValid={!Boolean(errors?.position)}
+                      errorMessage={errors?.position}
+                      value={values.position}
+                      onChange={handleChange('position')}
+                      onBlur={handleBlur('position')}
+                      readOnly={isReadOnly}
+                    />
                   </div>
                 </div>
               </div>
@@ -332,7 +406,15 @@ const PartnershipContractFormPage = () => {
               <div className='col-lg-8'>
                 <div className='row'>
                   <div className='col-lg-12 fv-row'>
-                    <InputGroup type='text' placeholder='Remarks' readOnly={isReadOnly} />
+                    <InputGroup
+                      placeholder='Remarks'
+                      isValid={!Boolean(errors?.remarks)}
+                      errorMessage={errors?.remarks}
+                      value={values.remarks}
+                      onChange={handleChange('remarks')}
+                      onBlur={handleBlur('remarks')}
+                      readOnly={isReadOnly}
+                    />
                   </div>
                 </div>
               </div>

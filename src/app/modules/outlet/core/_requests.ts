@@ -5,6 +5,7 @@ import { AxiosResponse } from 'axios'
 import {
   CreateConfigurationRequest,
   CreateOutletRequest,
+  CreatePartnershipContractRequest,
   FilterOutlet,
   FilterOutletOrganization,
   FilterPartnerOrganization,
@@ -15,6 +16,7 @@ import {
   OutletResponse,
   PartnerOrganizationResponse,
   UpdateConfigurationRequest,
+  UpdatePartnershipContractRequest
 } from './_models'
 
 const OUTLET_API_URL = '/outlet-services'
@@ -24,6 +26,7 @@ const GET_OUTLET_ORGANIZATION_URL = '/outlet-organization'
 const GET_OUTLET_CONFIGURATION_URL = '/outlet/configuration'
 const GET_OUTLET_ORGANIZATION_LIST = '/outlet-organization/list'
 const GET_PARTNER_ORGANIZATION_LIST = '/partner-organization/list'
+const PARTNERSHIP_CONTRACT = '/outlet/partner-organization-contract'
 
 const getOutlets = (body: BaseRequest<FilterOutlet>): Promise<OutletResponse> => {
   return axios
@@ -103,15 +106,33 @@ const getPartnerOrganizations = (
     .then((d: AxiosResponse<PartnerOrganizationResponse>) => d.data)
 }
 
+const createPartnershipContract = (
+  body: any
+): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${OUTLET_API_URL}${PARTNERSHIP_CONTRACT}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updatePartnershipContract = (
+  id: string | undefined,
+  body: any
+): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${OUTLET_API_URL}${PARTNERSHIP_CONTRACT}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 export {
   createOutlet,
   createOutletConfiguration,
-  createOutletOrganization,
-  deleteOutlet,
+  createOutletOrganization, createPartnershipContract, deleteOutlet,
   getOutletById,
   getOutletOrganizations,
-  getOutlets, getPartnerOrganizations, updateOutlet,
+  getOutlets,
+  getPartnerOrganizations,
+  updateOutlet,
   updateOutletConfiguration,
-  updateOutletOrganization
+  updateOutletOrganization, updatePartnershipContract
 }
 
