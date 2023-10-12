@@ -300,6 +300,40 @@ export type PicPartnerOrganization = {
   partner_organization_guid?: string
 }
 
+export type CreatePartnershipContractRequest = {
+  start_date?: Date
+  end_date?: Date
+  outlet_guid?: string
+  partner_organization_guid?: string
+  share_profit_outlet?: string
+  share_profit_partner?: string
+  service_charge_outlet?: string
+  service_charge_partner?: string
+  signed_by?: string
+  remarks?: string
+  file_upload?: FileUpload[]
+  additional?: string
+}
+
+export type UpdatePartnershipContractRequest = {
+  start_date?: Date
+  end_date?: Date
+  share_profit_outlet?: string
+  share_profit_partner?: string
+  service_charge_outlet?: string
+  service_charge_partner?: string
+  signed_by?: string
+  remarks?: string
+  file_upload?: FileUpload[]
+  additional?: string
+}
+
+export type FileUpload = {
+  url?: string
+  file_name?: string
+  file_extension?: string
+}
+
 export type OutletResponse = BaseResponse<Array<Outlet>>
 export type OrganizationResponse = BaseResponse<Array<Organization>>
 export type PartnerOrganizationResponse = BaseResponse<Array<PartnerOrganization>>
