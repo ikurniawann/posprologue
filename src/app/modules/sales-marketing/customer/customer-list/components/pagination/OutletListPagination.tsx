@@ -1,5 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import clsx from 'clsx'
+import { Pagination } from 'react-bootstrap'
 
 // const mappedLabel = (label: string): string => {
 //   if (label === '&laquo; Previous') {
@@ -88,27 +89,42 @@ const OutletListPagination = () => {
   // const paginationLinks = useMemo(() => sliceLinks(pagination), [pagination])
 
   return (
-    <div className='row'>
-      <div className='col-sm-12 col-md-5 d-flex align-items-center justify-content-center justify-content-md-start'></div>
-      <div className='col-sm-12 col-md-7 d-flex align-items-center justify-content-center justify-content-md-end'>
+    <div className='card-footer'>
+      {/* <div className='col-sm-12 col-md-5 d-flex align-items-center justify-content-center justify-content-md-start'></div> */}
+      <div className='col-sm-12 col-md-12 d-flex align-items-center justify-content-center justify-content-md-end'>
         <div id='kt_table_users_paginate'>
-          <ul className='pagination'>
+          {/* <ul className='pagination'>
             <li className={clsx('page-item')}>
-              <a onClick={() => {}} style={{cursor: 'pointer'}} className='page-link'>
+              <a onClick={() => { }} style={{ cursor: 'pointer' }} className='page-link'>
                 First
               </a>
             </li>
             <li key={''} className={clsx('page-item')}>
-              <a className={clsx('page-link')} onClick={() => {}} style={{cursor: 'pointer'}}>
+              <a className={clsx('page-link')} onClick={() => { }} style={{ cursor: 'pointer' }}>
                 1
               </a>
             </li>
             <li className={clsx('page-item')}>
-              <a onClick={() => {}} style={{cursor: 'pointer'}} className='page-link'>
+              <a onClick={() => { }} style={{ cursor: 'pointer' }} className='page-link'>
                 Last
               </a>
             </li>
-          </ul>
+          </ul> */}
+          <Pagination>
+            {/* <Pagination.First /> */}
+            <Pagination.Prev />
+            <Pagination.Item active>{1}</Pagination.Item>
+
+            <Pagination.Item>{2}</Pagination.Item>
+            <Pagination.Item>{3}</Pagination.Item>
+            <Pagination.Item>{4}</Pagination.Item>
+            <Pagination.Item>{5}</Pagination.Item>
+
+            <Pagination.Ellipsis />
+            <Pagination.Item>{20}</Pagination.Item>
+            <Pagination.Next />
+            {/* <Pagination.Last /> */}
+          </Pagination>
         </div>
       </div>
     </div>

@@ -22,8 +22,9 @@ const CustomerListPage: FC = () => {
   return (
     <>
       <ModalProvider>
+        <div className='container'>
         <KTCard className='py-4'>
-          <div className='card-header border-0'>
+          <div className='card-header'>
             <CustomerSearchComponent />
             {/* begin::Card toolbar */}
             <div className='card-toolbar'>
@@ -46,7 +47,7 @@ const CustomerListPage: FC = () => {
             <div className='table-responsive'>
               <table
                 id='kt_table_transaction_history'
-                className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+                className='table align-middle table-row-dashed fs-6 gy-5 dataTable'
                 {...getTableProps()}
               >
                 <thead>
@@ -56,7 +57,7 @@ const CustomerListPage: FC = () => {
                     ))}
                   </tr>
                 </thead>
-                <tbody className='text-gray-600 fw-bold' {...getTableBodyProps()}>
+                <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
                   {rows.length > 0 ? (
                     rows.map((row: Row<IOutlet>, i) => {
                       prepareRow(row)
@@ -74,9 +75,10 @@ const CustomerListPage: FC = () => {
                 </tbody>
               </table>
             </div>
-            <OutletListPagination />
           </KTCardBody>
+          <OutletListPagination />
         </KTCard>
+        </div>
       </ModalProvider>
     </>
   )

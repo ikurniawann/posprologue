@@ -56,7 +56,26 @@ const AddCustomerPage: FC = () => {
           </div>
           <div id='kt_general_information' className='collapse show'>
             <form noValidate className='form'>
+
               <div className='card-body border-top p-9'>
+                <div className='row'>
+                  <div className="mb-10 fv-row fv-plugins-icon-container col-lg-6">
+                    <label className="required form-label">Category Name</label>
+                    <input type="text" name="category_name" className="form-control mb-2" placeholder="Product name" value="" />
+                  </div>
+                  <div className="mb-10 fv-row fv-plugins-icon-container col-lg-6">
+                    <label className="required form-label">Category Name</label>
+                    <input type="text" name="category_name" className="form-control mb-2" placeholder="Product name" value="" />
+                  </div>
+                  <div className="mb-10 fv-row fv-plugins-icon-container col-lg-6">
+                    <label className="required form-label">Category Name</label>
+                    <input type="text" name="category_name" className="form-control mb-2" placeholder="Product name" value="" />
+                  </div>
+                  <div className="mb-10 fv-row fv-plugins-icon-container col-lg-6">
+                    <label className="required form-label">Category Name</label>
+                    <input type="text" name="category_name" className="form-control mb-2" placeholder="Product name" value="" />
+                  </div>
+                </div>
                 <div className='row mb-6'>
                   <label className='col-lg-3 col-xxl-2 col-form-label fw-bold fs-6'>Profile Picture</label>
                   <div className='col-lg-9 col-xxl-10'>
