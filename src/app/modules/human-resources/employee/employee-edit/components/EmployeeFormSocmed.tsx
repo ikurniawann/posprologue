@@ -63,7 +63,7 @@ const EmployeeFormSocmed: React.FC<Props> = ({ readOnly }) => {
             <div className='col-12 mb-10'>
                 {formData.items.map((item, index) => (
                     <div key={index} className='row'>
-                        <div className={readOnly ? 'col-12' : `col-11`}>
+                        <div className={readOnly ? 'col-12' : `col-10`}>
                             <div className='row'>
                                 <div className='col-4 mb-10'>
                                     <label className='form-label'>Social Media</label>
@@ -95,25 +95,33 @@ const EmployeeFormSocmed: React.FC<Props> = ({ readOnly }) => {
                                 </div>
                             </div>
                         </div>
-                        {!readOnly && <div className='col-1 d-flex justify-content-center align-items-center'>
+                        {!readOnly && <div className='col-2 d-flex justify-content-center align-items-center'>
                             <button
-                                className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
                                 type='button'
+                                data-repeater-delete=''
                                 onClick={() => handleRemoveItem(index)}
+                                className='btn btn-sm btn-light-danger'
                             >
-                                <KTIcon iconName='trash' className='fs-2x text-danger' />
+                                <KTIcon iconName='cross' className='fs-1' />
+                                Delete
                             </button>
                         </div>}
                     </div>
                 ))}
-                {!readOnly && <button type='submit' className='btn btn-primary' onClick={() => {
-                    setFormData({
-                        ...formData,
-                        items: [...formData.items, initialForm],
-                    });
-                }}>
-                    Add Data
-                </button>}
+                {!readOnly &&
+                    <button
+                        type='submit'
+                        data-repeater-create=''
+                        className='btn btn-sm btn-light-primary'
+                        onClick={() => {
+                            setFormData({
+                                ...formData,
+                                items: [...formData.items, initialForm],
+                            });
+                        }}
+                    >
+                        <i className='ki-duotone ki-plus fs-2'></i>Add More
+                    </button>}
             </div>
         </>
     )
