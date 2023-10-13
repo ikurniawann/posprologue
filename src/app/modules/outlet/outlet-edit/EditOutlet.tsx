@@ -40,7 +40,7 @@ const EditOutletPage: FC = () => {
                   Configuration
                 </a>
               </li>
-              <li className='nav-item'>
+              {/* <li className='nav-item'>
                 <a
                   className='nav-link text-active-primary me-6'
                   data-bs-toggle='tab'
@@ -48,7 +48,7 @@ const EditOutletPage: FC = () => {
                 >
                   Partnership Contract
                 </a>
-              </li>
+              </li> */}
             </ul>
           </div>
         </KTCard>
@@ -109,7 +109,7 @@ const EditOutletPage: FC = () => {
                 <ConfigurationFormPage />
               </div>
             </div>
-            <div className='tab-pane fade' id='kt_tab_partnership_contract' role='tabpanel'>
+            {/* <div className='tab-pane fade' id='kt_tab_partnership_contract' role='tabpanel'>
               <div
                 className='card-header border-0 cursor-pointer'
                 role='button'
@@ -125,7 +125,7 @@ const EditOutletPage: FC = () => {
               <div id='kt_detail_information' className='collapse show'>
                 <PartnershipContractFormPage />
               </div>
-            </div>
+            </div> */}
           </div>
         </KTCard>
       </ModalProvider>

@@ -1,19 +1,21 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useProductForm } from '@/app/modules/product/product-edit/core/ProductFormProvider'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useProductForm} from '@/app/modules/product/product-edit/core/ProductFormProvider'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import { initialFilterOutletOrganization } from '../../core/_models'
+import {QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
+import {ModalProvider} from '../../../order/core/_ModalProvider'
+import {initialFilterOutletOrganization} from '../../core/_models'
 import {
+  createJoinOutletAndOrganization,
   createOutletOrganization,
   getOutletById,
   getOutletOrganizations,
+  updateJoinOutletAndOrganization,
   updateOutletOrganization,
 } from '../../core/_requests'
 
@@ -90,6 +92,8 @@ const OrganizationFormPage = () => {
   const [selectedOrganizationName, setSelectedOrganizationName] = useState<any>([])
   const [selectedBankName, setSelectedBankName] = useState<any>([])
   const [organizationList, setOrganizationList] = useState<any>([])
+  const [guidOrganization, setGuidOrganization] = useState<string>('')
+  const [guidJoinOutletAndOrganization, setGuidJoinAndOrganization] = useState<string>('')
   const {updateGeneralFormValid, updateGeneralFormValue} = useProductForm()
 
   const {data: response} = useQuery(
@@ -137,25 +141,94 @@ const OrganizationFormPage = () => {
     initialValues: organizationInitialValue,
     onSubmit: (values) => {
       if (!id) {
-        createOutletOrganization(values)
-          .then((data) => {
-            navigate('/master-data/outlet/list')
-          })
-          .catch((err) => console.error(err))
+        if (guidOrganization) {
+          updateOutletOrganization(guidOrganization, values)
+            .then((data) => {
+              console.log(data?.response?.data?.guid)
+              navigate('/master-data/outlet/list')
+              if (data?.response?.data.guid) {
+                const req = {
+                  outlet_guid: id,
+                  outlet_organization_guid: data?.response?.data?.guid,
+                }
+                createJoinOutletAndOrganization(req)
+                  .then((data) => {
+                    console.log(data?.response?.data?.guid)
+                    navigate('/master-data/outlet/list')
+                  })
+                  .catch((err) => console.error(err))
+              }
+            })
+            .catch((err) => console.error(err))
+        } else {
+          createOutletOrganization(values)
+            .then((data) => {
+              console.log(data?.response?.data?.guid)
+              if (data?.response?.data.guid) {
+                const req = {
+                  outlet_guid: id,
+                  outlet_organization_guid: data?.response?.data?.guid,
+                }
+                createJoinOutletAndOrganization(req)
+                  .then((data) => {
+                    console.log(data?.response?.data?.guid)
+                    navigate('/master-data/outlet/list')
+                  })
+                  .catch((err) => console.error(err))
+              }
+            })
+            .catch((err) => console.error(err))
+        }
+
         return
       }
-      updateOutletOrganization(id, values)
-        .then((data) => {
-          navigate('/master-data/outlet/list')
-        })
-        .catch((err) => console.error(err))
+      if (guidOrganization) {
+        updateOutletOrganization(guidOrganization, values)
+          .then((data) => {
+            console.log(data?.response?.data?.guid)
+            navigate('/master-data/outlet/list')
+            if (data?.response?.data.guid) {
+              const req = {
+                outlet_guid: id,
+                outlet_organization_guid: data?.response?.data?.guid,
+              }
+              updateJoinOutletAndOrganization(guidJoinOutletAndOrganization, req)
+                .then((data) => {
+                  console.log(data?.response?.data?.guid)
+                  navigate('/master-data/outlet/list')
+                })
+                .catch((err) => console.error(err))
+            }
+          })
+          .catch((err) => console.error(err))
+      } else {
+        createOutletOrganization(values)
+          .then((data) => {
+            console.log(data?.response?.data?.guid)
+            if (data?.response?.data.guid) {
+              const req = {
+                outlet_guid: id,
+                outlet_organization_guid: data?.response?.data?.guid,
+              }
+              updateJoinOutletAndOrganization(guidJoinOutletAndOrganization, req)
+                .then((data) => {
+                  console.log(data?.response?.data?.guid)
+                  navigate('/master-data/outlet/list')
+                })
+                .catch((err) => console.error(err))
+            }
+          })
+          .catch((err) => console.error(err))
+      }
     },
   })
 
   const onChangeSelected = (name: string) => (value) => {
+    console.log(value)
     if (name === 'organization_name') {
       setSelectedOrganizationName(value)
       setFieldValue('organization_name', value.label || '')
+      setGuidOrganization(value.value)
     } else if (name === 'bank_name') {
       setSelectedBankName(value)
       setFieldValue('bank_name', value.label || '')
@@ -165,6 +238,12 @@ const OrganizationFormPage = () => {
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
+      if (data?.outlet_organization?.outlet_organization_guid) {
+        setGuidOrganization(data?.outlet_organization?.outlet_organization_guid)
+      }
+      if (data?.outlet_organization?.guid) {
+        setGuidJoinAndOrganization(data?.outlet_organization?.guid)
+      }
       setValues({
         organization_name:
           data?.outlet_organization?.outlet_organization_data?.organization_name || '',
@@ -225,10 +304,8 @@ const OrganizationFormPage = () => {
                   onCreateOption={(inputValue) => {
                     const newValue = {label: inputValue, value: ''}
                     setSelectedOrganizationName(newValue)
-                    setValues({
-                      ...values,
-                      organization_name: inputValue || '',
-                    })
+                    setFieldValue('organization_name', inputValue || '')
+                    setGuidOrganization('')
                     organizationList.push(newValue)
                   }}
                 />
@@ -299,5 +376,4 @@ const OrganizationFormPage = () => {
   )
 }
 
-export { OrganizationFormPage }
-
+export {OrganizationFormPage}
