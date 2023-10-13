@@ -10,7 +10,7 @@ import * as Yup from 'yup'
 import {useFormik} from 'formik'
 import {Link, useNavigate, useParams} from 'react-router-dom'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {createProduct} from '../../core/_requests'
+import {createProduct, updateProduct} from '../../core/_requests'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useProductForm} from '../core/ProductFormProvider'
 
@@ -50,8 +50,13 @@ const ProductGeneral = () => {
   const {id} = useParams()
   const {data, refetch} = useDetailResponse()
   const navigate = useNavigate()
-  const {generatedVariants, collections, updateGeneralFormValid, updateGeneralFormValue} =
-    useProductForm()
+  const {
+    generatedVariants,
+    collections,
+    generalFormValue,
+    updateGeneralFormValid,
+    updateGeneralFormValue,
+  } = useProductForm()
 
   const {
     handleBlur,
@@ -65,7 +70,7 @@ const ProductGeneral = () => {
     isValid,
   } = useFormik({
     validationSchema: productScheme,
-    initialValues: productInitialValue,
+    initialValues: generalFormValue || productInitialValue,
     validateOnMount: false,
     validateOnBlur: true,
     onSubmit: (values) => {
@@ -83,7 +88,37 @@ const ProductGeneral = () => {
       }
 
       if (id) {
+        updateProduct(id, body)
+          .then((data) => {
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/master-data/product/list')
+            }
+          })
+          .catch((err) => {
+            console.error(err)
+          })
         return
+      }
+
+      if (isGeneratedVariantsValid()) {
+        const productVariants = generatedVariants.map((variant) => {
+          const obj = {
+            sku: variant?.sku,
+            barcode: variant?.barcode,
+            combination: variant?.result?.map((comb) => ({
+              type: comb.type,
+              variant: comb.value,
+            })),
+            weight: 0,
+            length: 0,
+            width: 0,
+            height: 0,
+          }
+
+          return obj
+        })
+
+        body.product_variant = productVariants as any
       }
 
       createProduct(body)
@@ -254,7 +289,7 @@ const ProductGeneral = () => {
                     onBlur={handleBlur('name')}
                     value={values.name}
                     isValid={!Boolean(errors.name)}
-                    errorMessage={touched?.name ? errors.name : ''}
+                    errorMessage={touched?.name ? (errors.name as string) : ''}
                   />
                 </div>
                 <div className='mb-10 col-12 col-lg-6'>
@@ -265,7 +300,7 @@ const ProductGeneral = () => {
                     onBlur={handleBlur('code_product')}
                     value={values.code_product}
                     isValid={!Boolean(errors.code_product)}
-                    errorMessage={touched?.code_product ? errors.code_product : ''}
+                    errorMessage={touched?.code_product ? (errors.code_product as string) : ''}
                   />
                 </div>
               </div>
