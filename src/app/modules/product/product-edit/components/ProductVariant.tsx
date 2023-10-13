@@ -85,7 +85,7 @@ const ProductVariant = () => {
       })
 
       setFormVariant(tmpFormVariant)
-      onGenerateCombinations(tmpFormVariant)
+      onGenerateCombinations(tmpFormVariant, false)
     }
   }
 
@@ -158,7 +158,7 @@ const ProductVariant = () => {
     setFormVariant(copyVariant)
   }
 
-  const onGenerateCombinations = (variants = formVariant) => {
+  const onGenerateCombinations = (variants = formVariant, resetSkuAndBarcode = true) => {
     const generateVariantCombinations = (
       data: any,
       index: number,
@@ -199,7 +199,7 @@ const ProductVariant = () => {
         sku: '',
         barcode: '',
       }
-      if (!isNew) {
+      if (!isNew && !resetSkuAndBarcode) {
         obj.sku = arrResult[0].sku_code
         obj.barcode = arrResult[0].barcode
       }
