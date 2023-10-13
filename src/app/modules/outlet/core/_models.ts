@@ -103,7 +103,7 @@ export type OutletOrganizationData = {
 
 export type OutletConfiguration = {
   guid?: string
-  email?: string
+  email?: EmailConfiguration[]
   created_at?: Date
   created_by?: string
   updated_at?: Date

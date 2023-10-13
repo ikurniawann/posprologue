@@ -1,13 +1,13 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useProductForm } from '@/app/modules/product/product-edit/core/ProductFormProvider'
-import { useFormik } from 'formik'
-import { ChangeEvent, useEffect, useMemo, useState } from 'react'
-import { useQuery } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useProductForm} from '@/app/modules/product/product-edit/core/ProductFormProvider'
+import {useFormik} from 'formik'
+import {ChangeEvent, useEffect, useMemo, useState} from 'react'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { KTIcon, QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
+import {KTIcon, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
+import {ModalProvider} from '../../../order/core/_ModalProvider'
 import {
   initialCreateOutletConfiguration,
   initialUpdateOutletConfiguration,
@@ -36,6 +36,7 @@ const configurationInitialValue = {
   tax_amount: '0',
   service_amount: '0',
   tax_order_number: 1,
+  guid_configuration: '',
 }
 
 type BaseOption = {
@@ -62,7 +63,7 @@ const ConfigurationFormPage = () => {
   const {id} = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [formDynamic, setFormDynamic] = useState(initialFormDynamic)
+  const [formDynamic, setFormDynamic] = useState<FormDynamicProps[]>([])
   const {updateGeneralFormValid, updateGeneralFormValue} = useProductForm()
 
   const {data: response} = useQuery(
@@ -93,6 +94,7 @@ const ConfigurationFormPage = () => {
   }
 
   const onChangePushmailType = (index: number) => (newValue) => {
+    console.log(newValue)
     const copyVariant = [...formDynamic]
     copyVariant[index].pushmailType = newValue
     setFormDynamic(copyVariant)
@@ -179,22 +181,28 @@ const ConfigurationFormPage = () => {
       updateRequestBody.service_amount = values.service_amount
       updateRequestBody.tax_amount = values.tax_amount
 
+      console.log(updateRequestBody.email)
+      console.log(formDynamic)
       formDynamic.forEach((element) => {
-        const req = {
-          type: element.pushmailType?.label || '',
-          email: element.email || '',
-          custom_field: element.customField || null,
+        if (element.pushmailType) {
+          const req = {
+            type: element.pushmailType?.label || '',
+            email: element.email || '',
+            custom_field: element.customField || null,
+          }
+          updateRequestBody?.email?.push(req)
         }
-        updateRequestBody?.email?.push(req)
       })
 
-      console.log(updateRequestBody)
+      console.log(updateRequestBody.email)
 
-      updateOutletConfiguration(id, updateRequestBody)
-        .then((data) => {
-          navigate('/master-data/outlet/list')
-        })
-        .catch((err) => console.error(err))
+      if (values.guid_configuration) {
+        updateOutletConfiguration(values.guid_configuration, updateRequestBody)
+          .then((data) => {
+            navigate('/master-data/outlet/list')
+          })
+          .catch((err) => console.error(err))
+      }
     },
   })
 
@@ -205,7 +213,26 @@ const ConfigurationFormPage = () => {
         tax_amount: data?.outlet_configuration?.tax_amount?.toString() || '0',
         service_amount: data?.outlet_configuration?.service_amount?.toString() || '0',
         tax_order_number: data?.outlet_configuration?.tax_order_number || 1,
+        guid_configuration: data?.outlet_configuration?.guid || '',
       })
+      if (data?.outlet_configuration?.email) {
+        data?.outlet_configuration?.email.forEach((element) => {
+
+          const type = {
+            label: element.type || '',
+            value: element.type || ''
+          }
+
+          setFormDynamic((prevValue) => [
+            ...prevValue,
+            {
+              pushmailType: type,
+              email: element.email || '',
+              customField: element.custom_field || '',
+            },
+          ])
+        })
+      }
     }
   }, [response])
 
@@ -288,6 +315,7 @@ const ConfigurationFormPage = () => {
                       value={form?.pushmailType}
                       onChange={onChangePushmailType(ix)}
                       isClearable
+                      isDisabled={isReadOnly}
                     />
                   </div>
                 </div>
@@ -375,5 +403,4 @@ const ConfigurationFormPage = () => {
   )
 }
 
-export { ConfigurationFormPage }
-
+export {ConfigurationFormPage}
