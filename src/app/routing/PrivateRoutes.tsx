@@ -14,7 +14,7 @@ import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardF
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
 import CustomerListWrapper from '../modules/sales-marketing/customer/customer-list/CustomerList'
 import AddCustomerWrapper from '../modules/sales-marketing/customer/customer-add/AddCustomer'
-import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-edit/EditCustomer'
+import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-edit/CustomerEdit'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
 import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'

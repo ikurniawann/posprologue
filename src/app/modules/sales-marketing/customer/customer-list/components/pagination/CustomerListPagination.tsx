@@ -14,7 +14,7 @@ import { Pagination } from 'react-bootstrap'
 //   return label
 // }
 
-const OutletListPagination = () => {
+const CustomerListPagination = () => {
   // const pagination = useQueryResponsePagination()
   // const isLoading = useQueryResponseLoading()
   // const {updateState} = useQueryRequest()
@@ -188,5 +188,5 @@ const OutletListPagination = () => {
   )
 }
 
-export { OutletListPagination }
+export { CustomerListPagination }
 
