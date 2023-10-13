@@ -46,6 +46,7 @@ export function AsideMenuMain() {
         </div>
       </div>
       <AsideMenuItem to='/apps/user-management/users' icon='setting' title='User management' />
+      <AsideMenuItem to='/apps/user-management/approval-configuration/list' icon='setting' title='Approval Configuration' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
@@ -93,7 +94,7 @@ export function AsideMenuMain() {
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>
-            Finance of Accounting
+            Finance & Accounting
           </span>
         </div>
       </div>

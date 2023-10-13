@@ -57,6 +57,7 @@ const PrivateRoutes = () => {
   const PurchaseOrderInvoicePage = lazy(
     () => import('../modules/purchase-order-invoice/PurchaseOrderInvoicePage')
   )
+  const ApprovalConfigurationPage = lazy(() => import('../modules/approval-configuration/ApprovalConfigurationPage'))
 
   return (
     <Routes>
@@ -68,9 +69,6 @@ const PrivateRoutes = () => {
         <Route path='book-order' element={<BookOrderPage />} />
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
-        {/* <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
-        <Route path='human-resource/employee/add' element={<AddEmployeeWrapper />} />
-        <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} /> */}
         <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
         <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
         <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
@@ -161,6 +159,7 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <UsersPage />
+              <ApprovalConfigurationPage />
             </SuspensedView>
           }
         />
