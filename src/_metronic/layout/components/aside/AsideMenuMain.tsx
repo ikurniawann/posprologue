@@ -46,6 +46,7 @@ export function AsideMenuMain() {
         </div>
       </div>
       <AsideMenuItem to='/apps/user-management/users' icon='setting' title='User management' />
+      <AsideMenuItem to='/apps/user-management/approval-configuration/list' icon='setting' title='Approval Configuration' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
