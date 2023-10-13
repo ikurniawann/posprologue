@@ -18,6 +18,7 @@ import { initialFilterJob } from '@/app/core/master-data/job/_models'
 import { getJobDropdown } from '@/app/core/master-data/job/_requests'
 import { useDropzone } from 'react-dropzone'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { EmployeeFormSocmed } from './EmployeeFormSocmed'
 
 const employeeScheme = Yup.object().shape({
   fullname: Yup.string().required('Fullname tidak boleh kosong'),
@@ -36,7 +37,7 @@ const employeeScheme = Yup.object().shape({
   department_id: Yup.string().required('Department tidak boleh kosong'),
   outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
   brand_id: Yup.string().required('Sub brand tidak boleh kosong'),
-  group_id: Yup.string().required('Brand'),
+  group_id: Yup.string().required('Brand tidak boleh kosong'),
 })
 
 const employeeInitialValue = {
@@ -107,6 +108,57 @@ const optionsEducations = [
   { value: 'Doctor', label: 'Doctor' },
 ]
 
+const optionsBank = [
+  { value: 'Bank Mandiri', label: 'Bank Mandiri' },
+  { value: 'Bank Negara Indonesia (BNI)', label: 'Bank Negara Indonesia (BNI)' },
+  { value: 'Bank Central Asia (BCA)', label: 'Bank Central Asia (BCA)' },
+  { value: 'Bank Rakyat Indonesia (BRI)', label: 'Bank Rakyat Indonesia (BRI)' },
+  { value: 'Bank Tabungan Negara (BTN)', label: 'Bank Tabungan Negara (BTN)' },
+  { value: 'CIMB Niaga', label: 'CIMB Niaga' },
+  { value: 'Bank Danamon', label: 'Bank Danamon' },
+  { value: 'Bank Permata', label: 'Bank Permata' },
+  { value: 'Bank Panin', label: 'Bank Panin' },
+  { value: 'Bank Mega', label: 'Bank Mega' },
+  { value: 'Bank OCBC NISP', label: 'Bank OCBC NISP' },
+  { value: 'Bank Maybank Indonesia', label: 'Bank Maybank Indonesia' },
+  { value: 'Bank BTPN', label: 'Bank BTPN' },
+  { value: 'Bank Bukopin', label: 'Bank Bukopin' },
+  { value: 'Bank Syariah Mandiri', label: 'Bank Syariah Mandiri' },
+  { value: 'Bank Victoria International', label: 'Bank Victoria International' },
+  { value: 'Bank Mestika Dharma', label: 'Bank Mestika Dharma' },
+  { value: 'Bank Sinarmas', label: 'Bank Sinarmas' },
+  { value: 'Bank Jatim', label: 'Bank Jatim' },
+  { value: 'Bank DKI', label: 'Bank DKI' },
+  { value: 'Bank Kaltimtara', label: 'Bank Kaltimtara' },
+  { value: 'Bank Lampung', label: 'Bank Lampung' },
+  { value: 'Bank Sulselbar', label: 'Bank Sulselbar' },
+  { value: 'Bank Kalteng', label: 'Bank Kalteng' },
+  { value: 'Bank Papua', label: 'Bank Papua' },
+  { value: 'Bank BJB', label: 'Bank BJB' },
+  { value: 'Bank Sumsel Babel', label: 'Bank Sumsel Babel' },
+  { value: 'Bank Jateng', label: 'Bank Jateng' },
+  { value: 'Bank Kalbar', label: 'Bank Kalbar' },
+  { value: 'Bank Kalsel', label: 'Bank Kalsel' },
+  { value: 'Bank DIY', label: 'Bank DIY' },
+  { value: 'Bank Kaltara', label: 'Bank Kaltara' },
+  { value: 'Bank SulutGo', label: 'Bank SulutGo' },
+  { value: 'Bank Sultra', label: 'Bank Sultra' },
+  { value: 'Bank NTB', label: 'Bank NTB' },
+  { value: 'Bank NTT', label: 'Bank NTT' },
+  { value: 'Bank Maluku Malut', label: 'Bank Maluku Malut' },
+  { value: 'Bank Aceh', label: 'Bank Aceh' },
+  { value: 'Bank Nagari', label: 'Bank Nagari' },
+  { value: 'Bank Jambi', label: 'Bank Jambi' },
+  { value: 'Bank Bengkulu', label: 'Bank Bengkulu' },
+  { value: 'Bank Lampung', label: 'Bank Lampung' },
+  { value: 'Bank Papua Barat', label: 'Bank Papua Barat' },
+  { value: 'Bank Sulawesi Tenggara', label: 'Bank Sulawesi Tenggara' },
+  { value: 'Bank Kaltara', label: 'Bank Kaltara' },
+  { value: 'Bank Daerah Bali', label: 'Bank Daerah Bali' },
+  { value: 'Bank Bengkalis', label: 'Bank Bengkalis' },
+  { value: 'Bank Jago', label: 'Bank Jago' },
+]
+
 const EmployeeForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
@@ -115,6 +167,7 @@ const EmployeeForm = () => {
   const [genders] = useState(optionsGender)
   const [maritalStatus] = useState(optionsMaritalStatus)
   const [educations] = useState(optionsEducations)
+  const [banks] = useState(optionsBank)
   const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
@@ -217,7 +270,7 @@ const EmployeeForm = () => {
     }
   };
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+  const { handleChange, handleBlur, values, touched, errors, handleSubmit, setValues } = useFormik({
     validationSchema: employeeScheme,
     initialValues: employeeInitialValue,
     onSubmit: (values) => {
@@ -508,6 +561,8 @@ const EmployeeForm = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadOutlet}
                       placeholder='Select Outlet'
+                      isValid={!Boolean(errors?.outlet_id)}
+                      errorMessage={errors?.outlet_id}
                       isDisabled={isReadOnly}
                       value={values.outlet_id ? { label: values.outlet_name, value: values.outlet_id } : null}
                       onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_id: e.value })}
@@ -518,6 +573,8 @@ const EmployeeForm = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadBrand}
                       placeholder='Select Brand'
+                      isValid={!Boolean(errors?.group_id)}
+                      errorMessage={errors?.group_id}
                       isDisabled={isReadOnly}
                       value={values.group_id ? { label: values.group_name, value: values.group_id } : null}
                       onChange={(e: any) => setValues({ ...values, group_name: e.label, group_id: e.value })}
@@ -528,6 +585,8 @@ const EmployeeForm = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadSubBrand}
                       placeholder='Select Sub Brand'
+                      isValid={!Boolean(errors?.brand_id)}
+                      errorMessage={errors?.brand_id}
                       isDisabled={isReadOnly}
                       value={values.brand_id ? { label: values.brand_name, value: values.brand_id } : null}
                       onChange={(e: any) => setValues({ ...values, brand_name: e.label, brand_id: e.value })}
@@ -560,6 +619,8 @@ const EmployeeForm = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadJobs}
                       placeholder='Select Job Title'
+                      isValid={!Boolean(errors?.job_id)}
+                      errorMessage={errors?.job_id}
                       isDisabled={isReadOnly}
                       value={values.job_id ? { label: values.job_name, value: values.job_id } : null}
                       onChange={(e: any) => setValues({ ...values, job_name: e.label, job_id: e.value })}
@@ -595,6 +656,8 @@ const EmployeeForm = () => {
                     <DropdownSelect
                       options={genders}
                       placeholder='Select Gender'
+                      isValid={!Boolean(errors?.gender)}
+                      errorMessage={errors?.gender}
                       isDisabled={isReadOnly}
                       value={values.gender ? { label: values.gender, value: values.gender } : null}
                       onChange={(e: any) => setValues({ ...values, gender: e.label })}
@@ -616,6 +679,8 @@ const EmployeeForm = () => {
                     <DropdownSelect
                       options={maritalStatus}
                       placeholder='Select Marital Status'
+                      isValid={!Boolean(errors?.marital_status)}
+                      errorMessage={errors?.marital_status}
                       isDisabled={isReadOnly}
                       value={values.marital_status ? { label: values.marital_status, value: values.marital_status } : null}
                       onChange={(e: any) => setValues({ ...values, marital_status: e.label })}
@@ -626,6 +691,8 @@ const EmployeeForm = () => {
                     <DropdownSelect
                       options={educations}
                       placeholder='Select Education'
+                      isValid={!Boolean(errors?.education)}
+                      errorMessage={errors?.education}
                       isDisabled={isReadOnly}
                       value={values.education ? { label: values.education, value: values.education } : null}
                       onChange={(e: any) => setValues({ ...values, education: e.label })}
@@ -730,8 +797,8 @@ const EmployeeForm = () => {
                   </div>
                   <div className='col-6 mb-10'>
                     <label className='form-label'>Bank</label>
-                    <DropdownAsyncSelect
-                      loadOptions={loadBrand}
+                    <DropdownSelect
+                      options={banks}
                       placeholder='Select Bank'
                       isDisabled={isReadOnly}
                       value={values.bank_name ? { label: values.bank_name, value: values.bank_name } : null}
@@ -774,38 +841,7 @@ const EmployeeForm = () => {
                       required={false}
                     />
                   </div>
-                  <div className='col-4 mb-10'>
-                    <label className='form-label'>Social Media</label>
-                    <DropdownSelect
-                      options={genders}
-                      placeholder='Select Social Media'
-                      isDisabled={isReadOnly}
-                    />
-                  </div>
-                  <div className='col-4 mb-10'>
-                    <InputGroup
-                      label='Username'
-                      // isValid={!Boolean(errors?.basic_salary)}
-                      // errorMessage={errors?.basic_salary}
-                      // value={values.basic_salary}
-                      onChange={handleChange('name')}
-                      onBlur={handleBlur('name')}
-                      readOnly={isReadOnly}
-                      required={false}
-                    />
-                  </div>
-                  <div className='col-4 mb-10'>
-                    <InputGroup
-                      label='Url'
-                      // isValid={!Boolean(errors?.basic_salary)}
-                      // errorMessage={errors?.basic_salary}
-                      // value={values.basic_salary}
-                      onChange={handleChange('name')}
-                      onBlur={handleBlur('name')}
-                      readOnly={isReadOnly}
-                      required={false}
-                    />
-                  </div>
+                  <EmployeeFormSocmed readOnly={isReadOnly} />
                   <div className='col-6 mb-10'>
                     <label className='form-label'>CV</label>
                     <div className='col-lg-8'>

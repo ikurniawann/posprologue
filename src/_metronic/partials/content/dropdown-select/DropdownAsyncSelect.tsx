@@ -17,6 +17,8 @@ type Props = {
   isDisabled?: boolean
   loadOptions?: any
   onBlur?: FocusEventHandler<HTMLInputElement>
+  isValid?: boolean
+  errorMessage?: string
 }
 
 const DropdownAsyncSelect: FC<Props> = ({
@@ -32,6 +34,8 @@ const DropdownAsyncSelect: FC<Props> = ({
   isDisabled,
   loadOptions,
   onBlur,
+  isValid,
+  errorMessage,
 }) => {
   if (isCreatable) {
     return (
@@ -66,6 +70,7 @@ const DropdownAsyncSelect: FC<Props> = ({
   }
 
   return (
+    <>
     <AsyncSelect
       components={{
         IndicatorSeparator: null,
@@ -91,6 +96,8 @@ const DropdownAsyncSelect: FC<Props> = ({
       loadOptions={loadOptions}
       isDisabled={isDisabled}
     />
+    {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
+    </>
   )
 }
 

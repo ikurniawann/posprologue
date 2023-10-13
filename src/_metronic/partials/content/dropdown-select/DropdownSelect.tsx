@@ -1,6 +1,6 @@
 import clsx from 'clsx'
-import {FC, FocusEventHandler, ReactNode} from 'react'
-import Select, {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
+import { FC, FocusEventHandler, ReactNode } from 'react'
+import Select, { ActionMeta, GroupBase, OptionsOrGroups, components, Options } from 'react-select'
 import Creatable from 'react-select/creatable'
 
 type Props = {
@@ -15,6 +15,8 @@ type Props = {
   isClearable?: boolean
   isDisabled?: boolean
   onBlur?: FocusEventHandler<HTMLInputElement>
+  isValid?: boolean
+  errorMessage?: string
 }
 
 const DropdownSelect: FC<Props> = ({
@@ -29,6 +31,8 @@ const DropdownSelect: FC<Props> = ({
   isClearable,
   isDisabled,
   onBlur,
+  isValid,
+  errorMessage,
 }) => {
   if (isCreatable) {
     return (
@@ -63,29 +67,32 @@ const DropdownSelect: FC<Props> = ({
   }
 
   return (
-    <Select
-      components={{
-        IndicatorSeparator: null,
-        Control: (props) => (
-          <components.Control
-            {...props}
-            className={clsx(props.className, 'custom-dropdown-control')}
-          />
-        ),
-        Input: (props) => (
-          <components.Input {...props} className={clsx(props.className, 'custom-dropdown-input')} />
-        ),
-      }}
-      isMulti={isMulti}
-      options={options}
-      onChange={onChange}
-      onBlur={onBlur}
-      placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
-      value={value}
-      isClearable={isClearable}
-      isDisabled={isDisabled}
-    />
+    <>
+      <Select
+        components={{
+          IndicatorSeparator: null,
+          Control: (props) => (
+            <components.Control
+              {...props}
+              className={clsx(props.className, 'custom-dropdown-control')}
+            />
+          ),
+          Input: (props) => (
+            <components.Input {...props} className={clsx(props.className, 'custom-dropdown-input')} />
+          ),
+        }}
+        isMulti={isMulti}
+        options={options}
+        onChange={onChange}
+        onBlur={onBlur}
+        placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
+        value={value}
+        isClearable={isClearable}
+        isDisabled={isDisabled}
+      />
+      {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
+    </>
   )
 }
 
-export {DropdownSelect}
+export { DropdownSelect }
