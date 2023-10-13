@@ -4,8 +4,8 @@ import PurchaseOrderInvoiceListWrapper from './purchase-order-invoice-list/Purch
 import PurchaseOrderInvoiceEditWrapper from './purchase-order-invoice-edit/PurchaseOrderInvoiceEdit'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Finance & Accounting',
-    path: '/finance-of-accounting/purchase-order-invoice/list',
+    title: 'Invoice',
+    path: '/invoice/purchase-order-invoice/list',
     isSeparator: false,
     isActive: false,
   },
@@ -20,7 +20,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Purchase Order Invoice',
-    path: '/finance-of-accounting/purchase-order-invoice/list',
+    path: '/invoice/purchase-order-invoice/list',
     isSeparator: false,
     isActive: false,
   },
@@ -32,7 +32,7 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   },
   {
     title: ' Purchase Order Invoice',
-    path: '/finance-of-accounting/purchase-order-invoice/list',
+    path: '/invoice/purchase-order-invoice/list',
     isSeparator: false,
     isActive: false,
   },
@@ -86,7 +86,7 @@ const PurchaseOrderInvoicePage = () => {
             </>
           }
         />
-        <Route index element={<Navigate to='/finance-of-accounting/purchase-order-invoice/list' />} />
+        <Route index element={<Navigate to='/invoice/purchase-order-invoice/list' />} />
       </Route>
     </Routes>
   )

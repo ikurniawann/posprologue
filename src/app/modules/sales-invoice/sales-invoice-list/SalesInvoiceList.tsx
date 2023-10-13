@@ -32,7 +32,7 @@ const SalesInvoiceListPage: FC = () => {
               {<ChartOfAccountListFilter />}
               {/* end::Group actions */}
               {/* begin::Add user */}
-              <Link to='/finance-of-accounting/sales-invoice/add' className='link-primary'>
+              <Link to='/invoice/sales-invoice/add' className='link-primary'>
                 <button type='button' className='btn btn-primary ms-5'>
                   <KTIcon iconName='plus' className='fs-2' />
                   Add Sales Invoice

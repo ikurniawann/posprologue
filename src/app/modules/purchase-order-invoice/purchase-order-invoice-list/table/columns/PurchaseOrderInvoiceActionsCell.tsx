@@ -16,7 +16,7 @@ const PurchaseOrderInvoiceActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link to='/finance-of-accounting/purchase-order-invoice/edit/true' className='link-primary'>
+        <Link to='/invoice/purchase-order-invoice/edit/true' className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <i className='ki-duotone ki-eye fs-3'>
               <span className='path1'></span>
@@ -25,7 +25,7 @@ const PurchaseOrderInvoiceActionsCell: FC<Props> = ({id}) => {
             </i>
           </a>
         </Link>
-        <Link to='/finance-of-accounting/purchase-order-invoice/edit/false' className='link-primary'>
+        <Link to='/invoice/purchase-order-invoice/edit/false' className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <i className='ki-duotone ki-pencil fs-3'>
               <span className='path1' />

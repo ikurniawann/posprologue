@@ -4,8 +4,8 @@ import SalesInvoiceListWrapper from './sales-invoice-list/SalesInvoiceList'
 import SalesInvoiceEditWrapper from './sales-invoice-edit/SalesInvoiceEdit'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Finance & Accounting',
-    path: '/finance-of-accounting/sales-invoice/list',
+    title: 'Invoice',
+    path: '/invoice/sales-invoice/list',
     isSeparator: false,
     isActive: false,
   },
@@ -20,7 +20,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Sales Invoice',
-    path: '/finance-of-accounting/sales-invoice/list',
+    path: '/invoice/sales-invoice/list',
     isSeparator: false,
     isActive: false,
   },
@@ -32,7 +32,7 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   },
   {
     title: ' Sales Invoice',
-    path: '/finance-of-accounting/sales-invoice/list',
+    path: '/invoice/sales-invoice/list',
     isSeparator: false,
     isActive: false,
   },
@@ -63,7 +63,7 @@ const SalesInvoicePage = () => {
           path='/sales-invoice/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add  Sales Employee</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Sales invoice</PageTitle>
               <SalesInvoiceEditWrapper />
             </>
           }
@@ -72,7 +72,7 @@ const SalesInvoicePage = () => {
           path='/sales-invoice/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit  Sales Employee</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Sales invoice</PageTitle>
               <SalesInvoiceEditWrapper />
             </>
           }
@@ -81,12 +81,12 @@ const SalesInvoicePage = () => {
           path='/sales-invoice/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Chart Of Account Detail</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Sales Invoice Detail</PageTitle>
               <SalesInvoiceEditWrapper />
             </>
           }
         />
-        <Route index element={<Navigate to='/finance-of-accounting/sales-invoice/list' />} />
+        <Route index element={<Navigate to='/invoice/sales-invoice/list' />} />
       </Route>
     </Routes>
   )

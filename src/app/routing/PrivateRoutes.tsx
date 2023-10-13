@@ -111,6 +111,13 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <ChartOfAccountPage />
+            </SuspensedView>
+          }
+        />
+         <Route
+          path='invoice/*'
+          element={
+            <SuspensedView>
               <PurchaseOrderInvoicePage />
               <SalesInvoicePage />
             </SuspensedView>
