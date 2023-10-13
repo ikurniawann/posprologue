@@ -28,8 +28,6 @@ const contractEmployeeScheme = Yup.object().shape({
   end_of_contract: Yup.string().required('End of contract tidak boleh kosong'),
   contract_status: Yup.string().required('Contract status tidak boleh kosong'),
   basic_salary: Yup.string().required('Basic Salary tidak boleh kosong'),
-  // allowances: Yup.string().required('Allowances tidak boleh kosong'),
-  // company: Yup.string().required('Company tidak boleh kosong'),
 })
 
 const contractEmployeeInitialValue = {
@@ -38,6 +36,7 @@ const contractEmployeeInitialValue = {
   outlet_name: '',
   contract_type: '',
   department: '',
+  department_name: '',
   job_title: '',
   job_level: '',
   join_date: '',
@@ -58,12 +57,19 @@ const optionsContractType = [
   { value: 'consultant', label: 'Consultant' },
 ]
 
+const optionsContractStatus = [
+  { value: 'Contract', label: 'Contract' },
+  { value: 'Promotion', label: 'Promotion' },
+  { value: 'Demotion', label: 'Demotion' },
+]
+
 const ContractEmployeeForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [contractsType] = useState(optionsContractType)
+  const [contractsStatus] = useState(optionsContractStatus)
   const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
@@ -134,7 +140,7 @@ const ContractEmployeeForm = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.job_title,
-        job_level: item.level,
+        job_level: item?.level?.guid,
       }));
 
       return options;
@@ -148,20 +154,21 @@ const ContractEmployeeForm = () => {
     validationSchema: contractEmployeeScheme,
     initialValues: contractEmployeeInitialValue,
     onSubmit: (values) => {
-      if (!id) {
-        createContractEmployee(values)
-          .then((data) => {
-            navigate('/human-resources/contract-employee/list')
-          })
-          .catch((err) => console.error(err))
-        return
-      }
+      console.log(values);
+      // if (!id) {
+      //   createContractEmployee(values)
+      //     .then((data) => {
+      //       navigate('/human-resources/contract-employee/list')
+      //     })
+      //     .catch((err) => console.error(err))
+      //   return
+      // }
 
-      updateContractEmployee(id, values)
-        .then((data) => {
-          navigate('/human-resources/contract-employee/list')
-        })
-        .catch((err) => console.error(err))
+      // updateContractEmployee(id, values)
+      //   .then((data) => {
+      //     navigate('/human-resources/contract-employee/list')
+      //   })
+      //   .catch((err) => console.error(err))
     },
   })
 
@@ -174,6 +181,7 @@ const ContractEmployeeForm = () => {
         outlet_name: data?.outlet_data?.name || '',
         contract_type: data?.contract_type || '',
         department: data?.employee_data?.department_id || '',
+        department_name: data?.department || '',
         job_title: data?.job_title || '',
         job_level: data?.job_level || '',
         join_date: data?.join_date || '',
@@ -230,56 +238,76 @@ const ContractEmployeeForm = () => {
           </div>
           <div className='card-body pt-0'>
             <div className='row'>
-              <div className='col-12 mb-10'>
+              <div className='col-6 mb-10'>
                 <label className='required form-label'>Outlet</label>
                 <DropdownAsyncSelect
                   loadOptions={loadOutlet}
                   placeholder='Select Outlet'
+                  isValid={!Boolean(errors?.outlet_guid)}
+                  errorMessage={errors?.outlet_guid}
                   isDisabled={isReadOnly}
                   value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
                   onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
                 />
               </div>
-              <div className='col-12 mb-10'>
+              <div className='col-6 mb-10'>
                 <label className='required form-label'>Contract Type</label>
                 <DropdownSelect
                   options={contractsType}
                   placeholder='Select Contract Type'
+                  isValid={!Boolean(errors?.contract_type)}
+                  errorMessage={errors?.contract_type}
                   isDisabled={isReadOnly}
                   value={values.contract_type ? { label: values.contract_type, value: values.contract_type } : null}
                   onChange={(e: any) => setValues({ ...values, contract_type: e.label })}
                 />
               </div>
-              <div className='col-12 mb-10'>
+              <div className='col-6 mb-10'>
+                <label className='required form-label'>Contract Status</label>
+                <DropdownSelect
+                  options={contractsStatus}
+                  placeholder='Select Contract Status'
+                  isValid={!Boolean(errors?.contract_status)}
+                  errorMessage={errors?.contract_status}
+                  isDisabled={isReadOnly}
+                  value={values.contract_status ? { label: values.contract_status, value: values.contract_status } : null}
+                  onChange={(e: any) => setValues({ ...values, contract_status: e.label })}
+                />
+              </div>
+              <div className='col-6 mb-10'>
                 <label className='required form-label'>Department</label>
                 <DropdownAsyncSelect
                   loadOptions={loadDepartment}
                   placeholder='Select Department'
+                  isValid={!Boolean(errors?.department)}
+                  errorMessage={errors?.department}
                   isDisabled={isReadOnly}
-                  value={values.department ? { label: values.department, value: values.department } : null}
-                  onChange={(e: any) => setValues({ ...values, department: e.label })}
+                  value={values.department ? { label: values.department_name, value: values.department } : null}
+                  onChange={(e: any) => setValues({ ...values, department: e.label, department_name: e.label })}
                 />
               </div>
-              <div className='col-12 mb-10'>
+              <div className='col-6 mb-10'>
                 <label className='required form-label'>Job Title</label>
                 <DropdownAsyncSelect
                   loadOptions={loadJobs}
                   placeholder='Select Job Title'
+                  isValid={!Boolean(errors?.job_title)}
+                  errorMessage={errors?.job_title}
                   isDisabled={isReadOnly}
                   value={values.job_title ? { label: values.job_title, value: values.job_title } : null}
                   onChange={(e: any) => setValues({ ...values, job_title: e.label, job_level: e.job_level })}
                 />
               </div>
-              <div className='col-12 mb-10'>
+              <div className='col-6 mb-10'>
                 <label className='required form-label'>Join Date</label>
                 <DateRangePicker
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('DD/MM/yyyy'),
+                    startDate: moment().format('MM/dd/yyyy'),
                   }}
-                  onCallback={(join_date) => {
-                    setValues({ ...values, join_date: moment(join_date).format('DD/MM/yyyy') })
+                  onCallback={(start) => {
+                    setValues({ ...values, join_date: moment(start).format('yyyy-MM-DD') })
                   }}
                 >
                   <div className='d-flex align-items-center position-relative w-100'>
@@ -301,10 +329,10 @@ const ContractEmployeeForm = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('DD/MM/yyyy'),
+                    startDate: moment().format('MM/dd/yyyy'),
                   }}
                   onCallback={(start) => {
-                    setValues({ ...values, start_of_contract: moment(start).format('DD/MM/yyyy') })
+                    setValues({ ...values, start_of_contract: moment(start).format('yyyy-MM-DD') })
                   }}
                 >
                   <div className='d-flex align-items-center position-relative w-100'>
@@ -326,10 +354,10 @@ const ContractEmployeeForm = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('DD/MM/yyyy'),
+                    startDate: moment().format('MM/dd/yyyy'),
                   }}
                   onCallback={(end) => {
-                    setValues({ ...values, end_of_contract: moment(end).format('DD/MM/yyyy') })
+                    setValues({ ...values, end_of_contract: moment(end).format('yyyy-MM-DD') })
                   }}
                 >
                   <div className='d-flex align-items-center position-relative w-100'>
@@ -345,18 +373,19 @@ const ContractEmployeeForm = () => {
                   </div>
                 </DateRangePicker>
               </div>
-              <div className='col-12 mb-10'>
+              <div className='col-6 mb-10'>
                 <InputGroup
                   type='number'
-                  label='Basic Sallary'
+                  label='Basic Salary'
                   isValid={!Boolean(errors?.basic_salary)}
                   errorMessage={errors?.basic_salary}
                   value={values.basic_salary}
-                  onChange={handleChange('name')}
-                  onBlur={handleBlur('name')}
+                  onChange={handleChange('basic_salary')}
+                  onBlur={handleBlur('basic_salary')}
                   readOnly={isReadOnly}
                 />
               </div>
+              <div className='col-12'>
               <div className='col-6 mb-10'>
                 <label className='form-label'>Media</label>
                 <div className='card-body pt-0'>
@@ -410,6 +439,7 @@ const ContractEmployeeForm = () => {
                   </div>
                   <div className='text-muted fs-7'>Set the product media gallery.</div>
                 </div>
+              </div>
               </div>
             </div>
           </div>

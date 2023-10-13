@@ -25,16 +25,13 @@ const employeeScheme = Yup.object().shape({
   nickname: Yup.string().required('Nickname tidak boleh kosong'),
   date_of_birth: Yup.string().required('Date of birth tidak boleh kosong'),
   gender: Yup.string().required('Gender tidak boleh kosong'), // Look at the api commons
-  address_id_card: Yup.string().required('Address id card tidak boleh kosong'),
-  address_domicile: Yup.string().required('Address domicile tidak boleh kosong'),
   marital_status: Yup.string().required('Marital status tidak boleh kosong'), // Look at the api commons
   education: Yup.string().required('Education tidak boleh kosong'), // Look at the api commons
-  email: Yup.string().required('Email tidak boleh kosong'),
   phone_number: Yup.string().required('Phone number tidak boleh kosong'),
   join_date: Yup.string().required('Join date tidak boleh kosong'),
-  url_profile_picture: Yup.string().required('Profile picture tidak boleh kosong'),
+  // url_profile_picture: Yup.string().required('Profile picture tidak boleh kosong'),
   job_id: Yup.string().required('Job title tidak boleh kosong'),
-  department_id: Yup.string().required('Department tidak boleh kosong'),
+  // department_id: Yup.string().required('Department tidak boleh kosong'),
   outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
   brand_id: Yup.string().required('Sub brand tidak boleh kosong'),
   group_id: Yup.string().required('Brand tidak boleh kosong'),
@@ -270,14 +267,14 @@ const EmployeeForm = () => {
     }
   };
 
-  const { handleChange, handleBlur, values, touched, errors, handleSubmit, setValues } = useFormik({
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
     validationSchema: employeeScheme,
     initialValues: employeeInitialValue,
     onSubmit: (values) => {
       if (!id) {
         createEmployee(values)
           .then((data) => {
-            navigate('/master-data/product/category/list')
+            navigate('/human-resources/employee/list')
           })
           .catch((err) => console.error(err))
         return
@@ -632,19 +629,19 @@ const EmployeeForm = () => {
                       initialSettings={{
                         singleDatePicker: true,
                         showDropdowns: true,
-                        startDate: moment().format('DD/MM/yyyy'),
+                        startDate: moment().format('MM/dd/yyyy'),
                       }}
-                      onCallback={(join_date) => {
-                        setValues({ ...values, join_date: moment(join_date).format('DD/MM/yyyy') })
+                      onCallback={(date_of_birth) => {
+                        setValues({ ...values, date_of_birth: moment(date_of_birth).format('yyyy-MM-DD') })
                       }}
                     >
                       <div className='d-flex align-items-center position-relative w-100'>
                         <input
                           type='text'
-                          id='join_date'
+                          id='date_of_birth'
                           className='form-control w-100 pe-10'
                           placeholder={'Select Date of Birth'}
-                          value={values.join_date}
+                          value={values.date_of_birth}
                           readOnly
                         />
                         <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
@@ -701,8 +698,6 @@ const EmployeeForm = () => {
                   <div className='col-12 mb-10'>
                     <InputGroup
                       label='Email'
-                      isValid={!Boolean(errors?.email)}
-                      errorMessage={errors?.email}
                       value={values.email}
                       onChange={handleChange('email')}
                       onBlur={handleBlur('email')}
@@ -713,8 +708,6 @@ const EmployeeForm = () => {
                   <div className='col-12 mb-10'>
                     <InputGroup
                       label='Address (ID Card)'
-                      isValid={!Boolean(errors?.address_id_card)}
-                      errorMessage={errors?.address_id_card}
                       value={values.address_id_card}
                       onChange={handleChange('address_id_card')}
                       onBlur={handleBlur('address_id_card')}
@@ -725,8 +718,6 @@ const EmployeeForm = () => {
                   <div className='col-12 mb-10'>
                     <InputTextAreaGroup
                       label='Address (Domicile)'
-                      isValid={!Boolean(errors?.address_domicile)}
-                      errorMessage={errors?.address_domicile}
                       value={values.address_domicile}
                       onChange={handleChange('address_domicile')}
                       onBlur={handleBlur('address_domicile')}
@@ -741,16 +732,16 @@ const EmployeeForm = () => {
                       initialSettings={{
                         singleDatePicker: true,
                         showDropdowns: true,
-                        startDate: moment().format('DD/MM/yyyy'),
+                        startDate: moment().format('MM/dd/yyyy'),
                       }}
                       onCallback={(start) => {
-                        setValues({ ...values, join_date: moment(start).format('DD/MM/yyyy') })
+                        setValues({ ...values, join_date: moment(start).format('yyyy-MM-DD') })
                       }}
                     >
                       <div className='d-flex align-items-center position-relative w-100'>
                         <input
                           type='text'
-                          id='start_contract'
+                          id='join_date'
                           className='form-control w-100 pe-10'
                           placeholder={'Select Join Date'}
                           value={values.join_date}
@@ -844,76 +835,56 @@ const EmployeeForm = () => {
                   <EmployeeFormSocmed readOnly={isReadOnly} />
                   <div className='col-6 mb-10'>
                     <label className='form-label'>CV</label>
-                    <div className='col-lg-8'>
-                      <div
-                        className='image-input image-input-outline'
-                        data-kt-image-input='true'
-                        style={{
-                          backgroundImage:
-                            'url("/metronic8/demo1/assets/media/svg/avatars/blank.svg")',
-                        }}
-                      >
-                        {/*begin::Preview existing avatar*/}
-                        <img
-                          src={toAbsoluteUrl(`/media/svg/files/pdf.svg`)}
-                          alt={'No Photo'}
-                          className='image-input-wrapper w-125px h-125px'
+                    <div className='card-body pt-0'>
+                      <div className='fv-row mb-2 position-relative'>
+                        <input
+                          {...getInputProps()}
+                          className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                          style={{ display: 'block' }}
                         />
-                        {/*end::Preview existing avatar*/}
-                        {/*begin::Label*/}
-                        {isReadOnly ? (
-                          <label
-                            className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                            data-kt-image-input-action='change'
-                            data-bs-toggle='tooltip'
-                            aria-label='Change avatar'
-                            data-bs-original-title='Change avatar'
-                            data-kt-initialized={1}
-                          >
-                            <i className='ki-duotone ki-pencil fs-7'>
-                              <span className='path1' />
-                              <span className='path2' />
-                            </i>
-                            {/*begin::Inputs*/}
-                            <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
-                            <input type='hidden' name='avatar_remove' />
-                            {/*end::Inputs*/}
-                          </label>
-                        ) : (
-                          <></>
-                        )}
-                        {/*end::Label*/}
-                        {/*begin::Cancel*/}
-                        <span
-                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                          data-kt-image-input-action='cancel'
-                          data-bs-toggle='tooltip'
-                          aria-label='Cancel avatar'
-                          data-bs-original-title='Cancel avatar'
-                          data-kt-initialized={1}
-                        >
-                          <i className='ki-duotone ki-cross fs-2'>
-                            <span className='path1' />
-                            <span className='path2' />
-                          </i>{' '}
-                        </span>
-                        {/*end::Cancel*/}
-                        {/*begin::Remove*/}
-                        {/* <span
-                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                        data-kt-image-input-action='remove'
-                        data-bs-toggle='tooltip'
-                        aria-label='Remove avatar'
-                        data-bs-original-title='Remove avatar'
-                        data-kt-initialized={1}
-                      >
-                        <i className='ki-duotone ki-cross fs-2'>
-                          <span className='path1' />
-                          <span className='path2' />
-                        </i>{' '}
-                      </span> */}
-                        {/*end::Remove*/}
+                        <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                          {files?.length === 0 && (
+                            <div className='dz-message needsclick'>
+                              <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                                <span className='path1' />
+                                <span className='path2' />
+                              </i>
+                              <div className='ms-4'>
+                                <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                  Drop files here or click to upload.
+                                </h3>
+                                <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
+                              </div>
+                            </div>
+                          )}
+                          {files?.length > 0 && (
+                            <div className='row'>
+                              {files?.map((file, index) => (
+                                <div className='col-2' key={`file-${index}`}>
+                                  <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                    <div className='ratio ratio-1x1 w-100'>
+                                      <img src={file} className='rounded object-fit-cover' />
+                                    </div>
+                                    <button
+                                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                      data-kt-image-input-action='change'
+                                      data-bs-toggle='tooltip'
+                                      title='Change avatar'
+                                      onClick={() => {
+                                        const copyFiles = [...files]
+                                        setFiles(copyFiles.filter((_, i) => i !== index))
+                                      }}
+                                    >
+                                      <KTIcon iconName='abstract-11' />
+                                    </button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </div>
+                      <div className='text-muted fs-7'>Set the product media gallery.</div>
                     </div>
                   </div>
                 </div>
@@ -926,7 +897,7 @@ const EmployeeForm = () => {
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary'>Save Changes</button>
+                <button className='btn btn-primary' type="submit">Save Changes</button>
               </div>
             )}
           </div>

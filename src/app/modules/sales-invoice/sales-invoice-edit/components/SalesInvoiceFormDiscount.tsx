@@ -23,11 +23,11 @@ const SalesInvoiceFormDiscount: FC = () => {
     const handleInputChange = (index, value, name: string) => {
         const updatedItems = [...formData.items];
         const current = updatedItems[index];
-      
-        updatedItems[index] = {...current, [name]: value.target.value}; // Update the value at the specified index
+
+        updatedItems[index] = { ...current, [name]: value.target.value }; // Update the value at the specified index
         setFormData({
-          ...formData,
-          items: updatedItems,
+            ...formData,
+            items: updatedItems,
         });
     };
 
@@ -57,7 +57,7 @@ const SalesInvoiceFormDiscount: FC = () => {
                 <div className='card-body pt-0'>
                     {formData.items.map((item, index) => (
                         <div key={index} className='row'>
-                            <div className='col-11'>
+                            <div className='col-10'>
                                 <div className='row'>
                                     <div className='col-2 mb-10'>
                                         <InputGroup
@@ -113,25 +113,32 @@ const SalesInvoiceFormDiscount: FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <div className='col-1 d-flex justify-content-center align-items-center'>
+                            <div className='col-2 d-flex justify-content-center align-items-center'>
                                 <button
-                                    className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
                                     type='button'
+                                    data-repeater-delete=''
                                     onClick={() => handleRemoveItem(index)}
+                                    className='btn btn-sm btn-light-danger'
                                 >
-                                    <KTIcon iconName='trash' className='fs-2x text-danger' />
+                                    <KTIcon iconName='cross' className='fs-1' />
+                                    Delete
                                 </button>
                             </div>
                         </div>
                     ))}
-                    <button type='submit' className='btn btn-primary' onClick={() => {
+                    <button
+                        type='submit'
+                        data-repeater-create=''
+                        className='btn btn-sm btn-light-primary'
+                        onClick={() => {
                             setFormData({
                                 ...formData,
                                 items: [...formData.items, initialForm],
                             });
-                        }}>
-                            Add Data
-                        </button>
+                        }}
+                    >
+                        <i className='ki-duotone ki-plus fs-2'></i>Add More
+                    </button>
                 </div>
             </div>
         </>
