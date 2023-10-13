@@ -4,7 +4,7 @@ import ChartOfAccountListWrapper from './chart-of-account-list/ChartOfAccountLis
 import ChartOfAccountWrapper from './chart-of-account-edit/ChartOfAccountForm'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Finance Of Accounting',
+    title: 'Finance & Accounting',
     path: '/finance-of-accounting/chart-of-account/list',
     isSeparator: false,
     isActive: false,

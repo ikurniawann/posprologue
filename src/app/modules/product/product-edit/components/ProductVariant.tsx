@@ -2,12 +2,15 @@ import {useCallback, useEffect, useMemo, useState} from 'react'
 import {KTIcon} from '@/_metronic/helpers'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {getProductVariantType} from '../../core/_requests'
+import {createProduct, getProductVariantType, updateProduct} from '../../core/_requests'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {Variant} from '../../core/_models'
 import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import {uniqBy, update} from 'lodash'
 import {useProductForm} from '../core/ProductFormProvider'
+import {Link, useNavigate, useParams} from 'react-router-dom'
+import {useSwal} from '@/app/core/SwalProvider'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
 
 interface VariantOptionType extends OptionType {
   sku_code?: string
@@ -21,31 +24,25 @@ export type FormVariantProps = {
   barcode?: string
 }
 
-const initialFormVariant: Array<FormVariantProps> = [
-  {
-    variantType: undefined,
-    variants: [],
-    sku: '',
-    barcode: '',
-  },
-]
-
 const ProductVariant = () => {
   const [variantTypes, setVariantTypes] = useState<Array<OptionType>>([])
-  // const [formVariant, setFormVariant] = useState(initialFormVariant)
-  // const [generated, setGenerated] = useState<boolean>(false)
-  // const [generatedCombination, setGeneratedCombination] = useState<any[]>([])
 
+  const {id} = useParams()
+  const navigate = useNavigate()
   const {data} = useDetailResponse()
+  const {swal} = useSwal()
   const {
     generatedVariants,
     isVariantGenerated,
     formVariant,
+    generalFormValid,
+    generalFormValue,
+    collections,
     updateGeneratedVariants,
     setIsVariantGenerated,
     setFormVariant,
+    isGeneratedVariantsValid,
   } = useProductForm()
-  console.log({formVariant, data})
 
   const populateVariantTypes = (variants: Variant[]) => {
     const types: Array<OptionType> = []
@@ -88,7 +85,7 @@ const ProductVariant = () => {
       })
 
       setFormVariant(tmpFormVariant)
-      onGenerateCombinations(tmpFormVariant)
+      onGenerateCombinations(tmpFormVariant, false)
     }
   }
 
@@ -161,7 +158,7 @@ const ProductVariant = () => {
     setFormVariant(copyVariant)
   }
 
-  const onGenerateCombinations = (variants = formVariant) => {
+  const onGenerateCombinations = (variants = formVariant, resetSkuAndBarcode = true) => {
     const generateVariantCombinations = (
       data: any,
       index: number,
@@ -175,7 +172,7 @@ const ProductVariant = () => {
 
       const currentVariantData = data[index]
       for (const variant of currentVariantData.variants) {
-        currentCombination.push(variant)
+        currentCombination.push({...variant, type: currentVariantData?.variantType?.value})
         generateVariantCombinations(data, index + 1, currentCombination, combinations)
         currentCombination.pop()
       }
@@ -202,7 +199,7 @@ const ProductVariant = () => {
         sku: '',
         barcode: '',
       }
-      if (!isNew) {
+      if (!isNew && !resetSkuAndBarcode) {
         obj.sku = arrResult[0].sku_code
         obj.barcode = arrResult[0].barcode
       }
@@ -263,6 +260,65 @@ const ProductVariant = () => {
     const tmpGeneratedVariants = [...generatedVariants]
     tmpGeneratedVariants[index].barcode = e.target.value
     updateGeneratedVariants(tmpGeneratedVariants)
+  }
+
+  const handleSubmit = () => {
+    const body = {
+      brand_partnership_id: '',
+      category_id: generalFormValue?.category?.value,
+      code_product: generalFormValue?.code_product,
+      name: generalFormValue?.name,
+      image_thumbnail_url: '',
+      images_url: [],
+      tags: generalFormValue?.tags?.map((x) => x.value),
+      description: generalFormValue?.description,
+      product_variant: [],
+      collections: collections?.map((x) => x.value),
+    }
+
+    if (id) {
+      updateProduct(id, body)
+        .then((data) => {
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/master-data/product/list')
+          }
+        })
+        .catch((err) => {
+          console.error(err)
+        })
+      return
+    }
+
+    if (isGeneratedVariantsValid()) {
+      const productVariants = generatedVariants.map((variant) => {
+        const obj = {
+          sku: variant?.sku,
+          barcode: variant?.barcode,
+          combination: variant?.result?.map((comb) => ({
+            type: comb.type,
+            variant: comb.value,
+          })),
+          weight: 0,
+          length: 0,
+          width: 0,
+          height: 0,
+        }
+
+        return obj
+      })
+
+      body.product_variant = productVariants as any
+    }
+
+    createProduct(body)
+      .then((data) => {
+        if (data?.response?.code === RESP.SUCCESS) {
+          navigate('/master-data/product/list')
+        }
+      })
+      .catch((err) => {
+        console.error(err)
+      })
   }
 
   return (
@@ -338,7 +394,31 @@ const ProductVariant = () => {
             <button
               className='btn btn-primary btn-sm'
               disabled={!canGenerate()}
-              onClick={() => onGenerateCombinations()}
+              onClick={() => {
+                if (generatedVariants) {
+                  swal
+                    ?.fire({
+                      html: 'Apakah anda yakin ingin mengubah varian pada produk ini? Data yang sudah diubah tidak akan bisa dikembalikan lagi.',
+                      icon: 'warning',
+                      buttonsStyling: false,
+                      confirmButtonText: 'Ya, ubah!',
+                      cancelButtonText: 'Tidak, batal',
+                      showCancelButton: true,
+                      customClass: {
+                        confirmButton: 'btn fw-bold btn-danger',
+                        cancelButton: 'btn fw-bold btn-active-light-primary',
+                      },
+                    })
+                    .then((result) => {
+                      if (result.isConfirmed) {
+                        onGenerateCombinations()
+                      }
+                    })
+                  return
+                }
+
+                onGenerateCombinations()
+              }}
             >
               Generate
             </button>
@@ -398,6 +478,20 @@ const ProductVariant = () => {
           </div>
         </div>
       )}
+      <div className='d-flex justify-content-end mt-5'>
+        <Link to='/master-data/product/list'>
+          <a href='#' className='btn btn-light me-5'>
+            Cancel
+          </a>
+        </Link>
+        <button
+          className='btn btn-primary'
+          disabled={!generalFormValid || !isGeneratedVariantsValid()}
+          onClick={handleSubmit}
+        >
+          Save Changes
+        </button>
+      </div>
     </div>
   )
 }

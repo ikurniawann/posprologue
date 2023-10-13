@@ -1,0 +1,43 @@
+// @ts-nocheck
+import { Column } from 'react-table'
+import { IOutlet } from '../../core/_models'
+import { ApprovalConfigurationActionsCell } from './ApprovalConfigurationActionsCell'
+import { ApprovalConfigurationCustomHeader } from './ApprovalConfigurationCustomHeader'
+
+const outletColumns: ReadonlyArray<Column<IOutlet>> = [
+  {
+    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='No' className='min-w-50px' />,
+    id: 'no',
+    Cell: (props) => <label>{props.data[props.row.index].id}</label>
+  },
+  {
+    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Configuration Name' className='min-w-125px' />,
+    accessor: 'configuration_name',
+  },
+  {
+    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Transaction Type' className='min-w-125px' />,
+    accessor: 'transaction_type',
+  },
+  {
+    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Total' className='min-w-125px' />,
+    accessor: 'total',
+  },
+  {
+    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Created By' className='min-w-125px' />,
+    accessor: 'created_by',
+  },
+  {
+    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Approval' className='min-w-125px' />,
+    accessor: 'approval',
+  },
+  {
+    Header: (props) => (
+      <ApprovalConfigurationCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
+    ),
+    id: 'actions',
+    Cell: ({...props}) => <ApprovalConfigurationActionsCell id={props.data[props.row.index].id} />,
+  },
+]
+
+export { outletColumns }
+

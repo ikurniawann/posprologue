@@ -1,5 +1,5 @@
 import {WithChildren} from '@/_metronic/helpers'
-import {createContext, FC, useContext, useState} from 'react'
+import {createContext, FC, useCallback, useContext, useState} from 'react'
 import {FormVariantProps} from '../components/ProductVariant'
 
 type ProductFormContextProps = {
@@ -15,6 +15,7 @@ type ProductFormContextProps = {
   setIsVariantGenerated: (isGenerated: boolean) => void
   setFormVariant: (variant: any) => void
   updateCollections: (collections: any[]) => void
+  isGeneratedVariantsValid: () => boolean
 }
 
 const initialFormVariant: Array<FormVariantProps> = [
@@ -39,6 +40,7 @@ const productFormContextInitial: ProductFormContextProps = {
   setIsVariantGenerated: () => {},
   setFormVariant: () => {},
   updateCollections: () => {},
+  isGeneratedVariantsValid: () => false,
 }
 
 const ProductFormContext = createContext<ProductFormContextProps>(productFormContextInitial)
@@ -67,6 +69,30 @@ const ProductFormProvider: FC<WithChildren> = ({children}) => {
     setCollections(collections)
   }
 
+  const isGeneratedVariantsValid = useCallback(() => {
+    if (!generatedVariants) {
+      /**
+       * if generated variant is undefined, it will send empty array when create
+       */
+      return true
+    }
+
+    let isValid = true
+    generatedVariants?.forEach((combination) => {
+      if (!combination?.sku) {
+        isValid = false
+      }
+      if (!combination?.barcode) {
+        isValid = false
+      }
+      if (!combination?.result?.length) {
+        isValid = false
+      }
+    })
+
+    return isValid
+  }, [generatedVariants])
+
   return (
     <ProductFormContext.Provider
       value={{
@@ -82,6 +108,7 @@ const ProductFormProvider: FC<WithChildren> = ({children}) => {
         setIsVariantGenerated,
         setFormVariant,
         updateCollections,
+        isGeneratedVariantsValid,
       }}
     >
       {children}

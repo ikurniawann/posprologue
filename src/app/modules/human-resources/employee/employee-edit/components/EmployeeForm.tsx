@@ -18,25 +18,23 @@ import { initialFilterJob } from '@/app/core/master-data/job/_models'
 import { getJobDropdown } from '@/app/core/master-data/job/_requests'
 import { useDropzone } from 'react-dropzone'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { EmployeeFormSocmed } from './EmployeeFormSocmed'
 
 const employeeScheme = Yup.object().shape({
   fullname: Yup.string().required('Fullname tidak boleh kosong'),
   nickname: Yup.string().required('Nickname tidak boleh kosong'),
   date_of_birth: Yup.string().required('Date of birth tidak boleh kosong'),
   gender: Yup.string().required('Gender tidak boleh kosong'), // Look at the api commons
-  address_id_card: Yup.string().required('Address id card tidak boleh kosong'),
-  address_domicile: Yup.string().required('Address domicile tidak boleh kosong'),
   marital_status: Yup.string().required('Marital status tidak boleh kosong'), // Look at the api commons
   education: Yup.string().required('Education tidak boleh kosong'), // Look at the api commons
-  email: Yup.string().required('Email tidak boleh kosong'),
   phone_number: Yup.string().required('Phone number tidak boleh kosong'),
   join_date: Yup.string().required('Join date tidak boleh kosong'),
-  url_profile_picture: Yup.string().required('Profile picture tidak boleh kosong'),
+  // url_profile_picture: Yup.string().required('Profile picture tidak boleh kosong'),
   job_id: Yup.string().required('Job title tidak boleh kosong'),
-  department_id: Yup.string().required('Department tidak boleh kosong'),
+  // department_id: Yup.string().required('Department tidak boleh kosong'),
   outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
   brand_id: Yup.string().required('Sub brand tidak boleh kosong'),
-  group_id: Yup.string().required('Brand'),
+  group_id: Yup.string().required('Brand tidak boleh kosong'),
 })
 
 const employeeInitialValue = {
@@ -107,6 +105,57 @@ const optionsEducations = [
   { value: 'Doctor', label: 'Doctor' },
 ]
 
+const optionsBank = [
+  { value: 'Bank Mandiri', label: 'Bank Mandiri' },
+  { value: 'Bank Negara Indonesia (BNI)', label: 'Bank Negara Indonesia (BNI)' },
+  { value: 'Bank Central Asia (BCA)', label: 'Bank Central Asia (BCA)' },
+  { value: 'Bank Rakyat Indonesia (BRI)', label: 'Bank Rakyat Indonesia (BRI)' },
+  { value: 'Bank Tabungan Negara (BTN)', label: 'Bank Tabungan Negara (BTN)' },
+  { value: 'CIMB Niaga', label: 'CIMB Niaga' },
+  { value: 'Bank Danamon', label: 'Bank Danamon' },
+  { value: 'Bank Permata', label: 'Bank Permata' },
+  { value: 'Bank Panin', label: 'Bank Panin' },
+  { value: 'Bank Mega', label: 'Bank Mega' },
+  { value: 'Bank OCBC NISP', label: 'Bank OCBC NISP' },
+  { value: 'Bank Maybank Indonesia', label: 'Bank Maybank Indonesia' },
+  { value: 'Bank BTPN', label: 'Bank BTPN' },
+  { value: 'Bank Bukopin', label: 'Bank Bukopin' },
+  { value: 'Bank Syariah Mandiri', label: 'Bank Syariah Mandiri' },
+  { value: 'Bank Victoria International', label: 'Bank Victoria International' },
+  { value: 'Bank Mestika Dharma', label: 'Bank Mestika Dharma' },
+  { value: 'Bank Sinarmas', label: 'Bank Sinarmas' },
+  { value: 'Bank Jatim', label: 'Bank Jatim' },
+  { value: 'Bank DKI', label: 'Bank DKI' },
+  { value: 'Bank Kaltimtara', label: 'Bank Kaltimtara' },
+  { value: 'Bank Lampung', label: 'Bank Lampung' },
+  { value: 'Bank Sulselbar', label: 'Bank Sulselbar' },
+  { value: 'Bank Kalteng', label: 'Bank Kalteng' },
+  { value: 'Bank Papua', label: 'Bank Papua' },
+  { value: 'Bank BJB', label: 'Bank BJB' },
+  { value: 'Bank Sumsel Babel', label: 'Bank Sumsel Babel' },
+  { value: 'Bank Jateng', label: 'Bank Jateng' },
+  { value: 'Bank Kalbar', label: 'Bank Kalbar' },
+  { value: 'Bank Kalsel', label: 'Bank Kalsel' },
+  { value: 'Bank DIY', label: 'Bank DIY' },
+  { value: 'Bank Kaltara', label: 'Bank Kaltara' },
+  { value: 'Bank SulutGo', label: 'Bank SulutGo' },
+  { value: 'Bank Sultra', label: 'Bank Sultra' },
+  { value: 'Bank NTB', label: 'Bank NTB' },
+  { value: 'Bank NTT', label: 'Bank NTT' },
+  { value: 'Bank Maluku Malut', label: 'Bank Maluku Malut' },
+  { value: 'Bank Aceh', label: 'Bank Aceh' },
+  { value: 'Bank Nagari', label: 'Bank Nagari' },
+  { value: 'Bank Jambi', label: 'Bank Jambi' },
+  { value: 'Bank Bengkulu', label: 'Bank Bengkulu' },
+  { value: 'Bank Lampung', label: 'Bank Lampung' },
+  { value: 'Bank Papua Barat', label: 'Bank Papua Barat' },
+  { value: 'Bank Sulawesi Tenggara', label: 'Bank Sulawesi Tenggara' },
+  { value: 'Bank Kaltara', label: 'Bank Kaltara' },
+  { value: 'Bank Daerah Bali', label: 'Bank Daerah Bali' },
+  { value: 'Bank Bengkalis', label: 'Bank Bengkalis' },
+  { value: 'Bank Jago', label: 'Bank Jago' },
+]
+
 const EmployeeForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
@@ -115,6 +164,7 @@ const EmployeeForm = () => {
   const [genders] = useState(optionsGender)
   const [maritalStatus] = useState(optionsMaritalStatus)
   const [educations] = useState(optionsEducations)
+  const [banks] = useState(optionsBank)
   const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
@@ -224,7 +274,7 @@ const EmployeeForm = () => {
       if (!id) {
         createEmployee(values)
           .then((data) => {
-            navigate('/master-data/product/category/list')
+            navigate('/human-resources/employee/list')
           })
           .catch((err) => console.error(err))
         return
@@ -508,6 +558,8 @@ const EmployeeForm = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadOutlet}
                       placeholder='Select Outlet'
+                      isValid={!Boolean(errors?.outlet_id)}
+                      errorMessage={errors?.outlet_id}
                       isDisabled={isReadOnly}
                       value={values.outlet_id ? { label: values.outlet_name, value: values.outlet_id } : null}
                       onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_id: e.value })}
@@ -518,6 +570,8 @@ const EmployeeForm = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadBrand}
                       placeholder='Select Brand'
+                      isValid={!Boolean(errors?.group_id)}
+                      errorMessage={errors?.group_id}
                       isDisabled={isReadOnly}
                       value={values.group_id ? { label: values.group_name, value: values.group_id } : null}
                       onChange={(e: any) => setValues({ ...values, group_name: e.label, group_id: e.value })}
@@ -528,6 +582,8 @@ const EmployeeForm = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadSubBrand}
                       placeholder='Select Sub Brand'
+                      isValid={!Boolean(errors?.brand_id)}
+                      errorMessage={errors?.brand_id}
                       isDisabled={isReadOnly}
                       value={values.brand_id ? { label: values.brand_name, value: values.brand_id } : null}
                       onChange={(e: any) => setValues({ ...values, brand_name: e.label, brand_id: e.value })}
@@ -560,6 +616,8 @@ const EmployeeForm = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadJobs}
                       placeholder='Select Job Title'
+                      isValid={!Boolean(errors?.job_id)}
+                      errorMessage={errors?.job_id}
                       isDisabled={isReadOnly}
                       value={values.job_id ? { label: values.job_name, value: values.job_id } : null}
                       onChange={(e: any) => setValues({ ...values, job_name: e.label, job_id: e.value })}
@@ -571,19 +629,19 @@ const EmployeeForm = () => {
                       initialSettings={{
                         singleDatePicker: true,
                         showDropdowns: true,
-                        startDate: moment().format('DD/MM/yyyy'),
+                        startDate: moment().format('MM/dd/yyyy'),
                       }}
-                      onCallback={(join_date) => {
-                        setValues({ ...values, join_date: moment(join_date).format('DD/MM/yyyy') })
+                      onCallback={(date_of_birth) => {
+                        setValues({ ...values, date_of_birth: moment(date_of_birth).format('yyyy-MM-DD') })
                       }}
                     >
                       <div className='d-flex align-items-center position-relative w-100'>
                         <input
                           type='text'
-                          id='join_date'
+                          id='date_of_birth'
                           className='form-control w-100 pe-10'
                           placeholder={'Select Date of Birth'}
-                          value={values.join_date}
+                          value={values.date_of_birth}
                           readOnly
                         />
                         <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
@@ -595,6 +653,8 @@ const EmployeeForm = () => {
                     <DropdownSelect
                       options={genders}
                       placeholder='Select Gender'
+                      isValid={!Boolean(errors?.gender)}
+                      errorMessage={errors?.gender}
                       isDisabled={isReadOnly}
                       value={values.gender ? { label: values.gender, value: values.gender } : null}
                       onChange={(e: any) => setValues({ ...values, gender: e.label })}
@@ -616,6 +676,8 @@ const EmployeeForm = () => {
                     <DropdownSelect
                       options={maritalStatus}
                       placeholder='Select Marital Status'
+                      isValid={!Boolean(errors?.marital_status)}
+                      errorMessage={errors?.marital_status}
                       isDisabled={isReadOnly}
                       value={values.marital_status ? { label: values.marital_status, value: values.marital_status } : null}
                       onChange={(e: any) => setValues({ ...values, marital_status: e.label })}
@@ -626,6 +688,8 @@ const EmployeeForm = () => {
                     <DropdownSelect
                       options={educations}
                       placeholder='Select Education'
+                      isValid={!Boolean(errors?.education)}
+                      errorMessage={errors?.education}
                       isDisabled={isReadOnly}
                       value={values.education ? { label: values.education, value: values.education } : null}
                       onChange={(e: any) => setValues({ ...values, education: e.label })}
@@ -634,8 +698,6 @@ const EmployeeForm = () => {
                   <div className='col-12 mb-10'>
                     <InputGroup
                       label='Email'
-                      isValid={!Boolean(errors?.email)}
-                      errorMessage={errors?.email}
                       value={values.email}
                       onChange={handleChange('email')}
                       onBlur={handleBlur('email')}
@@ -646,8 +708,6 @@ const EmployeeForm = () => {
                   <div className='col-12 mb-10'>
                     <InputGroup
                       label='Address (ID Card)'
-                      isValid={!Boolean(errors?.address_id_card)}
-                      errorMessage={errors?.address_id_card}
                       value={values.address_id_card}
                       onChange={handleChange('address_id_card')}
                       onBlur={handleBlur('address_id_card')}
@@ -658,8 +718,6 @@ const EmployeeForm = () => {
                   <div className='col-12 mb-10'>
                     <InputTextAreaGroup
                       label='Address (Domicile)'
-                      isValid={!Boolean(errors?.address_domicile)}
-                      errorMessage={errors?.address_domicile}
                       value={values.address_domicile}
                       onChange={handleChange('address_domicile')}
                       onBlur={handleBlur('address_domicile')}
@@ -674,16 +732,16 @@ const EmployeeForm = () => {
                       initialSettings={{
                         singleDatePicker: true,
                         showDropdowns: true,
-                        startDate: moment().format('DD/MM/yyyy'),
+                        startDate: moment().format('MM/dd/yyyy'),
                       }}
                       onCallback={(start) => {
-                        setValues({ ...values, join_date: moment(start).format('DD/MM/yyyy') })
+                        setValues({ ...values, join_date: moment(start).format('yyyy-MM-DD') })
                       }}
                     >
                       <div className='d-flex align-items-center position-relative w-100'>
                         <input
                           type='text'
-                          id='start_contract'
+                          id='join_date'
                           className='form-control w-100 pe-10'
                           placeholder={'Select Join Date'}
                           value={values.join_date}
@@ -730,8 +788,8 @@ const EmployeeForm = () => {
                   </div>
                   <div className='col-6 mb-10'>
                     <label className='form-label'>Bank</label>
-                    <DropdownAsyncSelect
-                      loadOptions={loadBrand}
+                    <DropdownSelect
+                      options={banks}
                       placeholder='Select Bank'
                       isDisabled={isReadOnly}
                       value={values.bank_name ? { label: values.bank_name, value: values.bank_name } : null}
@@ -774,110 +832,59 @@ const EmployeeForm = () => {
                       required={false}
                     />
                   </div>
-                  <div className='col-4 mb-10'>
-                    <label className='form-label'>Social Media</label>
-                    <DropdownSelect
-                      options={genders}
-                      placeholder='Select Social Media'
-                      isDisabled={isReadOnly}
-                    />
-                  </div>
-                  <div className='col-4 mb-10'>
-                    <InputGroup
-                      label='Username'
-                      // isValid={!Boolean(errors?.basic_salary)}
-                      // errorMessage={errors?.basic_salary}
-                      // value={values.basic_salary}
-                      onChange={handleChange('name')}
-                      onBlur={handleBlur('name')}
-                      readOnly={isReadOnly}
-                      required={false}
-                    />
-                  </div>
-                  <div className='col-4 mb-10'>
-                    <InputGroup
-                      label='Url'
-                      // isValid={!Boolean(errors?.basic_salary)}
-                      // errorMessage={errors?.basic_salary}
-                      // value={values.basic_salary}
-                      onChange={handleChange('name')}
-                      onBlur={handleBlur('name')}
-                      readOnly={isReadOnly}
-                      required={false}
-                    />
-                  </div>
+                  <EmployeeFormSocmed readOnly={isReadOnly} />
                   <div className='col-6 mb-10'>
                     <label className='form-label'>CV</label>
-                    <div className='col-lg-8'>
-                      <div
-                        className='image-input image-input-outline'
-                        data-kt-image-input='true'
-                        style={{
-                          backgroundImage:
-                            'url("/metronic8/demo1/assets/media/svg/avatars/blank.svg")',
-                        }}
-                      >
-                        {/*begin::Preview existing avatar*/}
-                        <img
-                          src={toAbsoluteUrl(`/media/svg/files/pdf.svg`)}
-                          alt={'No Photo'}
-                          className='image-input-wrapper w-125px h-125px'
+                    <div className='card-body pt-0'>
+                      <div className='fv-row mb-2 position-relative'>
+                        <input
+                          {...getInputProps()}
+                          className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                          style={{ display: 'block' }}
                         />
-                        {/*end::Preview existing avatar*/}
-                        {/*begin::Label*/}
-                        {isReadOnly ? (
-                          <label
-                            className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                            data-kt-image-input-action='change'
-                            data-bs-toggle='tooltip'
-                            aria-label='Change avatar'
-                            data-bs-original-title='Change avatar'
-                            data-kt-initialized={1}
-                          >
-                            <i className='ki-duotone ki-pencil fs-7'>
-                              <span className='path1' />
-                              <span className='path2' />
-                            </i>
-                            {/*begin::Inputs*/}
-                            <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
-                            <input type='hidden' name='avatar_remove' />
-                            {/*end::Inputs*/}
-                          </label>
-                        ) : (
-                          <></>
-                        )}
-                        {/*end::Label*/}
-                        {/*begin::Cancel*/}
-                        <span
-                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                          data-kt-image-input-action='cancel'
-                          data-bs-toggle='tooltip'
-                          aria-label='Cancel avatar'
-                          data-bs-original-title='Cancel avatar'
-                          data-kt-initialized={1}
-                        >
-                          <i className='ki-duotone ki-cross fs-2'>
-                            <span className='path1' />
-                            <span className='path2' />
-                          </i>{' '}
-                        </span>
-                        {/*end::Cancel*/}
-                        {/*begin::Remove*/}
-                        {/* <span
-                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                        data-kt-image-input-action='remove'
-                        data-bs-toggle='tooltip'
-                        aria-label='Remove avatar'
-                        data-bs-original-title='Remove avatar'
-                        data-kt-initialized={1}
-                      >
-                        <i className='ki-duotone ki-cross fs-2'>
-                          <span className='path1' />
-                          <span className='path2' />
-                        </i>{' '}
-                      </span> */}
-                        {/*end::Remove*/}
+                        <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                          {files?.length === 0 && (
+                            <div className='dz-message needsclick'>
+                              <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                                <span className='path1' />
+                                <span className='path2' />
+                              </i>
+                              <div className='ms-4'>
+                                <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                  Drop files here or click to upload.
+                                </h3>
+                                <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
+                              </div>
+                            </div>
+                          )}
+                          {files?.length > 0 && (
+                            <div className='row'>
+                              {files?.map((file, index) => (
+                                <div className='col-2' key={`file-${index}`}>
+                                  <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                    <div className='ratio ratio-1x1 w-100'>
+                                      <img src={file} className='rounded object-fit-cover' />
+                                    </div>
+                                    <button
+                                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                      data-kt-image-input-action='change'
+                                      data-bs-toggle='tooltip'
+                                      title='Change avatar'
+                                      onClick={() => {
+                                        const copyFiles = [...files]
+                                        setFiles(copyFiles.filter((_, i) => i !== index))
+                                      }}
+                                    >
+                                      <KTIcon iconName='abstract-11' />
+                                    </button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </div>
+                      <div className='text-muted fs-7'>Set the product media gallery.</div>
                     </div>
                   </div>
                 </div>
@@ -890,7 +897,7 @@ const EmployeeForm = () => {
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary'>Save Changes</button>
+                <button className='btn btn-primary' type="submit">Save Changes</button>
               </div>
             )}
           </div>

@@ -7,10 +7,21 @@ import {
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import React, {useState} from 'react'
+import {Link, useNavigate, useParams} from 'react-router-dom'
+import {createProduct, updateProduct} from '../../core/_requests'
 import {useProductForm} from '../core/ProductFormProvider'
 
 const ProductCollection = () => {
-  const {collections, updateCollections} = useProductForm()
+  const {id} = useParams()
+  const navigate = useNavigate()
+  const {
+    collections,
+    generalFormValid,
+    generalFormValue,
+    generatedVariants,
+    isGeneratedVariantsValid,
+    updateCollections,
+  } = useProductForm()
 
   const loadOptionsCollections = async (search: string, page: number) => {
     try {
@@ -62,6 +73,65 @@ const ProductCollection = () => {
     }
   }
 
+  const handleSubmit = () => {
+    const body = {
+      brand_partnership_id: '',
+      category_id: generalFormValue?.category?.value,
+      code_product: generalFormValue?.code_product,
+      name: generalFormValue?.name,
+      image_thumbnail_url: '',
+      images_url: [],
+      tags: generalFormValue?.tags?.map((x) => x.value),
+      description: generalFormValue?.description,
+      product_variant: [],
+      collections: collections?.map((x) => x.value),
+    }
+
+    if (id) {
+      updateProduct(id, body)
+        .then((data) => {
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/master-data/product/list')
+          }
+        })
+        .catch((err) => {
+          console.error(err)
+        })
+      return
+    }
+
+    if (isGeneratedVariantsValid()) {
+      const productVariants = generatedVariants.map((variant) => {
+        const obj = {
+          sku: variant?.sku,
+          barcode: variant?.barcode,
+          combination: variant?.result?.map((comb) => ({
+            type: comb.type,
+            variant: comb.value,
+          })),
+          weight: 0,
+          length: 0,
+          width: 0,
+          height: 0,
+        }
+
+        return obj
+      })
+
+      body.product_variant = productVariants as any
+    }
+
+    createProduct(body)
+      .then((data) => {
+        if (data?.response?.code === RESP.SUCCESS) {
+          navigate('/master-data/product/list')
+        }
+      })
+      .catch((err) => {
+        console.error(err)
+      })
+  }
+
   return (
     <>
       <div className='card card-flush'>
@@ -82,6 +152,20 @@ const ProductCollection = () => {
             />
           </div>
         </div>
+      </div>
+      <div className='d-flex justify-content-end mt-5'>
+        <Link to='/master-data/product/list'>
+          <a href='#' className='btn btn-light me-5'>
+            Cancel
+          </a>
+        </Link>
+        <button
+          className='btn btn-primary'
+          disabled={!generalFormValid || !isGeneratedVariantsValid()}
+          onClick={handleSubmit}
+        >
+          Save Changes
+        </button>
       </div>
     </>
   )

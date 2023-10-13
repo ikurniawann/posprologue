@@ -4,7 +4,7 @@ import SalesInvoiceListWrapper from './sales-invoice-list/SalesInvoiceList'
 import SalesInvoiceEditWrapper from './sales-invoice-edit/SalesInvoiceEdit'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Finance Of Accounting',
+    title: 'Finance & Accounting',
     path: '/finance-of-accounting/sales-invoice/list',
     isSeparator: false,
     isActive: false,

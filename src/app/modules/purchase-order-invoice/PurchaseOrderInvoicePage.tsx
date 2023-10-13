@@ -4,7 +4,7 @@ import PurchaseOrderInvoiceListWrapper from './purchase-order-invoice-list/Purch
 import PurchaseOrderInvoiceEditWrapper from './purchase-order-invoice-edit/PurchaseOrderInvoiceEdit'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Finance Of Accounting',
+    title: 'Finance & Accounting',
     path: '/finance-of-accounting/purchase-order-invoice/list',
     isSeparator: false,
     isActive: false,

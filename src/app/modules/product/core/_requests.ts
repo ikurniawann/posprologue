@@ -26,6 +26,12 @@ const createProduct = (body: any): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
+const updateProduct = (id: string, body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${GET_PRODUCT_BY_ID_URL}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 const deleteProduct = (id: string): Promise<BaseResponse<any>> => {
   return axios
     .delete(`${GET_PRODUCT_BY_ID_URL}/${id}`)
@@ -38,4 +44,11 @@ const getProductVariantType = (): Promise<BaseResponse<Array<VariantType>>> => {
     .then((d: AxiosResponse<BaseResponse<Array<VariantType>>>) => d.data)
 }
 
-export {getProducts, getProductById, createProduct, deleteProduct, getProductVariantType}
+export {
+  getProducts,
+  getProductById,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+  getProductVariantType,
+}

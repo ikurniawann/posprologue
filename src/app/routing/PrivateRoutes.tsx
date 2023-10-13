@@ -7,9 +7,6 @@ import {getCSSVariableValue} from '../../_metronic/assets/ts/_utils'
 import {WithChildren} from '../../_metronic/helpers'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
-import EmployeeListWrapper from '../modules/human-resources/employee/employee-list/EmployeeList'
-import AddEmployeeWrapper from '../modules/human-resources/employee/add/AddEmployee'
-import EditEmployeeWrapper from '../modules/human-resources/employee/edit/EditEmployee'
 import OutletListWrapper from '../modules/outlet/outlet-list/OutletList'
 import AddOutletWrapper from '../modules/outlet/outlet-add/AddOutlet'
 import EditOutletWrapper from '../modules/outlet/outlet-edit/EditOutlet'
@@ -57,6 +54,7 @@ const PrivateRoutes = () => {
   const PurchaseOrderInvoicePage = lazy(
     () => import('../modules/purchase-order-invoice/PurchaseOrderInvoicePage')
   )
+  const ApprovalConfigurationPage = lazy(() => import('../modules/approval-configuration/ApprovalConfigurationPage'))
 
   return (
     <Routes>
@@ -68,9 +66,6 @@ const PrivateRoutes = () => {
         <Route path='book-order' element={<BookOrderPage />} />
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
-        {/* <Route path='human-resource/employee' element={<EmployeeListWrapper />} />
-        <Route path='human-resource/employee/add' element={<AddEmployeeWrapper />} />
-        <Route path='human-resource/employee/edit/:isView' element={<EditEmployeeWrapper />} /> */}
         <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
         <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
         <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
@@ -161,6 +156,7 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <UsersPage />
+              <ApprovalConfigurationPage />
             </SuspensedView>
           }
         />
