@@ -1,0 +1,105 @@
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response';
+
+export interface Customer {
+  city?: string;
+  guid?: string;
+  email?: string;
+  gender?: string;
+  status?: string;
+  province?: string;
+  full_name?: string;
+  outlet_data?: OutletData;
+  outlet_guid?: string;
+  main_address?: string;
+  phone_number?: string;
+  date_of_birth?: string;
+  profile_picture?: string;
+  additional_address?: string;
+  customer_type_data?: CustomerTypeData;
+  customer_type_guid?: string;
+}
+
+export interface CustomerTypeData {
+  guid?: string;
+  name?: string;
+  created_at?: string;
+  created_by?: string;
+  updated_at?: string;
+  updated_by?: string;
+}
+
+export interface OutletData {
+  area?: string;
+  guid?: string;
+  name?: string;
+  email?: string;
+  address?: string;
+  city_id?: string;
+  brand_id?: string;
+  group_id?: string;
+  city_name?: string;
+  image_url?: null;
+  region_id?: string;
+  brand_name?: string;
+  created_at?: Date;
+  created_by?: string;
+  group_name?: string;
+  updated_at?: Date;
+  updated_by?: string;
+  url_tiktok?: string;
+  description?: string;
+  outlet_code?: string;
+  region_name?: string;
+  url_website?: string;
+  phone_number?: string;
+  url_instagram?: string;
+}
+
+export interface FilterCustomer {
+  set_outlet_guid?: boolean;
+  outlet_guid?: any[];
+  set_customer_type_guid?: boolean;
+  customer_type_guid?: any[];
+  set_full_name?: boolean;
+  full_name?: string;
+  set_phone_number?: boolean;
+  phone_number?: string;
+  set_email?: boolean;
+  email?: string;
+  set_gender?: boolean;
+  gender?: any[];
+  set_date_of_birth?: boolean;
+  start_date?: string;
+  end_date?: string;
+  set_status?: boolean;
+  status?: any[]
+}
+
+export type CustomerQueryResponse = BaseResponse<Array<Customer>>
+
+export const initialFilter: BaseRequest<FilterCustomer> = {
+  filter: {
+    set_outlet_guid: false,
+    outlet_guid: [], // ARRAY STRING OUTLET GUID
+    set_customer_type_guid: false,
+    customer_type_guid: [], // ARRAY STRING CUSTOMER TYPE GUID
+    set_full_name: false,
+    full_name: "",
+    set_phone_number: false,
+    phone_number: "",
+    set_email: false,
+    email: "",
+    set_gender: false,
+    gender: [], // ARRAY ENUM GENDER: Tidak Spesifik, Laki-laki, Perempuan
+    set_date_of_birth: false,
+    start_date: "", // FORMAT yyyy-mm-dd
+    end_date: "", // FORMAT yyyy-mm-dd
+    set_status: false,
+    status: [] // ARRAY STATUS Active, Expired
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'DESC',
+}

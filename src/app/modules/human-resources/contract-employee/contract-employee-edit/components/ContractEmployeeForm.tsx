@@ -140,7 +140,8 @@ const ContractEmployeeForm = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.job_title,
-        job_level: item?.level?.guid,
+        job_level: 'Job 1',
+        // job_level: item?.level?.guid,
       }));
 
       return options;
@@ -154,21 +155,20 @@ const ContractEmployeeForm = () => {
     validationSchema: contractEmployeeScheme,
     initialValues: contractEmployeeInitialValue,
     onSubmit: (values) => {
-      console.log(values);
-      // if (!id) {
-      //   createContractEmployee(values)
-      //     .then((data) => {
-      //       navigate('/human-resources/contract-employee/list')
-      //     })
-      //     .catch((err) => console.error(err))
-      //   return
-      // }
+      if (!id) {
+        createContractEmployee(values)
+          .then((data) => {
+            navigate('/human-resources/contract-employee/list')
+          })
+          .catch((err) => console.error(err))
+        return
+      }
 
-      // updateContractEmployee(id, values)
-      //   .then((data) => {
-      //     navigate('/human-resources/contract-employee/list')
-      //   })
-      //   .catch((err) => console.error(err))
+      updateContractEmployee(id, values)
+        .then((data) => {
+          navigate('/human-resources/contract-employee/list')
+        })
+        .catch((err) => console.error(err))
     },
   })
 
