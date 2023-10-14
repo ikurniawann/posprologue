@@ -56,6 +56,8 @@ const PrivateRoutes = () => {
   )
   const ApprovalConfigurationPage = lazy(() => import('../modules/approval-configuration/ApprovalConfigurationPage'))
 
+  const ForcaseTargetSalesPage = lazy(() => import('../modules/forecast-target-sales/ForecastTargetSalesPage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -120,6 +122,14 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <PurchaseOrderInvoicePage />
               <SalesInvoicePage />
+            </SuspensedView>
+          }
+        />
+         <Route
+          path='sales-marketing/*'
+          element={
+            <SuspensedView>
+              <ForcaseTargetSalesPage />
             </SuspensedView>
           }
         />
