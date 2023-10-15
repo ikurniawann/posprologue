@@ -27,7 +27,7 @@ const customerScheme = Yup.object().shape({
 const customerInitialValue = {
   outlet_guid: '',
   outlet_name: '',
-  customer_type_guid: 'f9c78972-f13a-4987-93c3-a83ffa6fbad2',
+  customer_type_guid: '62574c19-c2aa-41c7-886d-83264aed70cf',
   // customer_type_guid: '1',
   full_name: '',
   phone_number: '',
