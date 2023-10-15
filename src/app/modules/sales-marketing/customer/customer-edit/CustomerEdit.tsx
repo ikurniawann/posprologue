@@ -1,38 +1,21 @@
-import { FC, useEffect, useLayoutEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { KTCard, KTSVG, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { PageLink, PageTitle } from '../../../../../_metronic/layout/core'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import Select from 'react-select'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import moment from 'moment'
-import CustomerEditForm from './components/CustomerEditForm'
+import { FC} from 'react'
+import { CustomerForm } from './components/CustomerForm'
+import { DetailResponseProvider } from '../core/DetailResponseProvider'
 
-const outletBreadcrumbs: Array<PageLink> = [
-  {
-    title: 'Customer',
-    path: '/sales-marketing/customer/customer-list',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-]
-
-const EditCustomerWrapper: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
+const CustomerEdit = () => {
   return (
     <>
-      <PageTitle breadcrumbs={outletBreadcrumbs}>
-        {isView === 'false' ? 'Edit Customer' : 'Customer'}
-      </PageTitle>
-      <CustomerEditForm />
+      <CustomerForm />
     </>
   )
 }
 
-export default EditCustomerWrapper
+const CustomerEditWrapper = () => {
+  return (
+    <DetailResponseProvider>
+      <CustomerEdit />
+    </DetailResponseProvider>
+  )
+}
+
+export default CustomerEditWrapper

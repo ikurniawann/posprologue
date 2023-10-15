@@ -18,7 +18,7 @@ const getCustomers = (
 
 const getCustomerById = (id: string | undefined): Promise<BaseResponse<Customer>> => {
   return axios
-    .get(`${OUTET_API_URL}${GET_CUSTOMER_BY_ID_URL}/${id}`)
+    .get(`${OUTET_API_URL}${GET_CUSTOMER_BY_ID_URL}/detail/${id}`)
     .then((d: AxiosResponse<BaseResponse<Customer>>) => d.data)
 }
 

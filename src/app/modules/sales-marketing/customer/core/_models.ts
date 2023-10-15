@@ -15,9 +15,13 @@ export interface Customer {
   phone_number?: string;
   date_of_birth?: string;
   profile_picture?: string;
-  additional_address?: string;
+  additional_address?: AdditionalAddress[];
   customer_type_data?: CustomerTypeData;
   customer_type_guid?: string;
+}
+
+export interface AdditionalAddress {
+  address: string;
 }
 
 export interface CustomerTypeData {

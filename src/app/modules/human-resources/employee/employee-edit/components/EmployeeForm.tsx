@@ -237,7 +237,7 @@ const EmployeeForm = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.value,
-      }));
+      })); 
 
       return options;
     } catch (error) {
