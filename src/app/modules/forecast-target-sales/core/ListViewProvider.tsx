@@ -1,22 +1,13 @@
-import {FC, useState, createContext, useContext, useMemo} from 'react'
-import {
-  ID,
-  calculatedGroupingIsDisabled,
-  calculateIsAllDataSelected,
-  groupingOnSelect,
-  initialListView,
-  ListViewContextProps,
-  groupingOnSelectAll,
-  WithChildren,
-} from '../../../../../_metronic/helpers'
-import {useQueryResponse, useQueryResponseData} from './QueryResponseProvider'
+import { FC, useState, createContext, useContext, useMemo } from 'react'
+import { useQueryResponse, useQueryResponseData } from './QueryResponseProvider'
+import { ListViewContextProps, initialListView, WithChildren, ID, calculatedGroupingIsDisabled, calculateIsAllDataSelected, groupingOnSelect, groupingOnSelectAllV2 } from '@/_metronic/helpers'
 
 const ListViewContext = createContext<ListViewContextProps>(initialListView)
 
-const ListViewProvider: FC<WithChildren> = ({children}) => {
+const ListViewProvider: FC<WithChildren> = ({ children }) => {
   const [selected, setSelected] = useState<Array<ID>>(initialListView.selected)
   const [itemIdForUpdate, setItemIdForUpdate] = useState<ID>(initialListView.itemIdForUpdate)
-  const {isLoading} = useQueryResponse()
+  const { isLoading } = useQueryResponse()
   const data = useQueryResponseData()
   const disabled = useMemo(() => calculatedGroupingIsDisabled(isLoading, data), [isLoading, data])
   const isAllSelected = useMemo(() => calculateIsAllDataSelected(data, selected), [data, selected])
@@ -33,7 +24,7 @@ const ListViewProvider: FC<WithChildren> = ({children}) => {
           groupingOnSelect(id, selected, setSelected)
         },
         onSelectAll: () => {
-          groupingOnSelectAll(isAllSelected, setSelected, data)
+          groupingOnSelectAllV2(isAllSelected, setSelected, data as any)
         },
         clearSelected: () => {
           setSelected([])
@@ -47,4 +38,4 @@ const ListViewProvider: FC<WithChildren> = ({children}) => {
 
 const useListView = () => useContext(ListViewContext)
 
-export {ListViewProvider, useListView}
+export { ListViewProvider, useListView }

@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
 import {initialQueryState, KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
 
 const PartnersListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -15,7 +15,7 @@ const PartnersListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({search: debouncedSearchTerm, ...initialQueryState})
+        // updateState({search: debouncedSearchTerm, ...initialQueryState})
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

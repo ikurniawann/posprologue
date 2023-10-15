@@ -1,3 +1,4 @@
+import { DetailResponseProvider } from "../core/DetailResponseProvider"
 import { ForecastTargetSalesForm } from "./components/ForecastTargetSalesForm"
 
 const ForecastTargetSalesEdit = () => {
@@ -10,9 +11,9 @@ const ForecastTargetSalesEdit = () => {
   
   const ForecastTargetSalesEditWrapper = () => {
     return (
-    //   <DetailResponseProvider>
+      <DetailResponseProvider>
         <ForecastTargetSalesEdit />
-    //  </DetailResponseProvider> 
+     </DetailResponseProvider> 
     )
   }
   
