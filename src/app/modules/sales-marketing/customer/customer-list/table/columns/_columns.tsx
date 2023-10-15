@@ -1,10 +1,10 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { IOutlet } from '../../core/_models'
 import { CustomerActionsCell } from './CustomerActionsCell'
 import { CustomerCustomHeader } from './CustomerCustomHeader'
+import { Customer } from '../../../core/_models'
 
-const customerColumns: ReadonlyArray<Column<IOutlet>> = [
+const customerColumns: ReadonlyArray<Column<Customer>> = [
   {
     Header: (props) => <CustomerCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
@@ -31,7 +31,7 @@ const customerColumns: ReadonlyArray<Column<IOutlet>> = [
       <CustomerCustomHeader tableProps={props} title='Actions' className='text-end min-w-50px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <CustomerActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <CustomerActionsCell id={props.data[props.row.index].guid} />,
   },
 ]
 

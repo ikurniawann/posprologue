@@ -90,7 +90,7 @@ export function AsideMenuMain() {
           </span>
         </div>
       </div>
-      <AsideMenuItem to='/sales-marketing/customer/customer-list' icon='people' title='Customer' />
+      <AsideMenuItem to='/sales-marketing/customer/list' icon='people' title='Customer' />
       <AsideMenuItem to='/sales-marketing/forecast-target-sales/list' icon='people' title='Forecast & Target Sales Configuration' />
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>

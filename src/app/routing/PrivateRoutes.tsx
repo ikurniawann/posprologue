@@ -12,9 +12,6 @@ import AddOutletWrapper from '../modules/outlet/outlet-add/AddOutlet'
 import EditOutletWrapper from '../modules/outlet/outlet-edit/EditOutlet'
 import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
-import CustomerListWrapper from '../modules/sales-marketing/customer/customer-list/CustomerList'
-import AddCustomerWrapper from '../modules/sales-marketing/customer/customer-add/AddCustomer'
-import EditCustomerWrapper from '../modules/sales-marketing/customer/customer-edit/CustomerEdit'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
 import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
@@ -58,6 +55,8 @@ const PrivateRoutes = () => {
 
   const ForcaseTargetSalesPage = lazy(() => import('../modules/forecast-target-sales/ForecastTargetSalesPage'))
 
+  const CustomerPage = lazy(() => import('../modules/sales-marketing/customer/CustomerPage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -71,12 +70,6 @@ const PrivateRoutes = () => {
         <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
         <Route path='outlet/outlet-list/add' element={<AddOutletWrapper />} />
         <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
-        <Route path='sales-marketing/customer/customer-list' element={<CustomerListWrapper />} />
-        <Route path='sales-marketing/customer/customer-list/add' element={<AddCustomerWrapper />} />
-        <Route
-          path='sales-marketing/customer/customer-list/edit/:isView'
-          element={<EditCustomerWrapper />}
-        />
         <Route path='report/sales/revenue-sharing' element={<RevenueSharingWrapper />} />
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
@@ -129,6 +122,7 @@ const PrivateRoutes = () => {
           path='sales-marketing/*'
           element={
             <SuspensedView>
+              <CustomerPage />
               <ForcaseTargetSalesPage />
             </SuspensedView>
           }
