@@ -1,8 +1,8 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { ForecastTargetSales } from '../../core/_models'
 import { ForecastTargetSalesActionsCell } from './ForecastTargetSalesActionsCell'
 import { ForecastTargetSalesCustomHeader } from './ForecastTargetSalesCustomHeader'
+import { ForecastTargetSales } from '../../../core/_models'
 
 const forecaseTargetSalesColumns: ReadonlyArray<Column<ForecastTargetSales>> = [
   {
@@ -35,7 +35,7 @@ const forecaseTargetSalesColumns: ReadonlyArray<Column<ForecastTargetSales>> = [
       <ForecastTargetSalesCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <ForecastTargetSalesActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <ForecastTargetSalesActionsCell id={props.data[props.row.index].guid} />,
   },
 ]
 

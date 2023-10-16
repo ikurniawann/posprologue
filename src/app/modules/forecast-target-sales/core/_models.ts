@@ -10,6 +10,14 @@ export interface ForecastTargetSales {
   outlet_name?: string;
   sales_target?: number;
   product_quantity_target?: number;
+  details?: Detail[];
+}
+
+export interface Detail {
+  month:                   number;
+  sales_target:            string;
+  product_quantity_target: string;
+  remarks?:                 string;
 }
 
 export interface FilterForecastTargetSales {
