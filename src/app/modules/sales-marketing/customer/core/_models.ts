@@ -102,7 +102,7 @@ export const initialFilter: BaseRequest<FilterCustomer> = {
     set_status: false,
     status: [], // ARRAY STATUS Active, Expired
   },
-  limit: 1,
+  limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'DESC',

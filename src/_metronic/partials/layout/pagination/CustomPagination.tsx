@@ -26,7 +26,7 @@ const CustomPagination: FC<Props> = ({
       <>
         <Pagination.Prev
           disabled={currentPage === firstPage}
-          onClick={() => onPageChange(currentPage + 1)}
+          onClick={() => onPageChange(currentPage - 1)}
         />
         {paginationRange?.map((pageNum: any) => {
           if (pageNum === DOTS) {
@@ -41,7 +41,7 @@ const CustomPagination: FC<Props> = ({
         })}
         <Pagination.Next
           disabled={currentPage === lastPage}
-          onClick={() => onPageChange(currentPage - 1)}
+          onClick={() => onPageChange(currentPage + 1)}
         />
       </>
     </Pagination>

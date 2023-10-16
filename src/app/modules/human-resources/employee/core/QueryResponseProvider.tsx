@@ -1,17 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {FC, useContext, useState, useEffect, useMemo, createContext} from 'react'
 import {useQuery} from 'react-query'
-import {
-  initialQueryState,
-  PaginationState,
-  QUERIES,
-  WithChildren,
-} from '../../../../../_metronic/helpers'
+import {initialQueryState, QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
 import {useQueryRequest} from './QueryRequestProvider'
-import { Employee, FilterEmployee, initialFilter } from './_models'
-import { getEmployees } from './_requests'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {Employee, FilterEmployee, initialFilter} from './_models'
+import {getEmployees} from './_requests'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
 /**
  * Begin: Initial Values
@@ -82,19 +77,22 @@ const useQueryResponseData = () => {
 }
 
 const useQueryResponsePagination = () => {
-  const defaultPaginationState: PaginationState = {
-    links: [],
-    ...initialQueryState,
+  const defaultPaginationState: WITPaginationState = {
+    page: 1,
+    pageSize: 10,
+    totalCount: 1,
   }
 
-  return defaultPaginationState
-
-  // const {response} = useQueryResponse()
-  // if (!response || !response.payload || !response.payload.pagination) {
-  //   return defaultPaginationState
-  // }
-
-  // return response.payload.pagination
+  const {response} = useQueryResponse()
+  if (!response || !response.response) {
+    return defaultPaginationState
+  }
+  const res = response.response
+  return {
+    page: res.current_page,
+    pageSize: res.limit,
+    totalCount: res.total_data,
+  } as WITPaginationState
 }
 
 const useQueryResponseLoading = (): boolean => {

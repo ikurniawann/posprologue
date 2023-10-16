@@ -45,7 +45,6 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
   const [request, setRequest] = useState<BaseRequest<FilterCustomer>>(state)
   const updatedQuery = useMemo(() => state, [state])
-  console.log({updatedQuery})
 
   useEffect(() => {
     if (request !== updatedQuery) {
