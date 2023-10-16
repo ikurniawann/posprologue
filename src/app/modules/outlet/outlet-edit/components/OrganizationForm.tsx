@@ -1,15 +1,14 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useProductForm} from '@/app/modules/product/product-edit/core/ProductFormProvider'
-import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
-import {initialFilterOutletOrganization} from '../../core/_models'
+import { KTCard, QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { initialFilterOutletOrganization } from '../../core/_models'
 import {
   createJoinOutletAndOrganization,
   createOutletOrganization,
@@ -18,6 +17,7 @@ import {
   updateJoinOutletAndOrganization,
   updateOutletOrganization,
 } from '../../core/_requests'
+import { useOutletForm } from '../core/OutletFormProvider'
 
 const optionsBank = [
   {value: 'Bank Mandiri', label: 'Bank Mandiri'},
@@ -94,18 +94,18 @@ const OrganizationFormPage = () => {
   const [organizationList, setOrganizationList] = useState<any>([])
   const [guidOrganization, setGuidOrganization] = useState<string>('')
   const [guidJoinOutletAndOrganization, setGuidJoinAndOrganization] = useState<string>('')
-  const {updateGeneralFormValid, updateGeneralFormValue} = useProductForm()
 
-  const {data: response} = useQuery(
-    `${QUERIES.OUTLET_LIST}-outlet-${id}`,
-    () => {
-      return getOutletById(id)
-    },
-    {
-      cacheTime: 0,
-      enabled: enabledQuery,
-    }
-  )
+  const {
+    updateOrganizationFormValid,
+    updateOrganizationFormValue,
+    generalInformationFormValue,
+    generalInformationFormValid,
+    organizationFormValue,
+    organizationFormValid,
+    configurationFormValue,
+    configurationFormValid,
+  } = useOutletForm()
+  const {data, refetch} = useDetailResponse()
 
   const loadOutletOrganization = async () => {
     try {
@@ -138,7 +138,9 @@ const OrganizationFormPage = () => {
     isValid,
   } = useFormik({
     validationSchema: organizationScheme,
-    initialValues: organizationInitialValue,
+    initialValues: organizationFormValue || organizationInitialValue,
+    validateOnMount: false,
+    validateOnBlur: true,
     onSubmit: (values) => {
       if (!id) {
         if (guidOrganization) {
@@ -236,8 +238,7 @@ const OrganizationFormPage = () => {
   }
 
   useEffect(() => {
-    if (response) {
-      const data = response?.response?.data
+    if (id && data) {
       if (data?.outlet_organization?.outlet_organization_guid) {
         setGuidOrganization(data?.outlet_organization?.outlet_organization_guid)
       }
@@ -269,7 +270,13 @@ const OrganizationFormPage = () => {
         ])
       }
     }
-  }, [response])
+  }, [id, data])
+
+  useEffect(() => {
+    if (id) {
+      refetch()
+    }
+  }, [id])
 
   useEffect(() => {
     if (location?.pathname?.includes('/detail')) {
@@ -282,98 +289,113 @@ const OrganizationFormPage = () => {
   }, [])
 
   useEffect(() => {
-    updateGeneralFormValid(isValid)
-    updateGeneralFormValue(values)
+    updateOrganizationFormValid(isValid)
+    updateOrganizationFormValue(values)
   }, [values, isValid])
 
   return (
     <>
-      <ModalProvider>
-        <form className='form' onSubmit={handleSubmit}>
-          <div className='card-body border-top p-9'>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>Organization Name</label>
-              <div className='col-lg-8 fv-row'>
-                <DropdownAsyncSelect
-                  options={organizationList}
-                  value={selectedOrganizationName}
-                  onChange={onChangeSelected('organization_name')}
-                  placeholder='Select/Create Organization Name'
-                  isDisabled={isReadOnly}
-                  isCreatable
-                  onCreateOption={(inputValue) => {
-                    const newValue = {label: inputValue, value: ''}
-                    setSelectedOrganizationName(newValue)
-                    setFieldValue('organization_name', inputValue || '')
-                    setGuidOrganization('')
-                    organizationList.push(newValue)
-                  }}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
-              <div className='col-lg-8 fv-row'>
-                <DropdownSelect
-                  options={optionsBank}
-                  isCreatable
-                  value={selectedBankName}
-                  onChange={onChangeSelected('bank_name')}
-                  onCreateOption={(inputValue) => {
-                    const newValue = {label: inputValue, value: inputValue}
-                    setSelectedBankName(newValue)
-                    setValues({
-                      ...values,
-                      bank_name: inputValue || '',
-                    })
-                    optionsBank.push(newValue)
-                  }}
-                  placeholder='Select/Create Bank'
-                  isDisabled={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span>Bank Account</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Bank Account'
-                  isValid={!Boolean(errors?.bank_account)}
-                  errorMessage={errors?.bank_account}
-                  value={values.bank_account}
-                  onChange={handleChange('bank_account')}
-                  onBlur={handleBlur('bank_account')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
+      <KTCard className='py-4 mt-9'>
+        <div
+          className='card-header border-0 cursor-pointer'
+          role='button'
+          data-bs-toggle='collapse'
+          data-bs-target='#kt_detail_information'
+          aria-expanded='true'
+          aria-controls='kt_detail_information'
+        >
+          <div className='card-title m-0'>
+            <h3 className='fw-bolder m-0'>Organization</h3>
           </div>
-          {isReadOnly ? (
-            <div className='card-footer d-flex justify-content-end py-6 px-9'>
-              <Link to='/master-data/outlet/list'>
-                <a href='#' className='btn btn-light'>
-                  {isReadOnly ? 'Back' : 'Cancel'}
-                </a>
-              </Link>
+        </div>
+        <div id='kt_detail_information' className='collapse show'>
+          <form className='form' onSubmit={handleSubmit}>
+            <div className='card-body border-top p-9'>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>Organization Name</label>
+                <div className='col-lg-8 fv-row'>
+                  <DropdownAsyncSelect
+                    options={organizationList}
+                    value={selectedOrganizationName}
+                    onChange={onChangeSelected('organization_name')}
+                    placeholder='Select/Create Organization Name'
+                    isDisabled={isReadOnly}
+                    isCreatable
+                    onCreateOption={(inputValue) => {
+                      const newValue = {label: inputValue, value: ''}
+                      setSelectedOrganizationName(newValue)
+                      setFieldValue('organization_name', inputValue || '')
+                      setGuidOrganization('')
+                      organizationList.push(newValue)
+                    }}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
+                <div className='col-lg-8 fv-row'>
+                  <DropdownSelect
+                    options={optionsBank}
+                    isCreatable
+                    value={selectedBankName}
+                    onChange={onChangeSelected('bank_name')}
+                    onCreateOption={(inputValue) => {
+                      const newValue = {label: inputValue, value: inputValue}
+                      setSelectedBankName(newValue)
+                      setValues({
+                        ...values,
+                        bank_name: inputValue || '',
+                      })
+                      optionsBank.push(newValue)
+                    }}
+                    placeholder='Select/Create Bank'
+                    isDisabled={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span>Bank Account</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    placeholder='Bank Account'
+                    isValid={!Boolean(errors?.bank_account)}
+                    // errorMessage={touched?.bank_account ? errors?.bank_account?.toString() : ''}
+                    value={values.bank_account}
+                    onChange={handleChange('bank_account')}
+                    onBlur={handleBlur('bank_account')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
             </div>
-          ) : (
-            <div className='card-footer d-flex justify-content-end py-6 px-9'>
-              <Link to='/master-data/outlet/list'>
-                <a href='#' className='btn btn-light me-5'>
-                  {isReadOnly ? 'Back' : 'Cancel'}
-                </a>
-              </Link>
-              <button type='submit' className='btn btn-primary'>
-                Save
-              </button>
-            </div>
-          )}
-        </form>
-      </ModalProvider>
+            {isReadOnly ? (
+              <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                <Link to='/master-data/outlet/list'>
+                  <a href='#' className='btn btn-light'>
+                    {isReadOnly ? 'Back' : 'Cancel'}
+                  </a>
+                </Link>
+              </div>
+            ) : (
+              <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                <Link to='/master-data/outlet/list'>
+                  <a href='#' className='btn btn-light me-5'>
+                    {isReadOnly ? 'Back' : 'Cancel'}
+                  </a>
+                </Link>
+                <button type='submit' className='btn btn-primary'>
+                  Save
+                </button>
+              </div>
+            )}
+          </form>
+        </div>
+      </KTCard>
     </>
   )
 }
 
-export {OrganizationFormPage}
+export { OrganizationFormPage }
+

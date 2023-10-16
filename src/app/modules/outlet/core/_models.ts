@@ -150,6 +150,24 @@ export type CreateOutletRequest = {
   image_url?: string
 }
 
+export const initialCreateOutletRequest: CreateOutletRequest = {
+  group_id: '',
+  brand_id: '',
+  outlet_code: '',
+  name: '',
+  area: '',
+  region_id: '',
+  city_id: '',
+  address: '',
+  phone_number: '',
+  email: '',
+  url_website: '',
+  url_instagram: '',
+  url_tiktok: '',
+  description: '',
+  image_url: '',
+}
+
 export type FilterOutletOrganization = {
   set_organization_name?: boolean
   organization_name?: string
