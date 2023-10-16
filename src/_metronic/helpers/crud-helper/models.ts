@@ -8,6 +8,17 @@ export type PaginationState = {
   links?: Array<{label: string; active: boolean; url: string | null; page: number | null}>
 }
 
+export type WITPaginationState = {
+  /**
+   * page: current page
+   * totalCount: total data
+   * pageSize: limit
+   */
+  page: number
+  totalCount: number
+  pageSize: number
+}
+
 export type SortState = {
   sort?: string
   order?: 'asc' | 'desc'

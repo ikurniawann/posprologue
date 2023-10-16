@@ -44,6 +44,18 @@ const getProductVariantType = (): Promise<BaseResponse<Array<VariantType>>> => {
     .then((d: AxiosResponse<BaseResponse<Array<VariantType>>>) => d.data)
 }
 
+const addProductToCollection = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${GET_PRODUCT_BY_ID_URL}/collection/mapping`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const removeProductFromCollection = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${GET_PRODUCT_BY_ID_URL}/collection/mapping/remove`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 export {
   getProducts,
   getProductById,
@@ -51,4 +63,6 @@ export {
   updateProduct,
   deleteProduct,
   getProductVariantType,
+  addProductToCollection,
+  removeProductFromCollection,
 }

@@ -1,6 +1,13 @@
 import {WithChildren} from '@/_metronic/helpers'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import {createContext, FC, useCallback, useContext, useState} from 'react'
+import {Collection} from '../../core/_models'
 import {FormVariantProps} from '../components/ProductVariant'
+
+type CollectionCheck = {
+  toRemove?: string[]
+  toAdd?: string[]
+}
 
 type ProductFormContextProps = {
   generalFormValid: boolean
@@ -16,6 +23,7 @@ type ProductFormContextProps = {
   setFormVariant: (variant: any) => void
   updateCollections: (collections: any[]) => void
   isGeneratedVariantsValid: () => boolean
+  checkCollections: (dataCollections: Collection[]) => CollectionCheck
 }
 
 const initialFormVariant: Array<FormVariantProps> = [
@@ -41,6 +49,7 @@ const productFormContextInitial: ProductFormContextProps = {
   setFormVariant: () => {},
   updateCollections: () => {},
   isGeneratedVariantsValid: () => false,
+  checkCollections: () => ({toAdd: [], toRemove: []}),
 }
 
 const ProductFormContext = createContext<ProductFormContextProps>(productFormContextInitial)
@@ -93,6 +102,30 @@ const ProductFormProvider: FC<WithChildren> = ({children}) => {
     return isValid
   }, [generatedVariants])
 
+  const checkCollections = useCallback(
+    (dataCollections) => {
+      const mappedCols = collections?.map((x) => x.value)
+      const mappedIds = dataCollections?.map((x) => x.id)
+      const toRemove: string[] = [],
+        toAdd: string[] = []
+      dataCollections?.forEach((coll) => {
+        if (!mappedCols.includes(coll.id)) {
+          // removed
+          toRemove.push(coll.id_mapping)
+        }
+      })
+      collections?.forEach((coll) => {
+        if (!mappedIds.includes(coll.value)) {
+          // new collection
+          toAdd.push(coll.value)
+        }
+      })
+
+      return {toRemove, toAdd}
+    },
+    [collections]
+  )
+
   return (
     <ProductFormContext.Provider
       value={{
@@ -109,6 +142,7 @@ const ProductFormProvider: FC<WithChildren> = ({children}) => {
         setFormVariant,
         updateCollections,
         isGeneratedVariantsValid,
+        checkCollections,
       }}
     >
       {children}

@@ -33,6 +33,7 @@ export type Product = {
   image_thumbnail_url?: string
   brand_partnership_id?: string
   variant?: Variant[]
+  collection?: Collection[]
 }
 
 export type Variant = {
@@ -62,6 +63,15 @@ export type Category = {
   order_number?: number
   code_category?: string
   image_thumbnail_url?: string
+}
+
+export type Collection = {
+  id?: string
+  id_mapping?: string
+  code_collection?: string
+  image_thumbnail_url?: string
+  name?: string
+  description?: string
 }
 
 export type VariantType = {
