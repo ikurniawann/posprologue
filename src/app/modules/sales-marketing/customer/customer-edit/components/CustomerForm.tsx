@@ -390,7 +390,7 @@ const CustomerForm = () => {
             </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
-                <Link to='/master-data/product/category/list'>
+                <Link to='/sales-marketing/customer/list'>
                   <a href='#' className='btn btn-light me-5'>
                     Cancel
                   </a>
