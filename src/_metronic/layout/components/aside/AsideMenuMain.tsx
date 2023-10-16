@@ -23,7 +23,7 @@ export function AsideMenuMain() {
         />
       </AsideMenuItemWithSub>
       <AsideMenuItem
-        to='/apps/partner-organization/partners'
+        to='/apps/partner-organization/partner/list'
         icon='delivery-door'
         title='Partner Organization'
       />

@@ -1,5 +1,5 @@
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { FilterPartnerOrganization, PartnerOrganizationQueryResponse, PartnerOrganization } from './_models'
+import { FilterPartnerOrganization, PartnerOrganizationQueryResponse, PartnerOrganization, PicPartnerOrganization } from './_models'
 import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
@@ -28,7 +28,19 @@ const createPartnerOrganization = (body: PartnerOrganization): Promise<BaseRespo
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
+const createPartnerOrganizationPic = (body: PicPartnerOrganization): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${OUTET_API_URL}${GET_PARTNER_ORGANIZER_BY_ID_URL}/pic`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 const updatePartnerOrganization = (id: string, body: PartnerOrganization): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${OUTET_API_URL}${GET_PARTNER_ORGANIZER_BY_ID_URL}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updatePartnerOrganizationPic = (id: string, body: PicPartnerOrganization): Promise<BaseResponse<any>> => {
   return axios
     .put(`${OUTET_API_URL}${GET_PARTNER_ORGANIZER_BY_ID_URL}/${id}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
@@ -40,4 +52,4 @@ const deletePartnerOrganization = (id: string): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-export {getPartnerOrganizations, createPartnerOrganization, getPartnerOrganizationById, updatePartnerOrganization, deletePartnerOrganization}
+export {getPartnerOrganizations, createPartnerOrganization, getPartnerOrganizationById, updatePartnerOrganization, deletePartnerOrganization, createPartnerOrganizationPic, updatePartnerOrganizationPic}
