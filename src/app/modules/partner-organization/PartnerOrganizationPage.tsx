@@ -2,13 +2,11 @@ import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {PageLink, PageTitle} from '../../../_metronic/layout/core'
 import {PartnerEditWrapper} from './partners-edit/PartnerEdit'
 import {PartnerListWrapper} from './partners-list/PartnerList'
-import { PartnerAddWrapper } from './partners-add/PartnerAdd'
-import { PartnerDetailWrapper } from './partners-detail/PartnerDetail'
 
 const usersBreadcrumbs: Array<PageLink> = [
   {
     title: 'Partners Organization',
-    path: '/apps/partner-organization/partners',
+    path: '/apps/partner-organization/partner/list',
     isSeparator: false,
     isActive: false,
   },
@@ -25,7 +23,7 @@ const PartnerOrganizationPage = () => {
     <Routes>
       <Route element={<Outlet />}>
         <Route
-          path='partners'
+          path='/partner/list'
           element={
             <>
               <PageTitle>Partner Organization list</PageTitle>
@@ -34,25 +32,16 @@ const PartnerOrganizationPage = () => {
           }
         />
         <Route
-          path='partners/partner-add'
+          path='/partner/add' 
           element={
             <>
               <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Add</PageTitle>
-              <PartnerAddWrapper />
+              <PartnerEditWrapper />
             </>
           }
         />
-        <Route
-          path='partners/partner-detail'
-          element={
-            <>
-              <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Detail</PageTitle>
-              <PartnerDetailWrapper />
-            </>
-          }
-        />
-        <Route
-          path='partners/partner-edit'
+         <Route
+          path='/partner/edit/:id'
           element={
             <>
               <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Edit</PageTitle>
@@ -60,8 +49,17 @@ const PartnerOrganizationPage = () => {
             </>
           }
         />
+        <Route
+          path='/partner/detail/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Detail</PageTitle>
+              <PartnerEditWrapper />
+            </>
+          }
+        />
       </Route>
-      <Route index element={<Navigate to='/apps/partner-organization/partners' />} />
+      <Route index element={<Navigate to='/apps/partner-organization/partner/list' />} />
     </Routes>
   )
 }

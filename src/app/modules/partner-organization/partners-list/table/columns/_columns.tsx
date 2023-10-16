@@ -1,17 +1,15 @@
 import {Column} from 'react-table'
 import {PartnerInfoCell} from './PartnerInfoCell'
 import {PartnerActionsCell} from './PartnerActionsCell'
-import {PartnerSelectionCell} from './PartnerSelectionCell'
 import {PartnerCustomHeader} from './PartnerCustomHeader'
-import {PartnerSelectionHeader} from './PartnerSelectionHeader'
-import {User} from '../../core/_models'
 import { PartnerPersonInChargeCell } from './PartnerPersonInChargeCell'
+import { PartnerOrganization } from '../../../core/_models'
 
-const usersColumns: ReadonlyArray<Column<User>> = [
+const partnerOrganizerColumns: ReadonlyArray<Column<PartnerOrganization>> = [
   {
-    Header: (props) => <PartnerSelectionHeader tableProps={props} />,
-    id: 'selection',
-    Cell: ({...props}) => <PartnerSelectionCell id={props.data[props.row.index].id} />,
+    Header: (props) => <PartnerCustomHeader tableProps={props} title='No' className='min-w-50px' />,
+    id: 'no',
+    Cell: (props) => <label>{props.row.index + 1}</label>
   },
   {
     Header: (props) => <PartnerCustomHeader tableProps={props} title='Name' className='min-w-125px' />,
@@ -20,20 +18,20 @@ const usersColumns: ReadonlyArray<Column<User>> = [
   },
   {
     Header: (props) => <PartnerCustomHeader tableProps={props} title='Organization' className='min-w-125px' />,
-    accessor: 'email',
+    accessor: 'organization_name',
   },
   {
     Header: (props) => <PartnerCustomHeader tableProps={props} title='Person in Charge' className='min-w-125px' />,
     id: 'person-in-charger',
-    Cell: ({...props}) => <PartnerPersonInChargeCell user={props.data[props.row.index]} />,
+    Cell: ({...props}) => <PartnerPersonInChargeCell partnerOrganization={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
       <PartnerCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <PartnerActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <PartnerActionsCell id={props.data[props.row.index].guid!} />,
   },
 ]
 
-export {usersColumns}
+export {partnerOrganizerColumns}

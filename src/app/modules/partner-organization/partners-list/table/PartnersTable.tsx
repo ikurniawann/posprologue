@@ -2,18 +2,18 @@ import {useMemo} from 'react'
 import {useTable, ColumnInstance, Row} from 'react-table'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {CustomRow} from './columns/CustomRow'
-import {useQueryResponseData, useQueryResponseLoading} from '../core/QueryResponseProvider'
-import {usersColumns} from './columns/_columns'
-import {User} from '../core/_models'
-import {UsersListLoading} from '../components/loading/PartnersListLoading'
-import {UsersListPagination} from '../components/pagination/PartnersListPagination'
+import {PartnersListLoading} from '../components/loading/PartnersListLoading'
+import {PartnersListPagination} from '../components/pagination/PartnersListPagination'
 import {KTCardBody} from '../../../../../_metronic/helpers'
+import { partnerOrganizerColumns } from './columns/_columns'
+import { useQueryResponseData, useQueryResponseLoading } from '../../core/QueryResponseProvider'
+import { PartnerOrganization } from '../../core/_models'
 
 const PartnersTable = () => {
-  const users = useQueryResponseData()
+  const partnerOrganizer = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  const data = useMemo(() => users, [users])
-  const columns = useMemo(() => usersColumns, [])
+  const data = useMemo(() => partnerOrganizer, [partnerOrganizer])
+  const columns = useMemo(() => partnerOrganizerColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
     columns,
     data,
@@ -23,20 +23,20 @@ const PartnersTable = () => {
     <KTCardBody className='py-4'>
       <div className='table-responsive'>
         <table
-          id='kt_table_users'
+          id='kt_table_partnerOrganizer'
           className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
           {...getTableProps()}
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<User>) => (
+              {headers.map((column: ColumnInstance<PartnerOrganization>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-gray-600 fw-bold' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<User>, i) => {
+              rows.map((row: Row<PartnerOrganization>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
@@ -52,8 +52,8 @@ const PartnersTable = () => {
           </tbody>
         </table>
       </div>
-      <UsersListPagination />
-      {isLoading && <UsersListLoading />}
+      <PartnersListPagination />
+      {isLoading && <PartnersListLoading />}
     </KTCardBody>
   )
 }

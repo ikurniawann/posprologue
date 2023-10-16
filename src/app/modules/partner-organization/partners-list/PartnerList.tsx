@@ -1,13 +1,11 @@
-import {ListViewProvider, useListView} from './core/ListViewProvider'
-import {QueryRequestProvider} from './core/QueryRequestProvider'
-import {QueryResponseProvider} from './core/QueryResponseProvider'
 import {PartnersListHeader} from './components/header/PartnersListHeader'
 import {PartnersTable} from './table/PartnersTable'
-import {PartnerEditModal} from './partner-edit-modal/PartnerEditModal'
 import {KTCard} from '../../../../_metronic/helpers'
+import { useListView, ListViewProvider } from '../core/ListViewProvider'
+import { QueryRequestProvider } from '../core/QueryRequestProvider'
+import { QueryResponseProvider } from '../core/QueryResponseProvider'
 
 const PartnersList = () => {
-  const {itemIdForUpdate} = useListView()
 
   return (
     <>
@@ -15,7 +13,6 @@ const PartnersList = () => {
         <PartnersListHeader />
         <PartnersTable />
       </KTCard>
-      {itemIdForUpdate !== undefined && <PartnerEditModal />}
     </>
   )
 }

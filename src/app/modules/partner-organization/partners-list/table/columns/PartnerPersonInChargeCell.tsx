@@ -1,19 +1,19 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import clsx from 'clsx'
 import { FC } from 'react'
-import { User } from '../../core/_models'
+import { PartnerOrganization } from '../../../core/_models'
 
 type Props = {
-  user: User
+  partnerOrganization: PartnerOrganization
 }
 
-const PartnerPersonInChargeCell: FC<Props> = ({ user }) => (
+const PartnerPersonInChargeCell: FC<Props> = ({ partnerOrganization }) => (
   <div className='d-flex align-items-center'>
     <div className='d-flex flex-column'>
       <span className='text-gray-800 mb-1'>
-        {user.name}
+        {partnerOrganization.pic_partner_organization?.surname}{' '}{partnerOrganization.pic_partner_organization?.full_name}
       </span>
-      <span>{user.role}</span>
+      <span>{partnerOrganization.pic_partner_organization?.job_title}</span>
     </div>
   </div>
 )

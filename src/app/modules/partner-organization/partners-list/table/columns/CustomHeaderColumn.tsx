@@ -1,10 +1,10 @@
 // @ts-nocheck
+import { PartnerOrganization } from '@/app/modules/outlet/core/_models'
 import {FC} from 'react'
 import {ColumnInstance} from 'react-table'
-import {User} from '../../core/_models'
 
 type Props = {
-  column: ColumnInstance<User>
+  column: ColumnInstance<PartnerOrganization>
 }
 
 const CustomHeaderColumn: FC<Props> = ({column}) => (

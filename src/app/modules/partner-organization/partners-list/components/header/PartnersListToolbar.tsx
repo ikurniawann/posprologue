@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { KTIcon } from '../../../../../../_metronic/helpers'
-import { useListView } from '../../core/ListViewProvider'
 import { PartnersListFilter } from './PartnersListFilter'
 
 const PartnersListToolbar = () => {
@@ -17,7 +16,7 @@ const PartnersListToolbar = () => {
       {/* end::Export */}
 
       {/* begin::Add user */}
-      <Link to='/apps/partner-organization/partners/partner-add' className='link-primary'>
+      <Link to='/apps/partner-organization/partner/add' className='link-primary'>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
           Add Partner Organizer

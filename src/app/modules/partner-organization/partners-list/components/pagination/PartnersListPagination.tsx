@@ -1,9 +1,9 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import clsx from 'clsx'
-import {useQueryResponseLoading, useQueryResponsePagination} from '../../core/QueryResponseProvider'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
 import {PaginationState} from '../../../../../../_metronic/helpers'
 import {useMemo} from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponsePagination, useQueryResponseLoading } from '../../../core/QueryResponseProvider'
 
 const mappedLabel = (label: string): string => {
   if (label === '&laquo; Previous') {
@@ -17,7 +17,7 @@ const mappedLabel = (label: string): string => {
   return label
 }
 
-const UsersListPagination = () => {
+const PartnersListPagination = () => {
   const pagination = useQueryResponsePagination()
   const isLoading = useQueryResponseLoading()
   const {updateState} = useQueryRequest()
@@ -26,7 +26,7 @@ const UsersListPagination = () => {
       return
     }
 
-    updateState({page, items_per_page: pagination.items_per_page || 10})
+    // updateState({page, items_per_page: pagination.items_per_page || 10})
   }
 
   const PAGINATION_PAGES_COUNT = 5
@@ -153,4 +153,4 @@ const UsersListPagination = () => {
   )
 }
 
-export {UsersListPagination}
+export {PartnersListPagination}

@@ -1,29 +1,98 @@
-import { FC, useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { KTCard, KTIcon, KTSVG, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { PageLink, PageTitle } from '../../../../../_metronic/layout/core'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import Select from 'react-select'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import moment from 'moment'
+import { ChangeEvent, FC, useEffect, useState } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-// import { ForecastTargetSalesFormAddtionalData } from './ForecastTargetSalesFormAddtionalData'
-// import { ForecastTargetSalesFormDiscount } from './ForecastTargetSalesFormDiscount'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { useDropzone } from 'react-dropzone'
 import { ForecastTargetAnnualForm } from './ForecastTargetAnnualForm'
+import * as Yup from 'yup'
+import { useFormik } from 'formik'
+import { createForecastTargetSales, getForecastTargetSalesById, updateForecastTargetSales } from '../../core/_requests'
+import { useQuery } from 'react-query'
+import { QUERIES, isNotEmpty } from '@/_metronic/helpers'
+import { validateSchema } from 'webpack'
 
-const optionsStatusInvoice = [
-  { value: 'Draft', label: 'Draft' },
-  { value: 'Active', label: 'Active' },
-  { value: 'Partial', label: 'Partial' },
-  { value: 'Payment Completed', label: 'Payment Completed' },
-  { value: 'Canceled', label: 'Canceled' },
-  { value: 'Deleted', label: 'Deleted' },
+
+const forecastScheme = Yup.object().shape({
+  outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
+})
+
+const initialForecast = {
+  year: 2023,
+  month: 1,
+  outlet_guid: '',
+  outlet_name: '',
+  sales_target: 0,
+  temp_sales_target: 0,
+  product_quantity_target: 0,
+  temp_product_quantity_target: 0,
+  details: [
+    {
+      month: 1,
+      sales_target: '0',
+      product_quantity_target: '0',
+    },]
+}
+
+const optionsPeriod = [
+  { value: 2021, label: 2021 },
+  { value: 2022, label: 2022 },
+  { value: 2023, label: 2023 },
+  { value: 2024, label: 2024 },
+  { value: 2025, label: 2025 },
+  { value: 2026, label: 2026 },
+]
+
+const optionsMonth = [
+  {
+    value: 1,
+    label: 'Januari',
+  },
+  {
+    value: 2,
+    label: 'Februari',
+  },
+  {
+    value: 3,
+    label: 'Maret',
+  },
+  {
+    value: 4,
+    label: 'April',
+  },
+  {
+    value: 5,
+    label: 'Mei',
+  },
+  {
+    value: 6,
+    label: 'Juni',
+  },
+  {
+    value: 7,
+    label: 'Juli',
+  },
+  {
+    value: 8,
+    label: 'Agustus',
+  },
+  {
+    value: 9,
+    label: 'September',
+  },
+  {
+    value: 10,
+    label: 'Oktober',
+  },
+  {
+    value: 11,
+    label: 'November',
+  },
+  {
+    value: 12,
+    label: 'Desember',
+  },
 ]
 
 
@@ -49,44 +118,100 @@ const loadOutlet = async (inputValue: any) => {
 };
 
 const ForecastTargetSalesForm: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
-  const date = new Date()
-  const [files, setFiles] = useState([])
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { id } = useParams()
+  // const [values, setValues] = useState(initialForecast)
+  const enabledQuery: boolean = isNotEmpty(id)
   const [configuration, setConfiguration] = useState(true)
+  const [generate, setGenerate] = useState(false)
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+
+
+  const { data: response } = useQuery(
+    `${QUERIES.FORECAST_TARGET_SALES}-forecast-target-sales-${id}`,
+    () => {
+      return getForecastTargetSalesById(id)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+    }
+  )
+
+  const handleInputChange = (value: ChangeEvent<HTMLInputElement>, name: string) => {
+    setValues({
+      ...values,
+      [name]: value.target.value,
+    });
+  };
+
+  const handleGenerate = () => {
+    setValues({
+      ...values,
+      sales_target: values.temp_sales_target,
+      product_quantity_target: values.temp_product_quantity_target,
+    });
+    setGenerate(true)
+  };
+
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+    validationSchema: forecastScheme,
+    initialValues: initialForecast,
+    onSubmit: (values) => {
+
+      if(!configuration){
+        values.details = [
+          {
+            month: values.month,
+            sales_target: `${values.temp_sales_target}`,
+            product_quantity_target: `${values.temp_product_quantity_target}`,
+          }
+        ]
+      }
+
+      if (!id) {
+        createForecastTargetSales(values)
+          .then((data) => {
+            navigate('/sales-marketing/forecast-target-sales/list')
+          })
+          .catch((err) => console.error(err))
+        return
+      }
+
+      updateForecastTargetSales(id, values)
+        .then((data) => {
+          navigate('/sales-marketing/forecast-target-sales/list')
+        })
+        .catch((err) => console.error(err))
+    },
+  })
 
   useEffect(() => {
-    console.log(isView)
-    console.log(date)
-  }, [])
-
-
-  const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
-  }, [])
-
-  const { getInputProps } = useDropzone({ onDrop })
-
-  const processFile = async (acceptedFiles) => {
-    const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
-
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
-          }
-          reader.readAsDataURL(file)
-        })
+    if (response) {
+      const data = response?.response?.data
+      setValues({
+        outlet_guid: data?.outlet_guid || '',
+        outlet_name: data?.outlet_name || '',
+        month: data?.month || 10,
+        year: data?.year || 2023,
+        sales_target: data?.sales_target || 0,
+        temp_sales_target: data?.sales_target || 0,
+        product_quantity_target: data?.product_quantity_target || 0,
+        temp_product_quantity_target: data?.product_quantity_target || 0,
+        details: data?.details || []
       })
-    )
-    setFiles(arrFiles)
-  }
+    }
+  }, [response])
+
+  useEffect(() => {
+    if (location?.pathname?.includes('/detail')) {
+      setIsReadOnly(true)
+    }
+  }, [location])
 
   return (
-    <form className='form d-flex flex-column flex-lg-row'>
+    <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
         <div className='row'>
           <div className='col-3'>
@@ -109,50 +234,94 @@ const ForecastTargetSalesForm: FC = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadOutlet}
                       placeholder='-'
-                    // isDisabled={isView}
-                    // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                    // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
+                      isDisabled={isReadOnly}
+                      value={values?.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
+                      onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
                     />
                   </div>
                   <div className='col-2'>
                     <label className='form-label'>Select Period</label>
-                    <DropdownSelect
-                      options={optionsStatusInvoice}
-                      placeholder='-'
-                    // isDisabled={isView}
-                    // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                    // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
-                    />
+                    {configuration &&
+                      <DropdownSelect
+                        options={optionsPeriod}
+                        placeholder='-'
+                        isValid={!Boolean(errors?.year)}
+                        errorMessage={errors?.year}
+                        isDisabled={isReadOnly}
+                        value={values.year ? { label: values.year, value: values.year } : null}
+                        onChange={(e: any) => setValues({ ...values, year: e.label })}
+                      />}
+                    {!configuration &&
+                      <DropdownSelect
+                        options={optionsMonth}
+                        placeholder='-'
+                        isValid={!Boolean(errors?.month)}
+                        errorMessage={errors?.month}
+                        isDisabled={isReadOnly}
+                        value={values.month ? { label: optionsMonth[values.month - 1]?.label ?? values.month, value: values.month } : null}
+                        onChange={(e: any) => setValues({ ...values, month: e.value })}
+                      />}
                   </div>
                   <div className='col-3'>
                     <InputGroup
                       type='number'
                       label='Sales Target'
+                      isValid={!Boolean(errors?.temp_sales_target)}
+                      errorMessage={errors?.temp_sales_target}
                       placeholder='-'
-                    // value={item.item}
-                    // onChange={(value) => handleInputChange(index, value, 'item')}
+                      value={values.temp_sales_target}
+                      onBlur={handleBlur('temp_sales_target')}
+                      readOnly={isReadOnly}
+                      onChange={handleChange('temp_sales_target')}
+                    // onChange={(value) => handleInputChange(value, 'temp_sales_target')}
                     />
                   </div>
                   <div className='col-2'>
                     <InputGroup
                       type='number'
                       label='Treatments Target'
+                      isValid={!Boolean(errors?.temp_product_quantity_target)}
+                      errorMessage={errors?.temp_product_quantity_target}
                       placeholder='-'
-                    // value={item.item}
-                    // onChange={(value) => handleInputChange(index, value, 'item')}
+                      value={values.temp_product_quantity_target}
+                      onBlur={handleBlur('temp_product_quantity_target')}
+                      readOnly={isReadOnly}
+                      onChange={handleChange('temp_product_quantity_target')}
+                    // onChange={(value) => handleInputChange(value, 'temp_product_quantity_target')}
                     />
                   </div>
                   <div className='d-flex col-2 justify-content-center align-items-center'>
-                    {configuration && <button className='btn btn-light-primary align-items-center'>Generate</button>}
-                    {!configuration && <button className='btn btn-primary align-items-center'>Submit</button>}
+                    {configuration &&
+                      <button className='btn btn-light-primary align-items-center'
+                        type='button' onClick={handleGenerate}>
+                        Generate
+                      </button>}
+                    {!configuration &&
+                      <button className='btn btn-primary align-items-center'>
+                        Submit
+                      </button>}
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        {configuration && <ForecastTargetAnnualForm />}
-        {isView !== 'true' && configuration && (
+        {configuration && generate &&
+          <ForecastTargetAnnualForm
+            salesTarget={values.sales_target}
+            treatmentTarget={values.product_quantity_target}
+            onChange={(value: any) => {
+              value.map((item) => (
+                {
+                  ...item, 
+                  sales_target: `${item.sales_target}`,
+                  product_quantity_target: `${item.product_quantity_target}`
+                }
+              ))
+              setValues({ ...values, details: value });
+            }} />
+        }
+        {!isReadOnly && generate && configuration && (
           <div className='d-flex justify-content-end'>
             <button className='btn btn-primary'>Submit</button>
           </div>

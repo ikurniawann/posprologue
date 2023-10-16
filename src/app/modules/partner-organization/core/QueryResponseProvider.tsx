@@ -1,0 +1,106 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import {FC, useContext, useState, useEffect, useMemo, createContext} from 'react'
+import {useQuery} from 'react-query'
+import {useQueryRequest} from './QueryRequestProvider'
+import { PartnerOrganization, FilterPartnerOrganization, initialFilter } from './_models'
+import { getPartnerOrganizations } from './_requests'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { WithChildren, QUERIES, PaginationState, initialQueryState } from '@/_metronic/helpers'
+
+/**
+ * Begin: Initial Values
+ */
+export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilter}
+
+/**
+ * Begin: Response Context
+ *
+ * It used for context response wrapper, so the response can
+ * called everywhere, as long as it wrapped inside the context
+ */
+type PartnerOrganizationQueryResponseContextProps = {
+  response?: BaseResponse<Array<PartnerOrganization>> | undefined
+  refetch: () => void
+  isLoading: boolean
+  request: BaseRequest<FilterPartnerOrganization>
+}
+
+function createResponseContext<T>(initialState: PartnerOrganizationQueryResponseContextProps) {
+  return createContext(initialState)
+}
+
+const QueryResponseContext = createResponseContext<PartnerOrganization>(initialQueryResponse)
+
+/**
+ * Begin: The Provider
+ */
+const QueryResponseProvider: FC<WithChildren> = ({children}) => {
+  const {state} = useQueryRequest()
+  const [request, setRequest] = useState<BaseRequest<FilterPartnerOrganization>>(state)
+  const updatedQuery = useMemo(() => state, [state])
+
+  useEffect(() => {
+    if (request !== updatedQuery) {
+      setRequest(updatedQuery)
+    }
+  }, [updatedQuery])
+
+  const {
+    isFetching,
+    refetch,
+    data: response,
+  } = useQuery(
+    `${QUERIES.PARTNER_ORGANIZER_LIST}-${JSON.stringify(request)}`,
+    () => {
+      return getPartnerOrganizations(request)
+    },
+    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+  )
+
+  return (
+    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+      {children}
+    </QueryResponseContext.Provider>
+  )
+}
+
+const useQueryResponse = () => useContext(QueryResponseContext)
+
+const useQueryResponseData = () => {
+  const {response} = useQueryResponse()
+  if (!response) {
+    return []
+  }
+
+  return response?.response?.data || []
+}
+
+const useQueryResponsePagination = () => {
+  const defaultPaginationState: PaginationState = {
+    links: [],
+    ...initialQueryState,
+  }
+
+  return defaultPaginationState
+
+  // const {response} = useQueryResponse()
+  // if (!response || !response.payload || !response.payload.pagination) {
+  //   return defaultPaginationState
+  // }
+
+  // return response.payload.pagination
+}
+
+const useQueryResponseLoading = (): boolean => {
+  const {isLoading} = useQueryResponse()
+  return isLoading
+}
+
+export {
+  QueryResponseProvider,
+  useQueryResponse,
+  useQueryResponseData,
+  useQueryResponsePagination,
+  useQueryResponseLoading,
+}

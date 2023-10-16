@@ -1,13 +1,15 @@
 import { FC } from "react"
-import { PartnerGeneralInformationTab } from "../tab/GeneralInformationTab"
-import { PersoninChargeTab } from "../tab/PersoninChargeTab"
+import { GeneralInformationForm } from "../tab/GeneralInformationForm"
+import { PersoninChargeForm } from "../tab/PersoninChargeForm"
+import { useLocation } from "react-router-dom"
 
 type Props = {
-  id?: string,
-  isView?: boolean,
 }
 
-const PartnerEditBody : FC<Props> = ({ id, isView}) => {
+const PartnerEditBody : FC<Props> = () => {
+
+  const location = useLocation()
+
   return (
     <div id='kt_content_container' className='flex-lg-row-fluid mb-10 mb-xl-0'>
           {/*begin::Form*/}
@@ -32,7 +34,7 @@ const PartnerEditBody : FC<Props> = ({ id, isView}) => {
                 </li>
                 {/*end:::Tab item*/}
                 {/*begin:::Tab item*/}
-                <li className='nav-item'>
+                {!location?.pathname?.includes('/add') && <li className='nav-item'>
                   <a
                     className='nav-link text-active-primary pb-4'
                     data-bs-toggle='tab'
@@ -40,7 +42,7 @@ const PartnerEditBody : FC<Props> = ({ id, isView}) => {
                   >
                     Person in Charge
                   </a>
-                </li>
+                </li>}
                 {/*end:::Tab item*/}
               </ul>
               {/*end:::Tabs*/}
@@ -50,19 +52,17 @@ const PartnerEditBody : FC<Props> = ({ id, isView}) => {
                 <div
                   className='tab-pane fade show active'
                   id='kt_ecommerce_add_product_general'
-                  role='tab-panel'
                 >
-                 <PartnerGeneralInformationTab id={id} isView={isView}/>
+                 <GeneralInformationForm/>
                 </div>
                 {/*end::Tab pane*/}
                 {/*begin::Tab pane*/}
-                <div
+                {!location?.pathname?.includes('/add') && <div
                   className='tab-pane fade'
                   id='kt_ecommerce_add_product_advanced'
-                  role='tab-panel'
                 >
-                  <PersoninChargeTab id={id} isView={isView}/> 
-                </div>
+                  <PersoninChargeForm/> 
+                </div>}
                 {/*end::Tab pane*/}
               </div>
               {/*end::Tab content*/}

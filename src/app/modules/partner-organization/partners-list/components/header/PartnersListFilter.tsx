@@ -1,8 +1,8 @@
 import {useEffect, useState} from 'react'
 import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
 import {initialQueryState, KTIcon} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../core/QueryResponseProvider'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
 
 const PartnersListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -15,14 +15,14 @@ const PartnersListFilter = () => {
   }, [])
 
   const resetData = () => {
-    updateState({filter: undefined, ...initialQueryState})
+    // updateState({filter: undefined, ...initialQueryState})
   }
 
   const filterData = () => {
-    updateState({
-      filter: {role, last_login: lastLogin},
-      ...initialQueryState,
-    })
+    // updateState({
+    //   filter: {role, last_login: lastLogin},
+    //   ...initialQueryState,
+    // })
   }
 
   return (

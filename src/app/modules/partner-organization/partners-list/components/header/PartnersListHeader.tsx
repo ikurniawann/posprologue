@@ -1,7 +1,7 @@
-import {useListView} from '../../core/ListViewProvider'
 import {PartnersListToolbar} from './PartnersListToolbar'
 import {PartnersListGrouping} from './PartnersListGrouping'
 import {PartnersListSearchComponent} from './PartnersListSearchComponent'
+import { useListView } from '../../../core/ListViewProvider'
 
 const PartnersListHeader = () => {
   const {selected} = useListView()
