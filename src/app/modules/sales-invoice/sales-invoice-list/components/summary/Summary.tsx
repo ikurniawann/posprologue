@@ -1,0 +1,44 @@
+/* eslint-disable jsx-a11y/anchor-is-valid */
+import { KTIcon } from '@/_metronic/helpers'
+import React from 'react'
+
+type Props = {
+  className: string
+  color: string
+  svgIcon: string
+  iconColor: string
+  title: string
+  titleColor?: string
+  description: string
+  descriptionColor?: string
+}
+
+const Summary: React.FC<Props> = ({
+  className,
+  color,
+  svgIcon,
+  iconColor,
+  title,
+  titleColor,
+  description,
+  descriptionColor,
+}) => {
+  return (
+    <a href='#' className={`card bg-${color} hoverable ${className}`}>
+      <div className='card-body'>
+        <KTIcon iconName={svgIcon} className={`text-${iconColor} fs-3x ms-n1`} />
+
+        <div className={`text-${titleColor} fw-bold fs-2 mb-2 mt-5`}>{title}</div>
+
+        <div className={`fw-semibold text-${descriptionColor}`}>
+          {description}
+          <span className="ms-4 badge badge-light-success fs-base">
+            <i className="ki-duotone ki-black-up fs-7 text-success ms-n1"></i>                        4.5%
+          </span>
+        </div>
+      </div>
+    </a>
+  )
+}
+
+export {Summary}
