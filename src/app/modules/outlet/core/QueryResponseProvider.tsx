@@ -59,7 +59,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_CATEGORY_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.OUTLET_LIST}-${JSON.stringify(request)}`,
     () => {
       return getOutlets(request)
     },
