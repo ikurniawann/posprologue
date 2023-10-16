@@ -6,13 +6,20 @@ import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {Link, useNavigate, useParams} from 'react-router-dom'
-import {createProduct, updateProduct} from '../../core/_requests'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {
+  addProductToCollection,
+  createProduct,
+  removeProductFromCollection,
+  updateProduct,
+} from '../../core/_requests'
 import {useProductForm} from '../core/ProductFormProvider'
 
 const ProductCollection = () => {
   const {id} = useParams()
+  const {data} = useDetailResponse()
   const navigate = useNavigate()
   const {
     collections,
@@ -21,6 +28,7 @@ const ProductCollection = () => {
     generatedVariants,
     isGeneratedVariantsValid,
     updateCollections,
+    checkCollections,
   } = useProductForm()
 
   const loadOptionsCollections = async (search: string, page: number) => {
@@ -73,7 +81,13 @@ const ProductCollection = () => {
     }
   }
 
-  const handleSubmit = () => {
+  useEffect(() => {
+    if (data && id) {
+      updateCollections(data?.collection?.map((x) => ({value: x.id, label: x.name})) as any[])
+    }
+  }, [data, id])
+
+  const handleSubmit = async () => {
     const body = {
       brand_partnership_id: '',
       category_id: generalFormValue?.category?.value,
@@ -88,6 +102,26 @@ const ProductCollection = () => {
     }
 
     if (id) {
+      const {toAdd, toRemove} = checkCollections(data?.collection || [])
+      if (toAdd && toAdd?.length) {
+        // mapping add collection
+        const body = {
+          data: toAdd.map((x) => ({
+            collection_id: x,
+            product_id: [id],
+          })),
+        }
+        await addProductToCollection(body)
+      }
+
+      if (toRemove && toRemove?.length) {
+        // mapping remove collection
+        const body = {
+          data: toRemove,
+        }
+        await removeProductFromCollection(body)
+      }
+
       updateProduct(id, body)
         .then((data) => {
           if (data?.response?.code === RESP.SUCCESS) {

@@ -1,12 +1,11 @@
-import { WithChildren, QUERIES, PaginationState, initialQueryState } from '@/_metronic/helpers'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { getProductCategories } from '@/app/modules/product-category/core/_requests'
+import {WithChildren, QUERIES, initialQueryState, WITPaginationState} from '@/_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
 import {useQuery} from 'react-query'
-import { useQueryRequest } from './QueryRequestProvider'
-import { initialFilter, ContractEmployee, FilterContractEmployee } from './_models'
-import { getContractEmployeeById, getContractEmployees } from './_requests'
+import {useQueryRequest} from './QueryRequestProvider'
+import {initialFilter, ContractEmployee, FilterContractEmployee} from './_models'
+import {getContractEmployees} from './_requests'
 
 /**
  * Begin: Initial Values
@@ -77,19 +76,22 @@ const useQueryResponseData = () => {
 }
 
 const useQueryResponsePagination = () => {
-  const defaultPaginationState: PaginationState = {
-    links: [],
-    ...initialQueryState,
+  const defaultPaginationState: WITPaginationState = {
+    page: 1,
+    pageSize: 10,
+    totalCount: 1,
   }
 
-  return defaultPaginationState
-
-  // const {response} = useQueryResponse()
-  // if (!response || !response.payload || !response.payload.pagination) {
-  //   return defaultPaginationState
-  // }
-
-  // return response.payload.pagination
+  const {response} = useQueryResponse()
+  if (!response || !response.response) {
+    return defaultPaginationState
+  }
+  const res = response.response
+  return {
+    page: res.current_page,
+    pageSize: res.limit,
+    totalCount: res.total_data,
+  } as WITPaginationState
 }
 
 const useQueryResponseLoading = (): boolean => {

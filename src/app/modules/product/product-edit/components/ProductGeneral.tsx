@@ -56,6 +56,7 @@ const ProductGeneral = () => {
     generalFormValue,
     updateGeneralFormValid,
     updateGeneralFormValue,
+    checkCollections,
   } = useProductForm()
 
   const {
@@ -73,7 +74,7 @@ const ProductGeneral = () => {
     initialValues: generalFormValue || productInitialValue,
     validateOnMount: false,
     validateOnBlur: true,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       const body = {
         brand_partnership_id: '',
         category_id: values?.category?.value,
@@ -88,6 +89,22 @@ const ProductGeneral = () => {
       }
 
       if (id) {
+        const {toAdd, toRemove} = checkCollections(data?.collection || [])
+        if (toAdd && toAdd?.length) {
+          // mapping add collection
+          const body = {
+            data: toAdd.map((x) => ({
+              collection_id: x,
+              product_id: [id],
+            })),
+          }
+          console.log(body)
+        }
+
+        if (toRemove && toRemove?.length) {
+          // mapping remove collection
+        }
+
         updateProduct(id, body)
           .then((data) => {
             if (data?.response?.code === RESP.SUCCESS) {
