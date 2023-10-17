@@ -139,13 +139,6 @@ const ForecastTargetSalesForm: FC = () => {
     }
   )
 
-  const handleInputChange = (value: ChangeEvent<HTMLInputElement>, name: string) => {
-    setValues({
-      ...values,
-      [name]: value.target.value,
-    });
-  };
-
   const handleGenerate = () => {
     setValues({
       ...values,
@@ -199,8 +192,9 @@ const ForecastTargetSalesForm: FC = () => {
         temp_sales_target: data?.sales_target || 0,
         product_quantity_target: data?.product_quantity_target || 0,
         temp_product_quantity_target: data?.product_quantity_target || 0,
-        details: data?.details || []
+        details: data?.details || [],
       })
+      setConfiguration(data==null)
     }
   }, [response])
 
@@ -219,8 +213,8 @@ const ForecastTargetSalesForm: FC = () => {
               <div className='card-body pt-0 mt-7 mb-4'>
                 <label className='required form-label'>Please select your configuration</label>
                 <div className='mt-5'>
-                  <input className='form-check-input me-1' type="radio" value="annual" name="annual" checked={configuration} onChange={() => setConfiguration(true)} /> Annual Target
-                  <input className='form-check-input me-1' style={{ marginLeft: 5, }} type="radio" value="monthly" name="monthly" checked={!configuration} onChange={() => setConfiguration(false)} /> Monthly Target
+                  <input className='form-check-input me-1' type="radio" value="annual" name="annual" checked={configuration} onChange={() => isReadOnly? {} : setConfiguration(true)} readOnly={isReadOnly} /> Annual Target
+                  <input className='form-check-input me-1' style={{ marginLeft: 5, }} type="radio" value="monthly" name="monthly" checked={!configuration} onChange={() => isReadOnly? {} : setConfiguration(false)} readOnly={isReadOnly}/> Monthly Target
                 </div>
               </div>
             </div>
@@ -311,7 +305,7 @@ const ForecastTargetSalesForm: FC = () => {
             salesTarget={values.sales_target}
             treatmentTarget={values.product_quantity_target}
             onChange={(value: any) => {
-              value.map((item) => (
+              value.map((item: { sales_target: any; product_quantity_target: any }) => (
                 {
                   ...item, 
                   sales_target: `${item.sales_target}`,

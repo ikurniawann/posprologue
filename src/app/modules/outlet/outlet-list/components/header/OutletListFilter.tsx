@@ -132,7 +132,7 @@ const OutletListFilter = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.city_id,
         label: item.name,
-      }))
+      })) 
 
       return options
     } catch (error) {

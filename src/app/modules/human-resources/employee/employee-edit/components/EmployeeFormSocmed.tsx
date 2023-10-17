@@ -4,38 +4,40 @@ import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 
 type Props = {
-    readOnly: boolean
+    readOnly: boolean,
+    currents?: any,
+    onChange?: any,
 }
 
 const initialForm = {
-    socmed: '',
-    username: '',
+    platform: '',
+    usernames: '',
     url: '',
 }
 
 const optionsSocmed = [
-    { value: 'Instagram', label: 'Instagram' },
-    { value: 'Tiktok', label: 'Tiktok' },
-    { value: 'LinkedIn', label: 'LinkedIn' },
+    { value: 'instagram', label: 'Instagram' },
+    { value: 'tiktok', label: 'Tiktok' },
+    { value: 'linkedIn', label: 'LinkedIn' },
 ]
 
-const EmployeeFormSocmed: React.FC<Props> = ({ readOnly }) => {
+const EmployeeFormSocmed: React.FC<Props> = ({ readOnly, currents, onChange }) => {
 
     const [formData, setFormData] = useState({
         // Initialize formData with an empty list
         items: [initialForm],
     });
 
-
-    const handleInputChange = (index, value, name: string) => {
+    const handleInputChange = (index: string | number, value: any, name: string) => {
         const updatedItems = [...formData.items];
         const current = updatedItems[index];
 
-        updatedItems[index] = { ...current, [name]: value.target.value }; // Update the value at the specified index
+        updatedItems[index] = { ...current, [name]: name === 'platform' ? value : value.target.value }; // Update the value at the specified index
         setFormData({
             ...formData,
             items: updatedItems,
         });
+        onChange(updatedItems)
     };
 
     const handleRemoveItem = (index) => {
@@ -51,10 +53,16 @@ const EmployeeFormSocmed: React.FC<Props> = ({ readOnly }) => {
             ...formData,
             items: updatedItems,
         });
+        onChange(updatedItems)
     };
 
-
     useEffect(() => {
+        if (currents && currents.length > 0) {
+            setFormData({ items: currents })
+        } else {
+            setFormData({ items: [initialForm] })
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     return (
@@ -71,23 +79,25 @@ const EmployeeFormSocmed: React.FC<Props> = ({ readOnly }) => {
                                         options={optionsSocmed}
                                         placeholder='Select Social Media'
                                         isDisabled={readOnly}
-                                    // value={values.gender ? { label: values.gender, value: values.gender } : null}
-                                    // onChange={(e: any) => setValues({ ...values, gender: e.label })}
+                                        value={item.platform ? { label: optionsSocmed.find((x) => x.value === item.platform)?.label, value: item.platform } : null}
+                                        onChange={(e: any) => handleInputChange(index, e.value, 'platform')}
                                     />
                                 </div>
                                 <div className='col-4 mb-10'>
                                     <InputGroup
                                         type='text'
                                         label='Username'
-                                        value={item.username}
+                                        required={false}
+                                        value={item.usernames}
                                         readOnly={readOnly}
-                                        onChange={(value) => handleInputChange(index, value, 'username')}
+                                        onChange={(value) => handleInputChange(index, value, 'usernames')}
                                     />
                                 </div>
                                 <div className='col-4 mb-10'>
                                     <InputGroup
                                         type='text'
                                         label='Url'
+                                        required={false}
                                         value={item.url}
                                         readOnly={readOnly}
                                         onChange={(value) => handleInputChange(index, value, 'url')}
@@ -95,7 +105,7 @@ const EmployeeFormSocmed: React.FC<Props> = ({ readOnly }) => {
                                 </div>
                             </div>
                         </div>
-                        {!readOnly && <div className='col-2 d-flex justify-content-center align-items-center'>
+                        {!readOnly && index !== 0 && <div className='col-2 d-flex justify-content-center align-items-center'>
                             <button
                                 type='button'
                                 data-repeater-delete=''

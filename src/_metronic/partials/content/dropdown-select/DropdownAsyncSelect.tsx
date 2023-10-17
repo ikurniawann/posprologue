@@ -1,6 +1,6 @@
 import clsx from 'clsx'
-import {FC, FocusEventHandler, ReactNode} from 'react'
-import {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
+import {FC, FocusEventHandler, ReactNode, useState} from 'react'
+import {ActionMeta, GroupBase, OptionsOrGroups, components, Options, InputActionMeta} from 'react-select'
 import AsyncSelect from 'react-select/async'
 import Creatable from 'react-select/creatable'
 
@@ -69,6 +69,21 @@ const DropdownAsyncSelect: FC<Props> = ({
     )
   }
 
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const [menuIsOpen, setMenuIsOpen] = useState<boolean>();
+
+  const onInputChange = (
+    inputValue: string,
+    { action, prevInputValue }: InputActionMeta
+  ) => {
+    if (action === 'input-change') return inputValue;
+    if (action === 'menu-close') {
+      if (prevInputValue) setMenuIsOpen(true);
+      else setMenuIsOpen(undefined);
+    }
+    return prevInputValue;
+  };
+
   return (
     <>
     <AsyncSelect
@@ -95,6 +110,8 @@ const DropdownAsyncSelect: FC<Props> = ({
       isClearable={isClearable}
       loadOptions={loadOptions}
       isDisabled={isDisabled}
+      onInputChange={onInputChange}
+      menuIsOpen={menuIsOpen}
     />
     {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
     </>

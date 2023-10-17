@@ -1,9 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
+import { initialFilter } from '../../../core/_models'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
 
 const ForecastTargetSalesSearchComponent = () => {
-  // const [transactionHistoryDummy, setTransactionHistoryDummy] = useState(ITransactionHistoryDummyState);
+  const {updateState} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -14,8 +16,10 @@ const ForecastTargetSalesSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({search: debouncedSearchTerm, ...initialQueryState})
-        // transactionHistoryDummy.filter((value, index) => value.employee === searchTerm);
+        // updateState({
+        //   filter: { ...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm) },
+        //   ...updateState,
+        // })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
