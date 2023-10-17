@@ -8,6 +8,10 @@ import Select, {components} from 'react-select'
 import {AVAILABLE_THERAPIST, Order} from '../core/_models'
 import {SelectTreatmentModal} from '../../order/components/SelectTreatmentModal'
 import {useSelectTreatmentModal} from '../../order/core/_ModalProvider'
+import {FilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 type Props = {
   show: boolean
@@ -33,6 +37,8 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
     cabin: '',
     note: '',
   })
+  const [help, setHelp] = useState<boolean>(false)
+  const [outlets, setOutlets] = useState<Array<OptionType>>([])
   const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
 
   useEffect(() => {
@@ -41,6 +47,10 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [order])
+
+  useEffect(() => {
+    fetchOutlets()
+  }, [])
 
   const updateForm = (order: Order) => {
     setForm({
@@ -61,6 +71,40 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
       value: therapist?.id,
       isAvailable: therapist?.isAvailable,
     }
+  }
+
+  const fetchOutlets = async () => {
+    const body = {
+      filter: {
+        set_name: false,
+        name: '',
+        set_phone_number: false,
+        phone_number: '',
+        set_email: false,
+        email: '',
+        set_brand_id: false,
+        brand_id: '',
+        set_group_id: false,
+        group_id: '',
+        set_region_id: false,
+        region_id: '',
+        set_city_id: false,
+        city_id: '',
+        set_outlet_code: false,
+        outlet_code: '',
+      },
+      limit: 10,
+      page: 1,
+      order: 'created_at',
+      sort: 'ASC',
+    }
+
+    getOutlets(body as BaseRequest<FilterOutlet>).then((res) => {
+      const tmpOutlets = res?.response?.data?.map(
+        (x) => ({label: x.name, value: x.guid} as OptionType)
+      )
+      setOutlets(tmpOutlets!)
+    })
   }
 
   return (
@@ -191,6 +235,39 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
                       </button>
                     </div>
                   </div>
+                  <div className='col-12'>
+                    <div className='form-check form-switch form-check-custom form-check-solid d-flex flex-column align-items-start'>
+                      <label htmlFor='name' className='required form-label mt-5'>
+                        Perbantuan{' '}
+                        <span className='fw-light'>
+                          (Check jika ingin mencari therapist di outlet lain untuk perbantuan)
+                        </span>
+                      </label>
+                      <input
+                        className='form-check-input'
+                        type='checkbox'
+                        checked={help}
+                        onChange={(e) => setHelp(e.target.checked)}
+                      />
+                    </div>
+                  </div>
+                  {help && (
+                    <div className='col-12'>
+                      <label htmlFor='name' className='required form-label mt-5'>
+                        Pilih Outlet
+                      </label>
+                      <Select
+                        options={outlets as any[]}
+                        isOptionDisabled={(opt) => opt.isAvailable || false}
+                        placeholder='Search'
+                        // value={form.therapist ? getTherapist() : null}
+                        // onChange={(value) => setForm({...form, therapist: value?.label})}
+                        components={{
+                          IndicatorSeparator: null,
+                        }}
+                      />
+                    </div>
+                  )}
                   <div className='col-12'>
                     <label htmlFor='name' className='required form-label mt-5'>
                       Pilih Terapis
