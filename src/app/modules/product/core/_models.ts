@@ -42,6 +42,7 @@ export type Variant = {
   barcode?: string
   type?: string
   variant?: string
+  combination?: Combination[]
   weight?: number
   length?: number
   width?: number
@@ -50,6 +51,12 @@ export type Variant = {
   created_by?: string
   updated_at?: null
   updated_by?: null
+}
+
+export type Combination = {
+  product_variant_id?: string
+  type?: string
+  variant?: string
 }
 
 export type Category = {
