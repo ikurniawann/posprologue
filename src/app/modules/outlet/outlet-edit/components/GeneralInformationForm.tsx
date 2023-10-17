@@ -1,26 +1,26 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {initialFilterCity} from '@/app/core/commons/city/_models'
+import {getCity} from '@/app/core/commons/city/_requests'
+import {initialFilterProvince} from '@/app/core/commons/province/_models'
+import {getProvince} from '@/app/core/commons/province/_requests'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { KTCard, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
+import {KTCard, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {
   createJoinOutletAndOrganization,
   createOutlet,
   createOutletOrganization,
-  updateOutlet
+  updateOutlet,
 } from '../../core/_requests'
-import { useOutletForm } from '../core/OutletFormProvider'
+import {useOutletForm} from '../core/OutletFormProvider'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong'),
@@ -380,87 +380,71 @@ const GeneralInformationFormPage = () => {
   return (
     <>
       <KTCard className='py-4 mt-9'>
-        <div
-          className='card-header border-0 cursor-pointer'
-          role='button'
-          data-bs-toggle='collapse'
-          data-bs-target='#kt_detail_information'
-          aria-expanded='true'
-          aria-controls='kt_detail_information'
-        >
-          <div className='card-title m-0'>
-            <h3 className='fw-bolder m-0'>General Information</h3>
+          <div
+            className='card-header border-0 cursor-pointer'
+            role='button'
+            data-bs-toggle='collapse'
+            data-bs-target='#kt_detail_information'
+            aria-expanded='true'
+            aria-controls='kt_detail_information'
+          >
+            <div className='card-title m-0'>
+              <h3 className='fw-bolder m-0'>General Information</h3>
+            </div>
           </div>
-        </div>
-        <div id='kt_detail_information' className='collapse show'>
-          <form className='form' onSubmit={handleSubmit}>
-            <div className='card-body border-top p-9'>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
-                  <span className=''>Profile Picture</span>
-                </label>
-                <div className='col-lg-8'>
-                  <div
-                    className='image-input image-input-outline'
-                    data-kt-image-input='true'
-                    style={{
-                      backgroundImage:
-                        'url("/metronic8/demo1/assets/media/svg/files/blank-image.svg")',
-                    }}
-                  >
-                    {/*begin::Preview existing avatar*/}
-                    <img
-                      src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
-                      alt={'No Photo'}
-                      className='image-input-wrapper w-125px h-125px'
-                    />
-                    {/*end::Preview existing avatar*/}
-                    {/*begin::Label*/}
-                    {!isReadOnly ? (
-                      <label
-                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                        data-kt-image-input-action='change'
-                        data-bs-toggle='tooltip'
-                        aria-label='Change avatar'
-                        data-bs-original-title='Change avatar'
-                        data-kt-initialized={1}
-                      >
-                        <i className='ki-duotone ki-pencil fs-7'>
-                          <span className='path1' />
-                          <span className='path2' />
-                        </i>
-                        {/*begin::Inputs*/}
-                        <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
-                        <input type='hidden' name='avatar_remove' />
-                        {/*end::Inputs*/}
-                      </label>
-                    ) : (
-                      <></>
-                    )}
-                    {/*end::Label*/}
-                    {/*begin::Cancel*/}
-                    <span
-                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                      data-kt-image-input-action='cancel'
-                      data-bs-toggle='tooltip'
-                      aria-label='Cancel avatar'
-                      data-bs-original-title='Cancel avatar'
-                      data-kt-initialized={1}
+          <div id='kt_detail_information' className='collapse show'>
+            <form className='form' onSubmit={handleSubmit}>
+              <div className='card-body border-top p-9'>
+                <div className='row mb-6'>
+                  <label className='col-lg-2 col-form-label fw-bold fs-6 required'>
+                    <span className=''>Profile Picture</span>
+                  </label>
+                  <div className='col-lg-10'>
+                    <div
+                      className='image-input image-input-outline'
+                      data-kt-image-input='true'
+                      style={{
+                        backgroundImage:
+                          'url("/metronic8/demo1/assets/media/svg/files/blank-image.svg")',
+                      }}
                     >
-                      <i className='ki-duotone ki-cross fs-2'>
-                        <span className='path1' />
-                        <span className='path2' />
-                      </i>{' '}
-                    </span>
-                    {/*end::Cancel*/}
-                    {/*begin::Remove*/}
-                    {!isReadOnly ? (
+                      {/*begin::Preview existing avatar*/}
+                      <img
+                        src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
+                        alt={'No Photo'}
+                        className='image-input-wrapper w-125px h-125px'
+                      />
+                      {/*end::Preview existing avatar*/}
+                      {/*begin::Label*/}
+                      {!isReadOnly ? (
+                        <label
+                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                          data-kt-image-input-action='change'
+                          data-bs-toggle='tooltip'
+                          aria-label='Change avatar'
+                          data-bs-original-title='Change avatar'
+                          data-kt-initialized={1}
+                        >
+                          <i className='ki-duotone ki-pencil fs-7'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>
+                          {/*begin::Inputs*/}
+                          <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+                          <input type='hidden' name='avatar_remove' />
+                          {/*end::Inputs*/}
+                        </label>
+                      ) : (
+                        <></>
+                      )}
+                      {/*end::Label*/}
+                      {/*begin::Cancel*/}
                       <span
                         className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                        data-kt-image-input-action='remove'
+                        data-kt-image-input-action='cancel'
                         data-bs-toggle='tooltip'
-                        aria-label='Remove avatar'
-                        data-bs-original-title='Remove avatar'
+                        aria-label='Cancel avatar'
+                        data-bs-original-title='Cancel avatar'
                         data-kt-initialized={1}
                       >
                         <i className='ki-duotone ki-cross fs-2'>
@@ -468,104 +452,32 @@ const GeneralInformationFormPage = () => {
                           <span className='path2' />
                         </i>{' '}
                       </span>
-                    ) : (
-                      <></>
-                    )}
-                    {/*end::Remove*/}
-                  </div>
-                </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
-                  Brand/Sub Brand
-                </label>
-                <div className='col-lg-8'>
-                  <div className='row'>
-                    <div className='col-lg-6 fv-row'>
-                      <DropdownAsyncSelect
-                        loadOptions={loadBrand}
-                        value={values.brand}
-                        onChange={onChangeSelected('brand')}
-                        placeholder='Select Brand'
-                        onBlur={handleBlur('brand')}
-                        isDisabled={isReadOnly}
-                      />
-                      {touched.brand && errors?.brand && (
-                        <span className='text-danger mt-2'>{errors?.brand?.toString()}</span>
+                      {/*end::Cancel*/}
+                      {/*begin::Remove*/}
+                      {!isReadOnly ? (
+                        <span
+                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                          data-kt-image-input-action='remove'
+                          data-bs-toggle='tooltip'
+                          aria-label='Remove avatar'
+                          data-bs-original-title='Remove avatar'
+                          data-kt-initialized={1}
+                        >
+                          <i className='ki-duotone ki-cross fs-2'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>{' '}
+                        </span>
+                      ) : (
+                        <></>
                       )}
-                    </div>
-                    <div className='col-lg-6 fv-row'>
-                      <DropdownAsyncSelect
-                        loadOptions={loadSubBrand}
-                        value={values.sub_brand}
-                        onChange={onChangeSelected('sub_brand')}
-                        placeholder='Select Sub Brand'
-                        onBlur={handleBlur('sub_brand')}
-                        isDisabled={isReadOnly}
-                      />
-                      {touched.sub_brand && errors?.sub_brand && (
-                        <span className='text-danger mt-2'>{errors?.sub_brand?.toString()}</span>
-                      )}
+                      {/*end::Remove*/}
                     </div>
                   </div>
                 </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Area</label>
-                <div className='col-lg-8 fv-row'>
-                  <DropdownSelect
-                    options={optionsArea}
-                    isCreatable
-                    value={values.area}
-                    onChange={onChangeSelected('area')}
-                    placeholder='Select Area'
-                    onBlur={handleBlur('area')}
-                    isDisabled={isReadOnly}
-                  />
-                  {touched.area && errors?.area && (
-                    <span className='text-danger mt-2'>{errors?.area?.toString()}</span>
-                  )}
-                </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Region</label>
-                <div className='col-lg-8 fv-row'>
-                  <DropdownAsyncSelect
-                    loadOptions={loadProvince}
-                    value={values.region}
-                    onChange={onChangeSelected('region')}
-                    placeholder='Select Region'
-                    onBlur={handleBlur('region')}
-                    isDisabled={isReadOnly}
-                  />
-                  {touched.region && errors?.region && (
-                    <span className='text-danger mt-2'>{errors?.region?.toString()}</span>
-                  )}
-                </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>City</label>
-                <div className='col-lg-8 fv-row'>
-                  <DropdownAsyncSelect
-                    key={JSON.stringify(values.region)}
-                    loadOptions={loadCity}
-                    value={values.city}
-                    onChange={onChangeSelected('city')}
-                    placeholder='Select City'
-                    onBlur={handleBlur('city')}
-                    isDisabled={isReadOnly}
-                  />
-                  {touched.city && errors?.city && (
-                    <span className='text-danger mt-2'>{errors?.city?.toString()}</span>
-                  )}
-                </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
-                  <span>Outlet Name</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
+                <div className='col-12 mb-10'>
                   <InputGroup
+                    label='Outlet Name'
                     placeholder='Outlet Name'
                     isValid={!Boolean(errors?.name)}
                     errorMessage={touched?.name ? errors?.name?.toString() : ''}
@@ -575,108 +487,170 @@ const GeneralInformationFormPage = () => {
                     readOnly={isReadOnly}
                   />
                 </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>Address</label>
-                <div className='col-lg-8 fv-row'>
+                <div className='row mb-10'>
+                  <div className='col-6'>
+                    <label className='required form-label'>Brand</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadBrand}
+                      value={values.brand}
+                      onChange={onChangeSelected('brand')}
+                      placeholder='Select Brand'
+                      onBlur={handleBlur('brand')}
+                      isDisabled={isReadOnly}
+                    />
+                    {touched.brand && errors?.brand && (
+                      <span className='text-danger mt-2'>{errors?.brand?.toString()}</span>
+                    )}
+                  </div>
+                  <div className='col-6'>
+                    <label className='required form-label'>Sub Brand</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadSubBrand}
+                      value={values.sub_brand}
+                      onChange={onChangeSelected('sub_brand')}
+                      placeholder='Select Sub Brand'
+                      onBlur={handleBlur('sub_brand')}
+                      isDisabled={isReadOnly}
+                    />
+                    {touched.sub_brand && errors?.sub_brand && (
+                      <span className='text-danger mt-2'>{errors?.sub_brand?.toString()}</span>
+                    )}
+                  </div>
+                </div>
+                <div className='row mb-10'>
+                  <div className='col-4'>
+                    <label className='required form-label'>Area</label>
+                    <DropdownSelect
+                      options={optionsArea}
+                      isCreatable
+                      value={values.area}
+                      onChange={onChangeSelected('area')}
+                      placeholder='Select Area'
+                      onBlur={handleBlur('area')}
+                      isDisabled={isReadOnly}
+                    />
+                    {touched.area && errors?.area && (
+                      <span className='text-danger mt-2'>{errors?.area?.toString()}</span>
+                    )}
+                  </div>
+                  <div className='col-4'>
+                    <label className='required form-label'>Region</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadProvince}
+                      value={values.region}
+                      onChange={onChangeSelected('region')}
+                      placeholder='Select Region'
+                      onBlur={handleBlur('region')}
+                      isDisabled={isReadOnly}
+                    />
+                    {touched.region && errors?.region && (
+                      <span className='text-danger mt-2'>{errors?.region?.toString()}</span>
+                    )}
+                  </div>
+                  <div className='col-4'>
+                    <label className='required form-label'>City</label>
+                    <DropdownAsyncSelect
+                      key={JSON.stringify(values.region)}
+                      loadOptions={loadCity}
+                      value={values.city}
+                      onChange={onChangeSelected('city')}
+                      placeholder='Select City'
+                      onBlur={handleBlur('city')}
+                      isDisabled={isReadOnly}
+                    />
+                    {touched.city && errors?.city && (
+                      <span className='text-danger mt-2'>{errors?.city?.toString()}</span>
+                    )}
+                  </div>
+                </div>
+                <div className='col-12 mb-10'>
                   <InputTextAreaGroup
+                    label='Address'
+                    required={false}
                     placeholder='Address'
                     value={values.address}
                     onChange={handleChange('address')}
                     readOnly={isReadOnly}
                   />
                 </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>Phone Number</label>
-                <div className='col-lg-8 fv-row'>
+                <div className='col-12 mb-10'>
                   <InputGroup
+                    label='Phone Number'
                     placeholder='Phone Number'
                     value={values.phone_number}
                     onChange={handleChange('phone_number')}
                     readOnly={isReadOnly}
+                    required={false}
                   />
                 </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span>Email</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
+                <div className='col-12 mb-10'>
                   <InputGroup
+                    label='Email'
                     placeholder='Email'
                     value={values.email}
                     onChange={handleChange('email')}
                     readOnly={isReadOnly}
+                    required={false}
                   />
                 </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span>Url Website</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
+                <div className='row'>
+                <div className='col-4'>
                   <InputGroup
+                    label='Url Website'
                     placeholder='Url Website'
                     value={values.url_website}
                     onChange={handleChange('url_website')}
                     readOnly={isReadOnly}
+                    required={false}
                   />
                 </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span>Url Instagram</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
+                <div className='col-4'>
                   <InputGroup
+                    label='Url Instagram'
                     placeholder='Url Instagram'
                     value={values.url_instagram}
                     onChange={handleChange('url_instagram')}
                     readOnly={isReadOnly}
+                    required={false}
                   />
                 </div>
-              </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span>Url Tiktok</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
+                <div className='col-4'>
                   <InputGroup
+                    label='Url Tiktok'
                     placeholder='Url Tiktok'
                     value={values.url_tiktok}
                     onChange={handleChange('url_tiktok')}
                     readOnly={isReadOnly}
+                    required={false}
                   />
                 </div>
+                </div>
               </div>
-            </div>
-            {isReadOnly ? (
-              <div className='card-footer d-flex justify-content-end py-6 px-9'>
-                <Link to='/master-data/outlet/list'>
-                  <a href='#' className='btn btn-light'>
-                    {isReadOnly ? 'Back' : 'Cancel'}
-                  </a>
-                </Link>
-              </div>
-            ) : (
-              <div className='card-footer d-flex justify-content-end py-6 px-9'>
-                <Link to='/master-data/outlet/list'>
-                  <a href='#' className='btn btn-light me-5'>
-                    {isReadOnly ? 'Back' : 'Cancel'}
-                  </a>
-                </Link>
-                <button type='submit' className='btn btn-primary' disabled={!isValid}>
-                  Save
-                </button>
-              </div>
-            )}
-          </form>
-        </div>
-      </KTCard>
+              {isReadOnly ? (
+                <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                  <Link to='/master-data/outlet/list'>
+                    <a href='#' className='btn btn-light'>
+                      {isReadOnly ? 'Back' : 'Cancel'}
+                    </a>
+                  </Link>
+                </div>
+              ) : (
+                <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                  <Link to='/master-data/outlet/list'>
+                    <a href='#' className='btn btn-light me-5'>
+                      {isReadOnly ? 'Back' : 'Cancel'}
+                    </a>
+                  </Link>
+                  <button type='submit' className='btn btn-primary' disabled={!isValid}>
+                    Save
+                  </button>
+                </div>
+              )}
+            </form>
+          </div>
+        </KTCard>
     </>
   )
 }
 
-export { GeneralInformationFormPage }
-
+export {GeneralInformationFormPage}

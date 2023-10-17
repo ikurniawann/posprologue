@@ -392,153 +392,131 @@ const ConfigurationFormPage = () => {
         <div id='kt_detail_information' className='collapse show'>
           <form className='form' onSubmit={handleSubmit}>
             <div className='card-body border-top p-9'>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span className=''>Tax (%)</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
-                  <InputGroup
-                    type='number'
-                    placeholder='Tax (%)'
-                    // isValid={!Boolean(errors?.tax_amount)}
-                    // errorMessage={errors?.tax_amount}
-                    value={values.tax_amount}
-                    onChange={handleChange('tax_amount')}
-                    // onBlur={handleBlur('tax_amount')}
-                    readOnly={isReadOnly}
-                  />
-                </div>
+              <div className='col-12 mb-10'>
+                <InputGroup
+                  type='number'
+                  label='Tax (%)'
+                  placeholder='Tax (%)'
+                  // isValid={!Boolean(errors?.tax_amount)}
+                  // errorMessage={errors?.tax_amount}
+                  value={values.tax_amount}
+                  onChange={handleChange('tax_amount')}
+                  // onBlur={handleBlur('tax_amount')}
+                  readOnly={isReadOnly}
+                  required={false}
+                />
               </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span className=''>Services (%)</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
-                  <InputGroup
-                    type='number'
-                    placeholder='Services (%)'
-                    // isValid={!Boolean(errors?.service_amount)}
-                    // errorMessage={errors?.service_amount}
-                    value={values.service_amount}
-                    onChange={handleChange('service_amount')}
-                    // onBlur={handleBlur('service_amount')}
-                    readOnly={isReadOnly}
-                  />
-                </div>
+              <div className='col-12 mb-10'>
+                <InputGroup
+                  type='number'
+                  label='Services (%)'
+                  placeholder='Services (%)'
+                  // isValid={!Boolean(errors?.service_amount)}
+                  // errorMessage={errors?.service_amount}
+                  value={values.service_amount}
+                  onChange={handleChange('service_amount')}
+                  // onBlur={handleBlur('service_amount')}
+                  readOnly={isReadOnly}
+                  required={false}
+                />
               </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span className=''>Tax Order Number</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
-                  <InputGroup
-                    type='number'
-                    placeholder='Tax Order Number'
-                    // isValid={!Boolean(errors?.tax_order_number)}
-                    // errorMessage={errors?.tax_order_number}
-                    value={values.tax_order_number}
-                    onChange={handleChange('tax_order_number')}
-                    // onBlur={handleBlur('tax_order_number')}
-                    readOnly={isReadOnly}
-                  />
-                </div>
+              <div className='col-12 mb-10'>
+                <InputGroup
+                  type='number'
+                  label='Tax Order Number'
+                  placeholder='Tax Order Number'
+                  // isValid={!Boolean(errors?.tax_order_number)}
+                  // errorMessage={errors?.tax_order_number}
+                  value={values.tax_order_number}
+                  onChange={handleChange('tax_order_number')}
+                  // onBlur={handleBlur('tax_order_number')}
+                  readOnly={isReadOnly}
+                  required={false}
+                />
               </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span className=''>Buffer Time</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
-                  <InputGroup
-                    type='number'
-                    placeholder='Buffer Time'
-                    // isValid={!Boolean(errors?.tax_order_number)}
-                    // errorMessage={errors?.tax_order_number}
-                    value={values.buffer_time}
-                    onChange={handleChange('buffer_time')}
-                    // onBlur={handleBlur('tax_order_number')}
-                    readOnly={isReadOnly}
-                  />
-                </div>
+              <div className='col-12 mb-10'>
+                <InputGroup
+                  type='number'
+                  label='Buffer Time'
+                  placeholder='Buffer Time'
+                  // isValid={!Boolean(errors?.tax_order_number)}
+                  // errorMessage={errors?.tax_order_number}
+                  value={values.buffer_time}
+                  onChange={handleChange('buffer_time')}
+                  // onBlur={handleBlur('tax_order_number')}
+                  readOnly={isReadOnly}
+                  required={false}
+                />
               </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span className=''>Expired Time</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
-                  <InputGroup
-                    type='number'
-                    placeholder='Expired Time'
-                    // isValid={!Boolean(errors?.tax_order_number)}
-                    // errorMessage={errors?.tax_order_number}
-                    value={values.expired_time}
-                    onChange={handleChange('expired_time')}
-                    // onBlur={handleBlur('tax_order_number')}
-                    readOnly={isReadOnly}
-                  />
-                </div>
+              <div className='col-12 mb-10'>
+                <InputGroup
+                  type='number'
+                  label='Expired Time'
+                  placeholder='Expired Time'
+                  // isValid={!Boolean(errors?.tax_order_number)}
+                  // errorMessage={errors?.tax_order_number}
+                  value={values.expired_time}
+                  onChange={handleChange('expired_time')}
+                  // onBlur={handleBlur('tax_order_number')}
+                  readOnly={isReadOnly}
+                  required={false}
+                />
               </div>
               {formDynamic.map((form, ix) => (
-                <div key={ix} data-repeater-item=''>
-                  <div className='row mb-6'>
-                    <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
-                    <div className='col-lg-8 fv-row'>
-                      <DropdownSelect
-                        key={`variant-type-${JSON.stringify(form)}`}
-                        options={getOptions()}
-                        placeholder='Select a Pushmail Type'
-                        value={form?.pushmailType}
-                        onChange={onChangePushmailType(ix)}
-                        isClearable
-                        isDisabled={isReadOnly}
-                      />
-                    </div>
+                <div
+                  key={ix}
+                  data-repeater-item=''
+                  className='form-group d-flex flex-wrap align-items-center gap-5 w-100 mb-10'
+                >
+                  <div className='w-100 w-md-300px'>
+                    <label className='form-label'>Pushmail Type</label>
+                    <DropdownSelect
+                      key={`variant-type-${JSON.stringify(form)}`}
+                      options={getOptions()}
+                      placeholder='Select a Pushmail Type'
+                      value={form?.pushmailType}
+                      onChange={onChangePushmailType(ix)}
+                      isClearable
+                      isDisabled={isReadOnly}
+                    />
                   </div>
-                  <div className='row mb-6'>
-                    <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                      <span>Email</span>
-                    </label>
-                    <div className='col-lg-8 fv-row'>
-                      <InputGroup
-                        name='email'
-                        placeholder='Email'
-                        value={form.email}
-                        onChange={onChangeDynamicForm(ix)}
-                        readOnly={isReadOnly}
-                      />
-                    </div>
+                  <div className='w-100 w-md-300px'>
+                    <InputGroup
+                      name='email'
+                      label='Email'
+                      placeholder='Email'
+                      value={form.email}
+                      onChange={onChangeDynamicForm(ix)}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
                   </div>
-                  <div className='row mb-2'>
-                    <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                      <span>Custom Field</span>
-                    </label>
-                    <div className='col-lg-8 fv-row'>
-                      <InputGroup
-                        name='customField'
-                        placeholder='Custom Field'
-                        value={form.customField}
-                        onChange={onChangeDynamicForm(ix)}
-                        readOnly={isReadOnly}
-                      />
-                    </div>
+                  <div style={{flex: '1'}}>
+                    <InputGroup
+                      name='customField'
+                      label='Custom Field'
+                      placeholder='Custom Field'
+                      value={form.customField}
+                      onChange={onChangeDynamicForm(ix)}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
                   </div>
                   {!isReadOnly && (
-                    <div className='d-flex justify-content-end mb-6'>
-                      <button
-                        type='button'
-                        data-repeater-delete=''
-                        disabled={!canDeleteVariant}
-                        onClick={() => deleteForm(ix)}
-                        className='btn btn-sm btn-light-danger'
-                      >
-                        <KTIcon iconName='cross' className='fs-1' />
-                        Delete
-                      </button>
-                    </div>
+                    <button
+                      type='button'
+                      data-repeater-delete=''
+                      disabled={!canDeleteVariant}
+                      onClick={() => deleteForm(ix)}
+                      className='btn btn-sm btn-icon btn-light-danger mt-6'
+                    >
+                      <KTIcon iconName='cross' className='fs-1' />
+                    </button>
                   )}
                 </div>
               ))}
               {!isReadOnly && (
-                <div className='form-group mt-5'>
+                <div className='form-group'>
                   <button
                     type='button'
                     data-repeater-create=''
