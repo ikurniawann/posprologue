@@ -17,6 +17,7 @@ import { initialFilterProvince } from '@/app/core/commons/province/_models'
 import { initialFilterCity } from '@/app/core/commons/city/_models'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { mediaUpload } from '@/app/core/media/_requests'
 
 const customerScheme = Yup.object().shape({
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
@@ -133,10 +134,36 @@ const CustomerForm = () => {
     }
   };
 
+  const [selectedFile, setSelectedFile] = useState<any>();
+
+  const handleFileChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setSelectedFile({ file, preview: e?.target?.result });
+      };
+      reader.readAsDataURL(file);
+    } else {
+      setSelectedFile(null);
+    }
+  };
+
   const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
     validationSchema: customerScheme,
     initialValues: customerInitialValue,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
+
+      if (selectedFile) {
+        try {
+          const preview = selectedFile.file;
+          const data = await mediaUpload(preview);
+          values.profile_picture = data.data.url!;
+        } catch (error) {
+          console.log(error);
+        }
+      }
+
       if (!id) {
         createCustomer(values)
           .then((data) => {
@@ -228,7 +255,14 @@ const CustomerForm = () => {
                   className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
                   data-kt-image-input='true'
                 >
-                  <div className='image-input-wrapper w-150px h-150px' />
+                  <div className='image-input-wrapper w-150px h-150px'>
+                    {(selectedFile || values.profile_picture) && (
+                      <div>
+                        <img src={selectedFile?.preview ?? values.profile_picture} alt="Preview" className=' w-150px h-150px' />
+                      </div>
+                    )}
+                  </div>
+
                   <label
                     className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                     data-kt-image-input-action='change'
@@ -239,7 +273,7 @@ const CustomerForm = () => {
                       <span className='path1' />
                       <span className='path2' />
                     </i>
-                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} />
+                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} onChange={handleFileChange} />
                     <input type='hidden' name='avatar_remove' disabled={isReadOnly} />
                   </label>
                   <span

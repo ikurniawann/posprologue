@@ -2,7 +2,7 @@ import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response
 
 export type Media = {
   filename?: string;
-  url?: number;
+  url?: string;
 }
 
-export type MediaResponse = BaseResponse<Array<Media>>
+export type MediaResponse = BaseResponse<Media>

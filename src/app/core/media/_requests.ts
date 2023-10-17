@@ -7,12 +7,12 @@ const MEDIA_UPLOAD = '/bucket/upload'
 
 const mediaUpload = (
   file: File
-): Promise<MediaResponse> => {
-  const data = new FormData();
-	data.append('file', file);
+) => {
+  const body = new FormData();
+	body.append('file', file);
   return axios
-    .post(`${MEDIA_API_URL}${MEDIA_UPLOAD}`, data)
-    .then((d: AxiosResponse<MediaResponse>) => d.data)
+    .post(`${MEDIA_API_URL}${MEDIA_UPLOAD}`, body)
+    .then((d: any) => d.data)
 }
 
 export {mediaUpload}

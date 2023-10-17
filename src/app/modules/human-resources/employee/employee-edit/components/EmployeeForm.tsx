@@ -19,6 +19,7 @@ import { getJobDropdown } from '@/app/core/master-data/job/_requests'
 import { useDropzone } from 'react-dropzone'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { EmployeeFormSocmed } from './EmployeeFormSocmed'
+import { mediaUpload } from '@/app/core/media/_requests'
 
 const employeeScheme = Yup.object().shape({
   fullname: Yup.string().required('Fullname tidak boleh kosong'),
@@ -267,10 +268,36 @@ const EmployeeForm = () => {
     }
   };
 
+  const [selectedFile, setSelectedFile] = useState<any>();
+
+  const handleFileChange = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setSelectedFile({ file, preview: e?.target?.result });
+      };
+      reader.readAsDataURL(file);
+    } else {
+      setSelectedFile(null);
+    }
+  };
+
   const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
     validationSchema: employeeScheme,
     initialValues: employeeInitialValue,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
+
+      if (selectedFile) {
+        try {
+          const preview = selectedFile.file;
+          const data = await mediaUpload(preview);
+          values.url_profile_picture = data.data.url!;
+        } catch (error) {
+          console.log(error);
+        }
+      }
+
       if (!id) {
         createEmployee(values)
           .then((data) => {
@@ -486,7 +513,7 @@ const EmployeeForm = () => {
             <div className='card card-flush py-4'>
               <div className='card-header'>
                 <div className='card-title'>
-                  <h2>Thumbnail</h2>
+                  <h2>Profile Picture</h2>
                 </div>
               </div>
               <div className='card-body text-center pt-0'>
@@ -500,7 +527,13 @@ const EmployeeForm = () => {
                   className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
                   data-kt-image-input='true'
                 >
-                  <div className='image-input-wrapper w-150px h-150px' />
+                  <div className='image-input-wrapper w-150px h-150px'>
+                    {(selectedFile || values.url_profile_picture) && (
+                      <div>
+                        <img src={selectedFile?.preview ?? values.url_profile_picture} alt="Preview" className=' w-150px h-150px' />
+                      </div>
+                    )}
+                  </div>
                   <label
                     className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                     data-kt-image-input-action='change'
@@ -511,7 +544,7 @@ const EmployeeForm = () => {
                       <span className='path1' />
                       <span className='path2' />
                     </i>
-                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} />
+                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} onChange={handleFileChange} />
                     <input type='hidden' name='avatar_remove' disabled={isReadOnly} />
                   </label>
                   <span
