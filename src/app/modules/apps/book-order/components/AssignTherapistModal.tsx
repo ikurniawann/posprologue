@@ -114,8 +114,15 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
           <div className='modal-body'>
             <div className='row'>
               <div className='col-12'>
-                <h1>Assign Terapis - Order #1293</h1>
-                <p>Booking Time : 18 September 2023 21:38:45</p>
+                <div className='d-flex flex-row align-items-center'>
+                  <div style={{flex: 1}}>
+                    <h1>Assign Terapis - Order #1293</h1>
+                    <p>Booking Time : 18 September 2023 21:38:45</p>
+                  </div>
+                  <span className='badge badge-danger fs-4' style={{height: 'max-content'}}>
+                    Order Unassign
+                  </span>
+                </div>
                 <hr />
               </div>
               <div className='col-12'>
@@ -336,6 +343,7 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
                       <div className='col-6'>
                         <div className='d-flex justify-content-end gap-3'>
                           <button className='btn btn-primary'>Assign</button>
+                          <button className='btn btn-danger'>Cancel Order</button>
                           <button className='btn btn-secondary' onClick={closeModal}>
                             Cancel
                           </button>
