@@ -237,7 +237,7 @@ const EmployeeForm = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.value,
-      })); 
+      }));
 
       return options;
     } catch (error) {
@@ -832,7 +832,19 @@ const EmployeeForm = () => {
                       required={false}
                     />
                   </div>
-                  <EmployeeFormSocmed readOnly={isReadOnly} />
+                  {values.guid && <EmployeeFormSocmed
+                    readOnly={isReadOnly}
+                    currents={values.url_social_media}
+                    onChange={(value: any) => {
+
+                      setValues({ ...values, url_social_media: value });
+                    }} />}
+                  {!values.guid && <EmployeeFormSocmed
+                    readOnly={isReadOnly}
+                    currents={[]}
+                    onChange={(value: any) => {
+                      setValues({ ...values, url_social_media: value });
+                    }} />}
                   <div className='col-6 mb-10'>
                     <label className='form-label'>CV</label>
                     <div className='card-body pt-0'>
