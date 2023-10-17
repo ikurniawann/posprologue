@@ -218,11 +218,41 @@ const ProductVariant = () => {
         sku: '',
         barcode: '',
       }
+
+      data?.variant?.forEach((x, i) => {
+        let childMatchCount = 0,
+          isMatch = false
+        obj.result?.forEach((w) => {
+          x?.combination?.forEach((y) => {
+            if (y.variant === w.value) {
+              childMatchCount++
+            } else {
+              childMatchCount--
+            }
+          })
+        })
+
+        if (childMatchCount === 0) {
+          isMatch = true
+        }
+
+        if (isMatch) {
+          x?.combination?.forEach((_, idx) => {
+            processedResult[idx].sku_code = x.sku
+            processedResult[idx].barcode = x.barcode
+          })
+        }
+      })
+
+      obj.sku = processedResult?.[0]?.sku_code || ''
+      obj.barcode = processedResult?.[0]?.barcode || ''
+
       // if (!isNew && !resetSkuAndBarcode) {
-      if (!isNew) {
-        obj.sku = processedResult[0].sku_code
-        obj.barcode = processedResult[0].barcode
-      }
+      // if (!isNew) {
+
+      //   obj.sku = processedResult[0].sku_code
+      //   obj.barcode = processedResult[0].barcode
+      // }
       generateSkuWithResult.push(obj)
     })
 
