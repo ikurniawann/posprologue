@@ -1,6 +1,5 @@
 import { PageLink, PageTitle } from "@/_metronic/layout/core"
 import { Navigate, Outlet, Route, Routes } from "react-router-dom"
-import AddOutletWrapper from "./outlet-add/AddOutlet"
 import EditOutletWrapper from "./outlet-edit/EditOutlet"
 import OutletListWrapper from "./outlet-list/OutletList"
 
