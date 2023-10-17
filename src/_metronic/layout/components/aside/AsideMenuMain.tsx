@@ -46,7 +46,11 @@ export function AsideMenuMain() {
         </div>
       </div>
       <AsideMenuItem to='/apps/user-management/users' icon='setting' title='User management' />
-      <AsideMenuItem to='/apps/user-management/approval-configuration/list' icon='setting' title='Approval Configuration' />
+      <AsideMenuItem
+        to='/apps/user-management/approval-configuration/list'
+        icon='setting'
+        title='Approval Configuration'
+      />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
@@ -73,7 +77,14 @@ export function AsideMenuMain() {
           title='Collection'
         />
       </AsideMenuItemWithSub>
-      <AsideMenuItem to='/master-data/outlet/list' icon='shop' title='Outlet' />
+      <AsideMenuItemWithSub to='/master-data/outlet/list' icon='package' title='Outlet'>
+        <AsideMenuItem to='/master-data/outlet/list' icon='shop' title='Outlet' />
+        <AsideMenuItem
+          to='/master-data/outlet/partnership-contract'
+          icon='book-open'
+          title='Patnership Contract'
+        />
+      </AsideMenuItemWithSub>
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>KPI</span>
@@ -91,7 +102,11 @@ export function AsideMenuMain() {
         </div>
       </div>
       <AsideMenuItem to='/sales-marketing/customer/list' icon='people' title='Customer' />
-      <AsideMenuItem to='/sales-marketing/forecast-target-sales/list' icon='people' title='Forecast & Target Sales Configuration' />
+      <AsideMenuItem
+        to='/sales-marketing/forecast-target-sales/list'
+        icon='people'
+        title='Forecast & Target Sales Configuration'
+      />
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>
@@ -99,9 +114,17 @@ export function AsideMenuMain() {
           </span>
         </div>
       </div>
-      <AsideMenuItem to='/finance-of-accounting/chart-of-account/list' icon='book' title='Chart of Account' />
+      <AsideMenuItem
+        to='/finance-of-accounting/chart-of-account/list'
+        icon='book'
+        title='Chart of Account'
+      />
       <AsideMenuItemWithSub to='/invoice' icon='dollar' title='Invoice'>
-        <AsideMenuItem to='/invoice/purchase-order-invoice/list' icon='dollar' title='Purchase Order Invoice' />
+        <AsideMenuItem
+          to='/invoice/purchase-order-invoice/list'
+          icon='dollar'
+          title='Purchase Order Invoice'
+        />
         <AsideMenuItem to='/invoice/sales-invoice/list' icon='dollar' title='Sales Invoice' />
       </AsideMenuItemWithSub>
     </>
