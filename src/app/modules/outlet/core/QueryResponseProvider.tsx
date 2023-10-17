@@ -5,7 +5,8 @@ import {
   PaginationState,
   QUERIES,
   WithChildren,
-} from '../../../../_metronic/helpers'
+  WITPaginationState,
+} from '@/_metronic/helpers'
 import {BaseResponse} from '../../../../_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '../../../../_metronic/helpers/crud-helper/base-request'
 import {FilterOutlet, initialFilterOutlet, Outlet} from './_models'
@@ -85,9 +86,10 @@ const useQueryResponseData = () => {
 }
 
 const useQueryResponsePagination = () => {
-  const defaultPaginationState: PaginationState = {
-    links: [],
-    ...initialQueryState,
+  const defaultPaginationState: WITPaginationState = {
+    page: 1,
+    pageSize: 10,
+    totalCount: 1,
   }
 
   return defaultPaginationState

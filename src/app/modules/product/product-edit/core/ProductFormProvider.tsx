@@ -87,7 +87,7 @@ const ProductFormProvider: FC<WithChildren> = ({children}) => {
     }
 
     let isValid = true
-    generatedVariants?.forEach((combination) => {
+    generatedVariants?.forEach((combination, i) => {
       if (!combination?.sku) {
         isValid = false
       }
@@ -97,6 +97,18 @@ const ProductFormProvider: FC<WithChildren> = ({children}) => {
       if (!combination?.result?.length) {
         isValid = false
       }
+
+      // check duplicate sku
+      generatedVariants?.forEach((comb, idx) => {
+        if (idx !== i) {
+          if (combination?.sku === comb?.sku) {
+            isValid = false
+          }
+          if (combination?.barcode === comb?.barcode) {
+            isValid = false
+          }
+        }
+      })
     })
 
     return isValid
