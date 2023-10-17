@@ -68,10 +68,10 @@ const OutletListFilter = () => {
         ...initialFilterOutlet.filter,
         name: '',
         set_name: false,
-        set_group_id: false,
-        group_id: '',
         set_brand_id: false,
         brand_id: '',
+        set_sub_brand_id: false,
+        sub_brand_id: '',
         set_region_id: false,
         region_id: '',
         set_city_id: false,
@@ -87,10 +87,10 @@ const OutletListFilter = () => {
         ...initialFilterOutlet.filter,
         name: outletName,
         set_name: Boolean(outletName),
-        set_group_id: Boolean(brandId),
-        group_id: brandId,
-        set_brand_id: Boolean(subBrandId),
-        brand_id: subBrandId,
+        set_brand_id: Boolean(brandId),
+        brand_id: brandId,
+        set_sub_brand_id: Boolean(subBrandId),
+        sub_brand_id: subBrandId,
         set_region_id: Boolean(region),
         region_id: region,
         set_city_id: Boolean(city),
@@ -146,7 +146,7 @@ const OutletListFilter = () => {
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Group'
+      requestBody!.filter!.category = 'Brand'
       const data = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -168,7 +168,7 @@ const OutletListFilter = () => {
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
+      requestBody!.filter!.category = 'Sub Brand'
       const data = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
