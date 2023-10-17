@@ -1,25 +1,10 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import clsx from 'clsx'
+import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import {
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../../../core/QueryResponseProvider'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useMemo} from 'react'
-import {PaginationState} from '@/_metronic/helpers'
-import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
-
-const mappedLabel = (label: string): string => {
-  if (label === '&laquo; Previous') {
-    return 'Previous'
-  }
-
-  if (label === 'Next &raquo;') {
-    return 'Next'
-  }
-
-  return label
-}
 
 const OutletListPagination = () => {
   const pagination = useQueryResponsePagination()
@@ -50,4 +35,5 @@ const OutletListPagination = () => {
   )
 }
 
-export {OutletListPagination}
+export { OutletListPagination }
+

@@ -14,13 +14,13 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
     Header: (props) => (
       <OutletCustomHeader tableProps={props} title='Brand' className='min-w-125px' />
     ),
-    accessor: 'group_name',
+    accessor: 'brand_name',
   },
   {
     Header: (props) => (
       <OutletCustomHeader tableProps={props} title='Sub Brand' className='min-w-125px' />
     ),
-    accessor: 'brand_name',
+    accessor: 'sub_brand_name',
   },
   {
     Header: (props) => (

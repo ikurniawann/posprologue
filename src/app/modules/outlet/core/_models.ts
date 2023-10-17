@@ -1,5 +1,5 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
 export type FilterOutlet = {
   set_name?: boolean
@@ -10,8 +10,8 @@ export type FilterOutlet = {
   email?: string
   set_brand_id?: boolean
   brand_id?: string
-  set_group_id?: boolean
-  group_id?: string
+  set_sub_brand_id?: boolean
+  sub_brand_id?: string
   set_region_id?: boolean
   region_id?: string
   set_city_id?: boolean
@@ -28,10 +28,10 @@ export const initialFilterOutlet: BaseRequest<FilterOutlet> = {
     phone_number: '',
     set_email: false,
     email: '',
+    set_sub_brand_id: false,
+    sub_brand_id: '',
     set_brand_id: false,
     brand_id: '',
-    set_group_id: false,
-    group_id: '',
     set_region_id: false,
     region_id: '',
     set_city_id: false,
@@ -54,6 +54,7 @@ export type Outlet = {
   group_id?: string
   image_url?: string
   brand_name?: string
+  sub_brand_name?: string
   created_at?: Date
   created_by?: string
   group_name?: string

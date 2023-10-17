@@ -7,12 +7,16 @@ import * as Yup from 'yup'
 import { KTCard, KTIcon, isNotEmpty } from '../../../../../_metronic/helpers'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
 import {
+  EmailConfiguration,
   initialCreateOutletConfiguration,
   initialUpdateOutletConfiguration,
 } from '../../core/_models'
 import {
+  createJoinOutletAndOrganization,
+  createOutlet,
   createOutletConfiguration,
-  updateOutletConfiguration
+  createOutletOrganization,
+  updateOutletConfiguration,
 } from '../../core/_requests'
 import { useOutletForm } from '../core/OutletFormProvider'
 
@@ -28,13 +32,28 @@ const configurationScheme = Yup.object().shape({
   tax_amount: Yup.string().nullable().default('0'),
   service_amount: Yup.string().nullable().default('0'),
   tax_order_number: Yup.number().nullable().default(1),
+  buffer_time: Yup.number().nullable().default(15),
+  expired_time: Yup.number().nullable().default(15),
 })
 
-const configurationInitialValue = {
+type ConfigurationInitialValue = {
+  tax_amount: string
+  service_amount: string
+  tax_order_number: number
+  buffer_time: number
+  expired_time: number
+  guid_configuration: string
+  email: EmailConfiguration[]
+}
+
+const configurationInitialValue: ConfigurationInitialValue = {
   tax_amount: '0',
   service_amount: '0',
   tax_order_number: 1,
+  buffer_time: 15,
+  expired_time: 15,
   guid_configuration: '',
+  email: [],
 }
 
 type BaseOption = {
@@ -61,7 +80,7 @@ const ConfigurationFormPage = () => {
   const {id} = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [formDynamic, setFormDynamic] = useState<FormDynamicProps[]>([])
+  const [formDynamic, setFormDynamic] = useState<FormDynamicProps[]>(initialFormDynamic)
   const {
     updateConfigurationFormValue,
     updateConfigurationFormValid,
@@ -88,6 +107,10 @@ const ConfigurationFormPage = () => {
   const deleteForm = (index: number) => {
     const copyFormVariant = [...formDynamic]
     setFormDynamic(copyFormVariant.filter((_, ix) => ix !== index))
+    setFieldValue(
+      'email',
+      copyFormVariant.filter((_, ix) => ix !== index)
+    )
   }
 
   const onChangePushmailType = (index: number) => (newValue) => {
@@ -95,6 +118,7 @@ const ConfigurationFormPage = () => {
     const copyVariant = [...formDynamic]
     copyVariant[index].pushmailType = newValue
     setFormDynamic(copyVariant)
+    setFieldValue('email', copyVariant)
   }
 
   const onChangeDynamicForm =
@@ -106,10 +130,12 @@ const ConfigurationFormPage = () => {
         const copyVariant = [...formDynamic]
         copyVariant[index].email = value
         setFormDynamic(copyVariant)
+        setFieldValue('email', copyVariant)
       } else if (name === 'customField') {
         const copyVariant = [...formDynamic]
         copyVariant[index].customField = value
         setFormDynamic(copyVariant)
+        setFieldValue('email', copyVariant)
       }
     }
 
@@ -138,8 +164,8 @@ const ConfigurationFormPage = () => {
     isValid,
   } = useFormik({
     validationSchema: configurationScheme,
-    initialValues: configurationInitialValue,
-    validateOnMount: false,
+    initialValues: configurationFormValue || configurationInitialValue,
+    validateOnMount: true,
     validateOnBlur: true,
     validateOnChange: true,
     validate(values) {
@@ -147,30 +173,96 @@ const ConfigurationFormPage = () => {
       values.service_amount = parseFloat(values.service_amount).toFixed(2)
     },
     onSubmit: (values) => {
-      if (!id) {
-        const createRequestBody = initialCreateOutletConfiguration
+      if (!id && generalInformationFormValid) {
+        const GeneralInformationBody = {
+          outlet_code: generalInformationFormValue.outlet_code,
+          name: generalInformationFormValue.name,
+          sub_brand_id: generalInformationFormValue?.sub_brand?.value,
+          brand_id: generalInformationFormValue?.brand?.value,
+          area: generalInformationFormValue?.area?.value,
+          region_id: generalInformationFormValue?.region?.value,
+          city_id: generalInformationFormValue?.city?.value,
+          image_url: generalInformationFormValue.image_url,
+          address: generalInformationFormValue.address,
+          phone_number: generalInformationFormValue.phone_number,
+          email: generalInformationFormValue.email,
+          url_website: generalInformationFormValue.url_website,
+          url_instagram: generalInformationFormValue.url_instagram,
+          url_tiktok: generalInformationFormValue.url_tiktok,
+        }
 
-        createRequestBody.outlet_guid = id
-        createRequestBody.tax_order_number = values.tax_order_number
-        createRequestBody.service_amount = values.service_amount
-        createRequestBody.tax_amount = values.tax_amount
-
-        formDynamic.forEach((element) => {
-          const req = {
-            type: element.pushmailType?.label || '',
-            email: element.email || '',
-            custom_field: element.customField || null,
-          }
-          if (req.type) createRequestBody?.email?.push(req)
-        })
-
-        console.log(createRequestBody)
-
-        createOutletConfiguration(createRequestBody)
+        createOutlet(GeneralInformationBody)
           .then((data) => {
-            navigate('/master-data/outlet/list')
+            // navigate('/master-data/outlet/list')
+            if (data.response?.data) {
+              if (organizationFormValid) {
+                const bodyOrganization = {
+                  bank_account: organizationFormValue?.bank_account.toString(),
+                  organization_name: organizationFormValue?.organization_name?.label,
+                  bank_name: organizationFormValue?.bank_name.value,
+                }
+
+                if (organizationFormValue.organization_name.value) {
+                  const req = {
+                    outlet_guid: data.response.data?.guid,
+                    outlet_organization_guid: organizationFormValue.organization_name.value,
+                  }
+                  createJoinOutletAndOrganization(req)
+                    .then((data) => {
+                      console.log(data?.response?.data?.guid)
+                      navigate('/master-data/outlet/list')
+                    })
+                    .catch((err) => console.error(err))
+                } else {
+                  createOutletOrganization(bodyOrganization)
+                    .then((data) => {
+                      console.log(data?.response?.data?.guid)
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        createJoinOutletAndOrganization(req)
+                          .then((data) => {
+                            console.log(data?.response?.data?.guid)
+                            navigate('/master-data/outlet/list')
+                          })
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                }
+              }
+
+              const createRequestBody = initialCreateOutletConfiguration
+
+              createRequestBody.outlet_guid = data.response?.data?.guid
+              createRequestBody.tax_order_number = values.tax_order_number
+              createRequestBody.service_amount = values.service_amount
+              createRequestBody.tax_amount = values.tax_amount
+              createRequestBody.buffer_time = values.buffer_time
+              createRequestBody.expired_time = values.expired_time
+
+              formDynamic.forEach((element) => {
+                const req = {
+                  type: element.pushmailType?.label || '',
+                  email: element.email || '',
+                  custom_field: element.customField || null,
+                }
+                if (req.type) createRequestBody?.email?.push(req)
+              })
+
+              console.log(createRequestBody)
+
+              createOutletConfiguration(createRequestBody)
+                .then((data) => {
+                  navigate('/master-data/outlet/list')
+                })
+                .catch((err) => console.error(err))
+            }
           })
           .catch((err) => console.error(err))
+
         return
       }
 
@@ -179,9 +271,9 @@ const ConfigurationFormPage = () => {
       updateRequestBody.tax_order_number = values.tax_order_number
       updateRequestBody.service_amount = values.service_amount
       updateRequestBody.tax_amount = values.tax_amount
+      updateRequestBody.buffer_time = values.buffer_time
+      updateRequestBody.expired_time = values.expired_time
 
-      console.log(updateRequestBody.email)
-      console.log(formDynamic)
       formDynamic.forEach((element) => {
         if (element.pushmailType) {
           const req = {
@@ -211,8 +303,11 @@ const ConfigurationFormPage = () => {
         tax_amount: data?.outlet_configuration?.tax_amount?.toString() || '0',
         service_amount: data?.outlet_configuration?.service_amount?.toString() || '0',
         tax_order_number: data?.outlet_configuration?.tax_order_number || 1,
+        buffer_time: data?.outlet_configuration?.buffer_time || 15,
+        expired_time: data?.outlet_configuration?.expired_time || 15,
         guid_configuration: data?.outlet_configuration?.guid || '',
       })
+      setFormDynamic([])
       if (data?.outlet_configuration?.email) {
         data?.outlet_configuration?.email.forEach((element) => {
           const type = {
@@ -228,6 +323,7 @@ const ConfigurationFormPage = () => {
               customField: element.custom_field || '',
             },
           ])
+          setFieldValue('email', data?.outlet_configuration?.email)
         })
       }
     }
@@ -276,11 +372,11 @@ const ConfigurationFormPage = () => {
                   <InputGroup
                     type='number'
                     placeholder='Tax (%)'
-                    isValid={!Boolean(errors?.tax_amount)}
-                    errorMessage={errors?.tax_amount}
+                    // isValid={!Boolean(errors?.tax_amount)}
+                    // errorMessage={errors?.tax_amount}
                     value={values.tax_amount}
                     onChange={handleChange('tax_amount')}
-                    onBlur={handleBlur('tax_amount')}
+                    // onBlur={handleBlur('tax_amount')}
                     readOnly={isReadOnly}
                   />
                 </div>
@@ -293,11 +389,11 @@ const ConfigurationFormPage = () => {
                   <InputGroup
                     type='number'
                     placeholder='Services (%)'
-                    isValid={!Boolean(errors?.service_amount)}
-                    errorMessage={errors?.service_amount}
+                    // isValid={!Boolean(errors?.service_amount)}
+                    // errorMessage={errors?.service_amount}
                     value={values.service_amount}
                     onChange={handleChange('service_amount')}
-                    onBlur={handleBlur('service_amount')}
+                    // onBlur={handleBlur('service_amount')}
                     readOnly={isReadOnly}
                   />
                 </div>
@@ -310,11 +406,45 @@ const ConfigurationFormPage = () => {
                   <InputGroup
                     type='number'
                     placeholder='Tax Order Number'
-                    isValid={!Boolean(errors?.tax_order_number)}
-                    errorMessage={errors?.tax_order_number}
+                    // isValid={!Boolean(errors?.tax_order_number)}
+                    // errorMessage={errors?.tax_order_number}
                     value={values.tax_order_number}
                     onChange={handleChange('tax_order_number')}
-                    onBlur={handleBlur('tax_order_number')}
+                    // onBlur={handleBlur('tax_order_number')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span className=''>Buffer Time</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    type='number'
+                    placeholder='Buffer Time'
+                    // isValid={!Boolean(errors?.tax_order_number)}
+                    // errorMessage={errors?.tax_order_number}
+                    value={values.buffer_time}
+                    onChange={handleChange('buffer_time')}
+                    // onBlur={handleBlur('tax_order_number')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span className=''>Expired Time</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    type='number'
+                    placeholder='Expired Time'
+                    // isValid={!Boolean(errors?.tax_order_number)}
+                    // errorMessage={errors?.tax_order_number}
+                    value={values.expired_time}
+                    onChange={handleChange('expired_time')}
+                    // onBlur={handleBlur('tax_order_number')}
                     readOnly={isReadOnly}
                   />
                 </div>
@@ -408,7 +538,7 @@ const ConfigurationFormPage = () => {
                     {isReadOnly ? 'Back' : 'Cancel'}
                   </a>
                 </Link>
-                <button type='submit' className='btn btn-primary'>
+                <button type='submit' className='btn btn-primary' disabled={!isValid}>
                   Save
                 </button>
               </div>

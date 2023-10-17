@@ -169,7 +169,7 @@ const ProductGeneral = () => {
   }, [id, data])
 
   useEffect(() => {
-    updateGeneralFormValid(isValid)
+    updateGeneralFormValid(isValid) 
     updateGeneralFormValue(values)
   }, [values, isValid])
 
