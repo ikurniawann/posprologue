@@ -58,38 +58,39 @@ export interface URLSocialMedia {
 }
 
 export interface FilterEmployee {
-  set_guid: boolean;
-  guid: string;
-  set_fullname: boolean;
-  fullname: string;
-  set_nickname: boolean;
-  nickname: string;
-  set_gender: boolean;
-  gender: string;
-  set_marital: boolean;
-  marital: string;
-  set_education: boolean;
-  education: string;
-  set_join_date: boolean;
-  join_date: string;
-  set_nik: boolean;
-  nik: string;
-  set_id_card: boolean;
-  id_card: string;
-  set_email: boolean;
-  email: string;
-  set_phone_number: boolean;
-  phone_number: string;
-  set_job_id: boolean;
-  job_id: string;
-  set_department_id: boolean;
-  department_id: string;
-  set_group_id: boolean;
-  group_id: string;
-  set_brand_id: boolean;
-  brand_id: string;
-  set_status: boolean;
-  status: string;
+  set_guid?: boolean;
+  guid?: string;
+  set_fullname?: boolean;
+  fullname?: string;
+  set_nickname?: boolean;
+  nickname?: string;
+  set_gender?: boolean;
+  gender?: string;
+  set_marital?: boolean;
+  marital?: string;
+  set_education?: boolean;
+  education?: string;
+  set_join_date?: boolean;
+  join_date?: string;
+  set_nik?: boolean;
+  nik?: string;
+  set_id_card?: boolean;
+  id_card?: string;
+  set_email?: boolean;
+  email?: string;
+  set_phone_number?: boolean;
+  phone_number?: string;
+  set_job_id?: boolean;
+  job_id?: string;
+  job_name?: string;
+  set_department_id?: boolean;
+  department_id?: string;
+  set_group_id?: boolean;
+  group_id?: string;
+  set_brand_id?: boolean;
+  brand_id?: string;
+  set_status?: boolean;
+  status?: string;
 }
 
 export type EmployeeQueryResponse = BaseResponse<Array<Employee>>
@@ -645,6 +646,7 @@ export const initialFilter: BaseRequest<FilterEmployee> = {
     phone_number: "",
     set_job_id: false,
     job_id: "",
+    job_name: "",
     set_department_id: false,
     department_id: "",
     set_group_id: false,

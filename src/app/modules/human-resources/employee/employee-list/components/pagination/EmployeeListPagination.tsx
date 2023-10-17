@@ -1,18 +1,22 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
+import clsx from 'clsx'
+import {
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../../core/QueryResponseProvider'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponsePagination} from '../../../core/QueryResponseProvider'
+import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
 
 const EmployeeListPagination = () => {
   const pagination = useQueryResponsePagination()
-  // const isLoading = useQueryResponseLoading()
+  const isLoading = useQueryResponseLoading()
   const {updateState} = useQueryRequest()
   const updatePage = (page: number | undefined | null) => {
-    updateState({page: page || 1})
-    // if (!page || isLoading || pagination.page === page) {
-    //   return
-    // }
-    // updateState({page, items_per_page: pagination.items_per_page || 10})
+    if (!page || isLoading || pagination.page === page) {
+      return
+    }
+
+    updateState({page})
   }
 
   return (

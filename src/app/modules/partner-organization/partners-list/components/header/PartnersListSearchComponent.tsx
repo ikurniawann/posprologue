@@ -1,7 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
-import {initialQueryState, KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
+import {KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const PartnersListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -15,7 +16,10 @@ const PartnersListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({search: debouncedSearchTerm, ...initialQueryState})
+        updateState({
+          filter: { ...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm) },
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
@@ -31,7 +35,7 @@ const PartnersListSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search user'
+          placeholder='Search'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />

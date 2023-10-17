@@ -1,23 +1,27 @@
-import clsx from 'clsx'
-import moment from 'moment'
-import {useEffect} from 'react'
+import {useEffect, useState} from 'react'
 import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const CustomerListFilter = () => {
+  const {updateState} = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    // updateState({filter: undefined, ...initialQueryState})
+    setFilterValue(initialFilter.filter)
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: {role, status: status},
-    //   ...initialQueryState,
-    // })
+    updateState({
+      filter: filterValue,
+      ...updateState,
+    })
   }
 
   return (
@@ -59,8 +63,8 @@ const CustomerListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Full Name'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.full_name}
+              onChange={(e: any) => setFilterValue({ ...filterValue, full_name: e.target.value, set_full_name: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
@@ -72,8 +76,8 @@ const CustomerListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Phone Number'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.phone_number}
+              onChange={(e: any) => setFilterValue({ ...filterValue, phone_number: e.target.value, set_phone_number: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
@@ -85,8 +89,8 @@ const CustomerListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Email'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.email}
+              onChange={(e: any) => setFilterValue({ ...filterValue, email: e.target.value, set_email: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
@@ -95,7 +99,7 @@ const CustomerListFilter = () => {
             <button
               type='button'
               // disabled={isLoading}
-              onClick={filterData}
+              onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='reset'
@@ -105,7 +109,7 @@ const CustomerListFilter = () => {
             <button
               // disabled={isLoading}
               type='button'
-              onClick={resetData}
+              onClick={filterData}
               className='btn btn-primary fw-bold px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'

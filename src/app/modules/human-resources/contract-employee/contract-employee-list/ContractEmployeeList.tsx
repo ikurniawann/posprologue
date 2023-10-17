@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { KTCard, KTIcon } from '../../../../../_metronic/helpers'
 import { PageTitle } from '../../../../../_metronic/layout/core'
 import { ModalProvider } from '../../../order/core/_ModalProvider'
-import { CustomerListFilter } from './components/header/CustomerListFilter'
+import { ContractEmployeeListFilter } from './components/header/ContractEmployeeListFilter'
 import { CustomerSearchComponent } from './components/header/CustomerSearchComponent'
 import ContractEmployeeTable from './table/ContractEmployeeTable'
 import { ExpiringContract } from './components/expiring_contract/ExpiringContract'
@@ -22,7 +22,7 @@ const ContractEmployeeListPage: FC = () => {
             <div className='card-toolbar'>
               {/* begin::Group actions */}
               {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
-              {<CustomerListFilter />}
+              {<ContractEmployeeListFilter />}
               {/* end::Group actions */}
               {/* begin::Add user */}
               <Link to='/human-resources/contract-employee/add' className='link-primary'>

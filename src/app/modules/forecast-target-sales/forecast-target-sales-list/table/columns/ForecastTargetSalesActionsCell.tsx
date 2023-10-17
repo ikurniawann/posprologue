@@ -43,7 +43,7 @@ const ForecastTargetSalesActionsCell: FC<Props> = ({id}) => {
           <KTIcon iconName='pencil' className='fs-3 text-primary' />
         </a>
       </Link>
-      <button
+      {/* <button
         className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
         type='button'
         onClick={() => {
@@ -77,7 +77,7 @@ const ForecastTargetSalesActionsCell: FC<Props> = ({id}) => {
         }}
       >
         <KTIcon iconName='trash' className='fs-3 text-danger' />
-      </button>
+      </button> */}
     </div>
     </>
   )

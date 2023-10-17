@@ -42,7 +42,7 @@ const updatePartnerOrganization = (id: string, body: PartnerOrganization): Promi
 
 const updatePartnerOrganizationPic = (id: string, body: PicPartnerOrganization): Promise<BaseResponse<any>> => {
   return axios
-    .put(`${OUTET_API_URL}${GET_PARTNER_ORGANIZER_BY_ID_URL}/${id}`, body)
+    .put(`${OUTET_API_URL}${GET_PARTNER_ORGANIZER_BY_ID_URL}/pic/${id}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 

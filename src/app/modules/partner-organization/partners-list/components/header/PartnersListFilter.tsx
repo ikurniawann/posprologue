@@ -1,35 +1,43 @@
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {initialQueryState, KTIcon} from '../../../../../../_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilter } from '../../../core/_models'
+import { KTIcon } from '@/_metronic/helpers'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+
+const optionsBrandCluster = [
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' },
+  { value: '4', label: '4' },
+  { value: '5', label: '5' },
+]
 
 const PartnersListFilter = () => {
-  const {updateState} = useQueryRequest()
-  const {isLoading} = useQueryResponse()
-  const [role, setRole] = useState<string | undefined>()
-  const [lastLogin, setLastLogin] = useState<string | undefined>()
+  const { updateState } = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilter.filter)
 
   useEffect(() => {
     MenuComponent.reinitialization()
+    updateState.toString();
   }, [])
 
   const resetData = () => {
-    // updateState({filter: undefined, ...initialQueryState})
+    setFilterValue(initialFilter.filter)
+    updateState({ filter: initialFilter.filter })
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: {role, last_login: lastLogin},
-    //   ...initialQueryState,
-    // })
+    updateState({
+      filter: filterValue,
+      ...updateState,
+    })
   }
 
   return (
     <>
       {/* begin::Filter Button */}
       <button
-        disabled={isLoading}
         type='button'
         className='btn btn-light-primary me-3'
         data-kt-menu-trigger='click'
@@ -64,8 +72,8 @@ const PartnersListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Name'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.name}
+              onChange={(e: any) => setFilterValue({ ...filterValue, name: e.target.value, set_name: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
@@ -77,34 +85,32 @@ const PartnersListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Organization'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.organization_name}
+              onChange={(e: any) => setFilterValue({ ...filterValue, organization_name: e.target.value, set_organization_name: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
           {/* begin::Input group */}
-          <div className='mb-10'>
+          {/* <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Person In Charge:</label>
             <input
               type='text'
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Person In Charge'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.fullname}
+              onChange={(e: any) => setFilterValue({ ...filterValue, fullname: e.target.value, set_fullname: e.target.value !== null })}
             />
-          </div>
+          </div> */}
           {/* end::Input group */}
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Position:</label>
-            <input
-              type='text'
-              data-kt-user-table-filter='search'
-              className='form-control form-control-solid'
-              placeholder='Position'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+            <label className='form-label fs-6 fw-bold'>Brand Cluster:</label>
+            <DropdownSelect
+              options={optionsBrandCluster}
+              placeholder=''
+              value={filterValue?.brand_cluster ? { label: filterValue.brand_cluster, value: filterValue.brand_cluster } : null}
+              onChange={(e: any) => setFilterValue({ ...filterValue, brand_cluster: e.label, set_brand_cluster: true })}
             />
           </div>
           {/* begin::Actions */}
@@ -112,7 +118,7 @@ const PartnersListFilter = () => {
             <button
               type='button'
               // disabled={isLoading}
-              onClick={filterData}
+              onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='reset'
@@ -122,7 +128,7 @@ const PartnersListFilter = () => {
             <button
               // disabled={isLoading}
               type='button'
-              onClick={resetData}
+              onClick={filterData}
               className='btn btn-primary fw-bold px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'
@@ -139,4 +145,4 @@ const PartnersListFilter = () => {
   )
 }
 
-export {PartnersListFilter}
+export { PartnersListFilter }

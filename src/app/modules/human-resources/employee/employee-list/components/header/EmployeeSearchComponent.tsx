@@ -1,9 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '../../../../../../../_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { KTIcon, useDebounce } from '../../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const EmployeeSearchComponent = () => {
-  // const [transactionHistoryDummy, setTransactionHistoryDummy] = useState(ITransactionHistoryDummyState);
+  const { updateState } = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -14,8 +16,10 @@ const EmployeeSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({search: debouncedSearchTerm, ...initialQueryState})
-        // transactionHistoryDummy.filter((value, index) => value.employee === searchTerm);
+        updateState({
+          filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm), nickname: searchTerm, set_nickname: Boolean(searchTerm), email: searchTerm, set_email: Boolean(searchTerm), phone_number: searchTerm, set_phone_number: Boolean(searchTerm) },
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
@@ -41,4 +45,4 @@ const EmployeeSearchComponent = () => {
   )
 }
 
-export {EmployeeSearchComponent}
+export { EmployeeSearchComponent }

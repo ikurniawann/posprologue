@@ -4,6 +4,11 @@ import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
 import {KTIcon} from '../../../../../../../_metronic/helpers'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
+import { getJobDropdown } from '@/app/core/master-data/job/_requests'
+import { initialFilterJob } from '@/app/core/master-data/job/_models'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -11,6 +16,8 @@ type DatePickerProps = {
 }
 
 const EmployeeListFilter = () => {
+  const {updateState} = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
     end: moment(),
@@ -29,14 +36,35 @@ const EmployeeListFilter = () => {
   }, [])
 
   const resetData = () => {
-    // updateState({filter: undefined, ...initialQueryState})
+    setFilterValue(initialFilter.filter)
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: {role, status: status},
-    //   ...initialQueryState,
-    // })
+    updateState({
+      filter: filterValue,
+      ...updateState,
+    })
+  }
+
+  const loadJobTitle = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterJob
+      requestBody!.filter!.set_job_title = inputValue !== ''
+      requestBody!.filter!.job_title = inputValue
+      const data = await getJobDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.job_title,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
   }
 
   return (
@@ -78,8 +106,8 @@ const EmployeeListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Fullname'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.fullname}
+              onChange={(e: any) => setFilterValue({ ...filterValue, fullname: e.target.value, set_fullname: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
@@ -91,21 +119,19 @@ const EmployeeListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Nickname'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.nickname}
+              onChange={(e: any) => setFilterValue({ ...filterValue, nickname: e.target.value, set_nickname: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
           {/* begin::Input group */}
           <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Job Title:</label>
-            <input
-              type='text'
-              data-kt-user-table-filter='search'
-              className='form-control form-control-solid'
-              placeholder='Job Title'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+            <DropdownAsyncSelect
+              loadOptions={loadJobTitle}
+              value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
+              onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
+              placeholder='Select Job Title'
             />
           </div>
           {/* end::Input group */}
@@ -117,8 +143,8 @@ const EmployeeListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Phone Number'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.phone_number}
+              onChange={(e: any) => setFilterValue({ ...filterValue, phone_number: e.target.value, set_phone_number: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
@@ -130,13 +156,13 @@ const EmployeeListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Email'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+              value={filterValue?.email}
+              onChange={(e: any) => setFilterValue({ ...filterValue, email: e.target.value, set_email: e.target.value !== null })}
             />
           </div>
           {/* end::Input group */}
           {/* begin::Input group */}
-          <div className='mb-10'>
+          {/* <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Join Date:</label>
             <DateRangePicker
               initialSettings={{
@@ -174,7 +200,7 @@ const EmployeeListFilter = () => {
                 <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
               </div>
             </DateRangePicker>
-          </div>
+          </div> */}
           {/* end::Input group */}
 
           {/* begin::Actions */}
@@ -182,7 +208,7 @@ const EmployeeListFilter = () => {
             <button
               type='button'
               // disabled={isLoading}
-              onClick={filterData}
+              onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='reset'
@@ -192,7 +218,7 @@ const EmployeeListFilter = () => {
             <button
               // disabled={isLoading}
               type='button'
-              onClick={resetData}
+              onClick={filterData}
               className='btn btn-primary fw-bold px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'
