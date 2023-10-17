@@ -1,18 +1,19 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { initialFilterOutlet } from '../../../core/_models'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {initialFilterCity} from '@/app/core/commons/city/_models'
+import {getCity} from '@/app/core/commons/city/_requests'
+import {initialFilterProvince} from '@/app/core/commons/province/_models'
+import {getProvince} from '@/app/core/commons/province/_requests'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilterOutlet} from '../../../core/_models'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -232,62 +233,64 @@ const OutletListFilter = () => {
         <div className='separator border-gray-200'></div>
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Outlet Name:</label>
-            <InputGroup
-              placeholder='Outlet Name'
-              value={outletName}
-              onChange={(e) => setOutletName(e.target.value)}
-            />
-          </div>
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Brand:</label>
-            <DropdownAsyncSelect
-              loadOptions={loadBrand}
-              value={selectedBrandName}
-              onChange={onChangeSelected('brand_id')}
-              placeholder='Select Brand'
-            />
-          </div>
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-            <DropdownAsyncSelect
-              loadOptions={loadSubBrand}
-              value={selectedSubBrandName}
-              onChange={onChangeSelected('sub_brand_id')}
-              placeholder='Select Sub Brand'
-            />
-          </div>
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Area:</label>
-            <DropdownSelect
-              options={optionsArea}
-              isCreatable
-              value={selectedArea}
-              onChange={onChangeSelected('area')}
-              placeholder='Select Area'
-            />
-          </div>
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Region:</label>
-            <DropdownAsyncSelect
-              loadOptions={loadProvince}
-              value={selectedRegionName}
-              onChange={onChangeSelected('region_id')}
-              placeholder='Select Region'
-              data-kt-menu-dismiss='false'
-            />
-          </div>
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>City:</label>
-            <DropdownAsyncSelect
-              key={JSON.stringify(selectedRegionName)}
-              loadOptions={loadCity}
-              value={selectedCityName}
-              onChange={onChangeSelected('city_id')}
-              placeholder='Select City'
-            />
-          </div>
+          <PropagateWrapper>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Outlet Name:</label>
+              <InputGroup
+                placeholder='Outlet Name'
+                value={outletName}
+                onChange={(e) => setOutletName(e.target.value)}
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Brand:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadBrand}
+                value={selectedBrandName}
+                onChange={onChangeSelected('brand_id')}
+                placeholder='Select Brand'
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadSubBrand}
+                value={selectedSubBrandName}
+                onChange={onChangeSelected('sub_brand_id')}
+                placeholder='Select Sub Brand'
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Area:</label>
+              <DropdownSelect
+                options={optionsArea}
+                isCreatable
+                value={selectedArea}
+                onChange={onChangeSelected('area')}
+                placeholder='Select Area'
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Region:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadProvince}
+                value={selectedRegionName}
+                onChange={onChangeSelected('region_id')}
+                placeholder='Select Region'
+                data-kt-menu-dismiss='false'
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>City:</label>
+              <DropdownAsyncSelect
+                key={JSON.stringify(selectedRegionName)}
+                loadOptions={loadCity}
+                value={selectedCityName}
+                onChange={onChangeSelected('city_id')}
+                placeholder='Select City'
+              />
+            </div>
+          </PropagateWrapper>
           <div className='d-flex justify-content-end'>
             <button
               type='button'
@@ -315,5 +318,4 @@ const OutletListFilter = () => {
   )
 }
 
-export { OutletListFilter }
-
+export {OutletListFilter}
