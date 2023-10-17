@@ -55,7 +55,7 @@ const createOutlet = (body: CreateOutletRequest): Promise<BaseResponse<any>> => 
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const updateOutlet = (id: string | undefined, body: OutletRequest): Promise<BaseResponse<any>> => {
+const updateOutlet = (id: string | undefined, body: any): Promise<BaseResponse<any>> => {
   return axios
     .put(`${OUTLET_API_URL}${GET_OUTLET_BY_ID_URL}/${id}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)

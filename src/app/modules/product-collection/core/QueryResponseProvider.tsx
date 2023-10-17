@@ -1,13 +1,8 @@
 import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
 import {useQuery} from 'react-query'
-import {
-  initialQueryState,
-  PaginationState,
-  QUERIES,
-  WithChildren,
-} from '../../../../_metronic/helpers'
-import {BaseResponse} from '../../../../_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '../../../../_metronic/helpers/crud-helper/base-request'
+import {initialQueryState, QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {useQueryRequest} from './QueryRequestProvider'
 import {FilterProductCollection, initialFilter, ProductCollection} from './_models'
 import {getProductCollections} from './_requests'
@@ -81,9 +76,10 @@ const useQueryResponseData = () => {
 }
 
 const useQueryResponsePagination = () => {
-  const defaultPaginationState: PaginationState = {
-    links: [],
-    ...initialQueryState,
+  const defaultPaginationState: WITPaginationState = {
+    page: 1,
+    pageSize: 10,
+    totalCount: 1,
   }
 
   return defaultPaginationState

@@ -8,24 +8,53 @@ import { initialFilterProvince } from '@/app/core/commons/province/_models'
 import { getProvince } from '@/app/core/commons/province/_requests'
 import { initialFilterMasterData } from '@/app/core/master-data/_models'
 import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { useProductForm } from '@/app/modules/product/product-edit/core/ProductFormProvider'
 import { useFormik } from 'formik'
 import { useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import { QUERIES, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import { createOutlet, getOutletById, updateOutlet } from '../../core/_requests'
+import { KTCard, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import {
+  createJoinOutletAndOrganization,
+  createOutlet,
+  createOutletOrganization,
+  updateOutlet
+} from '../../core/_requests'
+import { useOutletForm } from '../core/OutletFormProvider'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong'),
   image_url: Yup.string().nullable().default(''),
-  sub_brand_id: Yup.string().required('Brand tidak boleh kosong'),
-  brand_id: Yup.string().required('Brand tidak boleh kosong'),
-  area: Yup.string().required('Area tidak boleh kosong'),
-  region_id: Yup.string().required('Region tidak boleh kosong'),
-  city_id: Yup.string().required('City tidak boleh kosong'),
+  brand: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Brand tidak boleh kosong'),
+  sub_brand: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Sub Brand tidak boleh kosong'),
+  area: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Area tidak boleh kosong'),
+  region: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Region tidak boleh kosong'),
+  city: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('City tidak boleh kosong'),
   address: Yup.string().nullable().default(''),
   phone_number: Yup.string().nullable().default(''),
   email: Yup.string().nullable().default(''),
@@ -34,15 +63,32 @@ const generalInformationScheme = Yup.object().shape({
   url_tiktok: Yup.string().nullable().default(''),
 })
 
-const generalInformationInitialValue = {
+type GeneralInformationInitialValue = {
+  outlet_code: string
+  image_url: string
+  brand: any
+  sub_brand: any
+  area: any
+  region: any
+  city: any
+  name: string
+  address: string
+  phone_number: string
+  email: string
+  url_website: string
+  url_instagram: string
+  url_tiktok: string
+}
+
+const generalInformationInitialValue: GeneralInformationInitialValue = {
   outlet_code: '',
-  name: '',
-  sub_brand_id: '',
-  brand_id: '',
-  area: '',
-  region_id: '',
-  city_id: '',
   image_url: '',
+  name: '',
+  brand: null,
+  sub_brand: null,
+  area: null,
+  region: null,
+  city: null,
   address: '',
   phone_number: '',
   email: '',
@@ -64,18 +110,23 @@ const GeneralInformationFormPage = () => {
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [selectedBrandName, setSelectedBrandName] = useState<any>([])
-  const [selectedSubBrandName, setSelectedSubBrandName] = useState<any>([])
-  const [selectedArea, setSelectedArea] = useState<any>([])
-  const [selectedRegionName, setSelectedRegionName] = useState<any>([])
-  const [selectedCityName, setSelectedCityName] = useState<any>([])
   const [cityRequest, setCityRequest] = useState({
     set_provinsi_id: false,
     provinsi_id: '',
     set_city_id: false,
     city_id: '',
   })
-  const {updateGeneralFormValid, updateGeneralFormValue} = useProductForm()
+  const {
+    updateGeneralInformationFormValid,
+    updateGeneralInformationFormValue,
+    generalInformationFormValue,
+    generalInformationFormValid,
+    organizationFormValue,
+    organizationFormValid,
+    configurationFormValue,
+    configurationFormValid,
+  } = useOutletForm()
+  const {data, refetch} = useDetailResponse()
 
   const loadProvince = async (inputValue: any) => {
     try {
@@ -98,7 +149,6 @@ const GeneralInformationFormPage = () => {
   }
 
   const loadCity = async (inputValue: any) => {
-    console.log(selectedRegionName.value)
     try {
       const requestBody = initialFilterCity
       requestBody!.filter! = cityRequest
@@ -123,7 +173,7 @@ const GeneralInformationFormPage = () => {
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Group'
+      requestBody!.filter!.category = 'Brand'
       const data = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -145,7 +195,7 @@ const GeneralInformationFormPage = () => {
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
+      requestBody!.filter!.category = 'Sub Brand'
       const data = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -161,17 +211,6 @@ const GeneralInformationFormPage = () => {
     }
   }
 
-  const {data: response} = useQuery(
-    `${QUERIES.OUTLET_LIST}-outlet-${id}`,
-    () => {
-      return getOutletById(id)
-    },
-    {
-      cacheTime: 0,
-      enabled: enabledQuery,
-    }
-  )
-
   const {
     handleChange,
     handleBlur,
@@ -184,17 +223,91 @@ const GeneralInformationFormPage = () => {
     isValid,
   } = useFormik({
     validationSchema: generalInformationScheme,
-    initialValues: generalInformationInitialValue,
-    onSubmit: (values) => {
+    initialValues: generalInformationFormValue || generalInformationInitialValue,
+    validateOnMount: false,
+    validateOnBlur: true,
+    onSubmit: async (values) => {
       if (!id) {
-        createOutlet(values)
+        const body = {
+          outlet_code: values.outlet_code,
+          name: values.name,
+          sub_brand_id: values?.sub_brand?.value,
+          brand_id: values?.brand?.value,
+          area: values?.area?.value,
+          region_id: values?.region?.value,
+          city_id: values?.city?.value,
+          image_url: values.image_url,
+          address: values.address,
+          phone_number: values.phone_number,
+          email: values.email,
+          url_website: values.url_website,
+          url_instagram: values.url_instagram,
+          url_tiktok: values.url_tiktok,
+        }
+
+        createOutlet(body)
           .then((data) => {
-            navigate('/master-data/outlet/list')
+            // navigate('/master-data/outlet/list')
+            if (data.response?.data) {
+              if (organizationFormValid) {
+                const bodyOrganization = {
+                  bank_account: organizationFormValue?.bank_account.toString(),
+                  organization_name: organizationFormValue?.organization_name?.label,
+                  bank_name: organizationFormValue?.bank_name.value,
+                }
+
+                if (organizationFormValue.organization_name.value) {
+                  const req = {
+                    outlet_guid: data.response.data?.guid,
+                    outlet_organization_guid: organizationFormValue.organization_name.value,
+                  }
+                  createJoinOutletAndOrganization(req)
+                    .then((data) => {
+                      console.log(data?.response?.data?.guid)
+                      navigate('/master-data/outlet/list')
+                    })
+                    .catch((err) => console.error(err))
+                } else {
+                  createOutletOrganization(bodyOrganization)
+                    .then((data) => {
+                      console.log(data?.response?.data?.guid)
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        createJoinOutletAndOrganization(req)
+                          .then((data) => {
+                            console.log(data?.response?.data?.guid)
+                            navigate('/master-data/outlet/list')
+                          })
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                }
+              }
+            }
           })
           .catch((err) => console.error(err))
         return
       }
-      updateOutlet(id, values)
+
+      const body = {
+        outlet_code: values.outlet_code,
+        name: values.name,
+        area: values?.area?.value,
+        region_id: values?.region?.value,
+        city_id: values?.city?.value,
+        image_url: values.image_url,
+        address: values.address,
+        phone_number: values.phone_number,
+        email: values.email,
+        url_website: values.url_website,
+        url_instagram: values.url_instagram,
+        url_tiktok: values.url_tiktok,
+      }
+      updateOutlet(id, body)
         .then((data) => {
           navigate('/master-data/outlet/list')
         })
@@ -203,49 +316,44 @@ const GeneralInformationFormPage = () => {
   })
 
   const onChangeSelected = (name: string) => (value) => {
-    if (name === 'brand_id') {
-      setSelectedBrandName(value)
-      setFieldValue('brand_id', value.value || '')
-    } else if (name === 'sub_brand_id') {
-      setSelectedSubBrandName(value)
-      setFieldValue('sub_brand_id', value.value || '')
+    console.log(value)
+    if (name === 'brand') {
+      setFieldValue('brand', value || '')
+    } else if (name === 'sub_brand') {
+      setFieldValue('sub_brand', value || '')
     } else if (name === 'area') {
-      setSelectedArea(value)
-      setValues({
-        ...values,
-        area: value.label || '',
-      })
-    } else if (name === 'region_id') {
-      setSelectedRegionName(value)
+      setFieldValue('area', value || '')
+    } else if (name === 'region') {
       setCityRequest({
         ...cityRequest,
         set_provinsi_id: value.value !== 'undefined',
         provinsi_id: value.value,
       })
-      setSelectedCityName('')
-      setFieldValue('region_id', value.value || '')
-    } else if (name === 'city_id') {
-      setSelectedCityName(value)
-      setFieldValue('city_id', value.value || '')
+      setFieldValue('city', '')
+      setFieldValue('region', value || '')
+    } else if (name === 'city') {
+      setFieldValue('city', value || '')
     }
   }
 
   useEffect(() => {
-    updateGeneralFormValid(isValid)
-    updateGeneralFormValue(values)
+    updateGeneralInformationFormValid(isValid)
+    updateGeneralInformationFormValue(values)
+
+    console.log(organizationFormValue)
+    console.log(configurationFormValue)
   }, [values, isValid])
 
   useEffect(() => {
-    if (response) {
-      const data = response?.response?.data
+    if (id && data) {
       setValues({
         outlet_code: data?.outlet_code || '',
         name: data?.name || '',
-        brand_id: data?.group_id || '',
-        sub_brand_id: data?.brand_id || '',
-        area: data?.region?.area || '',
-        region_id: data?.region?.region_id || '',
-        city_id: data?.region?.city_id || '',
+        brand: {value: data?.brand_id, label: data?.brand_name},
+        sub_brand: {value: data?.sub_brand_id, label: data?.sub_brand_name},
+        area: {value: data?.region?.area, label: data?.region?.area},
+        region: {value: data?.region?.region_id, label: data?.region?.region_name},
+        city: {value: data?.region?.city_id, label: data?.region?.city_name},
         image_url: data?.image_url || '',
         address: data?.region?.address || '',
         phone_number: data?.phone_number || '',
@@ -254,58 +362,14 @@ const GeneralInformationFormPage = () => {
         url_instagram: data?.url_instagram || '',
         url_tiktok: data?.url_tiktok || '',
       })
-      if (data?.group_id) {
-        setSelectedBrandName((prevs) => [
-          ...prevs,
-          {
-            label: data?.group_name,
-            value: data?.group_id,
-          },
-        ])
-      }
-      if (data?.brand_id) {
-        setSelectedSubBrandName((prevs) => [
-          ...prevs,
-          {
-            label: data?.brand_name,
-            value: data?.brand_id,
-          },
-        ])
-      }
-      if (data?.region?.area) {
-        setSelectedArea((prevs) => [
-          ...prevs,
-          {
-            label: data?.region?.area,
-            value: data?.region?.area,
-          },
-        ])
-      }
-      if (data?.region?.region_id) {
-        setSelectedRegionName((prevs) => [
-          ...prevs,
-          {
-            label: data?.region?.region_name,
-            value: data?.region?.region_id,
-          },
-        ])
-        setCityRequest({
-          ...cityRequest,
-          set_provinsi_id: data?.region?.region_id !== '',
-          provinsi_id: data?.region?.region_id,
-        })
-      }
-      if (data?.region?.city_id) {
-        setSelectedCityName((prevs) => [
-          ...prevs,
-          {
-            label: data?.region?.city_name,
-            value: data?.region?.city_id,
-          },
-        ])
-      }
     }
-  }, [response])
+  }, [id, data])
+
+  useEffect(() => {
+    if (id) {
+      refetch()
+    }
+  }, [id])
 
   useEffect(() => {
     if (location?.pathname?.includes('/detail')) {
@@ -315,75 +379,72 @@ const GeneralInformationFormPage = () => {
 
   return (
     <>
-      <ModalProvider>
-        <form className='form' onSubmit={handleSubmit}>
-          <div className='card-body border-top p-9'>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
-                <span className=''>Profile Picture</span>
-              </label>
-              <div className='col-lg-8'>
-                <div
-                  className='image-input image-input-outline'
-                  data-kt-image-input='true'
-                  style={{
-                    backgroundImage:
-                      'url("/metronic8/demo1/assets/media/svg/files/blank-image.svg")',
-                  }}
-                >
-                  {/*begin::Preview existing avatar*/}
-                  <img
-                    src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
-                    alt={'No Photo'}
-                    className='image-input-wrapper w-125px h-125px'
-                  />
-                  {/*end::Preview existing avatar*/}
-                  {/*begin::Label*/}
-                  {!isReadOnly ? (
-                    <label
-                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                      data-kt-image-input-action='change'
-                      data-bs-toggle='tooltip'
-                      aria-label='Change avatar'
-                      data-bs-original-title='Change avatar'
-                      data-kt-initialized={1}
-                    >
-                      <i className='ki-duotone ki-pencil fs-7'>
-                        <span className='path1' />
-                        <span className='path2' />
-                      </i>
-                      {/*begin::Inputs*/}
-                      <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
-                      <input type='hidden' name='avatar_remove' />
-                      {/*end::Inputs*/}
-                    </label>
-                  ) : (
-                    <></>
-                  )}
-                  {/*end::Label*/}
-                  {/*begin::Cancel*/}
-                  <span
-                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                    data-kt-image-input-action='cancel'
-                    data-bs-toggle='tooltip'
-                    aria-label='Cancel avatar'
-                    data-bs-original-title='Cancel avatar'
-                    data-kt-initialized={1}
+      <KTCard className='py-4 mt-9'>
+        <div
+          className='card-header border-0 cursor-pointer'
+          role='button'
+          data-bs-toggle='collapse'
+          data-bs-target='#kt_detail_information'
+          aria-expanded='true'
+          aria-controls='kt_detail_information'
+        >
+          <div className='card-title m-0'>
+            <h3 className='fw-bolder m-0'>General Information</h3>
+          </div>
+        </div>
+        <div id='kt_detail_information' className='collapse show'>
+          <form className='form' onSubmit={handleSubmit}>
+            <div className='card-body border-top p-9'>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                  <span className=''>Profile Picture</span>
+                </label>
+                <div className='col-lg-8'>
+                  <div
+                    className='image-input image-input-outline'
+                    data-kt-image-input='true'
+                    style={{
+                      backgroundImage:
+                        'url("/metronic8/demo1/assets/media/svg/files/blank-image.svg")',
+                    }}
                   >
-                    <i className='ki-duotone ki-cross fs-2'>
-                      <span className='path1' />
-                      <span className='path2' />
-                    </i>{' '}
-                  </span>
-                  {/*end::Cancel*/}
-                  {/*begin::Remove*/}
-                  {!isReadOnly ? (
+                    {/*begin::Preview existing avatar*/}
+                    <img
+                      src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
+                      alt={'No Photo'}
+                      className='image-input-wrapper w-125px h-125px'
+                    />
+                    {/*end::Preview existing avatar*/}
+                    {/*begin::Label*/}
+                    {!isReadOnly ? (
+                      <label
+                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                        data-kt-image-input-action='change'
+                        data-bs-toggle='tooltip'
+                        aria-label='Change avatar'
+                        data-bs-original-title='Change avatar'
+                        data-kt-initialized={1}
+                      >
+                        <i className='ki-duotone ki-pencil fs-7'>
+                          <span className='path1' />
+                          <span className='path2' />
+                        </i>
+                        {/*begin::Inputs*/}
+                        <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+                        <input type='hidden' name='avatar_remove' />
+                        {/*end::Inputs*/}
+                      </label>
+                    ) : (
+                      <></>
+                    )}
+                    {/*end::Label*/}
+                    {/*begin::Cancel*/}
                     <span
                       className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                      data-kt-image-input-action='remove'
+                      data-kt-image-input-action='cancel'
                       data-bs-toggle='tooltip'
-                      aria-label='Remove avatar'
-                      data-bs-original-title='Remove avatar'
+                      aria-label='Cancel avatar'
+                      data-bs-original-title='Cancel avatar'
                       data-kt-initialized={1}
                     >
                       <i className='ki-duotone ki-cross fs-2'>
@@ -391,229 +452,228 @@ const GeneralInformationFormPage = () => {
                         <span className='path2' />
                       </i>{' '}
                     </span>
-                  ) : (
-                    <></>
+                    {/*end::Cancel*/}
+                    {/*begin::Remove*/}
+                    {!isReadOnly ? (
+                      <span
+                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                        data-kt-image-input-action='remove'
+                        data-bs-toggle='tooltip'
+                        aria-label='Remove avatar'
+                        data-bs-original-title='Remove avatar'
+                        data-kt-initialized={1}
+                      >
+                        <i className='ki-duotone ki-cross fs-2'>
+                          <span className='path1' />
+                          <span className='path2' />
+                        </i>{' '}
+                      </span>
+                    ) : (
+                      <></>
+                    )}
+                    {/*end::Remove*/}
+                  </div>
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                  Brand/Sub Brand
+                </label>
+                <div className='col-lg-8'>
+                  <div className='row'>
+                    <div className='col-lg-6 fv-row'>
+                      <DropdownAsyncSelect
+                        loadOptions={loadBrand}
+                        value={values.brand}
+                        onChange={onChangeSelected('brand')}
+                        placeholder='Select Brand'
+                        onBlur={handleBlur('brand')}
+                        isDisabled={isReadOnly}
+                      />
+                      {touched.brand && errors?.brand && (
+                        <span className='text-danger mt-2'>{errors?.brand?.toString()}</span>
+                      )}
+                    </div>
+                    <div className='col-lg-6 fv-row'>
+                      <DropdownAsyncSelect
+                        loadOptions={loadSubBrand}
+                        value={values.sub_brand}
+                        onChange={onChangeSelected('sub_brand')}
+                        placeholder='Select Sub Brand'
+                        onBlur={handleBlur('sub_brand')}
+                        isDisabled={isReadOnly}
+                      />
+                      {touched.sub_brand && errors?.sub_brand && (
+                        <span className='text-danger mt-2'>{errors?.sub_brand?.toString()}</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Area</label>
+                <div className='col-lg-8 fv-row'>
+                  <DropdownSelect
+                    options={optionsArea}
+                    isCreatable
+                    value={values.area}
+                    onChange={onChangeSelected('area')}
+                    placeholder='Select Area'
+                    onBlur={handleBlur('area')}
+                    isDisabled={isReadOnly}
+                  />
+                  {touched.area && errors?.area && (
+                    <span className='text-danger mt-2'>{errors?.area?.toString()}</span>
                   )}
-                  {/*end::Remove*/}
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Region</label>
+                <div className='col-lg-8 fv-row'>
+                  <DropdownAsyncSelect
+                    loadOptions={loadProvince}
+                    value={values.region}
+                    onChange={onChangeSelected('region')}
+                    placeholder='Select Region'
+                    onBlur={handleBlur('region')}
+                    isDisabled={isReadOnly}
+                  />
+                  {touched.region && errors?.region && (
+                    <span className='text-danger mt-2'>{errors?.region?.toString()}</span>
+                  )}
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>City</label>
+                <div className='col-lg-8 fv-row'>
+                  <DropdownAsyncSelect
+                    key={JSON.stringify(values.region)}
+                    loadOptions={loadCity}
+                    value={values.city}
+                    onChange={onChangeSelected('city')}
+                    placeholder='Select City'
+                    onBlur={handleBlur('city')}
+                    isDisabled={isReadOnly}
+                  />
+                  {touched.city && errors?.city && (
+                    <span className='text-danger mt-2'>{errors?.city?.toString()}</span>
+                  )}
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                  <span>Outlet Name</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    placeholder='Outlet Name'
+                    isValid={!Boolean(errors?.name)}
+                    errorMessage={touched?.name ? errors?.name?.toString() : ''}
+                    value={values.name}
+                    onChange={handleChange('name')}
+                    onBlur={handleBlur('name')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>Address</label>
+                <div className='col-lg-8 fv-row'>
+                  <InputTextAreaGroup
+                    placeholder='Address'
+                    value={values.address}
+                    onChange={handleChange('address')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>Phone Number</label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    placeholder='Phone Number'
+                    value={values.phone_number}
+                    onChange={handleChange('phone_number')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span>Email</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    placeholder='Email'
+                    value={values.email}
+                    onChange={handleChange('email')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span>Url Website</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    placeholder='Url Website'
+                    value={values.url_website}
+                    onChange={handleChange('url_website')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span>Url Instagram</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    placeholder='Url Instagram'
+                    value={values.url_instagram}
+                    onChange={handleChange('url_instagram')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span>Url Tiktok</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    placeholder='Url Tiktok'
+                    value={values.url_tiktok}
+                    onChange={handleChange('url_tiktok')}
+                    readOnly={isReadOnly}
+                  />
                 </div>
               </div>
             </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
-                Brand/Sub Brand
-              </label>
-              <div className='col-lg-8'>
-                <div className='row'>
-                  <div className='col-lg-6 fv-row'>
-                    <DropdownAsyncSelect
-                      loadOptions={loadBrand}
-                      value={selectedBrandName}
-                      onChange={onChangeSelected('brand_id')}
-                      placeholder='Select Brand'
-                      onBlur={handleBlur('brand_id')}
-                      isDisabled={isReadOnly}
-                    />
-                    {touched.brand_id && errors?.brand_id && (
-                      <span className='text-danger mt-2'>{errors?.brand_id?.toString()}</span>
-                    )}
-                  </div>
-                  <div className='col-lg-6 fv-row'>
-                    <DropdownAsyncSelect
-                      loadOptions={loadSubBrand}
-                      value={selectedSubBrandName}
-                      onChange={onChangeSelected('sub_brand_id')}
-                      placeholder='Select Sub Brand'
-                      onBlur={handleBlur('sub_brand_id')}
-                      isDisabled={isReadOnly}
-                    />
-                    {touched.sub_brand_id && errors?.sub_brand_id && (
-                      <span className='text-danger mt-2'>{errors?.sub_brand_id?.toString()}</span>
-                    )}
-                  </div>
-                </div>
+            {isReadOnly ? (
+              <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                <Link to='/master-data/outlet/list'>
+                  <a href='#' className='btn btn-light'>
+                    {isReadOnly ? 'Back' : 'Cancel'}
+                  </a>
+                </Link>
               </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Area</label>
-              <div className='col-lg-8 fv-row'>
-                <DropdownSelect
-                  options={optionsArea}
-                  isCreatable
-                  value={selectedArea}
-                  onChange={onChangeSelected('area')}
-                  placeholder='Select Area'
-                  onBlur={handleBlur('area')}
-                  isDisabled={isReadOnly}
-                />
-                {touched.area && errors?.area && (
-                  <span className='text-danger mt-2'>{errors?.area?.toString()}</span>
-                )}
+            ) : (
+              <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                <Link to='/master-data/outlet/list'>
+                  <a href='#' className='btn btn-light me-5'>
+                    {isReadOnly ? 'Back' : 'Cancel'}
+                  </a>
+                </Link>
+                <button type='submit' className='btn btn-primary' disabled={!isValid}>
+                  Save
+                </button>
               </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>Region</label>
-              <div className='col-lg-8 fv-row'>
-                <DropdownAsyncSelect
-                  loadOptions={loadProvince}
-                  value={selectedRegionName}
-                  onChange={onChangeSelected('region_id')}
-                  placeholder='Select Region'
-                  onBlur={handleBlur('region_id')}
-                  isDisabled={isReadOnly}
-                />
-                {touched.region_id && errors?.region_id && (
-                  <span className='text-danger mt-2'>{errors?.region_id?.toString()}</span>
-                )}
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>City</label>
-              <div className='col-lg-8 fv-row'>
-                <DropdownAsyncSelect
-                  key={JSON.stringify(selectedRegionName)}
-                  loadOptions={loadCity}
-                  value={selectedCityName}
-                  onChange={onChangeSelected('city_id')}
-                  placeholder='Select City'
-                  onBlur={handleBlur('city_id')}
-                  isDisabled={isReadOnly}
-                />
-                {touched.city_id && errors?.city_id && (
-                  <span className='text-danger mt-2'>{errors?.city_id?.toString()}</span>
-                )}
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
-                <span>Outlet Name</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Outlet Name'
-                  isValid={!Boolean(errors?.name)}
-                  errorMessage={errors?.name}
-                  value={values.name}
-                  onChange={handleChange('name')}
-                  onBlur={handleBlur('name')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>Address</label>
-              <div className='col-lg-8 fv-row'>
-                <InputTextAreaGroup
-                  placeholder='Address'
-                  isValid={!Boolean(errors?.address)}
-                  errorMessage={errors?.address}
-                  value={values.address}
-                  onChange={handleChange('address')}
-                  onBlur={handleBlur('address')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>Phone Number</label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Phone Number'
-                  isValid={!Boolean(errors?.phone_number)}
-                  errorMessage={errors?.phone_number}
-                  value={values.phone_number}
-                  onChange={handleChange('phone_number')}
-                  onBlur={handleBlur('phone_number')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span>Email</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Email'
-                  isValid={!Boolean(errors?.email)}
-                  errorMessage={errors?.email}
-                  value={values.email}
-                  onChange={handleChange('email')}
-                  onBlur={handleBlur('email')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span>Url Website</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Url Website'
-                  isValid={!Boolean(errors?.url_website)}
-                  errorMessage={errors?.url_website}
-                  value={values.url_website}
-                  onChange={handleChange('url_website')}
-                  onBlur={handleBlur('url_website')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span>Url Instagram</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Url Instagram'
-                  isValid={!Boolean(errors?.url_instagram)}
-                  errorMessage={errors?.url_instagram}
-                  value={values.url_instagram}
-                  onChange={handleChange('url_instagram')}
-                  onBlur={handleBlur('url_instagram')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span>Url Tiktok</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  placeholder='Url Tiktok'
-                  isValid={!Boolean(errors?.url_tiktok)}
-                  errorMessage={errors?.url_tiktok}
-                  value={values.url_tiktok}
-                  onChange={handleChange('url_tiktok')}
-                  onBlur={handleBlur('url_tiktok')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-          </div>
-          {isReadOnly ? (
-            <div className='card-footer d-flex justify-content-end py-6 px-9'>
-              <Link to='/master-data/outlet/list'>
-                <a href='#' className='btn btn-light'>
-                  {isReadOnly ? 'Back' : 'Cancel'}
-                </a>
-              </Link>
-            </div>
-          ) : (
-            <div className='card-footer d-flex justify-content-end py-6 px-9'>
-              <Link to='/master-data/outlet/list'>
-                <a href='#' className='btn btn-light me-5'>
-                  {isReadOnly ? 'Back' : 'Cancel'}
-                </a>
-              </Link>
-              <button type='submit' className='btn btn-primary'>
-                Save
-              </button>
-            </div>
-          )}
-        </form>
-      </ModalProvider>
+            )}
+          </form>
+        </div>
+      </KTCard>
     </>
   )
 }

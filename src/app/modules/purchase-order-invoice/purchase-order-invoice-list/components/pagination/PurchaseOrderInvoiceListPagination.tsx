@@ -1,114 +1,36 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
+import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
 import clsx from 'clsx'
-
-// const mappedLabel = (label: string): string => {
-//   if (label === '&laquo; Previous') {
-//     return 'Previous'
-//   }
-
-//   if (label === 'Next &raquo;') {
-//     return 'Next'
-//   }
-
-//   return label
-// }
+import {useState} from 'react'
+import {IOutletDummyState} from '../../core/_models'
 
 const PurchaseOrderInvoiceListPagination = () => {
+  /**
+   * Dummy Pagination State
+   */
+  const [page, setPage] = useState<number | undefined | null>(1)
   // const pagination = useQueryResponsePagination()
   // const isLoading = useQueryResponseLoading()
   // const {updateState} = useQueryRequest()
   const updatePage = (page: number | undefined | null) => {
+    setPage(page)
     // if (!page || isLoading || pagination.page === page) {
     //   return
     // }
     // updateState({page, items_per_page: pagination.items_per_page || 10})
   }
 
-  const PAGINATION_PAGES_COUNT = 5
-  // const sliceLinks = (pagination?: PaginationState) => {
-  //   if (!pagination?.links?.length) {
-  //     return []
-  //   }
-
-  //   let scopedLinks = [...pagination.links]
-
-  //   let pageLinks: Array<{
-  //     label: string
-  //     active: boolean
-  //     url: string | null
-  //     page: number | null
-  //   }> = []
-  //   let previousLink: {label: string; active: boolean; url: string | null; page: number | null} =
-  //     scopedLinks.shift()!
-  //   let nextLink: {label: string; active: boolean; url: string | null; page: number | null} =
-  //     scopedLinks.pop()!
-
-  //   const halfOfPagesCount = Math.floor(PAGINATION_PAGES_COUNT / 2)
-
-  //   pageLinks.push(previousLink)
-
-  //   if (
-  //     pagination.page <= Math.round(PAGINATION_PAGES_COUNT / 2) ||
-  //     scopedLinks.length <= PAGINATION_PAGES_COUNT
-  //   ) {
-  //     pageLinks = [...pageLinks, ...scopedLinks.slice(0, PAGINATION_PAGES_COUNT)]
-  //   }
-
-  //   if (
-  //     pagination.page > scopedLinks.length - halfOfPagesCount &&
-  //     scopedLinks.length > PAGINATION_PAGES_COUNT
-  //   ) {
-  //     pageLinks = [
-  //       ...pageLinks,
-  //       ...scopedLinks.slice(scopedLinks.length - PAGINATION_PAGES_COUNT, scopedLinks.length),
-  //     ]
-  //   }
-
-  //   if (
-  //     !(
-  //       pagination.page <= Math.round(PAGINATION_PAGES_COUNT / 2) ||
-  //       scopedLinks.length <= PAGINATION_PAGES_COUNT
-  //     ) &&
-  //     !(pagination.page > scopedLinks.length - halfOfPagesCount)
-  //   ) {
-  //     pageLinks = [
-  //       ...pageLinks,
-  //       ...scopedLinks.slice(
-  //         pagination.page - 1 - halfOfPagesCount,
-  //         pagination.page + halfOfPagesCount
-  //       ),
-  //     ]
-  //   }
-
-  //   pageLinks.push(nextLink)
-
-  //   return pageLinks
-  // }
-
-  // const paginationLinks = useMemo(() => sliceLinks(pagination), [pagination])
-
   return (
     <div className='row'>
       <div className='col-sm-12 col-md-5 d-flex align-items-center justify-content-center justify-content-md-start'></div>
       <div className='col-sm-12 col-md-7 d-flex align-items-center justify-content-center justify-content-md-end'>
         <div id='kt_table_users_paginate'>
-          <ul className='pagination'>
-            <li className={clsx('page-item')}>
-              <a onClick={() => {}} style={{cursor: 'pointer'}} className='page-link'>
-                First
-              </a>
-            </li>
-            <li key={''} className={clsx('page-item')}>
-              <a className={clsx('page-link')} onClick={() => {}} style={{cursor: 'pointer'}}>
-                1
-              </a>
-            </li>
-            <li className={clsx('page-item')}>
-              <a onClick={() => {}} style={{cursor: 'pointer'}} className='page-link'>
-                Last
-              </a>
-            </li>
-          </ul>
+          <CustomPagination
+            totalCount={IOutletDummyState.length}
+            pageSize={10}
+            currentPage={1}
+            onPageChange={updatePage}
+          />
         </div>
       </div>
     </div>
@@ -172,5 +94,4 @@ const PurchaseOrderInvoiceListPagination = () => {
   )
 }
 
-export { PurchaseOrderInvoiceListPagination }
-
+export {PurchaseOrderInvoiceListPagination}

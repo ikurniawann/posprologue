@@ -1,7 +1,10 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {
+  useQueryResponsePagination,
+  useQueryResponseLoading,
+} from '../../../core/QueryResponseProvider'
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponsePagination, useQueryResponseLoading } from '../../../core/QueryResponseProvider'
 
 const PartnersListPagination = () => {
   const pagination = useQueryResponsePagination()

@@ -5,11 +5,11 @@ import {
   createResponseContext,
   initialQueryResponse,
   initialQueryState,
-  PaginationState,
   QUERIES,
   stringifyRequestQuery,
   WithChildren,
-} from '../../../../../_metronic/helpers'
+  WITPaginationState,
+} from '@/_metronic/helpers'
 import {getUsers} from './_requests'
 import {User} from './_models'
 import {useQueryRequest} from './QueryRequestProvider'
@@ -57,9 +57,10 @@ const useQueryResponseData = () => {
 }
 
 const useQueryResponsePagination = () => {
-  const defaultPaginationState: PaginationState = {
-    links: [],
-    ...initialQueryState,
+  const defaultPaginationState: WITPaginationState = {
+    page: 1,
+    pageSize: 10,
+    totalCount: 1,
   }
 
   const {response} = useQueryResponse()
@@ -67,7 +68,11 @@ const useQueryResponsePagination = () => {
     return defaultPaginationState
   }
 
-  return response.payload.pagination
+  return {
+    page: response.payload.pagination.page,
+    pageSize: response.payload.pagination.items_per_page,
+    totalCount: 1,
+  } as WITPaginationState
 }
 
 const useQueryResponseLoading = (): boolean => {

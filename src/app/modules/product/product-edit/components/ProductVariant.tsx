@@ -2,11 +2,18 @@ import {useCallback, useEffect, useMemo, useState} from 'react'
 import {KTIcon} from '@/_metronic/helpers'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {createProduct, getProductVariantType, updateProduct} from '../../core/_requests'
+import {
+  createProduct,
+  createProductVariant,
+  deleteProductVariant,
+  getProductVariantType,
+  updateProduct,
+  updateProductVariant,
+} from '../../core/_requests'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {Variant} from '../../core/_models'
 import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {uniqBy, update} from 'lodash'
+import {uniqBy} from 'lodash'
 import {useProductForm} from '../core/ProductFormProvider'
 import {Link, useNavigate, useParams} from 'react-router-dom'
 import {useSwal} from '@/app/core/SwalProvider'
@@ -26,6 +33,7 @@ export type FormVariantProps = {
 
 const ProductVariant = () => {
   const [variantTypes, setVariantTypes] = useState<Array<OptionType>>([])
+  const [updateCreateLoading, setUpdateCreateLoading] = useState<boolean>(false)
 
   const {id} = useParams()
   const navigate = useNavigate()
@@ -46,23 +54,33 @@ const ProductVariant = () => {
 
   const populateVariantTypes = (variants: Variant[]) => {
     const types: Array<OptionType> = []
+    const populatedVariants: any[] = []
     if (variants?.length) {
       variants?.forEach((variant) => {
-        const oneVariant = variantTypes?.find((x) => x.value === variant.type)
-        if (oneVariant && !types.includes(oneVariant)) {
-          types.push(oneVariant)
-        }
+        variant?.combination?.forEach((combination) => {
+          const oneVariant = variantTypes?.find((x) => x.value === combination.type)
+          if (oneVariant && !types.includes(oneVariant)) {
+            types.push(oneVariant)
+          }
+
+          populatedVariants.push({
+            ...combination,
+            sku: variant.sku,
+            barcode: variant.barcode,
+          })
+        })
       })
     }
 
     if (types.length) {
       const tmpFormVariant: FormVariantProps[] = []
       types.forEach((x) => {
-        const rawProductVariants = variants
+        const rawProductVariants = populatedVariants
           ?.filter((v) => v.type === x.value)
           .map(
             (x) =>
               ({
+                product_variant_id: x.product_variant_id || '',
                 label: x.variant,
                 value: x.variant,
                 sku_code: x.sku,
@@ -181,29 +199,84 @@ const ProductVariant = () => {
     const combinationResult = []
     generateVariantCombinations(copyFormVariant, 0, [], combinationResult)
 
-    const generateSkuWithResult: any = []
+    let generateSkuWithResult: any = []
     /**
      * If there is a new variant, the new combination will not have
      * a SKU, so we need to check using __isNew__
      */
     combinationResult?.forEach((arrResult: any[]) => {
       let isNew = false
-      arrResult?.forEach((v) => {
+      let processedResult = arrResult.slice(0)
+      processedResult?.forEach((v) => {
         if (v.__isNew__) {
           isNew = true
         }
       })
 
       const obj = {
-        result: arrResult,
+        result: processedResult,
         sku: '',
         barcode: '',
       }
-      if (!isNew && !resetSkuAndBarcode) {
-        obj.sku = arrResult[0].sku_code
-        obj.barcode = arrResult[0].barcode
-      }
+
+      data?.variant?.forEach((x, i) => {
+        let childMatchCount = 0,
+          isMatch = false
+        obj.result?.forEach((w) => {
+          x?.combination?.forEach((y) => {
+            if (y.variant === w.value) {
+              childMatchCount++
+            } else {
+              childMatchCount--
+            }
+          })
+        })
+
+        if (childMatchCount === 0) {
+          isMatch = true
+        }
+
+        if (isMatch) {
+          x?.combination?.forEach((_, idx) => {
+            processedResult[idx].sku_code = x.sku
+            processedResult[idx].barcode = x.barcode
+          })
+        }
+      })
+
+      obj.sku = processedResult?.[0]?.sku_code || ''
+      obj.barcode = processedResult?.[0]?.barcode || ''
+
+      // if (!isNew && !resetSkuAndBarcode) {
+      // if (!isNew) {
+
+      //   obj.sku = processedResult[0].sku_code
+      //   obj.barcode = processedResult[0].barcode
+      // }
       generateSkuWithResult.push(obj)
+    })
+
+    generateSkuWithResult = generateSkuWithResult?.map((x, i) => {
+      let isNew = false,
+        newResult = x?.result?.slice(0)
+      newResult?.forEach((v) => {
+        if (v.__isNew__) {
+          isNew = true
+        }
+      })
+
+      if (isNew) {
+        newResult = newResult?.map((v) => {
+          const obj = {...v}
+          if (obj.product_variant_id) {
+            delete obj.product_variant_id
+          }
+
+          return obj
+        })
+      }
+
+      return {...x, result: newResult}
     })
     updateGeneratedVariants(generateSkuWithResult)
 
@@ -262,7 +335,8 @@ const ProductVariant = () => {
     updateGeneratedVariants(tmpGeneratedVariants)
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    setUpdateCreateLoading(true)
     const body = {
       brand_partnership_id: '',
       category_id: generalFormValue?.category?.value,
@@ -277,6 +351,158 @@ const ProductVariant = () => {
     }
 
     if (id) {
+      // processing variant
+      const tmpToUpdate: any[] = []
+      const toCreate: any[] = []
+      generatedVariants.forEach((combination) => {
+        let isNew = true
+        combination.result?.forEach((x) => {
+          if (x.product_variant_id) {
+            isNew = false
+          }
+        })
+
+        /**
+         * Different with new combination, for the update, we need to push the combination
+         * itself, that will compared with the previous variant combination
+         */
+        if (!isNew) {
+          tmpToUpdate.push(combination)
+        }
+
+        /**
+         * New Combination
+         * ==============================
+         * that doesn't exist from API. if some product variant is has product_variant_id
+         * it will be undefined, because it combined with variant that hasn't
+         * product_variant_id
+         */
+        if (isNew) {
+          combination.result?.forEach((x) => {
+            toCreate.push({
+              value: x.value,
+              type: x.type,
+              sku: combination.sku,
+              barcode: combination.barcode,
+            })
+          })
+        }
+      })
+
+      /**
+       * compare with previous variant combination
+       * to compare previous variant combination and match the product_variant_id
+       * if the combination already exist, check is the name is same, if it is, just
+       * change the product_variant_id with previous data and update the SKU and Barcode
+       */
+      data?.variant?.forEach((x, i) => {
+        let isMatch = false,
+          tmpUpdateIndex = -1
+        tmpToUpdate?.forEach((v, idx) => {
+          let childMatchCount = 0
+          v?.result?.forEach((w) => {
+            x?.combination?.forEach((y) => {
+              if (y.variant === w.value) {
+                childMatchCount++
+              } else {
+                childMatchCount--
+              }
+            })
+          })
+          if (childMatchCount === 0) {
+            isMatch = true
+            tmpUpdateIndex = idx
+          }
+        })
+        if (isMatch) {
+          x?.combination?.forEach((v, idx) => {
+            tmpToUpdate[tmpUpdateIndex].result[idx].product_variant_id = v.product_variant_id
+          })
+        }
+      })
+
+      /**
+       * after compared successfully, populated processed variant same shape
+       * with toCreate list
+       */
+      const toUpdate: any[] = []
+      tmpToUpdate?.forEach((x) => {
+        x.result?.forEach((v) => {
+          toUpdate.push({
+            product_variant_id: v.product_variant_id,
+            value: v.value,
+            type: v.type,
+            sku: x.sku,
+            barcode: x.barcode,
+          })
+        })
+      })
+
+      // check previous variant that doesnt exist
+      const toDelete: any[] = []
+      data?.variant?.forEach((x) => {
+        x?.combination?.forEach((v) => {
+          let isExist = false
+          toUpdate.forEach((upd) => {
+            if (upd.product_variant_id === v.product_variant_id) {
+              isExist = true
+            }
+          })
+
+          if (!isExist) {
+            toDelete.push(v)
+          }
+        })
+      })
+
+      if (toCreate?.length) {
+        await Promise.all(
+          toCreate.map(async (x) => {
+            const body = {
+              product_id: id,
+              sku: x.sku,
+              barcode: x.sku,
+              type: x.type,
+              variant: x.value,
+              weight: 0,
+              length: 0,
+              width: 0,
+              height: 0,
+            }
+
+            await createProductVariant(body)
+          })
+        )
+      }
+
+      if (toUpdate?.length) {
+        await Promise.all(
+          toUpdate.map(async (x) => {
+            const body = {
+              product_id: id,
+              sku: x.sku,
+              barcode: x.sku,
+              type: x.type,
+              variant: x.value,
+              weight: 0,
+              length: 0,
+              width: 0,
+              height: 0,
+            }
+
+            await updateProductVariant(x.product_variant_id, body)
+          })
+        )
+      }
+
+      if (toDelete?.length) {
+        await Promise.all(
+          toDelete.map(async (x) => {
+            await deleteProductVariant(x.product_variant_id)
+          })
+        )
+      }
+
       updateProduct(id, body)
         .then((data) => {
           if (data?.response?.code === RESP.SUCCESS) {
@@ -285,6 +511,9 @@ const ProductVariant = () => {
         })
         .catch((err) => {
           console.error(err)
+        })
+        .finally(() => {
+          setUpdateCreateLoading(false)
         })
       return
     }
@@ -318,6 +547,9 @@ const ProductVariant = () => {
       })
       .catch((err) => {
         console.error(err)
+      })
+      .finally(() => {
+        setUpdateCreateLoading(false)
       })
   }
 

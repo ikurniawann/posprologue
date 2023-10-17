@@ -21,7 +21,7 @@ const QueryRequestProvider: FC<WithChildren> = ({children}) => {
   const updateState = (updates: Partial<BaseRequest<FilterOutlet>>) => {
     const updatedState = {...state, ...updates} as BaseRequest<FilterOutlet>
 
-    console.log(updatedState)
+    // console.log(updatedState)
   
     setState(updatedState)
   }

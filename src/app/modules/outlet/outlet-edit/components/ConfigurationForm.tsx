@@ -1,22 +1,24 @@
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useProductForm} from '@/app/modules/product/product-edit/core/ProductFormProvider'
 import {useFormik} from 'formik'
 import {ChangeEvent, useEffect, useMemo, useState} from 'react'
-import {useQuery} from 'react-query'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import {KTIcon, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
+import {KTCard, KTIcon, isNotEmpty} from '../../../../../_metronic/helpers'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {
+  EmailConfiguration,
   initialCreateOutletConfiguration,
   initialUpdateOutletConfiguration,
 } from '../../core/_models'
 import {
+  createJoinOutletAndOrganization,
+  createOutlet,
   createOutletConfiguration,
-  getOutletById,
+  createOutletOrganization,
   updateOutletConfiguration,
 } from '../../core/_requests'
+import {useOutletForm} from '../core/OutletFormProvider'
 
 const optionsMailType = [
   {value: 'Daily Sales', label: 'Daily Sales'},
@@ -30,13 +32,28 @@ const configurationScheme = Yup.object().shape({
   tax_amount: Yup.string().nullable().default('0'),
   service_amount: Yup.string().nullable().default('0'),
   tax_order_number: Yup.number().nullable().default(1),
+  buffer_time: Yup.number().nullable().default(15),
+  expired_time: Yup.number().nullable().default(15),
 })
 
-const configurationInitialValue = {
+type ConfigurationInitialValue = {
+  tax_amount: string
+  service_amount: string
+  tax_order_number: number
+  buffer_time: number
+  expired_time: number
+  guid_configuration: string
+  email: EmailConfiguration[]
+}
+
+const configurationInitialValue: ConfigurationInitialValue = {
   tax_amount: '0',
   service_amount: '0',
   tax_order_number: 1,
+  buffer_time: 15,
+  expired_time: 15,
   guid_configuration: '',
+  email: [],
 }
 
 type BaseOption = {
@@ -63,19 +80,18 @@ const ConfigurationFormPage = () => {
   const {id} = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [formDynamic, setFormDynamic] = useState<FormDynamicProps[]>([])
-  const {updateGeneralFormValid, updateGeneralFormValue} = useProductForm()
-
-  const {data: response} = useQuery(
-    `${QUERIES.OUTLET_LIST}-outlet-${id}`,
-    () => {
-      return getOutletById(id)
-    },
-    {
-      cacheTime: 0,
-      enabled: enabledQuery,
-    }
-  )
+  const [formDynamic, setFormDynamic] = useState<FormDynamicProps[]>(initialFormDynamic)
+  const {
+    updateConfigurationFormValue,
+    updateConfigurationFormValid,
+    generalInformationFormValue,
+    generalInformationFormValid,
+    organizationFormValue,
+    organizationFormValid,
+    configurationFormValue,
+    configurationFormValid,
+  } = useOutletForm()
+  const {data, refetch} = useDetailResponse()
 
   const addAnotherVariant = () => {
     setFormDynamic((prevValue) => [
@@ -91,6 +107,10 @@ const ConfigurationFormPage = () => {
   const deleteForm = (index: number) => {
     const copyFormVariant = [...formDynamic]
     setFormDynamic(copyFormVariant.filter((_, ix) => ix !== index))
+    setFieldValue(
+      'email',
+      copyFormVariant.filter((_, ix) => ix !== index)
+    )
   }
 
   const onChangePushmailType = (index: number) => (newValue) => {
@@ -98,6 +118,7 @@ const ConfigurationFormPage = () => {
     const copyVariant = [...formDynamic]
     copyVariant[index].pushmailType = newValue
     setFormDynamic(copyVariant)
+    setFieldValue('email', copyVariant)
   }
 
   const onChangeDynamicForm =
@@ -109,10 +130,12 @@ const ConfigurationFormPage = () => {
         const copyVariant = [...formDynamic]
         copyVariant[index].email = value
         setFormDynamic(copyVariant)
+        setFieldValue('email', copyVariant)
       } else if (name === 'customField') {
         const copyVariant = [...formDynamic]
         copyVariant[index].customField = value
         setFormDynamic(copyVariant)
+        setFieldValue('email', copyVariant)
       }
     }
 
@@ -141,20 +164,138 @@ const ConfigurationFormPage = () => {
     isValid,
   } = useFormik({
     validationSchema: configurationScheme,
-    initialValues: configurationInitialValue,
+    initialValues: configurationFormValue || configurationInitialValue,
+    validateOnMount: true,
+    validateOnBlur: true,
     validateOnChange: true,
     validate(values) {
       values.tax_amount = parseFloat(values.tax_amount).toFixed(2)
       values.service_amount = parseFloat(values.service_amount).toFixed(2)
     },
     onSubmit: (values) => {
-      if (!id) {
+      if (!id && generalInformationFormValid) {
+        const GeneralInformationBody = {
+          outlet_code: generalInformationFormValue.outlet_code,
+          name: generalInformationFormValue.name,
+          sub_brand_id: generalInformationFormValue?.sub_brand?.value,
+          brand_id: generalInformationFormValue?.brand?.value,
+          area: generalInformationFormValue?.area?.value,
+          region_id: generalInformationFormValue?.region?.value,
+          city_id: generalInformationFormValue?.city?.value,
+          image_url: generalInformationFormValue.image_url,
+          address: generalInformationFormValue.address,
+          phone_number: generalInformationFormValue.phone_number,
+          email: generalInformationFormValue.email,
+          url_website: generalInformationFormValue.url_website,
+          url_instagram: generalInformationFormValue.url_instagram,
+          url_tiktok: generalInformationFormValue.url_tiktok,
+        }
+
+        createOutlet(GeneralInformationBody)
+          .then((data) => {
+            // navigate('/master-data/outlet/list')
+            if (data.response?.data) {
+              if (organizationFormValid) {
+                const bodyOrganization = {
+                  bank_account: organizationFormValue?.bank_account.toString(),
+                  organization_name: organizationFormValue?.organization_name?.label,
+                  bank_name: organizationFormValue?.bank_name.value,
+                }
+
+                if (organizationFormValue.organization_name.value) {
+                  const req = {
+                    outlet_guid: data.response.data?.guid,
+                    outlet_organization_guid: organizationFormValue.organization_name.value,
+                  }
+                  createJoinOutletAndOrganization(req)
+                    .then((data) => {
+                      console.log(data?.response?.data?.guid)
+                      navigate('/master-data/outlet/list')
+                    })
+                    .catch((err) => console.error(err))
+                } else {
+                  createOutletOrganization(bodyOrganization)
+                    .then((data) => {
+                      console.log(data?.response?.data?.guid)
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        createJoinOutletAndOrganization(req)
+                          .then((data) => {
+                            console.log(data?.response?.data?.guid)
+                            navigate('/master-data/outlet/list')
+                          })
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                }
+              }
+
+              const createRequestBody = initialCreateOutletConfiguration
+
+              createRequestBody.outlet_guid = data.response?.data?.guid
+              createRequestBody.tax_order_number = values.tax_order_number
+              createRequestBody.service_amount = values.service_amount
+              createRequestBody.tax_amount = values.tax_amount
+              createRequestBody.buffer_time = values.buffer_time
+              createRequestBody.expired_time = values.expired_time
+
+              formDynamic.forEach((element) => {
+                const req = {
+                  type: element.pushmailType?.label || '',
+                  email: element.email || '',
+                  custom_field: element.customField || null,
+                }
+                if (req.type) createRequestBody?.email?.push(req)
+              })
+
+              console.log(createRequestBody)
+
+              createOutletConfiguration(createRequestBody)
+                .then((data) => {
+                  navigate('/master-data/outlet/list')
+                })
+                .catch((err) => console.error(err))
+            }
+          })
+          .catch((err) => console.error(err))
+
+        return
+      }
+
+      const updateRequestBody = initialUpdateOutletConfiguration
+
+      updateRequestBody.tax_order_number = values.tax_order_number
+      updateRequestBody.service_amount = values.service_amount
+      updateRequestBody.tax_amount = values.tax_amount
+      updateRequestBody.buffer_time = values.buffer_time
+      updateRequestBody.expired_time = values.expired_time
+
+      formDynamic.forEach((element) => {
+        if (element.pushmailType) {
+          const req = {
+            type: element.pushmailType?.label || '',
+            email: element.email || '',
+            custom_field: element.customField || null,
+          }
+          updateRequestBody?.email?.push(req)
+        }
+      })
+
+      console.log(updateRequestBody.email)
+
+      if (data?.outlet_configuration) {
         const createRequestBody = initialCreateOutletConfiguration
 
         createRequestBody.outlet_guid = id
         createRequestBody.tax_order_number = values.tax_order_number
         createRequestBody.service_amount = values.service_amount
         createRequestBody.tax_amount = values.tax_amount
+        createRequestBody.buffer_time = values.buffer_time
+        createRequestBody.expired_time = values.expired_time
 
         formDynamic.forEach((element) => {
           const req = {
@@ -172,55 +313,34 @@ const ConfigurationFormPage = () => {
             navigate('/master-data/outlet/list')
           })
           .catch((err) => console.error(err))
-        return
-      }
-
-      const updateRequestBody = initialUpdateOutletConfiguration
-
-      updateRequestBody.tax_order_number = values.tax_order_number
-      updateRequestBody.service_amount = values.service_amount
-      updateRequestBody.tax_amount = values.tax_amount
-
-      console.log(updateRequestBody.email)
-      console.log(formDynamic)
-      formDynamic.forEach((element) => {
-        if (element.pushmailType) {
-          const req = {
-            type: element.pushmailType?.label || '',
-            email: element.email || '',
-            custom_field: element.customField || null,
-          }
-          updateRequestBody?.email?.push(req)
+      } else {
+        if (values.guid_configuration) {
+          updateOutletConfiguration(values.guid_configuration, updateRequestBody)
+            .then((data) => {
+              navigate('/master-data/outlet/list')
+            })
+            .catch((err) => console.error(err))
         }
-      })
-
-      console.log(updateRequestBody.email)
-
-      if (values.guid_configuration) {
-        updateOutletConfiguration(values.guid_configuration, updateRequestBody)
-          .then((data) => {
-            navigate('/master-data/outlet/list')
-          })
-          .catch((err) => console.error(err))
       }
     },
   })
 
   useEffect(() => {
-    if (response) {
-      const data = response?.response?.data
+    if (id && data) {
       setValues({
         tax_amount: data?.outlet_configuration?.tax_amount?.toString() || '0',
         service_amount: data?.outlet_configuration?.service_amount?.toString() || '0',
         tax_order_number: data?.outlet_configuration?.tax_order_number || 1,
+        buffer_time: data?.outlet_configuration?.buffer_time || 15,
+        expired_time: data?.outlet_configuration?.expired_time || 15,
         guid_configuration: data?.outlet_configuration?.guid || '',
       })
+      setFormDynamic([])
       if (data?.outlet_configuration?.email) {
         data?.outlet_configuration?.email.forEach((element) => {
-
           const type = {
             label: element.type || '',
-            value: element.type || ''
+            value: element.type || '',
           }
 
           setFormDynamic((prevValue) => [
@@ -231,10 +351,17 @@ const ConfigurationFormPage = () => {
               customField: element.custom_field || '',
             },
           ])
+          setFieldValue('email', data?.outlet_configuration?.email)
         })
       }
     }
-  }, [response])
+  }, [id, data])
+
+  useEffect(() => {
+    if (id) {
+      refetch()
+    }
+  }, [id])
 
   useEffect(() => {
     if (location?.pathname?.includes('/detail')) {
@@ -243,162 +370,210 @@ const ConfigurationFormPage = () => {
   }, [location])
 
   useEffect(() => {
-    updateGeneralFormValid(isValid)
-    updateGeneralFormValue(values)
+    updateConfigurationFormValid(isValid)
+    updateConfigurationFormValue(values)
   }, [values, isValid])
 
   return (
     <>
-      <ModalProvider>
-        <form className='form' onSubmit={handleSubmit}>
-          <div className='card-body border-top p-9'>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span className=''>Tax (%)</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  type='number'
-                  placeholder='Tax (%)'
-                  isValid={!Boolean(errors?.tax_amount)}
-                  errorMessage={errors?.tax_amount}
-                  value={values.tax_amount}
-                  onChange={handleChange('tax_amount')}
-                  onBlur={handleBlur('tax_amount')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span className=''>Services (%)</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  type='number'
-                  placeholder='Services (%)'
-                  isValid={!Boolean(errors?.service_amount)}
-                  errorMessage={errors?.service_amount}
-                  value={values.service_amount}
-                  onChange={handleChange('service_amount')}
-                  onBlur={handleBlur('service_amount')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                <span className=''>Tax Order Number</span>
-              </label>
-              <div className='col-lg-8 fv-row'>
-                <InputGroup
-                  type='number'
-                  placeholder='Tax Order Number'
-                  isValid={!Boolean(errors?.tax_order_number)}
-                  errorMessage={errors?.tax_order_number}
-                  value={values.tax_order_number}
-                  onChange={handleChange('tax_order_number')}
-                  onBlur={handleBlur('tax_order_number')}
-                  readOnly={isReadOnly}
-                />
-              </div>
-            </div>
-            {formDynamic.map((form, ix) => (
-              <div key={ix} data-repeater-item=''>
-                <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
-                  <div className='col-lg-8 fv-row'>
-                    <DropdownSelect
-                      key={`variant-type-${JSON.stringify(form)}`}
-                      options={getOptions()}
-                      placeholder='Select a Pushmail Type'
-                      value={form?.pushmailType}
-                      onChange={onChangePushmailType(ix)}
-                      isClearable
-                      isDisabled={isReadOnly}
-                    />
-                  </div>
+      <KTCard className='py-4 mt-9'>
+        <div
+          className='card-header border-0 cursor-pointer'
+          role='button'
+          data-bs-toggle='collapse'
+          data-bs-target='#kt_detail_information'
+          aria-expanded='true'
+          aria-controls='kt_detail_information'
+        >
+          <div className='card-title m-0'>
+            <h3 className='fw-bolder m-0'>Configuration</h3>
+          </div>
+        </div>
+        <div id='kt_detail_information' className='collapse show'>
+          <form className='form' onSubmit={handleSubmit}>
+            <div className='card-body border-top p-9'>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span className=''>Tax (%)</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    type='number'
+                    placeholder='Tax (%)'
+                    // isValid={!Boolean(errors?.tax_amount)}
+                    // errorMessage={errors?.tax_amount}
+                    value={values.tax_amount}
+                    onChange={handleChange('tax_amount')}
+                    // onBlur={handleBlur('tax_amount')}
+                    readOnly={isReadOnly}
+                  />
                 </div>
-                <div className='row mb-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                    <span>Email</span>
-                  </label>
-                  <div className='col-lg-8 fv-row'>
-                    <InputGroup
-                      name='email'
-                      placeholder='Email'
-                      value={form.email}
-                      onChange={onChangeDynamicForm(ix)}
-                      readOnly={isReadOnly}
-                    />
-                  </div>
-                </div>
-                <div className='row mb-2'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                    <span>Custom Field</span>
-                  </label>
-                  <div className='col-lg-8 fv-row'>
-                    <InputGroup
-                      name='customField'
-                      placeholder='Custom Field'
-                      value={form.customField}
-                      onChange={onChangeDynamicForm(ix)}
-                      readOnly={isReadOnly}
-                    />
-                  </div>
-                </div>
-                {!isReadOnly && (
-                  <div className='d-flex justify-content-end mb-6'>
-                    <button
-                      type='button'
-                      data-repeater-delete=''
-                      disabled={!canDeleteVariant}
-                      onClick={() => deleteForm(ix)}
-                      className='btn btn-sm btn-light-danger'
-                    >
-                      <KTIcon iconName='cross' className='fs-1' />
-                      Delete
-                    </button>
-                  </div>
-                )}
               </div>
-            ))}
-            {!isReadOnly && (
-              <div className='form-group mt-5'>
-                <button
-                  type='button'
-                  data-repeater-create=''
-                  className='btn btn-sm btn-light-primary'
-                  onClick={addAnotherVariant}
-                  disabled={!canAddAnotherVariant}
-                >
-                  <i className='ki-duotone ki-plus fs-2'></i>Add More
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span className=''>Services (%)</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    type='number'
+                    placeholder='Services (%)'
+                    // isValid={!Boolean(errors?.service_amount)}
+                    // errorMessage={errors?.service_amount}
+                    value={values.service_amount}
+                    onChange={handleChange('service_amount')}
+                    // onBlur={handleBlur('service_amount')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span className=''>Tax Order Number</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    type='number'
+                    placeholder='Tax Order Number'
+                    // isValid={!Boolean(errors?.tax_order_number)}
+                    // errorMessage={errors?.tax_order_number}
+                    value={values.tax_order_number}
+                    onChange={handleChange('tax_order_number')}
+                    // onBlur={handleBlur('tax_order_number')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span className=''>Buffer Time</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    type='number'
+                    placeholder='Buffer Time'
+                    // isValid={!Boolean(errors?.tax_order_number)}
+                    // errorMessage={errors?.tax_order_number}
+                    value={values.buffer_time}
+                    onChange={handleChange('buffer_time')}
+                    // onBlur={handleBlur('tax_order_number')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              <div className='row mb-6'>
+                <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                  <span className=''>Expired Time</span>
+                </label>
+                <div className='col-lg-8 fv-row'>
+                  <InputGroup
+                    type='number'
+                    placeholder='Expired Time'
+                    // isValid={!Boolean(errors?.tax_order_number)}
+                    // errorMessage={errors?.tax_order_number}
+                    value={values.expired_time}
+                    onChange={handleChange('expired_time')}
+                    // onBlur={handleBlur('tax_order_number')}
+                    readOnly={isReadOnly}
+                  />
+                </div>
+              </div>
+              {formDynamic.map((form, ix) => (
+                <div key={ix} data-repeater-item=''>
+                  <div className='row mb-6'>
+                    <label className='col-lg-4 col-form-label fw-bold fs-6'>Pushmail Type</label>
+                    <div className='col-lg-8 fv-row'>
+                      <DropdownSelect
+                        key={`variant-type-${JSON.stringify(form)}`}
+                        options={getOptions()}
+                        placeholder='Select a Pushmail Type'
+                        value={form?.pushmailType}
+                        onChange={onChangePushmailType(ix)}
+                        isClearable
+                        isDisabled={isReadOnly}
+                      />
+                    </div>
+                  </div>
+                  <div className='row mb-6'>
+                    <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                      <span>Email</span>
+                    </label>
+                    <div className='col-lg-8 fv-row'>
+                      <InputGroup
+                        name='email'
+                        placeholder='Email'
+                        value={form.email}
+                        onChange={onChangeDynamicForm(ix)}
+                        readOnly={isReadOnly}
+                      />
+                    </div>
+                  </div>
+                  <div className='row mb-2'>
+                    <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                      <span>Custom Field</span>
+                    </label>
+                    <div className='col-lg-8 fv-row'>
+                      <InputGroup
+                        name='customField'
+                        placeholder='Custom Field'
+                        value={form.customField}
+                        onChange={onChangeDynamicForm(ix)}
+                        readOnly={isReadOnly}
+                      />
+                    </div>
+                  </div>
+                  {!isReadOnly && (
+                    <div className='d-flex justify-content-end mb-6'>
+                      <button
+                        type='button'
+                        data-repeater-delete=''
+                        disabled={!canDeleteVariant}
+                        onClick={() => deleteForm(ix)}
+                        className='btn btn-sm btn-light-danger'
+                      >
+                        <KTIcon iconName='cross' className='fs-1' />
+                        Delete
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+              {!isReadOnly && (
+                <div className='form-group mt-5'>
+                  <button
+                    type='button'
+                    data-repeater-create=''
+                    className='btn btn-sm btn-light-primary'
+                    onClick={addAnotherVariant}
+                    disabled={!canAddAnotherVariant}
+                  >
+                    <i className='ki-duotone ki-plus fs-2'></i>Add More
+                  </button>
+                </div>
+              )}
+            </div>
+            {isReadOnly ? (
+              <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                <Link to='/master-data/outlet/list'>
+                  <a href='#' className='btn btn-light'>
+                    {isReadOnly ? 'Back' : 'Cancel'}
+                  </a>
+                </Link>
+              </div>
+            ) : (
+              <div className='card-footer d-flex justify-content-end py-6 px-9'>
+                <Link to='/master-data/outlet/list'>
+                  <a href='#' className='btn btn-light me-5'>
+                    {isReadOnly ? 'Back' : 'Cancel'}
+                  </a>
+                </Link>
+                <button type='submit' className='btn btn-primary' disabled={!isValid}>
+                  Save
                 </button>
               </div>
             )}
-          </div>
-          {isReadOnly ? (
-            <div className='card-footer d-flex justify-content-end py-6 px-9'>
-              <Link to='/master-data/outlet/list'>
-                <a href='#' className='btn btn-light'>
-                  {isReadOnly ? 'Back' : 'Cancel'}
-                </a>
-              </Link>
-            </div>
-          ) : (
-            <div className='card-footer d-flex justify-content-end py-6 px-9'>
-              <Link to='/master-data/outlet/list'>
-                <a href='#' className='btn btn-light me-5'>
-                  {isReadOnly ? 'Back' : 'Cancel'}
-                </a>
-              </Link>
-              <button type='submit' className='btn btn-primary'>
-                Save
-              </button>
-            </div>
-          )}
-        </form>
-      </ModalProvider>
+          </form>
+        </div>
+      </KTCard>
     </>
   )
 }
