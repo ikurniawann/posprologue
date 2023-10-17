@@ -1,11 +1,11 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useFormik } from 'formik'
-import { ChangeEvent, useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useFormik} from 'formik'
+import {ChangeEvent, useEffect, useMemo, useState} from 'react'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { KTCard, KTIcon, isNotEmpty } from '../../../../../_metronic/helpers'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
+import {KTCard, KTIcon, isNotEmpty} from '../../../../../_metronic/helpers'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {
   EmailConfiguration,
   initialCreateOutletConfiguration,
@@ -18,7 +18,7 @@ import {
   createOutletOrganization,
   updateOutletConfiguration,
 } from '../../core/_requests'
-import { useOutletForm } from '../core/OutletFormProvider'
+import {useOutletForm} from '../core/OutletFormProvider'
 
 const optionsMailType = [
   {value: 'Daily Sales', label: 'Daily Sales'},
@@ -287,12 +287,40 @@ const ConfigurationFormPage = () => {
 
       console.log(updateRequestBody.email)
 
-      if (values.guid_configuration) {
-        updateOutletConfiguration(values.guid_configuration, updateRequestBody)
+      if (data?.outlet_configuration) {
+        const createRequestBody = initialCreateOutletConfiguration
+
+        createRequestBody.outlet_guid = id
+        createRequestBody.tax_order_number = values.tax_order_number
+        createRequestBody.service_amount = values.service_amount
+        createRequestBody.tax_amount = values.tax_amount
+        createRequestBody.buffer_time = values.buffer_time
+        createRequestBody.expired_time = values.expired_time
+
+        formDynamic.forEach((element) => {
+          const req = {
+            type: element.pushmailType?.label || '',
+            email: element.email || '',
+            custom_field: element.customField || null,
+          }
+          if (req.type) createRequestBody?.email?.push(req)
+        })
+
+        console.log(createRequestBody)
+
+        createOutletConfiguration(createRequestBody)
           .then((data) => {
             navigate('/master-data/outlet/list')
           })
           .catch((err) => console.error(err))
+      } else {
+        if (values.guid_configuration) {
+          updateOutletConfiguration(values.guid_configuration, updateRequestBody)
+            .then((data) => {
+              navigate('/master-data/outlet/list')
+            })
+            .catch((err) => console.error(err))
+        }
       }
     },
   })
@@ -550,5 +578,4 @@ const ConfigurationFormPage = () => {
   )
 }
 
-export { ConfigurationFormPage }
-
+export {ConfigurationFormPage}
