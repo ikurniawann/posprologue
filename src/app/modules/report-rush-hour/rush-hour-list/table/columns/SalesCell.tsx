@@ -11,7 +11,7 @@ const SalesCell: FC<Props> = ({ total }) => {
       className='justify-center'
       data-kt-pos-element='item-total'
     >
-      <div className='text-gray-600 fw-bold'>
+      <div className='text-dark mb-1 fs-6'>
         <IntlProvider locale='id'>
           <FormattedNumber
             value={

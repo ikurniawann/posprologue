@@ -12,6 +12,7 @@ import { createForecastTargetSales, getForecastTargetSalesById, updateForecastTa
 import { useQuery } from 'react-query'
 import { QUERIES, isNotEmpty } from '@/_metronic/helpers'
 import { validateSchema } from 'webpack'
+import { FormattedNumber, IntlProvider } from 'react-intl'
 
 
 const forecastScheme = Yup.object().shape({
@@ -24,7 +25,7 @@ const initialForecast = {
   outlet_guid: '',
   outlet_name: '',
   sales_target: 0,
-  temp_sales_target: 0,
+  temp_sales_target: '0',
   product_quantity_target: 0,
   temp_product_quantity_target: 0,
   details: [
@@ -142,7 +143,7 @@ const ForecastTargetSalesForm: FC = () => {
   const handleGenerate = () => {
     setValues({
       ...values,
-      sales_target: values.temp_sales_target,
+      sales_target: parseInt(values.temp_sales_target.replaceAll('.','')),
       product_quantity_target: values.temp_product_quantity_target,
     });
     setGenerate(true)
@@ -180,6 +181,13 @@ const ForecastTargetSalesForm: FC = () => {
     },
   })
 
+  const formatNumberWithCommas = (value) => {
+    if (!value) return '';
+    return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  };
+
+  const formattedSalesTarget = formatNumberWithCommas(values.temp_sales_target);
+
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
@@ -189,7 +197,7 @@ const ForecastTargetSalesForm: FC = () => {
         month: data?.month || 10,
         year: data?.year || 2023,
         sales_target: data?.sales_target || 0,
-        temp_sales_target: data?.sales_target || 0,
+        temp_sales_target: `${data?.sales_target}` || '0',
         product_quantity_target: data?.product_quantity_target || 0,
         temp_product_quantity_target: data?.product_quantity_target || 0,
         details: data?.details || [],
@@ -258,16 +266,16 @@ const ForecastTargetSalesForm: FC = () => {
                   </div>
                   <div className='col-3'>
                     <InputGroup
-                      type='number'
+                      type='text'
                       label='Sales Target'
                       isValid={!Boolean(errors?.temp_sales_target)}
                       errorMessage={errors?.temp_sales_target}
                       placeholder='-'
-                      value={values.temp_sales_target}
+                      value={formattedSalesTarget}
                       onBlur={handleBlur('temp_sales_target')}
                       readOnly={isReadOnly}
-                      onChange={handleChange('temp_sales_target')}
-                    // onChange={(value) => handleInputChange(value, 'temp_sales_target')}
+                      // onChange={handleChange('temp_sales_target')}
+                      onChange={(e: any) => setValues({ ...values, temp_sales_target: e.target.value.replace(/[^0-9]/g, '') })}
                     />
                   </div>
                   <div className='col-2'>
