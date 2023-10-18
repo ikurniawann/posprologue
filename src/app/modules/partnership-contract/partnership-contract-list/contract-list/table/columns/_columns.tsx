@@ -12,52 +12,28 @@ const contractColumns: ReadonlyArray<Column<OutletContract>> = [
   },
   {
     Header: (props) => (
-      <ContractCustomHeader tableProps={props} title='Brand' className='min-w-125px' />
-    ),
-    id: 'brand_name',
-    Cell: (props) => <label>{props.data[props.row.index].outlet_data.brand_name}</label>,
-  },
-  {
-    Header: (props) => (
-      <ContractCustomHeader tableProps={props} title='Sub Brand' className='min-w-125px' />
-    ),
-    id: 'sub_brand_name',
-    Cell: (props) => <label>{props.data[props.row.index].outlet_data.sub_brand_name}</label>,
-  },
-  // {
-  //   Header: (props) => (
-  //     <ContractCustomHeader tableProps={props} title='Area' className='min-w-125px' />
-  //   ),
-  //   id: 'area',
-  //   Cell: (props) => <label>{props.data[props.row.index].outlet_data.area}</label>,
-  // },
-  // {
-  //   Header: (props) => (
-  //     <ContractCustomHeader tableProps={props} title='Region' className='min-w-125px' />
-  //   ),
-  //   id: 'region_name',
-  //   Cell: (props) => <label>{props.data[props.row.index].outlet_data.region}</label>,
-  // },
-  // {
-  //   Header: (props) => (
-  //     <ContractCustomHeader tableProps={props} title='City' className='min-w-125px' />
-  //   ),
-  //   id: 'city_name',
-  //   Cell: (props) => <label>{props.data[props.row.index].outlet_data.city_name}</label>,
-  // },
-  {
-    Header: (props) => (
-      <ContractCustomHeader tableProps={props} title='Outlet Name' className='min-w-125px' />
+      <ContractCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />
     ),
     id: 'name',
     Cell: (props) => <label>{props.data[props.row.index].outlet_data.name}</label>,
   },
   {
     Header: (props) => (
+      <ContractCustomHeader tableProps={props} title='Start Date' className='min-w-125px' />
+    ),
+    accessor: 'start_date',
+  },
+  {
+    Header: (props) => (
+      <ContractCustomHeader tableProps={props} title='End Date' className='min-w-125px' />
+    ),
+    accessor: 'end_date',
+  },
+  {
+    Header: (props) => (
       <ContractCustomHeader tableProps={props} title='Length' className='min-w-125px' />
     ),
     accessor: 'length',
-    // Cell: (props) => <label>{props.data[props.row.index].outlet_data.name}</label>,
   },
   {
     Header: (props) => (

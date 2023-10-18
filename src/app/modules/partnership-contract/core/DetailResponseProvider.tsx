@@ -1,12 +1,12 @@
-import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
-import {FC, createContext, useContext} from 'react'
-import {useQuery} from 'react-query'
-import {useParams} from 'react-router-dom'
-import { OutletContract } from './_models'
-import { getOutletById } from '../../outlet/core/_requests'
+import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
+import { createContext, FC, useContext } from 'react'
+import { useQuery } from 'react-query'
+import { useParams } from 'react-router-dom'
+import { OutletContractDetail } from './_models'
+import { getOutletContractById } from './_requests'
 
 type DetailResponseContextProps = {
-  data?: OutletContract
+  data?: OutletContractDetail
   isFetching: boolean
   refetch: () => void
 }
@@ -28,7 +28,7 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.OUTLET_CONTRACT_LIST}-outlet-${id}`,
     () => {
-      return getOutletById(id)
+      return getOutletContractById(id)
     },
     {
       cacheTime: 0,
@@ -48,4 +48,5 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
 
 const useDetailResponse = () => useContext(DetailResponseContext)
 
-export {DetailResponseProvider, useDetailResponse}
+export { DetailResponseProvider, useDetailResponse }
+

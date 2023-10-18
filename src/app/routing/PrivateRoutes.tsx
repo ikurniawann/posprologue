@@ -96,14 +96,6 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
-        {/* <Route
-          path='master-data/partnership-contract/*'
-          element={
-            <SuspensedView>
-              <PartnershipContractPage />
-            </SuspensedView>
-          }
-        /> */}
         <Route
           path='finance-of-accounting/*'
           element={

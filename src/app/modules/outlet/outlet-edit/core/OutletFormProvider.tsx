@@ -16,15 +16,6 @@ type OutletFormContextProps = {
   updateConfigurationFormValue: (formValue: any) => void
 }
 
-const initialFormVariant: Array<any> = [
-  {
-    variantType: undefined,
-    variants: [],
-    sku: '',
-    barcode: '',
-  },
-]
-
 const productFormContextInitial: OutletFormContextProps = {
   generalInformationFormValid: false,
   generalInformationFormValue: null,
