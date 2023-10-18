@@ -21,8 +21,8 @@ const loginSchema = Yup.object().shape({
 })
 
 const initialValues = {
-  email: 'admin@demo.com',
-  password: 'demo',
+  email: 'superadmin@wit.id',
+  password: 'wit.id',
 }
 
 /*
@@ -33,7 +33,7 @@ const initialValues = {
 
 export function Login() {
   const [loading, setLoading] = useState(false)
-  const {saveAuth, setCurrentUser} = useAuth()
+  const {token, saveAuth, setCurrentUser} = useAuth()
 
   const formik = useFormik({
     initialValues,
@@ -42,9 +42,9 @@ export function Login() {
       setLoading(true)
       try {
         const {data: auth} = await login(values.email, values.password)
-        saveAuth(auth)
-        const {data: user} = await getUserByToken(auth.api_token)
-        setCurrentUser(user)
+        saveAuth(auth.response?.data)
+        const {data: user} = await getUserByToken(token || '')
+        setCurrentUser(user?.response?.data)
       } catch (error) {
         console.error(error)
         saveAuth(undefined)
@@ -127,7 +127,7 @@ export function Login() {
       ) : (
         <div className='mb-10 bg-light-info p-8 rounded'>
           <div className='text-info'>
-            Use account <strong>admin@demo.com</strong> and password <strong>demo</strong> to
+            Use account <strong>superadmin@wit.id</strong> and password <strong>wit.id</strong> to
             continue.
           </div>
         </div>

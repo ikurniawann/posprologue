@@ -1,17 +1,32 @@
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {axios as customAxios} from '@/_metronic/helpers/network/Axios'
 import axios from 'axios'
-import {AuthModel, UserModel} from './_models'
+import {
+  AuthModel,
+  GenerateTokenModel,
+  GenerateTokenRequest,
+  ProfileModel,
+  UserModel,
+} from './_models'
 
 const API_URL = process.env.REACT_APP_API_URL
 
 export const GET_USER_BY_ACCESSTOKEN_URL = `${API_URL}/verify_token`
-export const LOGIN_URL = `${API_URL}/login`
 export const REGISTER_URL = `${API_URL}/register`
 export const REQUEST_PASSWORD_URL = `${API_URL}/forgot_password`
+export const AUTH_URL = '/authorization'
+export const GENERATE_TOKEN = `${AUTH_URL}/token/auth`
+export const LOGIN_URL = `${AUTH_URL}/authentication/login`
+export const PROFILE_URL = `${AUTH_URL}/authentication/profile`
+
+export function generateToken(body: GenerateTokenRequest) {
+  return customAxios.post<BaseResponse<GenerateTokenModel>>(GENERATE_TOKEN, body)
+}
 
 // Server should return AuthModel
-export function login(email: string, password: string) {
-  return axios.post<AuthModel>(LOGIN_URL, {
-    email,
+export function login(username: string, password: string) {
+  return customAxios.post<BaseResponse<AuthModel>>(LOGIN_URL, {
+    username,
     password,
   })
 }
@@ -41,7 +56,9 @@ export function requestPassword(email: string) {
 }
 
 export function getUserByToken(token: string) {
-  return axios.post<UserModel>(GET_USER_BY_ACCESSTOKEN_URL, {
-    api_token: token,
+  return customAxios.get<BaseResponse<ProfileModel>>(PROFILE_URL, {
+    headers: {
+      token,
+    },
   })
 }

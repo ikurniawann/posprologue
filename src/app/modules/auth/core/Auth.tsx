@@ -8,22 +8,24 @@ import {
   Dispatch,
   SetStateAction,
 } from 'react'
-import {LayoutSplashScreen} from '../../../../_metronic/layout/core'
-import {AuthModel, UserModel} from './_models'
+import {LayoutSplashScreen} from '@/_metronic/layout/core'
+import {AuthModel, GenerateTokenRequest, ProfileModel, UserModel} from './_models'
 import * as authHelper from './AuthHelpers'
-import {getUserByToken} from './_requests'
-import {WithChildren} from '../../../../_metronic/helpers'
+import {generateToken, getUserByToken} from './_requests'
+import {WithChildren} from '@/_metronic/helpers'
 
 type AuthContextProps = {
   auth: AuthModel | undefined
+  token: string | null
   saveAuth: (auth: AuthModel | undefined) => void
-  currentUser: UserModel | undefined
-  setCurrentUser: Dispatch<SetStateAction<UserModel | undefined>>
+  currentUser: ProfileModel | undefined
+  setCurrentUser: Dispatch<SetStateAction<ProfileModel | undefined>>
   logout: () => void
 }
 
 const initAuthContextPropsState = {
   auth: authHelper.getAuth(),
+  token: authHelper.getToken(),
   saveAuth: () => {},
   currentUser: undefined,
   setCurrentUser: () => {},
@@ -38,7 +40,8 @@ const useAuth = () => {
 
 const AuthProvider: FC<WithChildren> = ({children}) => {
   const [auth, setAuth] = useState<AuthModel | undefined>(authHelper.getAuth())
-  const [currentUser, setCurrentUser] = useState<UserModel | undefined>()
+  const [token, setToken] = useState<string | null>(authHelper.getToken())
+  const [currentUser, setCurrentUser] = useState<ProfileModel | undefined>()
   const saveAuth = (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
@@ -53,15 +56,27 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setCurrentUser(undefined)
   }
 
+  useEffect(() => {
+    if (!token) {
+      // generate token
+      getToken()
+    }
+  }, [token])
+
+  const getToken = async () => {
+    const accessToken = await authHelper.fetchToken()
+    setToken(accessToken)
+  }
+
   return (
-    <AuthContext.Provider value={{auth, saveAuth, currentUser, setCurrentUser, logout}}>
+    <AuthContext.Provider value={{auth, token, saveAuth, currentUser, setCurrentUser, logout}}>
       {children}
     </AuthContext.Provider>
   )
 }
 
 const AuthInit: FC<WithChildren> = ({children}) => {
-  const {auth, logout, setCurrentUser} = useAuth()
+  const {token, logout, setCurrentUser} = useAuth()
   const didRequest = useRef(false)
   const [showSplashScreen, setShowSplashScreen] = useState(true)
   // We should request user by authToken (IN OUR EXAMPLE IT'S API_TOKEN) before rendering the application
@@ -71,7 +86,7 @@ const AuthInit: FC<WithChildren> = ({children}) => {
         if (!didRequest.current) {
           const {data} = await getUserByToken(apiToken)
           if (data) {
-            setCurrentUser(data)
+            setCurrentUser(data?.response?.data)
           }
         }
       } catch (error) {
@@ -86,8 +101,8 @@ const AuthInit: FC<WithChildren> = ({children}) => {
       return () => (didRequest.current = true)
     }
 
-    if (auth && auth.api_token) {
-      requestUser(auth.api_token)
+    if (token) {
+      requestUser(token)
     } else {
       logout()
       setShowSplashScreen(false)
