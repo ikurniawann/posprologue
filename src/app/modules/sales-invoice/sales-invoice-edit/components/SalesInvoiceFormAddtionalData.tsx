@@ -63,24 +63,12 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                         <div key={index} className='row'>
                             <div className='col-10'>
                                 <div className='row'>
-                                    <div className='col-2 mb-10'>
-                                        <InputGroup
-                                            type='number'
-                                            label='Total Costs Partner'
-                                            required={false}
-                                            // isValid={!Boolean(errors?.basic_salary)}
-                                            // errorMessage={errors?.basic_salary}
-                                            value={item.totalCostsPartner}
-                                            onChange={(value) => handleInputChange(index, value, 'totalCostsPartner')}
-                                        // onBlur={handleBlur('name')}
-                                        // readOnly={isReadOnly}
-                                        />
-                                    </div>
-                                    <div className='col-2 mb-10'>
+                                    <div className='col-3 mb-10'>
                                         <InputGroup
                                             type='text'
                                             label='Item'
                                             value={item.item}
+                                            required={false}
                                             onChange={(value) => handleInputChange(index, value, 'item')}
                                         />
                                     </div>
@@ -89,6 +77,7 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                                             type='number'
                                             label='Amount'
                                             value={item.amount}
+                                            required={false}
                                             onChange={(value) => handleInputChange(index, value, 'amount')}
                                         />
                                     </div>
@@ -97,6 +86,7 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                                             type='number'
                                             label='Tax'
                                             value={item.tax}
+                                            required={false}
                                             onChange={(value) => handleInputChange(index, value, 'tax')}
                                         />
                                     </div>
@@ -105,19 +95,21 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                                             type='number'
                                             label='VAT'
                                             value={item.vat}
+                                            required={false}
                                             onChange={(value) => handleInputChange(index, value, 'vat')}
                                         />
                                     </div>
-                                    <div className='col-2'>
+                                    <div className='col-3 mb-10'>
                                         <InputTextAreaGroup
                                             label='Description'
                                             value={item.description}
+                                            required={false}
                                             onChange={(value) => handleInputChange(index, value, 'description')}
                                         />
                                     </div>
                                 </div>
                             </div>
-                            <div className='col-2 d-flex justify-content-center align-items-center'>
+                            {index > 0 && <div className='col-2 d-flex justify-content-center align-items-center'>
                                 <button
                                     type='button'
                                     data-repeater-delete=''
@@ -127,11 +119,11 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                                     <KTIcon iconName='cross' className='fs-1' />
                                     Delete
                                 </button>
-                            </div>
+                            </div>}
                         </div>
                     ))}
                     <button
-                        type='submit'
+                        type='button'
                         data-repeater-create=''
                         className='btn btn-sm btn-light-primary'
                         onClick={() => {

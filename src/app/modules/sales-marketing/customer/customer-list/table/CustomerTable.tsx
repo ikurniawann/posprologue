@@ -34,7 +34,7 @@ const CustomerTable = () => {
               ))}
             </tr>
           </thead>
-          <tbody className='text-gray-600 fw-bold' {...getTableBodyProps()}>
+          <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
               rows.map((row: Row<Customer>, i) => {
                 prepareRow(row)

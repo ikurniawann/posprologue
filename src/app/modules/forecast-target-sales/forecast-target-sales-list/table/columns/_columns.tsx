@@ -3,6 +3,8 @@ import { Column } from 'react-table'
 import { ForecastTargetSalesActionsCell } from './ForecastTargetSalesActionsCell'
 import { ForecastTargetSalesCustomHeader } from './ForecastTargetSalesCustomHeader'
 import { ForecastTargetSales } from '../../../core/_models'
+import { SalesTargetCell } from './SalesTargetCell'
+import { TreatmentTargetCell } from './TreatmentTargetCell'
 
 const forecaseTargetSalesColumns: ReadonlyArray<Column<ForecastTargetSales>> = [
   {
@@ -24,11 +26,13 @@ const forecaseTargetSalesColumns: ReadonlyArray<Column<ForecastTargetSales>> = [
   },
   {
     Header: (props) => <ForecastTargetSalesCustomHeader tableProps={props} title='Sales Target' className='min-w-125px' />,
-    accessor: 'sales_target',
+    id: 'sales_target',
+    Cell: ({ ...props }) => <SalesTargetCell forecastTargetSales={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <ForecastTargetSalesCustomHeader tableProps={props} title='Treatment' className='min-w-125px' />,
-    accessor: 'product_quantity_target',
+    id: 'product_quantity_target',
+    Cell: ({ ...props }) => <TreatmentTargetCell forecastTargetSales={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
