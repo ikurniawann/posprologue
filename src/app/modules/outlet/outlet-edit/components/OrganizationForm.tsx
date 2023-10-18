@@ -1,13 +1,13 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {KTCard, isNotEmpty} from '../../../../../_metronic/helpers'
-import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {initialFilterOutletOrganization} from '../../core/_models'
+import { KTCard, isNotEmpty } from '../../../../../_metronic/helpers'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { initialFilterOutletOrganization } from '../../core/_models'
 import {
   createJoinOutletAndOrganization,
   createOutlet,
@@ -16,7 +16,7 @@ import {
   updateJoinOutletAndOrganization,
   updateOutletOrganization,
 } from '../../core/_requests'
-import {useOutletForm} from '../core/OutletFormProvider'
+import { useOutletForm } from '../core/OutletFormProvider'
 
 const optionsBank = [
   {value: 'Bank Mandiri', label: 'Bank Mandiri'},
@@ -235,8 +235,7 @@ const OrganizationFormPage = () => {
             })
             .catch((err) => console.error(err))
 
-
-            updateOutletOrganization(values.guid_outlet_organization, body)
+          updateOutletOrganization(values.guid_outlet_organization, body)
             .then((data) => {
               navigate('/master-data/outlet/list')
               if (data?.response?.data.guid) {
@@ -378,59 +377,52 @@ const OrganizationFormPage = () => {
         <div id='kt_detail_information' className='collapse show'>
           <form className='form' onSubmit={handleSubmit}>
             <div className='card-body border-top p-9'>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>Organization Name</label>
-                <div className='col-lg-8 fv-row'>
-                  <DropdownAsyncSelect
-                    options={organizationList}
-                    value={values.organization_name}
-                    onChange={onChangeSelected('organization_name')}
-                    placeholder='Select/Create Organization Name'
-                    isDisabled={isReadOnly}
-                    isCreatable
-                    onCreateOption={(inputValue) => {
-                      const newValue = {label: inputValue, value: ''}
-                      setFieldValue('organization_name', newValue)
-                      setFieldValue('guid_outlet_organization', '')
-                      organizationList.push(newValue)
-                    }}
-                  />
-                </div>
+              <div className='col-12 mb-10'>
+                <label className='form-label'>Organization Name</label>
+                <DropdownAsyncSelect
+                  options={organizationList}
+                  value={values.organization_name}
+                  onChange={onChangeSelected('organization_name')}
+                  placeholder='Select/Create Organization Name'
+                  isDisabled={isReadOnly}
+                  isCreatable
+                  onCreateOption={(inputValue) => {
+                    const newValue = {label: inputValue, value: ''}
+                    setFieldValue('organization_name', newValue)
+                    setFieldValue('guid_outlet_organization', '')
+                    organizationList.push(newValue)
+                  }}
+                />
               </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>Bank</label>
-                <div className='col-lg-8 fv-row'>
-                  <DropdownSelect
-                    options={optionsBank}
-                    isCreatable
-                    value={values.bank_name}
-                    onChange={onChangeSelected('bank_name')}
-                    onCreateOption={(inputValue) => {
-                      const newValue = {label: inputValue, value: inputValue}
-                      setFieldValue('bank_name', newValue)
-                      optionsBank.push(newValue)
-                    }}
-                    placeholder='Select/Create Bank'
-                    isDisabled={isReadOnly}
-                  />
-                </div>
+              <div className='col-12 mb-10'>
+                <label className='form-label'>Bank</label>
+                <DropdownSelect
+                  options={optionsBank}
+                  isCreatable
+                  value={values.bank_name}
+                  onChange={onChangeSelected('bank_name')}
+                  onCreateOption={(inputValue) => {
+                    const newValue = {label: inputValue, value: inputValue}
+                    setFieldValue('bank_name', newValue)
+                    optionsBank.push(newValue)
+                  }}
+                  placeholder='Select/Create Bank'
+                  isDisabled={isReadOnly}
+                />
               </div>
-              <div className='row mb-6'>
-                <label className='col-lg-4 col-form-label fw-bold fs-6'>
-                  <span>Bank Account</span>
-                </label>
-                <div className='col-lg-8 fv-row'>
-                  <InputGroup
-                    type='number'
-                    placeholder='Bank Account'
-                    isValid={!Boolean(errors?.bank_account)}
-                    errorMessage={touched?.bank_account ? errors?.bank_account?.toString() : ''}
-                    value={values.bank_account}
-                    onChange={handleChange('bank_account')}
-                    onBlur={handleBlur('bank_account')}
-                    readOnly={isReadOnly}
-                  />
-                </div>
+              <div className='col-12'>
+                <InputGroup
+                  type='number'
+                  label='Bank Account'
+                  placeholder='Bank Account'
+                  isValid={!Boolean(errors?.bank_account)}
+                  errorMessage={touched?.bank_account ? errors?.bank_account?.toString() : ''}
+                  value={values.bank_account}
+                  onChange={handleChange('bank_account')}
+                  onBlur={handleBlur('bank_account')}
+                  readOnly={isReadOnly}
+                  required={false}
+                />
               </div>
             </div>
             {isReadOnly ? (
@@ -460,4 +452,5 @@ const OrganizationFormPage = () => {
   )
 }
 
-export {OrganizationFormPage}
+export { OrganizationFormPage }
+

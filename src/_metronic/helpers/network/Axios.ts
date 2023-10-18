@@ -1,5 +1,7 @@
 import Axios, {AxiosRequestHeaders} from 'axios'
-import {AUTH_LOCAL_STORAGE_KEY} from '../../../app/modules/auth'
+import {TOKEN} from '../../../app/modules/auth'
+import {API_MESSAGE} from './network-consts'
+import * as auth from '@/app/modules/auth/core/AuthHelpers'
 
 interface AlayaHeaderProps extends AxiosRequestHeaders {
   token: string
@@ -10,18 +12,54 @@ const axios = Axios.create({
 })
 
 axios.interceptors.request.use(async (request) => {
-  let token = localStorage.getItem(AUTH_LOCAL_STORAGE_KEY)
-  if(request.url?.includes('bucket/upload')){
-    token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBfbmFtZSI6IndpdC1kZXYiLCJkZXZpY2VfaWQiOiJwb3N0bWFuIiwiZGV2aWNlX3R5cGUiOiIwMDAzMTMxIiwiZXhwIjoxNjk3NTk1OTM1LCJpcF9hZGRyZXNzIjoiIn0.Wt9Z59bV5jngFU7htu7QttFos6_GEYYDqZDKIN50WXU'
-  }
-  //   const {url} = request
-  // insert token when needed
-  // if (token && noNeedTokenForUrl(url as string)) {
+  const token = localStorage.getItem(TOKEN)
+
   request.headers = {
     token,
   } as AlayaHeaderProps
 
   return request
+})
+
+axios.interceptors.response.use(undefined, async (error) => {
+  const {response, config} = error
+  if (!config) {
+    return Promise.reject(error)
+  }
+
+  if (response) {
+    const {
+      data: {message},
+    } = response
+
+    // token not provided
+    if (message === API_MESSAGE.TOKEN_NOT_FOUND) {
+      const token = await auth.fetchToken()
+      config._retry = true
+      config.headers = {
+        ...config.headers,
+        token,
+      }
+      return axios(config)
+    }
+
+    // token expired
+    if (message === API_MESSAGE.UNAUTHORIZED) {
+      // const token = await auth.refreshToken();
+      // config._retry = true;
+      // config.headers = {
+      //   token,
+      // };
+      // return axios(config);
+    }
+
+    // not logged in
+    if (message === API_MESSAGE.USER_NOT_LOGGED_IN) {
+      // storage.setLoggedIn(false);
+      window.location.href = '/login'
+    }
+  }
+  return error
 })
 
 export {axios}

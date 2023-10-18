@@ -21,7 +21,7 @@ import OrderWrapper from '../modules/apps/order/Order'
 const {PUBLIC_URL} = process.env
 
 const AppRoutes: FC = () => {
-  const {currentUser} = useAuth()
+  const {currentUser, token} = useAuth()
   return (
     <BrowserRouter basename={PUBLIC_URL}>
       <Routes>
@@ -29,7 +29,7 @@ const AppRoutes: FC = () => {
           <Route path='error/*' element={<ErrorsPage />} />
           <Route path='logout' element={<Logout />} />
           <Route path='order' element={<OrderWrapper />} />
-          {currentUser ? (
+          {currentUser && token ? (
             <>
               <Route path='/*' element={<PrivateRoutes />} />
               <Route index element={<Navigate to='/dashboard' />} />
