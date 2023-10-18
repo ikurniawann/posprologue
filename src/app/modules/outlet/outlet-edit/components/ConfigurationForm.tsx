@@ -1,11 +1,11 @@
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useFormik} from 'formik'
-import {ChangeEvent, useEffect, useMemo, useState} from 'react'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useFormik } from 'formik'
+import { ChangeEvent, useEffect, useMemo, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {KTCard, KTIcon, isNotEmpty} from '../../../../../_metronic/helpers'
-import {useDetailResponse} from '../../core/DetailResponseProvider'
+import { KTCard, KTIcon, isNotEmpty } from '../../../../../_metronic/helpers'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
 import {
   EmailConfiguration,
   initialCreateOutletConfiguration,
@@ -18,7 +18,7 @@ import {
   createOutletOrganization,
   updateOutletConfiguration,
 } from '../../core/_requests'
-import {useOutletForm} from '../core/OutletFormProvider'
+import { useOutletForm } from '../core/OutletFormProvider'
 
 const optionsMailType = [
   {value: 'Daily Sales', label: 'Daily Sales'},
@@ -210,7 +210,7 @@ const ConfigurationFormPage = () => {
                   createJoinOutletAndOrganization(req)
                     .then((data) => {
                       console.log(data?.response?.data?.guid)
-                      navigate('/master-data/outlet/list')
+                      // navigate('/master-data/outlet/list')
                     })
                     .catch((err) => console.error(err))
                 } else {
@@ -225,7 +225,7 @@ const ConfigurationFormPage = () => {
                         createJoinOutletAndOrganization(req)
                           .then((data) => {
                             console.log(data?.response?.data?.guid)
-                            navigate('/master-data/outlet/list')
+                            // navigate('/master-data/outlet/list')
                           })
                           .catch((err) => console.error(err))
                       }
@@ -256,9 +256,11 @@ const ConfigurationFormPage = () => {
 
               createOutletConfiguration(createRequestBody)
                 .then((data) => {
-                  navigate('/master-data/outlet/list')
+                  // navigate('/master-data/outlet/list')
                 })
                 .catch((err) => console.error(err))
+
+              navigate('/master-data/outlet/list')
             }
           })
           .catch((err) => console.error(err))
@@ -556,4 +558,5 @@ const ConfigurationFormPage = () => {
   )
 }
 
-export {ConfigurationFormPage}
+export { ConfigurationFormPage }
+
