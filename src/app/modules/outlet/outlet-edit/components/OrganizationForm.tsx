@@ -7,10 +7,11 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { KTCard, isNotEmpty } from '../../../../../_metronic/helpers'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { initialFilterOutletOrganization } from '../../core/_models'
+import { initialCreateOutletConfiguration, initialFilterOutletOrganization } from '../../core/_models'
 import {
   createJoinOutletAndOrganization,
   createOutlet,
+  createOutletConfiguration,
   createOutletOrganization,
   getOutletOrganizations,
   updateJoinOutletAndOrganization,
@@ -193,7 +194,7 @@ const OrganizationFormPage = () => {
                 createJoinOutletAndOrganization(req)
                   .then((data) => {
                     console.log(data?.response?.data?.guid)
-                    navigate('/master-data/outlet/list')
+                    // navigate('/master-data/outlet/outlets/list')
                   })
                   .catch((err) => console.error(err))
               } else {
@@ -208,13 +209,45 @@ const OrganizationFormPage = () => {
                       createJoinOutletAndOrganization(req)
                         .then((data) => {
                           console.log(data?.response?.data?.guid)
-                          navigate('/master-data/outlet/list')
+                          // navigate('/master-data/outlet/outlets/list')
                         })
                         .catch((err) => console.error(err))
                     }
                   })
                   .catch((err) => console.error(err))
               }
+
+              if (configurationFormValid) {
+                const createRequestBody = initialCreateOutletConfiguration
+
+                createRequestBody.outlet_guid = data.response?.data?.guid
+                createRequestBody.tax_order_number = configurationFormValue.tax_order_number
+                createRequestBody.service_amount = configurationFormValue.service_amount
+                createRequestBody.tax_amount = configurationFormValue.tax_amount
+                createRequestBody.buffer_time = configurationFormValue.buffer_time
+                createRequestBody.expired_time = configurationFormValue.expired_time
+
+                if (configurationFormValue.email) {
+                  configurationFormValue.email.forEach((element) => {
+                    const req = {
+                      type: element.pushmailType?.label || '',
+                      email: element.email || '',
+                      custom_field: element.customField || null,
+                    }
+                    if (req.type) createRequestBody?.email?.push(req)
+                  })
+                }
+
+                console.log(createRequestBody)
+
+                createOutletConfiguration(createRequestBody)
+                  .then((data) => {
+                    // navigate('/master-data/outlet/outlets/list')
+                  })
+                  .catch((err) => console.error(err))
+              }
+
+              navigate('/master-data/outlet/list')
             }
           })
           .catch((err) => console.error(err))
@@ -237,7 +270,6 @@ const OrganizationFormPage = () => {
 
           updateOutletOrganization(values.guid_outlet_organization, body)
             .then((data) => {
-              navigate('/master-data/outlet/list')
               if (data?.response?.data.guid) {
                 const req = {
                   outlet_guid: id,
@@ -248,6 +280,8 @@ const OrganizationFormPage = () => {
                     navigate('/master-data/outlet/list')
                   })
                   .catch((err) => console.error(err))
+              } else {
+                navigate('/master-data/outlet/list')
               }
             })
             .catch((err) => console.error(err))
@@ -266,6 +300,8 @@ const OrganizationFormPage = () => {
                     navigate('/master-data/outlet/list')
                   })
                   .catch((err) => console.error(err))
+              } else {
+                navigate('/master-data/outlet/list')
               }
             })
             .catch((err) => console.error(err))
@@ -274,7 +310,6 @@ const OrganizationFormPage = () => {
         if (values.organization_name.value) {
           updateOutletOrganization(values.guid_outlet_organization, body)
             .then((data) => {
-              navigate('/master-data/outlet/list')
               if (data?.response?.data.guid) {
                 const req = {
                   outlet_guid: id,
@@ -285,6 +320,8 @@ const OrganizationFormPage = () => {
                     navigate('/master-data/outlet/list')
                   })
                   .catch((err) => console.error(err))
+              } else {
+                navigate('/master-data/outlet/list')
               }
             })
             .catch((err) => console.error(err))
@@ -301,6 +338,8 @@ const OrganizationFormPage = () => {
                     navigate('/master-data/outlet/list')
                   })
                   .catch((err) => console.error(err))
+              } else {
+                navigate('/master-data/outlet/list')
               }
             })
             .catch((err) => console.error(err))

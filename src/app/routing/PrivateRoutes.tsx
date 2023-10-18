@@ -1,21 +1,18 @@
-import {FC, lazy, Suspense} from 'react'
-import {Navigate, Route, Routes} from 'react-router-dom'
-import {MasterLayout} from '../../_metronic/layout/MasterLayout'
+import { FC, lazy, Suspense } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import TopBarProgress from 'react-topbar-progress-indicator'
-import {MenuTestPage} from '../pages/MenuTestPage'
-import {getCSSVariableValue} from '../../_metronic/assets/ts/_utils'
-import {WithChildren} from '../../_metronic/helpers'
-import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
-import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
-import OutletListWrapper from '../modules/outlet/outlet-list/OutletList'
-import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
-import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
-import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
-import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
-import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
-import OutletPage from '../modules/outlet/OutletPage'
+import { getCSSVariableValue } from '../../_metronic/assets/ts/_utils'
+import { WithChildren } from '../../_metronic/helpers'
+import { MasterLayout } from '../../_metronic/layout/MasterLayout'
+import { DashboardWrapper } from '../modules/apps/dashboard/DashboardWrapper'
+import { DashboardForecastWrapper } from '../modules/dashboard-forecast/DashboardForecastWrapper'
 import EmployeePage from '../modules/human-resources/employee/EmployeePage'
-import EditOutletWrapper from '../modules/outlet/outlet-edit/EditOutlet'
+import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
+import { RushHourWrapper } from '../modules/report-rush-hour/RushHourWrapper'
+import { TrendAnalysisWrapper } from '../modules/report-trend-analysis/TrendAnalysisWrapper'
+import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
+import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
+import { MenuTestPage } from '../pages/MenuTestPage'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -38,6 +35,7 @@ const PrivateRoutes = () => {
     () => import('../modules/human-resources/contract-employee/ContractEmployeePage')
   )
   const OutletPage = lazy(() => import('../modules/outlet/OutletPage'))
+  const PartnershipContractPage = lazy(() => import('../modules/partnership-contract/PartnershipContractPage'))
   const ProductCollectionPage = lazy(
     () => import('../modules/product-collection/ProductCollectionPage')
   )
@@ -66,8 +64,6 @@ const PrivateRoutes = () => {
         <Route path='book-order' element={<BookOrderPage />} />
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
-        <Route path='outlet/outlet-list' element={<OutletListWrapper />} />
-        <Route path='outlet/outlet-list/edit/:isView' element={<EditOutletWrapper />} />
         <Route path='report/sales/revenue-sharing' element={<RevenueSharingWrapper />} />
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
@@ -96,9 +92,18 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <OutletPage />
+              <PartnershipContractPage />
             </SuspensedView>
           }
         />
+        {/* <Route
+          path='master-data/partnership-contract/*'
+          element={
+            <SuspensedView>
+              <PartnershipContractPage />
+            </SuspensedView>
+          }
+        /> */}
         <Route
           path='finance-of-accounting/*'
           element={
@@ -220,4 +225,5 @@ const SuspensedView: FC<WithChildren> = ({children}) => {
   return <Suspense fallback={<TopBarProgress />}>{children}</Suspense>
 }
 
-export {PrivateRoutes}
+export { PrivateRoutes }
+

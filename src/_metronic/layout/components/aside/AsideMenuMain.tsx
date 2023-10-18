@@ -80,7 +80,7 @@ export function AsideMenuMain() {
       <AsideMenuItemWithSub to='/master-data/outlet/list' icon='package' title='Outlet'>
         <AsideMenuItem to='/master-data/outlet/list' icon='shop' title='Outlet' />
         <AsideMenuItem
-          to='/master-data/outlet/partnership-contract'
+          to='/master-data/outlet/partnership-contract/list'
           icon='book-open'
           title='Patnership Contract'
         />
