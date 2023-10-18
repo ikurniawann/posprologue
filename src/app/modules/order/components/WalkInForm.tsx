@@ -6,7 +6,7 @@ import {FormattedNumber, IntlProvider} from 'react-intl'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {BookingSuccessModal} from './BookingSuccessModal'
 import * as Yup from 'yup'
-import {Formik} from 'formik'
+import {Formik, FormikValues} from 'formik'
 import {ProductPrice} from '../core/_models'
 import DropdownFacility from './DropdownFacility'
 
@@ -35,9 +35,10 @@ const guestFormInitialValues = {
 
 type Props = {
   outlet_id: string
+  handleSubmit: (body: any) => void
 }
 
-const WalkInForm: FC<Props> = ({outlet_id}) => {
+const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
   const {showModal, closeModal, showSuccessModal, closeSuccessModal} = useSelectTreatmentModal()
   const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
   const [bookDate] = useState(null)
@@ -46,7 +47,26 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
     showModal()
   }
 
-  const onSubmit = (_values) => {}
+  const onSubmit = (values: FormikValues) => {
+    const body = {
+      outlet_guid: outlet_id,
+      employee_guid: '',
+      customer_guid: '',
+      customer_name: values.name,
+      customer_phone: values.phone_number,
+      type_order: 'walk in',
+      room_number: parseInt(values.room_number),
+      type_facility: values.room_type?.value,
+      booking_date: moment(values.booking_date, 'DD MMMM yyyy').format('yyyy-MM-DD'),
+      booking_time: moment(values.booking_time, 'HH:mm').format('HH:mm:ss'),
+      notes: '',
+      product: treatments?.map((x) => ({
+        sku: x.product_variant_sku,
+        qty: x.qty,
+      })),
+    }
+    handleSubmit(body)
+  }
 
   return (
     <>
@@ -54,9 +74,20 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
         initialValues={guestFormInitialValues}
         validationSchema={guestFormSchemes}
         onSubmit={onSubmit}
+        validateOnChange
       >
-        {({values, handleChange, handleBlur, touched, errors, handleReset, setFieldValue}) => (
-          <>
+        {({
+          values,
+          handleChange,
+          handleBlur,
+          touched,
+          errors,
+          handleReset,
+          setFieldValue,
+          setFieldTouched,
+          handleSubmit,
+        }) => (
+          <form onSubmit={handleSubmit}>
             <div className='row'>
               <div className='col-12 col-md-6'>
                 <div className='mb-5'>
@@ -69,7 +100,8 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
                     className='form-control form-control-solid'
                     placeholder='John'
                     value={values.name}
-                    onChange={handleChange}
+                    onChange={handleChange('name')}
+                    onBlur={handleBlur('name')}
                   />
                   {touched.name && errors.name && (
                     <div className='fv-plugins-message-container'>
@@ -94,6 +126,7 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
                     onChange={(e) => {
                       setFieldValue('phone_number', e.target.value)
                     }}
+                    onBlur={handleBlur('phone_number')}
                   />
                   {touched.phone_number && errors.phone_number && (
                     <div className='fv-plugins-message-container'>
@@ -112,7 +145,12 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
                   <DropdownFacility
                     value={values.room_type}
                     onBlur={handleBlur('room_type')}
-                    onChange={(newValue) => setFieldValue('room_type', newValue)}
+                    onChange={(newValue) => {
+                      setFieldValue('room_type', newValue)
+                      setTimeout(() => {
+                        setFieldTouched('room_type', !Boolean(newValue))
+                      })
+                    }}
                     options={[
                       {
                         label: 'Cabin',
@@ -154,7 +192,7 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
                         id='book_date'
                         className='form-control form-control-solid w-100 pe-10'
                         placeholder={moment().format('DD MMMM yyyy')}
-                        value={bookDate ? bookDate : ''}
+                        value={values.booking_date ? values.booking_date : ''}
                         readOnly
                       />
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
@@ -182,7 +220,8 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
                       className='form-control form-control-solid w-100'
                       placeholder={moment().format('HH:mm')}
                       value={values.booking_time}
-                      onChange={handleChange}
+                      onChange={handleChange('booking_time')}
+                      onBlur={handleBlur('booking_time')}
                     />
                   </div>
                   {touched.booking_time && errors.booking_time && (
@@ -234,10 +273,12 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
                         {treatments.map((treat) => (
                           <tr key={treat.id}>
                             <td>{treat.product_variant_sku}</td>
+                            <td></td>
                             {/* <td>{treat.duration} menit</td> */}
                             <td>
                               <IntlProvider locale='id'>
-                                Rp. <FormattedNumber value={treat.price || 0} />
+                                Rp.{' '}
+                                <FormattedNumber value={(treat.price || 0) * (treat.qty || 1)} />
                               </IntlProvider>
                             </td>
                           </tr>
@@ -252,7 +293,7 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
                               <FormattedNumber
                                 value={
                                   treatments.reduce(
-                                    (partialSum, a) => partialSum + (a.price || 0),
+                                    (partialSum, a) => partialSum + (a.price || 0) * (a.qty || 1),
                                     0
                                   ) || 0
                                 }
@@ -279,7 +320,7 @@ const WalkInForm: FC<Props> = ({outlet_id}) => {
                 closeSuccessModal()
               }}
             />
-          </>
+          </form>
         )}
       </Formik>
 
