@@ -5,12 +5,14 @@ import { ForecastTargetSalesCustomHeader } from './ForecastTargetSalesCustomHead
 import { ForecastTargetSales } from '../../../core/_models'
 import { SalesTargetCell } from './SalesTargetCell'
 import { TreatmentTargetCell } from './TreatmentTargetCell'
+import { MonthCell } from './MonthCell'
+import { IndexCell } from './IndexCell'
 
 const forecaseTargetSalesColumns: ReadonlyArray<Column<ForecastTargetSales>> = [
   {
     Header: (props) => <ForecastTargetSalesCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
-    Cell: (props) => <label>{props.row.index + 1}</label>
+    Cell: (props) => <IndexCell index={props.row.index + 1} />,
   },
   {
     Header: (props) => <ForecastTargetSalesCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />,
@@ -22,7 +24,8 @@ const forecaseTargetSalesColumns: ReadonlyArray<Column<ForecastTargetSales>> = [
   },
   {
     Header: (props) => <ForecastTargetSalesCustomHeader tableProps={props} title='Month' className='min-w-125px' />,
-    accessor: 'month',
+    id: 'month',
+    Cell: ({ ...props }) => <MonthCell forecastTargetSales={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <ForecastTargetSalesCustomHeader tableProps={props} title='Sales Target' className='min-w-125px' />,

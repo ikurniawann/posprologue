@@ -15,6 +15,7 @@ export interface ForecastTargetSales {
 
 export interface Detail {
   month:                   number;
+  guid:            string;
   sales_target:            string;
   product_quantity_target: string;
   remarks?:                 string;
@@ -23,6 +24,7 @@ export interface Detail {
 export interface FilterForecastTargetSales {
   set_outlet_guid?: boolean;
   outlet_guid?: string;
+  outlet_name?: string;
   set_year?: boolean;
   year?: number;
 }

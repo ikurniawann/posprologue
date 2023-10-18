@@ -53,7 +53,7 @@ const ChartOfAccountListFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Full Name:</label>
+            <label className='form-label fs-6 fw-bold'>Invoice Date:</label>
             <input
               type='text'
               data-kt-user-table-filter='search'
@@ -66,7 +66,7 @@ const ChartOfAccountListFilter = () => {
           {/* end::Input group */}
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Phone Number:</label>
+            <label className='form-label fs-6 fw-bold'>Status:</label>
             <input
               type='text'
               data-kt-user-table-filter='search'
@@ -79,7 +79,33 @@ const ChartOfAccountListFilter = () => {
           {/* end::Input group */}
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Email:</label>
+            <label className='form-label fs-6 fw-bold'>By Outlet:</label>
+            <input
+              type='text'
+              data-kt-user-table-filter='search'
+              className='form-control form-control-solid'
+              placeholder='Phone Number'
+              // value={searchTerm}
+              // onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          {/* end::Input group */}
+          {/* begin::Input group */}
+          <div className='mb-10'>
+            <label className='form-label fs-6 fw-bold'>Start Date:</label>
+            <input
+              type='text'
+              data-kt-user-table-filter='search'
+              className='form-control form-control-solid'
+              placeholder='Email'
+              // value={searchTerm}
+              // onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          {/* end::Input group */}
+          {/* begin::Input group */}
+          <div className='mb-10'>
+            <label className='form-label fs-6 fw-bold'>End Date:</label>
             <input
               type='text'
               data-kt-user-table-filter='search'

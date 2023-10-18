@@ -30,7 +30,7 @@ const createForecastTargetSales = (body: ForecastTargetSales): Promise<BaseRespo
 
 const updateForecastTargetSales = (id: string, body: ForecastTargetSales): Promise<BaseResponse<any>> => {
   return axios
-    .put(`${OUTET_API_URL}${GET_FORECAST_TARGET_SALES_BY_ID_URL}/${id}`, body)
+    .put(`${OUTET_API_URL}${GET_FORECAST_TARGET_SALES_BY_ID_URL}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 

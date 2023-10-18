@@ -3,6 +3,7 @@ import { Column } from 'react-table'
 import { IOutlet } from '../../core/_models'
 import { SalesInvoiceActionsCell } from './SalesInvoiceActionsCell'
 import { SalesInvoiceCustomHeader } from './SalesInvoiceCustomHeader'
+import { SalesInvoiceStatusCell } from './SalesInvoiceStatusCell'
 
 const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   {
@@ -11,7 +12,7 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
     Cell: (props) => <label>{props.data[props.row.index].id}</label>
   },
   {
-    Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Invoice No' className='min-w-125px' />,
+    Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Invoice Number' className='min-w-125px' />,
     accessor: 'brand',
   },
   {
@@ -24,10 +25,6 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   },
   {
     Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Invoice Aging' className='min-w-125px' />,
-    accessor: 'outlet_name',
-  },
-  {
-    Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Status' className='min-w-125px' />,
     accessor: 'region',
   },
   {
@@ -37,6 +34,11 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   {
     Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Total' className='min-w-125px' />,
     accessor: 'total',
+  },
+  {
+    Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Status' className='min-w-125px' />,
+    id: 'outlet_name',
+    Cell: ({...props}) => <SalesInvoiceStatusCell two_steps={props.data[props.row.index].outlet_name} />,
   },
   {
     Header: (props) => (

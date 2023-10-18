@@ -30,18 +30,6 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
     isSeparator: true,
     isActive: false,
   },
-  {
-    title: ' Forecast & Target Sales Configuration',
-    path: '/sales-marketing/forecast-target-sales/list',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
 ]
 
 const ForecastTargetSalesPage = () => {
