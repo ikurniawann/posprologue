@@ -8,7 +8,6 @@ import {WithChildren} from '../../_metronic/helpers'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
 import OutletListWrapper from '../modules/outlet/outlet-list/OutletList'
-import EditOutletWrapper from '../modules/outlet/outlet-edit/EditOutlet'
 import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
@@ -16,6 +15,7 @@ import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
 import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 import OutletPage from '../modules/outlet/OutletPage'
 import EmployeePage from '../modules/human-resources/employee/EmployeePage'
+import EditOutletWrapper from '../modules/outlet/outlet-edit/EditOutlet'
 
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
@@ -41,18 +41,18 @@ const PrivateRoutes = () => {
   const ProductCollectionPage = lazy(
     () => import('../modules/product-collection/ProductCollectionPage')
   )
-  const ChartOfAccountPage = lazy(
-    () => import('../modules/chart-of-account/ChartOfAccountPage')
-  )
-  const SalesInvoicePage = lazy(
-    () => import('../modules/sales-invoice/SalesInvoicePage')
-  )
+  const ChartOfAccountPage = lazy(() => import('../modules/chart-of-account/ChartOfAccountPage'))
+  const SalesInvoicePage = lazy(() => import('../modules/sales-invoice/SalesInvoicePage'))
   const PurchaseOrderInvoicePage = lazy(
     () => import('../modules/purchase-order-invoice/PurchaseOrderInvoicePage')
   )
-  const ApprovalConfigurationPage = lazy(() => import('../modules/approval-configuration/ApprovalConfigurationPage'))
+  const ApprovalConfigurationPage = lazy(
+    () => import('../modules/approval-configuration/ApprovalConfigurationPage')
+  )
 
-  const ForcaseTargetSalesPage = lazy(() => import('../modules/forecast-target-sales/ForecastTargetSalesPage'))
+  const ForcaseTargetSalesPage = lazy(
+    () => import('../modules/forecast-target-sales/ForecastTargetSalesPage')
+  )
 
   const CustomerPage = lazy(() => import('../modules/sales-marketing/customer/CustomerPage'))
 
@@ -99,7 +99,7 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
-         <Route
+        <Route
           path='finance-of-accounting/*'
           element={
             <SuspensedView>
@@ -107,7 +107,7 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
-         <Route
+        <Route
           path='invoice/*'
           element={
             <SuspensedView>
@@ -116,7 +116,7 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
-         <Route
+        <Route
           path='sales-marketing/*'
           element={
             <SuspensedView>
