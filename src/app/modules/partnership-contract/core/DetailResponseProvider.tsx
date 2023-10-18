@@ -2,11 +2,11 @@ import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
 import {FC, createContext, useContext} from 'react'
 import {useQuery} from 'react-query'
 import {useParams} from 'react-router-dom'
-import { Outlet } from './_models'
-import { getOutletById } from './_requests'
+import { OutletContract } from './_models'
+import { getOutletById } from '../../outlet/core/_requests'
 
 type DetailResponseContextProps = {
-  data?: Outlet
+  data?: OutletContract
   isFetching: boolean
   refetch: () => void
 }
@@ -26,7 +26,7 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.OUTLET_LIST}-product-${id}`,
+    `${QUERIES.OUTLET_CONTRACT_LIST}-outlet-${id}`,
     () => {
       return getOutletById(id)
     },

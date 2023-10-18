@@ -1,19 +1,16 @@
 import { FC } from 'react'
-import { ListViewProvider } from '../core/ListViewProvider'
-import { QueryRequestProvider } from '../core/QueryRequestProvider'
-import { QueryResponseProvider } from '../core/QueryResponseProvider'
-import ContractListPage from './contract-list/ContractList'
-import ExpiringContractListPage from './expiring-contract-list/ExpiringContractList'
+import ContractListWrapper from './contract-list/ContractList'
+import ExpiringContractListWrapper from './expiring-contract-list/ExpiringContractList'
 
 const PartnershipContractListPage: FC = () => {
   return (
     <>
       <div className='row'>
         <div className='col-4'>
-          <ExpiringContractListPage />
+          <ExpiringContractListWrapper />
         </div>
         <div className='col-8'>
-          <ContractListPage />
+          <ContractListWrapper />
         </div>
       </div>
     </>
@@ -22,13 +19,7 @@ const PartnershipContractListPage: FC = () => {
 
 const PartnershipContractListWrapper: FC = () => {
   return (
-    <QueryRequestProvider>
-      <QueryResponseProvider>
-        <ListViewProvider>
-          <PartnershipContractListPage />
-        </ListViewProvider>
-      </QueryResponseProvider>
-    </QueryRequestProvider>
+    <PartnershipContractListPage />
   )
 }
 

@@ -2,11 +2,11 @@
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon, QUERIES } from '@/_metronic/helpers'
 import { useSwal } from '@/app/core/SwalProvider'
+import { deleteOutlet } from '@/app/modules/outlet/core/_requests'
 import { FC, useEffect } from 'react'
 import { useMutation, useQueryClient } from 'react-query'
 import { Link } from 'react-router-dom'
-import { useQueryResponse } from '../../../../core/QueryResponseProvider'
-import { deleteOutlet } from '../../../../core/_requests'
+import { useQueryResponse } from '../../../../core/ContractQueryResponseProvider'
 
 type Props = {
   id: string

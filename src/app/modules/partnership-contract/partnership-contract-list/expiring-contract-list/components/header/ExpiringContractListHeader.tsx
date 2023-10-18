@@ -6,7 +6,7 @@ const ExpiringContractListHeader = () => {
       <div className='card-toolbar'>
         <ExpiringContractListToolbar />
       </div> */}
-     <h3 className='card-title fw-bold text-dark'>Expiring Contracts in 2 Months</h3>
+     <h3 className='card-title fw-bold text-dark'>Expiring Partnership Contracts in 2 Months</h3>
     </div>
   )
 }
