@@ -25,6 +25,14 @@ const optionsStatusInvoice = [
   { value: 'Deleted', label: 'Deleted' },
 ]
 
+const optionsTermofPayment = [
+  { value: '1', label: '15 Days' },
+  { value: '2', label: '30 Days' },
+  { value: '3', label: '60 Days' },
+  { value: '4', label: '90 Days' },
+  { value: '5', label: 'Custom' },
+]
+
 
 const loadOutlet = async (inputValue: any) => {
   try {
@@ -60,7 +68,7 @@ const SalesInvoiceForm: FC = () => {
   const onDrop = useCallback((acceptedFiles) => {
     processFile(acceptedFiles)
   }, [])
-  
+
   const { getInputProps } = useDropzone({ onDrop })
 
   const processFile = async (acceptedFiles) => {
@@ -86,38 +94,34 @@ const SalesInvoiceForm: FC = () => {
     <form className='form d-flex flex-column flex-lg-row'>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
         <div className='card card-flush py-4'>
-          <div className='card-body pt-0 mt-7'>
-            <div className='row'>
-              <div className='col-6'>
-                <InputGroup
-                  type='text'
-                  label='Outlet Name'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-6'>
-                <label className='required form-label'>Outlet To</label>
-                <DropdownAsyncSelect
-                  loadOptions={loadOutlet}
-                  placeholder='Select Outlet To'
-                // isDisabled={isView}
-                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className='card card-flush py-4'>
           <div className='card-header'>
             <div className='card-title'>
-              <h2>Invoice</h2>
+              <h2>General Information</h2>
             </div>
           </div>
           <div className='card-body pt-0'>
             <div className='row'>
               <div className='col-6 mb-10'>
+                <label className='required form-label'>Outlet</label>
+                <DropdownAsyncSelect
+                  loadOptions={loadOutlet}
+                  placeholder='Select Outlet'
+                // isDisabled={isView}
+                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
+                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
+                />
+              </div>
+              <div className='col-6 mb-10'>
+                <label className='required form-label'>Invoice To</label>
+                <DropdownAsyncSelect
+                  loadOptions={loadOutlet}
+                  placeholder='Select Invoice To'
+                // isDisabled={isView}
+                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
+                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
+                />
+              </div>
+              <div className='col-4 mb-10'>
                 <label className='required form-label'>Invoice Date</label>
                 <DateRangePicker
                   initialSettings={{
@@ -142,7 +146,7 @@ const SalesInvoiceForm: FC = () => {
                   </div>
                 </DateRangePicker>
               </div>
-              <div className='col-6 mb-10'>
+              <div className='col-4 mb-10'>
                 <label className='required form-label'>Due Date</label>
                 <DateRangePicker
                   initialSettings={{
@@ -167,12 +171,14 @@ const SalesInvoiceForm: FC = () => {
                   </div>
                 </DateRangePicker>
               </div>
-              <div className='col-12 mb-10'>
-                <InputGroup
-                  type='text'
-                  label='Term of Payment'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
+              <div className='col-4 mb-10'>
+                <label className='required form-label'>Term of Payment</label>
+                <DropdownSelect
+                  options={optionsTermofPayment}
+                  placeholder='Select Term of Payment'
+                // isDisabled={isView}
+                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
+                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -238,164 +244,158 @@ const SalesInvoiceForm: FC = () => {
           </div>
           <div className='card-body pt-0'>
             <div className='row'>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Revenue'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Revenue Excluded Tax Service'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Tax'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Service'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Revenue Share Outlet'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Revenue Share Partner'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='text'
-                  label='Voucher Code'
-                  required={false}
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Voucher'
-                  required={false}
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-12 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Grand Total'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-12 mb-10'>
-                <InputTextAreaGroup
-                  label='Description'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-              <div className='col-12 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Outstanding'
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className='card card-flush py-4'>
-          <div className='card-body pt-0 mt-7'>
-            <div className='row'>
-            <div className='col-6'>
-                    <label className='form-label'>Media</label>
-                    <div className='card-body pt-0'>
-                      <div className='fv-row mb-2 position-relative'>
-                        <input
-                          {...getInputProps()}
-                          className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                          style={{ display: 'block' }}
-                        />
-                        <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                          {files?.length === 0 && (
-                            <div className='dz-message needsclick'>
-                              <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                                <span className='path1' />
-                                <span className='path2' />
-                              </i>
-                              <div className='ms-4'>
-                                <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                                  Drop files here or click to upload.
-                                </h3>
-                                <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
-                              </div>
+              <div className='col-8'>
+              <div className='row col-6'>
+                <div className='col-12 mb-10'>
+                  <label className='form-label required'>Status Invoice</label>
+                  <DropdownSelect
+                    options={optionsStatusInvoice}
+                    placeholder='Select Status Invoice'
+                  // isDisabled={isView}
+                  // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
+                  // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
+                  />
+                </div>
+                <div className='col-12'>
+                  <label className='form-label'>Media</label>
+                  <div className='card-body pt-0'>
+                    <div className='fv-row mb-2 position-relative'>
+                      <input
+                        {...getInputProps()}
+                        className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                        style={{ display: 'block' }}
+                      />
+                      <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                        {files?.length === 0 && (
+                          <div className='dz-message needsclick'>
+                            <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                              <span className='path1' />
+                              <span className='path2' />
+                            </i>
+                            <div className='ms-4'>
+                              <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                Drop files here or click to upload.
+                              </h3>
+                              <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
                             </div>
-                          )}
-                          {files?.length > 0 && (
-                            <div className='row'>
-                              {files?.map((file, index) => (
-                                <div className='col-2' key={`file-${index}`}>
-                                  <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
-                                    <div className='ratio ratio-1x1 w-100'>
-                                      <img src={file} className='rounded object-fit-cover' />
-                                    </div>
-                                    <button
-                                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                                      data-kt-image-input-action='change'
-                                      data-bs-toggle='tooltip'
-                                      title='Change avatar'
-                                      onClick={() => {
-                                        const copyFiles = [...files]
-                                        setFiles(copyFiles.filter((_, i) => i !== index))
-                                      }}
-                                    >
-                                      <KTIcon iconName='abstract-11' />
-                                    </button>
+                          </div>
+                        )}
+                        {files?.length > 0 && (
+                          <div className='row'>
+                            {files?.map((file, index) => (
+                              <div className='col-2' key={`file-${index}`}>
+                                <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                  <div className='ratio ratio-1x1 w-100'>
+                                    <img src={file} className='rounded object-fit-cover' />
                                   </div>
+                                  <button
+                                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                    data-kt-image-input-action='change'
+                                    data-bs-toggle='tooltip'
+                                    title='Change avatar'
+                                    onClick={() => {
+                                      const copyFiles = [...files]
+                                      setFiles(copyFiles.filter((_, i) => i !== index))
+                                    }}
+                                  >
+                                    <KTIcon iconName='abstract-11' />
+                                  </button>
                                 </div>
-                              ))}
-                            </div>
-                          )}
-                        </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                      <div className='text-muted fs-7'>Set the product media gallery.</div>
                     </div>
+                    <div className='text-muted fs-7'>Set the product media gallery.</div>
                   </div>
-              <div className='col-6'>
-                <label className='form-label'>Status Invoice</label>
-                <DropdownSelect
-                  options={optionsStatusInvoice}
-                  placeholder='Select Status Invoice'
-                // isDisabled={isView}
-                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
-                />
+                </div>
+                <div className='col-12 mb-10'>
+                  <InputTextAreaGroup
+                    label='Description'
+                    required={false}
+                  // value={item.item}
+                  // onChange={(value) => handleInputChange(index, value, 'item')}
+                  />
+                </div>
+              </div>
+              </div>
+              <div className='col-4'>
+                <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten mt-8'>
+                  {/*begin::Title*/}
+                  <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>SUMMARY</h6>
+                  {/*end::Title*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Accountnumber*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue</div>
+                    {/*end::Accountnumber*/}
+                    {/*begin::Number*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 18.200.000</div>
+                    {/*end::Number*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 2.002.000</div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue exclude Tax Service</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue Share Outlet</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service Charge Outlet</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service Charge Partner</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-danger'>Rp. 910.000</div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                </div>
               </div>
             </div>
           </div>
