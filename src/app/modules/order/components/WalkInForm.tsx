@@ -2,18 +2,24 @@ import moment from 'moment'
 import {FC, useState} from 'react'
 import {useSelectTreatmentModal} from '../core/_ModalProvider'
 import {SelectTreatmentModal} from './SelectTreatmentModal'
-import {Treatment} from '../core/_Mocks'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {BookingSuccessModal} from './BookingSuccessModal'
 import * as Yup from 'yup'
 import {Formik} from 'formik'
+import {ProductPrice} from '../core/_models'
+import DropdownFacility from './DropdownFacility'
 
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
   phone_number: Yup.string().required('No HP tidak boleh kosong'),
   room_number: Yup.string().required('Nomor kamar tidak boleh kosong'),
-  room_type: Yup.string().required('Jenis kamar tidak boleh kosong'),
+  room_type: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Jenis kamar tidak boleh kosong'),
   booking_date: Yup.string().required('Tanggal booking tidak boleh kosong'),
   booking_time: Yup.string().required('Jam booking tidak boleh kosong'),
 })
@@ -22,14 +28,18 @@ const guestFormInitialValues = {
   name: '',
   phone_number: '',
   room_number: '',
-  room_type: 'cabin',
-  booking_date: '',
+  room_type: null,
+  booking_date: moment().format('DD MMMM yyyy'),
   booking_time: '',
 }
 
-const WalkInForm: FC = () => {
+type Props = {
+  outlet_id: string
+}
+
+const WalkInForm: FC<Props> = ({outlet_id}) => {
   const {showModal, closeModal, showSuccessModal, closeSuccessModal} = useSelectTreatmentModal()
-  const [treatments, setTreatments] = useState<Treatment[]>([])
+  const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
   const [bookDate] = useState(null)
 
   const onClickShowTreatment = () => {
@@ -61,6 +71,13 @@ const WalkInForm: FC = () => {
                     value={values.name}
                     onChange={handleChange}
                   />
+                  {touched.name && errors.name && (
+                    <div className='fv-plugins-message-container'>
+                      <div className='fv-help-block'>
+                        <span role='alert'>{errors.name}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className='col-12 col-md-6'>
@@ -78,6 +95,13 @@ const WalkInForm: FC = () => {
                       setFieldValue('phone_number', e.target.value)
                     }}
                   />
+                  {touched.phone_number && errors.phone_number && (
+                    <div className='fv-plugins-message-container'>
+                      <div className='fv-help-block'>
+                        <span role='alert'>{errors.phone_number}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className='col-12'>
@@ -85,17 +109,28 @@ const WalkInForm: FC = () => {
                   <label htmlFor='room_type' className='required form-label'>
                     Jenis Kamar
                   </label>
-                  <select
-                    id='room_type'
-                    className='form-select form-select-solid'
-                    aria-label='Select example'
-                    disabled
-                  >
-                    <option value='1' selected>
-                      Cabin
-                    </option>
-                    <option value='2'>In Room</option>
-                  </select>
+                  <DropdownFacility
+                    value={values.room_type}
+                    onBlur={handleBlur('room_type')}
+                    onChange={(newValue) => setFieldValue('room_type', newValue)}
+                    options={[
+                      {
+                        label: 'Cabin',
+                        value: 'cabin',
+                      },
+                      {
+                        label: 'In Room',
+                        value: 'in-room',
+                      },
+                    ]}
+                  />
+                  {touched.room_type && errors.room_type && (
+                    <div className='fv-plugins-message-container'>
+                      <div className='fv-help-block'>
+                        <span role='alert'>{errors.room_type?.toString()}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className='col-12 col-md-6'>
@@ -107,7 +142,7 @@ const WalkInForm: FC = () => {
                     initialSettings={{
                       singleDatePicker: true,
                       showDropdowns: true,
-                      startDate: moment().format('MM/dd/yyyy'),
+                      // startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(start) => {
                       setFieldValue('booking_date', start.format('DD MMMM yyyy'))
@@ -125,6 +160,13 @@ const WalkInForm: FC = () => {
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
                   </DateRangePicker>
+                  {touched.booking_date && errors.booking_date && (
+                    <div className='fv-plugins-message-container'>
+                      <div className='fv-help-block'>
+                        <span role='alert'>{errors.booking_date}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className='col-12 col-md-6'>
@@ -142,8 +184,14 @@ const WalkInForm: FC = () => {
                       value={values.booking_time}
                       onChange={handleChange}
                     />
-                    {/* <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i> */}
                   </div>
+                  {touched.booking_time && errors.booking_time && (
+                    <div className='fv-plugins-message-container'>
+                      <div className='fv-help-block'>
+                        <span role='alert'>{errors.booking_time}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className='col-12'>
@@ -185,8 +233,8 @@ const WalkInForm: FC = () => {
                       <tbody>
                         {treatments.map((treat) => (
                           <tr key={treat.id}>
-                            <td>{treat.name}</td>
-                            <td>{treat.duration} menit</td>
+                            <td>{treat.product_variant_sku}</td>
+                            {/* <td>{treat.duration} menit</td> */}
                             <td>
                               <IntlProvider locale='id'>
                                 Rp. <FormattedNumber value={treat.price || 0} />
@@ -236,8 +284,9 @@ const WalkInForm: FC = () => {
       </Formik>
 
       <SelectTreatmentModal
+        outlet_id={outlet_id}
         prevData={treatments}
-        onSave={(data: Treatment[]) => {
+        onSave={(data: Array<ProductPrice>) => {
           setTreatments(data)
           closeModal()
         }}

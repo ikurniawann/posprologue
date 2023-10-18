@@ -1,7 +1,7 @@
 import {Column} from 'react-table'
+import {Order} from '../../../book-order/core/_models'
 import moment from 'moment'
 import {OrderActionsCell} from './OrderActionsCell'
-import {Order} from '../../../apps/book-order/core/_models'
 
 const orderListColumns: ReadonlyArray<Column<Order>> = [
   {

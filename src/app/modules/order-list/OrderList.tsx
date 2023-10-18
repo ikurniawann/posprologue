@@ -1,12 +1,12 @@
-import {FC, useMemo, useState} from 'react'
-import {PageTitle} from '../../../_metronic/layout/core'
-import {KTCard} from '../../../_metronic/helpers'
+import {FC, useLayoutEffect, useMemo, useState} from 'react'
+import {PageTitle, useLayout} from '@/_metronic/layout/core'
+import {KTCard} from '@/_metronic/helpers'
 import {ColumnInstance, Row, useTable} from 'react-table'
 import {orderListColumns} from './table/columns/_columns'
+import {ORDER, Order} from '../book-order/core/_models'
 import {ModalProvider} from '../order/core/_ModalProvider'
 import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {ORDER, Order} from '../apps/book-order/core/_models'
 
 const OrderListPage: FC = () => {
   const columns = useMemo(() => orderListColumns, [])
@@ -14,9 +14,7 @@ const OrderListPage: FC = () => {
     columns,
     data: ORDER,
   })
-
   const [selectedDate, setSelectedDate] = useState(moment())
-
   return (
     <>
       <ModalProvider>

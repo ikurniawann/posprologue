@@ -5,7 +5,7 @@ import {Calendar as BigCalendar, Views, momentLocalizer} from 'react-big-calenda
 import withDragDrop from 'react-big-calendar/lib/addons/dragAndDrop'
 import {EventItem, ORDER, Order} from './core/_models'
 import moment from 'moment'
-import {KTIcon} from '../../../../_metronic/helpers'
+import {KTIcon} from '@/_metronic/helpers'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {AssignTherapistModal} from './components/AssignTherapistModal'
 import {BookingFormModal} from './components/BookingFormModal'

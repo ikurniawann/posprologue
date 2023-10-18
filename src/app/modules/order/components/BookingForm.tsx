@@ -3,12 +3,17 @@ import GuestForm from './GuestForm'
 import clsx from 'clsx'
 import {ModalProvider} from '../core/_ModalProvider'
 import WalkInForm from './WalkInForm'
+import {useParams} from 'react-router-dom'
 
-const BookingForm: FC = () => {
+type Props = {
+  outlet_id: string
+  handleSubmit: (value: any) => void
+}
+const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
   const [bookingType, setBookingType] = useState('guest')
 
   return (
-    <ModalProvider>
+    <>
       <div className='row mt-10'>
         <div className='col-lg-6'>
           <div
@@ -25,7 +30,7 @@ const BookingForm: FC = () => {
               )}
               htmlFor='kt_create_account_form_account_type_personal'
             >
-              <i className='bi-person-walking fs-3x me-5'></i>
+              <i className='bi-person-fill fs-3x me-5'></i>
 
               <span className='d-block fw-bold text-start'>
                 <span className='fw-bolder d-block fs-4'>Walk In</span>
@@ -58,9 +63,9 @@ const BookingForm: FC = () => {
           </div>
         </div>
       </div>
-      {bookingType === 'guest' && <GuestForm />}
-      {bookingType === 'walkin' && <WalkInForm />}
-    </ModalProvider>
+      {bookingType === 'guest' && <GuestForm outlet_id={outlet_id} handleSubmit={handleSubmit} />}
+      {bookingType === 'walkin' && <WalkInForm outlet_id={outlet_id} />}
+    </>
   )
 }
 
