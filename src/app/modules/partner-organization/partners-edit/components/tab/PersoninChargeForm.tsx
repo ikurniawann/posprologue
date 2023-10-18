@@ -17,10 +17,11 @@ const partnerOrganizationScheme = Yup.object().shape({
 })
 
 const partnerOrganizationInitialValue = {
-  partner_organization_guid: "",
-  surname: "Mr.",
-  full_name: "",
-  job_title: ""
+  partner_organization_guid: '',
+  surname: 'Mr.',
+  full_name: '',
+  job_title: '',
+  guid: '',
 }
 
 const PersoninChargeForm = () => {
@@ -69,7 +70,7 @@ const PersoninChargeForm = () => {
     validationSchema: partnerOrganizationScheme,
     initialValues: partnerOrganizationInitialValue,
     onSubmit: (values) => {
-      if (!id) {
+      if (!values.guid) {
         createPartnerOrganizationPic(values)
           .then((data) => {
             navigate('/apps/partner-organization/partner/list')
@@ -78,7 +79,7 @@ const PersoninChargeForm = () => {
         return
       }
 
-      updatePartnerOrganizationPic(id, values)
+      updatePartnerOrganizationPic(values.guid, values)
         .then((data) => {
           navigate('/apps/partner-organization/partner/list')
         })
@@ -93,7 +94,8 @@ const PersoninChargeForm = () => {
         partner_organization_guid: data?.guid || '',
         surname: data?.pic_partner_organization?.surname || 'Mr.',
         full_name: data?.pic_partner_organization?.full_name || '',
-        job_title: data?.pic_partner_organization?.job_title || ''
+        job_title: data?.pic_partner_organization?.job_title || '',
+        guid: data?.pic_partner_organization?.guid || '',
       })
     }
   }, [response])

@@ -9,7 +9,7 @@ type Props = {
 const initialForm = {
     month: 1,
     checked: true,
-    item: 'Januari',
+    item: 'January',
     remarks: '',
     sales_target: 0,
     product_quantity_target: 0,
@@ -67,7 +67,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 1,
                 checked: true,
-                item: 'Januari',
+                item: 'January',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',
@@ -75,7 +75,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 2,
                 checked: true,
-                item: 'Februari',
+                item: 'February',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',
@@ -83,7 +83,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 3,    
                 checked: true,
-                item: 'Maret',
+                item: 'March',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',
@@ -99,7 +99,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 5,
                 checked: true,
-                item: 'Mei',
+                item: 'May',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',
@@ -107,7 +107,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 6,    
                 checked: true,
-                item: 'Juni',
+                item: 'June',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',
@@ -115,7 +115,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 7,    
                 checked: true,
-                item: 'Juli',
+                item: 'Jule',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',
@@ -123,7 +123,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 8,
                 checked: true,
-                item: 'Agustus',
+                item: 'August',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',
@@ -139,7 +139,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 10,    
                 checked: true,
-                item: 'Oktober',
+                item: 'October',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',
@@ -155,7 +155,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             {
                 month: 12,
                 checked: true,
-                item: 'Desember',
+                item: 'December',
                 sales_target: salesTarget! / 12,
                 product_quantity_target: treatmentTarget! / 12,
                 remarks: '',

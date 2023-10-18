@@ -18,7 +18,7 @@ const SalesInvoiceActionsCell: FC<Props> = ({id}) => {
       <div className='d-flex justify-content-end flex-shrink-0'>
         <Link to='/invoice/sales-invoice/edit/true' className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-            <i className='ki-duotone ki-eye fs-3'>
+            <i className='ki-duotone ki-eye fs-3 text-info'>
               <span className='path1'></span>
               <span className='path2'></span>
               <span className='path3'></span>
@@ -27,14 +27,14 @@ const SalesInvoiceActionsCell: FC<Props> = ({id}) => {
         </Link>
         <Link to='/invoice/sales-invoice/edit/false' className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-            <i className='ki-duotone ki-pencil fs-3'>
+            <i className='ki-duotone ki-pencil fs-3 text-primary'>
               <span className='path1' />
               <span className='path2' />
             </i>
           </a>
         </Link>
         <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
-          <i className='ki-duotone ki-trash fs-3'>
+          <i className='ki-duotone ki-trash fs-3 text-danger'>
             <span className='path1' />
             <span className='path2' />
             <span className='path3' />

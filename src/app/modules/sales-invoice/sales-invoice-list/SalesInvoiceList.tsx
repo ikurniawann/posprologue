@@ -25,55 +25,26 @@ const SalesInvoiceListPage: FC = () => {
   return (
     <>
       <ModalProvider>
-      <div className="bg-white p-8 border border-secondary rounded-4">
-        <div className="d-flex align-items-center">
-          <div>
-            <div className='me-4 text-primary fs-3'>
-              <span
-                className='bi fs-3 bi-chevron-left'
-              />
-              Back
-            </div>
-          </div>
-          <div className="me-4">
-            <Select options={optionsBrand} placeholder="All Brand" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsSubBrand} placeholder="All Sub Brand" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsOutlet} placeholder="All Outlet" />
-          </div> 
-          <div className="me-4">
-            <Select options={optionsMonth} placeholder="Select Month" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsYear} placeholder="Select Year" />
-          </div>
-          <div className="me-4">
-            <button className='border border-primary py-1 px-6 bg-primary rounded-1 text-white'>Search</button>
-          </div>
-        </div>
-      </div>
-      <div className='mt-8'>
         <div className='d-flex flex-row gap-4'>
           <div className='flex-fill'>
             <Summary
-              className='card-xl mb-xl-8'
+              className='card-xl'
               // className='card-xl-stretch mb-xl-8'
               svgIcon='chart-simple'
-              color='white'
-              iconColor='primary'
+              color='primary'
+              iconColor='white'
               title='Rp 3.150.000.000'
+              titleColor='white'
+              descriptionColor='white'
               description='Unpaid Invoice'
             />
           </div>
           <div className='flex-fill'>
             <Summary
-              className='card-xl mb-xl-8'
+              className='card-xl'
               // className='card-xl-stretch mb-xl-8'
-              svgIcon='bank'
-              color='dark'
+              svgIcon='book'
+              color='info'
               iconColor='white'
               title='Rp 346.500.000'
               titleColor='white'
@@ -83,9 +54,9 @@ const SalesInvoiceListPage: FC = () => {
           </div>
           <div className='flex-fill'>
             <Summary
-              className='card-xl mb-xl-8'
+              className='card-xl'
               // className='card-xl-stretch mb-xl-8'
-              svgIcon='category'
+              svgIcon='dollar'
               color='success'
               iconColor='white'
               title='Rp 260.330.578,51'
@@ -95,8 +66,7 @@ const SalesInvoiceListPage: FC = () => {
             />
           </div>
         </div>
-      </div>
-        <KTCard className='py-4'>
+        <KTCard className='py-4 mt-8'>
           <div className='card-header border-0'>
             <SalesInvoiceSearchComponent />
             {/* begin::Card toolbar */}

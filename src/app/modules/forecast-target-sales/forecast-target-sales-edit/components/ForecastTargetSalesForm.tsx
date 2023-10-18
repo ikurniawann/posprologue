@@ -11,8 +11,6 @@ import { useFormik } from 'formik'
 import { createForecastTargetSales, getForecastTargetSalesById, updateForecastTargetSales } from '../../core/_requests'
 import { useQuery } from 'react-query'
 import { QUERIES, isNotEmpty } from '@/_metronic/helpers'
-import { validateSchema } from 'webpack'
-import { FormattedNumber, IntlProvider } from 'react-intl'
 
 
 const forecastScheme = Yup.object().shape({
@@ -30,33 +28,25 @@ const initialForecast = {
   temp_product_quantity_target: 0,
   details: [
     {
+      guid: '',
       month: 1,
       sales_target: '0',
       product_quantity_target: '0',
     },]
 }
 
-const optionsPeriod = [
-  { value: 2021, label: 2021 },
-  { value: 2022, label: 2022 },
-  { value: 2023, label: 2023 },
-  { value: 2024, label: 2024 },
-  { value: 2025, label: 2025 },
-  { value: 2026, label: 2026 },
-]
-
 const optionsMonth = [
   {
     value: 1,
-    label: 'Januari',
+    label: 'January',
   },
   {
     value: 2,
-    label: 'Februari',
+    label: 'February',
   },
   {
     value: 3,
-    label: 'Maret',
+    label: 'March',
   },
   {
     value: 4,
@@ -64,19 +54,19 @@ const optionsMonth = [
   },
   {
     value: 5,
-    label: 'Mei',
+    label: 'May',
   },
   {
     value: 6,
-    label: 'Juni',
+    label: 'June',
   },
   {
     value: 7,
-    label: 'Juli',
+    label: 'July',
   },
   {
     value: 8,
-    label: 'Agustus',
+    label: 'August',
   },
   {
     value: 9,
@@ -84,7 +74,7 @@ const optionsMonth = [
   },
   {
     value: 10,
-    label: 'Oktober',
+    label: 'October',
   },
   {
     value: 11,
@@ -92,7 +82,7 @@ const optionsMonth = [
   },
   {
     value: 12,
-    label: 'Desember',
+    label: 'December',
   },
 ]
 
@@ -126,6 +116,7 @@ const ForecastTargetSalesForm: FC = () => {
   const enabledQuery: boolean = isNotEmpty(id)
   const [configuration, setConfiguration] = useState(true)
   const [generate, setGenerate] = useState(false)
+  const [periode, setPeriode] = useState<any>([])
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
 
@@ -143,7 +134,7 @@ const ForecastTargetSalesForm: FC = () => {
   const handleGenerate = () => {
     setValues({
       ...values,
-      sales_target: parseInt(values.temp_sales_target.replaceAll('.','')),
+      sales_target: parseInt(values.temp_sales_target.replaceAll('.', '')),
       product_quantity_target: values.temp_product_quantity_target,
     });
     setGenerate(true)
@@ -154,9 +145,10 @@ const ForecastTargetSalesForm: FC = () => {
     initialValues: initialForecast,
     onSubmit: (values) => {
 
-      if(!configuration){
+      if (!configuration) {
         values.details = [
           {
+            guid: id!,
             month: values.month,
             sales_target: `${values.temp_sales_target}`,
             product_quantity_target: `${values.temp_product_quantity_target}`,
@@ -202,9 +194,25 @@ const ForecastTargetSalesForm: FC = () => {
         temp_product_quantity_target: data?.product_quantity_target || 0,
         details: data?.details || [],
       })
-      setConfiguration(data==null)
+      setConfiguration(data == null)
     }
   }, [response])
+
+  useEffect(() => {
+    const currentYear = new Date().getFullYear() - 4;
+    let currentMonth = new Date().getMonth() + 1
+    if (currentMonth > 12) {
+      currentMonth = 12
+    }
+    const periods = [] as any
+    for (let index = 0; index < 7; index++) {
+      const periodeYear = currentYear + (index + 1)
+      periods.push({ value: periodeYear, label: periodeYear })
+    }
+    setPeriode(periods)
+    setValues({ ...values, month: currentMonth, year: currentYear + 4 })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     if (location?.pathname?.includes('/detail')) {
@@ -216,17 +224,17 @@ const ForecastTargetSalesForm: FC = () => {
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
         <div className='row'>
-          <div className='col-3'>
+          {!id && <div className='col-3'>
             <div className='card card-flush'>
               <div className='card-body pt-0 mt-7 mb-4'>
                 <label className='required form-label'>Please select your configuration</label>
                 <div className='mt-5'>
-                  <input className='form-check-input me-1' type="radio" value="annual" name="annual" checked={configuration} onChange={() => isReadOnly? {} : setConfiguration(true)} readOnly={isReadOnly} /> Annual Target
-                  <input className='form-check-input me-1' style={{ marginLeft: 5, }} type="radio" value="monthly" name="monthly" checked={!configuration} onChange={() => isReadOnly? {} : setConfiguration(false)} readOnly={isReadOnly}/> Monthly Target
+                  <input className='form-check-input me-1' type="radio" value="annual" name="annual" checked={configuration} onChange={() => isReadOnly ? {} : setConfiguration(true)} readOnly={isReadOnly} /> Annual Target
+                  <input className='form-check-input me-1' style={{ marginLeft: 5, }} type="radio" value="monthly" name="monthly" checked={!configuration} onChange={() => isReadOnly ? {} : setConfiguration(false)} readOnly={isReadOnly} /> Monthly Target
                 </div>
               </div>
             </div>
-          </div>
+          </div>}
           <div className='col-9'>
             <div className='card card-flush'>
               <div className='card-body pt-0 mt-7'>
@@ -237,6 +245,8 @@ const ForecastTargetSalesForm: FC = () => {
                       loadOptions={loadOutlet}
                       placeholder='-'
                       isDisabled={isReadOnly}
+                      isValid={!Boolean(errors?.outlet_guid)}
+                      errorMessage={errors?.outlet_guid}
                       value={values?.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
                       onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
                     />
@@ -245,7 +255,7 @@ const ForecastTargetSalesForm: FC = () => {
                     <label className='form-label'>Select Period</label>
                     {configuration &&
                       <DropdownSelect
-                        options={optionsPeriod}
+                        options={periode}
                         placeholder='-'
                         isValid={!Boolean(errors?.year)}
                         errorMessage={errors?.year}
@@ -315,7 +325,7 @@ const ForecastTargetSalesForm: FC = () => {
             onChange={(value: any) => {
               value.map((item: { sales_target: any; product_quantity_target: any }) => (
                 {
-                  ...item, 
+                  ...item,
                   sales_target: `${item.sales_target}`,
                   product_quantity_target: `${item.product_quantity_target}`
                 }

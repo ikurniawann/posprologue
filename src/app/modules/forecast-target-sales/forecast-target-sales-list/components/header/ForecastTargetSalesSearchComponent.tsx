@@ -3,6 +3,8 @@ import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
 import { initialFilter } from '../../../core/_models'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 
 const ForecastTargetSalesSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -16,16 +18,17 @@ const ForecastTargetSalesSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({
-        //   filter: { ...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm) },
-        //   ...updateState,
-        // })
+        updateState({
+          filter: { ...initialFilter.filter, year: parseInt(searchTerm), set_year: Boolean(searchTerm) },
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
     // More details about useDebounce: https://usehooks.com/useDebounce/
   )
 
+ 
   return (
     <div className='card-title'>
       {/* begin::Search */}
