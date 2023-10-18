@@ -74,6 +74,7 @@ const ProductGeneral = () => {
     initialValues: generalFormValue || productInitialValue,
     validateOnMount: false,
     validateOnBlur: true,
+    validateOnChange: true,
     onSubmit: async (values) => {
       const body = {
         brand_partnership_id: '',
@@ -169,7 +170,7 @@ const ProductGeneral = () => {
   }, [id, data])
 
   useEffect(() => {
-    updateGeneralFormValid(isValid) 
+    updateGeneralFormValid(isValid)
     updateGeneralFormValue(values)
   }, [values, isValid])
 

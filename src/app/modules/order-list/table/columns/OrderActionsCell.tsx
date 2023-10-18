@@ -1,5 +1,5 @@
 import {FC, useState} from 'react'
-import {AssignTherapistModal} from '../../../apps/book-order/components/AssignTherapistModal'
+import {AssignTherapistModal} from '../../../book-order/components/AssignTherapistModal'
 
 type Props = {
   data: any

@@ -1,6 +1,6 @@
 import clsx from 'clsx'
-import { FC, FocusEventHandler, ReactNode } from 'react'
-import Select, { ActionMeta, GroupBase, OptionsOrGroups, components, Options } from 'react-select'
+import {FC, FocusEventHandler, ReactNode} from 'react'
+import Select, {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
 import Creatable from 'react-select/creatable'
 
 type Props = {
@@ -52,7 +52,7 @@ const DropdownSelect: FC<Props> = ({
             />
           ),
         }}
-        onBlur={onBlur}
+        // onBlur={onBlur}
         isMulti={isMulti}
         options={options}
         onChange={onChange}
@@ -78,7 +78,10 @@ const DropdownSelect: FC<Props> = ({
             />
           ),
           Input: (props) => (
-            <components.Input {...props} className={clsx(props.className, 'custom-dropdown-input')} />
+            <components.Input
+              {...props}
+              className={clsx(props.className, 'custom-dropdown-input')}
+            />
           ),
         }}
         isMulti={isMulti}
@@ -95,4 +98,4 @@ const DropdownSelect: FC<Props> = ({
   )
 }
 
-export { DropdownSelect }
+export {DropdownSelect}

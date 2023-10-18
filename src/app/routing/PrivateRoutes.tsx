@@ -17,14 +17,14 @@ import { MenuTestPage } from '../pages/MenuTestPage'
 const PrivateRoutes = () => {
   const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
   const PosPage = lazy(() => import('../modules/pos/PosPage'))
-  const OrderPage = lazy(() => import('../modules/apps/order-list/OrderPage'))
+  const OrderPage = lazy(() => import('../modules/order-list/OrderPage'))
   const TransactionHistoryPage = lazy(
     () => import('../modules/transaction-history/TransactionHistoryPage')
   )
   const TransactionReportPage = lazy(
     () => import('../modules/report-transaction/TransactionReportPage')
   )
-  const BookOrderPage = lazy(() => import('../modules/apps/book-order/BookOrder'))
+  const BookOrderPage = lazy(() => import('../modules/book-order/BookOrder'))
   const KpiDashboard = lazy(() => import('../../app/modules/kpi-home/KpiDashboard'))
   const KpiDetailTherapist = lazy(() => import('../modules/kpi-home/KpiDetailTherapist'))
   const KpiDetailManager = lazy(() => import('../modules/kpi-home/KpiDetailManager'))

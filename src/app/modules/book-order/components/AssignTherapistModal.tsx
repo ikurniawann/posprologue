@@ -357,13 +357,14 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
           </div>
         </div>
       </Modal>
-      <SelectTreatmentModal
+      {/* <SelectTreatmentModal
+        outlet_id=''
         prevData={form.treatment}
         onSave={(data: Treatment[]) => {
           setForm({...form, treatment: data})
           closeSelectTreatment()
         }}
-      />
+      /> */}
     </>
   )
 }

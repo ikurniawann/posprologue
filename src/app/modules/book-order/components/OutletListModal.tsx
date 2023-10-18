@@ -1,6 +1,6 @@
 import {FC, useState} from 'react'
 import {Modal} from 'react-bootstrap'
-import {KTIcon} from '../../../../../_metronic/helpers'
+import {KTIcon} from '@/_metronic/helpers'
 
 type Props = {
   show: boolean

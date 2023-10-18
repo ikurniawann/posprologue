@@ -11,7 +11,7 @@ import {PrivateRoutes} from './PrivateRoutes'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Logout, AuthPage, useAuth} from '../modules/auth'
 import {App} from '../App'
-import OrderWrapper from '../modules/apps/order/Order'
+import OrderWrapper from '../modules/order/Order'
 
 /**
  * Base URL of the website.
@@ -28,7 +28,7 @@ const AppRoutes: FC = () => {
         <Route element={<App />}>
           <Route path='error/*' element={<ErrorsPage />} />
           <Route path='logout' element={<Logout />} />
-          <Route path='order' element={<OrderWrapper />} />
+          <Route path='order/:id' element={<OrderWrapper />} />
           {currentUser && token ? (
             <>
               <Route path='/*' element={<PrivateRoutes />} />
