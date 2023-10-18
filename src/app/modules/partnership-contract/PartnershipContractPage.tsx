@@ -1,6 +1,7 @@
-import { PageLink, PageTitle } from '@/_metronic/layout/core'
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import {PageLink, PageTitle} from '@/_metronic/layout/core'
+import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import PartnershipContractListWrapper from './partnership-contract-list/PartnershipContractList'
+import EditPartnershipContractWrapper from './partnership-contract-edit/PartnershipContractEdit'
 
 const partnershipContractBreadcrumbs: Array<PageLink> = [
   {
@@ -47,33 +48,39 @@ const PartnershipContractPage = () => {
             </>
           }
         />
-        {/* <Route
-            path='/add'
-            element={
-              <>
-                <PageTitle breadcrumbs={addOutletBreadcrumbs}>Add Outlet</PageTitle>
-                <EditOutletWrapper />
-              </>
-            }
-          /> */}
-        {/* <Route
-            path='/edit/:id'
-            element={
-              <>
-                <PageTitle breadcrumbs={addOutletBreadcrumbs}>Edit Outlet</PageTitle>
-                <EditOutletWrapper />
-              </>
-            }
-          />
-          <Route
-            path='/detail/:id'
-            element={
-              <>
-                <PageTitle breadcrumbs={addOutletBreadcrumbs}>Outlet Detail</PageTitle>
-                <EditOutletWrapper />
-              </>
-            }
-          /> */}
+        <Route
+          path='partnership-contract/add'
+          element={
+            <>
+              <PageTitle breadcrumbs={addPartnershipContractBreadcrumbs}>
+                Add Partnership Contract
+              </PageTitle>
+              <EditPartnershipContractWrapper />
+            </>
+          }
+        />
+        <Route
+          path='partnership-contract/edit/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addPartnershipContractBreadcrumbs}>
+                Edit Partnership Contract
+              </PageTitle>
+              <EditPartnershipContractWrapper />
+            </>
+          }
+        />
+        <Route
+          path='partnership-contract/detail/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addPartnershipContractBreadcrumbs}>
+                Partnership Contract Detail
+              </PageTitle>
+              <EditPartnershipContractWrapper />
+            </>
+          }
+        />
         <Route index element={<Navigate to='/master-data/outlet/partnership-contract/list' />} />
       </Route>
     </Routes>
