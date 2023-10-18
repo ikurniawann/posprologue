@@ -1,17 +1,15 @@
-import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
-import {useQuery} from 'react-query'
 import {
-  initialQueryState,
-  PaginationState,
   QUERIES,
   WithChildren,
-  WITPaginationState,
+  WITPaginationState
 } from '@/_metronic/helpers'
-import {BaseResponse} from '../../../../_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '../../../../_metronic/helpers/crud-helper/base-request'
-import {FilterOutlet, initialFilterOutlet, Outlet} from './_models'
-import {getOutlets} from './_requests'
-import {useQueryRequest} from './QueryRequestProvider'
+import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
+import { useQuery } from 'react-query'
+import { BaseResponse } from '../../../../_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '../../../../_metronic/helpers/crud-helper/base-request'
+import { FilterOutletContract, initialFilterOutletContract, OutletContract } from './_models'
+import { getOutletContracts } from './_requests'
+import { useQueryRequest } from './ContractQueryRequestProvider'
 
 /**
  * Begin: Initial Values
@@ -19,7 +17,7 @@ import {useQueryRequest} from './QueryRequestProvider'
 export const initialQueryResponse = {
   refetch: () => {},
   isLoading: false,
-  request: initialFilterOutlet,
+  request: initialFilterOutletContract,
 }
 
 /**
@@ -28,25 +26,25 @@ export const initialQueryResponse = {
  * It used for context response wrapper, so the response can
  * called everywhere, as long as it wrapped inside the context
  */
-type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<Outlet>> | undefined
+type ContractQueryResponseContextProps = {
+  response?: BaseResponse<Array<OutletContract>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterOutlet>
+  request: BaseRequest<FilterOutletContract>
 }
 
-function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
+function createResponseContext<T>(initialState: ContractQueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<Outlet>(initialQueryResponse)
+const ContractQueryResponseContext = createResponseContext<OutletContract>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
-const QueryResponseProvider: FC<WithChildren> = ({children}) => {
+const ContractQueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterOutlet>>(state)
+  const [request, setRequest] = useState<BaseRequest<FilterOutletContract>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -60,21 +58,21 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.OUTLET_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.OUTLET_CONTRACT_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getOutlets(request)
+      return getOutletContracts(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
 
   return (
-    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+    <ContractQueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
       {children}
-    </QueryResponseContext.Provider>
+    </ContractQueryResponseContext.Provider>
   )
 }
 
-const useQueryResponse = () => useContext(QueryResponseContext)
+const useQueryResponse = () => useContext(ContractQueryResponseContext)
 
 const useQueryResponseData = () => {
   const {response} = useQueryResponse()
@@ -108,9 +106,10 @@ const useQueryResponseLoading = (): boolean => {
 }
 
 export {
-  QueryResponseProvider,
+  ContractQueryResponseProvider,
   useQueryResponse,
   useQueryResponseData,
   useQueryResponseLoading,
-  useQueryResponsePagination,
+  useQueryResponsePagination
 }
+

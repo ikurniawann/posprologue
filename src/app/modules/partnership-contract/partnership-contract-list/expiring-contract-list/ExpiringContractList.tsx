@@ -1,6 +1,8 @@
-import {FC} from 'react'
-import {KTCard} from '../../../../../_metronic/helpers'
-import {ExpiringContractListHeader} from './components/header/ExpiringContractListHeader'
+import { FC } from 'react'
+import { KTCard } from '../../../../../_metronic/helpers'
+import { ExpiringContractQueryRequestProvider } from '../../core/ExpiringContractQueryRequestProvider'
+import { ExpiringContractQueryResponseProvider } from '../../core/ExpiringContractQueryResponseProvider'
+import { ExpiringContractListHeader } from './components/header/ExpiringContractListHeader'
 import { ExpiringContractTable } from './table/ExpiringContractListTable'
 
 const ExpiringContractListPage: FC = () => {
@@ -14,4 +16,14 @@ const ExpiringContractListPage: FC = () => {
   )
 }
 
-export default ExpiringContractListPage
+const ExpiringContractListWrapper: FC = () => {
+  return (
+    <ExpiringContractQueryRequestProvider>
+      <ExpiringContractQueryResponseProvider>
+        <ExpiringContractListPage />
+      </ExpiringContractQueryResponseProvider>
+    </ExpiringContractQueryRequestProvider>
+  )
+}
+
+export default ExpiringContractListWrapper

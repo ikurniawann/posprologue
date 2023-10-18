@@ -9,7 +9,7 @@ import {
   initialListView,
 } from '@/_metronic/helpers'
 import { FC, createContext, useContext, useMemo, useState } from 'react'
-import { useQueryResponse, useQueryResponseData } from './QueryResponseProvider'
+import { useQueryResponse, useQueryResponseData } from './ContractQueryResponseProvider'
 
 const ListViewContext = createContext<ListViewContextProps>(initialListView)
 

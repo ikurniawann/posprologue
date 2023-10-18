@@ -11,9 +11,9 @@ import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
 import { useEffect, useState } from 'react'
 import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../../core/QueryResponseProvider'
-import { initialFilterOutlet } from '../../../../core/_models'
+import { useQueryRequest } from '../../../../core/ContractQueryRequestProvider'
+import { useQueryResponse } from '../../../../core/ContractQueryResponseProvider'
+import { initialFilterOutletContract } from '../../../../core/_models'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -66,17 +66,18 @@ const ContractListFilter = () => {
     })
     updateState({
       filter: {
-        ...initialFilterOutlet.filter,
-        name: '',
-        set_name: false,
-        set_brand_id: false,
-        brand_id: '',
-        set_sub_brand_id: false,
-        sub_brand_id: '',
-        set_region_id: false,
-        region_id: '',
-        set_city_id: false,
-        city_id: '',
+        ...initialFilterOutletContract.filter,
+        set_outlet_guid: false,
+        outlet_guid: '',
+        set_partner_organization_guid: false,
+        partner_organization_guid: '',
+        set_status: false,
+        status: [],
+        set_date: false,
+        start_date: '',
+        end_date: '',
+        set_expiring_in_month: false,
+        expiring_in_month: 2,
       },
       ...updateState,
     })
@@ -85,17 +86,28 @@ const ContractListFilter = () => {
   const filterData = () => {
     updateState({
       filter: {
-        ...initialFilterOutlet.filter,
-        name: outletName,
-        set_name: Boolean(outletName),
-        set_brand_id: Boolean(brandId),
-        brand_id: brandId,
-        set_sub_brand_id: Boolean(subBrandId),
-        sub_brand_id: subBrandId,
-        set_region_id: Boolean(region),
-        region_id: region,
-        set_city_id: Boolean(city),
-        city_id: city,
+        ...initialFilterOutletContract.filter,
+        // name: outletName,
+        // set_name: Boolean(outletName),
+        // set_brand_id: Boolean(brandId),
+        // brand_id: brandId,
+        // set_sub_brand_id: Boolean(subBrandId),
+        // sub_brand_id: subBrandId,
+        // set_region_id: Boolean(region),
+        // region_id: region,
+        // set_city_id: Boolean(city),
+        // city_id: city,
+        set_outlet_guid: false,
+        outlet_guid: '',
+        set_partner_organization_guid: false,
+        partner_organization_guid: '',
+        set_status: false,
+        status: [],
+        set_date: false,
+        start_date: '',
+        end_date: '',
+        set_expiring_in_month: false,
+        expiring_in_month: 2,
       },
       ...updateState,
     })
@@ -132,7 +144,7 @@ const ContractListFilter = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.city_id,
         label: item.name,
-      })) 
+      }))
 
       return options
     } catch (error) {

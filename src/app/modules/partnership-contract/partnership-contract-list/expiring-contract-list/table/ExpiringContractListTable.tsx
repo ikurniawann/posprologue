@@ -1,11 +1,10 @@
 import { KTCardBody } from '@/_metronic/helpers'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
 import { useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { useQueryResponseData, useQueryResponseLoading } from '../../../core/QueryResponseProvider'
-import { Outlet } from '../../../core/_models'
+import { Row, useTable } from 'react-table'
+import { useQueryResponseData, useQueryResponseLoading } from '../../../core/ExpiringContractQueryResponseProvider'
+import { OutletContract } from '../../../core/_models'
 import { ExpiringContractListPagination } from '../components/pagination/ExpiringContractListPagination'
-import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { expiringContractColumns } from './columns/_columns'
 
@@ -29,14 +28,14 @@ const ExpiringContractTable = () => {
         >
           {/* <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<Outlet>) => (
+              {headers.map((column: ColumnInstance<OutletContract>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead> */}
           <tbody className='text-gray-600 fw-bold' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<Outlet>, i) => {
+              rows.map((row: Row<OutletContract>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })

@@ -6,6 +6,7 @@ const QUERIES = {
   EMPLOYEE_LIST: 'employee-list',
   CONTRACT_EMPLOYEE_LIST: 'contract-employee-list',
   OUTLET_LIST: 'outlets-list',
+  OUTLET_CONTRACT_LIST: 'outlet-contract-list',
   CUSTOMER_LIST: 'customer-list',
   PARTNER_ORGANIZER_LIST: 'partner-organizer-list',
   FORECAST_TARGET_SALES: 'forecast-target-sales-list',

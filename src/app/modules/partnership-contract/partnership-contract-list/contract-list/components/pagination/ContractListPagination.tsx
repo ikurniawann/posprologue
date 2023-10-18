@@ -1,10 +1,10 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
-import { useQueryRequest } from '../../../../core/QueryRequestProvider'
+import { useQueryRequest } from '../../../../core/ContractQueryRequestProvider'
 import {
   useQueryResponseLoading,
   useQueryResponsePagination,
-} from '../../../../core/QueryResponseProvider'
+} from '../../../../core/ContractQueryResponseProvider'
 
 const ContractListPagination = () => {
   const pagination = useQueryResponsePagination()

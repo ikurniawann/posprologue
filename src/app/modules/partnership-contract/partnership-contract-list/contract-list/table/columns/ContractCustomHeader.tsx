@@ -1,13 +1,13 @@
 import clsx from 'clsx'
-import {FC, PropsWithChildren, useMemo} from 'react'
-import {HeaderProps} from 'react-table'
-import {useQueryRequest} from '../../../../core/QueryRequestProvider'
-import {initialFilterOutlet, Outlet} from '../../../../core/_models'
+import { FC, PropsWithChildren, useMemo } from 'react'
+import { HeaderProps } from 'react-table'
+import { useQueryRequest } from '../../../../core/ContractQueryRequestProvider'
+import { OutletContract, initialFilterOutletContract } from '../../../../core/_models'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<Outlet>>
+  tableProps: PropsWithChildren<HeaderProps<OutletContract>>
 }
 const ContractCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
@@ -26,19 +26,19 @@ const ContractCustomHeader: FC<Props> = ({className, title, tableProps}) => {
 
     if (!isSelectedForSorting) {
       // enable sort asc
-      updateState({order: id, sort: 'ASC', ...initialFilterOutlet})
+      updateState({order: id, sort: 'ASC', ...initialFilterOutletContract})
       return
     }
 
     if (isSelectedForSorting && sort !== undefined) {
       if (sort === 'ASC') {
         // enable sort desc
-        updateState({order: id, sort: 'DESC', ...initialFilterOutlet})
+        updateState({order: id, sort: 'DESC', ...initialFilterOutletContract})
         return
       }
 
       // disable sort
-      updateState({sort: undefined, order: undefined, ...initialFilterOutlet})
+      updateState({sort: undefined, order: undefined, ...initialFilterOutletContract})
     }
   }
 
@@ -57,4 +57,5 @@ const ContractCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   )
 }
 
-export {ContractCustomHeader}
+export { ContractCustomHeader }
+

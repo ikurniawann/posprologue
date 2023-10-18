@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState } from 'react'
 import { KTIcon, useDebounce } from '../../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../../core/QueryRequestProvider'
-import { initialFilterOutlet } from '../../../../core/_models'
+import { useQueryRequest } from '../../../../core/ContractQueryRequestProvider'
+import { initialFilterOutletContract } from '../../../../core/_models'
 
 const ExpiringContractListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -17,7 +17,7 @@ const ExpiringContractListSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: {...initialFilterOutlet.filter, name: searchTerm, set_name: Boolean(searchTerm)},
+          filter: {...initialFilterOutletContract.filter, outlet_guid: searchTerm, set_outlet_guid: Boolean(searchTerm)},
           ...updateState,
         })
       }
@@ -35,7 +35,7 @@ const ExpiringContractListSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search Outlet Name'
+          placeholder='Search Partnership Contract'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
