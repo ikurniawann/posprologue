@@ -45,9 +45,7 @@ const cmsInitialValue: CmsInitialValue = {
   title: '',
   content: '',
   status_post: '', // ENUM {draft, published}
-  thumbnail_image: [
-    ''
-  ],
+  thumbnail_image: [],
   tags: [], // GUID(s) of masterdata_value, category : CMS Tags
   file_upload: [
   ]
@@ -165,6 +163,32 @@ const CmsForm = () => {
 
       }
 
+      if (fileUploads) {
+        let datas = [{
+          url: "",
+          file_name: "",
+          file_extension: ""
+        }];
+        datas = [];
+        // Use for await...of to iterate over the response body
+        for await (const file of fileUploads) {
+          const preview = file as File;
+          let data = await mediaUpload(preview);
+          const item = data.data.url!;
+          const newItem = {
+            url: item,
+            file_name: preview.name.replaceAll('.' + preview.name.split('.').pop() ?? '', ''),
+            file_extension: preview.name.split('.').pop() ?? ''
+          };
+
+          const newDatas = [...datas, newItem];
+          datas = newDatas;
+        }
+
+        values.file_upload = [...values.file_upload, ...datas];
+
+      }
+
       if (values.category) {
         values.category = values.category.map((item) => (
           item.value
@@ -263,22 +287,22 @@ const CmsForm = () => {
   }
 
   const processFileUpload = async (acceptedFiles) => {
-    const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
+    // const arrFiles: any = await Promise.all(
+    //   acceptedFiles.map((file) => {
+    //     return new Promise((resolve) => {
+    //       const reader = new FileReader()
 
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
-          }
-          reader.readAsDataURL(file)
-        })
-      })
-    )
-    setFileUploads(arrFiles)
+    //       reader.onabort = () => console.log('file reading was aborted')
+    //       reader.onerror = () => console.log('file reading has failed')
+    //       reader.onload = () => {
+    //         const binaryStr = reader.result
+    //         resolve(binaryStr)
+    //       }
+    //       reader.readAsDataURL(file)
+    //     })
+    //   })
+    // )
+    setFileUploads(acceptedFiles)
   }
 
   return (
@@ -430,7 +454,7 @@ const CmsForm = () => {
                           style={{ display: 'block' }}
                         />
                         <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                          {fileUploads?.length === 0 && (
+                          {fileUploads?.length === 0 && values.file_upload?.length === 0 && (
                             <div className='dz-message needsclick'>
                               <i className='ki-duotone ki-file-up text-primary fs-3x'>
                                 <span className='path1' />
@@ -444,7 +468,7 @@ const CmsForm = () => {
                               </div>
                             </div>
                           )}
-                          {fileUploads?.length > 0 && (
+                          {(fileUploads?.length > 0 || values.file_upload?.length > 0) && (
                             <div className='row'>
                               {fileUploads?.map((file, index) => (
                                 <div className='col-2' key={`file-${index}`}>
@@ -457,6 +481,7 @@ const CmsForm = () => {
                                       data-kt-image-input-action='change'
                                       data-bs-toggle='tooltip'
                                       title='Change avatar'
+                                      type='button'
                                       onClick={() => {
                                         const copyFiles = [...fileUploads]
                                         setFileUploads(copyFiles.filter((_, i) => i !== index))
@@ -467,6 +492,28 @@ const CmsForm = () => {
                                   </div>
                                 </div>
                               ))}
+                               {values.file_upload?.map((file, index) => (
+                                    <div className='col-2' key={`file-${index}`}>
+                                      <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                        <div className='ratio ratio-1x1 w-100'>
+                                          <KTIcon iconName={'file'} className='fs-5x' />
+                                        </div>
+                                        <button
+                                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                          data-kt-image-input-action='change'
+                                          data-bs-toggle='tooltip'
+                                          title='Change avatar'
+                                          type='button'
+                                          onClick={() => {
+                                            const copyFiles = [...values.file_upload]
+                                            setValues({ ...values, file_upload: copyFiles.filter((_, i) => i !== index) })
+                                          }}
+                                        >
+                                          <KTIcon iconName='abstract-11' />
+                                        </button>
+                                      </div>
+                                    </div>
+                                  ))}
                             </div>
                           )}
                         </div>
