@@ -10,6 +10,8 @@ import {useQueryResponse} from '../../../../core/ContractQueryResponseProvider'
 import {initialFilterOutletContract} from '../../../../core/_models'
 import {initialFilterPartnerOrganization} from '@/app/modules/outlet/core/_models'
 import {getPartnerOrganizations} from '@/app/modules/partner-organization/core/_requests'
+import {DropdownOutlet} from '@/app/modules/partnership-contract/partnership-contract-edit/components/DropdownOutlet'
+import {FilterDropdownOutlet} from '@/app/modules/partnership-contract/partnership-contract-edit/components/FilterDropdownOutlet'
 
 const optionsStatus = [
   {value: 'active', label: 'Active'},
@@ -20,7 +22,7 @@ const ContractListFilter = () => {
   const {updateState} = useQueryRequest()
   const {isLoading} = useQueryResponse()
 
-  const [outletName, setOutletName] = useState<string>('')
+  const [selectedOutlet, setSelectedOutlet] = useState<any>([])
   const [partnerOrganizationList, setPartnerOrganizationList] = useState<any>([])
   const [selectedStatus, setSelectedStatus] = useState<any>([])
   const [selectedPartnerOrganization, setSelectedPartnerOrganization] = useState<any>([])
@@ -48,6 +50,7 @@ const ContractListFilter = () => {
   }
 
   const resetData = () => {
+    setSelectedOutlet([])
     setSelectedStatus([])
     setSelectedPartnerOrganization([])
     updateState({
@@ -80,8 +83,8 @@ const ContractListFilter = () => {
     updateState({
       filter: {
         ...initialFilterOutletContract.filter,
-        set_outlet_guid: false,
-        outlet_guid: '',
+        set_outlet_guid: Boolean(selectedOutlet),
+        outlet_guid: selectedOutlet.value,
         set_partner_organization_guid: Boolean(selectedPartnerOrganization),
         partner_organization_guid: selectedPartnerOrganization.value,
         set_status: Boolean(statusList.length > 0),
@@ -127,14 +130,15 @@ const ContractListFilter = () => {
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
-            {/* <div className='mb-10'>
+            <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Outlet Name:</label>
-              <InputGroup
-                placeholder='Outlet Name'
-                value={outletName}
-                onChange={(e) => setOutletName(e.target.value)}
+              <FilterDropdownOutlet
+                currentValue={selectedOutlet || null}
+                onValueChange={(newValue) => {
+                  setSelectedOutlet(newValue)
+                }}
               />
-            </div> */}
+            </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Partner Organization:</label>
               <DropdownAsyncSelect
