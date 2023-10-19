@@ -7,22 +7,12 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { createCms, getCmsById, updateCms } from '../../core/_requests'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import moment from 'moment'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { useDropzone } from 'react-dropzone'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { mediaUpload } from '@/app/core/media/_requests'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { initialFilterMasterData } from '@/app/core/master-data/_models'
 import { createMasterData, getMasterDataDropdown } from '@/app/core/master-data/_requests'
 import ReactQuill from 'react-quill'
-import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 const cmsScheme = Yup.object().shape({
   tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
@@ -49,15 +39,13 @@ type CmsInitialValue = {
   file_upload: any[]
 }
 
-const cmsInitialValue : CmsInitialValue = {
+const cmsInitialValue: CmsInitialValue = {
   platform_type: 'mobile-app', // ENUM {all, web-app, mobile-app}
-  category: null, 
+  category: null,
   title: '',
   content: '',
   status_post: '', // ENUM {draft, published}
-  thumbnail_image: [
-    ''
-  ],
+  thumbnail_image: [],
   tags: [], // GUID(s) of masterdata_value, category : CMS Tags
   file_upload: [
   ]
@@ -73,7 +61,8 @@ const CmsForm = () => {
   const navigate = useNavigate()
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const [thumbnailImages, setThumbnailImages] = useState([])
+  const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
+  const [thumbnailImages, setThumbnailImages] = useState<any>([])
   const [fileUploads, setFileUploads] = useState([])
   const [tags, setTags] = useState<any>([])
 
@@ -150,7 +139,7 @@ const CmsForm = () => {
     }
   };
 
-  const { handleChange, handleBlur, values, errors, isValid, handleSubmit, setFieldValue, setValues, touched } = useFormik({
+  const { handleChange, handleBlur, values, errors, handleSubmit, setFieldValue, setValues, touched } = useFormik({
     validationSchema: cmsScheme,
     initialValues: cmsInitialValue,
     validateOnMount: false,
@@ -158,23 +147,55 @@ const CmsForm = () => {
     validateOnChange: true,
     onSubmit: async (values) => {
 
-      if (selectedFile) {
-        try {
-          const preview = selectedFile.file;
-          const data = await mediaUpload(preview);
-          // values.profile_picture = data.data.url!;
-        } catch (error) {
-          console.log(error);
+      if (thumbnailImages) {
+        let datas = [''];
+
+        // Use for await...of to iterate over the response body
+        for await (const file of thumbnailImages) {
+          const preview = file;
+          let data = await mediaUpload(preview);
+          const item = data.data.url!;
+          const newDatas = [...datas, item];
+          datas = newDatas;
         }
+
+        values.thumbnail_image = [...values.thumbnail_image, ...datas.filter((item) => item !== '')];
+
       }
 
-      if(values.category){
-        values.category = values.category.map((item, index) => (
+      if (fileUploads) {
+        let datas = [{
+          url: "",
+          file_name: "",
+          file_extension: ""
+        }];
+        datas = [];
+        // Use for await...of to iterate over the response body
+        for await (const file of fileUploads) {
+          const preview = file as File;
+          let data = await mediaUpload(preview);
+          const item = data.data.url!;
+          const newItem = {
+            url: item,
+            file_name: preview.name.replaceAll('.' + preview.name.split('.').pop() ?? '', ''),
+            file_extension: preview.name.split('.').pop() ?? ''
+          };
+
+          const newDatas = [...datas, newItem];
+          datas = newDatas;
+        }
+
+        values.file_upload = [...values.file_upload, ...datas];
+
+      }
+
+      if (values.category) {
+        values.category = values.category.map((item) => (
           item.value
         ))
       }
 
-      if(values.tags){
+      if (values.tags) {
         values.tags = values.tags.map((item, index) => (
           item.value
         ))
@@ -202,12 +223,12 @@ const CmsForm = () => {
       const data = response?.response?.data
       setValues({
         platform_type: 'mobile-app',
-        category: data?.category_data?.map((x) => ({label: x.category, value: x.guid})) || [],
+        category: data?.category_data?.map((x) => ({ label: x.category, value: x.guid })) || [],
         title: data?.title || '',
         content: data?.content || '',
         status_post: data?.status_post || 'published',
         thumbnail_image: data?.thumbnail_image || [],
-        tags: data?.tags_data?.map((x) => ({label: x.category, value: x.guid})) || [], // GUID(s) of masterdata_value, category : CMS Tags
+        tags: data?.tags_data?.map((x) => ({ label: x.category, value: x.guid })) || [], // GUID(s) of masterdata_value, category : CMS Tags
         file_upload: data?.file_upload || []
       })
     }
@@ -231,17 +252,21 @@ const CmsForm = () => {
     processFileUpload(acceptedFiles)
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop, accept: {
-    'image/png': ['.png'],
-    'image/jpg': ['.jpg', '.jpeg'],
-  }, })
-  
-  // const { getInputProps : getInputFileProps } = useDropzone({ onDrop : onDropFile, accept: {
-  //   'application/pdf': ['.pdf'],
-  //   'application/xlsx': ['.xlsx'],
-  // },})
+  const { getInputProps } = useDropzone({
+    onDrop, accept: {
+      'image/png': ['.png'],
+      'image/jpg': ['.jpg', '.jpeg'],
+    },
+  })
 
-  const processFile = async (acceptedFiles) => {
+  const { getInputProps: getInputFileProps } = useDropzone({
+    onDrop: onDropFile, accept: {
+      'application/pdf': ['.pdf'],
+      'application/xlsx': ['.xlsx'],
+    },
+  })
+
+  const processFile = async (acceptedFiles: File[]) => {
     const arrFiles: any = await Promise.all(
       acceptedFiles.map((file) => {
         return new Promise((resolve) => {
@@ -257,26 +282,27 @@ const CmsForm = () => {
         })
       })
     )
-    setThumbnailImages(arrFiles)
+    setThumbnailPreviewImages(arrFiles)
+    setThumbnailImages(acceptedFiles)
   }
-  
-  const processFileUpload = async (acceptedFiles) => {
-    const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
 
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
-          }
-          reader.readAsDataURL(file)
-        })
-      })
-    )
-    setFileUploads(arrFiles)
+  const processFileUpload = async (acceptedFiles) => {
+    // const arrFiles: any = await Promise.all(
+    //   acceptedFiles.map((file) => {
+    //     return new Promise((resolve) => {
+    //       const reader = new FileReader()
+
+    //       reader.onabort = () => console.log('file reading was aborted')
+    //       reader.onerror = () => console.log('file reading has failed')
+    //       reader.onload = () => {
+    //         const binaryStr = reader.result
+    //         resolve(binaryStr)
+    //       }
+    //       reader.readAsDataURL(file)
+    //     })
+    //   })
+    // )
+    setFileUploads(acceptedFiles)
   }
 
   return (
@@ -318,14 +344,14 @@ const CmsForm = () => {
                     />
                   </div>
                   <div className='col-6 mb-10'>
-                  <label className='required form-label'>Content</label>
-                  <ReactQuill
-                    theme='snow'
-                    value={values.content}
-                    onChange={handleChange('content')}
-                    readOnly={isReadOnly}
+                    <label className='required form-label'>Content</label>
+                    <ReactQuill
+                      theme='snow'
+                      value={values.content}
+                      onChange={handleChange('content')}
+                      readOnly={isReadOnly}
                     // onBlur={handleBlur('content')}
-                  />
+                    />
                   </div>
                   <div className='col-6 mb-10'>
                     <label className='required form-label'>Status Post</label>
@@ -349,7 +375,7 @@ const CmsForm = () => {
                           style={{ display: 'block' }}
                         />
                         <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                          {thumbnailImages?.length === 0 && (
+                          {(thumbnailPreviewImages?.length === 0 && values.thumbnail_image.length === 0) && (
                             <div className='dz-message needsclick'>
                               <i className='ki-duotone ki-file-up text-primary fs-3x'>
                                 <span className='path1' />
@@ -363,9 +389,9 @@ const CmsForm = () => {
                               </div>
                             </div>
                           )}
-                          {thumbnailImages?.length > 0 && (
+                          {(thumbnailPreviewImages?.length > 0 || values.thumbnail_image.length > 0) && (
                             <div className='row'>
-                              {thumbnailImages?.map((file, index) => (
+                              {thumbnailPreviewImages?.map((file, index) => (
                                 <div className='col-2' key={`file-${index}`}>
                                   <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
                                     <div className='ratio ratio-1x1 w-100'>
@@ -376,9 +402,34 @@ const CmsForm = () => {
                                       data-kt-image-input-action='change'
                                       data-bs-toggle='tooltip'
                                       title='Change avatar'
+                                      type='button'
                                       onClick={() => {
                                         const copyFiles = [...thumbnailImages]
+                                        const copyPreviewFiles = [...thumbnailPreviewImages]
+                                        setThumbnailPreviewImages(copyPreviewFiles.filter((_, i) => i !== index))
                                         setThumbnailImages(copyFiles.filter((_, i) => i !== index))
+                                      }}
+                                    >
+                                      <KTIcon iconName='abstract-11' />
+                                    </button>
+                                  </div>
+                                </div>
+                              ))}
+                              {values.thumbnail_image?.map((file, index) => (
+                                <div className='col-2' key={`file-${index}`}>
+                                  <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                    <div className='ratio ratio-1x1 w-100'>
+                                      <img src={file} className='rounded object-fit-cover' />
+                                    </div>
+                                    <button
+                                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                      data-kt-image-input-action='change'
+                                      data-bs-toggle='tooltip'
+                                      title='Change avatar'
+                                      type='button'
+                                      onClick={() => {
+                                        const copyFiles = [...values.thumbnail_image]
+                                        setValues({ ...values, thumbnail_image: copyFiles.filter((_, i) => i !== index) })
                                       }}
                                     >
                                       <KTIcon iconName='abstract-11' />
@@ -390,7 +441,7 @@ const CmsForm = () => {
                           )}
                         </div>
                       </div>
-                      <div className='text-muted fs-7'>Set the product media gallery.</div>
+                      <div className='text-muted fs-7'>Set the thumbnail media gallery.</div>
                     </div>
                   </div>
                   <div className='col-6'>
@@ -398,12 +449,12 @@ const CmsForm = () => {
                     <div className='card-body pt-0'>
                       <div className='fv-row mb-2 position-relative'>
                         <input
-                          // {...getInputFileProps()}
+                          {...getInputFileProps()}
                           className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
                           style={{ display: 'block' }}
                         />
                         <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                          {fileUploads?.length === 0 && (
+                          {fileUploads?.length === 0 && values.file_upload?.length === 0 && (
                             <div className='dz-message needsclick'>
                               <i className='ki-duotone ki-file-up text-primary fs-3x'>
                                 <span className='path1' />
@@ -417,19 +468,20 @@ const CmsForm = () => {
                               </div>
                             </div>
                           )}
-                          {fileUploads?.length > 0 && (
+                          {(fileUploads?.length > 0 || values.file_upload?.length > 0) && (
                             <div className='row'>
                               {fileUploads?.map((file, index) => (
                                 <div className='col-2' key={`file-${index}`}>
                                   <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
                                     <div className='ratio ratio-1x1 w-100'>
-                                    <KTIcon iconName={'file'} className='fs-2' />
+                                      <KTIcon iconName={'file'} className='fs-5x' />
                                     </div>
                                     <button
                                       className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                                       data-kt-image-input-action='change'
                                       data-bs-toggle='tooltip'
                                       title='Change avatar'
+                                      type='button'
                                       onClick={() => {
                                         const copyFiles = [...fileUploads]
                                         setFileUploads(copyFiles.filter((_, i) => i !== index))
@@ -440,47 +492,69 @@ const CmsForm = () => {
                                   </div>
                                 </div>
                               ))}
+                               {values.file_upload?.map((file, index) => (
+                                    <div className='col-2' key={`file-${index}`}>
+                                      <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                        <div className='ratio ratio-1x1 w-100'>
+                                          <KTIcon iconName={'file'} className='fs-5x' />
+                                        </div>
+                                        <button
+                                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                          data-kt-image-input-action='change'
+                                          data-bs-toggle='tooltip'
+                                          title='Change avatar'
+                                          type='button'
+                                          onClick={() => {
+                                            const copyFiles = [...values.file_upload]
+                                            setValues({ ...values, file_upload: copyFiles.filter((_, i) => i !== index) })
+                                          }}
+                                        >
+                                          <KTIcon iconName='abstract-11' />
+                                        </button>
+                                      </div>
+                                    </div>
+                                  ))}
                             </div>
                           )}
                         </div>
                       </div>
-                      <div className='text-muted fs-7'>Set the product media gallery.</div>
+                      <div className='text-muted fs-7'>Set the file upload.</div>
                     </div>
                   </div>
                   <div className='col-6 mb-10'>
                     <label className='form-label'>Tags</label>
                     <DropdownSelect
-                    options={tags}
-                    isCreatable
-                    isMulti
-                    onCreateOption={(inputValue) => {
-                      const body = {
-                        parent_id: '',
-                        category: "CMS Tags",
-                        value: inputValue
-                      };
-                      createMasterData(body).then(async () => {
-                        const newData = await loadTags();
-                        const guid = newData?.find((item) => 
-                          item.label === inputValue)?.value;
-                        
-                        setFieldValue('tags', [
-                          ...values.tags,
-                           {label: inputValue, value: guid},
-                      ])
+                      options={tags}
+                      isCreatable
+                      isMulti
+                      onCreateOption={(inputValue) => {
+                        const body = {
+                          parent_id: '',
+                          category: "CMS Tags",
+                          value: inputValue
+                        };
+                        createMasterData(body).then(async () => {
+                          const newData = await loadTags();
+                          const guid = newData?.find((item) =>
+                            item.label === inputValue)?.value;
 
-                      });
-                      
-                    }}
-                    onChange={(newValue) => setFieldValue('tags', newValue)}
-                    onBlur={handleBlur('tags')}
-                    value={values.tags}
-                    isDisabled={isReadOnly}
-                    placeholder='Select Tags'
-                  />
-                  {touched.tags && errors?.tags && (
-                    <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
-                  )}
+                          setFieldValue('tags', [
+                            ...values.tags,
+                            { label: inputValue, value: guid },
+                          ])
+
+                        });
+
+                      }}
+                      onChange={(newValue) => setFieldValue('tags', newValue)}
+                      onBlur={handleBlur('tags')}
+                      value={values.tags}
+                      isDisabled={isReadOnly}
+                      placeholder='Select Tags'
+                    />
+                    {touched.tags && errors?.tags && (
+                      <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -492,11 +566,11 @@ const CmsForm = () => {
                     Cancel
                   </a>
                 </Link>
-                <button 
-                  className='btn btn-primary' 
+                <button
+                  className='btn btn-primary'
                   type="submit">
-                    Save Changes
-                  </button>
+                  Save Changes
+                </button>
               </div>
             )}
           </div>

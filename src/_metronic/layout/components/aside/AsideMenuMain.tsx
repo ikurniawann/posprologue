@@ -88,7 +88,7 @@ export function AsideMenuMain() {
       <AsideMenuItem
         to='/sales-marketing/cms/list'
         icon='book'
-        title='Cms'
+        title='CMS'
       />
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>

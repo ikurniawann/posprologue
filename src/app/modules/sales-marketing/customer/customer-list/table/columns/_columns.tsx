@@ -22,10 +22,10 @@ const customerColumns: ReadonlyArray<Column<Customer>> = [
     Header: (props) => <CustomerCustomHeader tableProps={props} title='Email' className='min-w-150px' />,
     accessor: 'email',
   },
-  {
-    Header: (props) => <CustomerCustomHeader tableProps={props} title='Total Order' className='min-w-50px' />,
-    accessor: 'total_order',
-  },
+  // {
+  //   Header: (props) => <CustomerCustomHeader tableProps={props} title='Total Order' className='min-w-50px' />,
+  //   accessor: 'total_order',
+  // },
   {
     Header: (props) => (
       <CustomerCustomHeader tableProps={props} title='Actions' className='text-end min-w-50px' />
