@@ -6,10 +6,10 @@ import { ModalProvider } from '../../../order/core/_ModalProvider'
 import { ContractEmployeeListFilter } from './components/header/ContractEmployeeListFilter'
 import { CustomerSearchComponent } from './components/header/CustomerSearchComponent'
 import ContractEmployeeTable from './table/ContractEmployeeTable'
-import { ExpiringContract } from './components/expiring_contract/ExpiringContract'
 import { ListViewProvider } from '../core/ListViewProvider'
 import { QueryRequestProvider } from '../core/QueryRequestProvider'
 import { QueryResponseProvider } from '../core/QueryResponseProvider'
+import ExpiringContractListWrapper from '../expiring_contract-list/ExpiringContractList'
 
 const ContractEmployeeListPage: FC = () => {
   return (
@@ -36,9 +36,9 @@ const ContractEmployeeListPage: FC = () => {
             {/* end::Card toolbar */}
           </div>
         </KTCard>
-        <div className='row py-5'>
+        <div className='row py-5 h-100'>
           <div className='col-md-4'>
-            <ExpiringContract />
+            <ExpiringContractListWrapper />
           </div>
           <div className='col-md-8'>
             <ContractEmployeeTable />

@@ -29,6 +29,8 @@ export type FilterContractEmployee = {
   status? : any[];
   set_company? : boolean;
   company? : string;
+  set_expired_in_month? : boolean;
+  expired_in_month? : number;
 }
 
 export interface ContractEmployee {
@@ -153,6 +155,44 @@ export const initialFilter : BaseRequest<FilterContractEmployee> = {
     status : [],
     set_company : false,
     company : ""
+  },
+  limit : 10,
+  page : 1,
+  order : 'created_at',
+  sort : 'DESC',
+}
+
+export const initialFilterExpiringTwoMonth : BaseRequest<FilterContractEmployee> = {
+  filter : {
+    set_employee_name : false,
+    employee_name : "",
+    set_outlet_guid : false,
+    outlet_guid : [],
+    set_contract_type : false,
+    contract_type : [],
+    set_department : false,
+    department : "",
+    set_job_title : false,
+    job_title : "",
+    set_job_level : false,
+    job_level : "",
+    set_join_date : false,
+    start_join_date : "",
+    end_join_date : "",
+    set_start_of_contract : false,
+    start_start_of_contract : "",
+    end_start_of_contract : "",
+    set_end_of_contract : false,
+    start_end_of_contract : "",
+    end_end_of_contract : "",
+    set_contract_status : false,
+    contract_status : [],
+    set_status : false,
+    status : [],
+    set_company : false,
+    company : "",
+    set_expired_in_month : true,
+    expired_in_month : 2
   },
   limit : 10,
   page : 1,
