@@ -145,7 +145,7 @@ const ContractListFilter = () => {
                 loadOptions={loadPartnerOrganization}
                 value={selectedPartnerOrganization}
                 onChange={onChangeSelected('partner_organization')}
-                placeholder='Select Partner Organization Name'
+                placeholder='Select Partner Organization'
               />
             </div>
             <div className='mb-10'>
