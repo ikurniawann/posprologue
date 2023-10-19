@@ -2,18 +2,24 @@ import moment from 'moment'
 import {FC, useState} from 'react'
 import {useSelectTreatmentModal} from '../core/_ModalProvider'
 import {SelectTreatmentModal} from './SelectTreatmentModal'
-import {Treatment} from '../core/_Mocks'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import * as Yup from 'yup'
 import {Formik, FormikValues} from 'formik'
 import {BookingSuccessModal} from './BookingSuccessModal'
+import {ProductPrice} from '../core/_models'
+import DropdownFacility from './DropdownFacility'
 
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().nullable(),
   phone_number: Yup.string().nullable(),
   room_number: Yup.string().required('Nomor kamar tidak boleh kosong'),
-  room_type: Yup.string().required('Jenis kamar tidak boleh kosong'),
+  room_type: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Jenis kamar tidak boleh kosong'),
   booking_date: Yup.string().required('Tanggal booking tidak boleh kosong'),
   booking_time: Yup.string().required('Jam booking tidak boleh kosong'),
 })
@@ -22,21 +28,43 @@ const guestFormInitialValues = {
   name: '',
   phone_number: '',
   room_number: '',
-  room_type: '',
-  booking_date: '',
+  room_type: null,
+  booking_date: moment().format('DD MMMM yyyy'),
   booking_time: '',
 }
 
-const GuestForm: FC = () => {
+type Props = {
+  outlet_id: string
+  handleSubmit: (body: any) => void
+}
+
+const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
   const {showModal, showSuccessModal, closeModal, closeSuccessModal} = useSelectTreatmentModal()
-  const [treatments, setTreatments] = useState<Treatment[]>([])
+  const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
 
   const onClickShowTreatment = () => {
     showModal()
   }
 
   const onSubmit = (values: FormikValues) => {
-    showSuccessModal()
+    const body = {
+      outlet_guid: outlet_id,
+      employee_guid: '',
+      customer_guid: '',
+      customer_name: values.name,
+      customer_phone: values.phone_number,
+      type_order: 'guest hotel',
+      room_number: parseInt(values.room_number),
+      type_facility: values.room_type?.value,
+      booking_date: moment(values.booking_date, 'DD MMMM yyyy').format('yyyy-MM-DD'),
+      booking_time: moment(values.booking_time, 'HH:mm').format('HH:mm:ss'),
+      notes: '',
+      product: treatments?.map((x) => ({
+        sku: x.product_variant_sku,
+        qty: x.qty,
+      })),
+    }
+    handleSubmit(body)
   }
 
   return (
@@ -46,8 +74,18 @@ const GuestForm: FC = () => {
         validationSchema={guestFormSchemes}
         onSubmit={onSubmit}
       >
-        {({values, handleChange, handleBlur, touched, errors, handleReset, setFieldValue}) => (
-          <>
+        {({
+          values,
+          handleChange,
+          handleBlur,
+          touched,
+          errors,
+          handleReset,
+          setFieldValue,
+          handleSubmit,
+          setFieldTouched,
+        }) => (
+          <form onSubmit={handleSubmit}>
             <div className='row'>
               <div className='col-6'>
                 <div className='mb-5'>
@@ -123,23 +161,30 @@ const GuestForm: FC = () => {
                   <label htmlFor='room_type' className='required form-label'>
                     Jenis Kamar
                   </label>
-                  <select
-                    id='room_type'
-                    className='form-select form-select-solid'
-                    aria-label='Select example'
+                  <DropdownFacility
                     value={values.room_type}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                  >
-                    <option value='1' selected>
-                      Cabin
-                    </option>
-                    <option value='2'>In Room</option>
-                  </select>
+                    onBlur={handleBlur('room_type')}
+                    onChange={(newValue) => {
+                      setFieldValue('room_type', newValue)
+                      setTimeout(() => {
+                        setFieldTouched('room_type', !Boolean(newValue))
+                      })
+                    }}
+                    options={[
+                      {
+                        label: 'Cabin',
+                        value: 'cabin',
+                      },
+                      {
+                        label: 'In Room',
+                        value: 'in-room',
+                      },
+                    ]}
+                  />
                   {touched.room_type && errors.room_type && (
                     <div className='fv-plugins-message-container'>
                       <div className='fv-help-block'>
-                        <span role='alert'>{errors.room_type}</span>
+                        <span role='alert'>{errors.room_type?.toString()}</span>
                       </div>
                     </div>
                   )}
@@ -154,7 +199,7 @@ const GuestForm: FC = () => {
                     initialSettings={{
                       singleDatePicker: true,
                       showDropdowns: true,
-                      startDate: moment().format('MM/dd/yyyy'),
+                      // startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(start) => {
                       setFieldValue('booking_date', start.format('DD MMMM yyyy'))
@@ -241,6 +286,7 @@ const GuestForm: FC = () => {
                           <th className='min-w-150px'>Treatment</th>
                           <th className='min-w-140px'>Durasi</th>
                           <th className='min-w-120px'>Harga</th>
+                          <th className='min-w-120px'>Aksi</th>
                         </tr>
                       </thead>
                       {/* end::Table head */}
@@ -248,12 +294,22 @@ const GuestForm: FC = () => {
                       <tbody>
                         {treatments.map((treat) => (
                           <tr key={treat.id}>
-                            <td>{treat.name}</td>
-                            <td>{treat.duration} menit</td>
+                            <td>{treat.product_variant_sku}</td>
+                            <td></td>
+                            {/* <td>{treat.duration} menit</td> */}
                             <td>
                               <IntlProvider locale='id'>
-                                Rp. <FormattedNumber value={treat.price || 0} />
+                                Rp.{' '}
+                                <FormattedNumber value={(treat.price || 0) * (treat.qty || 1)} />
                               </IntlProvider>
+                            </td>
+                            <td>
+                              <i
+                                className='bi bi-x-lg fs-3 text-danger cursor-pointer'
+                                onClick={() => {
+                                  setTreatments((prev) => prev.filter((x) => x.id !== treat.id))
+                                }}
+                              ></i>
                             </td>
                           </tr>
                         ))}
@@ -267,7 +323,7 @@ const GuestForm: FC = () => {
                               <FormattedNumber
                                 value={
                                   treatments.reduce(
-                                    (partialSum, a) => partialSum + (a.price || 0),
+                                    (partialSum, a) => partialSum + (a.price || 0) * (a.qty || 1),
                                     0
                                   ) || 0
                                 }
@@ -285,7 +341,6 @@ const GuestForm: FC = () => {
                 <button
                   className='btn btn-sm btn-primary w-100'
                   //   disabled={!isValid || treatments.length === 0}
-                  onClick={onSubmit}
                 >
                   Book
                 </button>
@@ -298,12 +353,13 @@ const GuestForm: FC = () => {
                 closeSuccessModal()
               }}
             />
-          </>
+          </form>
         )}
       </Formik>
       <SelectTreatmentModal
+        outlet_id={outlet_id}
         prevData={treatments}
-        onSave={(data: Treatment[]) => {
+        onSave={(data: Array<ProductPrice>) => {
           setTreatments(data)
           closeModal()
         }}

@@ -137,16 +137,14 @@ $prefix: bs- !default;
   overflow-y: auto !important;
 }
 
-
 /* CUSTOM WIT */
-
 
 // style for react-select placeholder by asep
 .css-1jqq78o-placeholder {
   color: var(--bs-gray-500) !important;
   font-weight: 500;
   line-height: 1.5;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 // dropdown
@@ -176,14 +174,14 @@ $prefix: bs- !default;
 }
 
 .css-13cymwt-control {
-  border-radius: 0.625rem!important;
-  border: 1px solid var(--bs-gray-300)!important;
-  color: var(--bs-gray-700)!important;
+  border-radius: 0.625rem !important;
+  border: 1px solid var(--bs-gray-300) !important;
+  color: var(--bs-gray-700) !important;
 }
 .css-1dimb5e-singleValue {
-  color: var(--bs-gray-700)!important;
-  font-size: 1.15rem!important;
+  color: var(--bs-gray-700) !important;
+  font-size: 1.15rem !important;
 }
 .table:not(.table-bordered).table-row-dashed tr {
-  border-color:#ccc;
+  border-color: #ccc;
 }

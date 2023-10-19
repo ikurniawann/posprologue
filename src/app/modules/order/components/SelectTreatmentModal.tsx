@@ -1,31 +1,51 @@
 import {Modal} from 'react-bootstrap'
 import {FC, useEffect, useState} from 'react'
 import {useSelectTreatmentModal} from '../core/_ModalProvider'
-import {TREATMENTS, Treatment} from '../core/_Mocks'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import clsx from 'clsx'
-import {KTIcon} from '../../../../_metronic/helpers'
+import {KTIcon} from '@/_metronic/helpers'
+import {ProductPrice, initialFilter} from '../core/_models'
+import {getProductPrice} from '../core/_requests'
+import {useParams} from 'react-router-dom'
 
 type Props = {
-  prevData: Treatment[]
-  onSave: (treatments: Treatment[]) => void
+  prevData: Array<ProductPrice>
+  onSave: (treatments: Array<ProductPrice>) => void
+  outlet_id: string
 }
 
-const SelectTreatmentModal: FC<Props> = ({onSave, prevData}) => {
+const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
   const {show, closeModal} = useSelectTreatmentModal()
 
   const [keyword, setKeyword] = useState<string>('')
-  const [selectedTreatment, setSelectedTreatment] = useState<Treatment[]>(prevData)
+  const [selectedTreatment, setSelectedTreatment] = useState<Array<ProductPrice>>(prevData)
+  const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
+
+  const getProductList = async (limit = 10) => {
+    if (!outlet_id) return
+    try {
+      const res = await getProductPrice({
+        ...initialFilter,
+        filter: {...initialFilter, set_outlet_id: true, outlet_id},
+        limit,
+      })
+      const total = res?.response?.total_data || 10
+      if (total > limit) {
+        getProductList(total)
+        return
+      }
+
+      setTreatments(res.response?.data || [])
+    } catch (error) {}
+  }
 
   useEffect(() => {
-    if (!show) {
-      setSelectedTreatment([])
-    }
-  }, [show])
+    getProductList()
+  }, [])
 
-  const selectTreatment = (x: Treatment) => () => {
+  const selectTreatment = (x: ProductPrice) => () => {
     const copyTreatments = selectedTreatment.slice(0)
-    let newTreatment: Treatment[] = []
+    let newTreatment: Array<ProductPrice> = []
     if (copyTreatments.includes(x)) {
       newTreatment = copyTreatments.filter((v) => v.id !== x.id)
     } else {
@@ -38,10 +58,43 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData}) => {
 
   const filterTreatment = () => {
     if (!keyword.length) {
-      return TREATMENTS
+      return treatments
     }
 
-    return TREATMENTS.filter((x) => x.name?.toLowerCase().includes(keyword?.toLowerCase()))
+    return treatments.filter((x) =>
+      x.product_variant_sku?.toLowerCase().includes(keyword?.toLowerCase())
+    )
+  }
+
+  const isSelectTreatmentValid = () => {
+    let isValid = true
+    if (!selectedTreatment?.length) {
+      return false
+    }
+
+    selectedTreatment?.forEach((v) => {
+      if (!v.qty) {
+        isValid = false
+      } else if (v.qty && v.qty === 0) {
+        isValid = false
+      }
+    })
+
+    return isValid
+  }
+
+  const onChangeTreatmentQty = (isIncrement = true, id) => {
+    const index = selectedTreatment.findIndex((x) => x.id === id)
+    const copySelected = selectedTreatment.slice(0)
+    if (isIncrement) {
+      copySelected[index].qty = (copySelected[index].qty || 0) + 1
+    } else {
+      if ((selectedTreatment[index].qty || 0) > 0) {
+        copySelected[index].qty = (copySelected[index].qty || 0) - 1
+      }
+    }
+
+    setSelectedTreatment(copySelected)
   }
 
   return (
@@ -73,36 +126,60 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData}) => {
             </div>
             <div className='col-12'>
               <div className='mh-250px d-flex flex-column overflow-auto mt-5'>
-                {filterTreatment().map((x) => (
-                  <div
-                    key={x.id}
-                    className='d-flex flex-row justify-content-between align-items-center border-bottom py-3 pe-3 cursor-pointer'
-                    onClick={selectTreatment(x)}
-                  >
-                    <div className='d-flex flex-column'>
-                      <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
-                        {x.name || ''}
-                      </span>
-                      <span>
-                        <IntlProvider locale='id'>
-                          Rp. <FormattedNumber value={x.price || 0} currency='IDR' />
-                        </IntlProvider>
-                        <span className='mx-3'>·</span>
-                        <span>{x.duration} menit</span>
-                      </span>
+                {filterTreatment().map((x, i) => {
+                  const isSelected = selectedTreatment.find((v) => v.id === x.id)
+                  return (
+                    <div
+                      key={x.id}
+                      className='d-flex flex-row gap-3 justify-content-between align-items-center border-bottom py-3 pe-3 cursor-pointer'
+                      onClick={selectTreatment(x)}
+                    >
+                      <div className='d-flex flex-column' style={{flex: 1}}>
+                        <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
+                          {x.product_variant_sku || ''}
+                        </span>
+                        <span>
+                          <IntlProvider locale='id'>
+                            Rp. <FormattedNumber value={x.sell_price || 0} currency='IDR' />
+                          </IntlProvider>
+                          {/* <span className='mx-3'>·</span>
+                        <span>{x.} menit</span> */}
+                        </span>
+                      </div>
+                      {/* plus-circle-fill dash-circle-fill */}
+
+                      {isSelected && (
+                        <>
+                          <div className='d-flex flex-row gap-3'>
+                            <i
+                              className='bi bi-plus-circle-fill fs-1'
+                              onClick={(event) => {
+                                event?.stopPropagation()
+                                onChangeTreatmentQty(true, x.id)
+                              }}
+                            ></i>
+                            <span>{isSelected?.qty || '0'}</span>
+                            <i
+                              className='bi bi-dash-circle-fill fs-1'
+                              onClick={(event) => {
+                                event?.stopPropagation()
+                                onChangeTreatmentQty(false, x.id)
+                              }}
+                            ></i>
+                          </div>
+                          <i className='bi bi-check-circle-fill text-success fs-1' />
+                        </>
+                      )}
                     </div>
-                    {selectedTreatment.find((v) => v.id === x.id) && (
-                      <i className='bi bi-check-circle-fill text-success fs-1' />
-                    )}
-                  </div>
-                ))}
+                  )
+                })}
               </div>
               <button
                 className={clsx('btn w-100 mt-3', {
-                  'btn-secondary': selectedTreatment?.length === 0,
-                  'btn-primary': selectedTreatment?.length > 0,
+                  'btn-secondary': !isSelectTreatmentValid(),
+                  'btn-primary': isSelectTreatmentValid(),
                 })}
-                disabled={selectTreatment?.length === 0}
+                disabled={selectedTreatment?.length === 0}
                 onClick={() => onSave(selectedTreatment)}
               >
                 Simpan

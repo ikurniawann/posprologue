@@ -7,7 +7,9 @@ import * as Yup from 'yup'
 import {KTCard, KTIcon, isNotEmpty} from '../../../../../_metronic/helpers'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {
+  CreateConfigurationRequest,
   EmailConfiguration,
+  UpdateConfigurationRequest,
   initialCreateOutletConfiguration,
   initialUpdateOutletConfiguration,
 } from '../../core/_models'
@@ -16,7 +18,10 @@ import {
   createOutlet,
   createOutletConfiguration,
   createOutletOrganization,
+  updateJoinOutletAndOrganization,
+  updateOutlet,
   updateOutletConfiguration,
+  updateOutletOrganization,
 } from '../../core/_requests'
 import {useOutletForm} from '../core/OutletFormProvider'
 
@@ -210,7 +215,7 @@ const ConfigurationFormPage = () => {
                   createJoinOutletAndOrganization(req)
                     .then((data) => {
                       console.log(data?.response?.data?.guid)
-                      navigate('/master-data/outlet/list')
+                      // navigate('/master-data/outlet/list')
                     })
                     .catch((err) => console.error(err))
                 } else {
@@ -225,7 +230,7 @@ const ConfigurationFormPage = () => {
                         createJoinOutletAndOrganization(req)
                           .then((data) => {
                             console.log(data?.response?.data?.guid)
-                            navigate('/master-data/outlet/list')
+                            // navigate('/master-data/outlet/list')
                           })
                           .catch((err) => console.error(err))
                       }
@@ -256,9 +261,11 @@ const ConfigurationFormPage = () => {
 
               createOutletConfiguration(createRequestBody)
                 .then((data) => {
-                  navigate('/master-data/outlet/list')
+                  // navigate('/master-data/outlet/list')
                 })
                 .catch((err) => console.error(err))
+
+              navigate('/master-data/outlet/list')
             }
           })
           .catch((err) => console.error(err))
@@ -266,93 +273,240 @@ const ConfigurationFormPage = () => {
         return
       }
 
-      const updateRequestBody = initialUpdateOutletConfiguration
-
-      updateRequestBody.tax_order_number = values.tax_order_number
-      updateRequestBody.service_amount = values.service_amount
-      updateRequestBody.tax_amount = values.tax_amount
-      updateRequestBody.buffer_time = values.buffer_time
-      updateRequestBody.expired_time = values.expired_time
-
-      formDynamic.forEach((element) => {
-        if (element.pushmailType) {
-          const req = {
-            type: element.pushmailType?.label || '',
-            email: element.email || '',
-            custom_field: element.customField || null,
-          }
-          updateRequestBody?.email?.push(req)
+      if (generalInformationFormValid) {
+        const body = {
+          outlet_code: generalInformationFormValue.outlet_code,
+          name: generalInformationFormValue.name,
+          area: generalInformationFormValue?.area?.value,
+          region_id: generalInformationFormValue?.region?.value,
+          city_id: generalInformationFormValue?.city?.value,
+          image_url: generalInformationFormValue.image_url,
+          address: generalInformationFormValue.address,
+          phone_number: generalInformationFormValue.phone_number,
+          email: generalInformationFormValue.email,
+          url_website: generalInformationFormValue.url_website,
+          url_instagram: generalInformationFormValue.url_instagram,
+          url_tiktok: generalInformationFormValue.url_tiktok,
         }
-      })
-
-      console.log(updateRequestBody.email)
-
-      if (data?.outlet_configuration) {
-        const createRequestBody = initialCreateOutletConfiguration
-
-        createRequestBody.outlet_guid = id
-        createRequestBody.tax_order_number = values.tax_order_number
-        createRequestBody.service_amount = values.service_amount
-        createRequestBody.tax_amount = values.tax_amount
-        createRequestBody.buffer_time = values.buffer_time
-        createRequestBody.expired_time = values.expired_time
-
-        formDynamic.forEach((element) => {
-          const req = {
-            type: element.pushmailType?.label || '',
-            email: element.email || '',
-            custom_field: element.customField || null,
-          }
-          if (req.type) createRequestBody?.email?.push(req)
-        })
-
-        console.log(createRequestBody)
-
-        createOutletConfiguration(createRequestBody)
+        updateOutlet(id, body)
           .then((data) => {
+            if (organizationFormValid) {
+              const bodyOrganization = {
+                bank_account: organizationFormValue?.bank_account.toString(),
+                organization_name: organizationFormValue?.organization_name?.label,
+                bank_name: organizationFormValue?.bank_name.value,
+              }
+
+              if (data.response?.data.outlet_organization) {
+                // Update Join Organization
+                if (organizationFormValue.organization_name.value) {
+                  //Update Organization is Exist
+                  updateOutletOrganization(
+                    organizationFormValue.guid_outlet_organization,
+                    bodyOrganization
+                  )
+                    .then((data) => {
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        //Update Join Organization is Exist
+                        updateJoinOutletAndOrganization(data?.response?.data?.guid, req)
+                          .then((data) => {})
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                } else {
+                  // Create new Organization
+                  createOutletOrganization(bodyOrganization)
+                    .then((data) => {
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        //Update Join new Organization
+                        updateJoinOutletAndOrganization(data?.response?.data?.guid, req)
+                          .then((data) => {})
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                }
+              } else {
+                if (organizationFormValue.organization_name.value) {
+                  //Update Organization
+                  updateOutletOrganization(
+                    organizationFormValue.guid_outlet_organization,
+                    bodyOrganization
+                  )
+                    .then((data) => {
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        // Create new Join Organization
+                        createJoinOutletAndOrganization(req)
+                          .then((data) => {})
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                } else {
+                  createOutletOrganization(bodyOrganization)
+                    .then((data) => {
+                      console.log(data?.response?.data?.guid)
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        createJoinOutletAndOrganization(req)
+                          .then((data) => {})
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                }
+              }
+            }
+
+            if (configurationFormValid) {
+              if (!data?.response?.data?.outlet_configuration) {
+                const createRequestBody: CreateConfigurationRequest = {
+                  outlet_guid: '',
+                  email: [],
+                  tax_amount: '',
+                  tax_order_number: 1,
+                  service_amount: '',
+                  buffer_time: 0,
+                  expired_time: 0,
+                }
+
+                createRequestBody.outlet_guid = data.response?.data?.guid
+                createRequestBody.tax_order_number = configurationFormValue.tax_order_number
+                createRequestBody.service_amount = configurationFormValue.service_amount
+                createRequestBody.tax_amount = configurationFormValue.tax_amount
+                createRequestBody.buffer_time = configurationFormValue.buffer_time
+                createRequestBody.expired_time = configurationFormValue.expired_time
+
+                if (configurationFormValue.email) {
+                  configurationFormValue.email.forEach((element) => {
+                    const req = {
+                      type: element.pushmailType?.label || '',
+                      email: element.email || '',
+                      custom_field: element.customField || null,
+                    }
+                    if (req.type) createRequestBody?.email?.push(req)
+                  })
+                }
+
+                createOutletConfiguration(createRequestBody)
+                  .then((data) => {})
+                  .catch((err) => console.error(err))
+              } else {
+                const updateRequestBody : UpdateConfigurationRequest = {
+                  email: [],
+                  tax_amount: '',
+                  tax_order_number: 1,
+                  service_amount: '',
+                  buffer_time: 0,
+                  expired_time: 0,
+                }
+
+                updateRequestBody.tax_order_number = values.tax_order_number
+                updateRequestBody.service_amount = values.service_amount
+                updateRequestBody.tax_amount = values.tax_amount
+                updateRequestBody.buffer_time = values.buffer_time
+                updateRequestBody.expired_time = values.expired_time
+
+                console.log(formDynamic)
+                console.log(configurationFormValue.email)
+                formDynamic.forEach((element) => {
+                  if (element.pushmailType) {
+                    const req = {
+                      type: element.pushmailType?.label || '',
+                      email: element.email || '',
+                      custom_field: element.customField || null,
+                    }
+                    if (req.type) updateRequestBody?.email?.push(req)
+                  }
+                })
+                console.log(updateRequestBody.email)
+                updateOutletConfiguration(
+                  data?.response?.data?.outlet_configuration.guid,
+                  updateRequestBody
+                )
+                  .then((data) => {})
+                  .catch((err) => console.error(err))
+              }
+            }
+
             navigate('/master-data/outlet/list')
           })
           .catch((err) => console.error(err))
-      } else {
-        if (values.guid_configuration) {
-          updateOutletConfiguration(values.guid_configuration, updateRequestBody)
-            .then((data) => {
-              navigate('/master-data/outlet/list')
-            })
-            .catch((err) => console.error(err))
-        }
       }
     },
   })
 
   useEffect(() => {
     if (id && data) {
-      setValues({
-        tax_amount: data?.outlet_configuration?.tax_amount?.toString() || '0',
-        service_amount: data?.outlet_configuration?.service_amount?.toString() || '0',
-        tax_order_number: data?.outlet_configuration?.tax_order_number || 1,
-        buffer_time: data?.outlet_configuration?.buffer_time || 15,
-        expired_time: data?.outlet_configuration?.expired_time || 15,
-        guid_configuration: data?.outlet_configuration?.guid || '',
-      })
-      setFormDynamic([])
-      if (data?.outlet_configuration?.email) {
-        data?.outlet_configuration?.email.forEach((element) => {
-          const type = {
-            label: element.type || '',
-            value: element.type || '',
-          }
-
-          setFormDynamic((prevValue) => [
-            ...prevValue,
-            {
-              pushmailType: type,
-              email: element.email || '',
-              customField: element.custom_field || '',
-            },
-          ])
-          setFieldValue('email', data?.outlet_configuration?.email)
+      if (!configurationFormValue) {
+        setValues({
+          tax_amount: data?.outlet_configuration?.tax_amount?.toString() || '0',
+          service_amount: data?.outlet_configuration?.service_amount?.toString() || '0',
+          tax_order_number: data?.outlet_configuration?.tax_order_number || 1,
+          buffer_time: data?.outlet_configuration?.buffer_time || 15,
+          expired_time: data?.outlet_configuration?.expired_time || 15,
+          guid_configuration: data?.outlet_configuration?.guid,
         })
+        setFormDynamic([])
+        if (data?.outlet_configuration?.email) {
+          data?.outlet_configuration?.email.forEach((element) => {
+            const type = {
+              label: element.type || '',
+              value: element.type || '',
+            }
+
+            setFormDynamic((prevValue) => [
+              ...prevValue,
+              {
+                pushmailType: type,
+                email: element.email || '',
+                customField: element.custom_field || '',
+              },
+            ])
+            setFieldValue('email', data?.outlet_configuration?.email)
+          })
+        }
+      } else {
+        setValues({
+          tax_amount: configurationFormValue.tax_amount,
+          service_amount: configurationFormValue.service_amount,
+          tax_order_number: configurationFormValue.tax_order_number,
+          buffer_time: configurationFormValue.buffer_time,
+          expired_time: configurationFormValue.expired_time,
+          guid_configuration: configurationFormValue.guid_configuration,
+          email: configurationFormValue.email,
+        })
+        setFormDynamic([])
+        if (configurationFormValue.email) {
+          configurationFormValue.email.forEach((element) => {
+
+            setFormDynamic((prevValue) => [
+              ...prevValue,
+              {
+                pushmailType: element.pushmailType,
+                email: element.email,
+                customField: element.customField,
+              },
+            ])
+            setFieldValue('email', configurationFormValue.email)
+          })
+        }
       }
     }
   }, [id, data])

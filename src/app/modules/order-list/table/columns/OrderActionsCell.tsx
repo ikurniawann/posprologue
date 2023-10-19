@@ -1,5 +1,5 @@
 import {FC, useState} from 'react'
-import {AssignTherapistModal} from '../../../apps/book-order/components/AssignTherapistModal'
+import {AssignTherapistModal} from '../../../book-order/components/AssignTherapistModal'
 
 type Props = {
   data: any
@@ -9,11 +9,9 @@ const OrderActionsCell: FC<Props> = ({data}) => {
 
   return (
     <>
-      <td>
-        <button className='btn btn-primary btn-sm' onClick={() => setShowAssignTherapist(true)}>
-          Assign
-        </button>
-      </td>
+      <button className='btn btn-primary btn-sm' onClick={() => setShowAssignTherapist(true)}>
+        Assign
+      </button>
       <AssignTherapistModal
         show={showAssignTherapist}
         closeModal={() => setShowAssignTherapist(false)}

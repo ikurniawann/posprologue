@@ -1,9 +1,44 @@
-import {FC} from 'react'
+import {FC, useEffect, useState} from 'react'
 import BookingForm from './components/BookingForm'
-import {PageTitle} from '../../../_metronic/layout/core'
 import {toAbsoluteUrl} from '../../../_metronic/helpers'
+import {useParams} from 'react-router-dom'
+import {getOutletById} from '../outlet/core/_requests'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {Outlet} from '../outlet/core/_models'
+import {createOrder} from './core/_requests'
+import {ModalProvider, useSelectTreatmentModal} from './core/_ModalProvider'
 
 const OrderPage: FC = () => {
+  const {id} = useParams()
+  const [outlet, setOutlet] = useState<Outlet | undefined>(undefined)
+  const {showSuccessModal} = useSelectTreatmentModal()
+
+  const getOutletData = async () => {
+    try {
+      const res = await getOutletById(id)
+      if (res?.response?.code === RESP.SUCCESS) {
+        setOutlet(res?.response?.data)
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  useEffect(() => {
+    if (id) getOutletData()
+  }, [id])
+
+  const handleCreateOrder = async (body: any) => {
+    try {
+      const res = await createOrder(body)
+      if (res?.response?.code === RESP.SUCCESS) {
+        showSuccessModal()
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
   return (
     <>
       <div className='container'>
@@ -16,10 +51,10 @@ const OrderPage: FC = () => {
               <div className='text-center'>
                 <h1 className='fw-bolder mt-4'>Booking Reservation</h1>
                 <p className='text-gray-600'>
-                  Anda berada di <b className='text-gray-800'>Outlet Hotel Vio Pasteur</b>
+                  Anda berada di <b className='text-gray-800'>Outlet {outlet?.name}</b>
                 </p>
               </div>
-              <BookingForm />
+              {Boolean(id) && <BookingForm outlet_id={id || ''} handleSubmit={handleCreateOrder} />}
             </div>
           </div>
         </div>
@@ -31,7 +66,9 @@ const OrderPage: FC = () => {
 const OrderWrapper: FC = () => {
   return (
     <>
-      <OrderPage />
+      <ModalProvider>
+        <OrderPage />
+      </ModalProvider>
     </>
   )
 }

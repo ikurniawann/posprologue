@@ -1,9 +1,10 @@
 import {Column} from 'react-table'
+import {Order} from '../../../book-order/core/_models'
 import moment from 'moment'
 import {OrderActionsCell} from './OrderActionsCell'
-import {Order} from '../../../apps/book-order/core/_models'
+import {BookingOrder} from '../../core/_models'
 
-const orderListColumns: ReadonlyArray<Column<Order>> = [
+const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
   {
     Header: (props) => (
       <th {...props.column.getHeaderProps} className='px-5'>
@@ -12,9 +13,7 @@ const orderListColumns: ReadonlyArray<Column<Order>> = [
     ),
     id: 'booking_date',
     Cell: ({...props}) => (
-      <td>
-        <div className='px-5'>{moment(props.row.original.booking_date).format('DD MMMM yyyy')}</div>
-      </td>
+      <div className='px-5'>{moment(props.row.original.booking_date).format('DD MMMM yyyy')}</div>
     ),
   },
   {
@@ -25,9 +24,7 @@ const orderListColumns: ReadonlyArray<Column<Order>> = [
     ),
     id: 'booking_time',
     Cell: ({...props}) => (
-      <td>
-        <div className='px-5'>{moment(props.row.original.booking_date).format('HH:mm')}</div>
-      </td>
+      <div className='px-5'>{moment(props.row.original.booking_date).format('HH:mm')}</div>
     ),
   },
   {
@@ -37,25 +34,21 @@ const orderListColumns: ReadonlyArray<Column<Order>> = [
       </th>
     ),
     id: 'room_type',
-    Cell: ({...props}) => (
-      <td>
-        <div className='px-5'>{props.row.original.room_type}</div>
-      </td>
-    ),
+    Cell: ({...props}) => <div className='px-5'>{props.row.original.type_facility}</div>,
   },
-  {
-    Header: (props) => (
-      <th {...props.column.getHeaderProps} className='px-5'>
-        <div>Treatment</div>
-      </th>
-    ),
-    id: 'treatment',
-    Cell: ({...props}) => (
-      <td>
-        <div className='px-5'>{props.row.original.treatment?.map((tr) => tr.name).join(', ')}</div>
-      </td>
-    ),
-  },
+  // {
+  //   Header: (props) => (
+  //     <th {...props.column.getHeaderProps} className='px-5'>
+  //       <div>Treatment</div>
+  //     </th>
+  //   ),
+  //   id: 'treatment',
+  //   Cell: ({...props}) => (
+  //     <td>
+  //       <div className='px-5'>{props.row.original.treatment?.map((tr) => tr.name).join(', ')}</div>
+  //     </td>
+  //   ),
+  // },
   {
     Header: (props) => (
       <th {...props.column.getHeaderProps} className='px-5'>
@@ -64,7 +57,7 @@ const orderListColumns: ReadonlyArray<Column<Order>> = [
     ),
     id: 'status',
     Cell: ({...props}) => {
-      const status = props.row.original.status
+      const status = props.row.original.status_booking
       let statusBadge
       switch (status) {
         case 'unassign':
@@ -77,7 +70,7 @@ const orderListColumns: ReadonlyArray<Column<Order>> = [
           statusBadge = <span className='badge badge-warning'>Order Perlu Konfirmasi</span>
           break
       }
-      return <td>{statusBadge}</td>
+      return statusBadge
     },
   },
   {
