@@ -7,7 +7,9 @@ import * as Yup from 'yup'
 import {KTCard, KTIcon, isNotEmpty} from '../../../../../_metronic/helpers'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {
+  CreateConfigurationRequest,
   EmailConfiguration,
+  UpdateConfigurationRequest,
   initialCreateOutletConfiguration,
   initialUpdateOutletConfiguration,
 } from '../../core/_models'
@@ -374,7 +376,15 @@ const ConfigurationFormPage = () => {
 
             if (configurationFormValid) {
               if (!data?.response?.data?.outlet_configuration) {
-                const createRequestBody = initialCreateOutletConfiguration
+                const createRequestBody: CreateConfigurationRequest = {
+                  outlet_guid: '',
+                  email: [],
+                  tax_amount: '',
+                  tax_order_number: 1,
+                  service_amount: '',
+                  buffer_time: 0,
+                  expired_time: 0,
+                }
 
                 createRequestBody.outlet_guid = data.response?.data?.guid
                 createRequestBody.tax_order_number = configurationFormValue.tax_order_number
@@ -394,32 +404,38 @@ const ConfigurationFormPage = () => {
                   })
                 }
 
-                console.log(createRequestBody)
-
                 createOutletConfiguration(createRequestBody)
                   .then((data) => {})
                   .catch((err) => console.error(err))
               } else {
-                const updateRequestBody = initialUpdateOutletConfiguration
-
-                updateRequestBody.tax_order_number = configurationFormValue.tax_order_number
-                updateRequestBody.service_amount = configurationFormValue.service_amount
-                updateRequestBody.tax_amount = configurationFormValue.tax_amount
-                updateRequestBody.buffer_time = configurationFormValue.buffer_time
-                updateRequestBody.expired_time = configurationFormValue.expired_time
-
-                if (configurationFormValue.email) {
-                  configurationFormValue.email.forEach((element) => {
-                    if (element.pushmailType) {
-                      const req = {
-                        type: element.pushmailType?.label || '',
-                        email: element.email || '',
-                        custom_field: element.customField || null,
-                      }
-                      updateRequestBody?.email?.push(req)
-                    }
-                  })
+                const updateRequestBody : UpdateConfigurationRequest = {
+                  email: [],
+                  tax_amount: '',
+                  tax_order_number: 1,
+                  service_amount: '',
+                  buffer_time: 0,
+                  expired_time: 0,
                 }
+
+                updateRequestBody.tax_order_number = values.tax_order_number
+                updateRequestBody.service_amount = values.service_amount
+                updateRequestBody.tax_amount = values.tax_amount
+                updateRequestBody.buffer_time = values.buffer_time
+                updateRequestBody.expired_time = values.expired_time
+
+                console.log(formDynamic)
+                console.log(configurationFormValue.email)
+                formDynamic.forEach((element) => {
+                  if (element.pushmailType) {
+                    const req = {
+                      type: element.pushmailType?.label || '',
+                      email: element.email || '',
+                      custom_field: element.customField || null,
+                    }
+                    if (req.type) updateRequestBody?.email?.push(req)
+                  }
+                })
+                console.log(updateRequestBody.email)
                 updateOutletConfiguration(
                   data?.response?.data?.outlet_configuration.guid,
                   updateRequestBody

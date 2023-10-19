@@ -15,6 +15,8 @@ import * as Yup from 'yup'
 import {KTCard, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {
+  CreateConfigurationRequest,
+  UpdateConfigurationRequest,
   initialCreateOutletConfiguration,
   initialUpdateOutletConfiguration,
 } from '../../core/_models'
@@ -446,7 +448,15 @@ const GeneralInformationFormPage = () => {
 
             if (configurationFormValid) {
               if (!data?.response?.data?.outlet_configuration) {
-                const createRequestBody = initialCreateOutletConfiguration
+                const createRequestBody: CreateConfigurationRequest = {
+                  outlet_guid: '',
+                  email: [],
+                  tax_amount: '',
+                  tax_order_number: 1,
+                  service_amount: '',
+                  buffer_time: 0,
+                  expired_time: 0,
+                }
 
                 createRequestBody.outlet_guid = data.response?.data?.guid
                 createRequestBody.tax_order_number = configurationFormValue.tax_order_number
@@ -472,7 +482,14 @@ const GeneralInformationFormPage = () => {
                   .then((data) => {})
                   .catch((err) => console.error(err))
               } else {
-                const updateRequestBody = initialUpdateOutletConfiguration
+                const updateRequestBody: UpdateConfigurationRequest = {
+                  email: [],
+                  tax_amount: '',
+                  tax_order_number: 1,
+                  service_amount: '',
+                  buffer_time: 0,
+                  expired_time: 0,
+                }
 
                 updateRequestBody.tax_order_number = configurationFormValue.tax_order_number
                 updateRequestBody.service_amount = configurationFormValue.service_amount
