@@ -1,12 +1,12 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { FC, FocusEventHandler, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
+import {FilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {FC, FocusEventHandler, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -41,7 +41,7 @@ const DropdownOutlet: FC<Props> = ({
       } as BaseRequest<FilterOutlet>
 
       const resp = await getOutlets(body)
-      if (resp?.response?.code === '00') {
+      if (resp?.response?.data) {
         const {data} = resp.response
         return {
           options: data?.map((x) => ({label: x.name, value: x.guid})),
@@ -94,5 +94,4 @@ const DropdownOutlet: FC<Props> = ({
   )
 }
 
-export { DropdownOutlet }
-
+export {DropdownOutlet}

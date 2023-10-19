@@ -1,26 +1,22 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useProductForm} from '@/app/modules/product/product-edit/core/ProductFormProvider'
-import {useFormik} from 'formik'
-import moment from 'moment'
-import {useCallback, useEffect, useState} from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {useDropzone} from 'react-dropzone'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import * as Yup from 'yup'
-import {KTCard, KTIcon, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
-import {useOutletForm} from '@/app/modules/outlet/outlet-edit/core/OutletFormProvider'
-import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {initialFilterPartnerOrganization} from '@/app/modules/outlet/core/_models'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
 import {
   createPartnershipContract,
   getPartnerOrganizations,
   updatePartnershipContract,
 } from '@/app/modules/outlet/core/_requests'
-import {useOutletContractForm} from '../core/OutletContractFormProvider'
-import {DropdownOutlet} from './DropdownOutlet'
+import { useFormik } from 'formik'
+import moment from 'moment'
+import { useCallback, useEffect, useState } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { useDropzone } from 'react-dropzone'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import * as Yup from 'yup'
+import { KTCard, KTIcon, isNotEmpty } from '../../../../../_metronic/helpers'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { useOutletContractForm } from '../core/OutletContractFormProvider'
+import { DropdownOutlet } from './DropdownOutlet'
 
 const partnershipContractScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -220,12 +216,12 @@ const PartnershipContractFormPage = () => {
       if (data.start_date) {
         const inputDate = new Date(moment(data.start_date).toLocaleString())
 
-        const year = inputDate.getUTCFullYear()
-        const month = String(inputDate.getUTCMonth() + 1).padStart(2, '0')
-        const day = String(inputDate.getUTCDate()).padStart(2, '0')
-        const hours = String(inputDate.getUTCHours()).padStart(2, '0')
-        const minutes = String(inputDate.getUTCMinutes()).padStart(2, '0')
-        const seconds = String(inputDate.getUTCSeconds()).padStart(2, '0')
+        const year = inputDate.getFullYear()
+        const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+        const day = String(inputDate.getDate()).padStart(2, '0')
+        const hours = String(inputDate.getHours()).padStart(2, '0')
+        const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+        const seconds = String(inputDate.getSeconds()).padStart(2, '0')
 
         outputStartDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
         setValues({
@@ -235,12 +231,12 @@ const PartnershipContractFormPage = () => {
       if (data.end_date) {
         const inputDate = new Date(moment(data.end_date).toLocaleString())
 
-        const year = inputDate.getUTCFullYear()
-        const month = String(inputDate.getUTCMonth() + 1).padStart(2, '0')
-        const day = String(inputDate.getUTCDate()).padStart(2, '0')
-        const hours = String(inputDate.getUTCHours()).padStart(2, '0')
-        const minutes = String(inputDate.getUTCMinutes()).padStart(2, '0')
-        const seconds = String(inputDate.getUTCSeconds()).padStart(2, '0')
+        const year = inputDate.getFullYear()
+        const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+        const day = String(inputDate.getDate()).padStart(2, '0')
+        const hours = String(inputDate.getHours()).padStart(2, '0')
+        const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+        const seconds = String(inputDate.getSeconds()).padStart(2, '0')
 
         outputEndDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
         setValues({
@@ -310,7 +306,7 @@ const PartnershipContractFormPage = () => {
             <div className='card-body border-top p-9'>
               <div className='col-12 mb-10'>
                 <DropdownOutlet
-                  currentValue={values.outlet}
+                  currentValue={values.outlet || null}
                   onValueChange={(newValue) => {
                     setFieldValue('outlet', newValue)
                   }}
@@ -354,15 +350,15 @@ const PartnershipContractFormPage = () => {
                     onCallback={(start_date) => {
                       const inputDate = new Date(moment(start_date).toLocaleString())
 
-                      const year = inputDate.getUTCFullYear()
-                      const month = String(inputDate.getUTCMonth() + 1).padStart(2, '0')
-                      const day = String(inputDate.getUTCDate()).padStart(2, '0')
-                      const hours = String(inputDate.getUTCHours()).padStart(2, '0')
-                      const minutes = String(inputDate.getUTCMinutes()).padStart(2, '0')
-                      const seconds = String(inputDate.getUTCSeconds()).padStart(2, '0')
+                      const year = inputDate.getFullYear()
+                      const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+                      const day = String(inputDate.getDate()).padStart(2, '0')
+                      const hours = String(inputDate.getHours()).padStart(2, '0')
+                      const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+                      const seconds = String(inputDate.getSeconds()).padStart(2, '0')
 
                       const outputDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
-                      setFieldValue('start_date', outputDateString)
+                      if (!isReadOnly) setFieldValue('start_date', outputDateString)
                     }}
                   >
                     <div className='d-flex align-items-center position-relative w-100'>
@@ -392,15 +388,15 @@ const PartnershipContractFormPage = () => {
                     onCallback={(end_date) => {
                       const inputDate = new Date(moment(end_date).toLocaleString())
 
-                      const year = inputDate.getUTCFullYear()
-                      const month = String(inputDate.getUTCMonth() + 1).padStart(2, '0')
-                      const day = String(inputDate.getUTCDate()).padStart(2, '0')
-                      const hours = String(inputDate.getUTCHours()).padStart(2, '0')
-                      const minutes = String(inputDate.getUTCMinutes()).padStart(2, '0')
-                      const seconds = String(inputDate.getUTCSeconds()).padStart(2, '0')
+                      const year = inputDate.getFullYear()
+                      const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+                      const day = String(inputDate.getDate()).padStart(2, '0')
+                      const hours = String(inputDate.getHours()).padStart(2, '0')
+                      const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+                      const seconds = String(inputDate.getSeconds()).padStart(2, '0')
 
                       const outputDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
-                      setFieldValue('end_date', outputDateString)
+                      if (!isReadOnly) setFieldValue('end_date', outputDateString)
                     }}
                   >
                     <div className='d-flex align-items-center position-relative w-100'>
@@ -607,4 +603,5 @@ const PartnershipContractFormPage = () => {
   )
 }
 
-export {PartnershipContractFormPage}
+export { PartnershipContractFormPage }
+
