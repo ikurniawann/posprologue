@@ -616,7 +616,7 @@ const ConfigurationFormPage = () => {
                   required={false}
                 />
               </div>
-              {formDynamic.map((form, ix) => (
+              {/* {formDynamic.map((form, ix) => (
                 <div
                   key={ix}
                   data-repeater-item=''
@@ -681,7 +681,7 @@ const ConfigurationFormPage = () => {
                     <i className='ki-duotone ki-plus fs-2'></i>Add More
                   </button>
                 </div>
-              )}
+              )} */}
             </div>
             {isReadOnly ? (
               <div className='card-footer d-flex justify-content-end py-6 px-9'>
