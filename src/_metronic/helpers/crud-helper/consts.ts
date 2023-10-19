@@ -9,6 +9,7 @@ const QUERIES = {
   CUSTOMER_LIST: 'customer-list',
   PARTNER_ORGANIZER_LIST: 'partner-organizer-list',
   FORECAST_TARGET_SALES: 'forecast-target-sales-list',
+  CMS_LIST: 'cms-list',
 }
 
 export {QUERIES}

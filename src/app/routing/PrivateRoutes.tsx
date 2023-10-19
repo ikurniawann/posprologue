@@ -56,6 +56,8 @@ const PrivateRoutes = () => {
 
   const CustomerPage = lazy(() => import('../modules/sales-marketing/customer/CustomerPage'))
 
+  const CmsPage = lazy(() => import('../modules/cms/CmsPage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -99,6 +101,14 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
+        {/* <Route
+          path='sales-marketing/cms/*'
+          element={
+            <SuspensedView>
+              <CmsPage />
+            </SuspensedView>
+          }
+        /> */}
         <Route
           path='finance-of-accounting/*'
           element={
@@ -122,6 +132,7 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <CustomerPage />
               <ForcaseTargetSalesPage />
+              <CmsPage />
             </SuspensedView>
           }
         />

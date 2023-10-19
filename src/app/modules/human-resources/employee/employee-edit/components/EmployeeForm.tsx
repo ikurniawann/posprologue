@@ -34,8 +34,8 @@ const employeeScheme = Yup.object().shape({
   job_id: Yup.string().required('Job title tidak boleh kosong'),
   // department_id: Yup.string().required('Department tidak boleh kosong'),
   outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
-  brand_id: Yup.string().required('Sub brand tidak boleh kosong'),
-  group_id: Yup.string().required('Brand tidak boleh kosong'),
+  sub_brand_id: Yup.string().required('Sub brand tidak boleh kosong'),
+  brand_id: Yup.string().required('Brand tidak boleh kosong'),
 })
 
 const employeeInitialValue = {
@@ -78,10 +78,10 @@ const employeeInitialValue = {
   department_name: "",
   outlet_id: "",
   outlet_name: "",
+  sub_brand_id: "",
+  sub_brand_name: "",
   brand_id: "",
-  brand_name: "",
-  group_id: "",
-  group_name: ""
+  brand_name: ""
 }
 
 const optionsGender = [
@@ -209,7 +209,7 @@ const EmployeeForm = () => {
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Group'
+      requestBody!.filter!.category = 'Brand'
       const data = await getMasterDataDropdown(requestBody);
 
       // Transform data to options format expected by react-select
@@ -231,7 +231,7 @@ const EmployeeForm = () => {
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
+      requestBody!.filter!.category = 'Sub Brand'
       const data = await getMasterDataDropdown(requestBody);
 
       // Transform data to options format expected by react-select
@@ -352,10 +352,10 @@ const EmployeeForm = () => {
         department_name: data?.job?.department_name || '',
         outlet_id: data?.outlet?.outlet_id || '',
         outlet_name: data?.outlet?.outlet_name || '',
+        sub_brand_id: data?.outlet?.sub_brand_id || '',
+        sub_brand_name: data?.outlet?.brand_name || '',
         brand_id: data?.outlet?.brand_id || '',
-        brand_name: data?.outlet?.brand_name || '',
-        group_id: data?.outlet?.group_id || '',
-        group_name: data?.outlet?.group_name || ''
+        brand_name: data?.outlet?.brand_name || ''
       })
     }
   }, [response])
@@ -425,7 +425,7 @@ const EmployeeForm = () => {
                         <span className='path2' />
                         <span className='path3' />
                       </i>
-                      {values.group_name}
+                      {values.brand_name}
                     </a>
                     <a
                       href='#'
@@ -435,7 +435,7 @@ const EmployeeForm = () => {
                         <span className='path1' />
                         <span className='path2' />
                       </i>
-                      {values.brand_name}
+                      {values.sub_brand_name}
                     </a>
                     <a
                       href='#'
@@ -586,7 +586,31 @@ const EmployeeForm = () => {
               </div>
               <div className='card-body pt-0'>
                 <div className='row'>
-                  <div className='col-12 mb-10'>
+                  <div className='col-4 mb-10'>
+                    <label className='required form-label'>Brand</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadBrand}
+                      placeholder='Select Brand'
+                      isValid={!Boolean(errors?.brand_id)}
+                      errorMessage={errors?.brand_id}
+                      isDisabled={isReadOnly}
+                      value={values.brand_id ? { label: values.brand_name, value: values.brand_id } : null}
+                      onChange={(e: any) => setValues({ ...values, brand_name: e.label, brand_id: e.value })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='required form-label'>Sub Brand</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadSubBrand}
+                      placeholder='Select Sub Brand'
+                      isValid={!Boolean(errors?.sub_brand_id)}
+                      errorMessage={errors?.sub_brand_id}
+                      isDisabled={isReadOnly}
+                      value={values.sub_brand_id ? { label: values.sub_brand_name, value: values.sub_brand_id } : null}
+                      onChange={(e: any) => setValues({ ...values, sub_brand_name: e.label, sub_brand_id: e.value })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
                     <label className='required form-label'>Outlet</label>
                     <DropdownAsyncSelect
                       loadOptions={loadOutlet}
@@ -596,30 +620,6 @@ const EmployeeForm = () => {
                       isDisabled={isReadOnly}
                       value={values.outlet_id ? { label: values.outlet_name, value: values.outlet_id } : null}
                       onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_id: e.value })}
-                    />
-                  </div>
-                  <div className='col-6 mb-10'>
-                    <label className='required form-label'>Brand</label>
-                    <DropdownAsyncSelect
-                      loadOptions={loadBrand}
-                      placeholder='Select Brand'
-                      isValid={!Boolean(errors?.group_id)}
-                      errorMessage={errors?.group_id}
-                      isDisabled={isReadOnly}
-                      value={values.group_id ? { label: values.group_name, value: values.group_id } : null}
-                      onChange={(e: any) => setValues({ ...values, group_name: e.label, group_id: e.value })}
-                    />
-                  </div>
-                  <div className='col-6 mb-10'>
-                    <label className='required form-label'>Sub Brand</label>
-                    <DropdownAsyncSelect
-                      loadOptions={loadSubBrand}
-                      placeholder='Select Sub Brand'
-                      isValid={!Boolean(errors?.brand_id)}
-                      errorMessage={errors?.brand_id}
-                      isDisabled={isReadOnly}
-                      value={values.brand_id ? { label: values.brand_name, value: values.brand_id } : null}
-                      onChange={(e: any) => setValues({ ...values, brand_name: e.label, brand_id: e.value })}
                     />
                   </div>
                   <div className='col-6 mb-10'>
@@ -633,7 +633,7 @@ const EmployeeForm = () => {
                       readOnly={isReadOnly}
                     />
                   </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       label='Nick Name'
                       isValid={!Boolean(errors?.nickname)}
@@ -644,122 +644,7 @@ const EmployeeForm = () => {
                       readOnly={isReadOnly}
                     />
                   </div>
-                  <div className='col-12 mb-10'>
-                    <label className='required form-label'>Job Title</label>
-                    <DropdownAsyncSelect
-                      loadOptions={loadJobs}
-                      placeholder='Select Job Title'
-                      isValid={!Boolean(errors?.job_id)}
-                      errorMessage={errors?.job_id}
-                      isDisabled={isReadOnly}
-                      value={values.job_id ? { label: values.job_name, value: values.job_id } : null}
-                      onChange={(e: any) => setValues({ ...values, job_name: e.label, job_id: e.value })}
-                    />
-                  </div>
-                  <div className='col-12 mb-10'>
-                    <label className='required form-label'>Date of Birth</label>
-                    <DateRangePicker
-                      initialSettings={{
-                        singleDatePicker: true,
-                        showDropdowns: true,
-                        startDate: moment().format('MM/dd/yyyy'),
-                      }}
-                      onCallback={(date_of_birth) => {
-                        setValues({ ...values, date_of_birth: moment(date_of_birth).format('yyyy-MM-DD') })
-                      }}
-                    >
-                      <div className='d-flex align-items-center position-relative w-100'>
-                        <input
-                          type='text'
-                          id='date_of_birth'
-                          className='form-control w-100 pe-10'
-                          placeholder={'Select Date of Birth'}
-                          value={values.date_of_birth}
-                          readOnly
-                        />
-                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                      </div>
-                    </DateRangePicker>
-                  </div>
-                  <div className='col-12 mb-10'>
-                    <label className='required form-label'>Gender</label>
-                    <DropdownSelect
-                      options={genders}
-                      placeholder='Select Gender'
-                      isValid={!Boolean(errors?.gender)}
-                      errorMessage={errors?.gender}
-                      isDisabled={isReadOnly}
-                      value={values.gender ? { label: values.gender, value: values.gender } : null}
-                      onChange={(e: any) => setValues({ ...values, gender: e.label })}
-                    />
-                  </div>
-                  <div className='col-12 mb-10'>
-                    <InputGroup
-                      label='Phone Number'
-                      isValid={!Boolean(errors?.phone_number)}
-                      errorMessage={errors?.phone_number}
-                      value={values.phone_number}
-                      onChange={handleChange('phone_number')}
-                      onBlur={handleBlur('phone_number')}
-                      readOnly={isReadOnly}
-                    />
-                  </div>
-                  <div className='col-12 mb-10'>
-                    <label className='required form-label'>Marital Status</label>
-                    <DropdownSelect
-                      options={maritalStatus}
-                      placeholder='Select Marital Status'
-                      isValid={!Boolean(errors?.marital_status)}
-                      errorMessage={errors?.marital_status}
-                      isDisabled={isReadOnly}
-                      value={values.marital_status ? { label: values.marital_status, value: values.marital_status } : null}
-                      onChange={(e: any) => setValues({ ...values, marital_status: e.label })}
-                    />
-                  </div>
-                  <div className='col-12 mb-10'>
-                    <label className='required form-label'>Education</label>
-                    <DropdownSelect
-                      options={educations}
-                      placeholder='Select Education'
-                      isValid={!Boolean(errors?.education)}
-                      errorMessage={errors?.education}
-                      isDisabled={isReadOnly}
-                      value={values.education ? { label: values.education, value: values.education } : null}
-                      onChange={(e: any) => setValues({ ...values, education: e.label })}
-                    />
-                  </div>
-                  <div className='col-12 mb-10'>
-                    <InputGroup
-                      label='Email'
-                      value={values.email}
-                      onChange={handleChange('email')}
-                      onBlur={handleBlur('email')}
-                      readOnly={isReadOnly}
-                      required={false}
-                    />
-                  </div>
-                  <div className='col-12 mb-10'>
-                    <InputGroup
-                      label='Address (ID Card)'
-                      value={values.address_id_card}
-                      onChange={handleChange('address_id_card')}
-                      onBlur={handleBlur('address_id_card')}
-                      readOnly={isReadOnly}
-                      required={false}
-                    />
-                  </div>
-                  <div className='col-12 mb-10'>
-                    <InputTextAreaGroup
-                      label='Address (Domicile)'
-                      value={values.address_domicile}
-                      onChange={handleChange('address_domicile')}
-                      onBlur={handleBlur('address_domicile')}
-                      readOnly={isReadOnly}
-                      rows={4}
-                      required={false}
-                    />
-                  </div>
-                  <div className='col-12 mb-10'>
+                  <div className='col-4 mb-10'>
                     <label className='required form-label'>Join Date</label>
                     <DateRangePicker
                       initialSettings={{
@@ -784,6 +669,121 @@ const EmployeeForm = () => {
                       </div>
                     </DateRangePicker>
                   </div>
+                  <div className='col-4 mb-10'>
+                    <label className='required form-label'>Job Title</label>
+                    <DropdownAsyncSelect
+                      loadOptions={loadJobs}
+                      placeholder='Select Job Title'
+                      isValid={!Boolean(errors?.job_id)}
+                      errorMessage={errors?.job_id}
+                      isDisabled={isReadOnly}
+                      value={values.job_id ? { label: values.job_name, value: values.job_id } : null}
+                      onChange={(e: any) => setValues({ ...values, job_name: e.label, job_id: e.value })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='required form-label'>Education</label>
+                    <DropdownSelect
+                      options={educations}
+                      placeholder='Select Education'
+                      isValid={!Boolean(errors?.education)}
+                      errorMessage={errors?.education}
+                      isDisabled={isReadOnly}
+                      value={values.education ? { label: values.education, value: values.education } : null}
+                      onChange={(e: any) => setValues({ ...values, education: e.label })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='required form-label'>Gender</label>
+                    <DropdownSelect
+                      options={genders}
+                      placeholder='Select Gender'
+                      isValid={!Boolean(errors?.gender)}
+                      errorMessage={errors?.gender}
+                      isDisabled={isReadOnly}
+                      value={values.gender ? { label: values.gender, value: values.gender } : null}
+                      onChange={(e: any) => setValues({ ...values, gender: e.label })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='required form-label'>Date of Birth</label>
+                    <DateRangePicker
+                      initialSettings={{
+                        singleDatePicker: true,
+                        showDropdowns: true,
+                        startDate: moment().format('MM/dd/yyyy'),
+                      }}
+                      onCallback={(date_of_birth) => {
+                        setValues({ ...values, date_of_birth: moment(date_of_birth).format('yyyy-MM-DD') })
+                      }}
+                    >
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='date_of_birth'
+                          className='form-control w-100 pe-10'
+                          placeholder={'Select Date of Birth'}
+                          value={values.date_of_birth}
+                          readOnly
+                        />
+                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                      </div>
+                    </DateRangePicker>
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='required form-label'>Marital Status</label>
+                    <DropdownSelect
+                      options={maritalStatus}
+                      placeholder='Select Marital Status'
+                      isValid={!Boolean(errors?.marital_status)}
+                      errorMessage={errors?.marital_status}
+                      isDisabled={isReadOnly}
+                      value={values.marital_status ? { label: values.marital_status, value: values.marital_status } : null}
+                      onChange={(e: any) => setValues({ ...values, marital_status: e.label })}
+                    />
+                  </div> 
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Phone Number'
+                      isValid={!Boolean(errors?.phone_number)}
+                      errorMessage={errors?.phone_number}
+                      value={values.phone_number}
+                      onChange={handleChange('phone_number')}
+                      onBlur={handleBlur('phone_number')}
+                      readOnly={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Email'
+                      value={values.email}
+                      onChange={handleChange('email')}
+                      onBlur={handleBlur('email')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Address (ID Card)'
+                      value={values.address_id_card}
+                      onChange={handleChange('address_id_card')}
+                      onBlur={handleBlur('address_id_card')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputTextAreaGroup
+                      label='Address (Domicile)'
+                      value={values.address_domicile}
+                      onChange={handleChange('address_domicile')}
+                      onBlur={handleBlur('address_domicile')}
+                      readOnly={isReadOnly}
+                      rows={4}
+                      required={false}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -795,7 +795,7 @@ const EmployeeForm = () => {
               </div>
               <div className='card-body pt-0'>
                 <div className='row'>
-                  <div className='col-12 mb-10'>
+                  <div className='col-6 mb-10'>
                     <InputGroup
                       label='Nomor Induk Karyawan (NIK)'
                       isValid={!Boolean(errors?.nik)}
@@ -807,7 +807,7 @@ const EmployeeForm = () => {
                       required={false}
                     />
                   </div>
-                  <div className='col-12 mb-10'>
+                  <div className='col-6 mb-10'>
                     <InputGroup
                       label='NPWP'
                       isValid={!Boolean(errors?.npwp)}

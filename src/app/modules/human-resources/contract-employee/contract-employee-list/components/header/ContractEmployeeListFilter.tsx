@@ -86,7 +86,7 @@ const ContractEmployeeListFilter = () => {
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Group'
+      requestBody!.filter!.category = 'Brand'
       const data = await getMasterDataDropdown(requestBody);
 
       // Transform data to options format expected by react-select
@@ -108,7 +108,7 @@ const ContractEmployeeListFilter = () => {
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
+      requestBody!.filter!.category = 'Sub Brand'
       const data = await getMasterDataDropdown(requestBody);
 
       // Transform data to options format expected by react-select
