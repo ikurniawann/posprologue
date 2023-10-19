@@ -17,7 +17,8 @@ const EmployeeSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm), nickname: searchTerm, set_nickname: Boolean(searchTerm), email: searchTerm, set_email: Boolean(searchTerm), phone_number: searchTerm, set_phone_number: Boolean(searchTerm) },
+          filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm) },
+          // filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm), nickname: searchTerm, set_nickname: Boolean(searchTerm), email: searchTerm, set_email: Boolean(searchTerm), phone_number: searchTerm, set_phone_number: Boolean(searchTerm) },
           ...updateState,
         })
       }
@@ -35,7 +36,8 @@ const EmployeeSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-400px ps-14'
-          placeholder='Search Fullname/Nickname/Email/Phone Number'
+          placeholder='Search'
+          // placeholder='Search Fullname/Nickname/Email/Phone Number'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />

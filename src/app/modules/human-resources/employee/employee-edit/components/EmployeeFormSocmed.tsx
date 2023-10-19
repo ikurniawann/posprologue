@@ -120,7 +120,7 @@ const EmployeeFormSocmed: React.FC<Props> = ({ readOnly, currents, onChange }) =
                 ))}
                 {!readOnly &&
                     <button
-                        type='submit'
+                        type='button'
                         data-repeater-create=''
                         className='btn btn-sm btn-light-primary'
                         onClick={() => {
