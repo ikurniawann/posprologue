@@ -1,22 +1,19 @@
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {FilterOutlet} from '@/app/modules/outlet/core/_models'
-import {getOutlets} from '@/app/modules/outlet/core/_requests'
-import {FC, FocusEventHandler, useEffect, useState} from 'react'
-import {MultiValue} from 'react-select'
+import { FilterOutlet } from '@/app/modules/outlet/core/_models'
+import { getOutlets } from '@/app/modules/outlet/core/_requests'
+import { FC, useEffect, useState } from 'react'
+import { MultiValue } from 'react-select'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
   onValueChange: any
 }
 
-const FilterDropdownOutlet: FC<Props> = ({
-  currentValue,
-  onValueChange,
-}) => {
+const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
   const loadOptionsOutlets = async (search: string, page: number) => {
@@ -68,15 +65,16 @@ const FilterDropdownOutlet: FC<Props> = ({
   }, [currentValue])
 
   return (
-    <div className='col-12 mb-10'>
-      <DropdownSelectAsyncPaginate
-        key={'outlet'}
-        placeholder='Select Outlet'
-        loadOptions={loadOptions}
-        onChange={(newValues) => onValueChange(newValues)}
-      />
-    </div>
+    <DropdownSelectAsyncPaginate
+      key={'outlet'}
+      placeholder='Select Outlet'
+      loadOptions={loadOptions}
+      onChange={(newValues) => onValueChange(newValues)}
+      value={currentValue}
+      isClearable
+    />
   )
 }
 
-export {FilterDropdownOutlet}
+export { FilterDropdownOutlet }
+
