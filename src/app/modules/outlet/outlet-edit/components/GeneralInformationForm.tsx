@@ -14,13 +14,19 @@ import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 import {KTCard, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {initialCreateOutletConfiguration} from '../../core/_models'
+import {
+  initialCreateOutletConfiguration,
+  initialUpdateOutletConfiguration,
+} from '../../core/_models'
 import {
   createJoinOutletAndOrganization,
   createOutlet,
   createOutletConfiguration,
   createOutletOrganization,
+  updateJoinOutletAndOrganization,
   updateOutlet,
+  updateOutletConfiguration,
+  updateOutletOrganization,
 } from '../../core/_requests'
 import {useOutletForm} from '../core/OutletFormProvider'
 
@@ -259,14 +265,24 @@ const GeneralInformationFormPage = () => {
                 }
 
                 if (organizationFormValue.organization_name.value) {
-                  const req = {
-                    outlet_guid: data.response.data?.guid,
-                    outlet_organization_guid: organizationFormValue.organization_name.value,
-                  }
-                  createJoinOutletAndOrganization(req)
+                  updateOutletOrganization(
+                    organizationFormValue.guid_outlet_organization,
+                    bodyOrganization
+                  )
                     .then((data) => {
-                      console.log(data?.response?.data?.guid)
-                      // navigate('/master-data/outlet/outlets/list')
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: data.response.data?.guid,
+                          outlet_organization_guid: organizationFormValue.organization_name.value,
+                        }
+                        //Update Join Organization is Exist
+                        createJoinOutletAndOrganization(req)
+                          .then((data) => {
+                            console.log(data?.response?.data?.guid)
+                            // navigate('/master-data/outlet/outlets/list')
+                          })
+                          .catch((err) => console.error(err))
+                      }
                     })
                     .catch((err) => console.error(err))
                 } else {
@@ -327,25 +343,168 @@ const GeneralInformationFormPage = () => {
         return
       }
 
-      const body = {
-        outlet_code: values.outlet_code,
-        name: values.name,
-        area: values?.area?.value,
-        region_id: values?.region?.value,
-        city_id: values?.city?.value,
-        image_url: values.image_url,
-        address: values.address,
-        phone_number: values.phone_number,
-        email: values.email,
-        url_website: values.url_website,
-        url_instagram: values.url_instagram,
-        url_tiktok: values.url_tiktok,
+      if (generalInformationFormValid) {
+        const body = {
+          outlet_code: generalInformationFormValue.outlet_code,
+          name: generalInformationFormValue.name,
+          area: generalInformationFormValue?.area?.value,
+          region_id: generalInformationFormValue?.region?.value,
+          city_id: generalInformationFormValue?.city?.value,
+          image_url: generalInformationFormValue.image_url,
+          address: generalInformationFormValue.address,
+          phone_number: generalInformationFormValue.phone_number,
+          email: generalInformationFormValue.email,
+          url_website: generalInformationFormValue.url_website,
+          url_instagram: generalInformationFormValue.url_instagram,
+          url_tiktok: generalInformationFormValue.url_tiktok,
+        }
+        updateOutlet(id, body)
+          .then((data) => {
+            if (organizationFormValid) {
+              const bodyOrganization = {
+                bank_account: organizationFormValue?.bank_account.toString(),
+                organization_name: organizationFormValue?.organization_name?.label,
+                bank_name: organizationFormValue?.bank_name.value,
+              }
+
+              if (data.response?.data.outlet_organization) {
+                // Update Join Organization
+                if (organizationFormValue.organization_name.value) {
+                  //Update Organization is Exist
+                  updateOutletOrganization(
+                    organizationFormValue.guid_outlet_organization,
+                    bodyOrganization
+                  )
+                    .then((data) => {
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        //Update Join Organization is Exist
+                        updateJoinOutletAndOrganization(data?.response?.data?.guid, req)
+                          .then((data) => {})
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                } else {
+                  // Create new Organization
+                  createOutletOrganization(bodyOrganization)
+                    .then((data) => {
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        //Update Join new Organization
+                        updateJoinOutletAndOrganization(data?.response?.data?.guid, req)
+                          .then((data) => {})
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                }
+              } else {
+                if (organizationFormValue.organization_name.value) {
+                  //Update Organization
+                  updateOutletOrganization(
+                    organizationFormValue.guid_outlet_organization,
+                    bodyOrganization
+                  )
+                    .then((data) => {
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        // Create new Join Organization
+                        createJoinOutletAndOrganization(req)
+                          .then((data) => {})
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                } else {
+                  createOutletOrganization(bodyOrganization)
+                    .then((data) => {
+                      console.log(data?.response?.data?.guid)
+                      if (data?.response?.data.guid) {
+                        const req = {
+                          outlet_guid: id,
+                          outlet_organization_guid: data?.response?.data?.guid,
+                        }
+                        createJoinOutletAndOrganization(req)
+                          .then((data) => {})
+                          .catch((err) => console.error(err))
+                      }
+                    })
+                    .catch((err) => console.error(err))
+                }
+              }
+            }
+
+            if (configurationFormValid) {
+              if (!data?.response?.data?.outlet_configuration) {
+                const createRequestBody = initialCreateOutletConfiguration
+
+                createRequestBody.outlet_guid = data.response?.data?.guid
+                createRequestBody.tax_order_number = configurationFormValue.tax_order_number
+                createRequestBody.service_amount = configurationFormValue.service_amount
+                createRequestBody.tax_amount = configurationFormValue.tax_amount
+                createRequestBody.buffer_time = configurationFormValue.buffer_time
+                createRequestBody.expired_time = configurationFormValue.expired_time
+
+                if (configurationFormValue.email) {
+                  configurationFormValue.email.forEach((element) => {
+                    const req = {
+                      type: element.pushmailType?.label || '',
+                      email: element.email || '',
+                      custom_field: element.customField || null,
+                    }
+                    if (req.type) createRequestBody?.email?.push(req)
+                  })
+                }
+
+                console.log(createRequestBody)
+
+                createOutletConfiguration(createRequestBody)
+                  .then((data) => {})
+                  .catch((err) => console.error(err))
+              } else {
+                const updateRequestBody = initialUpdateOutletConfiguration
+
+                updateRequestBody.tax_order_number = configurationFormValue.tax_order_number
+                updateRequestBody.service_amount = configurationFormValue.service_amount
+                updateRequestBody.tax_amount = configurationFormValue.tax_amount
+                updateRequestBody.buffer_time = configurationFormValue.buffer_time
+                updateRequestBody.expired_time = configurationFormValue.expired_time
+
+                if (configurationFormValue.email) {
+                  configurationFormValue.email.forEach((element) => {
+                    if (element.pushmailType) {
+                      const req = {
+                        type: element.pushmailType?.label || '',
+                        email: element.email || '',
+                        custom_field: element.customField || null,
+                      }
+                      updateRequestBody?.email?.push(req)
+                    }
+                  })
+                }
+                updateOutletConfiguration(
+                  data?.response?.data?.outlet_configuration.guid,
+                  updateRequestBody
+                )
+                  .then((data) => {})
+                  .catch((err) => console.error(err))
+              }
+            }
+
+            navigate('/master-data/outlet/list')
+          })
+          .catch((err) => console.error(err))
       }
-      updateOutlet(id, body)
-        .then((data) => {
-          navigate('/master-data/outlet/list')
-        })
-        .catch((err) => console.error(err))
     },
   })
 
@@ -377,22 +536,42 @@ const GeneralInformationFormPage = () => {
 
   useEffect(() => {
     if (id && data) {
-      setValues({
-        outlet_code: data?.outlet_code || '',
-        name: data?.name || '',
-        brand: {value: data?.brand_id, label: data?.brand_name},
-        sub_brand: {value: data?.sub_brand_id, label: data?.sub_brand_name},
-        area: {value: data?.region?.area, label: data?.region?.area},
-        region: {value: data?.region?.region_id, label: data?.region?.region_name},
-        city: {value: data?.region?.city_id, label: data?.region?.city_name},
-        image_url: data?.image_url || '',
-        address: data?.region?.address || '',
-        phone_number: data?.phone_number || '',
-        email: data?.email || '',
-        url_website: data?.url_website || '',
-        url_instagram: data?.url_instagram || '',
-        url_tiktok: data?.url_tiktok || '',
-      })
+      if (generalInformationFormValue && !generalInformationFormValue.isUpdated) {
+        setValues({
+          outlet_code: data?.outlet_code,
+          name: data?.name,
+          brand: {value: data?.brand_id, label: data?.brand_name},
+          sub_brand: {value: data?.sub_brand_id, label: data?.sub_brand_name},
+          area: {value: data?.region?.area, label: data?.region?.area},
+          region: {value: data?.region?.region_id, label: data?.region?.region_name},
+          city: {value: data?.region?.city_id, label: data?.region?.city_name},
+          image_url: data?.image_url,
+          address: data?.region?.address,
+          phone_number: data?.phone_number,
+          email: data?.email,
+          url_website: data?.url_website,
+          url_instagram: data?.url_instagram,
+          url_tiktok: data?.url_tiktok,
+          isUpdated: true,
+        })
+      } else {
+        setValues({
+          outlet_code: generalInformationFormValue?.outlet_code,
+          name: generalInformationFormValue?.name,
+          brand: generalInformationFormValue.brand,
+          sub_brand: generalInformationFormValue.sub_brand,
+          area: generalInformationFormValue.area,
+          region: generalInformationFormValue.region,
+          city: generalInformationFormValue.city,
+          image_url: generalInformationFormValue?.image_url,
+          address: generalInformationFormValue?.region?.address,
+          phone_number: generalInformationFormValue?.phone_number,
+          email: generalInformationFormValue?.email,
+          url_website: generalInformationFormValue?.url_website,
+          url_instagram: generalInformationFormValue?.url_instagram,
+          url_tiktok: generalInformationFormValue?.url_tiktok,
+        })
+      }
     }
   }, [id, data])
 
