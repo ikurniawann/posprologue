@@ -5,7 +5,7 @@ import EditPartnershipContractWrapper from './partnership-contract-edit/Partners
 
 const partnershipContractBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Partnership Contract',
+    title: 'Partnership Contract List',
     path: '/master-data/outlet/partnership-contract/list',
     isSeparator: false,
     isActive: false,
@@ -20,7 +20,7 @@ const partnershipContractBreadcrumbs: Array<PageLink> = [
 
 const addPartnershipContractBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Partnership Contract',
+    title: 'Partnership Contract List',
     path: '/master-data/outlet/partnership-contract/list',
     isSeparator: false,
     isActive: false,
@@ -41,7 +41,7 @@ const PartnershipContractPage = () => {
           path='partnership-contract/list'
           element={
             <>
-              <PageTitle breadcrumbs={partnershipContractBreadcrumbs}>
+              <PageTitle breadcrumbs={[]}>
                 Partnership Contract List
               </PageTitle>
               <PartnershipContractListWrapper />

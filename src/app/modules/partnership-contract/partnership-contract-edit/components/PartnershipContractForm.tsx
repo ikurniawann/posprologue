@@ -154,6 +154,13 @@ const PartnershipContractFormPage = () => {
     initialValues: partnershipContractFormValue || partnershipContractInitialValue,
     validateOnMount: false,
     validateOnBlur: true,
+    validateOnChange: true,
+    validate(values) {
+      values.share_profit_outlet = parseFloat(values.share_profit_outlet).toFixed(2)
+      values.share_profit_partner = parseFloat(values.share_profit_partner).toFixed(2)
+      values.service_charge_outlet = parseFloat(values.service_charge_outlet).toFixed(2)
+      values.service_charge_partner = parseFloat(values.service_charge_partner).toFixed(2)
+    },
     onSubmit: (values) => {
       if (!id) {
         const createRequestBody = {
@@ -208,6 +215,38 @@ const PartnershipContractFormPage = () => {
 
   useEffect(() => {
     if (id && data) {
+      let outputStartDateString = ''
+      let outputEndDateString = ''
+      if (data.start_date) {
+        const inputDate = new Date(moment(data.start_date).toLocaleString())
+
+        const year = inputDate.getUTCFullYear()
+        const month = String(inputDate.getUTCMonth() + 1).padStart(2, '0')
+        const day = String(inputDate.getUTCDate()).padStart(2, '0')
+        const hours = String(inputDate.getUTCHours()).padStart(2, '0')
+        const minutes = String(inputDate.getUTCMinutes()).padStart(2, '0')
+        const seconds = String(inputDate.getUTCSeconds()).padStart(2, '0')
+
+        outputStartDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+        setValues({
+          start_date: outputStartDateString,
+        })
+      }
+      if (data.end_date) {
+        const inputDate = new Date(moment(data.end_date).toLocaleString())
+
+        const year = inputDate.getUTCFullYear()
+        const month = String(inputDate.getUTCMonth() + 1).padStart(2, '0')
+        const day = String(inputDate.getUTCDate()).padStart(2, '0')
+        const hours = String(inputDate.getUTCHours()).padStart(2, '0')
+        const minutes = String(inputDate.getUTCMinutes()).padStart(2, '0')
+        const seconds = String(inputDate.getUTCSeconds()).padStart(2, '0')
+
+        outputEndDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+        setValues({
+          end_date: outputEndDateString,
+        })
+      }
       setValues({
         outlet: {
           value: data?.outlet_data?.guid,
@@ -217,12 +256,12 @@ const PartnershipContractFormPage = () => {
           value: data?.partner_organization_data?.guid,
           label: data?.partner_organization_data?.organization_name,
         },
-        start_date: data.start_date || '',
-        end_date: data.end_date || '',
-        share_profit_outlet: data.share_profit_outlet || '',
-        share_profit_partner: data.share_profit_partner || '',
-        service_charge_outlet: data.service_charge_outlet || '',
-        service_charge_partner: data.service_charge_partner || '',
+        start_date: outputStartDateString || '',
+        end_date: outputEndDateString || '',
+        share_profit_outlet: data.share_profit_outlet?.toString() || '',
+        share_profit_partner: data.share_profit_partner?.toString() || '',
+        service_charge_outlet: data.service_charge_outlet?.toString() || '',
+        service_charge_partner: data.service_charge_partner?.toString() || '',
         signed_by: data.signed_by || '',
         position: '',
         remarks: data.remarks || '',
@@ -273,7 +312,6 @@ const PartnershipContractFormPage = () => {
                 <DropdownOutlet
                   currentValue={values.outlet}
                   onValueChange={(newValue) => {
-                    console.log(newValue)
                     setFieldValue('outlet', newValue)
                   }}
                   onBlur={handleBlur('outlet')}
@@ -314,15 +352,24 @@ const PartnershipContractFormPage = () => {
                       startDate: moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(start_date) => {
-                      console.log(start_date)
-                      setFieldValue('start_date', moment(start_date).format('yyyy-MM-DD'))
+                      const inputDate = new Date(moment(start_date).toLocaleString())
+
+                      const year = inputDate.getUTCFullYear()
+                      const month = String(inputDate.getUTCMonth() + 1).padStart(2, '0')
+                      const day = String(inputDate.getUTCDate()).padStart(2, '0')
+                      const hours = String(inputDate.getUTCHours()).padStart(2, '0')
+                      const minutes = String(inputDate.getUTCMinutes()).padStart(2, '0')
+                      const seconds = String(inputDate.getUTCSeconds()).padStart(2, '0')
+
+                      const outputDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+                      setFieldValue('start_date', outputDateString)
                     }}
                   >
                     <div className='d-flex align-items-center position-relative w-100'>
                       <InputGroup
                         type='text'
                         placeholder={'Start Date'}
-                        value={values.start_date}
+                        value={values.start_date && moment(values.start_date).format('yyyy-MM-DD')}
                         isValid={!Boolean(errors?.start_date)}
                         onBlur={handleBlur('start_date')}
                         readOnly={isReadOnly}
@@ -343,15 +390,24 @@ const PartnershipContractFormPage = () => {
                       startDate: moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(end_date) => {
-                      console.log(end_date)
-                      setFieldValue('end_date', moment(end_date).format('yyyy-MM-DD'))
+                      const inputDate = new Date(moment(end_date).toLocaleString())
+
+                      const year = inputDate.getUTCFullYear()
+                      const month = String(inputDate.getUTCMonth() + 1).padStart(2, '0')
+                      const day = String(inputDate.getUTCDate()).padStart(2, '0')
+                      const hours = String(inputDate.getUTCHours()).padStart(2, '0')
+                      const minutes = String(inputDate.getUTCMinutes()).padStart(2, '0')
+                      const seconds = String(inputDate.getUTCSeconds()).padStart(2, '0')
+
+                      const outputDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+                      setFieldValue('end_date', outputDateString)
                     }}
                   >
                     <div className='d-flex align-items-center position-relative w-100'>
                       <InputGroup
                         type='text'
                         placeholder={'End Date'}
-                        value={values.end_date}
+                        value={values.end_date && moment(values.end_date).format('yyyy-MM-DD')}
                         isValid={!Boolean(errors?.end_date)}
                         onBlur={handleBlur('end_date')}
                         readOnly={isReadOnly}
