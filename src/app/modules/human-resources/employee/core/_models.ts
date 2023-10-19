@@ -48,6 +48,7 @@ export interface Outlet {
   group_id: string;
   outlet_id: string;
   brand_name: string;
+  sub_brand_name: string;
   group_name: string;
   outlet_name: string;
 }

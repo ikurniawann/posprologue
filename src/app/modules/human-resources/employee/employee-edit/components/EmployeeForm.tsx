@@ -353,7 +353,7 @@ const EmployeeForm = () => {
         outlet_id: data?.outlet?.outlet_id || '',
         outlet_name: data?.outlet?.outlet_name || '',
         sub_brand_id: data?.outlet?.sub_brand_id || '',
-        sub_brand_name: data?.outlet?.brand_name || '',
+        sub_brand_name: data?.outlet?.sub_brand_name || '',
         brand_id: data?.outlet?.brand_id || '',
         brand_name: data?.outlet?.brand_name || ''
       })
@@ -451,7 +451,7 @@ const EmployeeForm = () => {
                 </div>
                 <div className='d-flex my-0'>
                   <a
-                    href='/human-resource/employee'
+                    href='/human-resources/employee/list'
                     className='btn btn-active-icon-primary btn-active-text-primary'
                   >
                     <span className='svg-icon svg-icon-1'>
