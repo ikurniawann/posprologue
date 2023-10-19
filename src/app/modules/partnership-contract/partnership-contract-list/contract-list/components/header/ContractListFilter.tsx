@@ -1,17 +1,15 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../../../core/ContractQueryRequestProvider'
-import {useQueryResponse} from '../../../../core/ContractQueryResponseProvider'
-import {initialFilterOutletContract} from '../../../../core/_models'
-import {initialFilterPartnerOrganization} from '@/app/modules/outlet/core/_models'
-import {getPartnerOrganizations} from '@/app/modules/partner-organization/core/_requests'
-import {DropdownOutlet} from '@/app/modules/partnership-contract/partnership-contract-edit/components/DropdownOutlet'
-import {FilterDropdownOutlet} from '@/app/modules/partnership-contract/partnership-contract-edit/components/FilterDropdownOutlet'
+import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
+import { getPartnerOrganizations } from '@/app/modules/partner-organization/core/_requests'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
+import { KTIcon } from '../../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../../core/ContractQueryRequestProvider'
+import { useQueryResponse } from '../../../../core/ContractQueryResponseProvider'
+import { initialFilterOutletContract } from '../../../../core/_models'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const optionsStatus = [
   {value: 'active', label: 'Active'},
@@ -186,4 +184,5 @@ const ContractListFilter = () => {
   )
 }
 
-export {ContractListFilter}
+export { ContractListFilter }
+
