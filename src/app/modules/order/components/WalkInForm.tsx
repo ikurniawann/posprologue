@@ -265,6 +265,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                           <th className='min-w-150px'>Treatment</th>
                           <th className='min-w-140px'>Durasi</th>
                           <th className='min-w-120px'>Harga</th>
+                          <th className='min-w-120px'>Aksi</th>
                         </tr>
                       </thead>
                       {/* end::Table head */}
@@ -280,6 +281,14 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                                 Rp.{' '}
                                 <FormattedNumber value={(treat.price || 0) * (treat.qty || 1)} />
                               </IntlProvider>
+                            </td>
+                            <td>
+                              <i
+                                className='bi bi-x-lg fs-3 text-danger cursor-pointer'
+                                onClick={() => {
+                                  setTreatments((prev) => prev.filter((x) => x.id !== treat.id))
+                                }}
+                              ></i>
                             </td>
                           </tr>
                         ))}
