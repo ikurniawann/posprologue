@@ -20,19 +20,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Human Resource',
-    path: '/master-data/cms/list',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-  {
-    title: ' Cms',
-    path: '/master-data/cms/list',
+    path: '/sales-marketing/cms/list',
     isSeparator: false,
     isActive: false,
   },

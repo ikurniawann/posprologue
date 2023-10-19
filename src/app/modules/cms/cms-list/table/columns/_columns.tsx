@@ -3,12 +3,13 @@ import { Column } from 'react-table'
 import { CmsActionsCell } from './CmsActionsCell'
 import { CmsCustomHeader } from './CmsCustomHeader'
 import { Cms } from '../../../core/_models'
+import { IndexCell } from './IndexCell'
 
 const cmsColumns: ReadonlyArray<Column<Cms>> = [
   {
     Header: (props) => <CmsCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
-    Cell: (props) => <label>{props.row.index + 1}</label>
+    Cell: (props) => <IndexCell index={props.row.index + 1}/>
   },
   {
     Header: (props) => <CmsCustomHeader tableProps={props} title='Category' className='min-w-150px' />,
@@ -44,7 +45,11 @@ const cmsColumns: ReadonlyArray<Column<Cms>> = [
   },
   {
     Header: (props) => <CmsCustomHeader tableProps={props} title='Status' className='min-w-50px' />,
-    accessor: 'status',
+    id: 'status_post',
+    Cell: (props) => 
+      <label>
+          {props.data[props.row.index].status_post.slice(0, 1).toUpperCase() + props.data[props.row.index].status_post.slice(1, props.data[props.row.index].status_post.length)}
+      </label>
   },
   {
     Header: (props) => (
