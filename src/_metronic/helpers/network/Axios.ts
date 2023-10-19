@@ -52,7 +52,6 @@ axios.interceptors.response.use(undefined, async (error) => {
     }
 
     // token expired
-    console.log(message)
     if (message === API_MESSAGE.UNAUTHORIZED) {
       auth.removeToken()
     }

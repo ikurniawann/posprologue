@@ -1,25 +1,23 @@
-import {FC, useLayoutEffect, useMemo, useState} from 'react'
-import {PageTitle, useLayout} from '@/_metronic/layout/core'
+import {FC, useMemo, useState} from 'react'
+import {PageTitle} from '@/_metronic/layout/core'
 import {KTCard} from '@/_metronic/helpers'
-import {ColumnInstance, Row, useTable} from 'react-table'
 import {orderListColumns} from './table/columns/_columns'
-import {ORDER, Order} from '../book-order/core/_models'
 import {ModalProvider} from '../order/core/_ModalProvider'
 import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
+import {OrderTable} from './table/OrderTable'
+import {QueryRequestProvider} from './core/QueryRequestProvider'
+import {QueryResponseProvider} from './core/QueryResponseProvider'
+import {ListViewProvider} from './core/ListViewProvider'
 
 const OrderListPage: FC = () => {
-  const columns = useMemo(() => orderListColumns, [])
-  const {getTableBodyProps, getTableProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data: ORDER,
-  })
   const [selectedDate, setSelectedDate] = useState(moment())
+
   return (
     <>
       <ModalProvider>
-        <KTCard className='p-7'>
-          <div className='d-flex flex-row justify-content-between align-items-end mb-5'>
+        <KTCard className='py-4'>
+          <div className='d-flex flex-row justify-content-between align-items-end mb-5 px-7'>
             <button className='btn btn-primary btn-sm' style={{height: 'max-content'}}>
               Tambah Reservasi
             </button>
@@ -93,7 +91,8 @@ const OrderListPage: FC = () => {
               </div>
             </div>
           </div>
-          <div className='table-responsive'>
+          <OrderTable />
+          {/* <div className='table-responsive'>
             <table
               id='kt_table_users'
               className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -129,7 +128,7 @@ const OrderListPage: FC = () => {
                 )}
               </tbody>
             </table>
-          </div>
+          </div> */}
         </KTCard>
       </ModalProvider>
     </>
@@ -138,10 +137,16 @@ const OrderListPage: FC = () => {
 
 const OrderListWrapper: FC = () => {
   return (
-    <>
-      <PageTitle breadcrumbs={[]}>Order List</PageTitle>
-      <OrderListPage />
-    </>
+    <QueryRequestProvider>
+      <QueryResponseProvider>
+        <ListViewProvider>
+          <>
+            <PageTitle breadcrumbs={[]}>Order List</PageTitle>
+            <OrderListPage />
+          </>
+        </ListViewProvider>
+      </QueryResponseProvider>
+    </QueryRequestProvider>
   )
 }
 

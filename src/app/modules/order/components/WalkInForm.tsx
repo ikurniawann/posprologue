@@ -13,7 +13,7 @@ import DropdownFacility from './DropdownFacility'
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
   phone_number: Yup.string().required('No HP tidak boleh kosong'),
-  room_number: Yup.string().required('Nomor kamar tidak boleh kosong'),
+  room_number: Yup.string().nullable(),
   room_type: Yup.object()
     .shape({
       label: Yup.string(),
@@ -28,7 +28,7 @@ const guestFormInitialValues = {
   name: '',
   phone_number: '',
   room_number: '',
-  room_type: null,
+  room_type: {label: 'Cabin', value: 'cabin'},
   booking_date: moment().format('DD MMMM yyyy'),
   booking_time: '',
 }
@@ -95,7 +95,6 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                     Nama
                   </label>
                   <input
-                    type='email'
                     id='name'
                     className='form-control form-control-solid'
                     placeholder='John'
@@ -145,6 +144,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   <DropdownFacility
                     value={values.room_type}
                     onBlur={handleBlur('room_type')}
+                    isDisabled={true}
                     onChange={(newValue) => {
                       setFieldValue('room_type', newValue)
                       setTimeout(() => {
@@ -317,9 +317,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                 </div>
               </div>
               <div className='col-12'>
-                <button className='btn btn-sm btn-primary w-100' onClick={() => showSuccessModal()}>
-                  Book
-                </button>
+                <button className='btn btn-sm btn-primary w-100'>Book</button>
               </div>
             </div>
             <BookingSuccessModal
