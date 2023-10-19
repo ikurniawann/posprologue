@@ -1,5 +1,6 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type BookingOrder = {
   guid?: string
@@ -105,8 +106,8 @@ export const initialFilter: BaseRequest<FilterBookingOrder> = {
     room_number: 0,
     set_type_facility: false,
     type_facility: '',
-    set_booking_date: false,
-    booking_date: '',
+    set_booking_date: true,
+    booking_date: moment().format('yyyy-MM-DD'),
     set_status_booking: false,
     status_booking: '',
   },

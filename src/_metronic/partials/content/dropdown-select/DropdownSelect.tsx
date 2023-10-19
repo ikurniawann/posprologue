@@ -17,6 +17,7 @@ type Props = {
   onBlur?: FocusEventHandler<HTMLInputElement>
   isValid?: boolean
   errorMessage?: string
+  defaultValue?: any
 }
 
 const DropdownSelect: FC<Props> = ({
@@ -33,6 +34,7 @@ const DropdownSelect: FC<Props> = ({
   onBlur,
   isValid,
   errorMessage,
+  defaultValue,
 }) => {
   if (isCreatable) {
     return (
@@ -85,6 +87,7 @@ const DropdownSelect: FC<Props> = ({
           ),
         }}
         isMulti={isMulti}
+        defaultValue={defaultValue}
         options={options}
         onChange={onChange}
         onBlur={onBlur}

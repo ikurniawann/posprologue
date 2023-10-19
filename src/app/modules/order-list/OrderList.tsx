@@ -1,4 +1,4 @@
-import {FC, useMemo, useState} from 'react'
+import {FC, useEffect, useMemo, useState} from 'react'
 import {PageTitle} from '@/_metronic/layout/core'
 import {KTCard} from '@/_metronic/helpers'
 import {orderListColumns} from './table/columns/_columns'
@@ -6,12 +6,22 @@ import {ModalProvider} from '../order/core/_ModalProvider'
 import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {OrderTable} from './table/OrderTable'
-import {QueryRequestProvider} from './core/QueryRequestProvider'
+import {QueryRequestProvider, useQueryRequest} from './core/QueryRequestProvider'
 import {QueryResponseProvider} from './core/QueryResponseProvider'
 import {ListViewProvider} from './core/ListViewProvider'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {initialFilter} from './core/_models'
 
 const OrderListPage: FC = () => {
   const [selectedDate, setSelectedDate] = useState(moment())
+
+  const {updateState, state} = useQueryRequest()
+
+  // useEffect(() => {
+  //   if (selectedDate) {
+
+  //   }
+  // }, [])
 
   return (
     <>
@@ -24,7 +34,36 @@ const OrderListPage: FC = () => {
             <div className='d-flex flex-column gap-2'>
               <h3 className='text-end'>{selectedDate?.format('DD MMMM yyyy')}</h3>
               <div className='d-flex flex-row justify-content-end gap-2'>
-                <select
+                <div style={{minWidth: 150}}>
+                  <DropdownSelect
+                    onChange={(newValue) => {
+                      updateState({
+                        filter: {
+                          ...state.filter,
+                          status_booking: newValue?.value,
+                          set_status_booking: Boolean(newValue),
+                        },
+                        ...updateState,
+                      })
+                    }}
+                    defaultValue={{label: 'All', value: ''}}
+                    options={[
+                      {
+                        label: 'All',
+                        value: '',
+                      },
+                      {
+                        label: 'Unassigned',
+                        value: 'unassign',
+                      },
+                      {
+                        label: 'Assigned',
+                        value: 'assigned',
+                      },
+                    ]}
+                  />
+                </div>
+                {/* <select
                   id='room_type'
                   className='form-select form-select-solid'
                   aria-label='Select example'
@@ -36,7 +75,7 @@ const OrderListPage: FC = () => {
                   <option value='2'>Assigned</option>
                   <option value='3'>Expired</option>
                   <option value='4'>Perlu Konfirmasi</option>
-                </select>
+                </select> */}
                 <select
                   id='room_type'
                   className='form-select form-select-solid'
@@ -56,6 +95,13 @@ const OrderListPage: FC = () => {
                   }}
                   onCallback={(start) => {
                     setSelectedDate(start)
+                    updateState({
+                      filter: {
+                        ...state.filter,
+                        booking_date: start.format('yyyy-MM-DD'),
+                      },
+                      ...updateState,
+                    })
                   }}
                 >
                   <button
@@ -63,9 +109,13 @@ const OrderListPage: FC = () => {
                     title='This week'
                     aria-pressed='false'
                     className='fc-today-button fc-button fc-button-primary mx-3 h-100'
+                    style={{
+                      width: 'max-content',
+                      whiteSpace: 'nowrap',
+                    }}
                     // onClick={() => props.onNavigate('TODAY')}
                   >
-                    today
+                    {selectedDate ? selectedDate.format('DD MMMM yyyy') : 'today'}
                   </button>
                 </DateRangePicker>
                 <div className='fc-button-group btn-group'>

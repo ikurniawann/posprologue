@@ -12,11 +12,12 @@ import {FilterOutlet} from '@/app/modules/outlet/core/_models'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {BookingOrder} from '../../order-list/core/_models'
 
 type Props = {
   show: boolean
   closeModal: () => void
-  order?: Order
+  order?: BookingOrder
 }
 
 type AssignTherapistModel = {
@@ -52,15 +53,17 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
     fetchOutlets()
   }, [])
 
-  const updateForm = (order: Order) => {
+  const updateForm = (order: BookingOrder) => {
     setForm({
       ...form,
       booking_date: moment(order.booking_date),
       booking_time: moment(order.booking_date).format('HH:mm'),
-      treatment: order?.treatment || [],
-      therapist: order?.therapist === 'cabin' ? 'cabin' : 'in room',
-      cabin: order?.room_type || '',
-      note: order?.note,
+      // treatment: order?.treatment || [],
+      // therapist: order?.type_facility === 'cabin' ? 'cabin' : 'in room',
+      therapist: '',
+      cabin: order?.type_facility === 'cabin' ? 'Cabin' : 'In Room',
+      // note: order?.note,
+      note: '',
     })
   }
 
@@ -107,6 +110,23 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
     })
   }
 
+  const renderStatus = () => {
+    let statusBadge
+    switch (order?.status_booking) {
+      case 'unassign':
+        statusBadge = <span className='badge badge-danger'>Order Unassign</span>
+        break
+      case 'assigned':
+        statusBadge = <span className='badge badge-secondary'>Order Assigned</span>
+        break
+      default:
+        statusBadge = <span className='badge badge-warning'>Order Perlu Konfirmasi</span>
+        break
+    }
+
+    return statusBadge
+  }
+
   return (
     <>
       <Modal className='modal fade' dialogClassName='modal-xl' show={show} onHide={closeModal}>
@@ -119,9 +139,7 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order}) => {
                     <h1>Assign Terapis - Order #1293</h1>
                     <p>Booking Time : 18 September 2023 21:38:45</p>
                   </div>
-                  <span className='badge badge-danger fs-4' style={{height: 'max-content'}}>
-                    Order Unassign
-                  </span>
+                  {renderStatus()}
                 </div>
                 <hr />
               </div>
