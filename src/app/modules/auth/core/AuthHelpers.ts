@@ -118,4 +118,22 @@ const fetchToken = async () => {
   }
 }
 
-export {getAuth, setAuth, removeAuth, getToken, setToken, fetchToken, AUTH_LOCAL_STORAGE_KEY, TOKEN}
+const removeToken = async () => {
+  if (!localStorage) {
+    return
+  }
+
+  localStorage.removeItem(TOKEN)
+}
+
+export {
+  getAuth,
+  setAuth,
+  removeAuth,
+  getToken,
+  setToken,
+  fetchToken,
+  removeToken,
+  AUTH_LOCAL_STORAGE_KEY,
+  TOKEN,
+}
