@@ -28,7 +28,7 @@ const guestFormInitialValues = {
   name: '',
   phone_number: '',
   room_number: '',
-  room_type: {label: 'Cabin', value: 'cabin'},
+  room_type: null,
   booking_date: moment().format('DD MMMM yyyy'),
   booking_time: '',
 }
@@ -83,6 +83,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
           handleReset,
           setFieldValue,
           handleSubmit,
+          setFieldTouched,
         }) => (
           <form onSubmit={handleSubmit}>
             <div className='row'>
@@ -163,8 +164,12 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   <DropdownFacility
                     value={values.room_type}
                     onBlur={handleBlur('room_type')}
-                    onChange={(newValue) => setFieldValue('room_type', newValue)}
-                    isDisabled
+                    onChange={(newValue) => {
+                      setFieldValue('room_type', newValue)
+                      setTimeout(() => {
+                        setFieldTouched('room_type', !Boolean(newValue))
+                      })
+                    }}
                     options={[
                       {
                         label: 'Cabin',
