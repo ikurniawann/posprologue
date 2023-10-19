@@ -275,7 +275,7 @@ const EmployeeForm = () => {
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        setSelectedFile({ file, preview: e?.target?.result });
+        setSelectedFile({ file, fileSelected: file, preview: e?.target?.result });
       };
       reader.readAsDataURL(file);
     } else {
@@ -287,10 +287,10 @@ const EmployeeForm = () => {
     validationSchema: employeeScheme,
     initialValues: employeeInitialValue,
     onSubmit: async (values) => {
-
+      console.log(selectedFile.fileSelected != null);
       if (selectedFile) {
         try {
-          const preview = selectedFile.file;
+          const preview = selectedFile.fileSelected;
           const data = await mediaUpload(preview);
           values.url_profile_picture = data.data.url!;
         } catch (error) {

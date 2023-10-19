@@ -30,7 +30,7 @@ const CmsListPage: FC = () => {
                 <Link to='/sales-marketing/cms/add' className='link-primary'>
                   <button type='button' className='btn btn-primary ms-5'>
                     <KTIcon iconName='plus' className='fs-2' />
-                    Add Cms
+                    Add CMS
                   </button>
                 </Link>
                 {/* end::Add user */}
@@ -51,7 +51,7 @@ const CmsListWrapper: FC = () => {
       <QueryResponseProvider>
         <ListViewProvider>
           <>
-            <PageTitle breadcrumbs={[]}>Cms</PageTitle>
+            <PageTitle breadcrumbs={[]}>Content Management System (CMS)</PageTitle>
             <CmsListPage />
           </>
         </ListViewProvider>

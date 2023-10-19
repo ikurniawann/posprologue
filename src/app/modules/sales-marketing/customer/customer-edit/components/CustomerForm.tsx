@@ -156,7 +156,7 @@ const CustomerForm = () => {
 
       if (selectedFile) {
         try {
-          const preview = selectedFile.file;
+          const preview = selectedFile.file; 
           const data = await mediaUpload(preview);
           values.profile_picture = data.data.url!;
         } catch (error) {

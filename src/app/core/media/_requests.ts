@@ -8,10 +8,15 @@ const MEDIA_UPLOAD = '/bucket/upload'
 const mediaUpload = (
   file: File
 ) => {
+  console.log((file!=null) +' dklasdaskdjaskd')
   const body = new FormData();
 	body.append('file', file);
   return axios
-    .post(`${MEDIA_API_URL}${MEDIA_UPLOAD}`, body)
+    .post(`${MEDIA_API_URL}${MEDIA_UPLOAD}`, body, {
+			headers: {
+				'Content-Type': 'multipart/form-data',
+			},
+		})
     .then((d: any) => d.data)
 }
 

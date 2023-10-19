@@ -41,7 +41,7 @@ const CmsPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>
-                Cms List
+              Content Management System (CMS) List
               </PageTitle>
               <CmsListWrapper />
             </>
@@ -51,7 +51,7 @@ const CmsPage = () => {
           path='/cms/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add  Cms</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add CMS</PageTitle>
               <CmsEditWrapper />
             </>
           }
@@ -60,7 +60,7 @@ const CmsPage = () => {
           path='/cms/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit  Cms</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit CMS</PageTitle>
               <CmsEditWrapper />
             </>
           }
@@ -69,7 +69,7 @@ const CmsPage = () => {
           path='/cms/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Cms Detail</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> CMS Detail</PageTitle>
               <CmsEditWrapper />
             </>
           }
