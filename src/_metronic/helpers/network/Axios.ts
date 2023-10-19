@@ -11,12 +11,21 @@ const axios = Axios.create({
   baseURL: process.env.REACT_APP_BASE_API_URL,
 })
 
+axios.defaults.headers['Content-Type'] = 'application/json'
+
 axios.interceptors.request.use(async (request) => {
   const token = localStorage.getItem(TOKEN)
 
-  request.headers = {
+  const headers = {
+    ...request.headers,
     token,
-  } as AlayaHeaderProps
+  }
+
+  if (!request.headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json'
+  }
+
+  request.headers = headers as AlayaHeaderProps
 
   return request
 })
@@ -28,9 +37,7 @@ axios.interceptors.response.use(undefined, async (error) => {
   }
 
   if (response) {
-    const {
-      data: {message},
-    } = response
+    const message = response?.data?.response?.message_en
 
     // token not provided
     if (message === API_MESSAGE.TOKEN_NOT_FOUND) {
@@ -39,24 +46,22 @@ axios.interceptors.response.use(undefined, async (error) => {
       config.headers = {
         ...config.headers,
         token,
+        'Content-Type': 'application/json',
       }
-      return axios(config)
+      return axios.request(config)
     }
 
     // token expired
+    console.log(message)
     if (message === API_MESSAGE.UNAUTHORIZED) {
-      // const token = await auth.refreshToken();
-      // config._retry = true;
-      // config.headers = {
-      //   token,
-      // };
-      // return axios(config);
+      auth.removeToken()
     }
 
     // not logged in
     if (message === API_MESSAGE.USER_NOT_LOGGED_IN) {
-      // storage.setLoggedIn(false);
-      window.location.href = '/login'
+      if (window.location.pathname !== '/auth') {
+        window.location.href = '/login'
+      }
     }
   }
   return error
