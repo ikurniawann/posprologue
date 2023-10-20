@@ -6,6 +6,8 @@ export type FilterCity = {
   provinsi_id?: string
   set_city_id?: boolean
   city_id?: string
+  set_name?: boolean
+  name?: string
 }
 
 export const initialFilterCity: BaseRequest<FilterCity> = {
@@ -14,6 +16,8 @@ export const initialFilterCity: BaseRequest<FilterCity> = {
     provinsi_id: '',
     set_city_id: false,
     city_id: '',
+    set_name: false,
+    name: '',
   },
   limit: 1000,
   page: 1,
