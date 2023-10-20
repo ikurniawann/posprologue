@@ -287,7 +287,6 @@ const EmployeeForm = () => {
     validationSchema: employeeScheme,
     initialValues: employeeInitialValue,
     onSubmit: async (values) => {
-
       if (selectedFile) {
         try {
           const preview = selectedFile.file;
@@ -397,9 +396,32 @@ const EmployeeForm = () => {
         <KTCard className='py-4 pt-9 ps-9 pe-9'>
           <div className='d-flex flex-wrap flex-sm-nowrap'>
             <div className='me-7 mb-4'>
-              <div className='symbol symbol-100px symbol-lg-160px symbol-fixed position-relative'>
+            <div
+                  className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
+                  data-kt-image-input='true'
+                >
+                  {(selectedFile || values.url_profile_picture) && (
+                      <div>
+                        <img src={selectedFile?.preview ?? values.url_profile_picture} alt="Preview" className=' w-150px h-150px' />
+                      </div>
+                    )}
+                  {!isReadOnly && <label
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='change'
+                    data-bs-toggle='tooltip'
+                    title='Change avatar'
+                  >
+                    <i className='ki-duotone ki-pencil fs-7'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} onChange={handleFileChange} />
+                    <input type='hidden' name='avatar_remove' disabled={isReadOnly} />
+                  </label>}
+                </div>
+              {/* <div className='symbol symbol-100px symbol-lg-160px symbol-fixed position-relative'>
                 <img src={values.url_profile_picture} alt={values.fullname} />
-              </div>
+              </div> */}
             </div>
             <div className='flex-grow-1'>
               <div className='d-flex justify-content-between align-items-start flex-wrap mb-2'>
@@ -412,7 +434,7 @@ const EmployeeForm = () => {
                       href='#'
                       className='btn btn-sm btn-light-success fw-bolder ms-2 fs-8 py-1 px-3'
                     >
-                      Therapist
+                      {values.job_name}
                     </a>
                   </div>
                   <div className='d-flex flex-wrap fw-bold fs-6 mb-4 pe-2'>
@@ -489,7 +511,7 @@ const EmployeeForm = () => {
                     </div>
                   </div>
                 </div>
-                <div className='d-flex align-items-center w-200px w-sm-300px flex-column mt-3'>
+                {/* <div className='d-flex align-items-center w-200px w-sm-300px flex-column mt-3'>
                   <div className='d-flex justify-content-between w-100 mt-auto mb-2'>
                     <span className='fw-bold fs-6 text-gray-400'>Profile Compleation</span>
                     <span className='fw-bolder fs-6'>100%</span>
@@ -501,7 +523,7 @@ const EmployeeForm = () => {
                       style={{ width: '100%' }}
                     />
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -509,7 +531,7 @@ const EmployeeForm = () => {
       </div>}
       <div className='col-12'>
         <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
-          <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
+          {!id && <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
             <div className='card card-flush py-4'>
               <div className='card-header'>
                 <div className='card-title'>
@@ -576,7 +598,7 @@ const EmployeeForm = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </div>}
           <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
             <div className='card card-flush py-4'>
               <div className='card-header'>
@@ -795,7 +817,19 @@ const EmployeeForm = () => {
               </div>
               <div className='card-body pt-0'>
                 <div className='row'>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      label='ID Card (KTP)'
+                      isValid={!Boolean(errors?.id_card)}
+                      errorMessage={errors?.id_card}
+                      value={values.id_card}
+                      onChange={handleChange('id_card')}
+                      onBlur={handleBlur('id_card')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       label='Nomor Induk Karyawan (NIK)'
                       isValid={!Boolean(errors?.nik)}
@@ -807,7 +841,7 @@ const EmployeeForm = () => {
                       required={false}
                     />
                   </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       label='NPWP'
                       isValid={!Boolean(errors?.npwp)}

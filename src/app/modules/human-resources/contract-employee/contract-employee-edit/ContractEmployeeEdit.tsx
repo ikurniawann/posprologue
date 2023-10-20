@@ -1,3 +1,4 @@
+import { AuthProvider } from '@/app/modules/auth/core/Auth'
 import {DetailResponseProvider} from '../core/DetailResponseProvider'
 import {ContractEmployeeForm} from './components/ContractEmployeeForm'
 
@@ -11,9 +12,11 @@ const ContractEmployeeEdit = () => {
 
 const ContractEmployeeEditWrapper = () => {
   return (
+    <AuthProvider>
     <DetailResponseProvider>
       <ContractEmployeeEdit />
     </DetailResponseProvider>
+    </AuthProvider>
   )
 }
 

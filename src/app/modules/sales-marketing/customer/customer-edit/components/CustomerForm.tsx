@@ -95,8 +95,8 @@ const CustomerForm = () => {
   const loadProvince = async (inputValue: any) => {
     try {
       const requestBody = initialFilterProvince;
-      requestBody!.filter!.set_provinsi_id = inputValue !== ''
-      requestBody!.filter!.provinsi_id = inputValue
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
       requestBody!.limit = 50;
       const data = await getProvince(requestBody);
 
@@ -116,8 +116,8 @@ const CustomerForm = () => {
   const loadCity = async (inputValue: any) => {
     try {
       const requestBody = initialFilterCity;
-      requestBody!.filter!.set_city_id = inputValue !== ''
-      requestBody!.filter!.city_id = inputValue
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
       requestBody!.limit = 50;
       const data = await getCity(requestBody);
 
@@ -156,7 +156,7 @@ const CustomerForm = () => {
 
       if (selectedFile) {
         try {
-          const preview = selectedFile.file;
+          const preview = selectedFile.file; 
           const data = await mediaUpload(preview);
           values.profile_picture = data.data.url!;
         } catch (error) {
