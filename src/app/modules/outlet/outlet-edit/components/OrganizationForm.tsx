@@ -101,6 +101,7 @@ type OrganizationInitialValue = {
   organization_name: any
   bank_name: string
   guid_outlet_organization: string
+  isUpdated: boolean,
 }
 
 const organizationInitialValue: OrganizationInitialValue = {
@@ -108,6 +109,7 @@ const organizationInitialValue: OrganizationInitialValue = {
   organization_name: null,
   bank_name: '',
   guid_outlet_organization: '',
+  isUpdated: false,
 }
 
 const OrganizationFormPage = () => {
@@ -469,6 +471,7 @@ const OrganizationFormPage = () => {
           },
           bank_account: data?.outlet_organization?.outlet_organization_data?.bank_account,
           guid_outlet_organization: data?.outlet_organization?.outlet_organization_guid,
+          isUpdated: true,
         })
       } else {
         setValues({
@@ -476,6 +479,7 @@ const OrganizationFormPage = () => {
           bank_name: organizationFormValue.bank_name,
           bank_account: organizationFormValue.bank_account,
           guid_outlet_organization: organizationFormValue.guid_outlet_organization,
+          isUpdated: true,
         })
       }
     }

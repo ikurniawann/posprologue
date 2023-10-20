@@ -12,6 +12,8 @@ export const initialFilterProvince: BaseRequest<FilterProvince> = {
   filter: {
     set_provinsi_id: false,
     provinsi_id: '',
+    set_name: false,
+    name: '',
   },
   limit: 1000,
   page: 1,

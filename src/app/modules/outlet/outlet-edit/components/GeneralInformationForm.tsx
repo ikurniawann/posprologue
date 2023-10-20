@@ -88,6 +88,7 @@ type GeneralInformationInitialValue = {
   url_website: string
   url_instagram: string
   url_tiktok: string
+  isUpdated: boolean
 }
 
 const generalInformationInitialValue: GeneralInformationInitialValue = {
@@ -105,6 +106,7 @@ const generalInformationInitialValue: GeneralInformationInitialValue = {
   url_website: '',
   url_instagram: '',
   url_tiktok: '',
+  isUpdated: false,
 }
 
 const optionsArea = [
@@ -141,8 +143,8 @@ const GeneralInformationFormPage = () => {
   const loadProvince = async (inputValue: any) => {
     try {
       const requestBody = initialFilterProvince
-      requestBody!.filter!.set_provinsi_id = inputValue !== ''
-      requestBody!.filter!.provinsi_id = inputValue
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
       const data = await getProvince(requestBody)
 
       // Transform data to options format expected by react-select
@@ -162,6 +164,8 @@ const GeneralInformationFormPage = () => {
     try {
       const requestBody = initialFilterCity
       requestBody!.filter! = cityRequest
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
       const data = await getCity(requestBody)
 
       // Transform data to options format expected by react-select
@@ -554,6 +558,13 @@ const GeneralInformationFormPage = () => {
   useEffect(() => {
     if (id && data) {
       if (generalInformationFormValue && !generalInformationFormValue.isUpdated) {
+        if (data?.region?.region_id) {
+          setCityRequest({
+            ...cityRequest,
+            set_provinsi_id: Boolean(data?.region?.region_id),
+            provinsi_id: data?.region?.region_id,
+          })
+        }
         setValues({
           outlet_code: data?.outlet_code,
           name: data?.name,
@@ -572,6 +583,13 @@ const GeneralInformationFormPage = () => {
           isUpdated: true,
         })
       } else {
+        if (generalInformationFormValue.region.value) {
+          setCityRequest({
+            ...cityRequest,
+            set_provinsi_id: Boolean(generalInformationFormValue.region.value),
+            provinsi_id: generalInformationFormValue.region.value,
+          })
+        }
         setValues({
           outlet_code: generalInformationFormValue?.outlet_code,
           name: generalInformationFormValue?.name,
@@ -587,6 +605,7 @@ const GeneralInformationFormPage = () => {
           url_website: generalInformationFormValue?.url_website,
           url_instagram: generalInformationFormValue?.url_instagram,
           url_tiktok: generalInformationFormValue?.url_tiktok,
+          isUpdated: true,
         })
       }
     }
