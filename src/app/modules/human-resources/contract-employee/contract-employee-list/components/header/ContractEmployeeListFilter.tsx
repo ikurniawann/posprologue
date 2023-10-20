@@ -1,9 +1,9 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import {useEffect, useState} from 'react'
+import { useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../../_metronic/helpers'
+import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
+import { KTIcon } from '../../../../../../../_metronic/helpers'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
@@ -13,6 +13,7 @@ import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { initialFilterMasterData } from '@/app/core/master-data/_models'
 import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -28,28 +29,20 @@ const optionsContractType = [
 ]
 
 const ContractEmployeeListFilter = () => {
-  const {updateState} = useQueryRequest()
+  const { updateState } = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
     end: moment(),
   })
-  const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
-
-  const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({start, end})
-  }
-
-  const {start, end} = state
-  const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
-
+  
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({filter: initialFilter.filter})
+    updateState({ filter: initialFilter.filter })
   }
 
   const filterData = () => {
@@ -115,7 +108,7 @@ const ContractEmployeeListFilter = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.value,
-      })); 
+      }));
 
       return options;
     } catch (error) {
@@ -156,52 +149,56 @@ const ContractEmployeeListFilter = () => {
         {/* begin::Content */}
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Name:</label>
-            <input
-              type='text'
-              data-kt-user-table-filter='search'
-              className='form-control form-control-solid'
-              placeholder='Name'
-              value={filterValue?.employee_name}
-              onChange={(e: any) => setFilterValue({ ...filterValue, employee_name: e.target.value, set_employee_name: e.target.value !== null })}
-            />
-          </div>
-          {/* end::Input group */}
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Outlet:</label>
-            <DropdownAsyncSelect
-              loadOptions={loadOutlet}
-              // value={filterValue?.outlet_guid ? { label: filterValue?.outlet_guid, value: filterValue?.outlet_guid } : null}
-              // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_guid: e.label, set_job_id: true })}
-              placeholder='Select Outlet'
-            />
-          </div>
-          {/* end::Input group */}
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Brand:</label>
-            <DropdownAsyncSelect
-              loadOptions={loadBrand}
-              // value={filterValue?.group_id ? { label: filterValue?.outlet_guid, value: filterValue?.outlet_guid } : null}
-              // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_guid: e.label, set_job_id: true })}
-              placeholder='Select Brand'
-            />
-          </div>
-          {/* end::Input group */}
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-            <DropdownAsyncSelect
-              loadOptions={loadSubBrand}
-              // value={filterValue?.group_id ? { label: filterValue?.outlet_guid, value: filterValue?.outlet_guid } : null}
-              // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_guid: e.label, set_job_id: true })}
-              placeholder='Select Sub Brand'
-            />
-          </div>
-          {/* end::Input group */}
-
+          <PropagateWrapper>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Name:</label>
+              <input
+                type='text'
+                data-kt-user-table-filter='search'
+                className='form-control form-control-solid'
+                placeholder='Name'
+                value={filterValue?.employee_name}
+                onChange={(e: any) => setFilterValue({ ...filterValue, employee_name: e.target.value, set_employee_name: e.target.value !== null })}
+              />
+            </div>
+            {/* end::Input group */}
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Outlet:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadOutlet}
+                value={filterValue?.outlet_guid ? { label: filterValue?.outlet_name, value: filterValue?.outlet_guid } : null}
+                onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_name: e.label, set_outlet_guid: true })}
+                placeholder='Select Outlet'
+              />
+            </div>
+            {/* end::Input group */}
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Brand:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadBrand}
+                isMulti
+                // value={filterValue?.group_id ? { label: filterValue?.outlet_guid, value: filterValue?.outlet_guid } : null}
+                // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_guid: e.label, set_job_id: true })}
+                placeholder='Select Brand'
+                value={filterValue?.brand_guid}
+                onChange={(newValue : any) => setFilterValue({...filterValue, 'brand_guid' : newValue})}
+              />
+            </div>
+            {/* end::Input group */}
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadSubBrand}
+                // value={filterValue?.group_id ? { label: filterValue?.outlet_guid, value: filterValue?.outlet_guid } : null}
+                // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_guid: e.label, set_job_id: true })}
+                placeholder='Select Sub Brand'
+              />
+            </div>
+            {/* end::Input group */}
+          </PropagateWrapper>
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
             <button
@@ -234,4 +231,4 @@ const ContractEmployeeListFilter = () => {
   )
 }
 
-export {ContractEmployeeListFilter}
+export { ContractEmployeeListFilter }

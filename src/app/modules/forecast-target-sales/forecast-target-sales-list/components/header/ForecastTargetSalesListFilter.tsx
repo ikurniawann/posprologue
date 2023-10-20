@@ -9,6 +9,7 @@ import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const ForecastTargetSalesListFilter = () => {
 
@@ -81,7 +82,7 @@ const ForecastTargetSalesListFilter = () => {
       {/* end::Filter Button */}
       {/* begin::SubMenu */}
       <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-500px'
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-350px'
         data-kt-menu='true'
       >
         {/* begin::Header */}
@@ -96,30 +97,32 @@ const ForecastTargetSalesListFilter = () => {
 
         {/* begin::Content */}
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Year:</label>
+          <PropagateWrapper>
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Year:</label>
 
-            <DropdownSelect
-              options={periode}
-              placeholder='-'
-              value={filterValue?.year ? { label: filterValue.year, value: filterValue.year } : null}
-              onChange={(e: any) => setFilterValue({ ...filterValue, year: e.label, set_year: true })}
-            />
-          </div>
-          {/* end::Input group */}
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Outlet:</label>
-            <DropdownAsyncSelect
-              loadOptions={loadOutlet}
-              value={filterValue?.outlet_guid ? { label: filterValue?.outlet_name, value: filterValue?.outlet_guid } : null}
-              onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_name: e.label, set_outlet_guid: true })}
-              placeholder='Select Outlet'
-            />
-          </div>
-          {/* end::Input group */}
-          {/* begin::Actions */}
+              <DropdownSelect
+                options={periode}
+                placeholder='-'
+                value={filterValue?.year ? { label: filterValue.year, value: filterValue.year } : null}
+                onChange={(e: any) => setFilterValue({ ...filterValue, year: e.label, set_year: true })}
+              />
+            </div>
+            {/* end::Input group */}
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Outlet:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadOutlet}
+                value={filterValue?.outlet_guid ? { label: filterValue?.outlet_name, value: filterValue?.outlet_guid } : null}
+                onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_name: e.label, set_outlet_guid: true })}
+                placeholder='Select Outlet'
+              />
+            </div>
+            {/* end::Input group */}
+            {/* begin::Actions */}
+          </PropagateWrapper>
           <div className='d-flex justify-content-end'>
             <button
               type='button'

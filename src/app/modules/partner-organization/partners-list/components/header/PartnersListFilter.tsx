@@ -4,6 +4,7 @@ import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const optionsBrandCluster = [
   { value: '1', label: '1' },
@@ -64,34 +65,35 @@ const PartnersListFilter = () => {
 
         {/* begin::Content */}
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Name:</label>
-            <input
-              type='text'
-              data-kt-user-table-filter='search'
-              className='form-control form-control-solid'
-              placeholder='Name'
-              value={filterValue?.name}
-              onChange={(e: any) => setFilterValue({ ...filterValue, name: e.target.value, set_name: e.target.value !== null })}
-            />
-          </div>
-          {/* end::Input group */}
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Organization:</label>
-            <input
-              type='text'
-              data-kt-user-table-filter='search'
-              className='form-control form-control-solid'
-              placeholder='Organization'
-              value={filterValue?.organization_name}
-              onChange={(e: any) => setFilterValue({ ...filterValue, organization_name: e.target.value, set_organization_name: e.target.value !== null })}
-            />
-          </div>
-          {/* end::Input group */}
-          {/* begin::Input group */}
-          {/* <div className='mb-10'>
+          <PropagateWrapper>
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Name:</label>
+              <input
+                type='text'
+                data-kt-user-table-filter='search'
+                className='form-control form-control-solid'
+                placeholder='Name'
+                value={filterValue?.name}
+                onChange={(e: any) => setFilterValue({ ...filterValue, name: e.target.value, set_name: e.target.value !== null })}
+              />
+            </div>
+            {/* end::Input group */}
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Organization:</label>
+              <input
+                type='text'
+                data-kt-user-table-filter='search'
+                className='form-control form-control-solid'
+                placeholder='Organization'
+                value={filterValue?.organization_name}
+                onChange={(e: any) => setFilterValue({ ...filterValue, organization_name: e.target.value, set_organization_name: e.target.value !== null })}
+              />
+            </div>
+            {/* end::Input group */}
+            {/* begin::Input group */}
+            {/* <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Person In Charge:</label>
             <input
               type='text'
@@ -102,17 +104,18 @@ const PartnersListFilter = () => {
               onChange={(e: any) => setFilterValue({ ...filterValue, fullname: e.target.value, set_fullname: e.target.value !== null })}
             />
           </div> */}
-          {/* end::Input group */}
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Brand Cluster:</label>
-            <DropdownSelect
-              options={optionsBrandCluster}
-              placeholder=''
-              value={filterValue?.brand_cluster ? { label: filterValue.brand_cluster, value: filterValue.brand_cluster } : null}
-              onChange={(e: any) => setFilterValue({ ...filterValue, brand_cluster: e.label, set_brand_cluster: true })}
-            />
-          </div>
+            {/* end::Input group */}
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Brand Cluster:</label>
+              <DropdownSelect
+                options={optionsBrandCluster}
+                placeholder=''
+                value={filterValue?.brand_cluster ? { label: filterValue.brand_cluster, value: filterValue.brand_cluster } : null}
+                onChange={(e: any) => setFilterValue({ ...filterValue, brand_cluster: e.label, set_brand_cluster: true })}
+              />
+            </div>
+          </PropagateWrapper>
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
             <button
