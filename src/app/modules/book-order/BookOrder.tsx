@@ -15,8 +15,11 @@ import {useQuery} from 'react-query'
 import {BookingOrder, initialFilter} from '../order-list/core/_models'
 import {getBookingOrders} from '../order-list/core/_requests'
 import {getOutlets} from '../outlet/core/_requests'
-import {initialFilterOutlet, Outlet} from '../outlet/core/_models'
+import {Outlet} from '../outlet/core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {Employee} from '../human-resources/employee/core/_models'
+import {getEmployees} from '../human-resources/employee/core/_requests'
+import {initialFilter as initialFilterEmployee} from '../human-resources/employee/core/_models'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
@@ -67,7 +70,7 @@ const BookOrderPage: FC = () => {
     name: 'Spa Alaya Sudirman',
   })
   const [request, setRequest] = useState(initialFilter)
-  const [outlets, setOutlets] = useState<Array<Outlet>>([])
+  const [therapist, setTherapist] = useState<Array<Employee>>([])
 
   useEffect(() => {
     const orders = ORDER.map((order) => {
@@ -95,12 +98,6 @@ const BookOrderPage: FC = () => {
     })
     setEvents(orders)
   }, [])
-
-  const resources = ORDER.map((order) => ({
-    id: order.id,
-    title: order.therapist,
-    image: '/media/avatars/300-14.jpg',
-  }))
 
   useEffect(() => {
     if (selectedOrder) {
@@ -140,6 +137,43 @@ const BookOrderPage: FC = () => {
       refetchOnWindowFocus: false,
     }
   )
+
+  useEffect(() => {
+    if (data) {
+      // check count
+      if ((data?.response?.data?.length || 0) < (data?.response?.total_data || 0)) {
+        setRequest({...request, limit: data?.response?.total_data})
+      }
+    }
+  }, [data])
+
+  const fetchEmployees = async (limit = 10) => {
+    try {
+      const res = await getEmployees({
+        ...initialFilterEmployee,
+        filter: {
+          ...initialFilterEmployee.filter,
+          // outlet_guid: selectedOutlet?.guid,
+          // set_outlet_guid: true
+        },
+        limit,
+      })
+
+      if (res?.response?.code === RESP.SUCCESS) {
+        if ((res?.response?.total_data || 0) > (res?.response?.data?.length || 0)) {
+          fetchEmployees(res?.response?.total_data)
+          return
+        }
+        setTherapist(res?.response?.data || [])
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  useEffect(() => {
+    fetchEmployees()
+  }, [])
 
   return (
     <ModalProvider>
@@ -243,7 +277,11 @@ const BookOrderPage: FC = () => {
               <div style={{position: 'relative', height: '600px', overflow: 'auto'}}>
                 <DnDCalendar
                   events={events}
-                  resources={resources}
+                  resources={therapist?.map((x) => ({
+                    id: x.guid,
+                    title: x.fullname,
+                    image: x.url_profile_picture,
+                  }))}
                   draggableAccessor={(event) => !!event.isDraggable}
                   resizableAccessor={'isResizable'}
                   localizer={momentLocalizer(moment)}
@@ -404,6 +442,12 @@ const BookOrderPage: FC = () => {
         <BookingFormModal
           show={showNewReservation}
           closeModal={() => setShowNewReservation(false)}
+          outlet_id={selectedOutlet?.guid || ''}
+          onSuccess={() => {
+            setShowNewReservation(false)
+            refetch()
+            // setRequest({...request, page: 1})
+          }}
         />
         <OutletListModal
           show={showSelectOutlet}
