@@ -40,14 +40,14 @@ export interface ContractEmployee {
   job_level? : string;
   job_title? : string;
   join_date? : string;
-  allowances? : string;
+  allowances? : any;
   brand_guid? : string;
   brand_name? : string;
   department? : string;
   file_upload? : any;
   outlet_data? : OutletData;
   outlet_guid? : string;
-  basic_salary? : number;
+  basic_salary? : any;
   contract_type? : string;
   employee_data? : EmployeeData;
   employee_guid? : string;

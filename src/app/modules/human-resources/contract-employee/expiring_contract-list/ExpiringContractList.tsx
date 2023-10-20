@@ -14,7 +14,7 @@ const ExpiringContractList: React.FC<Props> = ({ className }) => {
   const contractEmployees = useQueryResponseData()
 
   return (
-    <div className={`card`}>
+    <div className={`card h-100`}>
       {/* begin::Header */}
       <div className='card-header border-0'>
         <h3 className='card-title fw-bold text-dark'>Expiring Contracts in 2 Months</h3>
