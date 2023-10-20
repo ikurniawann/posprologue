@@ -5,9 +5,14 @@ export type FilterContractEmployee = {
   set_employee_name? : boolean;
   employee_name? : string;
   set_brand_guid? : boolean;
+  set_sub_brand_guid? : boolean;
   set_outlet_guid? : boolean;
   outlet_guid? : any[];
   brand_guid? : any[];
+  sub_brand_guid? : any[];
+  outlet_data? : any[];
+  brand_data? : any[];
+  sub_brand_data? : any[];
   outlet_name? : any[];
   set_contract_type? : boolean;
   contract_type? : any[];
@@ -135,6 +140,7 @@ export const initialFilter : BaseRequest<FilterContractEmployee> = {
     employee_name : "",
     set_outlet_guid : false,
     outlet_guid : [],
+    outlet_data : [],
     set_contract_type : false,
     contract_type : [],
     set_department : false,
@@ -156,6 +162,8 @@ export const initialFilter : BaseRequest<FilterContractEmployee> = {
     contract_status : [],
     set_status : false,
     status : [],
+    brand_guid : [],
+    brand_data : [],
     set_company : false,
     company : ""
   },

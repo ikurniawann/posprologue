@@ -35,7 +35,7 @@ const ContractEmployeeListFilter = () => {
     start: moment().subtract(29, 'days'),
     end: moment(),
   })
-  
+
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
@@ -46,6 +46,23 @@ const ContractEmployeeListFilter = () => {
   }
 
   const filterData = () => {
+
+    if (filterValue?.brand_data) {
+      filterValue.brand_guid = filterValue?.brand_data.map((item) => (
+        item.value
+      ))
+
+      filterValue.set_brand_guid = filterValue.brand_guid.length > 0;
+    }
+
+    if (filterValue?.outlet_data) {
+      filterValue.outlet_guid = filterValue?.outlet_data.map((item) => (
+        item.value
+      ))
+
+      filterValue.set_outlet_guid = filterValue.outlet_guid.length > 0;
+    }
+
     updateState({
       filter: filterValue,
       ...updateState,
@@ -167,9 +184,10 @@ const ContractEmployeeListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Outlet:</label>
               <DropdownAsyncSelect
                 loadOptions={loadOutlet}
-                value={filterValue?.outlet_guid ? { label: filterValue?.outlet_name, value: filterValue?.outlet_guid } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_name: e.label, set_outlet_guid: true })}
+                isMulti
                 placeholder='Select Outlet'
+                value={filterValue?.outlet_data}
+                onChange={(newValue: any) => setFilterValue({ ...filterValue, 'outlet_data': newValue, set_outlet_guid: true })}
               />
             </div>
             {/* end::Input group */}
@@ -179,16 +197,14 @@ const ContractEmployeeListFilter = () => {
               <DropdownAsyncSelect
                 loadOptions={loadBrand}
                 isMulti
-                // value={filterValue?.group_id ? { label: filterValue?.outlet_guid, value: filterValue?.outlet_guid } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_guid: e.label, set_job_id: true })}
                 placeholder='Select Brand'
-                value={filterValue?.brand_guid}
-                onChange={(newValue : any) => setFilterValue({...filterValue, 'brand_guid' : newValue})}
+                value={filterValue?.brand_data}
+                onChange={(newValue: any) => setFilterValue({ ...filterValue, 'brand_data': newValue, set_brand_guid: true })}
               />
             </div>
             {/* end::Input group */}
             {/* begin::Input group */}
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
               <DropdownAsyncSelect
                 loadOptions={loadSubBrand}
@@ -196,7 +212,7 @@ const ContractEmployeeListFilter = () => {
                 // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_guid: e.label, set_job_id: true })}
                 placeholder='Select Sub Brand'
               />
-            </div>
+            </div> */}
             {/* end::Input group */}
           </PropagateWrapper>
           {/* begin::Actions */}

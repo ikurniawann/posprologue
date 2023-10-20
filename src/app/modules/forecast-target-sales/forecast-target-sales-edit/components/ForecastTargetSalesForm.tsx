@@ -244,7 +244,7 @@ const ForecastTargetSalesForm: FC = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadOutlet}
                       placeholder='-'
-                      isDisabled={isReadOnly}
+                      isDisabled={ enabledQuery || isReadOnly}
                       isValid={!Boolean(errors?.outlet_guid)}
                       errorMessage={errors?.outlet_guid}
                       value={values?.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
@@ -257,9 +257,9 @@ const ForecastTargetSalesForm: FC = () => {
                       <DropdownSelect
                         options={periode}
                         placeholder='-'
+                        isDisabled={ enabledQuery || isReadOnly}
                         isValid={!Boolean(errors?.year)}
                         errorMessage={errors?.year}
-                        isDisabled={isReadOnly}
                         value={values.year ? { label: values.year, value: values.year } : null}
                         onChange={(e: any) => setValues({ ...values, year: e.label })}
                       />}
@@ -269,7 +269,7 @@ const ForecastTargetSalesForm: FC = () => {
                         placeholder='-'
                         isValid={!Boolean(errors?.month)}
                         errorMessage={errors?.month}
-                        isDisabled={isReadOnly}
+                        isDisabled={ enabledQuery || isReadOnly}
                         value={values.month ? { label: optionsMonth[values.month - 1]?.label ?? values.month, value: values.month } : null}
                         onChange={(e: any) => setValues({ ...values, month: e.value })}
                       />}
@@ -303,12 +303,12 @@ const ForecastTargetSalesForm: FC = () => {
                     />
                   </div>
                   <div className='d-flex col-2 justify-content-center align-items-center'>
-                    {configuration &&
+                    {configuration && !isReadOnly &&
                       <button className='btn btn-light-primary align-items-center'
                         type='button' onClick={handleGenerate}>
                         Generate
                       </button>}
-                    {!configuration &&
+                    {!configuration && !isReadOnly &&
                       <button className='btn btn-primary align-items-center'>
                         Submit
                       </button>}
