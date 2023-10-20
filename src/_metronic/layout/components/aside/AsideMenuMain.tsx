@@ -51,6 +51,11 @@ export function AsideMenuMain() {
         icon='setting'
         title='Approval Configuration'
       />
+      <AsideMenuItem
+        to='/user-management/assistance-therapist/list'
+        icon='profile-user'
+        title='Perbantuan Therapist'
+      />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
