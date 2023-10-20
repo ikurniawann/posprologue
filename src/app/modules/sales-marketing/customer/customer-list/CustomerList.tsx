@@ -12,35 +12,31 @@ import { QueryResponseProvider } from '../core/QueryResponseProvider'
 import { CustomerTable } from './table/CustomerTable'
 
 const CustomerListPage: FC = () => {
- 
+
   return (
     <>
-      <ModalProvider>
-        <div className='container'>
-          <KTCard className='py-4'>
-            <div className='card-header'>
-              <CustomerSearchComponent />
-              {/* begin::Card toolbar */}
-              <div className='card-toolbar'>
-                {/* begin::Group actions */}
-                {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
-                {<CustomerListFilter />}
-                {/* end::Group actions */}
-                {/* begin::Add user */}
-                <Link to='/sales-marketing/customer/add' className='link-primary'>
-                  <button type='button' className='btn btn-primary ms-5'>
-                    <KTIcon iconName='plus' className='fs-2' />
-                    Add Customer
-                  </button>
-                </Link>
-                {/* end::Add user */}
-              </div>
-              {/* end::Card toolbar */}
-            </div>
-            <CustomerTable/>
-          </KTCard>
+      <KTCard className='py-4'>
+        <div className='card-header'>
+          <CustomerSearchComponent />
+          {/* begin::Card toolbar */}
+          <div className='card-toolbar'>
+            {/* begin::Group actions */}
+            {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
+            {<CustomerListFilter />}
+            {/* end::Group actions */}
+            {/* begin::Add user */}
+            <Link to='/sales-marketing/customer/add' className='link-primary'>
+              <button type='button' className='btn btn-primary ms-5'>
+                <KTIcon iconName='plus' className='fs-2' />
+                Add Customer
+              </button>
+            </Link>
+            {/* end::Add user */}
+          </div>
+          {/* end::Card toolbar */}
         </div>
-      </ModalProvider>
+        <CustomerTable />
+      </KTCard>
     </>
   )
 }
