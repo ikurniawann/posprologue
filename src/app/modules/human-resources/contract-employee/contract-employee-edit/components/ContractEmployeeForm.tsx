@@ -17,6 +17,8 @@ import { initialFilterMasterData } from '@/app/core/master-data/_models'
 import { initialFilterJob } from '@/app/core/master-data/job/_models'
 import { getJobDropdown } from '@/app/core/master-data/job/_requests'
 import { useDropzone } from 'react-dropzone'
+import { useAuth } from '@/app/modules/auth'
+import { getUserByToken } from '@/app/modules/auth/core/_requests'
 
 const contractEmployeeScheme = Yup.object().shape({
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
@@ -44,8 +46,8 @@ const contractEmployeeInitialValue = {
   end_of_contract: '',
   contract_status: '',
   file_upload: [],
-  basic_salary: 0,
-  allowances: '',
+  basic_salary: '',
+  allowances: [],
   company: ''
 }
 
@@ -71,6 +73,7 @@ const ContractEmployeeForm = () => {
   const [contractsType] = useState(optionsContractType)
   const [contractsStatus] = useState(optionsContractStatus)
   const [files, setFiles] = useState([])
+  const {currentUser, token} = useAuth()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -154,8 +157,12 @@ const ContractEmployeeForm = () => {
   const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
     validationSchema: contractEmployeeScheme,
     initialValues: contractEmployeeInitialValue,
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
+      values.basic_salary = `${values.basic_salary}`;
       if (!id) {
+        const {data} = await getUserByToken(token!);
+        values.employee_guid = data?.response?.data?.detail_data?.guid ?? '';
+        // values.employee_guid = currentUser?.detail_data?.guid ?? '';
         createContractEmployee(values)
           .then((data) => {
             navigate('/human-resources/contract-employee/list')
@@ -190,7 +197,7 @@ const ContractEmployeeForm = () => {
         contract_status: data?.contract_status || '',
         file_upload: data?.file_upload || [],
         basic_salary: data?.basic_salary! || 0,
-        allowances: data?.allowances || '',
+        allowances: data?.allowances || [],
         company: data?.company || ''
       })
     }

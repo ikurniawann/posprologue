@@ -14,7 +14,6 @@ import ExpiringContractListWrapper from '../expiring_contract-list/ExpiringContr
 const ContractEmployeeListPage: FC = () => {
   return (
     <>
-      <ModalProvider>
         <KTCard className='py-4'>
           <div className='card-header border-0'>
             <CustomerSearchComponent />
@@ -36,7 +35,7 @@ const ContractEmployeeListPage: FC = () => {
             {/* end::Card toolbar */}
           </div>
         </KTCard>
-        <div className='row py-5 h-100'>
+        <div className='row py-5'>
           <div className='col-md-4'>
             <ExpiringContractListWrapper />
           </div>
@@ -44,7 +43,6 @@ const ContractEmployeeListPage: FC = () => {
             <ContractEmployeeTable />
           </div>
         </div>
-      </ModalProvider>
     </>
   )
 }
