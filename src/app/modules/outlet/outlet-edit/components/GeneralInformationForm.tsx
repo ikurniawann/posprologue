@@ -240,6 +240,10 @@ const GeneralInformationFormPage = () => {
     initialValues: generalInformationFormValue || generalInformationInitialValue,
     validateOnMount: false,
     validateOnBlur: true,
+    validateOnChange: true,
+    validate(values) {
+      values.phone_number = values.phone_number.toString()
+    },
     onSubmit: async (values) => {
       if (!id) {
         const body = {
@@ -252,7 +256,7 @@ const GeneralInformationFormPage = () => {
           city_id: values?.city?.value,
           image_url: values.image_url,
           address: values.address,
-          phone_number: values.phone_number,
+          phone_number: values.phone_number.toString(),
           email: values.email,
           url_website: values.url_website,
           url_instagram: values.url_instagram,
@@ -742,9 +746,10 @@ const GeneralInformationFormPage = () => {
                     onChange={onChangeSelected('brand')}
                     placeholder='Select Brand'
                     onBlur={handleBlur('brand')}
+                    isValid={!Boolean(errors?.brand)}
                     isDisabled={isReadOnly}
                   />
-                  {touched.brand && errors?.brand && (
+                  {Boolean(errors?.brand) && touched.brand && errors?.brand && (
                     <span className='text-danger mt-2'>{errors?.brand?.toString()}</span>
                   )}
                 </div>
@@ -756,9 +761,10 @@ const GeneralInformationFormPage = () => {
                     onChange={onChangeSelected('sub_brand')}
                     placeholder='Select Sub Brand'
                     onBlur={handleBlur('sub_brand')}
+                    isValid={!Boolean(errors?.sub_brand)}
                     isDisabled={isReadOnly}
                   />
-                  {touched.sub_brand && errors?.sub_brand && (
+                  {Boolean(errors?.sub_brand) && touched.sub_brand && errors?.sub_brand && (
                     <span className='text-danger mt-2'>{errors?.sub_brand?.toString()}</span>
                   )}
                 </div>
@@ -773,9 +779,10 @@ const GeneralInformationFormPage = () => {
                     onChange={onChangeSelected('area')}
                     placeholder='Select Area'
                     onBlur={handleBlur('area')}
+                    isValid={!Boolean(errors?.area)}
                     isDisabled={isReadOnly}
                   />
-                  {touched.area && errors?.area && (
+                  {Boolean(errors?.area) && touched.area && errors?.area && (
                     <span className='text-danger mt-2'>{errors?.area?.toString()}</span>
                   )}
                 </div>
@@ -787,9 +794,10 @@ const GeneralInformationFormPage = () => {
                     onChange={onChangeSelected('region')}
                     placeholder='Select Region'
                     onBlur={handleBlur('region')}
+                    isValid={!Boolean(errors?.region)}
                     isDisabled={isReadOnly}
                   />
-                  {touched.region && errors?.region && (
+                  {Boolean(errors?.region) && touched.region && errors?.region && (
                     <span className='text-danger mt-2'>{errors?.region?.toString()}</span>
                   )}
                 </div>
@@ -802,9 +810,10 @@ const GeneralInformationFormPage = () => {
                     onChange={onChangeSelected('city')}
                     placeholder='Select City'
                     onBlur={handleBlur('city')}
+                    isValid={!Boolean(errors?.city)}
                     isDisabled={isReadOnly}
                   />
-                  {touched.city && errors?.city && (
+                  {Boolean(errors?.city) && touched.city && errors?.city && (
                     <span className='text-danger mt-2'>{errors?.city?.toString()}</span>
                   )}
                 </div>
@@ -821,6 +830,7 @@ const GeneralInformationFormPage = () => {
               </div>
               <div className='col-12 mb-10'>
                 <InputGroup
+                type='number'
                   label='Phone Number'
                   placeholder='Phone Number'
                   value={values.phone_number}
