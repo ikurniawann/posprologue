@@ -11,6 +11,7 @@ type Props = {
 }
 const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
   const [bookingType, setBookingType] = useState('guest')
+  console.log({outlet_id})
 
   return (
     <>

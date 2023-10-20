@@ -99,6 +99,7 @@ const OrderListPage: FC = () => {
                       filter: {
                         ...state.filter,
                         booking_date: start.format('yyyy-MM-DD'),
+                        set_booking_date: true,
                       },
                       ...updateState,
                     })
