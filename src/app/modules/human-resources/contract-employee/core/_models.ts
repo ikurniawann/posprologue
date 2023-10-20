@@ -4,8 +4,11 @@ import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 export type FilterContractEmployee = {
   set_employee_name? : boolean;
   employee_name? : string;
+  set_brand_guid? : boolean;
   set_outlet_guid? : boolean;
   outlet_guid? : any[];
+  brand_guid? : any[];
+  outlet_name? : any[];
   set_contract_type? : boolean;
   contract_type? : any[];
   set_department? : boolean;

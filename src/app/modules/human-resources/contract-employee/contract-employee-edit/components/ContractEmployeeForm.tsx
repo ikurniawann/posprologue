@@ -19,8 +19,11 @@ import { getJobDropdown } from '@/app/core/master-data/job/_requests'
 import { useDropzone } from 'react-dropzone'
 import { useAuth } from '@/app/modules/auth'
 import { getUserByToken } from '@/app/modules/auth/core/_requests'
+import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { initialFilter } from '../../../employee/core/_models'
 
 const contractEmployeeScheme = Yup.object().shape({
+  employee_guid: Yup.string().required('Employee tidak boleh kosong'),
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
   contract_type: Yup.string().required('Contract type tidak boleh kosong'),
   department: Yup.string().required('Department tidak boleh kosong'),
@@ -34,6 +37,7 @@ const contractEmployeeScheme = Yup.object().shape({
 
 const contractEmployeeInitialValue = {
   employee_guid: '',
+  employee_name: '',
   outlet_guid: '',
   outlet_name: '',
   contract_type: '',
@@ -110,6 +114,27 @@ const ContractEmployeeForm = () => {
     }
   };
 
+  const loadEmployee = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilter;
+      requestBody!.filter!.set_fullname = inputValue !== ''
+      requestBody!.filter!.fullname = inputValue
+      requestBody!.limit = 50;
+      const data = await getEmployeeDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.fullname,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
   const loadDepartment = async (inputValue: any) => {
     try {
       const requestBody = initialFilterMasterData;
@@ -160,9 +185,6 @@ const ContractEmployeeForm = () => {
     onSubmit: async (values) => {
       values.basic_salary = `${values.basic_salary}`;
       if (!id) {
-        const {data} = await getUserByToken(token!);
-        values.employee_guid = data?.response?.data?.detail_data?.guid ?? '';
-        // values.employee_guid = currentUser?.detail_data?.guid ?? '';
         createContractEmployee(values)
           .then((data) => {
             navigate('/human-resources/contract-employee/list')
@@ -184,6 +206,7 @@ const ContractEmployeeForm = () => {
       const data = response?.response?.data
       setValues({
         employee_guid: data?.employee_guid || '',
+        employee_name: data?.employee_data?.fullname || '',
         outlet_guid: data?.outlet_guid || '',
         outlet_name: data?.outlet_data?.name || '',
         contract_type: data?.contract_type || '',
@@ -245,6 +268,18 @@ const ContractEmployeeForm = () => {
           </div>
           <div className='card-body pt-0'>
             <div className='row'>
+              <div className='col-6 mb-10'>
+                <label className='required form-label'>Employee</label>
+                <DropdownAsyncSelect
+                  loadOptions={loadEmployee}
+                  placeholder='Select Employee'
+                  isValid={!Boolean(errors?.employee_guid)}
+                  errorMessage={errors?.employee_guid}
+                  isDisabled={isReadOnly}
+                  value={values.employee_guid ? { label: values.employee_name, value: values.employee_guid } : null}
+                  onChange={(e: any) => setValues({ ...values, employee_name: e.label, employee_guid: e.value })}
+                />
+              </div>
               <div className='col-6 mb-10'>
                 <label className='required form-label'>Outlet</label>
                 <DropdownAsyncSelect
@@ -331,6 +366,18 @@ const ContractEmployeeForm = () => {
                 </DateRangePicker>
               </div>
               <div className='col-6 mb-10'>
+                <InputGroup
+                  type='number'
+                  label='Basic Salary'
+                  isValid={!Boolean(errors?.basic_salary)}
+                  errorMessage={errors?.basic_salary}
+                  value={values.basic_salary}
+                  onChange={handleChange('basic_salary')}
+                  onBlur={handleBlur('basic_salary')}
+                  readOnly={isReadOnly}
+                />
+              </div>
+              <div className='col-6 mb-10'>
                 <label className='required form-label'>Start of Contract</label>
                 <DateRangePicker
                   initialSettings={{
@@ -379,18 +426,6 @@ const ContractEmployeeForm = () => {
                     <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                   </div>
                 </DateRangePicker>
-              </div>
-              <div className='col-6 mb-10'>
-                <InputGroup
-                  type='number'
-                  label='Basic Salary'
-                  isValid={!Boolean(errors?.basic_salary)}
-                  errorMessage={errors?.basic_salary}
-                  value={values.basic_salary}
-                  onChange={handleChange('basic_salary')}
-                  onBlur={handleBlur('basic_salary')}
-                  readOnly={isReadOnly}
-                />
               </div>
               <div className='col-12'>
               <div className='col-6 mb-10'>
@@ -453,7 +488,7 @@ const ContractEmployeeForm = () => {
         </div>
         {!isReadOnly && (
           <div className='d-flex justify-content-end'>
-            <Link to='/master-data/product/category/list'>
+            <Link to='/human-resources/contract-employee/list'>
               <a href='#' className='btn btn-light me-5'>
                 Cancel
               </a>
