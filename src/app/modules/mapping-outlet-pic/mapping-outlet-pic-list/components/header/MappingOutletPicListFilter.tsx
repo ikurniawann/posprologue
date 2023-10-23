@@ -105,8 +105,8 @@ const MappingOutletPicListFilter = () => {
               <DropdownSelect
                 options={periode}
                 placeholder='-'
-                value={filterValue?.year ? { label: filterValue.year, value: filterValue.year } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, year: e.label, set_year: true })}
+                // value={filterValue?.year ? { label: filterValue.year, value: filterValue.year } : null}
+                // onChange={(e: any) => setFilterValue({ ...filterValue, year: e.label, set_year: true })}
               />
             </div>
             {/* end::Input group */}
@@ -115,8 +115,8 @@ const MappingOutletPicListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Outlet:</label>
               <DropdownAsyncSelect
                 loadOptions={loadOutlet}
-                value={filterValue?.outlet_guid ? { label: filterValue?.outlet_name, value: filterValue?.outlet_guid } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_name: e.label, set_outlet_guid: true })}
+                // value={filterValue?.outlet_guid ? { label: filterValue?.outlet_name, value: filterValue?.outlet_guid } : null}
+                // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_name: e.label, set_outlet_guid: true })}
                 placeholder='Select Outlet'
               />
             </div>

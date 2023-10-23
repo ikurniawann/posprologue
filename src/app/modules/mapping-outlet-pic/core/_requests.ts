@@ -6,7 +6,7 @@ import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response
 
 const HR_API_URL = '/hr-services'
 const GET_MAPPING_OUTLET_PIC = '/mapping-outlet-pic/list'
-const GET_MAPPING_OUTLET_PIC_BY_ID_URL = '/outlet/mapping-outlet-pic'
+const GET_MAPPING_OUTLET_PIC_BY_ID_URL = '/mapping-outlet-pic'
 
 const getMappingOutletPic = (
   body: BaseRequest<FilterMappingOutletPic>
