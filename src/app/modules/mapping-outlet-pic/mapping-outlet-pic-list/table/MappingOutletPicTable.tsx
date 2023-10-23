@@ -6,8 +6,8 @@ import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { forecaseTargetSalesColumns } from './columns/_columns'
 import { useQueryResponseData, useQueryResponseLoading } from '../../core/QueryResponseProvider'
-import { ForecastTargetSalesListLoading } from '../components/loading/ForecastTargetSalesLoading'
-import { ForecastTargetSales } from '../../core/_models'
+import { MappingOutletPicListLoading } from '../components/loading/MappingOutletPicLoading'
+import { MappingOutletPic } from '../../core/_models'
 
 export const MappingOutletPicTable: FC = () => {
   const forecaseTargetSales = useQueryResponseData()
@@ -30,14 +30,14 @@ export const MappingOutletPicTable: FC = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<ForecastTargetSales>) => (
+              {headers.map((column: ColumnInstance<MappingOutletPic>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<ForecastTargetSales>, i) => {
+              rows.map((row: Row<MappingOutletPic>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
@@ -54,7 +54,7 @@ export const MappingOutletPicTable: FC = () => {
         </table>
       </div>
       <ForecastTargetSalesListPagination />
-      {isLoading && <ForecastTargetSalesListLoading />}
+      {isLoading && <MappingOutletPicListLoading />}
     </KTCardBody>
     </>
   )

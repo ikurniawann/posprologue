@@ -4,7 +4,7 @@ import {Link} from 'react-router-dom'
 import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
 import { ID, KTIcon, QUERIES } from '../../../../../../_metronic/helpers'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { deleteForecastTargetSales } from '../../../core/_requests'
+import { deleteMappingOutletPic } from '../../../core/_requests'
 import { useSwal } from '@/app/core/SwalProvider'
 import { useQueryClient, useMutation } from 'react-query'
 
@@ -22,7 +22,7 @@ const MappingOutletPicActionsCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteForecastTargetSales(id), {
+  const deleteItem = useMutation(() => deleteMappingOutletPic(id), {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly

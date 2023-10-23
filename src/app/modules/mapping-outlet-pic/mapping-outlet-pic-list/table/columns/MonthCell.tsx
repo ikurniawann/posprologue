@@ -1,9 +1,9 @@
 import { FC } from 'react'
 import { IntlProvider, FormattedNumber } from 'react-intl'
-import { ForecastTargetSales } from '../../../core/_models'
+import { MappingOutletPic } from '../../../core/_models'
 
 type Props = {
-  forecastTargetSales: ForecastTargetSales,
+  forecastTargetSales: MappingOutletPic,
 }
 
 const optionsMonth = [
@@ -59,13 +59,13 @@ const optionsMonth = [
 
 const MonthCell: FC<Props> = ({ forecastTargetSales }) => {
 
-  const month = optionsMonth.find((item) => item.value === forecastTargetSales.month)?.label
+  // const month = optionsMonth.find((item) => item.value === forecastTargetSales.month)?.label
 
   return <>
     <span
       className='label'
     >
-      {month}
+      {/* {month} */}
     </span>
   </>
 }

@@ -8,7 +8,7 @@ import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/Dro
 import { ForecastTargetAnnualForm } from './ForecastTargetAnnualForm'
 import * as Yup from 'yup'
 import { useFormik } from 'formik'
-import { createForecastTargetSales, getForecastTargetSalesById, updateForecastTargetSales } from '../../core/_requests'
+import { createMappingOutletPic, getMappingOutletPicById, updateMappingOutletPic } from '../../core/_requests'
 import { useQuery } from 'react-query'
 import { QUERIES, isNotEmpty } from '@/_metronic/helpers'
 
@@ -18,74 +18,12 @@ const forecastScheme = Yup.object().shape({
 })
 
 const initialForecast = {
-  year: 2023,
-  month: 1,
-  outlet_guid: '',
-  outlet_name: '',
-  sales_target: 0,
-  temp_sales_target: '0',
-  product_quantity_target: 0,
-  temp_product_quantity_target: 0,
-  details: [
-    {
-      guid: '',
-      month: 1,
-      sales_target: '0',
-      product_quantity_target: '0',
-    },]
+  employee_guid: '',
+  role: '',
+  outlet_guid: [
+    '0d049ef3-a3b0-4bdd-995d-e62db54ad26f',
+  ]
 }
-
-const optionsMonth = [
-  {
-    value: 1,
-    label: 'January',
-  },
-  {
-    value: 2,
-    label: 'February',
-  },
-  {
-    value: 3,
-    label: 'March',
-  },
-  {
-    value: 4,
-    label: 'April',
-  },
-  {
-    value: 5,
-    label: 'May',
-  },
-  {
-    value: 6,
-    label: 'June',
-  },
-  {
-    value: 7,
-    label: 'July',
-  },
-  {
-    value: 8,
-    label: 'August',
-  },
-  {
-    value: 9,
-    label: 'September',
-  },
-  {
-    value: 10,
-    label: 'October',
-  },
-  {
-    value: 11,
-    label: 'November',
-  },
-  {
-    value: 12,
-    label: 'December',
-  },
-]
-
 
 const loadOutlet = async (inputValue: any) => {
   try {
@@ -123,7 +61,7 @@ const MappingOutletPicForm: FC = () => {
   const { data: response } = useQuery(
     `${QUERIES.FORECAST_TARGET_SALES}-forecast-target-sales-${id}`,
     () => {
-      return getForecastTargetSalesById(id)
+      return getMappingOutletPicById(id)
     },
     {
       cacheTime: 0,
@@ -132,11 +70,11 @@ const MappingOutletPicForm: FC = () => {
   )
 
   const handleGenerate = () => {
-    setValues({
-      ...values,
-      sales_target: parseInt(values.temp_sales_target.replaceAll('.', '')),
-      product_quantity_target: values.temp_product_quantity_target,
-    });
+    // setValues({
+    //   ...values,
+    //   sales_target: parseInt(values.temp_sales_target.replaceAll('.', '')),
+    //   product_quantity_target: values.temp_product_quantity_target,
+    // });
     setGenerate(true)
   };
 
@@ -145,19 +83,19 @@ const MappingOutletPicForm: FC = () => {
     initialValues: initialForecast,
     onSubmit: (values) => {
 
-      if (!configuration) {
-        values.details = [
-          {
-            guid: id!,
-            month: values.month,
-            sales_target: `${values.temp_sales_target}`,
-            product_quantity_target: `${values.temp_product_quantity_target}`,
-          }
-        ]
-      }
+      // if (!configuration) {
+      //   values.details = [
+      //     {
+      //       guid: id!,
+      //       month: values.month,
+      //       sales_target: `${values.temp_sales_target}`,
+      //       product_quantity_target: `${values.temp_product_quantity_target}`,
+      //     }
+      //   ]
+      // }
 
       if (!id) {
-        createForecastTargetSales(values)
+        createMappingOutletPic(values)
           .then((data) => {
             navigate('/sales-marketing/forecast-target-sales/list')
           })
@@ -165,7 +103,7 @@ const MappingOutletPicForm: FC = () => {
         return
       }
 
-      updateForecastTargetSales(id, values)
+      updateMappingOutletPic(id, values)
         .then((data) => {
           navigate('/sales-marketing/forecast-target-sales/list')
         })
@@ -178,22 +116,22 @@ const MappingOutletPicForm: FC = () => {
     return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   };
 
-  const formattedSalesTarget = formatNumberWithCommas(values.temp_sales_target);
+  // const formattedSalesTarget = formatNumberWithCommas(values.temp_sales_target);
 
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
-      setValues({
-        outlet_guid: data?.outlet_guid || '',
-        outlet_name: data?.outlet_name || '',
-        month: data?.month || 10,
-        year: data?.year || 2023,
-        sales_target: data?.sales_target || 0,
-        temp_sales_target: `${data?.sales_target}` || '0',
-        product_quantity_target: data?.product_quantity_target || 0,
-        temp_product_quantity_target: data?.product_quantity_target || 0,
-        details: data?.details || [],
-      })
+      // setValues({
+      //   outlet_guid: data?.outlet_guid || '',
+      //   outlet_name: data?.outlet_name || '',
+      //   month: data?.month || 10,
+      //   year: data?.year || 2023,
+      //   sales_target: data?.sales_target || 0,
+      //   temp_sales_target: `${data?.sales_target}` || '0',
+      //   product_quantity_target: data?.product_quantity_target || 0,
+      //   temp_product_quantity_target: data?.product_quantity_target || 0,
+      //   details: data?.details || [],
+      // })
       setConfiguration(data == null)
     }
   }, [response])
@@ -210,7 +148,7 @@ const MappingOutletPicForm: FC = () => {
       periods.push({ value: periodeYear, label: periodeYear })
     }
     setPeriode(periods)
-    setValues({ ...values, month: currentMonth, year: currentYear + 4 })
+    // setValues({ ...values, month: currentMonth, year: currentYear + 4 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -227,13 +165,13 @@ const MappingOutletPicForm: FC = () => {
           <div className='col-12'>
             <div className='card card-flush'>
               <div className='card-body pt-0 mt-7'>
-                <div className='row'>
+                {/* <div className='row'>
                   <div className='col-3'>
                     <label className='form-label'>Select Employee</label>
                     <DropdownAsyncSelect
                       loadOptions={loadOutlet}
                       placeholder='-'
-                      isDisabled={ enabledQuery || isReadOnly}
+                      isDisabled={enabledQuery || isReadOnly}
                       isValid={!Boolean(errors?.outlet_guid)}
                       errorMessage={errors?.outlet_guid}
                       value={values?.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
@@ -245,7 +183,7 @@ const MappingOutletPicForm: FC = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadOutlet}
                       placeholder='-'
-                      isDisabled={ enabledQuery || isReadOnly}
+                      isDisabled={enabledQuery || isReadOnly}
                       isValid={!Boolean(errors?.outlet_guid)}
                       errorMessage={errors?.outlet_guid}
                       value={values?.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
@@ -257,7 +195,7 @@ const MappingOutletPicForm: FC = () => {
                     <DropdownAsyncSelect
                       loadOptions={loadOutlet}
                       placeholder='-'
-                      isDisabled={ enabledQuery || isReadOnly}
+                      isDisabled={enabledQuery || isReadOnly}
                       isValid={!Boolean(errors?.outlet_guid)}
                       errorMessage={errors?.outlet_guid}
                       value={values?.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
@@ -270,12 +208,12 @@ const MappingOutletPicForm: FC = () => {
                         Add
                       </button>}
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
         </div>
-        {configuration && generate &&
+        {/* {configuration && generate &&
           <ForecastTargetAnnualForm
             salesTarget={values.sales_target}
             treatmentTarget={values.product_quantity_target}
@@ -289,7 +227,7 @@ const MappingOutletPicForm: FC = () => {
               ))
               setValues({ ...values, details: value });
             }} />
-        }
+        } */}
         {!isReadOnly && generate && configuration && (
           <div className='d-flex justify-content-end'>
             <button className='btn btn-primary'>Submit</button>

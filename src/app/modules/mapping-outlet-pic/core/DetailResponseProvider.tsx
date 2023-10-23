@@ -2,11 +2,11 @@ import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
 import {FC, createContext, useContext} from 'react'
 import {useQuery} from 'react-query'
 import {useParams} from 'react-router-dom'
-import {ForecastTargetSales} from './_models'
-import {getForecastTargetSalesById} from './_requests'
+import {MappingOutletPic} from './_models'
+import {getMappingOutletPicById} from './_requests'
 
 type DetailResponseContextProps = {
-  data?: ForecastTargetSales
+  data?: MappingOutletPic
   isFetching: boolean
   refetch: () => void
 }
@@ -26,9 +26,9 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.FORECAST_TARGET_SALES}-forecast-target-sales-${id}`,
+    `${QUERIES.MAPPING_OUTLET_PIC_LIST}-mapping-outlet-pic-${id}`,
     () => {
-      return getForecastTargetSalesById(id)
+      return getMappingOutletPicById(id)
     },
     {
       cacheTime: 0,
