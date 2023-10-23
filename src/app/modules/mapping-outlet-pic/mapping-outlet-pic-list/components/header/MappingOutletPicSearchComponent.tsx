@@ -18,10 +18,10 @@ const MappingOutletPicSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({
-          filter: { ...initialFilter.filter, year: parseInt(searchTerm), set_year: Boolean(searchTerm) },
-          ...updateState,
-        })
+        // updateState({
+        //   filter: { ...initialFilter.filter, year: parseInt(searchTerm), set_year: Boolean(searchTerm) },
+        //   ...updateState,
+        // })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
