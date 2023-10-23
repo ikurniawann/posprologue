@@ -13,19 +13,23 @@ import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import {BookingOrder} from '../../order-list/core/_models'
 import {Employee} from '../../human-resources/employee/core/_models'
-import {deleteTreatment, getBookingDetail} from '../core/_requests'
+import {assignTherapist, deleteTreatment, getBookingDetail, updateBooking} from '../core/_requests'
 import {BookingOrderDetail, Detail, Product} from '../core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import DropdownFacility from '../../order/components/DropdownFacility'
 import clsx from 'clsx'
 import {ProductPrice} from '../../order/core/_models'
 import {useSwal} from '@/app/core/SwalProvider'
+import {getEmployees} from '../../human-resources/employee/core/_requests'
+import {initialFilter as initialFilterEmployee} from '../../human-resources/employee/core/_models'
 
 type Props = {
   show: boolean
   closeModal: () => void
   order?: BookingOrder
   therapist?: Array<Employee>
+  onSuccessAssign?: () => void
+  isUpdate?: boolean
 }
 
 type AssignTherapistModel = {
@@ -37,7 +41,14 @@ type AssignTherapistModel = {
   note?: string
 }
 
-const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) => {
+const AssignTherapistModal: FC<Props> = ({
+  show,
+  closeModal,
+  order,
+  therapist,
+  onSuccessAssign,
+  isUpdate = false,
+}) => {
   const {swal} = useSwal()
   const [form, setForm] = useState<AssignTherapistModel>({
     booking_date: moment(),
@@ -50,6 +61,8 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
   const [help, setHelp] = useState<boolean>(false)
   const [outlets, setOutlets] = useState<Array<OptionType>>([])
   const [bookingDetail, setBookingDetail] = useState<BookingOrderDetail | undefined>(undefined)
+  const [currentTherapist, setCurrentTherapist] = useState<Array<Employee>>(therapist || [])
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
   const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
 
   useEffect(() => {
@@ -64,6 +77,36 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
     fetchOutlets()
   }, [])
 
+  useEffect(() => {
+    // if (selectedOutlet) {
+    fetchEmployees()
+    // }
+  }, [selectedOutlet])
+
+  const fetchEmployees = async (limit = 10) => {
+    try {
+      const res = await getEmployees({
+        ...initialFilterEmployee,
+        filter: {
+          ...initialFilterEmployee.filter,
+          // outlet_guid: selectedOutlet?.guid,
+          // set_outlet_guid: true
+        },
+        limit,
+      })
+
+      if (res?.response?.code === RESP.SUCCESS) {
+        if ((res?.response?.total_data || 0) > (res?.response?.data?.length || 0)) {
+          fetchEmployees(res?.response?.total_data)
+          return
+        }
+        setCurrentTherapist(res?.response?.data || [])
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
   const updateForm = (order: BookingOrderDetail | undefined) => {
     setForm({
       ...form,
@@ -71,7 +114,9 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
       booking_time: moment(order?.booking_date).format('HH:mm'),
       treatment: order?.detail || [],
       // therapist: order?.type_facility === 'cabin' ? 'cabin' : 'in room',
-      therapist: null,
+      therapist: order?.teraphist?.guid
+        ? {label: order?.teraphist?.name, value: order?.teraphist?.guid}
+        : null,
       cabin: order?.type_facility === 'cabin' ? 'Cabin' : 'In Room',
       note: order?.notes,
     })
@@ -170,6 +215,39 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
     }
   }
 
+  const handleAssignTherapist = async () => {
+    try {
+      const body = {
+        type_facility: form.cabin,
+        booking_date: form.booking_date?.format('yyyy-MM-DD'),
+        booking_time: moment(form.booking_time).format('HH:mm:ss'),
+        room_number: order?.room_number,
+        notes: form.note,
+      }
+      await updateBooking(order?.guid || '', body)
+      if (form.therapist.value === order?.teraphist?.guid) {
+        onSuccessAssign?.()
+      }
+    } catch (error) {
+      console.error(error)
+    }
+    if (form.therapist.value !== order?.teraphist?.guid) {
+      try {
+        const body = {
+          employee_guid: form.therapist?.value,
+          is_assistance: help,
+        }
+
+        const res = await assignTherapist(order?.guid || '', body)
+        if (res?.response?.code === RESP.SUCCESS) {
+          onSuccessAssign?.()
+        }
+      } catch (error) {
+        console.error(error)
+      }
+    }
+  }
+
   return (
     <>
       <Modal className='modal fade' dialogClassName='modal-xl' show={show} onHide={closeModal}>
@@ -179,7 +257,11 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
               <div className='col-12'>
                 <div className='d-flex flex-row align-items-center'>
                   <div style={{flex: 1}}>
-                    <h1>Assign Terapis - Order #{order?.book_order_number}</h1>
+                    {isUpdate ? (
+                      <h1>Update Order - Order #{order?.book_order_number}</h1>
+                    ) : (
+                      <h1>Assign Terapis - Order #{order?.book_order_number}</h1>
+                    )}
                     <p>
                       Booking Time : {moment(form.booking_date).format('DD MMMM yyyy HH:mm:ss')}
                     </p>
@@ -371,6 +453,7 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
                         options={outlets as any[]}
                         isOptionDisabled={(opt) => opt.isAvailable || false}
                         placeholder='Search'
+                        onChange={(newValue) => setSelectedOutlet(newValue)}
                         // value={form.therapist ? getTherapist() : null}
                         // onChange={(value) => setForm({...form, therapist: value?.label})}
                         components={{
@@ -391,7 +474,7 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
                         }),
                       }}
                       options={
-                        therapist?.map((tr) => ({
+                        currentTherapist?.map((tr) => ({
                           label: tr.fullname,
                           value: tr.guid,
                           // isAvailable: tr.isAvailable,
@@ -443,6 +526,7 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
                           //   setFieldTouched('room_type', !Boolean(newValue))
                           // })
                         }}
+                        isDisabled={order?.type_order === 'walk in'}
                         options={[
                           {
                             label: 'Cabin',
@@ -477,7 +561,13 @@ const AssignTherapistModal: FC<Props> = ({show, closeModal, order, therapist}) =
                       <div className='col-6'></div>
                       <div className='col-6'>
                         <div className='d-flex justify-content-end gap-3'>
-                          <button className='btn btn-primary'>Assign</button>
+                          <button
+                            className='btn btn-primary'
+                            disabled={form.therapist == null}
+                            onClick={handleAssignTherapist}
+                          >
+                            {isUpdate ? 'Update' : 'Assign'}
+                          </button>
                           <button className='btn btn-danger'>Cancel Order</button>
                           <button className='btn btn-secondary' onClick={closeModal}>
                             Cancel

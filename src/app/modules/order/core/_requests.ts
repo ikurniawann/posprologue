@@ -7,7 +7,7 @@ import {FilterProductPrice, ProductPrice} from './_models'
 const PRODUCT_URL = '/product-services'
 const PRODUCT_PRICE_URL = `${PRODUCT_URL}/product/price/list`
 const ORDER_URL = '/booking-services'
-const ORDER_BOOKING_URL = `${ORDER_URL}/booking`
+const ORDER_BOOKING_URL = `${ORDER_URL}/booking/`
 
 export const getProductPrice = (
   body: BaseRequest<FilterProductPrice>

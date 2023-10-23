@@ -59,7 +59,7 @@ axios.interceptors.response.use(undefined, async (error) => {
     // not logged in
     if (message === API_MESSAGE.USER_NOT_LOGGED_IN) {
       if (window.location.pathname !== '/auth') {
-        window.location.href = '/login'
+        window.location.href = '/auth'
       }
     }
   }

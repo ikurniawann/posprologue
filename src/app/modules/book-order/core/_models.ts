@@ -15,7 +15,8 @@ export interface EventItem {
   data?: {appoinment?: Appoinment}
   isDraggable?: boolean
   isResizable?: boolean
-  resourceId?: number
+  resourceId?: string
+  orderId?: string
   color?: string
 }
 

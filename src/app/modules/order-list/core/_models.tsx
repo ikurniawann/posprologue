@@ -111,7 +111,7 @@ export const initialFilter: BaseRequest<FilterBookingOrder> = {
     set_status_booking: false,
     status_booking: '',
   },
-  limit: 100,
+  limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'DESC',
