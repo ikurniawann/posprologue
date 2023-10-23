@@ -1,4 +1,5 @@
 // @ts-nocheck
+import moment from 'moment'
 import { Column } from 'react-table'
 import { AssistanceTherapistActionsCell } from './AssistanceTherapistActionsCell'
 import { AssistanceTherapistCustomHeader } from './AssistanceTherapistCustomHeader'
@@ -13,45 +14,45 @@ const assistanceTherapistColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
     Header: (props) => (
       <AssistanceTherapistCustomHeader tableProps={props} title='Therapist' className='min-w-125px' />
     ),
-    accessor: 'signed_by',
+    accessor: 'employee_name',
   },
   {
     Header: (props) => (
       <AssistanceTherapistCustomHeader tableProps={props} title='From' className='min-w-125px' />
     ),
-    id: 'from',
-    Cell: (props) => <label>{props.data[props.row.index].outlet_data.name}</label>,
+    accessor: 'outlet_before_name',
   },
   {
     Header: (props) => (
       <AssistanceTherapistCustomHeader tableProps={props} title='To' className='min-w-125px' />
     ),
-    id: 'to',
-    Cell: (props) => <label>{props.data[props.row.index].outlet_data.name}</label>,
+    accessor: 'outlet_after_name',
   },
   {
     Header: (props) => (
       <AssistanceTherapistCustomHeader tableProps={props} title='Date' className='min-w-125px' />
     ),
-    accessor: 'start_date',
+    id: 'created_at',
+    Cell: (props) => <label>{moment(props.data[props.row.index].created_at).format('yyyy-MM-DD')}</label>,
   },
   {
     Header: (props) => (
       <AssistanceTherapistCustomHeader tableProps={props} title='Supervisor' className='min-w-125px' />
     ),
-    accessor: 'created_by',
+    accessor: 'created_by_name',
   },
   {
     Header: (props) => (
       <AssistanceTherapistCustomHeader tableProps={props} title='Duration' className='min-w-125px' />
     ),
-    accessor: 'length',
+    id: 'duration',
+    Cell: (props) => <label>{props.data[props.row.index].duration} Menit</label>,
   },
   {
     Header: (props) => (
       <AssistanceTherapistCustomHeader tableProps={props} title='Status' className='min-w-125px' />
     ),
-    accessor: 'status',
+    accessor: 'status_perbantuan',
   },
   {
     Header: (props) => (
