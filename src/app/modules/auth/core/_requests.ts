@@ -17,6 +17,7 @@ export const REQUEST_PASSWORD_URL = `${API_URL}/forgot_password`
 export const AUTH_URL = '/authorization'
 export const GENERATE_TOKEN = `${AUTH_URL}/token/auth`
 export const LOGIN_URL = `${AUTH_URL}/authentication/login`
+export const LOGOUT_URL = `${AUTH_URL}/authentication/logout`
 export const PROFILE_URL = `${AUTH_URL}/authentication/profile`
 
 export function generateToken(body: GenerateTokenRequest) {
@@ -46,6 +47,10 @@ export function register(
     password,
     password_confirmation,
   })
+}
+
+export function doLogout() {
+  return customAxios.post(LOGOUT_URL)
 }
 
 // Server should return object => { result: boolean } (Is Email in DB)

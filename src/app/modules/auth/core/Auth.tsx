@@ -11,8 +11,9 @@ import {
 import {LayoutSplashScreen} from '@/_metronic/layout/core'
 import {AuthModel, GenerateTokenRequest, ProfileModel, UserModel} from './_models'
 import * as authHelper from './AuthHelpers'
-import {generateToken, getUserByToken} from './_requests'
+import {doLogout, generateToken, getUserByToken} from './_requests'
 import {WithChildren} from '@/_metronic/helpers'
+import {useLocation} from 'react-router-dom'
 
 type AuthContextProps = {
   auth: AuthModel | undefined
@@ -52,6 +53,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   }
 
   const logout = () => {
+    doLogout()
     saveAuth(undefined)
     setCurrentUser(undefined)
   }
@@ -79,6 +81,7 @@ const AuthInit: FC<WithChildren> = ({children}) => {
   const {token, logout, setCurrentUser} = useAuth()
   const didRequest = useRef(false)
   const [showSplashScreen, setShowSplashScreen] = useState(true)
+  const location = useLocation()
   // We should request user by authToken (IN OUR EXAMPLE IT'S API_TOKEN) before rendering the application
   useEffect(() => {
     const requestUser = async (apiToken: string) => {
@@ -101,10 +104,15 @@ const AuthInit: FC<WithChildren> = ({children}) => {
       return () => (didRequest.current = true)
     }
 
-    if (token) {
-      requestUser(token)
+    if (!location?.pathname?.startsWith('/order/')) {
+      if (token) {
+        requestUser(token)
+      } else {
+        logout()
+        setShowSplashScreen(false)
+      }
     } else {
-      logout()
+      // didRequest.current = true
       setShowSplashScreen(false)
     }
     // eslint-disable-next-line
