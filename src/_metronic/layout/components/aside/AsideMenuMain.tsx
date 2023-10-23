@@ -56,6 +56,11 @@ export function AsideMenuMain() {
         icon='profile-user'
         title='Perbantuan Therapist'
       />
+      <AsideMenuItem
+        to='/user-management/mapping-outlet-pic/list'
+        icon='setting'
+        title='Mapping Outlet PIC'
+      />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
