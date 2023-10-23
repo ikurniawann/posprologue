@@ -1,25 +1,25 @@
 import { WithChildren } from '@/_metronic/helpers'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { createContext, FC, useContext, useState } from 'react'
-import { FilterOutletContract, initialFilterOutletContract } from './_models'
+import { FilterAssistanceTherapist, initialFilterAssistanceTherapist } from './_models'
 
 type QueryRequestContextProps = {
-  state: BaseRequest<FilterOutletContract>
-  updateState: (updates: Partial<BaseRequest<FilterOutletContract>>) => void
+  state: BaseRequest<FilterAssistanceTherapist>
+  updateState: (updates: Partial<BaseRequest<FilterAssistanceTherapist>>) => void
 }
 
 const initialQueryRequest = {
-  state: initialFilterOutletContract,
+  state: initialFilterAssistanceTherapist,
   updateState: () => {},
 }
 
 const QueryRequestContext = createContext<QueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const [state, setState] = useState<BaseRequest<FilterOutletContract>>(initialQueryRequest.state)
+  const [state, setState] = useState<BaseRequest<FilterAssistanceTherapist>>(initialQueryRequest.state)
 
-  const updateState = (updates: Partial<BaseRequest<FilterOutletContract>>) => {
-    const updatedState = {...state, ...updates} as BaseRequest<FilterOutletContract>
+  const updateState = (updates: Partial<BaseRequest<FilterAssistanceTherapist>>) => {
+    const updatedState = {...state, ...updates} as BaseRequest<FilterAssistanceTherapist>
 
     // console.log(updatedState)
   

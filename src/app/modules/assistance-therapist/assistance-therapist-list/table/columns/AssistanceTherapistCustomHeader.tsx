@@ -1,14 +1,14 @@
 
-import { OutletContract, initialFilterOutletContract } from '@/app/modules/partnership-contract/core/_models'
 import clsx from 'clsx'
 import { FC, PropsWithChildren, useMemo } from 'react'
 import { HeaderProps } from 'react-table'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { AssistanceTherapist, initialFilterAssistanceTherapist } from '../../../core/_models'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<OutletContract>>
+  tableProps: PropsWithChildren<HeaderProps<AssistanceTherapist>>
 }
 const AssistanceTherapistCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
@@ -27,19 +27,19 @@ const AssistanceTherapistCustomHeader: FC<Props> = ({className, title, tableProp
 
     if (!isSelectedForSorting) {
       // enable sort asc
-      updateState({order: id, sort: 'ASC', ...initialFilterOutletContract})
+      updateState({order: id, sort: 'ASC', ...initialFilterAssistanceTherapist})
       return
     }
 
     if (isSelectedForSorting && sort !== undefined) {
       if (sort === 'ASC') {
         // enable sort desc
-        updateState({order: id, sort: 'DESC', ...initialFilterOutletContract})
+        updateState({order: id, sort: 'DESC', ...initialFilterAssistanceTherapist})
         return
       }
 
       // disable sort
-      updateState({sort: undefined, order: undefined, ...initialFilterOutletContract})
+      updateState({sort: undefined, order: undefined, ...initialFilterAssistanceTherapist})
     }
   }
 

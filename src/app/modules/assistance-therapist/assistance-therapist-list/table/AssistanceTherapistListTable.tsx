@@ -5,9 +5,9 @@ import { ColumnInstance, Row, useTable } from 'react-table'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { assistanceTherapistColumns } from './columns/_columns'
-import { OutletContract } from '@/app/modules/partnership-contract/core/_models'
 import { AssistanceTherapistListPagination } from '../components/pagination/AssistanceTherapistListPagination'
 import { useQueryResponseData, useQueryResponseLoading } from '../../core/QueryResponseProvider'
+import { AssistanceTherapist } from '../../core/_models'
 
 const AssistanceTherapistTable = () => {
   const products = useQueryResponseData()
@@ -29,14 +29,14 @@ const AssistanceTherapistTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<OutletContract>) => (
+              {headers.map((column: ColumnInstance<AssistanceTherapist>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
-          <tbody className='text-gray-600 fw-bold' {...getTableBodyProps()}>
+          <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<OutletContract>, i) => {
+              rows.map((row: Row<AssistanceTherapist>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })

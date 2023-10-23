@@ -7,6 +7,7 @@ import { FC, useEffect } from 'react'
 import { useMutation, useQueryClient } from 'react-query'
 import { Link } from 'react-router-dom'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { deleteAssistanceTherapist } from '../../../core/_requests'
 
 type Props = {
   id: string
@@ -23,7 +24,7 @@ const AssistanceTherapistActionsCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteOutletContract(id), {
+  const deleteItem = useMutation(() => deleteAssistanceTherapist(id), {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly

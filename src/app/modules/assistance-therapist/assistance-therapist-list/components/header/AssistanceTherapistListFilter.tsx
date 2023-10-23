@@ -52,23 +52,23 @@ const AssistanceTherapistListFilter = () => {
     setTherapistName('')
     setSelectedStatus([])
     setSelectedPartnerOrganization([])
-    updateState({
-      filter: {
-        ...initialFilterOutletContract.filter,
-        set_outlet_guid: false,
-        outlet_guid: '',
-        set_partner_organization_guid: false,
-        partner_organization_guid: '',
-        set_status: false,
-        status: [],
-        set_date: false,
-        start_date: '',
-        end_date: '',
-        set_expiring_in_month: false,
-        expiring_in_month: 2,
-      },
-      ...updateState,
-    })
+    // updateState({
+    //   filter: {
+    //     ...initialFilterOutletContract.filter,
+    //     set_outlet_guid: false,
+    //     outlet_guid: '',
+    //     set_partner_organization_guid: false,
+    //     partner_organization_guid: '',
+    //     set_status: false,
+    //     status: [],
+    //     set_date: false,
+    //     start_date: '',
+    //     end_date: '',
+    //     set_expiring_in_month: false,
+    //     expiring_in_month: 2,
+    //   },
+    //   ...updateState,
+    // })
   }
 
   const filterData = () => {
@@ -79,23 +79,23 @@ const AssistanceTherapistListFilter = () => {
         statusList.push(element.value)
       })
     }
-    updateState({
-      filter: {
-        ...initialFilterOutletContract.filter,
-        set_outlet_guid: Boolean(therapistName),
-        outlet_guid: therapistName,
-        set_partner_organization_guid: Boolean(selectedPartnerOrganization),
-        partner_organization_guid: selectedPartnerOrganization.value,
-        set_status: Boolean(statusList.length > 0),
-        status: statusList,
-        set_date: false,
-        start_date: '',
-        end_date: '',
-        set_expiring_in_month: false,
-        expiring_in_month: 2,
-      },
-      ...updateState,
-    })
+    // updateState({
+    //   filter: {
+    //     ...initialFilterOutletContract.filter,
+    //     set_outlet_guid: Boolean(therapistName),
+    //     outlet_guid: therapistName,
+    //     set_partner_organization_guid: Boolean(selectedPartnerOrganization),
+    //     partner_organization_guid: selectedPartnerOrganization.value,
+    //     set_status: Boolean(statusList.length > 0),
+    //     status: statusList,
+    //     set_date: false,
+    //     start_date: '',
+    //     end_date: '',
+    //     set_expiring_in_month: false,
+    //     expiring_in_month: 2,
+    //   },
+    //   ...updateState,
+    // })
   }
 
   const onChangeSelected = (name: string) => (value) => {

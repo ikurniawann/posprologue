@@ -7,8 +7,8 @@ import { createContext, FC, useContext, useEffect, useMemo, useState } from 'rea
 import { useQuery } from 'react-query'
 import { BaseResponse } from '../../../../_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '../../../../_metronic/helpers/crud-helper/base-request'
-import { FilterOutletContract, initialFilterOutletContract, OutletContract } from './_models'
-import { getOutletContracts } from './_requests'
+import { AssistanceTherapist, FilterAssistanceTherapist, initialFilterAssistanceTherapist } from './_models'
+import { getAssistanceTherapist } from './_requests'
 import { useQueryRequest } from './QueryRequestProvider'
 
 /**
@@ -17,7 +17,7 @@ import { useQueryRequest } from './QueryRequestProvider'
 export const initialQueryResponse = {
   refetch: () => {},
   isLoading: false,
-  request: initialFilterOutletContract,
+  request: initialFilterAssistanceTherapist,
 }
 
 /**
@@ -27,24 +27,24 @@ export const initialQueryResponse = {
  * called everywhere, as long as it wrapped inside the context
  */
 type QueryResponseContextProps = {
-  response?: BaseResponse<Array<OutletContract>> | undefined
+  response?: BaseResponse<Array<AssistanceTherapist>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterOutletContract>
+  request: BaseRequest<FilterAssistanceTherapist>
 }
 
 function createResponseContext<T>(initialState: QueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<OutletContract>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<AssistanceTherapist>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterOutletContract>>(state)
+  const [request, setRequest] = useState<BaseRequest<FilterAssistanceTherapist>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -60,7 +60,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.ASSISTANCE_THERAPIST_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getOutletContracts(request)
+      return getAssistanceTherapist(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
