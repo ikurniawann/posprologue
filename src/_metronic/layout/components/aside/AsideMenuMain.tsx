@@ -51,6 +51,11 @@ export function AsideMenuMain() {
         icon='setting'
         title='Approval Configuration'
       />
+      <AsideMenuItem
+        to='/user-management/mapping-outlet-pic/list'
+        icon='setting'
+        title='Mapping Outlet PIC'
+      />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>

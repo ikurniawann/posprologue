@@ -56,6 +56,8 @@ const PrivateRoutes = () => {
 
   const CmsPage = lazy(() => import('../modules/cms/CmsPage'))
 
+  const MappingOutletPicPage = lazy(() => import('../modules/mapping-outlet-pic/MappingOutletPicPage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -174,6 +176,15 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <UsersPage />
               <ApprovalConfigurationPage />
+              <MappingOutletPicPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='user-management/*'
+          element={
+            <SuspensedView>
+              <MappingOutletPicPage />
             </SuspensedView>
           }
         />
