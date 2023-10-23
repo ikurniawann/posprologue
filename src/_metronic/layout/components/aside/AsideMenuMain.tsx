@@ -52,6 +52,11 @@ export function AsideMenuMain() {
         title='Approval Configuration'
       />
       <AsideMenuItem
+        to='/user-management/assistance-therapist/list'
+        icon='profile-user'
+        title='Perbantuan Therapist'
+      />
+      <AsideMenuItem
         to='/user-management/mapping-outlet-pic/list'
         icon='setting'
         title='Mapping Outlet PIC'

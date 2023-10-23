@@ -1,7 +1,7 @@
 // @ts-nocheck
-import { Column } from 'react-table'
-import { OutletContract } from '../../core/_models'
-import { ExpiringContractCustomHeader } from './ExpiringContractCustomHeader'
+import {Column} from 'react-table'
+import {OutletContract} from '../../core/_models'
+import {ExpiringContractCustomHeader} from './ExpiringContractCustomHeader'
 
 const expiringContractColumns: ReadonlyArray<Column<OutletContract>> = [
   {
@@ -25,11 +25,19 @@ const expiringContractColumns: ReadonlyArray<Column<OutletContract>> = [
   },
   {
     Header: (props) => (
-      <ExpiringContractCustomHeader tableProps={props} title='Length' className='min-w-125px' />
+      <ExpiringContractCustomHeader tableProps={props} title='Expire In' className='min-w-125px' />
     ),
-    accessor: 'length',
+    id: 'length',
+    Cell: (props) => {
+      const startDate = new Date(props.data[props.row.index].start_date)
+      const endDate = new Date(props.data[props.row.index].end_date)
+      const timeDiff = Math.abs(endDate.getTime() - startDate.getTime())
+      const dayDifference = Math.ceil(timeDiff / (1000 * 3600 * 24))
+      console.log("dayDifference")
+      console.log(dayDifference)
+      return <label>{dayDifference} Hari</label>
+    },
   },
 ]
 
-export { expiringContractColumns }
-
+export {expiringContractColumns}

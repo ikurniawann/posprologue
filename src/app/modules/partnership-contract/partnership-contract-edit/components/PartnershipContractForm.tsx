@@ -1,26 +1,22 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useProductForm} from '@/app/modules/product/product-edit/core/ProductFormProvider'
-import {useFormik} from 'formik'
-import moment from 'moment'
-import {useCallback, useEffect, useState} from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {useDropzone} from 'react-dropzone'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import * as Yup from 'yup'
-import {KTCard, KTIcon, QUERIES, isNotEmpty} from '../../../../../_metronic/helpers'
-import {ModalProvider} from '../../../order/core/_ModalProvider'
-import {useOutletForm} from '@/app/modules/outlet/outlet-edit/core/OutletFormProvider'
-import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {initialFilterPartnerOrganization} from '@/app/modules/outlet/core/_models'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
 import {
   createPartnershipContract,
   getPartnerOrganizations,
   updatePartnershipContract,
 } from '@/app/modules/outlet/core/_requests'
-import {useOutletContractForm} from '../core/OutletContractFormProvider'
-import {DropdownOutlet} from './DropdownOutlet'
+import { useFormik } from 'formik'
+import moment from 'moment'
+import { useCallback, useEffect, useState } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { useDropzone } from 'react-dropzone'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import * as Yup from 'yup'
+import { KTCard, KTIcon, isNotEmpty } from '../../../../../_metronic/helpers'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { useOutletContractForm } from '../core/OutletContractFormProvider'
+import { DropdownOutlet } from './DropdownOutlet'
 
 const partnershipContractScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -154,6 +150,13 @@ const PartnershipContractFormPage = () => {
     initialValues: partnershipContractFormValue || partnershipContractInitialValue,
     validateOnMount: false,
     validateOnBlur: true,
+    validateOnChange: true,
+    validate(values) {
+      values.share_profit_outlet = parseFloat(values.share_profit_outlet).toFixed(2)
+      values.share_profit_partner = parseFloat(values.share_profit_partner).toFixed(2)
+      values.service_charge_outlet = parseFloat(values.service_charge_outlet).toFixed(2)
+      values.service_charge_partner = parseFloat(values.service_charge_partner).toFixed(2)
+    },
     onSubmit: (values) => {
       if (!id) {
         const createRequestBody = {
@@ -208,6 +211,38 @@ const PartnershipContractFormPage = () => {
 
   useEffect(() => {
     if (id && data) {
+      let outputStartDateString = ''
+      let outputEndDateString = ''
+      if (data.start_date) {
+        const inputDate = new Date(moment(data.start_date).toLocaleString())
+
+        const year = inputDate.getFullYear()
+        const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+        const day = String(inputDate.getDate()).padStart(2, '0')
+        const hours = String(inputDate.getHours()).padStart(2, '0')
+        const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+        const seconds = String(inputDate.getSeconds()).padStart(2, '0')
+
+        outputStartDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+        setValues({
+          start_date: outputStartDateString,
+        })
+      }
+      if (data.end_date) {
+        const inputDate = new Date(moment(data.end_date).toLocaleString())
+
+        const year = inputDate.getFullYear()
+        const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+        const day = String(inputDate.getDate()).padStart(2, '0')
+        const hours = String(inputDate.getHours()).padStart(2, '0')
+        const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+        const seconds = String(inputDate.getSeconds()).padStart(2, '0')
+
+        outputEndDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+        setValues({
+          end_date: outputEndDateString,
+        })
+      }
       setValues({
         outlet: {
           value: data?.outlet_data?.guid,
@@ -217,12 +252,12 @@ const PartnershipContractFormPage = () => {
           value: data?.partner_organization_data?.guid,
           label: data?.partner_organization_data?.organization_name,
         },
-        start_date: data.start_date || '',
-        end_date: data.end_date || '',
-        share_profit_outlet: data.share_profit_outlet || '',
-        share_profit_partner: data.share_profit_partner || '',
-        service_charge_outlet: data.service_charge_outlet || '',
-        service_charge_partner: data.service_charge_partner || '',
+        start_date: outputStartDateString || '',
+        end_date: outputEndDateString || '',
+        share_profit_outlet: data.share_profit_outlet?.toString() || '',
+        share_profit_partner: data.share_profit_partner?.toString() || '',
+        service_charge_outlet: data.service_charge_outlet?.toString() || '',
+        service_charge_partner: data.service_charge_partner?.toString() || '',
         signed_by: data.signed_by || '',
         position: '',
         remarks: data.remarks || '',
@@ -271,9 +306,8 @@ const PartnershipContractFormPage = () => {
             <div className='card-body border-top p-9'>
               <div className='col-12 mb-10'>
                 <DropdownOutlet
-                  currentValue={values.outlet}
+                  currentValue={values.outlet || null}
                   onValueChange={(newValue) => {
-                    console.log(newValue)
                     setFieldValue('outlet', newValue)
                   }}
                   onBlur={handleBlur('outlet')}
@@ -314,15 +348,24 @@ const PartnershipContractFormPage = () => {
                       startDate: moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(start_date) => {
-                      console.log(start_date)
-                      setFieldValue('start_date', moment(start_date).format('yyyy-MM-DD'))
+                      const inputDate = new Date(moment(start_date).toLocaleString())
+
+                      const year = inputDate.getFullYear()
+                      const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+                      const day = String(inputDate.getDate()).padStart(2, '0')
+                      const hours = String(inputDate.getHours()).padStart(2, '0')
+                      const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+                      const seconds = String(inputDate.getSeconds()).padStart(2, '0')
+
+                      const outputDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+                      if (!isReadOnly) setFieldValue('start_date', outputDateString)
                     }}
                   >
                     <div className='d-flex align-items-center position-relative w-100'>
                       <InputGroup
                         type='text'
                         placeholder={'Start Date'}
-                        value={values.start_date}
+                        value={values.start_date && moment(values.start_date).format('yyyy-MM-DD')}
                         isValid={!Boolean(errors?.start_date)}
                         onBlur={handleBlur('start_date')}
                         readOnly={isReadOnly}
@@ -343,15 +386,24 @@ const PartnershipContractFormPage = () => {
                       startDate: moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(end_date) => {
-                      console.log(end_date)
-                      setFieldValue('end_date', moment(end_date).format('yyyy-MM-DD'))
+                      const inputDate = new Date(moment(end_date).toLocaleString())
+
+                      const year = inputDate.getFullYear()
+                      const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+                      const day = String(inputDate.getDate()).padStart(2, '0')
+                      const hours = String(inputDate.getHours()).padStart(2, '0')
+                      const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+                      const seconds = String(inputDate.getSeconds()).padStart(2, '0')
+
+                      const outputDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+                      if (!isReadOnly) setFieldValue('end_date', outputDateString)
                     }}
                   >
                     <div className='d-flex align-items-center position-relative w-100'>
                       <InputGroup
                         type='text'
                         placeholder={'End Date'}
-                        value={values.end_date}
+                        value={values.end_date && moment(values.end_date).format('yyyy-MM-DD')}
                         isValid={!Boolean(errors?.end_date)}
                         onBlur={handleBlur('end_date')}
                         readOnly={isReadOnly}
@@ -551,4 +603,5 @@ const PartnershipContractFormPage = () => {
   )
 }
 
-export {PartnershipContractFormPage}
+export { PartnershipContractFormPage }
+

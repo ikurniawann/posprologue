@@ -1,5 +1,6 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type BookingOrder = {
   guid?: string

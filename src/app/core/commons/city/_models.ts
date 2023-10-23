@@ -16,6 +16,8 @@ export const initialFilterCity: BaseRequest<FilterCity> = {
     provinsi_id: '',
     set_city_id: false,
     city_id: '',
+    set_name: false,
+    name: '',
   },
   limit: 1000,
   page: 1,

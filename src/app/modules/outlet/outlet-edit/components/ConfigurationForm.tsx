@@ -48,6 +48,7 @@ type ConfigurationInitialValue = {
   buffer_time: number
   expired_time: number
   guid_configuration: string
+  isUpdated: boolean,
   email: EmailConfiguration[]
 }
 
@@ -58,6 +59,7 @@ const configurationInitialValue: ConfigurationInitialValue = {
   buffer_time: 15,
   expired_time: 15,
   guid_configuration: '',
+  isUpdated: false,
   email: [],
 }
 
@@ -189,7 +191,7 @@ const ConfigurationFormPage = () => {
           city_id: generalInformationFormValue?.city?.value,
           image_url: generalInformationFormValue.image_url,
           address: generalInformationFormValue.address,
-          phone_number: generalInformationFormValue.phone_number,
+          phone_number: generalInformationFormValue.phone_number.toString(),
           email: generalInformationFormValue.email,
           url_website: generalInformationFormValue.url_website,
           url_instagram: generalInformationFormValue.url_instagram,
@@ -282,7 +284,7 @@ const ConfigurationFormPage = () => {
           city_id: generalInformationFormValue?.city?.value,
           image_url: generalInformationFormValue.image_url,
           address: generalInformationFormValue.address,
-          phone_number: generalInformationFormValue.phone_number,
+          phone_number: generalInformationFormValue.phone_number.toString(),
           email: generalInformationFormValue.email,
           url_website: generalInformationFormValue.url_website,
           url_instagram: generalInformationFormValue.url_instagram,
@@ -462,6 +464,7 @@ const ConfigurationFormPage = () => {
           buffer_time: data?.outlet_configuration?.buffer_time || 15,
           expired_time: data?.outlet_configuration?.expired_time || 15,
           guid_configuration: data?.outlet_configuration?.guid,
+          isUpdated: true,
         })
         setFormDynamic([])
         if (data?.outlet_configuration?.email) {
@@ -491,6 +494,7 @@ const ConfigurationFormPage = () => {
           expired_time: configurationFormValue.expired_time,
           guid_configuration: configurationFormValue.guid_configuration,
           email: configurationFormValue.email,
+          isUpdated: true,
         })
         setFormDynamic([])
         if (configurationFormValue.email) {
@@ -616,7 +620,7 @@ const ConfigurationFormPage = () => {
                   required={false}
                 />
               </div>
-              {formDynamic.map((form, ix) => (
+              {/* {formDynamic.map((form, ix) => (
                 <div
                   key={ix}
                   data-repeater-item=''
@@ -681,7 +685,7 @@ const ConfigurationFormPage = () => {
                     <i className='ki-duotone ki-plus fs-2'></i>Add More
                   </button>
                 </div>
-              )}
+              )} */}
             </div>
             {isReadOnly ? (
               <div className='card-footer d-flex justify-content-end py-6 px-9'>

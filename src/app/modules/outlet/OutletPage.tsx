@@ -5,7 +5,7 @@ import OutletListWrapper from "./outlet-list/OutletList"
 
 const outletBreadcrumbs: Array<PageLink> = [
     {
-      title: 'Outlet',
+      title: 'Outlet List',
       path: '/master-data/outlet/list',
       isSeparator: false,
       isActive: false,
@@ -20,7 +20,7 @@ const outletBreadcrumbs: Array<PageLink> = [
   
   const addOutletBreadcrumbs: Array<PageLink> = [
     {
-      title: 'Outlet',
+      title: 'Outlet List',
       path: '/master-data/outlet/list',
       isSeparator: false,
       isActive: false,
@@ -41,7 +41,7 @@ const outletBreadcrumbs: Array<PageLink> = [
             path='/list'
             element={
               <>
-                <PageTitle breadcrumbs={outletBreadcrumbs}>
+                <PageTitle breadcrumbs={[]}>
                   Outlet List
                 </PageTitle>
                 <OutletListWrapper />

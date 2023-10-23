@@ -47,6 +47,9 @@ const PrivateRoutes = () => {
   const ApprovalConfigurationPage = lazy(
     () => import('../modules/approval-configuration/ApprovalConfigurationPage')
   )
+  const AssistanceTherapistPage = lazy(
+    () => import('../modules/assistance-therapist/AssistanceTherapistPage')
+  )
 
   const ForcaseTargetSalesPage = lazy(
     () => import('../modules/forecast-target-sales/ForecastTargetSalesPage')
@@ -185,6 +188,14 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <MappingOutletPicPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='user-management/assistance-therapist/*'
+          element={
+            <SuspensedView>
+              <AssistanceTherapistPage />
             </SuspensedView>
           }
         />
