@@ -117,7 +117,7 @@ const BookOrderPage: FC = () => {
   //   }
   // }, [selectedOutlet])
 
-  const {data, refetch} = useQuery(
+  const {data, refetch, isLoading} = useQuery(
     `${QUERIES.ORDER_LIST}-${JSON.stringify(request)}`,
     () => {
       return getBookingOrders({
@@ -268,6 +268,13 @@ const BookOrderPage: FC = () => {
                       </div>
                     )
                   })}
+                  {isLoading && (
+                    <div className='d-flex justify-content-center'>
+                      <div className='spinner-border' role='status'>
+                        <span className='visually-hidden'>Loading...</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -438,6 +445,7 @@ const BookOrderPage: FC = () => {
           show={showAssignTherapist}
           closeModal={() => setShowAssignTherapist(false)}
           order={selectedOrder || undefined}
+          therapist={therapist}
         />
         <BookingFormModal
           show={showNewReservation}

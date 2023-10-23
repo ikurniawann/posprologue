@@ -43,10 +43,10 @@ export type Outlet = {
 }
 
 export type Teraphist = {
-  guid?: null
-  name?: null
-  end_time?: null
-  start_time?: null
+  guid?: string
+  name?: string
+  end_time?: string
+  start_time?: string
 }
 
 export type Transaction = {

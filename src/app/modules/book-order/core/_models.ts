@@ -1,3 +1,4 @@
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import moment from 'moment'
 import {Treatment} from '../../order/core/_Mocks'
 
@@ -34,6 +35,81 @@ export type Order = {
   status?: string
   color?: string
 }
+
+/**
+ * Booking Order Detail Model
+ */
+export type BookingOrderDetail = {
+  guid?: string
+  book_order_number?: string
+  outlet?: Outlet
+  employee?: Employee
+  customer?: Customer
+  teraphist?: Teraphist
+  type_order?: string
+  room_number?: number
+  type_facility?: string
+  booking_date?: Date
+  status_booking?: string
+  duration?: number
+  is_assistance?: boolean
+  notes?: string
+  detail?: Detail[]
+  transaction?: Transaction
+  created_at?: Date
+  created_by?: string
+  updated_at?: null
+  updated_by?: null
+}
+
+export type Customer = {
+  guid?: string
+  name?: string
+  phone?: string
+  gender?: string
+}
+
+export type Detail = {
+  book_detail_guid?: string
+  product?: Product
+}
+
+export type Product = {
+  product_guid?: string
+  product_name?: string
+  varian_guid?: string
+  varian_name?: string
+  varian_sku?: string
+  sell_price?: number
+  qty?: number
+}
+
+export type Employee = {
+  guid?: string
+  name?: string
+}
+
+export type Outlet = {
+  guid?: string
+  name?: string
+  address?: string
+}
+
+export type Teraphist = {
+  guid?: null
+  name?: null
+  start_time?: null
+  end_time?: null
+}
+
+export type Transaction = {
+  transaction_id?: null
+  subtotal?: number
+  payment_method_guid?: null
+}
+
+export type DetailBookingResponse = BaseResponse<BookingOrderDetail>
+export type UpdateBookingResponse = BaseResponse<any>
 
 export const AVAILABLE_THERAPIST: Therapist[] = [
   {
