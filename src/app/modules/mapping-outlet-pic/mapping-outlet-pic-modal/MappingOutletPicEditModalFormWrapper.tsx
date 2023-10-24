@@ -1,35 +1,41 @@
 import {useQuery} from 'react-query'
-import {MappingOutletPicEditModalForm} from './MappingOutletPicEditModalForm'
 import {useListView} from '../core/ListViewProvider'
 import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { getUserById } from '../../user-management/users-list/core/_requests'
-import { DetailResponseProvider } from '../core/DetailResponseProvider'
+import { getMappingOutletPicById } from '../core/_requests'
+import { MappingOutletPicForm } from '../mapping-outlet-pic-edit/components/MappingOutletPicForm'
+// import {getUserById} from '../core/_requests'
 
 const MappingOutletPicEditModalFormWrapper = () => {
-  const {itemIdForUpdate, setItemIdForUpdate} = useListView()
-  const enabledQuery: boolean = isNotEmpty(itemIdForUpdate)
-  // const {
-  //   isLoading,
-  //   data: user,
-  //   error,
-  // } = useQuery(
-  //   `${QUERIES.USERS_LIST}-user-${itemIdForUpdate}`,
-  //   () => {
-  //     return getUserById(itemIdForUpdate)
-  //   },
-  //   {
-  //     cacheTime: 0,
-  //     enabled: enabledQuery,
-  //     onError: (err) => {
-  //       setItemIdForUpdate(undefined)
-  //       console.error(err)
-  //     },
-  //   }
-  // )
+  const {itemId, setItemId} = useListView()
+  const enabledQuery: boolean = isNotEmpty(itemId)
+  const {
+    isLoading,
+    data: response,
+    error,
+  } = useQuery(
+    `${QUERIES.MAPPING_OUTLET_PIC_LIST}-mapping-outlet-list-${itemId}`,
+    () => {
+      return getMappingOutletPicById(itemId)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+      onError: (err) => {
+        setItemId!(undefined!)
+        console.error(err)
+      },
+    }
+  )
 
-  return <DetailResponseProvider>
-           <MappingOutletPicEditModalForm />
-         </DetailResponseProvider>
+  if (!itemId) {
+    return <MappingOutletPicForm data={undefined!} />
+  }
+
+  if (!isLoading && !error && response) {
+    return <MappingOutletPicForm isLoading={isLoading} data={response?.response?.data!} />
+  }
+
+  return null
 }
 
 export {MappingOutletPicEditModalFormWrapper}

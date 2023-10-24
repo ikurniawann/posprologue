@@ -38,7 +38,7 @@ const forecaseTargetSalesColumns: ReadonlyArray<Column<MappingOutletPic>> = [
       <MappingOutletPicCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <MappingOutletPicActionsCell id={props.data[props.row.index].guid} />,
+    Cell: ({...props}) => <MappingOutletPicActionsCell id={props.data[props.row.index].employee_guid} />,
   },
 ]
 
