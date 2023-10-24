@@ -11,12 +11,20 @@ type Props = {
 
 const ProductInfoCell: FC<Props> = ({product}) => (
   <div className='d-flex align-items-center'>
-    <Image
+    <img
+      src={product?.image_thumbnail_url || 'https://placehold.co/500'}
+      className='rounded w-65px h-65px object-fit-cover'
+      onError={({currentTarget}) => {
+        currentTarget.onerror = null
+        currentTarget.src = 'https://placehold.co/500'
+      }}
+    />
+    {/* <Image
       src={product?.image_thumbnail_url}
       className='rounded w-65px h-65px object-fit-cover'
       placeholder='https://placehold.co/500'
       placeholderType='image/png'
-    />
+    /> */}
   </div>
 )
 
