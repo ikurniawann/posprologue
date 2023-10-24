@@ -61,6 +61,8 @@ const PrivateRoutes = () => {
 
   const MappingOutletPicPage = lazy(() => import('../modules/mapping-outlet-pic/MappingOutletPicPage'))
 
+  const JournalEntryPage = lazy(() => import('../modules/journal-entry/JournalEntryPage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -75,6 +77,7 @@ const PrivateRoutes = () => {
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
         <Route path='report/sales/trend-analysis' element={<TrendAnalysisWrapper />} />
+        {/* <Route path='finance-of-accounting/journal-entry' element={<TrendAnalysisWrapper />} /> */}
         <Route
           path='master-data/product/*'
           element={
@@ -116,6 +119,7 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <ChartOfAccountPage />
+              <JournalEntryPage />
             </SuspensedView>
           }
         />
