@@ -81,6 +81,8 @@ export type ListViewContextProps = {
   setItemIdForUpdate: Dispatch<SetStateAction<ID>>
   isAllSelected: boolean
   disabled: boolean
+  itemId?: string
+  setItemId?: Dispatch<SetStateAction<string>>
 }
 
 export const initialListView: ListViewContextProps = {
@@ -91,4 +93,5 @@ export const initialListView: ListViewContextProps = {
   setItemIdForUpdate: () => {},
   isAllSelected: false,
   disabled: false,
+  setItemId: () => {},
 }

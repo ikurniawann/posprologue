@@ -6,6 +6,7 @@ export interface MappingOutletPic {
   count_outlet?: number;
   employee_data?: EmployeeData;
   employee_guid?: string;
+  outlet_data?: OutletDatum[];
 }
 
 export interface EmployeeData {
@@ -69,6 +70,84 @@ export interface URLSocialMedia {
   usernames?: string;
 }
 
+export interface OutletDatum {
+  guid?: string;
+  group_id?: string;
+  group_name?: string;
+  brand_id?: string;
+  brand_name?: string;
+  sub_brand_id?: string;
+  sub_brand_name?: string;
+  outlet_code?: null | string;
+  name?: string;
+  phone_number?: string;
+  email?: string;
+  url_instagram?: null;
+  url_tiktok?: null;
+  url_website?: null;
+  description?: null;
+  image_url?: null;
+  region?: Region;
+  outlet_configuration?: OutletConfiguration | null;
+  outlet_organization?: OutletOrganization | null;
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: Date;
+  updated_by?: string;
+}
+
+export interface OutletConfiguration {
+  guid?: string;
+  outlet_guid?: string;
+  tax_amount?: number;
+  service_amount?: number;
+  tax_order_number?: number;
+  email?: Email[];
+  buffer_time?: number;
+  expired_time?: number;
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: Date;
+  updated_by?: string;
+}
+
+export interface Email {
+  type?: string;
+  email?: string;
+  custom_field?: string;
+}
+
+export interface OutletOrganization {
+  guid?: string;
+  outlet_guid?: string;
+  outlet_organization_guid?: string;
+  outlet_organization_data?: OutletOrganizationData;
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: Date;
+  updated_by?: string;
+}
+
+export interface OutletOrganizationData {
+  guid?: string;
+  organization_name?: string;
+  bank_name?: string;
+  bank_account?: string;
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: Date;
+  updated_by?: string;
+}
+
+export interface Region {
+  area?: string;
+  region_id?: string;
+  region_name?: string;
+  city_id?: string;
+  city_name?: string;
+  address?: string;
+}
+
 export interface FilterMappingOutletPic {
   set_employee_name?: boolean;
   employee_name?: string;
@@ -87,7 +166,7 @@ export const initialFilter: BaseRequest<FilterMappingOutletPic> = {
     set_employee_guid: false,
     employee_guid: '',
     set_role: false,
-    role: [] 
+    role: []
   },
   limit: 10,
   page: 1,

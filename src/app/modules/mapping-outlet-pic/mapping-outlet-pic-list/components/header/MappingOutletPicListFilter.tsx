@@ -11,6 +11,11 @@ import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-selec
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
+const optionsRole = [
+  { value: 'Manager', label: 'Manager' },
+  { value: 'Supervisor', label: 'Supervisor' },
+]
+
 const MappingOutletPicListFilter = () => {
 
   const { updateState } = useQueryRequest()
@@ -32,27 +37,6 @@ const MappingOutletPicListFilter = () => {
     }
     setPeriode(periods)
   }, [])
-
-  const loadOutlet = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterOutlet;
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getOutletDropdown(requestBody);
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }));
-
-      return options;
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  };
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
@@ -100,24 +84,26 @@ const MappingOutletPicListFilter = () => {
           <PropagateWrapper>
             {/* begin::Input group */}
             <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Year:</label>
+              <label className='form-label fs-6 fw-bold'>Employee:</label>
 
-              <DropdownSelect
-                options={periode}
-                placeholder='-'
-                // value={filterValue?.year ? { label: filterValue.year, value: filterValue.year } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, year: e.label, set_year: true })}
+              <input
+                type='text'
+                data-kt-user-table-filter='search'
+                className='form-control form-control-solid'
+                placeholder=''
+                value={filterValue?.employee_name}
+                onChange={(e: any) => setFilterValue({ ...filterValue, employee_name: e.target.value, set_employee_name: e.target.value !== null })}
               />
             </div>
             {/* end::Input group */}
             {/* begin::Input group */}
             <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Outlet:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadOutlet}
-                // value={filterValue?.outlet_guid ? { label: filterValue?.outlet_name, value: filterValue?.outlet_guid } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_name: e.label, set_outlet_guid: true })}
-                placeholder='Select Outlet'
+              <label className='form-label fs-6 fw-bold'>Role:</label>
+              <DropdownSelect
+                options={optionsRole}
+                placeholder='-'
+                value={filterValue?.role ? { label: filterValue.role, filterValue: filterValue.role } : null}
+                onChange={(e: any) => setFilterValue({ ...filterValue, role: [e.label], set_role : true })}
               />
             </div>
             {/* end::Input group */}

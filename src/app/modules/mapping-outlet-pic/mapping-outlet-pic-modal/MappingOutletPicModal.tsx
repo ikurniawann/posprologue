@@ -1,8 +1,10 @@
 import {useEffect} from 'react'
 import {MappingOutletPicEditModalHeader} from './MappingOutletPicEditModalHeader'
-import {MappingOutletPicEditModalFormWrapper} from './MappingOutletPicEditModalFormWrapper'
+import { MappingOutletPicForm } from '../mapping-outlet-pic-edit/components/MappingOutletPicForm'
+import { MappingOutletPicEditModalFormWrapper } from './MappingOutletPicEditModalFormWrapper'
 
-const MappingOutletPicEditModal = () => {
+
+const MappingOutletPicEditModal = ()  => {
   useEffect(() => {
     document.body.classList.add('modal-open')
     return () => {

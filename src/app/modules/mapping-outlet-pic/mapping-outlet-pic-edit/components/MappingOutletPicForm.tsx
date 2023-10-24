@@ -6,14 +6,18 @@ import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-selec
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import * as Yup from 'yup'
 import { useFormik } from 'formik'
-import { createMappingOutletPic, getMappingOutletPicById, updateMappingOutletPic } from '../../core/_requests'
-import { useQuery } from 'react-query'
-import { KTIcon, QUERIES, isNotEmpty } from '@/_metronic/helpers'
+import { createMappingOutletPic, updateMappingOutletPic } from '../../core/_requests'
+import { KTIcon, isNotEmpty } from '@/_metronic/helpers'
 import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
 import { useListView } from '../../core/ListViewProvider'
+import { MappingOutletPic } from '../../core/_models'
 
 
+type Props = {
+  isLoading?: boolean
+  data?: MappingOutletPic
+}
 const forecastScheme = Yup.object().shape({
   // outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
 })
@@ -33,7 +37,7 @@ const initialForecast = {
   outlet_guid: [
     '',
   ],
-  outlet_data: [
+  outlet_current: [
     {
       outlet_guid: '',
       outlet: '',
@@ -43,37 +47,18 @@ const initialForecast = {
       address: ''
     },
   ],
+  add_outlet_guid: [
+    ''
+  ],
+  remove_outlet_guid: [
+    ''
+  ]
 }
 
 const optionsRole = [
   { value: 'Manager', label: 'Manager' },
   { value: 'Supervisor', label: 'Supervisor' },
 ]
-
-const loadOutlet = async (inputValue: any) => {
-  try {
-    const requestBody = initialFilterOutlet;
-    requestBody!.filter!.set_name = inputValue !== ''
-    requestBody!.filter!.name = inputValue
-    requestBody!.limit = 50;
-    const data = await getOutletDropdown(requestBody);
-
-    // Transform data to options format expected by react-select
-    const options = data.response?.data?.map((item) => ({
-      value: item.guid,
-      label: item.name,
-      area: item.region?.area,
-      region: item.region?.region_name,
-      city: item.region?.city_name,
-      address: item.region?.address,
-    }));
-
-    return options;
-  } catch (error) {
-    console.error(error);
-    return [];
-  }
-};
 
 const loadEmployee = async (inputValue: any) => {
   try {
@@ -96,57 +81,91 @@ const loadEmployee = async (inputValue: any) => {
   }
 };
 
-const MappingOutletPicForm: FC = () => {
-  const location = useLocation()
+const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
   const navigate = useNavigate()
   const { id } = useParams()
-  // const [values, setValues] = useState(initialForecast)
   const enabledQuery: boolean = isNotEmpty(id)
-  const [configuration, setConfiguration] = useState(true)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const { itemIdForUpdate, setItemIdForUpdate } = useListView()
+  const { itemIdForUpdate, itemId, setItemId } = useListView()
 
-
-  const { data: response } = useQuery(
-    `${QUERIES.MAPPING_OUTLET_PIC_LIST}-mapping-outlet-pic-${localStorage.getItem('id_mapping_outlet_pic')}`,
-    () => {
-      return getMappingOutletPicById(localStorage.getItem('id_mapping_outlet_pic')!)
-    },
-    {
-      cacheTime: 0,
-      enabled: enabledQuery,
+  const loadOutlet = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterOutlet;
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 50;
+      const data = await getOutletDropdown(requestBody);
+  
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+        area: item.region?.area,
+        region: item.region?.region_name,
+        city: item.region?.city_name,
+        address: item.region?.address,
+      }));
+  
+      // const currents = values?.outlet_current?.map((item) => (
+      //   item.outlet_guid
+      // ));
+      // // Find items that are in listA but not in listB
+      // const itemsOnlyInA = options!.filter((item) => !currents.includes(item.value!));
+  
+      // // Find items that are in listB but not in listA
+      // const itemsOnlyInB = currents.filter((item) => !options?.map((itemOption) => (
+      //   itemOption.value
+      // )).includes(item));
+  
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
     }
-  )
+  };
 
   const handleRemoveItem = (index) => {
-    const updatedItems = [...values.outlet_data];
+    const removeItem = values.outlet_current[index].outlet_guid;
+    const updatedItems = [...values.outlet_current];
     updatedItems.splice(index, 1); // Remove the item at the specified index
     setValues({
       ...values,
-      outlet_data: updatedItems,
+      outlet_current: updatedItems,
+      remove_outlet_guid: [...values.remove_outlet_guid, removeItem]
     });
   };
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+  const { values, errors, handleSubmit, setValues } = useFormik({
     validationSchema: forecastScheme,
     initialValues: initialForecast,
     onSubmit: (values) => {
 
-      values.outlet_guid = values?.outlet_data?.map((item) => (
+      values.outlet_guid = values?.outlet_current?.map((item) => (
         item.outlet_guid
       ));
 
-      if (!itemIdForUpdate) {
+      values.remove_outlet_guid = values.remove_outlet_guid.filter((item) =>
+        item !==''
+      )
+      
+      // const currentItems = [...values.add_outlet_guid];
+      // const itemsAdd = values.outlet_guid;
+      // const itemsRemove = currentItems.filter((item) => !values.outlet_guid.includes(item));
+      // values.remove_outlet_guid = itemsRemove;
+      // values.add_outlet_guid = itemsAdd;
+      if (!itemId) {
         createMappingOutletPic(values)
           .then((data) => {
+            setItemId!(undefined!)
             navigate('/user-management/mapping-outlet-pic/list')
           })
           .catch((err) => console.error(err))
         return
       }
 
-      updateMappingOutletPic(localStorage.getItem('id_mapping_outlet_pic')!, values)
+      updateMappingOutletPic(itemId, values)
         .then((data) => {
+          setItemId!(undefined!)
           navigate('/user-management/mapping-outlet-pic/list')
         })
         .catch((err) => console.error(err))
@@ -154,24 +173,44 @@ const MappingOutletPicForm: FC = () => {
   })
 
   useEffect(() => {
-    if (response) {
-      const data = response?.response?.data
+    setValues({
+      ...values, outlet_current: []
+    })
+    
+    if (data) {
       setValues({
-        outlet_guid: [],
-        outlet_data: [],
-        temp_outlet: values.temp_outlet,
+        outlet_guid: data.outlet_data?.map((item) => (
+          item.guid!
+        ))!,
+        outlet_current: data.outlet_data?.map((item) => (
+          {
+            outlet_guid: item.guid || '',
+            outlet: item.name || '',
+            area: item.region?.area || '',
+            region: item.region?.region_name || '',
+            city: item.region?.city_name || '',
+            address: item.region?.address || ''
+          }
+        ))!,
+        temp_outlet: {
+          outlet_guid: '',
+          outlet: '',
+          area: '',
+          region: '',
+          city: '',
+          address: ''
+        },
+        add_outlet_guid: [],
+        remove_outlet_guid: [],
         employee_guid: data?.employee_guid || '',
         employee_name: data?.employee_data?.fullname || '',
         role: data?.role || '',
       })
-      setConfiguration(data == null)
     }
-  }, [response])
+  }, [data])
 
   useEffect(() => {
     setIsReadOnly(itemIdForUpdate === 1)
-    setValues({ ...values, outlet_guid: [], outlet_data: [] })
-    console.log(localStorage.getItem('id_mapping_outlet_pic'));
   }, [])
 
   return (
@@ -245,13 +284,17 @@ const MappingOutletPicForm: FC = () => {
                     <div className='d-flex col-2 justify-content-center align-items-center'>
                       {!isReadOnly &&
                         <button className='btn btn-primary align-items-center' type='button' onClick={() => {
+                          if(values.temp_outlet.outlet_guid === ''){
+                            return;
+                          }
                           setValues(
                             {
                               ...values,
-                              outlet_data:
-                                [...values.outlet_data,
+                              outlet_current:
+                                [...values.outlet_current,
                                 values.temp_outlet
-                                ]
+                                ],
+                              add_outlet_guid: [...values.add_outlet_guid, values.temp_outlet.outlet_guid]  
                             }
                           )
                         }}>
@@ -277,7 +320,7 @@ const MappingOutletPicForm: FC = () => {
                           {/* begin::Table body */}
                           <tbody>
                             {
-                              values.outlet_data.map((item, index) => (
+                              values.outlet_current.map((item, index) => (
                                 <tr key={index}>
                                   <td>
                                     <label>
@@ -312,7 +355,7 @@ const MappingOutletPicForm: FC = () => {
                                       className='btn btn-sm btn-light-danger'
                                     >
                                       <KTIcon iconName='cross' className='fs-1' />
-                                      Delete
+                                      {/* Delete */}
                                     </button>
                                   </td>
                                 </tr>
@@ -334,7 +377,7 @@ const MappingOutletPicForm: FC = () => {
           <div className='d-flex justify-content-end'>
             <button
               type='reset'
-              onClick={() => setItemIdForUpdate(undefined)}
+              onClick={() => setItemId!(undefined!)}
               className='btn btn-light me-3'
               data-kt-users-modal-action='cancel'
             >
