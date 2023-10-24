@@ -12,6 +12,7 @@ import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
 import { useListView } from '../../core/ListViewProvider'
 import { MappingOutletPic } from '../../core/_models'
+import { useQueryResponse } from '../../core/QueryResponseProvider'
 
 
 type Props = {
@@ -26,14 +27,16 @@ const initialForecast = {
   employee_guid: '',
   employee_name: '',
   role: '',
-  temp_outlet: {
+  temp_outlet: [{
+    value: '',
+    label: '',
     outlet_guid: '',
     outlet: '',
     area: '',
     region: '',
     city: '',
     address: ''
-  },
+  }],
   outlet_guid: [
     '',
   ],
@@ -84,9 +87,11 @@ const loadEmployee = async (inputValue: any) => {
 const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
   const navigate = useNavigate()
   const { id } = useParams()
+  const location = useLocation()
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const { itemIdForUpdate, itemId, setItemId } = useListView()
+  const {refetch} = useQueryResponse()
 
   const loadOutlet = async (inputValue: any) => {
     try {
@@ -95,28 +100,30 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
       requestBody!.filter!.name = inputValue
       requestBody!.limit = 50;
       const data = await getOutletDropdown(requestBody);
-  
+
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
+        outlet_guid: item.guid,
+        outlet: item?.name,
         area: item.region?.area,
         region: item.region?.region_name,
         city: item.region?.city_name,
         address: item.region?.address,
       }));
-  
+
       // const currents = values?.outlet_current?.map((item) => (
       //   item.outlet_guid
       // ));
       // // Find items that are in listA but not in listB
       // const itemsOnlyInA = options!.filter((item) => !currents.includes(item.value!));
-  
+
       // // Find items that are in listB but not in listA
       // const itemsOnlyInB = currents.filter((item) => !options?.map((itemOption) => (
       //   itemOption.value
       // )).includes(item));
-  
+
       return options;
     } catch (error) {
       console.error(error);
@@ -135,7 +142,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
     });
   };
 
-  const { values, errors, handleSubmit, setValues } = useFormik({
+  const { values, errors, handleSubmit, setValues, setFieldValue } = useFormik({
     validationSchema: forecastScheme,
     initialValues: initialForecast,
     onSubmit: (values) => {
@@ -145,19 +152,15 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
       ));
 
       values.remove_outlet_guid = values.remove_outlet_guid.filter((item) =>
-        item !==''
+        item !== ''
       )
-      
-      // const currentItems = [...values.add_outlet_guid];
-      // const itemsAdd = values.outlet_guid;
-      // const itemsRemove = currentItems.filter((item) => !values.outlet_guid.includes(item));
-      // values.remove_outlet_guid = itemsRemove;
-      // values.add_outlet_guid = itemsAdd;
+
       if (!itemId) {
         createMappingOutletPic(values)
           .then((data) => {
             setItemId!(undefined!)
-            navigate('/user-management/mapping-outlet-pic/list')
+            refetch()
+            // navigate('/user-management/mapping-outlet-pic/list')
           })
           .catch((err) => console.error(err))
         return
@@ -166,7 +169,8 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
       updateMappingOutletPic(itemId, values)
         .then((data) => {
           setItemId!(undefined!)
-          navigate('/user-management/mapping-outlet-pic/list')
+          refetch()
+          // navigate('/user-management/mapping-outlet-pic/list')
         })
         .catch((err) => console.error(err))
     },
@@ -174,9 +178,9 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
 
   useEffect(() => {
     setValues({
-      ...values, outlet_current: []
+      ...values, outlet_current: [], temp_outlet: []
     })
-    
+
     if (data) {
       setValues({
         outlet_guid: data.outlet_data?.map((item) => (
@@ -192,14 +196,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
             address: item.region?.address || ''
           }
         ))!,
-        temp_outlet: {
-          outlet_guid: '',
-          outlet: '',
-          area: '',
-          region: '',
-          city: '',
-          address: ''
-        },
+        temp_outlet: [],
         add_outlet_guid: [],
         remove_outlet_guid: [],
         employee_guid: data?.employee_guid || '',
@@ -235,7 +232,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                       <DropdownAsyncSelect
                         loadOptions={loadEmployee}
                         placeholder='-'
-                        isDisabled={enabledQuery || isReadOnly}
+                        isDisabled={itemId !== null}
                         isValid={!Boolean(errors?.employee_guid)}
                         errorMessage={errors?.employee_guid}
                         value={values?.employee_guid ? { label: values.employee_name, value: values.employee_guid } : null}
@@ -259,42 +256,31 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                       <DropdownAsyncSelect
                         loadOptions={loadOutlet}
                         placeholder='-'
+                        isMulti
                         isDisabled={enabledQuery || isReadOnly}
-                        isValid={!Boolean(errors?.temp_outlet?.outlet_guid)}
-                        errorMessage={errors?.temp_outlet?.outlet_guid}
-                        value={values?.temp_outlet?.outlet_guid ? { label: values.temp_outlet?.outlet, value: values.temp_outlet?.outlet_guid } : null}
-                        onChange={(e: any) =>
-                          setValues(
-                            {
-                              ...values,
-                              temp_outlet:
-                              {
-                                ...values.temp_outlet,
-                                outlet: e.label,
-                                outlet_guid: e.value,
-                                area: e.area,
-                                region: e.region,
-                                city: e.city,
-                                address: e.city
-                              }
-                            })
-                        }
+                        value={values?.temp_outlet}
+                        onChange={(e: any) => {
+                          setFieldValue('temp_outlet', e);
+                        }}
                       />
                     </div>
                     <div className='d-flex col-2 justify-content-center align-items-center'>
                       {!isReadOnly &&
                         <button className='btn btn-primary align-items-center' type='button' onClick={() => {
-                          if(values.temp_outlet.outlet_guid === ''){
+                          if (values.temp_outlet.length === 0) {
                             return;
                           }
+                          console.log(values.temp_outlet);
                           setValues(
                             {
                               ...values,
                               outlet_current:
                                 [...values.outlet_current,
-                                values.temp_outlet
+                                ...values.temp_outlet
                                 ],
-                              add_outlet_guid: [...values.add_outlet_guid, values.temp_outlet.outlet_guid]  
+                              add_outlet_guid: [...values.add_outlet_guid, ...values.temp_outlet.map((item) => (
+                                item.value!
+                              ))]
                             }
                           )
                         }}>

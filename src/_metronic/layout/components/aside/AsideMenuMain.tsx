@@ -143,6 +143,11 @@ export function AsideMenuMain() {
         icon='book'
         title='Chart of Account'
       />
+      <AsideMenuItem
+        to='/finance-of-accounting/journal-entry'
+        icon='book'
+        title='Journal Entry'
+      />
       <AsideMenuItemWithSub to='/invoice' icon='dollar' title='Invoice'>
         <AsideMenuItem
           to='/invoice/purchase-order-invoice/list'

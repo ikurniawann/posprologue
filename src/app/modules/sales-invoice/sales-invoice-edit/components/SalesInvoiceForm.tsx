@@ -321,7 +321,7 @@ const SalesInvoiceForm: FC = () => {
               </div>
               </div>
               <div className='col-4'>
-                <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten mt-8'>
+                <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten'>
                   {/*begin::Title*/}
                   <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>SUMMARY</h6>
                   {/*end::Title*/}
