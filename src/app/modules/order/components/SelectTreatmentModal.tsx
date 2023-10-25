@@ -6,7 +6,6 @@ import clsx from 'clsx'
 import {KTIcon} from '@/_metronic/helpers'
 import {ProductPrice, initialFilter} from '../core/_models'
 import {getProductPrice} from '../core/_requests'
-import {useParams} from 'react-router-dom'
 
 type Props = {
   prevData: Array<ProductPrice>
@@ -18,8 +17,12 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
   const {show, closeModal} = useSelectTreatmentModal()
 
   const [keyword, setKeyword] = useState<string>('')
-  const [selectedTreatment, setSelectedTreatment] = useState<Array<ProductPrice>>(prevData)
+  const [selectedTreatment, setSelectedTreatment] = useState<Array<ProductPrice>>([])
   const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
+
+  useEffect(() => {
+    if (prevData && prevData?.length) setSelectedTreatment(prevData)
+  }, [prevData])
 
   const getProductList = async (limit = 10) => {
     if (!outlet_id) return
@@ -35,19 +38,20 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
         return
       }
 
+      console.log({res})
       setTreatments(res.response?.data || [])
     } catch (error) {}
   }
 
   useEffect(() => {
-    getProductList()
-  }, [])
+    if (outlet_id) getProductList()
+  }, [outlet_id])
 
   const selectTreatment = (x: ProductPrice) => () => {
     const copyTreatments = selectedTreatment.slice(0)
     let newTreatment: Array<ProductPrice> = []
     if (copyTreatments.includes(x)) {
-      newTreatment = copyTreatments.filter((v) => v.id !== x.id)
+      newTreatment = copyTreatments.filter((v) => v.product_variant_sku !== x.product_variant_sku)
     } else {
       copyTreatments.push(x)
       newTreatment = copyTreatments
@@ -83,8 +87,8 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
     return isValid
   }
 
-  const onChangeTreatmentQty = (isIncrement = true, id) => {
-    const index = selectedTreatment.findIndex((x) => x.id === id)
+  const onChangeTreatmentQty = (isIncrement = true, sku) => {
+    const index = selectedTreatment.findIndex((x) => x.product_variant_sku === sku)
     const copySelected = selectedTreatment.slice(0)
     if (isIncrement) {
       copySelected[index].qty = (copySelected[index].qty || 0) + 1
@@ -126,11 +130,13 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
             </div>
             <div className='col-12'>
               <div className='mh-250px d-flex flex-column overflow-auto mt-5'>
-                {filterTreatment().map((x, i) => {
-                  const isSelected = selectedTreatment.find((v) => v.id === x.id)
+                {filterTreatment().map((x) => {
+                  const isSelected = selectedTreatment.find((v) => {
+                    return v.product_variant_sku === x.product_variant_sku
+                  })
                   return (
                     <div
-                      key={x.id}
+                      key={x.product_variant_sku}
                       className='d-flex flex-row gap-3 justify-content-between align-items-center border-bottom py-3 pe-3 cursor-pointer'
                       onClick={selectTreatment(x)}
                     >
@@ -155,7 +161,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
                               className='bi bi-plus-circle-fill fs-1'
                               onClick={(event) => {
                                 event?.stopPropagation()
-                                onChangeTreatmentQty(true, x.id)
+                                onChangeTreatmentQty(true, x.product_variant_sku)
                               }}
                             ></i>
                             <span>{isSelected?.qty || '0'}</span>
@@ -163,7 +169,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
                               className='bi bi-dash-circle-fill fs-1'
                               onClick={(event) => {
                                 event?.stopPropagation()
-                                onChangeTreatmentQty(false, x.id)
+                                onChangeTreatmentQty(false, x.product_variant_sku)
                               }}
                             ></i>
                           </div>

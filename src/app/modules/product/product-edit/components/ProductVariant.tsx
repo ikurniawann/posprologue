@@ -342,8 +342,8 @@ const ProductVariant = () => {
       category_id: generalFormValue?.category?.value,
       code_product: generalFormValue?.code_product,
       name: generalFormValue?.name,
-      image_thumbnail_url: '',
-      images_url: [],
+      image_thumbnail_url: generalFormValue?.image_thumbnail_url,
+      images_url: generalFormValue?.images_url,
       tags: generalFormValue?.tags?.map((x) => x.value),
       description: generalFormValue?.description,
       product_variant: [],
@@ -627,7 +627,7 @@ const ProductVariant = () => {
               className='btn btn-primary btn-sm'
               disabled={!canGenerate()}
               onClick={() => {
-                if (generatedVariants) {
+                if (generatedVariants && generatedVariants?.length > 0) {
                   swal
                     ?.fire({
                       html: 'Apakah anda yakin ingin mengubah varian pada produk ini? Data yang sudah diubah tidak akan bisa dikembalikan lagi.',

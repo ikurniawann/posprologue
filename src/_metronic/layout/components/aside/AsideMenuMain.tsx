@@ -21,6 +21,11 @@ export function AsideMenuMain() {
           icon='book-open'
           title='Contract Employee'
         />
+        <AsideMenuItem
+          to='/human-resources/attendance/list'
+          icon='delivery-door'
+          title='Attendance'
+        />
       </AsideMenuItemWithSub>
       <AsideMenuItem
         to='/apps/partner-organization/partner/list'
@@ -87,6 +92,19 @@ export function AsideMenuMain() {
           icon='category'
           title='Collection'
         />
+        <AsideMenuItem to='/master-data/product/product-price' icon='category' title='Price' />
+      </AsideMenuItemWithSub>
+      <AsideMenuItemWithSub
+        to='/master-data/product/product-stock/list'
+        icon='package'
+        title='Stock Product'
+      >
+        <AsideMenuItem to='/master-data/product/product-stock/list' icon='category' title='Stock' />
+        <AsideMenuItem
+          to='/master-data/product/product-stock/stock-opname'
+          icon='category'
+          title='Stock Opname'
+        />
       </AsideMenuItemWithSub>
       <AsideMenuItemWithSub to='/master-data/outlet/list' icon='package' title='Outlet'>
         <AsideMenuItem to='/master-data/outlet/list' icon='shop' title='Outlet' />
@@ -96,11 +114,7 @@ export function AsideMenuMain() {
           title='Patnership Contract'
         />
       </AsideMenuItemWithSub>
-      <AsideMenuItem
-        to='/sales-marketing/cms/list'
-        icon='book'
-        title='CMS'
-      />
+      <AsideMenuItem to='/sales-marketing/cms/list' icon='book' title='CMS' />
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>KPI</span>

@@ -1,14 +1,15 @@
 import moment from 'moment'
-import {FC, useState} from 'react'
+import {FC, useEffect, useState} from 'react'
 import {useSelectTreatmentModal} from '../core/_ModalProvider'
 import {SelectTreatmentModal} from './SelectTreatmentModal'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import * as Yup from 'yup'
-import {Formik, FormikValues} from 'formik'
+import {Formik, FormikValues, useFormik} from 'formik'
 import {BookingSuccessModal} from './BookingSuccessModal'
 import {ProductPrice} from '../core/_models'
 import DropdownFacility from './DropdownFacility'
+import {validateSchema} from 'webpack'
 
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().nullable(),
@@ -21,7 +22,18 @@ const guestFormSchemes = Yup.object().shape({
     })
     .required('Jenis kamar tidak boleh kosong'),
   booking_date: Yup.string().required('Tanggal booking tidak boleh kosong'),
-  booking_time: Yup.string().required('Jam booking tidak boleh kosong'),
+  booking_time: Yup.string()
+    .test('someTest', 'Jam booking tidak boleh sebelum sekarang', function (value, context) {
+      const {booking_date} = context.parent
+      if (moment(booking_date, 'DD MMMM yyyy').isSame(new Date(), 'day')) {
+        if (moment(value, 'HH:mm').isBefore(new Date())) {
+          return this.createError({message: 'coba'})
+        }
+      }
+
+      return true
+    })
+    .required('Jam booking tidak boleh kosong'),
 })
 
 const guestFormInitialValues = {
@@ -67,295 +79,301 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
     handleSubmit(body)
   }
 
+  useEffect(() => {
+    if (!showSuccessModal) {
+      handleReset(guestFormInitialValues)
+    }
+  }, [showSuccessModal])
+
+  const {
+    values,
+    handleChange,
+    handleBlur,
+    touched,
+    errors,
+    handleReset,
+    setFieldValue,
+    handleSubmit: handleFormSubmit,
+    setFieldTouched,
+    isValid,
+  } = useFormik({
+    initialValues: guestFormInitialValues,
+    validationSchema: guestFormSchemes,
+    onSubmit,
+  })
+
   return (
     <>
-      <Formik
-        initialValues={guestFormInitialValues}
-        validationSchema={guestFormSchemes}
-        onSubmit={onSubmit}
-      >
-        {({
-          values,
-          handleChange,
-          handleBlur,
-          touched,
-          errors,
-          handleReset,
-          setFieldValue,
-          handleSubmit,
-          setFieldTouched,
-        }) => (
-          <form onSubmit={handleSubmit}>
-            <div className='row'>
-              <div className='col-6'>
-                <div className='mb-5'>
-                  <label htmlFor='name' className='form-label'>
-                    Nama <i className='text-muted'>(Optional)</i>
-                  </label>
-                  <input
-                    type='text'
-                    id='name'
-                    className='form-control form-control-solid'
-                    placeholder='John'
-                    value={values.name}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                  />
-                  {touched.name && errors.name && (
-                    <div className='fv-plugins-message-container'>
-                      <div className='fv-help-block'>
-                        <span role='alert'>{errors.name}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className='col-6'>
-                <div className='mb-5'>
-                  <label htmlFor='phone' className='form-label'>
-                    No. HP <i className='text-muted'>(Optional)</i>
-                  </label>
-                  <input
-                    type='text'
-                    id='phone'
-                    className='form-control form-control-solid'
-                    placeholder='628000xxxxxx'
-                    value={values.phone_number}
-                    onChange={(e) => setFieldValue('phone_number', e.target.value)}
-                    onBlur={handleBlur}
-                  />
-                  {touched.phone_number && errors.phone_number && (
-                    <div className='fv-plugins-message-container'>
-                      <div className='fv-help-block'>
-                        <span role='alert'>{errors.phone_number}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className='col-12'>
-                <div className='mb-5'>
-                  <label htmlFor='room_number' className='required form-label'>
-                    Nomor Kamar Hotel
-                  </label>
-                  <input
-                    type='text'
-                    id='room_number'
-                    className='form-control form-control-solid'
-                    placeholder='701'
-                    value={values.room_number}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                  />
-                  {touched.room_number && errors.room_number && (
-                    <div className='fv-plugins-message-container'>
-                      <div className='fv-help-block'>
-                        <span role='alert'>{errors.room_number}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className='col-12'>
-                <div className='mb-5'>
-                  <label htmlFor='room_type' className='required form-label'>
-                    Jenis Kamar
-                  </label>
-                  <DropdownFacility
-                    value={values.room_type}
-                    onBlur={handleBlur('room_type')}
-                    onChange={(newValue) => {
-                      setFieldValue('room_type', newValue)
-                      setTimeout(() => {
-                        setFieldTouched('room_type', !Boolean(newValue))
-                      })
-                    }}
-                    options={[
-                      {
-                        label: 'Cabin',
-                        value: 'cabin',
-                      },
-                      {
-                        label: 'In Room',
-                        value: 'in-room',
-                      },
-                    ]}
-                  />
-                  {touched.room_type && errors.room_type && (
-                    <div className='fv-plugins-message-container'>
-                      <div className='fv-help-block'>
-                        <span role='alert'>{errors.room_type?.toString()}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className='col-6'>
-                <div className='mb-5'>
-                  <label htmlFor='book_date' className='required form-label'>
-                    Tanggal Booking
-                  </label>
-                  <DateRangePicker
-                    initialSettings={{
-                      singleDatePicker: true,
-                      showDropdowns: true,
-                      // startDate: moment().format('MM/dd/yyyy'),
-                    }}
-                    onCallback={(start) => {
-                      setFieldValue('booking_date', start.format('DD MMMM yyyy'))
-                    }}
-                  >
-                    <div className='d-flex align-items-center position-relative w-100'>
-                      <input
-                        type='text'
-                        id='book_date'
-                        className='form-control form-control-solid w-100 pe-10'
-                        placeholder={moment().format('DD MMMM yyyy')}
-                        value={values.booking_date}
-                        readOnly
-                      />
-                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                    </div>
-                  </DateRangePicker>
-                  {touched.booking_date && errors.booking_date && (
-                    <div className='fv-plugins-message-container'>
-                      <div className='fv-help-block'>
-                        <span role='alert'>{errors.booking_date}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className='col-6'>
-                <div className='mb-5'>
-                  <label htmlFor='book_date' className='required form-label'>
-                    Jam Booking
-                  </label>
-
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='time'
-                      id='book_date'
-                      className='form-control form-control-solid w-100'
-                      placeholder={moment().format('HH:mm')}
-                      value={values.booking_time}
-                      onChange={(e) => setFieldValue('booking_time', e.target.value)}
-                      onBlur={handleBlur}
-                    />
-                    {/* <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i> */}
+      <form onSubmit={handleFormSubmit}>
+        <div className='row'>
+          <div className='col-6'>
+            <div className='mb-5'>
+              <label htmlFor='name' className='form-label'>
+                Nama <i className='text-muted'>(Optional)</i>
+              </label>
+              <input
+                type='text'
+                id='name'
+                className='form-control form-control-solid'
+                placeholder='John'
+                value={values.name}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+              {touched.name && errors.name && (
+                <div className='fv-plugins-message-container'>
+                  <div className='fv-help-block'>
+                    <span role='alert'>{errors.name}</span>
                   </div>
-                  {touched.booking_time && errors.booking_time && (
-                    <div className='fv-plugins-message-container'>
-                      <div className='fv-help-block'>
-                        <span role='alert'>{errors.booking_time}</span>
-                      </div>
-                    </div>
-                  )}
                 </div>
-              </div>
-              <div className='col-12'>
-                <div className='mb-5 d-flex flex-column'>
-                  <div className='d-flex justify-content-between align-items-center mb-3'>
-                    <label className='required form-label'>Treatment</label>
-                    <button
-                      className='btn btn-icon bg-primary btn-sm text-white'
-                      onClick={onClickShowTreatment}
-                    >
-                      <i className='bi-plus fs-3'></i>
-                    </button>
+              )}
+            </div>
+          </div>
+          <div className='col-6'>
+            <div className='mb-5'>
+              <label htmlFor='phone' className='form-label'>
+                No. HP <i className='text-muted'>(Optional)</i>
+              </label>
+              <input
+                type='text'
+                id='phone'
+                className='form-control form-control-solid'
+                placeholder='628000xxxxxx'
+                value={values.phone_number}
+                onChange={(e) => setFieldValue('phone_number', e.target.value)}
+                onBlur={handleBlur}
+              />
+              {touched.phone_number && errors.phone_number && (
+                <div className='fv-plugins-message-container'>
+                  <div className='fv-help-block'>
+                    <span role='alert'>{errors.phone_number}</span>
                   </div>
-
-                  {treatments?.length === 0 && (
-                    <div className='btn btn-outline btn-outline-dashed btn-outline-default p-7 border-primary d-flex flex-row justify-content-center'>
-                      <button
-                        className='btn d-flex flex-row align-items-center gap-2'
-                        onClick={onClickShowTreatment}
-                      >
-                        <div className='bg-primary text-white w-25px h-25px rounded'>
-                          <i className='bi-plus fs-3'></i>
-                        </div>
-                        <span className='ms-3'>Pilih Treatment</span>
-                      </button>
-                    </div>
-                  )}
-                  {treatments?.length > 0 && (
-                    <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
-                      {/* begin::Table head */}
-                      <thead>
-                        <tr className='fw-bold text-muted'>
-                          <th className='min-w-150px'>Treatment</th>
-                          <th className='min-w-140px'>Durasi</th>
-                          <th className='min-w-120px'>Harga</th>
-                          <th className='min-w-120px'>Aksi</th>
-                        </tr>
-                      </thead>
-                      {/* end::Table head */}
-                      {/* begin::Table body */}
-                      <tbody>
-                        {treatments.map((treat) => (
-                          <tr key={treat.id}>
-                            <td>{treat.product_variant_sku}</td>
-                            <td></td>
-                            {/* <td>{treat.duration} menit</td> */}
-                            <td>
-                              <IntlProvider locale='id'>
-                                Rp.{' '}
-                                <FormattedNumber value={(treat.price || 0) * (treat.qty || 1)} />
-                              </IntlProvider>
-                            </td>
-                            <td>
-                              <i
-                                className='bi bi-x-lg fs-3 text-danger cursor-pointer'
-                                onClick={() => {
-                                  setTreatments((prev) => prev.filter((x) => x.id !== treat.id))
-                                }}
-                              ></i>
-                            </td>
-                          </tr>
-                        ))}
-                        <tr>
-                          <td colSpan={2} className='text-end'>
-                            Total
-                          </td>
-                          <td>
-                            <IntlProvider locale='id'>
-                              Rp.{' '}
-                              <FormattedNumber
-                                value={
-                                  treatments.reduce(
-                                    (partialSum, a) => partialSum + (a.price || 0) * (a.qty || 1),
-                                    0
-                                  ) || 0
-                                }
-                              />
-                            </IntlProvider>
-                          </td>
-                        </tr>
-                      </tbody>
-                      {/* end::Table body */}
-                    </table>
-                  )}
                 </div>
+              )}
+            </div>
+          </div>
+          <div className='col-12'>
+            <div className='mb-5'>
+              <label htmlFor='room_number' className='required form-label'>
+                Nomor Kamar Hotel
+              </label>
+              <input
+                type='text'
+                id='room_number'
+                className='form-control form-control-solid'
+                placeholder='701'
+                value={values.room_number}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+              {touched.room_number && errors.room_number && (
+                <div className='fv-plugins-message-container'>
+                  <div className='fv-help-block'>
+                    <span role='alert'>{errors.room_number}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className='col-12'>
+            <div className='mb-5'>
+              <label htmlFor='room_type' className='required form-label'>
+                Jenis Kamar
+              </label>
+              <DropdownFacility
+                value={values.room_type}
+                onBlur={handleBlur('room_type')}
+                onChange={(newValue) => {
+                  setFieldValue('room_type', newValue)
+                  setTimeout(() => {
+                    setFieldTouched('room_type', !Boolean(newValue))
+                  })
+                }}
+                options={[
+                  {
+                    label: 'Cabin',
+                    value: 'cabin',
+                  },
+                  {
+                    label: 'In Room',
+                    value: 'in-room',
+                  },
+                ]}
+              />
+              {touched.room_type && errors.room_type && (
+                <div className='fv-plugins-message-container'>
+                  <div className='fv-help-block'>
+                    <span role='alert'>{errors.room_type?.toString()}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className='col-6'>
+            <div className='mb-5'>
+              <label htmlFor='book_date' className='required form-label'>
+                Tanggal Booking
+              </label>
+              <DateRangePicker
+                initialSettings={{
+                  singleDatePicker: true,
+                  showDropdowns: true,
+                  // startDate: moment().format('MM/dd/yyyy'),
+                }}
+                onCallback={(start) => {
+                  setFieldValue('booking_date', start.format('DD MMMM yyyy'))
+                }}
+              >
+                <div className='d-flex align-items-center position-relative w-100'>
+                  <input
+                    type='text'
+                    id='book_date'
+                    className='form-control form-control-solid w-100 pe-10'
+                    placeholder={moment().format('DD MMMM yyyy')}
+                    value={values.booking_date}
+                    readOnly
+                  />
+                  <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                </div>
+              </DateRangePicker>
+              {touched.booking_date && errors.booking_date && (
+                <div className='fv-plugins-message-container'>
+                  <div className='fv-help-block'>
+                    <span role='alert'>{errors.booking_date}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className='col-6'>
+            <div className='mb-5'>
+              <label htmlFor='book_date' className='required form-label'>
+                Jam Booking
+              </label>
+
+              <div className='d-flex align-items-center position-relative w-100'>
+                <input
+                  type='time'
+                  id='book_date'
+                  className='form-control form-control-solid w-100'
+                  placeholder={moment().format('HH:mm')}
+                  value={values.booking_time}
+                  onChange={(e) => setFieldValue('booking_time', e.target.value)}
+                  onBlur={handleBlur}
+                />
+                {/* <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i> */}
               </div>
-              <div className='col-12'>
+              {touched.booking_time && errors.booking_time && (
+                <div className='fv-plugins-message-container'>
+                  <div className='fv-help-block'>
+                    <span role='alert'>{errors.booking_time}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className='col-12'>
+            <div className='mb-5 d-flex flex-column'>
+              <div className='d-flex justify-content-between align-items-center mb-3'>
+                <label className='required form-label'>Treatment</label>
                 <button
-                  className='btn btn-sm btn-primary w-100'
-                  //   disabled={!isValid || treatments.length === 0}
+                  className='btn btn-icon bg-primary btn-sm text-white'
+                  onClick={onClickShowTreatment}
                 >
-                  Book
+                  <i className='bi-plus fs-3'></i>
                 </button>
               </div>
+
+              {treatments?.length === 0 && (
+                <div className='btn btn-outline btn-outline-dashed btn-outline-default p-7 border-primary d-flex flex-row justify-content-center'>
+                  <button
+                    className='btn d-flex flex-row align-items-center gap-2'
+                    onClick={onClickShowTreatment}
+                  >
+                    <div className='bg-primary text-white w-25px h-25px rounded'>
+                      <i className='bi-plus fs-3'></i>
+                    </div>
+                    <span className='ms-3'>Pilih Treatment</span>
+                  </button>
+                </div>
+              )}
+              {treatments?.length > 0 && (
+                <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
+                  {/* begin::Table head */}
+                  <thead>
+                    <tr className='fw-bold text-muted'>
+                      <th className='min-w-150px'>Treatment</th>
+                      <th className='min-w-140px'>Durasi</th>
+                      <th className='min-w-120px'>Harga</th>
+                      <th className='min-w-120px'>Aksi</th>
+                    </tr>
+                  </thead>
+                  {/* end::Table head */}
+                  {/* begin::Table body */}
+                  <tbody>
+                    {treatments.map((treat) => (
+                      <tr key={treat.id}>
+                        <td>{treat.product_variant_sku}</td>
+                        <td></td>
+                        {/* <td>{treat.duration} menit</td> */}
+                        <td>
+                          <IntlProvider locale='id'>
+                            Rp. <FormattedNumber value={(treat.price || 0) * (treat.qty || 1)} />
+                          </IntlProvider>
+                        </td>
+                        <td>
+                          <i
+                            className='bi bi-x-lg fs-3 text-danger cursor-pointer'
+                            onClick={() => {
+                              setTreatments((prev) => prev.filter((x) => x.id !== treat.id))
+                            }}
+                          ></i>
+                        </td>
+                      </tr>
+                    ))}
+                    <tr>
+                      <td colSpan={2} className='text-end'>
+                        Total
+                      </td>
+                      <td>
+                        <IntlProvider locale='id'>
+                          Rp.{' '}
+                          <FormattedNumber
+                            value={
+                              treatments.reduce(
+                                (partialSum, a) => partialSum + (a.price || 0) * (a.qty || 1),
+                                0
+                              ) || 0
+                            }
+                          />
+                        </IntlProvider>
+                      </td>
+                    </tr>
+                  </tbody>
+                  {/* end::Table body */}
+                </table>
+              )}
             </div>
-            <BookingSuccessModal
-              onReserve={() => {
-                handleReset()
-                setTreatments([])
-                closeSuccessModal()
-              }}
-            />
-          </form>
-        )}
-      </Formik>
+          </div>
+          <div className='col-12'>
+            <button
+              className='btn btn-sm btn-primary w-100'
+              //   disabled={!isValid || treatments.length === 0}
+              disabled={!isValid || !treatments.length}
+            >
+              Book
+            </button>
+          </div>
+        </div>
+        <BookingSuccessModal
+          onReserve={() => {
+            handleReset(null)
+            setTreatments([])
+            closeSuccessModal()
+          }}
+        />
+      </form>
+
       <SelectTreatmentModal
         outlet_id={outlet_id}
         prevData={treatments}

@@ -18,6 +18,7 @@ type Props = {
   isValid?: boolean
   errorMessage?: string
   defaultValue?: any
+  className?: string | undefined
 }
 
 const DropdownSelect: FC<Props> = ({
@@ -35,6 +36,7 @@ const DropdownSelect: FC<Props> = ({
   isValid,
   errorMessage,
   defaultValue,
+  className,
 }) => {
   if (isCreatable) {
     return (
@@ -86,6 +88,7 @@ const DropdownSelect: FC<Props> = ({
             />
           ),
         }}
+        className={className}
         isMulti={isMulti}
         defaultValue={defaultValue}
         options={options}

@@ -28,16 +28,17 @@ const AppRoutes: FC = () => {
         <Route element={<App />}>
           <Route path='error/*' element={<ErrorsPage />} />
           <Route path='logout' element={<Logout />} />
-          <Route path='order/:id' element={<OrderWrapper />} />
           {currentUser && token ? (
             <>
               <Route path='/*' element={<PrivateRoutes />} />
               <Route index element={<Navigate to='/dashboard' />} />
+              <Route path='order/:id' element={<OrderWrapper />} />
             </>
           ) : (
             <>
               <Route path='auth/*' element={<AuthPage />} />
               <Route path='*' element={<Navigate to='/auth' />} />
+              <Route path='order/:id' element={<OrderWrapper />} />
             </>
           )}
         </Route>

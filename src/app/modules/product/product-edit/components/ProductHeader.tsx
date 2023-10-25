@@ -22,9 +22,75 @@ const ProductHeader: React.FC = () => {
         {id && (
           <div className='d-flex flex-wrap flex-sm-nowrap mb-3'>
             <div className='me-7 mb-4'>
-              <div className='symbol symbol-100px symbol-lg-160px symbol-fixed position-relative'>
-                <img src='https://placehold.co/500x500' alt='Metronic' />
-                {/* <div className='position-absolute translate-middle bottom-0 start-100 mb-6 bg-success rounded-circle border border-4 border-white h-20px w-20px'></div> */}
+              <div className='card-body text-center pt-0'>
+                <style
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
+                  }}
+                />
+                <div
+                  className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
+                  data-kt-image-input='true'
+                >
+                  <div
+                    className='image-input-wrapper w-150px h-150px position-relative'
+                    style={{
+                      backgroundImage: `url(${data?.image_thumbnail_url})`,
+                    }}
+                  >
+                    {/* {uploadLoading && (
+                      <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
+                        <div className='spinner-border'>
+                          <span className='sr-only'>Loading...</span>
+                        </div>
+                      </div>
+                    )} */}
+                    {/* {selectedFile && (
+                      <img src={selectedFile?.preview} alt='Preview' className='w-150px h-150px' />
+                    )} */}
+                  </div>
+                  <label
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='change'
+                    data-bs-toggle='tooltip'
+                    title='Change avatar'
+                  >
+                    <i className='ki-duotone ki-pencil fs-7'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                    <input
+                      type='file'
+                      name='avatar'
+                      accept='.png, .jpg, .jpeg'
+                      // onChange={handleFileChange}
+                    />
+                    <input type='hidden' name='avatar_remove' />
+                  </label>
+                  <span
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='cancel'
+                    data-bs-toggle='tooltip'
+                    title='Cancel avatar'
+                  >
+                    <i className='ki-duotone ki-cross fs-2'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                  </span>
+                  <span
+                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                    data-kt-image-input-action='remove'
+                    data-bs-toggle='tooltip'
+                    title='Remove avatar'
+                  >
+                    <i className='ki-duotone ki-cross fs-2'>
+                      <span className='path1' />
+                      <span className='path2' />
+                    </i>
+                  </span>
+                </div>
               </div>
             </div>
 

@@ -13,11 +13,15 @@ import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {createProduct, updateProduct} from '../../core/_requests'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useProductForm} from '../core/ProductFormProvider'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {divide} from 'lodash'
 
 const productScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
   tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
   description: Yup.string().nullable().default(''),
+  image_thumbnail_url: Yup.string().nullable().default(''),
+  images_url: Yup.array().of(Yup.string()).nullable().default([]),
   code_product: Yup.string().required('Kode produk tidak boleh kosong'),
   category: Yup.object()
     .shape({
@@ -33,6 +37,8 @@ type ProductInitialValue = {
   description: string
   tags: any[]
   category: any
+  image_thumb_nail_url: string
+  images_url: string[]
 }
 
 const productInitialValue: ProductInitialValue = {
@@ -41,11 +47,15 @@ const productInitialValue: ProductInitialValue = {
   description: '',
   tags: [],
   category: null,
+  image_thumb_nail_url: '',
+  images_url: [],
 }
 
 const ProductGeneral = () => {
-  const [files, setFiles] = useState([])
+  const [selectedFile, setSelectedFile] = useState<any>()
+  const [files, setFiles] = useState<any>([])
   const [tags, setTags] = useState<OptionType[]>([])
+  const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
   const {id} = useParams()
   const {data, refetch} = useDetailResponse()
@@ -81,8 +91,8 @@ const ProductGeneral = () => {
         category_id: values?.category?.value,
         code_product: values?.code_product,
         name: values?.name,
-        image_thumbnail_url: '',
-        images_url: [],
+        image_thumbnail_url: values?.image_thumbnail_url,
+        images_url: values?.images_url,
         tags: values?.tags?.map((x) => x.value),
         description: values?.description,
         product_variant: [],
@@ -99,7 +109,6 @@ const ProductGeneral = () => {
               product_id: [id],
             })),
           }
-          console.log(body)
         }
 
         if (toRemove && toRemove?.length) {
@@ -165,6 +174,8 @@ const ProductGeneral = () => {
         category: {label: data?.category?.name, value: data?.category?.id},
         description: data?.description || '',
         tags: data?.tags?.map((x) => ({label: x, value: x})) || [],
+        image_thumbnail_url: data?.image_thumbnail_url,
+        images_url: data?.images_url,
       })
     }
   }, [id, data])
@@ -178,25 +189,46 @@ const ProductGeneral = () => {
     processFile(acceptedFiles)
   }, [])
 
+  const handleFileChange = async (event) => {
+    const file = event.target.files[0]
+    if (file) {
+      try {
+        setUploadLoading(true)
+        const res = await mediaUpload(file)
+
+        if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+          setSelectedFile({...selectedFile, preview: res?.data?.url})
+          setFieldValue('image_thumbnail_url', res?.data?.url)
+        }
+      } catch (error) {
+        console.error(error)
+      } finally {
+        setUploadLoading(false)
+      }
+    } else {
+      setSelectedFile(null)
+    }
+  }
+
   const {getInputProps} = useDropzone({onDrop})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
-
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
+      acceptedFiles.map(async (file) => {
+        try {
+          const res = await mediaUpload(file)
+          if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+            return res?.data?.url
           }
-          reader.readAsDataURL(file)
-        })
+
+          return ''
+        } catch (error) {
+          return ''
+        }
       })
     )
     setFiles(arrFiles)
+    setFieldValue('images_url', arrFiles)
   }
 
   const isGeneratedVariantsValid = useCallback(() => {
@@ -223,6 +255,8 @@ const ProductGeneral = () => {
     return isValid
   }, [generatedVariants])
 
+  console.log({values})
+
   return (
     <>
       <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
@@ -245,7 +279,23 @@ const ProductGeneral = () => {
                   className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
                   data-kt-image-input='true'
                 >
-                  <div className='image-input-wrapper w-150px h-150px' />
+                  <div
+                    className='image-input-wrapper w-150px h-150px position-relative'
+                    style={{
+                      backgroundImage: `url(${values?.image_thumbnail_url})`,
+                    }}
+                  >
+                    {uploadLoading && (
+                      <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
+                        <div className='spinner-border'>
+                          <span className='sr-only'>Loading...</span>
+                        </div>
+                      </div>
+                    )}
+                    {/* {selectedFile && (
+                      <img src={selectedFile?.preview} alt='Preview' className='w-150px h-150px' />
+                    )} */}
+                  </div>
                   <label
                     className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                     data-kt-image-input-action='change'
@@ -256,7 +306,12 @@ const ProductGeneral = () => {
                       <span className='path1' />
                       <span className='path2' />
                     </i>
-                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+                    <input
+                      type='file'
+                      name='avatar'
+                      accept='.png, .jpg, .jpeg'
+                      onChange={handleFileChange}
+                    />
                     <input type='hidden' name='avatar_remove' />
                   </label>
                   <span
@@ -383,7 +438,7 @@ const ProductGeneral = () => {
                   style={{display: 'block'}}
                 />
                 <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                  {files?.length === 0 && (
+                  {values?.images_url?.length === 0 && (
                     <div className='dz-message needsclick'>
                       <i className='ki-duotone ki-file-up text-primary fs-3x'>
                         <span className='path1' />
@@ -399,9 +454,9 @@ const ProductGeneral = () => {
                       </div>
                     </div>
                   )}
-                  {files?.length > 0 && (
+                  {values?.images_url?.length > 0 && (
                     <div className='row'>
-                      {files?.map((file, index) => (
+                      {values?.images_url?.map((file, index) => (
                         <div className='col-2' key={`file-${index}`}>
                           <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
                             <div className='ratio ratio-1x1 w-100'>
@@ -412,9 +467,13 @@ const ProductGeneral = () => {
                               data-kt-image-input-action='change'
                               data-bs-toggle='tooltip'
                               title='Change avatar'
+                              type='button'
                               onClick={() => {
-                                const copyFiles = [...files]
-                                setFiles(copyFiles.filter((_, i) => i !== index))
+                                const copyFiles = [...values.images_url]
+                                setFieldValue(
+                                  'images_url',
+                                  copyFiles.filter((_, i) => i !== index)
+                                )
                               }}
                             >
                               <KTIcon iconName='abstract-11' />

@@ -1,0 +1,54 @@
+import {QUERIES, WithChildren} from '@/_metronic/helpers'
+import {createContext, FC, useContext, useState} from 'react'
+import {useQuery} from 'react-query'
+import {getBookingOrders} from '../../order-list/core/_requests'
+import {initialFilter} from '../../order-list/core/_models'
+import {useBookOrder} from './BookOrderProvider'
+import {forecaseTargetSalesColumns} from '../../forecast-target-sales/forecast-target-sales-list/table/columns/_columns'
+
+type UnAssignedOrderContextProps = {
+  data: any
+  isLoading: boolean
+  refetch: () => void
+}
+
+const UnAssignedOrderContext = createContext<UnAssignedOrderContextProps>({
+  data: null,
+  isLoading: false,
+  refetch: () => {},
+})
+
+const UnAssignedOrderProvider: FC<WithChildren> = ({children}) => {
+  const {outlet} = useBookOrder()
+  const [request, setRequest] = useState({
+    ...initialFilter,
+    filter: {
+      ...initialFilter.filter,
+      set_status_booking: true,
+      status_booking: 'unassign',
+      set_outlet_guid: Boolean(outlet),
+      outlet_guid: outlet?.guid,
+    },
+  })
+
+  const {data, refetch, isLoading} = useQuery(
+    `${QUERIES.ORDER_LIST}-${JSON.stringify(request)}`,
+    () => {
+      return getBookingOrders(request)
+    },
+    {
+      cacheTime: 0,
+      keepPreviousData: false,
+      refetchOnWindowFocus: false,
+    }
+  )
+  return (
+    <UnAssignedOrderContext.Provider value={{data, refetch, isLoading}}>
+      {children}
+    </UnAssignedOrderContext.Provider>
+  )
+}
+
+const useUnassignedOrder = () => useContext(UnAssignedOrderContext)
+
+export {UnAssignedOrderProvider, useUnassignedOrder}

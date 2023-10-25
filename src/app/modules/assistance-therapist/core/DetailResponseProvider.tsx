@@ -2,13 +2,11 @@ import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
 import { createContext, FC, useContext } from 'react'
 import { useQuery } from 'react-query'
 import { useParams } from 'react-router-dom'
-import { OutletContractDetail } from './_models'
-import { getOutletContractById } from './_requests'
 
 type DetailResponseContextProps = {
-  data?: OutletContractDetail
-  isFetching: boolean
-  refetch: () => void
+  // data?: OutletContractDetail
+  // isFetching: boolean
+  // refetch: () => void
 }
 
 const DetailResponseContext = createContext<DetailResponseContextProps>({
@@ -17,36 +15,37 @@ const DetailResponseContext = createContext<DetailResponseContextProps>({
   refetch: () => {},
 })
 
-const DetailResponseProvider: FC<WithChildren> = ({children}) => {
-  const {id} = useParams()
-  const enabledQuery: boolean = isNotEmpty(id)
+// const DetailResponseProvider: FC<WithChildren> = ({children}) => {
+//   const {id} = useParams()
+//   const enabledQuery: boolean = isNotEmpty(id)
 
-  const {
-    isFetching,
-    refetch,
-    data: response,
-  } = useQuery(
-    `${QUERIES.OUTLET_CONTRACT_LIST}-outlet-${id}`,
-    () => {
-      return getOutletContractById(id)
-    },
-    {
-      cacheTime: 0,
-      enabled: enabledQuery,
-      onError: (err) => {
-        console.error(err)
-      },
-    }
-  )
+//   const {
+//     isFetching,
+//     refetch,
+//     data: response,
+//   } = useQuery(
+//     `${QUERIES.OUTLET_CONTRACT_LIST}-outlet-${id}`,
+//     () => {
+//       // return getOutletContractById(id)
+//       return 
+//     },
+//     {
+//       cacheTime: 0,
+//       enabled: enabledQuery,
+//       onError: (err) => {
+//         console.error(err)
+//       },
+//     }
+//   )
 
-  return (
-    <DetailResponseContext.Provider value={{data: response?.response?.data, isFetching, refetch}}>
-      {children}
-    </DetailResponseContext.Provider>
-  )
-}
+//   return (
+//     <DetailResponseContext.Provider value={{data: response?.response?.data, isFetching, refetch}}>
+//       {children}
+//     </DetailResponseContext.Provider>
+//   )
+// }
 
-const useDetailResponse = () => useContext(DetailResponseContext)
+// const useDetailResponse = () => useContext(DetailResponseContext)
 
-export { DetailResponseProvider, useDetailResponse }
+// export { DetailResponseProvider, useDetailResponse }
 

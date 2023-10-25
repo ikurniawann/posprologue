@@ -1,22 +1,19 @@
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {axios} from '@/_metronic/helpers/network/Axios'
-import {AxiosResponse} from 'axios'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { axios } from '@/_metronic/helpers/network/Axios'
+import { AxiosResponse } from 'axios'
 import {
   CreateConfigurationRequest,
   CreateOutletRequest,
-  CreatePartnershipContractRequest,
   FilterOutlet,
   FilterOutletOrganization,
   FilterPartnerOrganization,
   OrganizationRequest,
   OrganizationResponse,
   Outlet,
-  OutletRequest,
   OutletResponse,
   PartnerOrganizationResponse,
-  UpdateConfigurationRequest,
-  UpdatePartnershipContractRequest,
+  UpdateConfigurationRequest
 } from './_models'
 
 const OUTLET_API_URL = '/outlet-services'
@@ -122,35 +119,16 @@ const getPartnerOrganizations = (
     .then((d: AxiosResponse<PartnerOrganizationResponse>) => d.data)
 }
 
-const createPartnershipContract = (body: any): Promise<BaseResponse<any>> => {
-  return axios
-    .post(`${OUTLET_API_URL}${PARTNERSHIP_CONTRACT}`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-const updatePartnershipContract = (
-  id: string | undefined,
-  body: any
-): Promise<BaseResponse<any>> => {
-  return axios
-    .put(`${OUTLET_API_URL}${PARTNERSHIP_CONTRACT}/${id}`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
 export {
-  createOutlet,
+  createJoinOutletAndOrganization, createOutlet,
   createOutletConfiguration,
   createOutletOrganization,
-  createPartnershipContract,
   deleteOutlet,
   getOutletById,
   getOutletOrganizations,
   getOutlets,
-  getPartnerOrganizations,
-  updateOutlet,
+  getPartnerOrganizations, updateJoinOutletAndOrganization, updateOutlet,
   updateOutletConfiguration,
-  updateOutletOrganization,
-  updatePartnershipContract,
-  createJoinOutletAndOrganization,
-  updateJoinOutletAndOrganization,
+  updateOutletOrganization
 }
+

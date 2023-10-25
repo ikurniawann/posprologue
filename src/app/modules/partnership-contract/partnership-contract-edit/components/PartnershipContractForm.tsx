@@ -2,9 +2,7 @@ import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-selec
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
 import {
-  createPartnershipContract,
   getPartnerOrganizations,
-  updatePartnershipContract,
 } from '@/app/modules/outlet/core/_requests'
 import { useFormik } from 'formik'
 import moment from 'moment'
@@ -15,6 +13,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { KTCard, KTIcon, isNotEmpty } from '../../../../../_metronic/helpers'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { createPartnershipContract, updatePartnershipContract } from '../../core/_requests'
 import { useOutletContractForm } from '../core/OutletContractFormProvider'
 import { DropdownOutlet } from './DropdownOutlet'
 

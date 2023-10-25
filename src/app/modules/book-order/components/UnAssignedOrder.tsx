@@ -1,0 +1,97 @@
+import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
+import moment from 'moment'
+import {FC} from 'react'
+import {BookingOrder} from '../../order-list/core/_models'
+import {Outlet} from '../../outlet/core/_models'
+import {useUnassignedOrder} from '../core/UnAssignedOrderProvider'
+
+type Props = {
+  onSelectOrder: (order: BookingOrder) => void
+  outlet?: Outlet | undefined
+}
+
+const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
+  const {data, isLoading} = useUnassignedOrder()
+
+  return (
+    <div className='card h-100 p-4'>
+      <div className='d-flex flex-row gap-3'>
+        <h4>Unassigned Order</h4>
+        <span className='badge badge-circle badge-danger'>{data?.response?.total_data}</span>
+      </div>
+      <div className='d-flex flex-row align-items-center border mt-3 rounded'>
+        <div className='d-flex align-items-center position-relative w-100'>
+          <KTIcon iconName='magnifier' className='fs-3 position-absolute ms-3' />
+          <input
+            type='text'
+            id='kt_filter_search'
+            className='form-control form-control-white form-control-sm form-control-flush w-100 ps-10'
+            placeholder='Search'
+          />
+        </div>
+        <div>
+          <button
+            className='btn btn-icon'
+            data-kt-menu-trigger='click'
+            data-kt-menu-placement='bottom-end'
+          >
+            <KTIcon iconName='filter' className='fs-3 text-muted' />
+          </button>
+          <div className='menu menu-sub menu-sub-dropdown w-250px w-md-300px' data-kt-menu='true'>
+            <div className='px-7 py-5'>
+              <div className='fs-5 text-dark fw-bolder'>Filter Options</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className='h-100 position-relative overflow-y-auto mt-3'>
+        <div className='mh-100 w-100 position-absolute overflow-auto'>
+          {data?.response?.data?.map((x: BookingOrder) => {
+            const rawStartTime = moment(x.booking_date)
+            const startTime = rawStartTime.format('HH:mm')
+            // const totalDuration = x.treatment.reduce(
+            //   (partialSum, a) => partialSum + (a.duration || 0),
+            //   0
+            // )
+            const endTime = rawStartTime.add(60, 'minutes').format('HH:mm')
+            return (
+              <div
+                key={x.guid}
+                className='d-flex flex-row justify-content-between align-items-center border-bottom py-3 pe-3'
+              >
+                <div className='d-flex flex-column'>
+                  <span className='text-gray-400 fw-semibold mb-1'>
+                    {moment(x.booking_date).format('DD MMMM yyyy')}
+                  </span>
+                  <h4 className='text-gray-800 fw-bold text-hover-primary mb-1'>
+                    {startTime} - {endTime}
+                  </h4>
+                  <span>{x.type_facility === 'cabin' ? 'Cabin' : 'In Room'}</span>
+                </div>
+                <button
+                  className='btn btn-secondary btn-sm'
+                  style={{height: 'max-content'}}
+                  onClick={() => {
+                    // setSelectedOrder(x)
+                    onSelectOrder(x)
+                  }}
+                >
+                  Assign
+                </button>
+              </div>
+            )
+          })}
+          {isLoading && (
+            <div className='d-flex justify-content-center'>
+              <div className='spinner-border' role='status'>
+                <span className='visually-hidden'>Loading...</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default UnAssignedOrder

@@ -16,14 +16,14 @@ const AssistanceTherapistListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({
-          filter: {
-            ...initialFilterOutletContract.filter,
-            outlet_guid: searchTerm,
-            set_outlet_guid: Boolean(searchTerm),
-          },
-          ...updateState,
-        })
+        // updateState({
+        //   filter: {
+        //     ...initialFilterOutletContract.filter,
+        //     outlet_guid: searchTerm,
+        //     set_outlet_guid: Boolean(searchTerm),
+        //   },
+        //   ...updateState,
+        // })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

@@ -3,8 +3,17 @@ import {Order} from '../../../book-order/core/_models'
 import moment from 'moment'
 import {OrderActionsCell} from './OrderActionsCell'
 import {BookingOrder} from '../../core/_models'
+import {OrderCustomHeader} from './OrderCustomHeader'
 
 const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
+  {
+    Header: (props) => <OrderCustomHeader tableProps={props} title='No' />,
+    id: 'no',
+    Cell: (props) => {
+      console.log({props})
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+    },
+  },
   {
     Header: (props) => (
       <th {...props.column.getHeaderProps} className='px-5'>
@@ -36,19 +45,6 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
     id: 'room_type',
     Cell: ({...props}) => <div className='px-5'>{props.row.original.type_facility}</div>,
   },
-  // {
-  //   Header: (props) => (
-  //     <th {...props.column.getHeaderProps} className='px-5'>
-  //       <div>Treatment</div>
-  //     </th>
-  //   ),
-  //   id: 'treatment',
-  //   Cell: ({...props}) => (
-  //     <td>
-  //       <div className='px-5'>{props.row.original.treatment?.map((tr) => tr.name).join(', ')}</div>
-  //     </td>
-  //   ),
-  // },
   {
     Header: (props) => (
       <th {...props.column.getHeaderProps} className='px-5'>
@@ -64,7 +60,7 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
           statusBadge = <span className='badge badge-danger'>Unassign Order</span>
           break
         case 'assigned':
-          statusBadge = <span className='badge badge-secondary'>Unassign Order</span>
+          statusBadge = <span className='badge badge-secondary'>Assigned</span>
           break
         default:
           statusBadge = <span className='badge badge-warning'>Order Perlu Konfirmasi</span>

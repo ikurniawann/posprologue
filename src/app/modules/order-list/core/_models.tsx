@@ -43,10 +43,10 @@ export type Outlet = {
 }
 
 export type Teraphist = {
-  guid?: null
-  name?: null
-  end_time?: null
-  start_time?: null
+  guid?: string
+  name?: string
+  end_time?: string
+  start_time?: string
 }
 
 export type Transaction = {
@@ -111,7 +111,7 @@ export const initialFilter: BaseRequest<FilterBookingOrder> = {
     set_status_booking: false,
     status_booking: '',
   },
-  limit: 100,
+  limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'DESC',
