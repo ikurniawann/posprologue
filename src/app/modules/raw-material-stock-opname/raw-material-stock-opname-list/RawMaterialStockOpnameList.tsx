@@ -5,10 +5,9 @@ import {QueryRequestProvider} from '../core/QueryRequestProvider'
 import {QueryResponseProvider} from '../core/QueryResponseProvider'
 import {ProductTable} from './table/ProductListTable'
 import {PriceProvider} from '../core/PriceProvider'
-import {ProductPriceForm} from './components/price/ProductPriceForm'
 import {DetailResponseProvider} from '../core/DetailResponseProvider'
 
-const ProductStockList = () => {
+const RawMaterialStockOpnameList = () => {
   return (
     <>
       <KTCard>
@@ -19,13 +18,13 @@ const ProductStockList = () => {
   )
 }
 
-const ProductStockListWrapper = () => (
+const RawMaterialStockOpnameListWrapper = () => (
   <QueryRequestProvider>
     <QueryResponseProvider>
       <ListViewProvider>
         <PriceProvider>
           <DetailResponseProvider>
-            <ProductStockList />
+            <RawMaterialStockOpnameList />
           </DetailResponseProvider>
         </PriceProvider>
       </ListViewProvider>
@@ -33,4 +32,4 @@ const ProductStockListWrapper = () => (
   </QueryRequestProvider>
 )
 
-export {ProductStockListWrapper}
+export {RawMaterialStockOpnameListWrapper}

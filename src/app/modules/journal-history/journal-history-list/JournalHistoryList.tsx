@@ -11,6 +11,7 @@ import {IOutlet, IOutletDummyState} from './core/_models'
 import {CustomHeaderColumn} from './table/columns/CustomHeaderColumn'
 import {CustomRow} from './table/columns/CustomRow'
 import {outletColumns} from './table/columns/_columns'
+import { JournalHistoryListToolbar } from './components/header/JournalHistoryListToolbar'
 
 const JournalHistoryListPage: FC = () => {
   const columns = useMemo(() => outletColumns, [])
@@ -29,6 +30,7 @@ const JournalHistoryListPage: FC = () => {
             <div className='card-toolbar'>
               {/* begin::Group actions */}
               {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
+              {<JournalHistoryListToolbar/>}
               {<JournalHistoryListFilter />}
               {/* end::Group actions */}
               {/* begin::Add user */}

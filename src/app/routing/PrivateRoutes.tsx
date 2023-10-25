@@ -73,6 +73,10 @@ const PrivateRoutes = () => {
 
   const JournalHistoryPage = lazy(() => import('../modules/journal-history/JournalHistoryPage'))
 
+  const RawMaterialStockPage = lazy(() => import('../modules/raw-material-stock/RawMaterialStockPage'))
+
+  const RawMaterialStockOpnamePage = lazy(() => import('../modules/raw-material-stock-opname/RawMaterialStockOpnamePage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -88,7 +92,6 @@ const PrivateRoutes = () => {
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
         <Route path='report/sales/trend-analysis' element={<TrendAnalysisWrapper />} />
-        {/* <Route path='finance-of-accounting/journal-entry' element={<TrendAnalysisWrapper />} /> */}
         <Route
           path='master-data/product/*'
           element={
@@ -120,6 +123,15 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
+        <Route
+          path='raw-material/*'
+          element={
+            <SuspensedView>
+              <RawMaterialStockPage />
+              <RawMaterialStockOpnamePage />
+            </SuspensedView>
+          }
+        />
         {/* <Route
           path='sales-marketing/cms/*'
           element={
@@ -134,6 +146,7 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <ChartOfAccountPage />
               <JournalEntryPage />
+              <JournalHistoryPage />
             </SuspensedView>
           }
         />
@@ -153,14 +166,6 @@ const PrivateRoutes = () => {
               <CustomerPage />
               <ForcaseTargetSalesPage />
               <CmsPage />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path='report/*'
-          element={
-            <SuspensedView>
-              <JournalHistoryPage />
             </SuspensedView>
           }
         />
