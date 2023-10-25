@@ -19,7 +19,7 @@ const MappingOutletPicSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: { ...initialFilter.filter, year: parseInt(searchTerm), set_year: Boolean(searchTerm) },
+          filter: { ...initialFilter.filter, employee_name: searchTerm, set_employee_name: Boolean(searchTerm) },
           ...updateState,
         })
       }

@@ -2,8 +2,8 @@
 import {FC, useContext, useState, useEffect, useMemo, createContext} from 'react'
 import {useQuery} from 'react-query'
 import {useQueryRequest} from './QueryRequestProvider'
-import { ForecastTargetSales, FilterForecastTargetSales, initialFilter } from './_models'
-import { getForecastTargetSales } from './_requests'
+import { MappingOutletPic, FilterMappingOutletPic, initialFilter } from './_models'
+import { getMappingOutletPic } from './_requests'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { WithChildren, QUERIES, PaginationState, initialQueryState, WITPaginationState } from '@/_metronic/helpers'
@@ -19,25 +19,25 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * It used for context response wrapper, so the response can
  * called everywhere, as long as it wrapped inside the context
  */
-type ForecastTargetSalesQueryResponseContextProps = {
-  response?: BaseResponse<Array<ForecastTargetSales>> | undefined
+type MappingOutletPicQueryResponseContextProps = {
+  response?: BaseResponse<Array<MappingOutletPic>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterForecastTargetSales>
+  request: BaseRequest<FilterMappingOutletPic>
 }
 
-function createResponseContext<T>(initialState: ForecastTargetSalesQueryResponseContextProps) {
+function createResponseContext<T>(initialState: MappingOutletPicQueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<ForecastTargetSales>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<MappingOutletPic>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterForecastTargetSales>>(state)
+  const [request, setRequest] = useState<BaseRequest<FilterMappingOutletPic>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.FORECAST_TARGET_SALES}-${JSON.stringify(request)}`,
     () => {
-      return getForecastTargetSales(request)
+      return getMappingOutletPic(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

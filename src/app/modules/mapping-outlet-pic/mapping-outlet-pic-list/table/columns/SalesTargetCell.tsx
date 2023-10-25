@@ -1,9 +1,9 @@
 import { FC } from 'react'
 import { IntlProvider, FormattedNumber } from 'react-intl'
-import { ForecastTargetSales } from '../../../core/_models'
+import { MappingOutletPic } from '../../../core/_models'
 
 type Props = {
-  forecastTargetSales: ForecastTargetSales,
+  forecastTargetSales: MappingOutletPic,
 }
 
 const SalesTargetCell: FC<Props> = ({ forecastTargetSales }) => {
@@ -13,13 +13,13 @@ const SalesTargetCell: FC<Props> = ({ forecastTargetSales }) => {
       className='label'
       data-kt-pos-element='item-total'
     >
-      <IntlProvider locale='id'>
+      {/* <IntlProvider locale='id'>
         <FormattedNumber
           value={
             forecastTargetSales.sales_target || 0
           }
         />
-      </IntlProvider>
+      </IntlProvider> */}
     </span>
   </>
 }

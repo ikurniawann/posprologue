@@ -15,7 +15,7 @@ import { createMasterData, getMasterDataDropdown } from '@/app/core/master-data/
 import ReactQuill from 'react-quill'
 
 const cmsScheme = Yup.object().shape({
-  tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
+  // tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
   content: Yup.string().nullable().default(''),
   title: Yup.string().required('Title produk tidak boleh kosong'),
   status_post: Yup.string().required('Status post produk tidak boleh kosong'),
@@ -36,7 +36,8 @@ type CmsInitialValue = {
   status_post: string
   tags: any[]
   thumbnail_image: any[]
-  file_upload: any[]
+  file_upload: any[],
+  url_vidio?: string,
 }
 
 const cmsInitialValue: CmsInitialValue = {
@@ -48,7 +49,8 @@ const cmsInitialValue: CmsInitialValue = {
   thumbnail_image: [],
   tags: [], // GUID(s) of masterdata_value, category : CMS Tags
   file_upload: [
-  ]
+  ],
+  url_vidio: '',
 }
 
 const optionsStatus = [
@@ -189,6 +191,14 @@ const CmsForm = () => {
 
       }
 
+      if (values.url_vidio) {
+        values.file_upload = [{
+          url: values.url_vidio,
+          file_name: 'Video Title',
+          file_extension: 'mp4'
+        }]
+      }
+
       if (values.category) {
         values.category = values.category.map((item) => (
           item.value
@@ -229,7 +239,8 @@ const CmsForm = () => {
         status_post: data?.status_post || 'published',
         thumbnail_image: data?.thumbnail_image || [],
         tags: data?.tags_data?.map((x) => ({ label: x.category, value: x.guid })) || [], // GUID(s) of masterdata_value, category : CMS Tags
-        file_upload: data?.file_upload || []
+        file_upload: data?.file_upload || [],
+        url_vidio: data?.file_upload?.length! > 0 ? data?.file_upload![0]?.url : ''
       })
     }
   }, [response])
@@ -263,6 +274,7 @@ const CmsForm = () => {
     onDrop: onDropFile, accept: {
       'application/pdf': ['.pdf'],
       'application/xlsx': ['.xlsx'],
+      'application/mp4': ['.mp4'],
     },
   })
 
@@ -445,7 +457,19 @@ const CmsForm = () => {
                     </div>
                   </div>
                   <div className='col-6'>
-                    <label className='form-label'>File Upload</label>
+                    <div className='row d-flex align-items-center'>
+                      <div className='col-12 mb-2'>
+                        <InputGroup
+                          label='URL Video'
+                          isValid={!Boolean(errors?.url_vidio)}
+                          errorMessage={errors?.url_vidio}
+                          value={values.url_vidio}
+                          onChange={handleChange('url_vidio')}
+                          onBlur={handleBlur('url_vidio')}
+                          readOnly={isReadOnly}
+                          required={false}
+                        />
+                        {/* <label className='form-label'>File Upload</label>
                     <div className='card-body pt-0'>
                       <div className='fv-row mb-2 position-relative'>
                         <input
@@ -519,43 +543,46 @@ const CmsForm = () => {
                         </div>
                       </div>
                       <div className='text-muted fs-7'>Set the file upload.</div>
+                    </div> */}
+                      </div>
+                      <div className='col-12'>
+                        <label className='form-label'>Tags</label>
+                        <DropdownSelect
+                          options={tags}
+                          isCreatable
+                          isMulti
+                          onCreateOption={(inputValue) => {
+                            const body = {
+                              parent_id: '',
+                              category: "CMS Tags",
+                              value: inputValue
+                            };
+                            createMasterData(body).then(async () => {
+                              const newData = await loadTags();
+                              const guid = newData?.find((item) =>
+                                item.label === inputValue)?.value;
+
+                              setFieldValue('tags', [
+                                ...values.tags,
+                                { label: inputValue, value: guid },
+                              ])
+
+                            });
+
+                          }}
+                          onChange={(newValue) => setFieldValue('tags', newValue)}
+                          onBlur={handleBlur('tags')}
+                          value={values.tags}
+                          isDisabled={isReadOnly}
+                          placeholder='Select Tags'
+                        />
+                        {touched.tags && errors?.tags && (
+                          <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
+                        )}
+                      </div>
                     </div>
                   </div>
-                  <div className='col-6 mb-10'>
-                    <label className='form-label'>Tags</label>
-                    <DropdownSelect
-                      options={tags}
-                      isCreatable
-                      isMulti
-                      onCreateOption={(inputValue) => {
-                        const body = {
-                          parent_id: '',
-                          category: "CMS Tags",
-                          value: inputValue
-                        };
-                        createMasterData(body).then(async () => {
-                          const newData = await loadTags();
-                          const guid = newData?.find((item) =>
-                            item.label === inputValue)?.value;
 
-                          setFieldValue('tags', [
-                            ...values.tags,
-                            { label: inputValue, value: guid },
-                          ])
-
-                        });
-
-                      }}
-                      onChange={(newValue) => setFieldValue('tags', newValue)}
-                      onBlur={handleBlur('tags')}
-                      value={values.tags}
-                      isDisabled={isReadOnly}
-                      placeholder='Select Tags'
-                    />
-                    {touched.tags && errors?.tags && (
-                      <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
-                    )}
-                  </div>
                 </div>
               </div>
             </div>

@@ -1,20 +1,19 @@
 import { FC } from 'react'
-import { Link } from 'react-router-dom'
 import { KTCard, KTIcon } from '../../../../_metronic/helpers'
 import { PageTitle } from '../../../../_metronic/layout/core'
-import { ModalProvider } from '../../order/core/_ModalProvider'
 import { MappingOutletPicListFilter } from './components/header/MappingOutletPicListFilter'
 import { MappingOutletPicSearchComponent } from './components/header/MappingOutletPicSearchComponent'
 import { MappingOutletPicTable } from './table/MappingOutletPicTable'
 import { ListViewProvider, useListView } from '../core/ListViewProvider'
 import { QueryRequestProvider } from '../core/QueryRequestProvider'
 import { QueryResponseProvider } from '../core/QueryResponseProvider'
-import { MappingOutletPicEditModalForm } from '../mapping-outlet-pic-modal/MappingOutletPicEditModalForm'
 import { MappingOutletPicEditModal } from '../mapping-outlet-pic-modal/MappingOutletPicModal'
+import { DetailResponseProvider } from '../core/DetailResponseProvider'
+import { MappingOutletPic } from '../core/_models'
 
 const MappingOutletPicListPage: FC = () => {
 
-  const { itemIdForUpdate, setItemIdForUpdate } = useListView()
+  const { itemId, setItemId } = useListView()
 
   return (
     <>
@@ -28,7 +27,7 @@ const MappingOutletPicListPage: FC = () => {
             {<MappingOutletPicListFilter />}
             {/* end::Group actions */}
             {/* begin::Add user */}
-            <button type='button' className='btn btn-primary ms-5' onClick={() => setItemIdForUpdate(null)}>
+            <button type='button' className='btn btn-primary ms-5' onClick={() => setItemId!(null!)}>
               <KTIcon iconName='plus' className='fs-2' />
               Add Mapping Outlet PIC
             </button>
@@ -38,7 +37,12 @@ const MappingOutletPicListPage: FC = () => {
         </div>
         <MappingOutletPicTable />
       </KTCard>
-      {itemIdForUpdate !== undefined && <MappingOutletPicEditModal />}
+      
+        {itemId !== undefined && 
+          <DetailResponseProvider>
+            <MappingOutletPicEditModal />
+          </DetailResponseProvider>}
+      
     </>
   )
 }

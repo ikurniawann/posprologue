@@ -13,6 +13,7 @@ const QUERIES = {
   FORECAST_TARGET_SALES: 'forecast-target-sales-list',
   CMS_LIST: 'cms-list',
   ORDER_LIST: 'order-list',
+  MAPPING_OUTLET_PIC_LIST: 'mapping-outlet-list',
 }
 
 export {QUERIES}

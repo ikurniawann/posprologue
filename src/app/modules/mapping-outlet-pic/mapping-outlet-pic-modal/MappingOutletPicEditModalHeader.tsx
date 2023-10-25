@@ -2,19 +2,19 @@ import { KTIcon } from '@/_metronic/helpers'
 import {useListView} from '../core/ListViewProvider'
 
 const MappingOutletPicEditModalHeader = () => {
-  const {setItemIdForUpdate} = useListView()
+  const {itemId, setItemId} = useListView()
 
   return (
     <div className='modal-header'>
       {/* begin::Modal title */}
-      <h2 className='fw-bolder'>Add Mapping Outlet PIC</h2>
+      <h2 className='fw-bolder'>{itemId == null? 'Add' : 'Edit'} Mapping Outlet PIC</h2>
       {/* end::Modal title */}
 
       {/* begin::Close */}
       <div
         className='btn btn-icon btn-sm btn-active-icon-primary'
         data-kt-users-modal-action='close'
-        onClick={() => setItemIdForUpdate(undefined)}
+        onClick={() => setItemId!(undefined!)}
         style={{cursor: 'pointer'}}
       >
         <KTIcon iconName='cross' className='fs-1' />

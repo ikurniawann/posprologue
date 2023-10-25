@@ -1,7 +1,12 @@
 import {KTCardBody} from '@/_metronic/helpers'
 import React, {useMemo} from 'react'
-import {ColumnInstance, Row, useTable} from 'react-table'
-import {useQueryResponseData, useQueryResponseLoading} from '../core/QueryResponseProvider'
+import {ColumnInstance, Row, useTable, usePagination} from 'react-table'
+import {OrderListPagination} from '../components/OrderListPagination'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../core/QueryResponseProvider'
 import {BookingOrder} from '../core/_models'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumns'
 import {CustomRow} from './columns/CustomRow'
@@ -9,13 +14,23 @@ import {orderListColumns} from './columns/_columns'
 
 const OrderTable = () => {
   const orders = useQueryResponseData()
+  const {page, totalCount} = useQueryResponsePagination()
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => orders, [orders])
   const columns = useMemo(() => orderListColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      initialState: {pageIndex: page - 1}, // Pass our hoisted table state
+      manualPagination: true, // Tell the usePagination
+      // hook that we'll handle our own data fetching
+      // This means we'll also have to provide our own
+      // pageCount.
+      pageCount: totalCount,
+    },
+    usePagination
+  )
   return (
     <KTCardBody className='py-4'>
       <div className='table-responsive'>
@@ -49,6 +64,7 @@ const OrderTable = () => {
           </tbody>
         </table>
       </div>
+      <OrderListPagination />
       {/* <EmployeeListPagination /> */}
       {/* {isLoading && <EmployeeListLoading />} */}
     </KTCardBody>

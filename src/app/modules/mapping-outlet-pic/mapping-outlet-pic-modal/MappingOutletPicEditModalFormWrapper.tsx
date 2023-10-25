@@ -1,37 +1,38 @@
 import {useQuery} from 'react-query'
-import {MappingOutletPicEditModalForm} from './MappingOutletPicEditModalForm'
 import {useListView} from '../core/ListViewProvider'
 import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { getUserById } from '../../user-management/users-list/core/_requests'
+import { getMappingOutletPicById } from '../core/_requests'
+import { MappingOutletPicForm } from '../mapping-outlet-pic-edit/components/MappingOutletPicForm'
+// import {getUserById} from '../core/_requests'
 
 const MappingOutletPicEditModalFormWrapper = () => {
-  const {itemIdForUpdate, setItemIdForUpdate} = useListView()
-  const enabledQuery: boolean = isNotEmpty(itemIdForUpdate)
+  const {itemId, setItemId} = useListView()
+  const enabledQuery: boolean = isNotEmpty(itemId)
   const {
     isLoading,
-    data: user,
+    data: response,
     error,
   } = useQuery(
-    `${QUERIES.USERS_LIST}-user-${itemIdForUpdate}`,
+    `${QUERIES.MAPPING_OUTLET_PIC_LIST}-mapping-outlet-list-${itemId}`,
     () => {
-      return getUserById(itemIdForUpdate)
+      return getMappingOutletPicById(itemId)
     },
     {
       cacheTime: 0,
       enabled: enabledQuery,
       onError: (err) => {
-        setItemIdForUpdate(undefined)
+        setItemId!(undefined!)
         console.error(err)
       },
     }
   )
 
-  if (!itemIdForUpdate) {
-    return <MappingOutletPicEditModalForm isUserLoading={isLoading} user={{id: undefined}} />
+  if (!itemId) {
+    return <MappingOutletPicForm data={undefined!} />
   }
 
-  if (!isLoading && !error && user) {
-    return <MappingOutletPicEditModalForm isUserLoading={isLoading} user={user} />
+  if (!isLoading && !error && response) {
+    return <MappingOutletPicForm isLoading={isLoading} data={response?.response?.data!} />
   }
 
   return null
