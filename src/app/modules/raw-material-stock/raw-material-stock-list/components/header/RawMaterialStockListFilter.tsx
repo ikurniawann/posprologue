@@ -142,7 +142,7 @@ const RawMaterialStockListFilter = () => {
                 placeholder='Select Job Title'
               />
             </div>
-            <div className='col-4 mb-10'>
+            <div className='mb-10'>
                 <label className='required form-label'>Stock Status</label>
                 <DropdownSelect
                   options={optionsStockStatus}
