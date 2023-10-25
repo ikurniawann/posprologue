@@ -8,6 +8,7 @@ import {AssistanceTherapistListFilter} from './components/header/AssistanceThera
 import {AssistanceTherapistListSearchComponent} from './components/header/AssistanceTherapistListSearchComponent'
 import {AssistanceTherapistTable} from './table/AssistanceTherapistListTable'
 import {AssistanceTherapistFormProvider} from '../core/AssistanceTherapistFormProvider'
+import {DetailResponseProvider} from '../core/DetailResponseProvider'
 
 const AssistanceTherapistListPage: FC = () => {
   const [showAssistanceTherapistModal, setShowAssistanceTherapistModal] = useState<boolean>(false)
@@ -59,7 +60,9 @@ const AssistanceTherapistListWrapper: FC = () => {
       <QueryResponseProvider>
         <ListViewProvider>
           <AssistanceTherapistFormProvider>
-            <AssistanceTherapistListPage />
+            <DetailResponseProvider>
+              <AssistanceTherapistListPage />
+            </DetailResponseProvider>
           </AssistanceTherapistFormProvider>
         </ListViewProvider>
       </QueryResponseProvider>

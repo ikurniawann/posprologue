@@ -1,12 +1,14 @@
-import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
-import { createContext, FC, useContext } from 'react'
-import { useQuery } from 'react-query'
-import { useParams } from 'react-router-dom'
+import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
+import {createContext, FC, useContext} from 'react'
+import {useQuery} from 'react-query'
+import {useAuth} from '../../auth'
+import {initialFilterMappingOutletPic, OutletData} from './_models'
+import {getMappingOutletPic} from './_requests'
 
 type DetailResponseContextProps = {
-  // data?: OutletContractDetail
-  // isFetching: boolean
-  // refetch: () => void
+  data?: OutletData[]
+  isFetching: boolean
+  refetch: () => void
 }
 
 const DetailResponseContext = createContext<DetailResponseContextProps>({
@@ -15,37 +17,44 @@ const DetailResponseContext = createContext<DetailResponseContextProps>({
   refetch: () => {},
 })
 
-// const DetailResponseProvider: FC<WithChildren> = ({children}) => {
-//   const {id} = useParams()
-//   const enabledQuery: boolean = isNotEmpty(id)
+const DetailResponseProvider: FC<WithChildren> = ({children}) => {
+  const {currentUser, token} = useAuth()
+  const enabledQuery: boolean = isNotEmpty(currentUser?.detail_data?.guid)
 
-//   const {
-//     isFetching,
-//     refetch,
-//     data: response,
-//   } = useQuery(
-//     `${QUERIES.OUTLET_CONTRACT_LIST}-outlet-${id}`,
-//     () => {
-//       // return getOutletContractById(id)
-//       return 
-//     },
-//     {
-//       cacheTime: 0,
-//       enabled: enabledQuery,
-//       onError: (err) => {
-//         console.error(err)
-//       },
-//     }
-//   )
+  const {
+    isFetching,
+    refetch,
+    data: response,
+  } = useQuery(
+    `${QUERIES.MAPPING_OUTLET_PIC_LIST}-guid-${currentUser?.detail_data?.guid}`,
+    () => {
+      const body = initialFilterMappingOutletPic
+      body!.filter!.set_employee_guid = Boolean(currentUser?.detail_data?.guid)
+      body!.filter!.employee_guid = currentUser?.detail_data?.guid
+      return getMappingOutletPic(body)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+      onError: (err) => {
+        console.error(err)
+      },
+    }
+  )
 
-//   return (
-//     <DetailResponseContext.Provider value={{data: response?.response?.data, isFetching, refetch}}>
-//       {children}
-//     </DetailResponseContext.Provider>
-//   )
-// }
+  return (
+    <DetailResponseContext.Provider
+      value={{
+        data: response?.response?.data ? response?.response?.data[0].outlet_data : [],
+        isFetching,
+        refetch,
+      }}
+    >
+      {children}
+    </DetailResponseContext.Provider>
+  )
+}
 
-// const useDetailResponse = () => useContext(DetailResponseContext)
+const useDetailResponse = () => useContext(DetailResponseContext)
 
-// export { DetailResponseProvider, useDetailResponse }
-
+export {DetailResponseProvider, useDetailResponse}

@@ -64,7 +64,7 @@ export type FilterMappingOutletPic = {
   set_employee_name?: boolean
   employee_name?: string
   set_employee_guid?: boolean
-  employee_guid?: string[]
+  employee_guid?: string
   set_role?: boolean
   role?: string[]
 }
@@ -74,11 +74,11 @@ export const initialFilterMappingOutletPic: BaseRequest<FilterMappingOutletPic> 
     set_employee_name: false,
     employee_name: '',
     set_employee_guid: false,
-    employee_guid: [],
+    employee_guid: '',
     set_role: false,
     role: [],
   },
-  limit: 10,
+  limit: 1,
   page: 1,
   order: 'created_at',
   sort: 'ASC',
@@ -89,8 +89,43 @@ export type MappingOutletPic = {
   count_outlet?: number
   employee_guid?: string
   employee_data?: EmployeeData
+  outlet_data?: OutletData[]
 }
 
+export type OutletData = {
+  guid?: string
+  name?: string
+  email?: string
+  region?: Region
+  brand_id?: string
+  group_id?: string
+  image_url?: string
+  brand_name?: string
+  created_at?: Date
+  created_by?: string
+  updated_at?: Date
+  updated_by?: string
+  group_name?: string
+  url_tiktok?: string
+  description?: string
+  outlet_code?: string
+  url_website?: string
+  phone_number?: string
+  sub_brand_id?: string
+  url_instagram?: string
+  sub_brand_name?: string
+  outlet_organization?: string
+  outlet_configuration?: string
+}
+
+export type Region = {
+  area?: string
+  address?: string
+  city_id?: string
+  city_name?: string
+  region_id?: string
+  region_name?: string
+}
 export type EmployeeData = {
   job?: Job
   guid?: string
