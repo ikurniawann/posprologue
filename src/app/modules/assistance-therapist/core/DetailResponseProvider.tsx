@@ -1,9 +1,9 @@
-import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
-import {createContext, FC, useContext} from 'react'
-import {useQuery} from 'react-query'
-import {useAuth} from '../../auth'
-import {initialFilterMappingOutletPic, OutletData} from './_models'
-import {getMappingOutletPic} from './_requests'
+import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
+import { createContext, FC, useContext } from 'react'
+import { useQuery } from 'react-query'
+import { useAuth } from '../../auth'
+import { initialFilterMappingOutletPic, OutletData } from './_models'
+import { getMappingOutletPic } from './_requests'
 
 type DetailResponseContextProps = {
   data?: OutletData[]
@@ -57,4 +57,5 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
 
 const useDetailResponse = () => useContext(DetailResponseContext)
 
-export {DetailResponseProvider, useDetailResponse}
+export { DetailResponseProvider, useDetailResponse }
+

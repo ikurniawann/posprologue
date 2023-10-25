@@ -1,5 +1,5 @@
-import {WithChildren} from '@/_metronic/helpers'
-import {createContext, FC, useContext, useState} from 'react'
+import { WithChildren } from '@/_metronic/helpers'
+import { createContext, FC, useContext, useState } from 'react'
 
 type AssistanceTherapistFormContextProps = {
   assistanceTherapistFormValid: boolean
@@ -19,7 +19,9 @@ const assistanceTherapistFormContextInitial: AssistanceTherapistFormContextProps
   updateAssistanceTherapistListValue: () => {},
 }
 
-const AssistanceTherapistFormContext = createContext<AssistanceTherapistFormContextProps>(assistanceTherapistFormContextInitial)
+const AssistanceTherapistFormContext = createContext<AssistanceTherapistFormContextProps>(
+  assistanceTherapistFormContextInitial
+)
 
 const AssistanceTherapistFormProvider: FC<WithChildren> = ({children}) => {
   const [assistanceTherapistFormValid, setAssistanceTherapistFormValid] = useState<boolean>(false)
@@ -56,4 +58,5 @@ const AssistanceTherapistFormProvider: FC<WithChildren> = ({children}) => {
 
 const useAssistanceTherapistForm = () => useContext(AssistanceTherapistFormContext)
 
-export {AssistanceTherapistFormProvider, useAssistanceTherapistForm}
+export { AssistanceTherapistFormProvider, useAssistanceTherapistForm }
+

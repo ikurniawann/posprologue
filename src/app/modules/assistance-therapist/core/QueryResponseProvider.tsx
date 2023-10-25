@@ -1,13 +1,13 @@
-import {
-  QUERIES,
-  WithChildren,
-  WITPaginationState
-} from '@/_metronic/helpers'
+import { QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
 import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
 import { useQuery } from 'react-query'
 import { BaseResponse } from '../../../../_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '../../../../_metronic/helpers/crud-helper/base-request'
-import { AssistanceTherapist, FilterAssistanceTherapist, initialFilterAssistanceTherapist } from './_models'
+import {
+  AssistanceTherapist,
+  FilterAssistanceTherapist,
+  initialFilterAssistanceTherapist,
+} from './_models'
 import { getAssistanceTherapist } from './_requests'
 import { useQueryRequest } from './QueryRequestProvider'
 
