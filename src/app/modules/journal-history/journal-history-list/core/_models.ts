@@ -12,9 +12,9 @@ export interface IOutlet {
   export const IOutletDummyState: IOutlet[] = [
     {
       id: 1,
-      brand: '123456',
+      brand: 'TXJ-1-25102023-1',
       sub_brand: 'Outlet 1',
-      area: 'Category 1',
+      area: 'Journal Entry',
       created_at: '2023-10-25',
       created_by: 'Jhon Doe',
       reference: 'Reference 1',
@@ -22,9 +22,9 @@ export interface IOutlet {
     },
     {
       id: 2,
-      brand: '123456',
+      brand: 'TXJ-1-25102023-2',
       sub_brand: 'Outlet 2',
-      area: 'Category 2',
+      area: 'Purchase Order (Raw Material)',
       created_at: '2023-10-25',
       created_by: 'Jhon Doe',
       reference: 'Reference 2',
@@ -32,13 +32,23 @@ export interface IOutlet {
     },
     {
       id: 3,
-      brand: '123456',
+      brand: 'TXJ-1-25102023-3',
       sub_brand: 'Outlet 3',
-      area: 'Category 3',
+      area: 'Purchase Order (Raw Material) Payment',
       created_at: '2023-10-25',
       created_by: 'Jhon Doe',
       reference: 'Reference 3',
       remarks: 'Remarks 3',
+    },
+    {
+      id: 4,
+      brand: 'TXJ-1-25102023-4',
+      sub_brand: 'Outlet 4',
+      area: 'Expenses',
+      created_at: '2023-10-25',
+      created_by: 'Jhon Doe',
+      reference: 'Reference 4',
+      remarks: 'Remarks 4',
     },
   ]
   

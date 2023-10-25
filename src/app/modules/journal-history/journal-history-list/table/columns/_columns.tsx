@@ -20,12 +20,27 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Category' className='min-w-125px' />,
-    accessor: 'area',
+    id: 'area',
+    Cell: (props) => {
+
+      const color =
+        props.data[props.row.index].area === 'Journal Entry' ? 'primary' :
+          props.data[props.row.index].area === 'Purchase Order (Raw Material)' ? 'info' :
+            props.data[props.row.index].area === 'Purchase Order (Raw Material) Payment' ? 'info' : 'warning'
+
+            console.log(color);
+      return <label>
+        <div 
+          className={`badge text-${color} bg-light-${color}`}>
+          {props.data[props.row.index].area}
+        </div>
+      </label>
+    }
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='' className='min-w-125px' />,
     id: 'outlet_name',
-    Cell: (props) => <JournalHistoryDetailCell/>
+    Cell: (props) => <JournalHistoryDetailCell />
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Created By' className='min-w-125px' />,
