@@ -60,18 +60,18 @@ const JournalEntryFormAddtionalData: FC = () => {
     return (
         <>
             <div className='card card-flush py-4'>
-                {/* <div className='card-header'>
+                <div className='card-header'>
                     <div className='card-title'>
-                        <h2>Additional</h2>
+                        <h2>Data Entry</h2>
                     </div>
-                </div> */}
+                </div>
                 <div className='card-body pt-0'>
                     {formData.items.map((item, index) => (
                         <div key={index} className='row'>
                             <div className='col-10'>
                                 <div className='row'>
-                                    <div className='col-4 mb-10'>
-                                    <label className='form-label'>Account</label>
+                                    <div className={`col-4 ${index === 0? 'mb-2' : 'mb-2'}`}>
+                                    {index === 0 && <label className='form-label'>Account</label>}
                                     <DropdownSelect
                                         options={optionsAccount}
                                         placeholder='Select Account'
@@ -80,28 +80,28 @@ const JournalEntryFormAddtionalData: FC = () => {
                                         // onChange={(e: any) => handleInputChange(index, e.value, 'platform')}
                                     />
                                     </div>
-                                    <div className='col-2 mb-10'>
+                                    <div className={`col-2 ${index === 0? 'mb-2' : 'mb-2'}`}>
                                         <InputGroup
                                             type='number'
-                                            label='Debit'
+                                            label={index === 0 ? 'Debit' : null!}
                                             value={item.amount}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'amount')}
                                         />
                                     </div>
-                                    <div className='col-2 mb-10'>
+                                    <div className={`col-2 ${index === 0? 'mb-2' : 'mb-2'}`}>
                                         <InputGroup
                                             type='number'
-                                            label='Credit'
+                                            label={index === 0 ? 'Credit' : null!}
                                             value={item.tax}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'tax')}
                                         />
                                     </div>
-                                    <div className='col-4 mb-10'>
+                                    <div className={`col-4 ${index === 0? 'mb-2' : 'mb-2'}`}>
                                         <InputGroup
                                             type='text'
-                                            label='Remaks'
+                                            label={index === 0 ? 'Remarks' : null!}
                                             // value={item.vat}
                                             required={false}
                                             // onChange={(value) => handleInputChange(index, value, 'vat')}
@@ -109,7 +109,7 @@ const JournalEntryFormAddtionalData: FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            {index > 0 && <div className='col-2 d-flex justify-content-center align-items-center'>
+                            {index > 0 && <div className='col-2 d-flex justify-content-left align-items-center mb-2'>
                                 <button
                                     type='button'
                                     data-repeater-delete=''
