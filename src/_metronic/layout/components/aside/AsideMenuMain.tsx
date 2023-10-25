@@ -21,6 +21,11 @@ export function AsideMenuMain() {
           icon='book-open'
           title='Contract Employee'
         />
+        <AsideMenuItem
+          to='/human-resources/attendance/list'
+          icon='delivery-door'
+          title='Attendance'
+        />
       </AsideMenuItemWithSub>
       <AsideMenuItem
         to='/apps/partner-organization/partner/list'
