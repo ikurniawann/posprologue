@@ -242,7 +242,7 @@ const JournalEntryForm: FC = () => {
                 title: 'Congratulations, the transaction was successfully made!',
                 icon: 'success',
                 buttonsStyling: false,
-                confirmButtonText: 'Ok, mengerti!',
+                confirmButtonText: 'Ok',
                 customClass: {
                   confirmButton: 'btn fw-bold btn-success',
                 },
