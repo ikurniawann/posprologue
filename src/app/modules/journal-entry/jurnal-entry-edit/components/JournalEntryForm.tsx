@@ -10,6 +10,8 @@ import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-selec
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { useDropzone } from 'react-dropzone'
 import { KTIcon } from '@/_metronic/helpers'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useSwal } from '@/app/core/SwalProvider'
 
 const optionsStatusInvoice = [
   { value: 'Draft', label: 'Draft' },
@@ -54,6 +56,7 @@ const JournalEntryForm: FC = () => {
   const { isView } = useParams() // Access the user ID from the URL
   const date = new Date()
   const [files, setFiles] = useState([])
+  const {swal} = useSwal()
 
   useEffect(() => {
     console.log(isView)
@@ -136,22 +139,22 @@ const JournalEntryForm: FC = () => {
         </div>
         <JournalEntryFormAddtionalData />
         <div className='card card-flush py-4'>
-          {/* <div className='card-header'>
+          <div className='card-header'>
             <div className='card-title'>
-              <h2>Summary Invoice</h2>
+              <h2>Additional Information</h2>
             </div>
-          </div> */}
+          </div>
           <div className='card-body pt-0'>
             <div className='row'>
               <div className='col-6'>
-              <div className='col-9 mb-10'>
-                <InputTextAreaGroup
-                  label='Description'
-                  required={false}
-                // value={item.item}
-                // onChange={(value) => handleInputChange(index, value, 'item')}
-                />
-              </div>
+                <div className='col-9 mb-10'>
+                  <InputTextAreaGroup
+                    label='Description'
+                    required={false}
+                  // value={item.item}
+                  // onChange={(value) => handleInputChange(index, value, 'item')}
+                  />
+                </div>
               </div>
               <div className='col-2 d-flex flex-column'>
                 <label className='form-label'>Total Debit</label>
@@ -160,6 +163,18 @@ const JournalEntryForm: FC = () => {
               <div className='col-2 d-flex flex-column'>
                 <label className='form-label'>Total Credit</label>
                 50.000.000
+              </div>
+              <div className='col-12 mb-10'>
+                <div className='col-6'>
+                  <div className='col-9'>
+                    <InputGroup
+                      label='Document Reference'
+                      // value={item.vat}
+                      required={false}
+                    // onChange={(value) => handleInputChange(index, value, 'vat')}
+                    />
+                  </div>
+                </div>
               </div>
               <div className='col-12'>
                 <label className='form-label'>Media</label>
@@ -222,15 +237,17 @@ const JournalEntryForm: FC = () => {
         </div>
         {isView !== 'true' && (
           <div className='d-flex justify-content-end'>
-            <Link to='/master-data/product/category/list'>
-              {
-                // eslint-disable-next-line jsx-a11y/anchor-is-valid
-                <a href='#' className='btn btn-light me-5'>
-                  Cancel
-                </a>
-              }
-            </Link>
-            <button className='btn btn-primary'>Save Changes</button>
+            <button className='btn btn-primary' type='button' onClick={() => {
+              swal!.fire({
+                title: 'Congratulations, the transaction was successfully made!',
+                icon: 'success',
+                buttonsStyling: false,
+                confirmButtonText: 'Ok, mengerti!',
+                customClass: {
+                  confirmButton: 'btn fw-bold btn-success',
+                },
+              })
+            }}>Save</button>
           </div>
         )}
       </div>
