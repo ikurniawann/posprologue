@@ -117,7 +117,7 @@ const BookOrderPage: FC = () => {
   //   }
   // }, [selectedOutlet])
 
-  const {data, refetch} = useQuery(
+  const {data,  refetch} = useQuery(
     `${QUERIES.ORDER_LIST}-${JSON.stringify(request)}`,
     () => {
       return getBookingOrders({
