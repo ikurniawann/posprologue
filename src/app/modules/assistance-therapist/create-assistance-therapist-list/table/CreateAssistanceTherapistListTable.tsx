@@ -34,11 +34,6 @@ const CreateAssistanceTherapistTable = () => {
               {headers.map((column: ColumnInstance<any>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
-              {/* <th className='min-w-50px'>No</th>
-              <th className='min-w-125px'>Employee</th>
-              <th className='min-w-125px'>From</th>
-              <th className='min-w-125px'>To</th>
-              <th className='text-end min-w-100px'>Actions</th> */}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>

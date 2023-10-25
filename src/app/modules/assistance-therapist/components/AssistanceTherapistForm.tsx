@@ -1,12 +1,12 @@
 import { KTIcon } from '@/_metronic/helpers/components/KTIcon'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { useFormik } from 'formik'
 import { FC, useEffect, useState } from 'react'
 import * as Yup from 'yup'
-import { useAuth } from '../../auth'
 import { useAssistanceTherapistForm } from '../core/AssistanceTherapistFormProvider'
+import { useDetailResponse } from '../core/DetailResponseProvider'
 import { CreateAssistanceTherapistTable } from '../create-assistance-therapist-list/table/CreateAssistanceTherapistListTable'
 import { DropdownEmployee } from './DropdownEmployee'
-import { DropdownOutlet } from './DropdownOutlet'
 
 type Props = {
   closeModal: () => void
@@ -62,7 +62,8 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
     assistanceTherapistListValue,
   } = useAssistanceTherapistForm()
 
-  const {currentUser, token} = useAuth()
+  const {data, refetch} = useDetailResponse()
+  const [optionOutlet, setOptionOutlet] = useState<any>()
 
   const {
     handleChange,
@@ -90,6 +91,25 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
     },
   })
 
+  const onChangeSelected = (name: string) => (value) => {
+    if (name === 'outlet_from') {
+      setFieldValue('outlet_from', value || null)
+      updateAssistanceTherapistFormValue(value)
+    } else if (name === 'outlet_to') {
+      setFieldValue('outlet_to', value || null)
+    }
+  }
+
+  useEffect(() => {
+    if (data) {
+      const options = data.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }))
+      setOptionOutlet(options)
+    }
+  }, [data])
+
   useEffect(() => {
     if (id && modal_page.toLowerCase() === 'detail') {
       setIsReadOnly(true)
@@ -98,26 +118,26 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
 
   useEffect(() => {
     updateAssistanceTherapistListValue(assistanceTherapistListValue)
-    console.log(currentUser)
-  }, [assistanceTherapistListValue, isValid])
+  }, [assistanceTherapistListValue, isValid, values])
 
   return (
     <>
       <form className='form' onSubmit={handleSubmit}>
         <div className='row'>
-          <div className='col-6'>
-            <DropdownOutlet
-              label='From'
+          <div className='col-6 mb-10'>
+            <label className='required form-label'>From</label>
+            <DropdownSelect
+              options={optionOutlet}
+              value={values.outlet_from}
+              onChange={onChangeSelected('outlet_from')}
               placeholder='Select Outlet'
-              currentValue={values.outlet_from || null}
-              onValueChange={(newValue) => {
-                setFieldValue('outlet_from', newValue)
-              }}
               onBlur={handleBlur('outlet_from')}
-              errorMessage={touched?.outlet_from ? errors?.outlet_from?.toString() : ''}
-              isValid={!Boolean(errors.outlet_from)}
+              isValid={!Boolean(errors?.outlet_from)}
               isDisabled={isReadOnly}
             />
+            {Boolean(errors?.outlet_from) && touched.outlet_from && errors?.outlet_from && (
+              <span className='text-danger mt-2'>{errors?.outlet_from?.toString()}</span>
+            )}
           </div>
           <div className='col-6'>
             {values.outlet_from && (
@@ -137,23 +157,24 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
             )}
           </div>
         </div>
-        <div className='col-12'>
-          {values.employee && (
-            <DropdownOutlet
+        {values.employee && (
+          <div className='col-12 mb-10'>
+            <label className='required form-label'>To</label>
+            <DropdownSelect
               key={JSON.stringify(values.employee)}
-              label='To'
+              options={optionOutlet}
+              value={values.outlet_to}
+              onChange={onChangeSelected('outlet_to')}
               placeholder='Select Outlet'
-              currentValue={values.outlet_to || null}
-              onValueChange={(newValue) => {
-                setFieldValue('outlet_to', newValue)
-              }}
               onBlur={handleBlur('outlet_to')}
-              errorMessage={touched?.outlet_to ? errors?.outlet_to?.toString() : ''}
-              isValid={!Boolean(errors.outlet_to)}
+              isValid={!Boolean(errors?.outlet_to)}
               isDisabled={isReadOnly}
             />
-          )}
-        </div>
+            {Boolean(errors?.outlet_to) && touched.outlet_to && errors?.outlet_to && (
+              <span className='text-danger mt-2'>{errors?.outlet_to?.toString()}</span>
+            )}
+          </div>
+        )}
         <div className='col-12 mb-10'>
           <button type='submit' className='btn btn-primary w-100' disabled={!isValid}>
             <KTIcon iconName='plus' className='fs-2' />
