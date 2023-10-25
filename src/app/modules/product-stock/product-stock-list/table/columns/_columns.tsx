@@ -12,17 +12,24 @@ import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 
 const productsColumns: ReadonlyArray<Column<Product>> = [
   {
-    Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Photo' className='min-w-125px' />
-    ),
-    id: 'image_thumbnail_url',
-    Cell: ({...props}) => <ProductInfoCell product={props.data[props.row.index]} />,
+    Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
+    id: 'no',
+    Cell: (props) => {
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+    },
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Name' className='min-w-125px' />
+      <ProductCustomHeader tableProps={props} title='Name' className='min-w-125px pb-3' />
     ),
     accessor: 'name',
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
+    ),
+    id: 'category',
+    Cell: ({...props}) => <ProductCategoryCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
@@ -68,9 +75,9 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
+      <ProductCustomHeader tableProps={props} title='Sell Price' className='min-w-125px pb-3' />
     ),
-    id: 'Stock',
+    id: 'Sell Price',
     Cell: ({...props}) => (
       <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
         <div className='d-flex flex-column align-items-center h-100'>
@@ -78,10 +85,10 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
             className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
             style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
           >
-            <input className='form-control py-1' />
+            <span>Rp 100.000</span>
           </div>
           <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <input className='form-control py-1' />
+            <span>Rp. 105.000</span>
           </div>
         </div>
       </div>
@@ -89,9 +96,9 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='HPP' className='min-w-125px pb-3 ps-3' />
+      <ProductCustomHeader tableProps={props} title='Quantity' className='min-w-125px pb-3' />
     ),
-    id: 'Reason',
+    id: 'Quantity',
     Cell: ({...props}) => (
       <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
         <div className='d-flex flex-column align-items-center h-100'>
@@ -99,10 +106,10 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
             className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
             style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
           >
-            <input className='form-control py-1 ms-3' />
+            <span>127</span>
           </div>
           <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <input className='form-control py-1 ms-3' />
+            <span>345</span>
           </div>
         </div>
       </div>

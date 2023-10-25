@@ -39,6 +39,7 @@ const ProductPriceListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
+      <ProductPriceListFilter />
       <Select
         styles={{
           control: (provided) => ({
@@ -52,7 +53,7 @@ const ProductPriceListToolbar = () => {
           Control: (props) => (
             <components.Control
               {...props}
-              className={clsx(props.className, 'form-select form-select-solid py-1 px-1 border-0')}
+              className={clsx(props.className, 'form-select form-select-solid py-2 px-1 border-0')}
             />
           ),
           Placeholder: (props) => (

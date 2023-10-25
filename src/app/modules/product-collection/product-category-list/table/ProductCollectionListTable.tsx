@@ -1,6 +1,10 @@
 import {useEffect, useMemo} from 'react'
-import {useTable, ColumnInstance, Row} from 'react-table'
-import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
+import {useTable, ColumnInstance, Row, usePagination} from 'react-table'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../core/QueryResponseProvider'
 import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import axios from 'axios'
@@ -13,12 +17,19 @@ import {productCollectionsColumns} from './columns/_columns'
 const ProductCollectionTable = () => {
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
+  const {page, totalCount} = useQueryResponsePagination()
   const data = useMemo(() => products, [products])
   const columns = useMemo(() => productCollectionsColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      initialState: {pageIndex: page - 1},
+      manualPagination: true,
+      pageCount: totalCount,
+    },
+    usePagination
+  )
 
   return (
     <KTCardBody className='py-4'>

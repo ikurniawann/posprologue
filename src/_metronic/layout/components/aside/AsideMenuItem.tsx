@@ -1,4 +1,4 @@
-import {FC} from 'react'
+import {createRef, FC, useEffect, useRef} from 'react'
 import clsx from 'clsx'
 import {Link} from 'react-router-dom'
 import {useLocation} from 'react-router'
@@ -22,9 +22,18 @@ const AsideMenuItem: FC<Props & WithChildren> = ({
 }) => {
   const {pathname} = useLocation()
   const isActive = checkIsActive(pathname, to)
+  const ref = createRef<any>()
+
+  useEffect(() => {
+    if (isActive) {
+      setTimeout(() => {
+        ref.current?.scrollIntoView({behavior: 'smooth', inline: 'center'})
+      }, 1000)
+    }
+  }, [isActive, pathname])
 
   return (
-    <div className='menu-item'>
+    <div className='menu-item' ref={ref}>
       <Link className={clsx('menu-link without-sub', {active: isActive})} to={to}>
         {hasBullet && (
           <span className='menu-bullet'>

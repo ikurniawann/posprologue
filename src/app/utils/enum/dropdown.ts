@@ -47,3 +47,10 @@ export const optionsPeriod = [
   { value: 'quarterly', label: 'Quarterly' },
   { value: 'semesterly', label: 'Semesterly' },
 ]
+
+export const optionEmployee = [
+  { value: 'Arie', label: 'Arie' },
+  { value: 'Yogie', label: 'Yogie' },
+  { value: 'Banu Kurniawan', label: 'Banu Kurniawan' },
+  { value: 'Banu Rusman', label: 'Banu Rusman' },
+]

@@ -11,6 +11,7 @@ import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrga
 import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
 import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
+import AttendanceList from '../modules/human-resources/attendance/AttendanceList'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {MenuTestPage} from '../pages/MenuTestPage'
 
@@ -70,6 +71,8 @@ const PrivateRoutes = () => {
 
   const JournalEntryPage = lazy(() => import('../modules/journal-entry/JournalEntryPage'))
 
+  const JournalHistoryPage = lazy(() => import('../modules/journal-history/JournalHistoryPage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -81,6 +84,7 @@ const PrivateRoutes = () => {
         <Route path='builder' element={<BuilderPageWrapper />} />
         <Route path='menu-test' element={<MenuTestPage />} />
         <Route path='report/sales/revenue-sharing' element={<RevenueSharingWrapper />} />
+        <Route path='human-resources/attendance/list' element={<AttendanceList />} />
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
         <Route path='report/sales/trend-analysis' element={<TrendAnalysisWrapper />} />
@@ -149,6 +153,14 @@ const PrivateRoutes = () => {
               <CustomerPage />
               <ForcaseTargetSalesPage />
               <CmsPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='report/*'
+          element={
+            <SuspensedView>
+              <JournalHistoryPage />
             </SuspensedView>
           }
         />

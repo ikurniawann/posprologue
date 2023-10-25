@@ -1,3 +1,4 @@
+import {ProductPriceListOutlet} from './ProductPriceListOutlet'
 import {ProductPriceListSearchComponent} from './ProductPriceListSearchComponent'
 import {ProductPriceListToolbar} from './ProductPriceListToolbar'
 
