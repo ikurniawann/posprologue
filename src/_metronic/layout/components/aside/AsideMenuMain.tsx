@@ -44,6 +44,7 @@ export function AsideMenuMain() {
         <AsideMenuItem to='/report/sales/rush-hour' icon='dollar' title='Rush Hour' />
         <AsideMenuItem to='/report/sales/trend-analysis' icon='dollar' title='Trend Analysis' />
       </AsideMenuItemWithSub>
+      <AsideMenuItem to='/report/journal-history/list' icon='chart-simple-3' title='Journal History' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
@@ -114,6 +115,23 @@ export function AsideMenuMain() {
         />
       </AsideMenuItemWithSub>
       <AsideMenuItem to='/sales-marketing/cms/list' icon='book' title='CMS' />
+      <div className='menu-item'>
+        <div className='menu-content pt-8 pb-2'>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Raw Material</span>
+        </div>
+      </div>
+      <AsideMenuItemWithSub
+        to='/raw-material/stock-raw-material/list'
+        icon='package'
+        title='Stock Raw Material'
+      >
+        <AsideMenuItem to='/raw-material/stock-raw-material/stock/list' icon='category' title='Stock List' />
+        <AsideMenuItem
+          to='/raw-material/stock-raw-material/stock-opname'
+          icon='category'
+          title='Stock Opname'
+        />
+      </AsideMenuItemWithSub>
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>KPI</span>
