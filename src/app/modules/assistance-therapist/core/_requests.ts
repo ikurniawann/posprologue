@@ -31,6 +31,12 @@ const getMappingOutletPic = (
     .then((d: AxiosResponse<MappingOutletPicResponse>) => d.data)
 }
 
+const deleteAssistanceTherapist = (id: string): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${USER_MANAGEMENT_API_URL}${GET_MAPPING_OUTLET_PIC}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 const createAssistanceTherapist = (body: any): Promise<BaseResponse<any>> => {
   return axios
     .post(`${USER_MANAGEMENT_API_URL}${CREATE_ASSISTAMCE_THERAPIST}`, body)
@@ -48,6 +54,7 @@ const updateAssistanceTherapist = (
 
 export {
   createAssistanceTherapist,
+  deleteAssistanceTherapist,
   getAssistanceTherapist,
   getMappingOutletPic,
   updateAssistanceTherapist
