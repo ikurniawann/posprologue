@@ -146,6 +146,7 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <ChartOfAccountPage />
               <JournalEntryPage />
+              <JournalHistoryPage />
             </SuspensedView>
           }
         />
@@ -165,14 +166,6 @@ const PrivateRoutes = () => {
               <CustomerPage />
               <ForcaseTargetSalesPage />
               <CmsPage />
-            </SuspensedView>
-          }
-        />
-        <Route
-          path='report/*'
-          element={
-            <SuspensedView>
-              <JournalHistoryPage />
             </SuspensedView>
           }
         />

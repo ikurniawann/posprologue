@@ -170,7 +170,7 @@ export function AsideMenuMain() {
         icon='book'
         title='Journal Entry'
       />
-      <AsideMenuItem to='/report/journal-history/list' icon='chart-simple-3' title='Journal History' />
+      <AsideMenuItem to='/finance-of-accounting/journal-history/list' icon='chart-simple-3' title='Journal History' />
       <AsideMenuItemWithSub to='/invoice' icon='dollar' title='Invoice'>
         <AsideMenuItem
           to='/invoice/purchase-order-invoice/list'
