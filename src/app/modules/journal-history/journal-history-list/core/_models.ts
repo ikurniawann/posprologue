@@ -3,56 +3,42 @@ export interface IOutlet {
     brand?: string
     sub_brand?: string
     area?: string
-    region?: string
-    city?: string
-    outlet_name?: string
+    created_by?: string
+    created_at?: string
+    reference?: string
+    remarks?: string
   }
   
   export const IOutletDummyState: IOutlet[] = [
     {
       id: 1,
-      brand: 'Brand 1',
-      sub_brand: 'Sub Brand 1',
-      area: 'Area 1',
-      region: 'Region 1',
-      city: 'Bandung',
-      outlet_name: 'Hotel Bandung 1',
+      brand: '123456',
+      sub_brand: 'Outlet 1',
+      area: 'Category 1',
+      created_at: '2023-10-25',
+      created_by: 'Jhon Doe',
+      reference: 'Reference 1',
+      remarks: 'Remarks 1',
     },
     {
       id: 2,
-      brand: 'Brand 2',
-      sub_brand: 'Sub Brand 2',
-      area: 'Area 2',
-      region: 'Region 2',
-      city: 'Jakarta',
-      outlet_name: 'Hotel Jakarta',
+      brand: '123456',
+      sub_brand: 'Outlet 2',
+      area: 'Category 2',
+      created_at: '2023-10-25',
+      created_by: 'Jhon Doe',
+      reference: 'Reference 2',
+      remarks: 'Remarks 2',
     },
     {
       id: 3,
-      brand: 'Brand 1',
-      sub_brand: 'Sub Brand 1',
-      area: 'Area 1',
-      region: 'Region 1',
-      city: 'Bandung',
-      outlet_name: 'Hotel Bandung 2',
-    },
-    {
-      id: 4,
-      brand: 'Brand 3',
-      sub_brand: 'Sub Brand 3',
-      area: 'Area 3',
-      region: 'Region 3',
-      city: 'Bogor',
-      outlet_name: 'Hotel Bogor 1',
-    },
-    {
-      id: 5,
-      brand: 'Brand 3',
-      sub_brand: 'Sub Brand 3',
-      area: 'Area 3',
-      region: 'Region 3',
-      city: 'Bogor',
-      outlet_name: 'Hotel Bogor 2',
+      brand: '123456',
+      sub_brand: 'Outlet 3',
+      area: 'Category 3',
+      created_at: '2023-10-25',
+      created_by: 'Jhon Doe',
+      reference: 'Reference 3',
+      remarks: 'Remarks 3',
     },
   ]
   

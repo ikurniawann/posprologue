@@ -10,7 +10,7 @@ type Props = {
   title?: string
   tableProps: PropsWithChildren<HeaderProps<IOutlet>>
 }
-const ChartOfAccountCustomHeader: FC<Props> = ({className, title, tableProps}) => {
+const JournalHistoryCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
   const {state, updateState} = useQueryRequest()
 
@@ -58,4 +58,4 @@ const ChartOfAccountCustomHeader: FC<Props> = ({className, title, tableProps}) =
   )
 }
 
-export {ChartOfAccountCustomHeader}
+export {JournalHistoryCustomHeader}
