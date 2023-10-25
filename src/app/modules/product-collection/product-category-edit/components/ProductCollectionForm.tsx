@@ -142,7 +142,15 @@ const ProductCollectionForm = () => {
                 style={{
                   backgroundImage: `url(${values.image_thumbnail_url})`,
                 }}
-              />
+              >
+                {uploadLoading && (
+                  <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
+                    <div className='spinner-border'>
+                      <span className='sr-only'>Loading...</span>
+                    </div>
+                  </div>
+                )}
+              </div>
               {!isReadOnly && (
                 <label
                   className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'

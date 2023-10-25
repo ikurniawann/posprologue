@@ -9,9 +9,11 @@ import {ProductCategoryDescriptionCell} from './ProductCategoryDescriptionCell'
 
 const productCategoriesColumns: ReadonlyArray<Column<Product>> = [
   {
-    Header: (props) => <ProductCategorySelectionHeader tableProps={props} />,
-    id: 'selection',
-    Cell: ({...props}) => <ProductCategorySelectionCell id={props.data[props.row.index].id} />,
+    Header: (props) => <ProductCategoryCustomHeader tableProps={props} title='No' />,
+    id: 'no',
+    Cell: (props) => {
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+    },
   },
   {
     Header: (props) => (
@@ -25,6 +27,12 @@ const productCategoriesColumns: ReadonlyArray<Column<Product>> = [
       <ProductCategoryCustomHeader tableProps={props} title='Name' className='min-w-125px' />
     ),
     accessor: 'name',
+  },
+  {
+    Header: (props) => (
+      <ProductCategoryCustomHeader tableProps={props} title='Code' className='min-w-125px' />
+    ),
+    accessor: 'code_category',
   },
   {
     Header: (props) => (
