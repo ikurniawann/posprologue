@@ -1,13 +1,13 @@
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {getEmployeeDropdown} from '@/app/core/employee/_requests'
-import {FC, FocusEventHandler, useEffect, useState} from 'react'
-import {MultiValue} from 'react-select'
-import {FilterEmployee} from '../../human-resources/employee/core/_models'
-import {useAssistanceTherapistForm} from '../core/AssistanceTherapistFormProvider'
+import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { FC, FocusEventHandler, useEffect, useState } from 'react'
+import { MultiValue } from 'react-select'
+import { FilterEmployee } from '../../human-resources/employee/core/_models'
+import { useAssistanceTherapistForm } from '../core/AssistanceTherapistFormProvider'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -135,4 +135,5 @@ const DropdownEmployee: FC<Props> = ({
   )
 }
 
-export {DropdownEmployee}
+export { DropdownEmployee }
+

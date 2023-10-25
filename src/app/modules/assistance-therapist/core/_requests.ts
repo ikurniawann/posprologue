@@ -6,7 +6,7 @@ import {
   AssistanceTherapistResponse,
   FilterAssistanceTherapist,
   FilterMappingOutletPic,
-  MappingOutletPicResponse
+  MappingOutletPicResponse,
 } from './_models'
 
 const USER_MANAGEMENT_API_URL = '/hr-services'
