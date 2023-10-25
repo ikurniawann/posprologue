@@ -63,6 +63,8 @@ const PrivateRoutes = () => {
 
   const JournalEntryPage = lazy(() => import('../modules/journal-entry/JournalEntryPage'))
 
+  const JournalHistoryPage = lazy(() => import('../modules/journal-history/JournalHistoryPage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -139,6 +141,14 @@ const PrivateRoutes = () => {
               <CustomerPage />
               <ForcaseTargetSalesPage />
               <CmsPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='report/*'
+          element={
+            <SuspensedView>
+              <JournalHistoryPage />
             </SuspensedView>
           }
         />
