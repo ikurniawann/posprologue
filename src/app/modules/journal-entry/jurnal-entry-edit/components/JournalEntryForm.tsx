@@ -11,6 +11,7 @@ import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/Dro
 import { useDropzone } from 'react-dropzone'
 import { KTIcon } from '@/_metronic/helpers'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useSwal } from '@/app/core/SwalProvider'
 
 const optionsStatusInvoice = [
   { value: 'Draft', label: 'Draft' },
@@ -55,6 +56,7 @@ const JournalEntryForm: FC = () => {
   const { isView } = useParams() // Access the user ID from the URL
   const date = new Date()
   const [files, setFiles] = useState([])
+  const {swal} = useSwal()
 
   useEffect(() => {
     console.log(isView)
@@ -235,7 +237,17 @@ const JournalEntryForm: FC = () => {
         </div>
         {isView !== 'true' && (
           <div className='d-flex justify-content-end'>
-            <button className='btn btn-primary'>Save</button>
+            <button className='btn btn-primary' type='button' onClick={() => {
+              swal!.fire({
+                title: 'Congratulations, the transaction was successfully made!',
+                icon: 'success',
+                buttonsStyling: false,
+                confirmButtonText: 'Ok, mengerti!',
+                customClass: {
+                  confirmButton: 'btn fw-bold btn-success',
+                },
+              })
+            }}>Save</button>
           </div>
         )}
       </div>
