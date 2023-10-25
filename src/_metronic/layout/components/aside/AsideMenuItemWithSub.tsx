@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect, useRef} from 'react'
 import clsx from 'clsx'
 import {useLocation} from 'react-router'
 import {checkIsActive, KTIcon, WithChildren} from '../../../helpers'
@@ -21,11 +21,21 @@ const AsideMenuItemWithSub: React.FC<Props & WithChildren> = ({
 }) => {
   const {pathname} = useLocation()
   const isActive = checkIsActive(pathname, to)
+  const ref = useRef<any>()
+
+  useEffect(() => {
+    if (isActive) {
+      setTimeout(() => {
+        ref.current?.scrollIntoView({behavior: 'smooth', block: 'center'})
+      }, 1000)
+    }
+  }, [isActive, pathname])
 
   return (
     <div
       className={clsx('menu-item', {'here show': isActive}, 'menu-accordion')}
       data-kt-menu-trigger='click'
+      ref={ref}
     >
       <span className='menu-link'>
         {hasBullet && (

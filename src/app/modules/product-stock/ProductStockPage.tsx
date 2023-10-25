@@ -9,7 +9,7 @@ const ProductStockPage = () => {
     <Routes>
       <Route element={<Outlet />}>
         <Route
-          path='/product-stock'
+          path='/product-stock/list'
           element={
             <>
               <PageTitle breadcrumbs={productStockBreadcrumbs}>Stock</PageTitle>
@@ -17,7 +17,7 @@ const ProductStockPage = () => {
             </>
           }
         />
-        <Route index element={<Navigate to='/master-data/product/product-price' />} />
+        <Route index element={<Navigate to='/master-data/product/product-stock/list' />} />
       </Route>
     </Routes>
   )

@@ -1,6 +1,10 @@
 import {useEffect, useMemo} from 'react'
-import {useTable, ColumnInstance, Row} from 'react-table'
-import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
+import {useTable, ColumnInstance, Row, usePagination} from 'react-table'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../core/QueryResponseProvider'
 import {Product} from '../../core/_models'
 import {ProductPriceListPagination} from '../components/pagination/ProductPriceListPagination'
 import {productsColumns} from './columns/_columns'
@@ -13,12 +17,19 @@ import {KTCardBody} from '@/_metronic/helpers'
 const ProductTable = () => {
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
+  const {page, totalCount} = useQueryResponsePagination()
   const data = useMemo(() => products, [products])
   const columns = useMemo(() => productsColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      initialState: {pageIndex: page - 1},
+      manualPagination: true,
+      pageCount: totalCount,
+    },
+    usePagination
+  )
 
   return (
     <KTCardBody className='py-4'>
