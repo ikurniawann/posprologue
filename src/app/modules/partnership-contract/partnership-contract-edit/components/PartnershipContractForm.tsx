@@ -23,23 +23,23 @@ const partnershipContractScheme = Yup.object().shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .nullable()
+    .required('Outlet tidak boleh kosong')
     .default([]),
   partner_organization: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .nullable()
+    .required('Partner Organization tidak boleh kosong')
     .default([]),
-  start_date: Yup.string().nullable().default(''),
-  end_date: Yup.string().nullable().default(''),
-  share_profit_outlet: Yup.string().required('Outlet Profit Sharing tidak boleh kosong'),
-  share_profit_partner: Yup.string().required('Partner Profit Sharing tidak boleh kosong'),
-  service_charge_outlet: Yup.string().required('Outlet Service Charge Sharing tidak boleh kosong'),
+  start_date: Yup.string().required('Start Date tidak boleh kosong').default(''),
+  end_date: Yup.string().required('End Date tidak boleh kosong').default(''),
+  share_profit_outlet: Yup.string().required('Outlet Profit Sharing tidak boleh kosong').default(''),
+  share_profit_partner: Yup.string().required('Partner Profit Sharing tidak boleh kosong').default(''),
+  service_charge_outlet: Yup.string().required('Outlet Service Charge Sharing tidak boleh kosong').default(''),
   service_charge_partner: Yup.string().required(
     'Partner Service Charge Sharing tidak boleh kosong'
-  ),
+  ).default(''),
   signed_by: Yup.string().nullable().default(''),
   position: Yup.string().nullable().default(''),
   remarks: Yup.string().nullable().default(''),
@@ -283,6 +283,8 @@ const PartnershipContractFormPage = () => {
   useEffect(() => {
     updatePartnershipContractFormValid(isValid)
     updatePartnershipContractFormValue(values)
+    console.log(isValid)
+    console.log(values)
   }, [values, isValid])
 
   return (

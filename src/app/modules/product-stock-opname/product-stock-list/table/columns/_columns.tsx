@@ -96,9 +96,9 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Quantity' className='min-w-125px pb-3' />
+      <ProductCustomHeader tableProps={props} title='Current Stock' className='min-w-125px pb-3' />
     ),
-    id: 'Quantity',
+    id: 'Current Stock',
     Cell: ({...props}) => (
       <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
         <div className='d-flex flex-column align-items-center h-100'>

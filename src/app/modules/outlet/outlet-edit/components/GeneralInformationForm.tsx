@@ -33,38 +33,43 @@ import {
 import {useOutletForm} from '../core/OutletFormProvider'
 
 const generalInformationScheme = Yup.object().shape({
-  name: Yup.string().required('Nama Outlet tidak boleh kosong'),
+  name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
   image_url: Yup.string().nullable().default(''),
   brand: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('Brand tidak boleh kosong'),
+    .required('Brand tidak boleh kosong')
+    .default([]),
   sub_brand: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('Sub Brand tidak boleh kosong'),
+    .required('Sub Brand tidak boleh kosong')
+    .default([]),
   area: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('Area tidak boleh kosong'),
+    .required('Area tidak boleh kosong')
+    .default([]),
   region: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('Region tidak boleh kosong'),
+    .required('Region tidak boleh kosong')
+    .default([]),
   city: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('City tidak boleh kosong'),
+    .required('City tidak boleh kosong')
+    .default([]),
   address: Yup.string().nullable().default(''),
   phone_number: Yup.string().nullable().default(''),
   email: Yup.string().nullable().default(''),
@@ -830,7 +835,7 @@ const GeneralInformationFormPage = () => {
               </div>
               <div className='col-12 mb-10'>
                 <InputGroup
-                type='number'
+                  type='number'
                   label='Phone Number'
                   placeholder='Phone Number'
                   value={values.phone_number}

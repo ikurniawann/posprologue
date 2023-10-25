@@ -10,9 +10,11 @@ import {ProductCollection} from '../../../core/_models'
 
 const productCollectionsColumns: ReadonlyArray<Column<ProductCollection>> = [
   {
-    Header: (props) => <ProductCollectionSelectionHeader tableProps={props} />,
-    id: 'selection',
-    Cell: ({...props}) => <ProductCollectionSelectionCell id={props.data[props.row.index].id} />,
+    Header: (props) => <ProductCollectionCustomHeader tableProps={props} title='No' />,
+    id: 'no',
+    Cell: (props) => {
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+    },
   },
   {
     Header: (props) => (
@@ -26,6 +28,12 @@ const productCollectionsColumns: ReadonlyArray<Column<ProductCollection>> = [
       <ProductCollectionCustomHeader tableProps={props} title='Name' className='min-w-125px' />
     ),
     accessor: 'name',
+  },
+  {
+    Header: (props) => (
+      <ProductCollectionCustomHeader tableProps={props} title='Code' className='min-w-125px' />
+    ),
+    accessor: 'code_collection',
   },
   {
     Header: (props) => (

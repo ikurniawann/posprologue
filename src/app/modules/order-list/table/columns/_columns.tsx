@@ -10,7 +10,6 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
     Header: (props) => <OrderCustomHeader tableProps={props} title='No' />,
     id: 'no',
     Cell: (props) => {
-      console.log({props})
       return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
     },
   },

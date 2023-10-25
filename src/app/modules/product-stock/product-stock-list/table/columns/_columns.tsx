@@ -15,7 +15,6 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
     id: 'no',
     Cell: (props) => {
-      console.log({props})
       return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
     },
   },
@@ -76,27 +75,6 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Quantity' className='min-w-125px pb-3' />
-    ),
-    id: 'Quantity',
-    Cell: ({...props}) => (
-      <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
-        <div className='d-flex flex-column align-items-center h-100'>
-          <div
-            className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
-            style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
-          >
-            <span>127</span>
-          </div>
-          <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <span>345</span>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Sell Price' className='min-w-125px pb-3' />
     ),
     id: 'Sell Price',
@@ -111,6 +89,27 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
           </div>
           <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
             <span>Rp. 105.000</span>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Quantity' className='min-w-125px pb-3' />
+    ),
+    id: 'Quantity',
+    Cell: ({...props}) => (
+      <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
+        <div className='d-flex flex-column align-items-center h-100'>
+          <div
+            className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
+            style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
+          >
+            <span>127</span>
+          </div>
+          <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
+            <span>345</span>
           </div>
         </div>
       </div>
