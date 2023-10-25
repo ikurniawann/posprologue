@@ -3,17 +3,17 @@ import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { axios } from '@/_metronic/helpers/network/Axios'
 import { AxiosResponse } from 'axios'
 import {
-  AssistanceTherapist,
   AssistanceTherapistResponse,
   FilterAssistanceTherapist,
+  FilterMappingOutletPic,
+  MappingOutletPicResponse
 } from './_models'
 
 const USER_MANAGEMENT_API_URL = '/hr-services'
 const GET_ASSISTAMCE_THERAPIST_LIST = '/perbantuan/list'
 const CREATE_ASSISTAMCE_THERAPIST = '/perbantuan'
-const DETAIL_ASSISTAMCE_THERAPIST = '/perbantuan'
 const UPDATE_ASSISTAMCE_THERAPIST = '/perbantuan'
-const DELETE_ASSISTAMCE_THERAPIST = '/perbantuan'
+const GET_MAPPING_OUTLET_PIC = '/mapping-outlet-pic/list'
 
 const getAssistanceTherapist = (
   body: BaseRequest<FilterAssistanceTherapist>
@@ -23,17 +23,17 @@ const getAssistanceTherapist = (
     .then((d: AxiosResponse<AssistanceTherapistResponse>) => d.data)
 }
 
-const getAssistanceTherapistById = (
-  id: string | undefined
-): Promise<BaseResponse<AssistanceTherapist>> => {
+const getMappingOutletPic = (
+  body: BaseRequest<FilterMappingOutletPic>
+): Promise<MappingOutletPicResponse> => {
   return axios
-    .get(`${USER_MANAGEMENT_API_URL}${DETAIL_ASSISTAMCE_THERAPIST}/${id}`)
-    .then((d: AxiosResponse<BaseResponse<AssistanceTherapist>>) => d.data)
+    .post(`${USER_MANAGEMENT_API_URL}${GET_MAPPING_OUTLET_PIC}`, body)
+    .then((d: AxiosResponse<MappingOutletPicResponse>) => d.data)
 }
 
 const deleteAssistanceTherapist = (id: string): Promise<BaseResponse<any>> => {
   return axios
-    .delete(`${USER_MANAGEMENT_API_URL}${DELETE_ASSISTAMCE_THERAPIST}/${id}`)
+    .delete(`${USER_MANAGEMENT_API_URL}${GET_MAPPING_OUTLET_PIC}/${id}`)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
@@ -55,6 +55,8 @@ const updateAssistanceTherapist = (
 export {
   createAssistanceTherapist,
   deleteAssistanceTherapist,
-  getAssistanceTherapist, getAssistanceTherapistById, updateAssistanceTherapist
+  getAssistanceTherapist,
+  getMappingOutletPic,
+  updateAssistanceTherapist
 }
 

@@ -59,7 +59,7 @@ const assistanceTherapistColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
       <AssistanceTherapistCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <AssistanceTherapistActionsCell id={props.data[props.row.index].guid} />,
+    Cell: ({...props}) => <AssistanceTherapistActionsCell id={props.data[props.row.index].employee_guid} />,
   },
 ]
 
