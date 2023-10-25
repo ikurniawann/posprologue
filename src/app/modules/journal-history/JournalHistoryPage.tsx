@@ -4,7 +4,7 @@ import JournalHistoryListWrapper from './journal-history-list/JournalHistoryList
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Finance & Accounting',
-    path: '/report/journal-history/list',
+    path: '/finance-of-accounting/journal-history/list',
     isSeparator: false,
     isActive: false,
   },
@@ -32,7 +32,7 @@ const JournalHistoryPage = () => {
             </>
           }
         />
-        <Route index element={<Navigate to='/report/journal-history/list' />} />
+        <Route index element={<Navigate to='/finance-of-accounting/journal-history/list' />} />
       </Route>
     </Routes>
   )

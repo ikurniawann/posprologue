@@ -44,7 +44,6 @@ export function AsideMenuMain() {
         <AsideMenuItem to='/report/sales/rush-hour' icon='dollar' title='Rush Hour' />
         <AsideMenuItem to='/report/sales/trend-analysis' icon='dollar' title='Trend Analysis' />
       </AsideMenuItemWithSub>
-      <AsideMenuItem to='/report/journal-history/list' icon='chart-simple-3' title='Journal History' />
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
@@ -125,7 +124,7 @@ export function AsideMenuMain() {
         icon='package'
         title='Stock Raw Material'
       >
-        <AsideMenuItem to='/raw-material/stock-raw-material/stock/list' icon='category' title='Stock List' />
+        <AsideMenuItem to='/raw-material/stock-raw-material/stock/list' icon='category' title='Stock' />
         <AsideMenuItem
           to='/raw-material/stock-raw-material/stock-opname'
           icon='category'
@@ -166,7 +165,12 @@ export function AsideMenuMain() {
         icon='book'
         title='Chart of Account'
       />
-      <AsideMenuItem to='/finance-of-accounting/journal-entry' icon='book' title='Journal Entry' />
+      <AsideMenuItem
+        to='/finance-of-accounting/journal-entry'
+        icon='book'
+        title='Journal Entry'
+      />
+      <AsideMenuItem to='/finance-of-accounting/journal-history/list' icon='chart-simple-3' title='Journal History' />
       <AsideMenuItemWithSub to='/invoice' icon='dollar' title='Invoice'>
         <AsideMenuItem
           to='/invoice/purchase-order-invoice/list'
