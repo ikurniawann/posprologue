@@ -5,6 +5,7 @@ import { RevenueSharingChart } from './components/RevenueSharingChart'
 const Monthly = () => {
   return (
     <>
+    
       {/* <div className='mt-8'>
         <h4>Summary Information</h4>
         <div className='d-flex flex-row gap-4'>
