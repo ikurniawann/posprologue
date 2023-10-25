@@ -1,28 +1,33 @@
+import {forecaseTargetSalesColumns} from '@/app/modules/forecast-target-sales/forecast-target-sales-list/table/columns/_columns'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {KTIcon} from '@/_metronic/helpers'
+import {initial} from 'lodash'
 import {useEffect, useState} from 'react'
+import {useLocation} from 'react-router-dom'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilter} from '../../../core/_models'
 
 const ProductCollectionListFilter = () => {
+  const location = useLocation()
   const {updateState} = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const {isLoading} = useQueryResponse()
-  const [role, setRole] = useState<string | undefined>()
-  const [lastLogin, setLastLogin] = useState<string | undefined>()
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    // updateState({filter: undefined, ...initialQueryState})
+    setFilterValue(initialFilter.filter)
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: {role, last_login: lastLogin},
-    //   ...initialQueryState,
-    // })
+    updateState({
+      filter: filterValue,
+      ...updateState,
+    })
   }
 
   return (
@@ -55,46 +60,41 @@ const ProductCollectionListFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Role:</label>
-            <select
-              className='form-select form-select-solid fw-bolder'
-              data-kt-select2='true'
-              data-placeholder='Select option'
-              data-allow-clear='true'
-              data-kt-user-table-filter='role'
-              data-hide-search='true'
-              onChange={(e) => setRole(e.target.value)}
-              value={role}
-            >
-              <option value=''></option>
-              <option value='Administrator'>Administrator</option>
-              <option value='Analyst'>Analyst</option>
-              <option value='Developer'>Developer</option>
-              <option value='Support'>Support</option>
-              <option value='Trial'>Trial</option>
-            </select>
+            <label className='form-label fs-6 fw-bold'>Code:</label>
+            <input
+              type='text'
+              id='code'
+              className='form-control form-control-solid'
+              placeholder='Code'
+              value={filterValue?.code_collection}
+              onChange={(e) =>
+                setFilterValue({
+                  ...filterValue,
+                  code_collection: e.target.value,
+                  set_code_collection: Boolean(e.target.value),
+                })
+              }
+            />
           </div>
           {/* end::Input group */}
 
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Last login:</label>
-            <select
-              className='form-select form-select-solid fw-bolder'
-              data-kt-select2='true'
-              data-placeholder='Select option'
-              data-allow-clear='true'
-              data-kt-user-table-filter='two-step'
-              data-hide-search='true'
-              onChange={(e) => setLastLogin(e.target.value)}
-              value={lastLogin}
-            >
-              <option value=''></option>
-              <option value='Yesterday'>Yesterday</option>
-              <option value='20 mins ago'>20 mins ago</option>
-              <option value='5 hours ago'>5 hours ago</option>
-              <option value='2 days ago'>2 days ago</option>
-            </select>
+            <label className='form-label fs-6 fw-bold'>Description:</label>
+            <input
+              type='text'
+              id='code'
+              className='form-control form-control-solid'
+              placeholder='Code'
+              value={filterValue?.description}
+              onChange={(e) =>
+                setFilterValue({
+                  ...filterValue,
+                  description: e.target.value,
+                  set_description: Boolean(e.target.value),
+                })
+              }
+            />
           </div>
           {/* end::Input group */}
 
@@ -102,8 +102,8 @@ const ProductCollectionListFilter = () => {
           <div className='d-flex justify-content-end'>
             <button
               type='button'
-              disabled={isLoading}
-              onClick={filterData}
+              // disabled={isLoading}
+              onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='reset'
@@ -111,9 +111,9 @@ const ProductCollectionListFilter = () => {
               Reset
             </button>
             <button
-              disabled={isLoading}
+              // disabled={isLoading}
               type='button'
-              onClick={resetData}
+              onClick={filterData}
               className='btn btn-primary fw-bold px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'

@@ -65,11 +65,7 @@ const ProductTable = () => {
         </table>
       </div>
       {/* <ProductPriceListPagination /> */}
-      <div className='d-flex flex-row justify-content-end pb-3'>
-        <button className='btn btn-primary btn-sm' type='button'>
-          Save
-        </button>
-      </div>
+
       {isLoading && <TableLoading />}
     </KTCardBody>
   )
