@@ -31,6 +31,7 @@ type Props = {
   isDisabled?: boolean
   loadOptions: LoadOptions<OptionType, GroupBase<OptionType>, Additional>
   onBlur?: FocusEventHandler<HTMLInputElement>
+  type?: 'normal' | 'filled'
 }
 
 const DropdownSelectAsyncPaginate: FC<Props> = ({
@@ -46,7 +47,46 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
   isDisabled,
   loadOptions,
   onBlur,
+  type = 'normal',
 }) => {
+  if (type === 'filled') {
+    return (
+      <AsyncPaginate
+        styles={{
+          control: (provided) => ({
+            ...provided,
+            border: 'none',
+          }),
+        }}
+        components={{
+          IndicatorSeparator: null,
+          DropdownIndicator: null,
+          Control: (props) => (
+            <components.Control
+              {...props}
+              className={clsx(props.className, 'form-select form-select-solid py-2 px-1 border-0')}
+            />
+          ),
+          SelectContainer: (props) => (
+            <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
+          ),
+          Input: (props) => <components.Input {...props} />,
+        }}
+        defaultValue={value}
+        isMulti={isMulti}
+        onChange={onChange}
+        placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
+        value={value}
+        isSearchable
+        defaultOptions
+        onBlur={onBlur}
+        additional={defaultAdditional}
+        isClearable={isClearable}
+        loadOptions={loadOptions}
+        isDisabled={isDisabled}
+      />
+    )
+  }
   return (
     <AsyncPaginate
       components={{

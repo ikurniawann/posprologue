@@ -12,17 +12,24 @@ import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 
 const productsColumns: ReadonlyArray<Column<Product>> = [
   {
-    Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Photo' className='min-w-125px' />
-    ),
-    id: 'image_thumbnail_url',
-    Cell: ({...props}) => <ProductInfoCell product={props.data[props.row.index]} />,
+    Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
+    id: 'no',
+    Cell: (props) => {
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+    },
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Name' className='min-w-125px' />
+      <ProductCustomHeader tableProps={props} title='Name' className='min-w-125px pb-3' />
     ),
     accessor: 'name',
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
+    ),
+    id: 'category',
+    Cell: ({...props}) => <ProductCategoryCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

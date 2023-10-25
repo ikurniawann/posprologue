@@ -94,13 +94,13 @@ export function AsideMenuMain() {
         <AsideMenuItem to='/master-data/product/product-price' icon='category' title='Price' />
       </AsideMenuItemWithSub>
       <AsideMenuItemWithSub
-        to='/master-data/product/product-stock'
+        to='/master-data/product/product-stock/list'
         icon='package'
         title='Stock Product'
       >
-        <AsideMenuItem to='/master-data/product/product-stock' icon='category' title='Stock' />
+        <AsideMenuItem to='/master-data/product/product-stock/list' icon='category' title='Stock' />
         <AsideMenuItem
-          to='/master-data/product/stock-opname'
+          to='/master-data/product/product-stock/stock-opname'
           icon='category'
           title='Stock Opname'
         />
