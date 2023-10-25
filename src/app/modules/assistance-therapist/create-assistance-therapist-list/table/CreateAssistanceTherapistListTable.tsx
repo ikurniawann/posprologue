@@ -1,21 +1,25 @@
-import { KTCardBody } from '@/_metronic/helpers'
-import { useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { useQueryResponseData, useQueryResponseLoading } from '../../core/QueryResponseProvider'
-import { AssistanceTherapist } from '../../core/_models'
+import { KTCardBody, KTIcon } from '@/_metronic/helpers'
+import { useSwal } from '@/app/core/SwalProvider'
+import { useEffect, useMemo, useState } from 'react'
+import { ColumnInstance, useTable } from 'react-table'
+import { useAssistanceTherapistForm } from '../../core/AssistanceTherapistFormProvider'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
-import { CustomRow } from './columns/CustomRow'
 import { createAssistanceTherapistColumns } from './columns/_columns'
 
 const CreateAssistanceTherapistTable = () => {
-  const products = useQueryResponseData()
-  const isLoading = useQueryResponseLoading()
-  const data = useMemo(() => products, [products])
+  const {updateAssistanceTherapistListValue, assistanceTherapistListValue} =
+    useAssistanceTherapistForm()
   const columns = useMemo(() => createAssistanceTherapistColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
+  const [table, setTable] = useState({
     columns,
-    data,
+    data: assistanceTherapistListValue,
   })
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(table)
+  const {swal} = useSwal()
+
+  useEffect(() => {
+    setTable({columns: table.columns, data: assistanceTherapistListValue})
+  }, [assistanceTherapistListValue])
 
   return (
     <KTCardBody className='py-4'>
@@ -27,20 +31,76 @@ const CreateAssistanceTherapistTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<AssistanceTherapist>) => (
+              {headers.map((column: ColumnInstance<any>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
+              {/* <th className='min-w-50px'>No</th>
+              <th className='min-w-125px'>Employee</th>
+              <th className='min-w-125px'>From</th>
+              <th className='min-w-125px'>To</th>
+              <th className='text-end min-w-100px'>Actions</th> */}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
-            {rows.length > 0 ? (
-              rows.map((row: Row<AssistanceTherapist>, i) => {
-                prepareRow(row)
-                return <CustomRow row={row} key={`row-${i}-${row.id}`} />
+            {assistanceTherapistListValue.length > 0 ? (
+              assistanceTherapistListValue.map((row: any, i) => {
+                // prepareRow(row)
+                // return <CustomRow row={row} key={`row-${i}-${row.id}`} />
+                return (
+                  <tr>
+                    <td>{i + 1}</td>
+                    <td>{row.employee.label}</td>
+                    <td>{row.outlet_from.label}</td>
+                    <td>{row.outlet_to.label}</td>
+                    <td className='text-end min-w-100px'>
+                      <div className='d-flex justify-content-end flex-shrink-0'>
+                        <button
+                          className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
+                          type='button'
+                          onClick={() => {
+                            swal
+                              ?.fire({
+                                html: 'Apakah anda yakin ingin menghapus data ini?',
+                                icon: 'warning',
+                                buttonsStyling: false,
+                                confirmButtonText: 'Ya, hapus!',
+                                cancelButtonText: 'Tidak, batal',
+                                showCancelButton: true,
+                                customClass: {
+                                  confirmButton: 'btn fw-bold btn-danger',
+                                  cancelButton: 'btn fw-bold btn-active-light-primary',
+                                },
+                              })
+                              .then(async (value) => {
+                                if (value.isConfirmed) {
+                                  updateAssistanceTherapistListValue(
+                                    assistanceTherapistListValue.filter(
+                                      (value, index) => index !== i
+                                    )
+                                  )
+                                  swal.fire({
+                                    title: 'Data berhasil dihapus',
+                                    icon: 'success',
+                                    buttonsStyling: false,
+                                    confirmButtonText: 'Ok, mengerti!',
+                                    customClass: {
+                                      confirmButton: 'btn fw-bold btn-primary',
+                                    },
+                                  })
+                                }
+                              })
+                          }}
+                        >
+                          <KTIcon iconName='trash' className='fs-3 text-danger' />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                )
               })
             ) : (
               <tr>
-                <td colSpan={8}>
+                <td colSpan={5}>
                   <div className='d-flex text-center w-100 align-content-center justify-content-center'>
                     No matching records found
                   </div>

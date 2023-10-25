@@ -17,6 +17,7 @@ type Props = {
   errorMessage?: string
   label?: string
   placeholder?: string
+  key?: React.Key | null | undefined
 }
 
 const DropdownOutlet: FC<Props> = ({
@@ -27,6 +28,7 @@ const DropdownOutlet: FC<Props> = ({
   errorMessage,
   label,
   placeholder,
+  key,
   isDisabled = false,
 }) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
@@ -85,7 +87,7 @@ const DropdownOutlet: FC<Props> = ({
         {label}
       </label>
       <DropdownSelectAsyncPaginate
-        key={label}
+        key={key}
         placeholder={placeholder}
         loadOptions={loadOptions}
         value={currentValue}

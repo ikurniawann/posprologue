@@ -151,5 +151,14 @@ export type UrlSocialMedia = {
   usernames?: string
 }
 
+export type SelectedAssistanceTherapist = {
+  outlet_from_guid?: string
+  outlet_from_name?: string
+  outlet_to_guid?: string
+  outlet_to_name?: string
+  employee_guid?: string
+  employee_name?: string
+}
+
 export type AssistanceTherapistResponse = BaseResponse<Array<AssistanceTherapist>>
 export type MappingOutletPicResponse = BaseResponse<Array<MappingOutletPic>>

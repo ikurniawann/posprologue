@@ -2,10 +2,11 @@ import { KTIcon } from '@/_metronic/helpers/components/KTIcon'
 import { useFormik } from 'formik'
 import { FC, useEffect, useState } from 'react'
 import * as Yup from 'yup'
-import { AssistanceTherapistTable } from '../assistance-therapist-list/table/AssistanceTherapistListTable'
+import { useAuth } from '../../auth'
 import { useAssistanceTherapistForm } from '../core/AssistanceTherapistFormProvider'
-import { DropdownOutlet } from './DropdownOutlet'
 import { CreateAssistanceTherapistTable } from '../create-assistance-therapist-list/table/CreateAssistanceTherapistListTable'
+import { DropdownEmployee } from './DropdownEmployee'
+import { DropdownOutlet } from './DropdownOutlet'
 
 type Props = {
   closeModal: () => void
@@ -20,21 +21,21 @@ const assistanceTherapistScheme = Yup.object().shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .nullable()
+    .required('Outlet tidak boleh kosong')
     .default([]),
   outlet_to: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .nullable()
+    .required('Outlet tidak boleh kosong')
     .default([]),
   employee: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .nullable()
+    .required('Employee tidak boleh kosong')
     .default([]),
 })
 
@@ -55,10 +56,13 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
   const {
     updateAssistanceTherapistFormValid,
     updateAssistanceTherapistFormValue,
+    updateAssistanceTherapistListValue,
     assistanceTherapistFormValue,
     assistanceTherapistFormValid,
+    assistanceTherapistListValue,
   } = useAssistanceTherapistForm()
-  console.log({id})
+
+  const {currentUser, token} = useAuth()
 
   const {
     handleChange,
@@ -76,51 +80,13 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
     validateOnMount: false,
     validateOnBlur: true,
     onSubmit: (values) => {
-      console.log(values)
-      if (!id) {
-        const createRequestBody = {
-          outlet_guid: values.outlet.value,
-          partner_organization_guid: values.partner_organization.value,
-          start_date: values.start_date,
-          end_date: values.end_date,
-          share_profit_outlet: values.share_profit_outlet,
-          share_profit_partner: values.share_profit_partner,
-          service_charge_outlet: values.service_charge_outlet,
-          service_charge_partner: values.service_charge_partner,
-          signed_by: values.signed_by,
-          remarks: values.remarks,
-          file_upload: null,
-          additional: null,
-        }
-
-        // createAssistanceTherapist(createRequestBody)
-        //   .then((data) => {
-        //       closeModal()
-        //   })
-        //   .catch((err) => console.error(err))
-        closeModal()
-        return
-      }
-
-      const updateRequestBody = {
-        start_date: values.start_date,
-        end_date: values.end_date,
-        share_profit_outlet: values.share_profit_outlet,
-        share_profit_partner: values.share_profit_partner,
-        service_charge_outlet: values.service_charge_outlet,
-        service_charge_partner: values.service_charge_partner,
-        signed_by: values.signed_by,
-        remarks: values.remarks,
-        file_upload: null,
-        additional: null,
-      }
-
-      //   updateAssistanceTherapist(id, updateRequestBody)
-      //     .then((data) => {
-      //       closeModal()
-      //     })
-      //     .catch((err) => console.error(err))
-      closeModal()
+      assistanceTherapistListValue.push(values)
+      updateAssistanceTherapistListValue(assistanceTherapistListValue)
+      setValues({
+        outlet_from: null,
+        outlet_to: null,
+        employee: null,
+      })
     },
   })
 
@@ -131,9 +97,9 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
   }, [])
 
   useEffect(() => {
-    updateAssistanceTherapistFormValid(isValid)
-    updateAssistanceTherapistFormValue(values)
-  }, [values, isValid])
+    updateAssistanceTherapistListValue(assistanceTherapistListValue)
+    console.log(currentUser)
+  }, [assistanceTherapistListValue, isValid])
 
   return (
     <>
@@ -154,41 +120,47 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
             />
           </div>
           <div className='col-6'>
-            <DropdownOutlet
-              label='Employee'
-              placeholder='Select Employee'
-              currentValue={values.outlet_from || null}
-              onValueChange={(newValue) => {
-                setFieldValue('outlet_from', newValue)
-              }}
-              onBlur={handleBlur('outlet_from')}
-              errorMessage={touched?.outlet_from ? errors?.outlet_from?.toString() : ''}
-              isValid={!Boolean(errors.outlet_from)}
-              isDisabled={isReadOnly}
-            />
+            {values.outlet_from && (
+              <DropdownEmployee
+                key={JSON.stringify(values.outlet_from)}
+                label='Employee'
+                placeholder='Select Employee'
+                currentValue={values.employee || null}
+                onValueChange={(newValue) => {
+                  setFieldValue('employee', newValue)
+                }}
+                onBlur={handleBlur('employee')}
+                errorMessage={touched?.employee ? errors?.employee?.toString() : ''}
+                isValid={!Boolean(errors.employee)}
+                isDisabled={isReadOnly}
+              />
+            )}
           </div>
         </div>
         <div className='col-12'>
-          <DropdownOutlet
-            label='To'
-            placeholder='Select Outlet'
-            currentValue={values.outlet_to || null}
-            onValueChange={(newValue) => {
-              setFieldValue('outlet_to', newValue)
-            }}
-            onBlur={handleBlur('outlet_to')}
-            errorMessage={touched?.outlet_to ? errors?.outlet_to?.toString() : ''}
-            isValid={!Boolean(errors.outlet_to)}
-            isDisabled={isReadOnly}
-          />
+          {values.employee && (
+            <DropdownOutlet
+              key={JSON.stringify(values.employee)}
+              label='To'
+              placeholder='Select Outlet'
+              currentValue={values.outlet_to || null}
+              onValueChange={(newValue) => {
+                setFieldValue('outlet_to', newValue)
+              }}
+              onBlur={handleBlur('outlet_to')}
+              errorMessage={touched?.outlet_to ? errors?.outlet_to?.toString() : ''}
+              isValid={!Boolean(errors.outlet_to)}
+              isDisabled={isReadOnly}
+            />
+          )}
         </div>
         <div className='col-12 mb-10'>
-          <button type='button' className='btn btn-primary w-100' onClick={() => {}}>
+          <button type='submit' className='btn btn-primary w-100' disabled={!isValid}>
             <KTIcon iconName='plus' className='fs-2' />
             Add
           </button>
         </div>
-        <div className='mx-2'>
+        {/* <div className='mx-2'>
           <CreateAssistanceTherapistTable />
         </div>
         <div className='col-12'>
@@ -208,8 +180,29 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
               </button>
             </div>
           )}
-        </div>
+        </div> */}
       </form>
+      <div className='mx-2'>
+        <CreateAssistanceTherapistTable />
+      </div>
+      <div className='col-12'>
+        {isReadOnly ? (
+          <div className='card-footer d-flex justify-content-end py-6'>
+            <button type='button' className='btn btn-light' onClick={closeModal}>
+              {isReadOnly ? 'Back' : 'Cancel'}
+            </button>
+          </div>
+        ) : (
+          <div className='card-footer d-flex justify-content-end py-6'>
+            <button type='button' className='btn btn-light me-5' onClick={closeModal}>
+              {isReadOnly ? 'Back' : 'Cancel'}
+            </button>
+            <button type='submit' className='btn btn-primary' disabled={!isValid}>
+              Save
+            </button>
+          </div>
+        )}
+      </div>
     </>
   )
 }
