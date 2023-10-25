@@ -39,40 +39,8 @@ const ProductPriceListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <Select
-        styles={{
-          control: (provided) => ({
-            ...provided,
-            border: 'none',
-          }),
-        }}
-        components={{
-          IndicatorSeparator: null,
-          DropdownIndicator: null,
-          Control: (props) => (
-            <components.Control
-              {...props}
-              className={clsx(props.className, 'form-select form-select-solid py-1 px-1 border-0')}
-            />
-          ),
-          Placeholder: (props) => (
-            <components.Placeholder {...props} className={clsx(props.className)} />
-          ),
-          SelectContainer: (props) => (
-            <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
-          ),
-          Input: (props) => <components.Input {...props} />,
-        }}
-        options={outlets}
-        className='min-w-300px'
-        placeholder='Select Outlet'
-        // value={value}
-        // onChange={onChange}
-        // isDisabled={isDisabled}
-        // placeholder='Tipe fasilitas'
-        // options={options}
-        // onBlur={onBlur}
-      />
+      <ProductPriceListFilter />
+      <button className='btn btn-primary'>Submit</button>
     </div>
   )
 }

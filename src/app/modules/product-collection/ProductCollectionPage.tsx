@@ -32,7 +32,7 @@ const addProductCollectionsBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: 'Collection',
+    title: 'Collection List',
     path: '/master-data/product/collection/list',
     isSeparator: false,
     isActive: false,
@@ -53,9 +53,7 @@ const ProductCollectionPage = () => {
           path='/collection/list'
           element={
             <>
-              <PageTitle breadcrumbs={productCollectionsBreadcrumbs}>
-                Product Collection List
-              </PageTitle>
+              <PageTitle breadcrumbs={productCollectionsBreadcrumbs}>Collection List</PageTitle>
               <ProductCollectionListWrapper />
             </>
           }
