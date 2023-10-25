@@ -1,7 +1,6 @@
 import {Link} from 'react-router-dom'
 import {KTIcon} from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
-import {ProductPriceListFilter} from './ProductPriceListFilter'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
@@ -38,7 +37,7 @@ const ProductPriceListToolbar = () => {
   }, [])
 
   return (
-    <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
+    <div className='d-flex justify-content-end me-5' data-kt-user-table-toolbar='base'>
       <Select
         styles={{
           control: (provided) => ({

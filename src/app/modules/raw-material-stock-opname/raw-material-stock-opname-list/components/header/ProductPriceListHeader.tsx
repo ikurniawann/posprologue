@@ -1,5 +1,6 @@
 import {ProductPriceListSearchComponent} from './ProductPriceListSearchComponent'
 import {ProductPriceListToolbar} from './ProductPriceListToolbar'
+import { RawMaterialStockOpnameFilter } from './RawMaterialStockOpnameFilter'
 
 const ProductPriceListHeader = () => {
   return (
@@ -7,6 +8,7 @@ const ProductPriceListHeader = () => {
       <ProductPriceListSearchComponent />
       <div className='card-toolbar'>
         <ProductPriceListToolbar />
+        <RawMaterialStockOpnameFilter />
       </div>
     </div>
   )

@@ -27,14 +27,7 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
-    ),
-    id: 'category',
-    Cell: ({...props}) => <ProductCategoryCell product={props.data[props.row.index]} />,
-  },
-  {
-    Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Variant' className='min-w-125px pb-3' />
+      <ProductCustomHeader tableProps={props} title='Code' className='min-w-125px pb-3' />
     ),
     id: 'variant',
     Cell: ({...props}) => (
@@ -43,11 +36,11 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
           className='border-bottom-dashed w-100 py-3 d-flex flex-column'
           style={{borderColor: '#ccc', borderWidth: '1px'}}
         >
-          <span>Black - XL</span>
+          <span>BAR-001</span>
           <span className='text-muted'>SKU-001</span>
         </div>
         <div className='w-100 py-3 d-flex flex-column'>
-          <span>White - XL</span>
+          <span>BAR-002</span>
           <span className='text-muted'>SKU-002</span>
         </div>
       </div>
@@ -55,9 +48,9 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Barcode' className='min-w-125px pb-3' />
+      <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
     ),
-    id: 'Barcode',
+    id: 'Sell Price',
     Cell: ({...props}) => (
       <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
         <div className='d-flex flex-column align-items-center h-100'>
@@ -65,10 +58,10 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
             className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
             style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
           >
-            BAR-001
+            <span>Rp 100.000</span>
           </div>
           <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            BAR-001
+            <span>Rp. 105.000</span>
           </div>
         </div>
       </div>
@@ -76,7 +69,7 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Quantity' className='min-w-125px pb-3' />
+      <ProductCustomHeader tableProps={props} title='Stock' className='min-w-125px pb-3' />
     ),
     id: 'Quantity',
     Cell: ({...props}) => (
@@ -97,9 +90,9 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Sell Price' className='min-w-125px pb-3' />
+      <ProductCustomHeader tableProps={props} title='Status Stock' className='min-w-125px pb-3' />
     ),
-    id: 'Sell Price',
+    id: 'Status Stock',
     Cell: ({...props}) => (
       <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
         <div className='d-flex flex-column align-items-center h-100'>
@@ -107,10 +100,10 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
             className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
             style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
           >
-            <span>Rp 100.000</span>
+            <span>Below Minimum</span>
           </div>
           <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <span>Rp. 105.000</span>
+            <span>Normal</span>
           </div>
         </div>
       </div>

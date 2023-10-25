@@ -1,7 +1,6 @@
 import {Link} from 'react-router-dom'
 import {KTIcon} from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
-import {ProductPriceListFilter} from './ProductPriceListFilter'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
@@ -64,7 +63,7 @@ const ProductPriceListToolbar = () => {
           Input: (props) => <components.Input {...props} />,
         }}
         options={outlets}
-        className='min-w-300px'
+        className='min-w-300px me-5'
         placeholder='Select Outlet'
         // value={value}
         // onChange={onChange}
@@ -73,6 +72,12 @@ const ProductPriceListToolbar = () => {
         // options={options}
         // onBlur={onBlur}
       />
+      <button className='btn btn-primary btn-sm me-5' type='button'>
+          Download
+        </button>
+      <button className='btn btn-primary btn-sm me-5' type='button'>
+          Submit
+        </button>
     </div>
   )
 }
