@@ -3,7 +3,7 @@ import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
 export type FilterAssistanceTherapist = {
   set_employee_guid?: boolean
-  employee_guid?: string[]
+  employee_guid_value?: string[]
   set_created_by?: boolean
   set_outlet_guid_before?: boolean
   outlet_guid_before_value?: string[]
@@ -19,7 +19,7 @@ export type FilterAssistanceTherapist = {
 export const initialFilterAssistanceTherapist: BaseRequest<FilterAssistanceTherapist> = {
   filter: {
     set_employee_guid: false,
-    employee_guid: [],
+    employee_guid_value: [],
     set_created_by: false,
     set_outlet_guid_before: false,
     outlet_guid_before_value: [],

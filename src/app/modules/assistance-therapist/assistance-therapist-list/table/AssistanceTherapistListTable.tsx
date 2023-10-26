@@ -1,15 +1,34 @@
-import { KTCardBody } from '@/_metronic/helpers'
-import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
-import { useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
-import { CustomRow } from './columns/CustomRow'
-import { assistanceTherapistColumns } from './columns/_columns'
-import { AssistanceTherapistListPagination } from '../components/pagination/AssistanceTherapistListPagination'
-import { useQueryResponseData, useQueryResponseLoading } from '../../core/QueryResponseProvider'
-import { AssistanceTherapist } from '../../core/_models'
+import {KTCardBody} from '@/_metronic/helpers'
+import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
+import {useEffect, useMemo} from 'react'
+import {ColumnInstance, Row, useTable} from 'react-table'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
+import {assistanceTherapistColumns} from './columns/_columns'
+import {AssistanceTherapistListPagination} from '../components/pagination/AssistanceTherapistListPagination'
+import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
+import {AssistanceTherapist, initialFilterAssistanceTherapist} from '../../core/_models'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
+import {useAuth} from '@/app/modules/auth'
 
 const AssistanceTherapistTable = () => {
+  const {updateState} = useQueryRequest()
+  const {currentUser} = useAuth()
+  
+  useEffect(
+    () => {
+      updateState({
+        filter: {
+          ...initialFilterAssistanceTherapist.filter,
+          employee_guid_value: currentUser?.detail_data?.guid ? [currentUser?.detail_data?.guid] : [],
+          set_employee_guid: Boolean(currentUser?.detail_data?.guid),
+        },
+        ...updateState,
+      })
+    },
+    [] // Only call effect if debounced search term changes
+    // More details about useDebounce: https://usehooks.com/useDebounce/
+  )
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => products, [products])
@@ -58,5 +77,4 @@ const AssistanceTherapistTable = () => {
   )
 }
 
-export { AssistanceTherapistTable }
-
+export {AssistanceTherapistTable}

@@ -29,7 +29,7 @@ const expiringContractColumns: ReadonlyArray<Column<OutletContract>> = [
     ),
     id: 'length',
     Cell: (props) => {
-      const startDate = new Date(props.data[props.row.index].start_date)
+      const startDate = new Date()
       const endDate = new Date(props.data[props.row.index].end_date)
       const timeDiff = Math.abs(endDate.getTime() - startDate.getTime())
       const dayDifference = Math.ceil(timeDiff / (1000 * 3600 * 24))

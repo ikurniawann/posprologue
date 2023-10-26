@@ -32,15 +32,16 @@ const AssistanceTherapistButton: FC<Props> = ({closeModal}) => {
     onSubmit: (values) => {
       employee_list = []
       if (values.length > 0) {
-        employee_list = [
+        employee_list = 
           values?.map((x) => ({
             employee_guid: x.employee.value,
             outlet_guid: x.outlet_to.value,
-          })),
-        ]
+          }))
+      
         const body = {
           employee_list: employee_list,
         }
+        console.log(body)
         createAssistanceTherapist(body)
           .then((data) => {
             updateAssistanceTherapistListValue([])
