@@ -6,7 +6,7 @@ import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {initialFilter} from '../../../core/_models'
 import {getRawMaterials} from '../../../core/_requests'
 
-const RawMaterialListFilter = () => {
+const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
   const {updateState} = useQueryRequest()
   const {isLoading} = useQueryResponse()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
@@ -65,7 +65,11 @@ const RawMaterialListFilter = () => {
     loadData(initialFilter, setLargeUnits, 'large_unit_name')
   }, [])
 
-  console.log(filterValue)
+  const handleSearchChange = (e) => {
+    const newSearchTerm = e.target.value
+    setFilterValue({...filterValue, name: newSearchTerm, set_name: true})
+    onSearchNameChange(newSearchTerm) // Call the callback to update the searchName
+  }
 
   return (
     <>
@@ -101,10 +105,9 @@ const RawMaterialListFilter = () => {
             <input
               type='text'
               className='form-control form-control-solid fw-bolder'
-              value={filterValue?.name}
-              onChange={(e: any) =>
-                setFilterValue({...filterValue, name: e.target.value, set_name: true})
-              }
+              value={searchName}
+              // value={filterValue?.name}
+              onChange={handleSearchChange}
             />
           </div>
           {/* end::Input group */}

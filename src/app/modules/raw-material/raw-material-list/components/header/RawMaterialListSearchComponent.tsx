@@ -4,9 +4,9 @@ import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
 
-const RawMaterialListSearchComponent = () => {
+const RawMaterialListSearchComponent = ({searchName, onSearchNameChange}) => {
   const {updateState} = useQueryRequest()
-  const [searchTerm, setSearchTerm] = useState<string>('')
+  const [searchTerm, setSearchTerm] = useState<string>(searchName || '')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
@@ -26,6 +26,12 @@ const RawMaterialListSearchComponent = () => {
     // More details about useDebounce: https://usehooks.com/useDebounce/
   )
 
+  const handleSearchChange = (e) => {
+    const newSearchTerm = e.target.value
+    setSearchTerm(newSearchTerm)
+    onSearchNameChange(newSearchTerm)
+  }
+
   return (
     <div className='card-title'>
       {/* begin::Search */}
@@ -37,7 +43,7 @@ const RawMaterialListSearchComponent = () => {
           className='form-control form-control-solid w-250px ps-14'
           placeholder='Search Raw Material'
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={handleSearchChange}
         />
       </div>
       {/* end::Search */}

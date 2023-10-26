@@ -20,7 +20,7 @@ import {
   createRawMaterialCategory,
   getRawMaterialCategories,
   getRawMaterialCategoryById,
-} from '@/app/modules/raw-material-category/core/_request'
+} from '@/app/modules/raw-material-category/core/_requests'
 import {mediaUpload} from '@/app/core/media/_requests'
 
 const rawMaterialScheme = Yup.object().shape({
@@ -32,7 +32,7 @@ const rawMaterialScheme = Yup.object().shape({
   weight: Yup.string().required('Weight tidak boleh kosong'),
 })
 
-const contractEmployeeInitialValue = {
+const rawMaterialInitialValue = {
   category_id: '',
   sku: '',
   barcode: '',
@@ -139,7 +139,7 @@ const RawMaterialForm = () => {
 
   const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: rawMaterialScheme,
-    initialValues: contractEmployeeInitialValue,
+    initialValues: rawMaterialInitialValue,
     onSubmit: async (values) => {
       if (selectedFile) {
         try {
