@@ -53,7 +53,7 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     ),
     id: 'Sell Price',
     Cell: ({ ...props }) => (
-      <span>Rp. 105.000</span>
+      <span>Rp. 105.000 / ml</span>
     ),
   },
   {
