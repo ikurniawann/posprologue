@@ -49,7 +49,7 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     ),
     id: 'Sell Price',
     Cell: ({ ...props }) => (
-      <span>Rp. 105.000</span>
+      <span>Rp. 105.000 / ml</span>
     ),
   },
   {
@@ -65,7 +65,7 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Input Actual Stock' className='min-w-125px pb-3' />
+      <ProductCustomHeader tableProps={props} title='Actual Stock' className='w-125px pb-3' />
     ),
     id: 'Quantity',
     Cell: ({ ...props }) => (

@@ -6,10 +6,13 @@ const ProductPriceListHeader = () => {
     <div className='card-header border-0 pt-6'>
       <ProductPriceListSearchComponent />
       <div className='card-toolbar'>
-      <button className='btn btn-primary btn-sm me-5' type='button'>
+      <RawMaterialStockOpnameFilter />
+      <button className='btn btn-info btn-sm me-5 ms-5' type='button'>
           Download
         </button>
-        <RawMaterialStockOpnameFilter />
+      <button className='btn btn-primary btn-sm me-5' type='button'>
+          Submit
+        </button>
       </div>
     </div>
   )
