@@ -1,12 +1,13 @@
-import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {useFormik} from 'formik'
-import {FC, useEffect, useState} from 'react'
+import { KTIcon } from '@/_metronic/helpers/components/KTIcon'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { useFormik } from 'formik'
+import { FC, useEffect, useState } from 'react'
 import * as Yup from 'yup'
-import {useAssistanceTherapistForm} from '../core/AssistanceTherapistFormProvider'
-import {useDetailResponse} from '../core/DetailResponseProvider'
-import {CreateAssistanceTherapistTable} from '../create-assistance-therapist-list/table/CreateAssistanceTherapistListTable'
-import {DropdownEmployee} from './DropdownEmployee'
+import { useAssistanceTherapistForm } from '../core/AssistanceTherapistFormProvider'
+import { useDetailResponse } from '../core/DetailResponseProvider'
+import { CreateAssistanceTherapistTable } from '../create-assistance-therapist-list/table/CreateAssistanceTherapistListTable'
+import { AssistanceTherapistButton } from './AssistanceTherapistButton'
+import { DropdownEmployee } from './DropdownEmployee'
 
 type Props = {
   closeModal: () => void
@@ -125,9 +126,6 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
     updateAssistanceTherapistFormValid(isValid)
   }, [assistanceTherapistListValue, isValid, values])
 
-  console.log(assistanceTherapistListValue)
-  console.log(Boolean(assistanceTherapistListValue.length > 0))
-
   return (
     <>
       <form className='form' onSubmit={handleSubmit}>
@@ -194,52 +192,12 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
             Add
           </button>
         </div>
-        {/* <div className='mx-2'>
-          <CreateAssistanceTherapistTable />
-        </div>
-        <div className='col-12'>
-          {isReadOnly ? (
-            <div className='card-footer d-flex justify-content-end py-6'>
-              <button type='button' className='btn btn-light' onClick={closeModal}>
-                {isReadOnly ? 'Back' : 'Cancel'}
-              </button>
-            </div>
-          ) : (
-            <div className='card-footer d-flex justify-content-end py-6'>
-              <button type='button' className='btn btn-light me-5' onClick={closeModal}>
-                {isReadOnly ? 'Back' : 'Cancel'}
-              </button>
-              <button type='submit' className='btn btn-primary' disabled={!isValid}>
-                Save
-              </button>
-            </div>
-          )}
-        </div> */}
       </form>
       <div className='mx-2'>
         <CreateAssistanceTherapistTable />
       </div>
       <div className='col-12'>
-        {isReadOnly ? (
-          <div className='card-footer d-flex justify-content-end py-6'>
-            <button type='button' className='btn btn-light' onClick={closeModal}>
-              {isReadOnly ? 'Back' : 'Cancel'}
-            </button>
-          </div>
-        ) : (
-          <div className='card-footer d-flex justify-content-end py-6'>
-            <button type='button' className='btn btn-light me-5' onClick={closeModal}>
-              {isReadOnly ? 'Back' : 'Cancel'}
-            </button>
-            <button
-              type='submit'
-              className='btn btn-primary'
-              disabled={!Boolean(assistanceTherapistListValue.length > 0)}
-            >
-              Save
-            </button>
-          </div>
-        )}
+        <AssistanceTherapistButton closeModal={closeModal} />
       </div>
     </>
   )
