@@ -14,6 +14,7 @@ type Props = {
   onBlur: FocusEventHandler<HTMLInputElement>
   isValid?: boolean
   errorMessage?: string
+  readOnly?: boolean
 }
 
 const ProductCategory: FC<Props> = ({
@@ -22,6 +23,7 @@ const ProductCategory: FC<Props> = ({
   onBlur,
   isValid = true,
   errorMessage,
+  readOnly = false,
 }) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
@@ -76,7 +78,7 @@ const ProductCategory: FC<Props> = ({
   return (
     <div className='col-6 mb-10'>
       <label htmlFor='category-select' className='required form-label'>
-        Product Category
+        Category
       </label>
       <DropdownSelectAsyncPaginate
         key={'product-category'}
@@ -85,6 +87,7 @@ const ProductCategory: FC<Props> = ({
         value={currentValue}
         onBlur={onBlur}
         onChange={(newValues) => onValueChange(newValues)}
+        isDisabled={readOnly}
       />
       {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
     </div>

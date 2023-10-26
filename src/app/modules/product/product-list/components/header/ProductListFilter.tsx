@@ -3,31 +3,35 @@ import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {initialQueryState, KTIcon} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilter} from '../../../core/_models'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import {FilterDropdownCategory} from '@/app/modules/product-stock/product-stock-list/components/header/FilterDropdownCategory'
 
 const ProductListFilter = () => {
   const {updateState} = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [category, setCategory] = useState<any>(null)
   const {isLoading} = useQueryResponse()
-  const [role, setRole] = useState<string | undefined>()
-  const [lastLogin, setLastLogin] = useState<string | undefined>()
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    // updateState({filter: undefined, ...initialQueryState})
+    setFilterValue(initialFilter.filter)
+    setCategory(null)
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: {role, last_login: lastLogin},
-    //   ...initialQueryState,
-    // })
+    updateState({
+      filter: filterValue,
+      ...updateState,
+    })
   }
 
   return (
     <>
-      {/* begin::Filter Button */}
       <button
         disabled={isLoading}
         type='button'
@@ -38,72 +42,76 @@ const ProductListFilter = () => {
         <KTIcon iconName='filter' className='fs-2' />
         Filter
       </button>
-      {/* end::Filter Button */}
-      {/* begin::SubMenu */}
       <div className='menu menu-sub menu-sub-dropdown w-300px w-md-325px' data-kt-menu='true'>
-        {/* begin::Header */}
         <div className='px-7 py-5'>
           <div className='fs-5 text-dark fw-bolder'>Filter Options</div>
         </div>
-        {/* end::Header */}
 
-        {/* begin::Separator */}
         <div className='separator border-gray-200'></div>
-        {/* end::Separator */}
 
-        {/* begin::Content */}
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Role:</label>
-            <select
-              className='form-select form-select-solid fw-bolder'
-              data-kt-select2='true'
-              data-placeholder='Select option'
-              data-allow-clear='true'
-              data-kt-user-table-filter='role'
-              data-hide-search='true'
-              onChange={(e) => setRole(e.target.value)}
-              value={role}
-            >
-              <option value=''></option>
-              <option value='Administrator'>Administrator</option>
-              <option value='Analyst'>Analyst</option>
-              <option value='Developer'>Developer</option>
-              <option value='Support'>Support</option>
-              <option value='Trial'>Trial</option>
-            </select>
-          </div>
-          {/* end::Input group */}
+          <PropagateWrapper>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Role:</label>
+              <FilterDropdownCategory
+                onValueChange={(newValue) => {
+                  setCategory(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    category_id: newValue?.value,
+                    set_category_id: Boolean(newValue?.value),
+                  })
+                }}
+                currentValue={category}
+              />
+            </div>
 
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Last login:</label>
-            <select
-              className='form-select form-select-solid fw-bolder'
-              data-kt-select2='true'
-              data-placeholder='Select option'
-              data-allow-clear='true'
-              data-kt-user-table-filter='two-step'
-              data-hide-search='true'
-              onChange={(e) => setLastLogin(e.target.value)}
-              value={lastLogin}
-            >
-              <option value=''></option>
-              <option value='Yesterday'>Yesterday</option>
-              <option value='20 mins ago'>20 mins ago</option>
-              <option value='5 hours ago'>5 hours ago</option>
-              <option value='2 days ago'>2 days ago</option>
-            </select>
-          </div>
-          {/* end::Input group */}
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Code:</label>
+              <input
+                type='text'
+                id='code'
+                className='form-control form-control-solid'
+                placeholder='Code'
+                value={filterValue?.code_product}
+                onChange={(e) =>
+                  setFilterValue({
+                    ...filterValue,
+                    code_product: e.target.value,
+                    set_code_product: Boolean(e.target.value),
+                  })
+                }
+              />
+            </div>
+            {/* end::Input group */}
 
-          {/* begin::Actions */}
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Description:</label>
+              <input
+                type='text'
+                id='description'
+                className='form-control form-control-solid'
+                placeholder='Description'
+                value={filterValue?.description}
+                onChange={(e) =>
+                  setFilterValue({
+                    ...filterValue,
+                    description: e.target.value,
+                    set_description: Boolean(e.target.value),
+                  })
+                }
+              />
+            </div>
+            {/* end::Input group */}
+          </PropagateWrapper>
+
           <div className='d-flex justify-content-end'>
             <button
               type='button'
               disabled={isLoading}
-              onClick={filterData}
+              onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='reset'
@@ -113,7 +121,7 @@ const ProductListFilter = () => {
             <button
               disabled={isLoading}
               type='button'
-              onClick={resetData}
+              onClick={filterData}
               className='btn btn-primary fw-bold px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'
@@ -121,11 +129,8 @@ const ProductListFilter = () => {
               Apply
             </button>
           </div>
-          {/* end::Actions */}
         </div>
-        {/* end::Content */}
       </div>
-      {/* end::SubMenu */}
     </>
   )
 }

@@ -246,16 +246,14 @@ const ProductCollectionForm = () => {
             </div>
           </div>
         </div>
-        {!isReadOnly && (
-          <div className='d-flex justify-content-end'>
-            <Link to='/master-data/product/collection/list'>
-              <a href='#' className='btn btn-light me-5'>
-                Cancel
-              </a>
-            </Link>
-            <button className='btn btn-primary'>Save Changes</button>
-          </div>
-        )}
+        <div className='d-flex justify-content-end'>
+          <Link to='/master-data/product/collection/list'>
+            <a href='#' className='btn btn-light me-5'>
+              {isReadOnly ? 'Back' : 'Cancel'}
+            </a>
+          </Link>
+          {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
+        </div>
       </div>
     </form>
   )
