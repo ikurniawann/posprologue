@@ -1,4 +1,4 @@
-import {isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES} from '@/_metronic/helpers'
+import {isNotEmpty, KTSVG} from '@/_metronic/helpers'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {useFormik} from 'formik'
 import {useCallback, useEffect, useState} from 'react'
@@ -7,22 +7,17 @@ import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 import {
   createRawMaterial,
+  createRawMaterialUnit,
   getRawMaterialById,
-  getRawMaterials,
   getRawMaterialUnitById,
   getRawMaterialUnits,
   updateRawMaterial,
 } from '../../core/_requests'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {useDropzone} from 'react-dropzone'
 import {useAuth} from '@/app/modules/auth'
-import {getUserByToken} from '@/app/modules/auth/core/_requests'
-import {getEmployeeDropdown} from '@/app/core/employee/_requests'
-import {initialFilter as InitialFilterRawMaterial} from '../../core/_models'
-import {initialFilter as initialFilterCategory} from '@/app/modules/raw-material-category/core/_models'
 import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import {
+  createRawMaterialCategory,
   getRawMaterialCategories,
   getRawMaterialCategoryById,
 } from '@/app/modules/raw-material-category/core/_request'
@@ -57,16 +52,19 @@ const RawMaterialForm = () => {
   const navigate = useNavigate()
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const [files, setFiles] = useState([])
-  const {currentUser, token} = useAuth()
-  const [categoryName, setCategoryName] = useState('')
-  const [smallUnitName, setSmallUnitName] = useState('')
-  const [largeUnitName, setLargeUnitName] = useState('')
-
+  const [categoryLabel, setCategoryLabel] = useState('')
+  const [smallUnitLabel, setSmallUnitLabel] = useState('')
+  const [largeUnitLabel, setLargeUnitLabel] = useState('')
+  const [categoryOptions, setCategoryOptions] = useState<any>([])
+  const [unitOptions, setUnitOptions] = useState<any>([])
+  const [newCategory, setNewCategory] = useState<{value: string; label: string} | null>(null)
+  const [newSmallUnit, setNewSmallUnit] = useState<{value: string; label: string} | null>(null)
+  const [newLargeUnit, setNewLargeUnit] = useState<{value: string; label: string} | null>(null)
+  const [selectedFile, setSelectedFile] = useState<any>()
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
   const {data: response} = useQuery(
-    `${QUERIES.CONTRACT_EMPLOYEE_LIST}-employee-${id}`,
+    `raw-material-detail-${id}`,
     () => {
       return getRawMaterialById(id)
     },
@@ -76,96 +74,55 @@ const RawMaterialForm = () => {
     }
   )
 
-  const loadCategory = async (inputValue: any) => {
+  const fetchCategories = async () => {
     try {
-      const requestBody = initialFilterCategory
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
-      const data = await getRawMaterialCategories(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const response = await getRawMaterialCategories({
+        filter: {
+          set_code_category: false,
+          code_category: '',
+          set_name: false,
+          name: '',
+          set_description: true,
+          description: '',
+        },
+        limit: 10,
+        page: 1,
+        order: 'created_at',
+        sort: 'DESC',
+      })
+      const options = response.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
       }))
 
-      return options
+      setCategoryOptions(options)
     } catch (error) {
       console.error(error)
-      return []
     }
   }
 
-  const fetchCategoryName = async (category_id) => {
-    if (category_id) {
-      try {
-        const response = await getRawMaterialCategoryById(category_id)
-        const category = response.response?.data
-        if (category) {
-          setCategoryName(category.name || '')
-        }
-      } catch (error) {
-        console.error(error)
-      }
-    } else {
-      setCategoryName('')
-    }
-  }
-
-  const loadUnit = async (inputValue: any) => {
+  const fetchUnits = async () => {
     try {
-      const requestBody = InitialFilterRawMaterial
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
-      const data = await getRawMaterialUnits(requestBody)
-
-      const options = data.response?.data?.map((item) => ({
+      const response = await getRawMaterialUnits({
+        filter: {
+          set_name: false,
+          name: '',
+        },
+        limit: 10,
+        page: 1,
+        order: 'name',
+        sort: 'ASC',
+      })
+      const options = response.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
       }))
 
-      return options
+      setUnitOptions(options)
     } catch (error) {
       console.error(error)
-      return []
     }
   }
-
-  const fetchSmallUnitName = async (small_unit_id) => {
-    if (small_unit_id) {
-      try {
-        const response = await getRawMaterialUnitById(small_unit_id)
-        const small_unit = response.response?.data
-        if (small_unit) {
-          setSmallUnitName(small_unit.name || '')
-        }
-      } catch (error) {
-        console.error(error)
-      }
-    } else {
-      setSmallUnitName('')
-    }
-  }
-
-  const fetchLargeUnitName = async (large_unit_id) => {
-    if (large_unit_id) {
-      try {
-        const response = await getRawMaterialUnitById(large_unit_id)
-        const large_unit = response.response?.data
-        if (large_unit) {
-          setLargeUnitName(large_unit.name || '')
-        }
-      } catch (error) {
-        console.error(error)
-      }
-    } else {
-      setLargeUnitName('')
-    }
-  }
-
-  const [selectedFile, setSelectedFile] = useState<any>()
 
   const handleFileChange = (event) => {
     const file = event.target.files[0]
@@ -202,6 +159,29 @@ const RawMaterialForm = () => {
         return
       }
 
+      if (newSmallUnit) {
+        const response = await createRawMaterialUnit({
+          name: newSmallUnit.value,
+        })
+        values.small_unit_id = response.response?.data?.guid
+      }
+
+      if (newLargeUnit) {
+        const response = await createRawMaterialUnit({
+          name: newLargeUnit.value,
+        })
+        values.large_unit_id = response.response?.data?.guid
+      }
+
+      if (newCategory) {
+        const response = await createRawMaterialCategory({
+          code_category: '-',
+          name: newCategory.value,
+          description: '-',
+        })
+        values.category_id = response.response?.data?.guid
+      }
+
       updateRawMaterial(id, values)
         .then((data) => {
           navigate('/master-data/raw-material/list')
@@ -227,6 +207,9 @@ const RawMaterialForm = () => {
         order_number: data?.order_number || 1,
         status_raw_material: data?.status_raw_material || 'non-active',
       })
+      setSmallUnitLabel(data?.small_unit_name ?? '')
+      setLargeUnitLabel(data?.large_unit_name ?? '')
+      setCategoryLabel(data?.category_data?.name ?? '')
     }
   }, [response])
 
@@ -236,37 +219,10 @@ const RawMaterialForm = () => {
     }
   }, [location])
 
-  // Update the category name when category_id changes
   useEffect(() => {
-    fetchCategoryName(values.category_id)
-    fetchSmallUnitName(values.small_unit_id)
-    fetchLargeUnitName(values.large_unit_id)
-  }, [values])
-
-  const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
+    fetchCategories()
+    fetchUnits()
   }, [])
-
-  const {getInputProps} = useDropzone({onDrop})
-
-  const processFile = async (acceptedFiles) => {
-    const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
-
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
-          }
-          reader.readAsDataURL(file)
-        })
-      })
-    )
-    setFiles(arrFiles)
-  }
 
   return (
     <div className='row'>
@@ -392,15 +348,25 @@ const RawMaterialForm = () => {
                   <div className='col-md-6 mb-10'>
                     <label className='required form-label'>Category</label>
                     <DropdownAsyncSelect
-                      loadOptions={loadCategory}
-                      placeholder='Select Category'
+                      placeholder='Select Small unit'
                       isValid={!Boolean(errors?.category_id)}
                       errorMessage={errors?.category_id}
                       isDisabled={isReadOnly}
                       value={
-                        values.category_id ? {label: categoryName, value: values.category_id} : null
+                        values.category_id ? {label: categoryLabel, value: values.category_id} : ''
                       }
-                      onChange={(e: any) => setValues({...values, category_id: e.value})}
+                      onChange={(e: any) => {
+                        setValues({...values, category_id: e.value})
+                        setCategoryLabel(e.label) // Update the label
+                      }}
+                      isCreatable
+                      options={categoryOptions.concat(newCategory ? [newCategory] : [])}
+                      onCreateOption={(inputValue) => {
+                        const createdCategory = {value: inputValue, label: inputValue}
+                        setNewCategory(createdCategory)
+                        setCategoryLabel(inputValue) // Update the label
+                        setValues({...values, category_id: inputValue})
+                      }}
                     />
                   </div>
                   <div className='col-md-4 mb-10'>
@@ -438,17 +404,27 @@ const RawMaterialForm = () => {
                   <div className='col-md-4 mb-10'>
                     <label className='required form-label'>Unit Small</label>
                     <DropdownAsyncSelect
-                      loadOptions={loadUnit}
-                      placeholder='Select Category'
+                      placeholder='Select Small unit'
                       isValid={!Boolean(errors?.small_unit_id)}
                       errorMessage={errors?.small_unit_id}
                       isDisabled={isReadOnly}
                       value={
                         values.small_unit_id
-                          ? {label: smallUnitName, value: values.small_unit_id}
-                          : null
+                          ? {label: smallUnitLabel, value: values.small_unit_id}
+                          : ''
                       }
-                      onChange={(e: any) => setValues({...values, small_unit_id: e.value})}
+                      onChange={(e: any) => {
+                        setValues({...values, small_unit_id: e.value})
+                        setSmallUnitLabel(e.label) // Update the label
+                      }}
+                      isCreatable
+                      options={unitOptions.concat(newSmallUnit ? [newSmallUnit] : [])}
+                      onCreateOption={(inputValue) => {
+                        const createdSmallUnit = {value: inputValue, label: inputValue}
+                        setNewSmallUnit(createdSmallUnit)
+                        setSmallUnitLabel(inputValue) // Update the label
+                        setValues({...values, small_unit_id: inputValue})
+                      }}
                     />
                   </div>
                   <div className='col-md-4 mb-10'>
@@ -466,17 +442,27 @@ const RawMaterialForm = () => {
                   <div className='col-md-4 mb-10'>
                     <label className='required form-label'>Unit Large</label>
                     <DropdownAsyncSelect
-                      loadOptions={loadUnit}
-                      placeholder='Select Category'
+                      placeholder='Select Large Unit'
                       isValid={!Boolean(errors?.large_unit_id)}
                       errorMessage={errors?.large_unit_id}
                       isDisabled={isReadOnly}
                       value={
                         values.large_unit_id
-                          ? {label: largeUnitName, value: values.large_unit_id}
-                          : null
+                          ? {label: largeUnitLabel, value: values.large_unit_id}
+                          : ''
                       }
-                      onChange={(e: any) => setValues({...values, large_unit_id: e.value})}
+                      onChange={(e: any) => {
+                        setValues({...values, large_unit_id: e.value})
+                        setLargeUnitLabel(e.label) // Update the label
+                      }}
+                      isCreatable
+                      options={unitOptions.concat(newSmallUnit ? [newSmallUnit] : [])}
+                      onCreateOption={(inputValue) => {
+                        const createdLargeUnit = {value: inputValue, label: inputValue}
+                        setNewLargeUnit(createdLargeUnit)
+                        setLargeUnitLabel(inputValue) // Update the label
+                        setValues({...values, large_unit_id: inputValue})
+                      }}
                     />
                   </div>
                   <div className='col-md-12 mb-10'>

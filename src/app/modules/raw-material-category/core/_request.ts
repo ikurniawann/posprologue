@@ -27,4 +27,10 @@ const getRawMaterialCategoryById = (
     .then((d: AxiosResponse<BaseResponse<RawMaterialCategory>>) => d.data)
 }
 
-export {getRawMaterialCategories, getRawMaterialCategoryById}
+const createRawMaterialCategory = (body: RawMaterialCategory): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${RAW_MATERIAL_CATEGORY_API_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+export {getRawMaterialCategories, getRawMaterialCategoryById, createRawMaterialCategory}
