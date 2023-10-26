@@ -41,35 +41,35 @@ const generalInformationScheme = Yup.object().shape({
       value: Yup.string(),
     })
     .required('Brand tidak boleh kosong')
-    .default([]),
+    .default(null),
   sub_brand: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
     .required('Sub Brand tidak boleh kosong')
-    .default([]),
+    .default(null),
   area: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
     .required('Area tidak boleh kosong')
-    .default([]),
+    .default(null),
   region: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
     .required('Region tidak boleh kosong')
-    .default([]),
+    .default(null),
   city: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
     .required('City tidak boleh kosong')
-    .default([]),
+    .default(null),
   address: Yup.string().nullable().default(''),
   phone_number: Yup.string().nullable().default(''),
   email: Yup.string().nullable().default(''),

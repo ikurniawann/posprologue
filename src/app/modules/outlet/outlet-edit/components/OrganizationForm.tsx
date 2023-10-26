@@ -85,14 +85,14 @@ const organizationScheme = Yup.object().shape({
       value: Yup.string(),
     })
     .nullable()
-    .default([]),
+    .default(null),
   organization_name: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
     .nullable()
-    .default([]),
+    .default(null),
   bank_account: Yup.string().nullable().default(''),
 })
 
