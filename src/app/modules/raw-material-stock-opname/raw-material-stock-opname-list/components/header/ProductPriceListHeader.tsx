@@ -1,5 +1,4 @@
 import {ProductPriceListSearchComponent} from './ProductPriceListSearchComponent'
-import {ProductPriceListToolbar} from './ProductPriceListToolbar'
 import { RawMaterialStockOpnameFilter } from './RawMaterialStockOpnameFilter'
 
 const ProductPriceListHeader = () => {
@@ -7,7 +6,9 @@ const ProductPriceListHeader = () => {
     <div className='card-header border-0 pt-6'>
       <ProductPriceListSearchComponent />
       <div className='card-toolbar'>
-        <ProductPriceListToolbar />
+      <button className='btn btn-primary btn-sm me-5' type='button'>
+          Download
+        </button>
         <RawMaterialStockOpnameFilter />
       </div>
     </div>

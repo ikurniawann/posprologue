@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
+import { ProductPriceListToolbar } from './ProductPriceListToolbar'
 
 const ProductPriceListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -26,7 +27,7 @@ const ProductPriceListSearchComponent = () => {
   return (
     <div className='card-title'>
       {/* begin::Search */}
-      <div className='d-flex align-items-center position-relative my-1'>
+      <div className='d-flex align-items-center position-relative my-1 me-5'>
         <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
         <input
           type='text'
@@ -38,6 +39,7 @@ const ProductPriceListSearchComponent = () => {
         />
       </div>
       {/* end::Search */}
+      <ProductPriceListToolbar />
     </div>
   )
 }

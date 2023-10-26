@@ -1,21 +1,21 @@
 // @ts-nocheck
-import {Column} from 'react-table'
-import {ProductInfoCell} from './ProductInfoCell'
-import {ProductSelectionCell} from './ProductSelectionCell'
-import {ProductCustomHeader} from './ProductCustomHeader'
-import {Product} from '../../core/_models'
-import {ProductSelectionHeader} from './ProductSelectionHeader'
-import {ProductActionsCell} from './ProductActionsCell'
-import {ProductCategoryCell} from './ProductCategoryCell'
-import {ProductDescriptionCell} from './ProductDescriptionCell'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import { Column } from 'react-table'
+import { ProductInfoCell } from './ProductInfoCell'
+import { ProductSelectionCell } from './ProductSelectionCell'
+import { ProductCustomHeader } from './ProductCustomHeader'
+import { Product } from '../../core/_models'
+import { ProductSelectionHeader } from './ProductSelectionHeader'
+import { ProductActionsCell } from './ProductActionsCell'
+import { ProductCategoryCell } from './ProductCategoryCell'
+import { ProductDescriptionCell } from './ProductDescriptionCell'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 
 const productsColumns: ReadonlyArray<Column<Product>> = [
   {
     Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
     id: 'no',
     Cell: (props) => {
-      console.log({props})
+      console.log({ props })
       return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
     },
   },
@@ -27,22 +27,23 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
+    ),
+    id: 'category',
+    Cell: ({...props}) => <ProductCategoryCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Code' className='min-w-125px pb-3' />
     ),
     id: 'variant',
-    Cell: ({...props}) => (
-      <div className='d-flex flex-column align-items-center h-100' style={{flexGrow: 1}}>
-        <div
-          className='border-bottom-dashed w-100 py-3 d-flex flex-column'
-          style={{borderColor: '#ccc', borderWidth: '1px'}}
-        >
-          <span>BAR-001</span>
-          <span className='text-muted'>SKU-001</span>
-        </div>
-        <div className='w-100 py-3 d-flex flex-column'>
-          <span>BAR-002</span>
-          <span className='text-muted'>SKU-002</span>
-        </div>
+    Cell: ({ ...props }) => (
+      <div
+        className='border-bottom-dashed w-100 py-3 d-flex flex-column'
+        style={{ borderColor: '#ccc', borderWidth: '1px' }}
+      >
+        <span>BAR-00{props.row.index + 1}</span>
+        <span className='text-muted'>SKU-00{props.row.index + 1}</span>
       </div>
     ),
   },
@@ -51,20 +52,8 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
       <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
     ),
     id: 'Sell Price',
-    Cell: ({...props}) => (
-      <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
-        <div className='d-flex flex-column align-items-center h-100'>
-          <div
-            className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
-            style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
-          >
-            <span>Rp 100.000</span>
-          </div>
-          <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <span>Rp. 105.000</span>
-          </div>
-        </div>
-      </div>
+    Cell: ({ ...props }) => (
+      <span>Rp. 105.000</span>
     ),
   },
   {
@@ -72,20 +61,8 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
       <ProductCustomHeader tableProps={props} title='Stock' className='min-w-125px pb-3' />
     ),
     id: 'Quantity',
-    Cell: ({...props}) => (
-      <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
-        <div className='d-flex flex-column align-items-center h-100'>
-          <div
-            className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
-            style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
-          >
-            <span>127</span>
-          </div>
-          <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <span>345</span>
-          </div>
-        </div>
-      </div>
+    Cell: ({ ...props }) => (
+      <span>345 ml</span>
     ),
   },
   {
@@ -93,22 +70,14 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
       <ProductCustomHeader tableProps={props} title='Status Stock' className='min-w-125px pb-3' />
     ),
     id: 'Status Stock',
-    Cell: ({...props}) => (
-      <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
-        <div className='d-flex flex-column align-items-center h-100'>
-          <div
-            className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
-            style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
-          >
-            <span>Below Minimum</span>
-          </div>
-          <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <span>Normal</span>
-          </div>
-        </div>
+    Cell: ({ ...props }) => {
+      const isBelow = props.row.index < 4
+      return <div
+        className={`badge text-${isBelow? 'danger' : 'success'} bg-light-${isBelow? 'danger' : 'success'}`}>
+        {isBelow? 'Below Minimum' : 'Normal'}
       </div>
-    ),
+    },
   },
 ]
 
-export {productsColumns}
+export { productsColumns }

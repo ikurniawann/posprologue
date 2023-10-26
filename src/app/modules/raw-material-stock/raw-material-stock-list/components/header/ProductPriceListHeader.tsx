@@ -7,7 +7,6 @@ const ProductPriceListHeader = () => {
     <div className='card-header border-0 pt-6'>
       <ProductPriceListSearchComponent />
       <div className='card-toolbar'>
-        <ProductPriceListToolbar />
         <RawMaterialStockListFilter />
       </div>
     </div>
