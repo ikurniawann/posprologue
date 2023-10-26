@@ -85,6 +85,10 @@ const PrivateRoutes = () => {
 
   const RawMaterialPage = lazy(() => import('../modules/raw-material/RawMaterialPage'))
 
+  const RawMaterialCategoryPage = lazy(
+    () => import('../modules/raw-material-category/RawMaterialCategoryPage')
+  )
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -136,6 +140,14 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <RawMaterialPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='master-data/raw-material/category/*'
+          element={
+            <SuspensedView>
+              <RawMaterialCategoryPage />
             </SuspensedView>
           }
         />

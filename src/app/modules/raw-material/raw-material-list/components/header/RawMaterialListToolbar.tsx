@@ -3,7 +3,7 @@ import {KTIcon} from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
 import {RawMaterialListFilter} from './RawMaterialListFilter'
 
-const RawMaterialListToolbar = () => {
+const RawMaterialListToolbar = ({searchName, onSearchNameChange}) => {
   const {setItemIdForUpdate} = useListView()
   const openAddUserModal = () => {
     setItemIdForUpdate(null)
@@ -11,7 +11,7 @@ const RawMaterialListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <RawMaterialListFilter />
+      <RawMaterialListFilter searchName={searchName} onSearchNameChange={onSearchNameChange} />
 
       {/* begin::Add Raw Material */}
       <Link to='/master-data/raw-material/add'>

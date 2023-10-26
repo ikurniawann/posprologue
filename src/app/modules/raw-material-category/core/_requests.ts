@@ -33,4 +33,25 @@ const createRawMaterialCategory = (body: RawMaterialCategory): Promise<BaseRespo
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-export {getRawMaterialCategories, getRawMaterialCategoryById, createRawMaterialCategory}
+const updateRawMaterialCategory = (
+  id: string,
+  body: RawMaterialCategory
+): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${RAW_MATERIAL_CATEGORY_API_URL}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const deleteRawMaterialCategory = (id: string): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${RAW_MATERIAL_CATEGORY_API_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+export {
+  getRawMaterialCategories,
+  getRawMaterialCategoryById,
+  createRawMaterialCategory,
+  updateRawMaterialCategory,
+  deleteRawMaterialCategory,
+}
