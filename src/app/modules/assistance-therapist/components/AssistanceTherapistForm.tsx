@@ -1,12 +1,12 @@
-import { KTIcon } from '@/_metronic/helpers/components/KTIcon'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { useFormik } from 'formik'
-import { FC, useEffect, useState } from 'react'
+import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {useFormik} from 'formik'
+import {FC, useEffect, useState} from 'react'
 import * as Yup from 'yup'
-import { useAssistanceTherapistForm } from '../core/AssistanceTherapistFormProvider'
-import { useDetailResponse } from '../core/DetailResponseProvider'
-import { CreateAssistanceTherapistTable } from '../create-assistance-therapist-list/table/CreateAssistanceTherapistListTable'
-import { DropdownEmployee } from './DropdownEmployee'
+import {useAssistanceTherapistForm} from '../core/AssistanceTherapistFormProvider'
+import {useDetailResponse} from '../core/DetailResponseProvider'
+import {CreateAssistanceTherapistTable} from '../create-assistance-therapist-list/table/CreateAssistanceTherapistListTable'
+import {DropdownEmployee} from './DropdownEmployee'
 
 type Props = {
   closeModal: () => void
@@ -22,21 +22,21 @@ const assistanceTherapistScheme = Yup.object().shape({
       value: Yup.string(),
     })
     .required('Outlet tidak boleh kosong')
-    .default([]),
+    .default(null),
   outlet_to: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
     .required('Outlet tidak boleh kosong')
-    .default([]),
+    .default(null),
   employee: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
     .required('Employee tidak boleh kosong')
-    .default([]),
+    .default(null),
 })
 
 type AssistanceTherapistInitialValue = {
@@ -81,19 +81,23 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
     validateOnMount: false,
     validateOnBlur: true,
     onSubmit: (values) => {
-      assistanceTherapistListValue.push(values)
-      updateAssistanceTherapistListValue(assistanceTherapistListValue)
-      setValues({
-        outlet_from: null,
-        outlet_to: null,
-        employee: null,
-      })
+      if (Boolean(values)) {
+        assistanceTherapistListValue.push(values)
+        updateAssistanceTherapistListValue(assistanceTherapistListValue)
+        setValues({
+          outlet_from: null,
+          outlet_to: null,
+          employee: null,
+        })
+      }
     },
   })
 
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'outlet_from') {
       setFieldValue('outlet_from', value || null)
+      setFieldValue('outlet_to', null)
+      setFieldValue('employee', null)
       updateAssistanceTherapistFormValue(value)
     } else if (name === 'outlet_to') {
       setFieldValue('outlet_to', value || null)
@@ -118,7 +122,11 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
 
   useEffect(() => {
     updateAssistanceTherapistListValue(assistanceTherapistListValue)
+    updateAssistanceTherapistFormValid(isValid)
   }, [assistanceTherapistListValue, isValid, values])
+
+  console.log(assistanceTherapistListValue)
+  console.log(Boolean(assistanceTherapistListValue.length > 0))
 
   return (
     <>
@@ -132,10 +140,10 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
               onChange={onChangeSelected('outlet_from')}
               placeholder='Select Outlet'
               onBlur={handleBlur('outlet_from')}
-              isValid={!Boolean(errors?.outlet_from)}
+              isValid={Boolean(values.outlet_from)}
               isDisabled={isReadOnly}
             />
-            {Boolean(errors?.outlet_from) && touched.outlet_from && errors?.outlet_from && (
+            {!Boolean(values.outlet_from) && touched?.outlet_from && (
               <span className='text-danger mt-2'>{errors?.outlet_from?.toString()}</span>
             )}
           </div>
@@ -148,10 +156,11 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
                 currentValue={values.employee || null}
                 onValueChange={(newValue) => {
                   setFieldValue('employee', newValue)
+                  setFieldValue('outlet_to', null)
                 }}
                 onBlur={handleBlur('employee')}
                 errorMessage={touched?.employee ? errors?.employee?.toString() : ''}
-                isValid={!Boolean(errors.employee)}
+                isValid={Boolean(values.employee)}
                 isDisabled={isReadOnly}
               />
             )}
@@ -167,16 +176,20 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
               onChange={onChangeSelected('outlet_to')}
               placeholder='Select Outlet'
               onBlur={handleBlur('outlet_to')}
-              isValid={!Boolean(errors?.outlet_to)}
+              isValid={Boolean(values.outlet_to)}
               isDisabled={isReadOnly}
             />
-            {Boolean(errors?.outlet_to) && touched.outlet_to && errors?.outlet_to && (
+            {!Boolean(values.outlet_to) && touched?.outlet_to && (
               <span className='text-danger mt-2'>{errors?.outlet_to?.toString()}</span>
             )}
           </div>
         )}
         <div className='col-12 mb-10'>
-          <button type='submit' className='btn btn-primary w-100' disabled={!isValid}>
+          <button
+            type='submit'
+            className='btn btn-primary w-100'
+            disabled={!Boolean(values.outlet_to)}
+          >
             <KTIcon iconName='plus' className='fs-2' />
             Add
           </button>
@@ -218,7 +231,11 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
             <button type='button' className='btn btn-light me-5' onClick={closeModal}>
               {isReadOnly ? 'Back' : 'Cancel'}
             </button>
-            <button type='submit' className='btn btn-primary' disabled={!isValid}>
+            <button
+              type='submit'
+              className='btn btn-primary'
+              disabled={!Boolean(assistanceTherapistListValue.length > 0)}
+            >
               Save
             </button>
           </div>
