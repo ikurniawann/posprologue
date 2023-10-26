@@ -1,7 +1,7 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { axios } from '@/_metronic/helpers/network/Axios'
-import { AxiosResponse } from 'axios'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {axios} from '@/_metronic/helpers/network/Axios'
+import {AxiosResponse} from 'axios'
 import {
   AssistanceTherapistResponse,
   FilterAssistanceTherapist,
@@ -43,12 +43,17 @@ const createAssistanceTherapist = (body: any): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const updateAssistanceTherapist = (
-  id: string | undefined,
-  body: any
-): Promise<BaseResponse<any>> => {
+const updateAssistanceTherapist = (id: string | undefined): Promise<BaseResponse<any>> => {
+  let body: any = null
+  if (id) {
+    const body = {
+      logPerbantuanList: [{guid_log: id}],
+    }
+    console.log(body)
+  }
+
   return axios
-    .put(`${USER_MANAGEMENT_API_URL}${UPDATE_ASSISTAMCE_THERAPIST}/${id}`, body)
+    .put(`${USER_MANAGEMENT_API_URL}${UPDATE_ASSISTAMCE_THERAPIST}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
@@ -57,6 +62,5 @@ export {
   deleteAssistanceTherapist,
   getAssistanceTherapist,
   getMappingOutletPic,
-  updateAssistanceTherapist
+  updateAssistanceTherapist,
 }
-
