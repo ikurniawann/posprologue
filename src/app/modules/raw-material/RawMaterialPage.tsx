@@ -1,6 +1,7 @@
 import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {RawMaterialListWrapper} from './raw-material-list/RawMaterialList'
+import RawMaterialDetailWrapper from './raw-material-detail/RawMaterialDetail'
 
 const rawMaterialBreadCrumbs: Array<PageLink> = []
 
@@ -39,6 +40,7 @@ const RawMaterialPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>Add Raw Material</PageTitle>
+              <RawMaterialDetailWrapper />
             </>
           }
         />
@@ -49,6 +51,18 @@ const RawMaterialPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>Raw Material Edit</PageTitle>
+              <RawMaterialDetailWrapper />
+            </>
+          }
+        />
+      </Route>
+      <Route element={<Outlet />}>
+        <Route
+          path='detail/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>Raw Material Detail</PageTitle>
+              <RawMaterialDetailWrapper />
             </>
           }
         />

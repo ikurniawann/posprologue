@@ -22,7 +22,7 @@ export type RawMaterial = {
   sku?: string
   guid?: string
   name?: string
-  weight?: number
+  weight?: string
   barcode?: string
   conversion?: number
   created_at?: string
@@ -53,7 +53,23 @@ export type Category = {
   code_category?: string
 }
 
+export type FilterRawMaterialUnit = {
+  set_name?: boolean
+  name?: string
+}
+
+export type RawMaterialUnit = {
+  guid?: string
+  name?: string
+  created_at?: string
+  created_by?: string
+  updated_at?: string
+  updated_by?: string
+}
+
 export type RawMaterialQueryResponse = BaseResponse<Array<RawMaterial>>
+
+export type RawMaterialUnitQueryResponse = BaseResponse<Array<RawMaterialUnit>>
 
 export const initialFilter: BaseRequest<FilterRawMaterial> = {
   filter: {
@@ -76,4 +92,15 @@ export const initialFilter: BaseRequest<FilterRawMaterial> = {
   page: 1,
   order: 'order_number',
   sort: 'ASC',
+}
+
+export const initialFilterUnit: BaseRequest<FilterRawMaterialUnit> = {
+  filter: {
+    set_name: false,
+    name: '',
+  },
+  limit: 10,
+  page: 1,
+  order: 'name',
+  sort: 'DESC',
 }

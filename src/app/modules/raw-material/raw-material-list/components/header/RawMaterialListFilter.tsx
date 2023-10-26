@@ -122,6 +122,7 @@ const RawMaterialListFilter = () => {
               onChange={(e) =>
                 setFilterValue({...filterValue, small_unit: e.target.value, set_small_unit: true})
               }
+              value={filterValue?.small_unit}
             >
               <option value=''>All</option>
               {smallUnits &&
@@ -143,6 +144,7 @@ const RawMaterialListFilter = () => {
               onChange={(e) =>
                 setFilterValue({...filterValue, large_unit: e.target.value, set_large_unit: true})
               }
+              value={filterValue?.large_unit}
             >
               <option value=''>All</option>
               {largeUnits &&
