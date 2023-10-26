@@ -15,10 +15,11 @@ import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useProductForm} from '../core/ProductFormProvider'
 import {mediaUpload} from '@/app/core/media/_requests'
 import {divide} from 'lodash'
+import {ProductCollection} from './ProductCollection'
 
 const productScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
-  tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
+  tags: Yup.array().nullable().default([]),
   description: Yup.string().nullable().default(''),
   image_thumbnail_url: Yup.string().nullable().default(''),
   images_url: Yup.array().of(Yup.string()).nullable().default([]),
@@ -55,10 +56,10 @@ const ProductGeneral = () => {
   const [selectedFile, setSelectedFile] = useState<any>()
   const [files, setFiles] = useState<any>([])
   const [tags, setTags] = useState<OptionType[]>([])
-  const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
   const {id} = useParams()
-  const {data, refetch} = useDetailResponse()
+  const {data, refetch, file, uploadLoading, setUploadLoading, setFileUrl, isReadOnly} =
+    useDetailResponse()
   const navigate = useNavigate()
   const {
     generatedVariants,
@@ -181,6 +182,13 @@ const ProductGeneral = () => {
   }, [id, data])
 
   useEffect(() => {
+    if (file) {
+      // setFieldValue('image_thumb_nail_url', file)
+      handleUploadFile(file)
+    }
+  }, [file])
+
+  useEffect(() => {
     updateGeneralFormValid(isValid)
     updateGeneralFormValue(values)
   }, [values, isValid])
@@ -190,7 +198,11 @@ const ProductGeneral = () => {
   }, [])
 
   const handleFileChange = async (event) => {
-    const file = event.target.files[0]
+    const file = event.target.files?.[0]
+    handleUploadFile(file)
+  }
+
+  const handleUploadFile = async (file: any) => {
     if (file) {
       try {
         setUploadLoading(true)
@@ -199,6 +211,7 @@ const ProductGeneral = () => {
         if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
           setSelectedFile({...selectedFile, preview: res?.data?.url})
           setFieldValue('image_thumbnail_url', res?.data?.url)
+          setFileUrl(res?.data?.url)
         }
       } catch (error) {
         console.error(error)
@@ -254,8 +267,6 @@ const ProductGeneral = () => {
 
     return isValid
   }, [generatedVariants])
-
-  console.log({values})
 
   return (
     <>
@@ -338,8 +349,7 @@ const ProductGeneral = () => {
                   </span>
                 </div>
                 <div className='text-muted fs-7'>
-                  Set the category thumbnail image. Only *.png, *.jpg and *.jpeg image files are
-                  accepted
+                  Set the thumbnail image, only *.png, *.jpg and *.jpeg image files are accepted
                 </div>
               </div>
             </div>
@@ -354,30 +364,30 @@ const ProductGeneral = () => {
             </div>
             <div className='card-body pt-0'>
               <div className='row'>
-                <div className='mb-10 col-12 col-lg-6'>
+                <div className='mb-10 col-12'>
                   <InputGroup
-                    label='Product Name'
+                    label='Name'
                     placeholder='Product name'
                     onChange={handleChange('name')}
                     onBlur={handleBlur('name')}
                     value={values.name}
                     isValid={!Boolean(errors.name)}
                     errorMessage={touched?.name ? (errors.name as string) : ''}
+                    readOnly={isReadOnly}
                   />
                 </div>
                 <div className='mb-10 col-12 col-lg-6'>
                   <InputGroup
-                    label='Product Code'
+                    label='Code'
                     placeholder='Product code'
                     onChange={handleChange('code_product')}
                     onBlur={handleBlur('code_product')}
                     value={values.code_product}
                     isValid={!Boolean(errors.code_product)}
                     errorMessage={touched?.code_product ? (errors.code_product as string) : ''}
+                    readOnly={isReadOnly}
                   />
                 </div>
-              </div>
-              <div className='row'>
                 <ProductCategory
                   currentValue={values.category}
                   onValueChange={(newValue) => {
@@ -387,9 +397,13 @@ const ProductGeneral = () => {
                   onBlur={handleBlur('category')}
                   errorMessage={touched?.category ? errors?.category?.toString() : ''}
                   isValid={!Boolean(errors.category)}
+                  readOnly={isReadOnly}
                 />
+              </div>
+              <div className='row'>
+                <ProductCollection />
                 <div className='col-6 mb-10'>
-                  <label className='required form-label'>Tags</label>
+                  <label className='form-label'>Tags</label>
                   <DropdownSelect
                     options={tags}
                     isCreatable
@@ -405,6 +419,7 @@ const ProductGeneral = () => {
                     onBlur={handleBlur('tags')}
                     value={values.tags}
                     placeholder='Select/create tags'
+                    isDisabled={isReadOnly}
                   />
                   {touched.tags && errors?.tags && (
                     <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
@@ -413,11 +428,12 @@ const ProductGeneral = () => {
               </div>
               <div className='row'>
                 <div className='col-12'>
-                  <label className='required form-label'>Description</label>
+                  <label className='form-label'>Description</label>
                   <ReactQuill
                     theme='snow'
                     value={values.description}
                     onChange={handleChange('description')}
+                    readOnly={isReadOnly}
                     // onBlur={handleBlur('description')}
                   />
                 </div>
@@ -436,6 +452,7 @@ const ProductGeneral = () => {
                   {...getInputProps()}
                   className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
                   style={{display: 'block'}}
+                  disabled={isReadOnly}
                 />
                 <div className='dropzone' id='kt_ecommerce_add_product_media'>
                   {values?.images_url?.length === 0 && (
@@ -462,22 +479,24 @@ const ProductGeneral = () => {
                             <div className='ratio ratio-1x1 w-100'>
                               <img src={file} className='rounded object-fit-cover' />
                             </div>
-                            <button
-                              className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                              data-kt-image-input-action='change'
-                              data-bs-toggle='tooltip'
-                              title='Change avatar'
-                              type='button'
-                              onClick={() => {
-                                const copyFiles = [...values.images_url]
-                                setFieldValue(
-                                  'images_url',
-                                  copyFiles.filter((_, i) => i !== index)
-                                )
-                              }}
-                            >
-                              <KTIcon iconName='abstract-11' />
-                            </button>
+                            {!isReadOnly && (
+                              <button
+                                className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                data-kt-image-input-action='change'
+                                data-bs-toggle='tooltip'
+                                title='Change avatar'
+                                type='button'
+                                onClick={() => {
+                                  const copyFiles = [...values.images_url]
+                                  setFieldValue(
+                                    'images_url',
+                                    copyFiles.filter((_, i) => i !== index)
+                                  )
+                                }}
+                              >
+                                <KTIcon iconName='abstract-11' />
+                              </button>
+                            )}
                           </div>
                         </div>
                       ))}
@@ -491,16 +510,18 @@ const ProductGeneral = () => {
           <div className='d-flex justify-content-end mt-5'>
             <Link to='/master-data/product/list'>
               <a href='#' className='btn btn-light me-5'>
-                Cancel
+                {isReadOnly ? 'Back' : 'Cancel'}
               </a>
             </Link>
-            <button
-              className='btn btn-primary'
-              disabled={!isValid || !isGeneratedVariantsValid()}
-              type='submit'
-            >
-              Save Changes
-            </button>
+            {!isReadOnly && (
+              <button
+                className='btn btn-primary'
+                disabled={!isValid || !isGeneratedVariantsValid()}
+                type='submit'
+              >
+                Save Changes
+              </button>
+            )}
           </div>
         </div>
       </form>

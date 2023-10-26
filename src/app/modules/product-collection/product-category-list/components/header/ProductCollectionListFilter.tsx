@@ -1,15 +1,11 @@
-import {forecaseTargetSalesColumns} from '@/app/modules/forecast-target-sales/forecast-target-sales-list/table/columns/_columns'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {KTIcon} from '@/_metronic/helpers'
-import {initial} from 'lodash'
 import {useEffect, useState} from 'react'
-import {useLocation} from 'react-router-dom'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {initialFilter} from '../../../core/_models'
 
 const ProductCollectionListFilter = () => {
-  const location = useLocation()
   const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const {isLoading} = useQueryResponse()
@@ -83,9 +79,9 @@ const ProductCollectionListFilter = () => {
             <label className='form-label fs-6 fw-bold'>Description:</label>
             <input
               type='text'
-              id='code'
+              id='description'
               className='form-control form-control-solid'
-              placeholder='Code'
+              placeholder='Description'
               value={filterValue?.description}
               onChange={(e) =>
                 setFilterValue({

@@ -37,7 +37,7 @@ const ProductVariant = () => {
 
   const {id} = useParams()
   const navigate = useNavigate()
-  const {data} = useDetailResponse()
+  const {data, isReadOnly} = useDetailResponse()
   const {swal} = useSwal()
   const {
     generatedVariants,
@@ -578,6 +578,7 @@ const ProductVariant = () => {
                     value={form?.variantType}
                     onChange={onChangeVariantType(ix)}
                     isClearable
+                    isDisabled={isReadOnly}
                   />
                 </div>
                 <div style={{flex: '1'}}>
@@ -588,73 +589,81 @@ const ProductVariant = () => {
                     value={form?.variants}
                     isMulti
                     onChange={onChangeVariants(ix)}
+                    isDisabled={isReadOnly}
                   />
                 </div>
-                <button
-                  type='button'
-                  data-repeater-delete=''
-                  disabled={!canDeleteVariant}
-                  onClick={() => deleteVariant(ix)}
-                  className='btn btn-sm btn-icon btn-light-danger'
-                >
-                  <KTIcon iconName='cross' className='fs-1' />
-                </button>
+                {!isReadOnly && (
+                  <button
+                    type='button'
+                    data-repeater-delete=''
+                    disabled={!canDeleteVariant || isReadOnly}
+                    onClick={() => deleteVariant(ix)}
+                    className='btn btn-sm btn-icon btn-light-danger'
+                  >
+                    <KTIcon iconName='cross' className='fs-1' />
+                  </button>
+                )}
               </div>
             ))}
           </div>
-          <div className='form-group mt-5'>
-            <button
-              type='button'
-              data-repeater-create=''
-              className='btn btn-sm btn-light-primary'
-              onClick={addAnotherVariant}
-              disabled={!canAddAnotherVariant}
-            >
-              <i className='ki-duotone ki-plus fs-2'></i>Add another variation
-            </button>
-          </div>
-          <div className='d-flex justify-content-end'>
-            <button
-              className='btn btn-light btn-sm me-3'
-              onClick={() => {
-                updateGeneratedVariants([])
-                setIsVariantGenerated(false)
-              }}
-            >
-              Discard
-            </button>
-            <button
-              className='btn btn-primary btn-sm'
-              disabled={!canGenerate()}
-              onClick={() => {
-                if (generatedVariants && generatedVariants?.length > 0) {
-                  swal
-                    ?.fire({
-                      html: 'Apakah anda yakin ingin mengubah varian pada produk ini? Data yang sudah diubah tidak akan bisa dikembalikan lagi.',
-                      icon: 'warning',
-                      buttonsStyling: false,
-                      confirmButtonText: 'Ya, ubah!',
-                      cancelButtonText: 'Tidak, batal',
-                      showCancelButton: true,
-                      customClass: {
-                        confirmButton: 'btn fw-bold btn-danger',
-                        cancelButton: 'btn fw-bold btn-active-light-primary',
-                      },
-                    })
-                    .then((result) => {
-                      if (result.isConfirmed) {
-                        onGenerateCombinations()
-                      }
-                    })
-                  return
-                }
+          {!isReadOnly && (
+            <>
+              <div className='form-group mt-5'>
+                <button
+                  type='button'
+                  data-repeater-create=''
+                  className='btn btn-sm btn-light-primary'
+                  onClick={addAnotherVariant}
+                  disabled={!canAddAnotherVariant || isReadOnly}
+                >
+                  <i className='ki-duotone ki-plus fs-2'></i>Add another variation
+                </button>
+              </div>
+              <div className='d-flex justify-content-end'>
+                <button
+                  className='btn btn-light btn-sm me-3'
+                  disabled={isReadOnly}
+                  onClick={() => {
+                    updateGeneratedVariants([])
+                    setIsVariantGenerated(false)
+                  }}
+                >
+                  Discard
+                </button>
+                <button
+                  className='btn btn-primary btn-sm'
+                  disabled={!canGenerate() || isReadOnly}
+                  onClick={() => {
+                    if (generatedVariants && generatedVariants?.length > 0) {
+                      swal
+                        ?.fire({
+                          html: 'Apakah anda yakin ingin mengubah varian pada produk ini? Data yang sudah diubah tidak akan bisa dikembalikan lagi.',
+                          icon: 'warning',
+                          buttonsStyling: false,
+                          confirmButtonText: 'Ya, ubah!',
+                          cancelButtonText: 'Tidak, batal',
+                          showCancelButton: true,
+                          customClass: {
+                            confirmButton: 'btn fw-bold btn-danger',
+                            cancelButton: 'btn fw-bold btn-active-light-primary',
+                          },
+                        })
+                        .then((result) => {
+                          if (result.isConfirmed) {
+                            onGenerateCombinations()
+                          }
+                        })
+                      return
+                    }
 
-                onGenerateCombinations()
-              }}
-            >
-              Generate
-            </button>
-          </div>
+                    onGenerateCombinations()
+                  }}
+                >
+                  Generate
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </div>
       {isVariantGenerated && (
@@ -692,12 +701,17 @@ const ProductVariant = () => {
                           ))}
 
                           <td>
-                            <InputGroup value={x?.sku || ''} onChange={onChangeSku(genIndex)} />
+                            <InputGroup
+                              value={x?.sku || ''}
+                              onChange={onChangeSku(genIndex)}
+                              readOnly={isReadOnly}
+                            />
                           </td>
                           <td>
                             <InputGroup
                               value={x?.barcode || ''}
                               onChange={onChangeBarcode(genIndex)}
+                              readOnly={isReadOnly}
                             />
                           </td>
                         </tr>
@@ -713,16 +727,18 @@ const ProductVariant = () => {
       <div className='d-flex justify-content-end mt-5'>
         <Link to='/master-data/product/list'>
           <a href='#' className='btn btn-light me-5'>
-            Cancel
+            {isReadOnly ? 'Back' : 'Cancel'}
           </a>
         </Link>
-        <button
-          className='btn btn-primary'
-          disabled={!generalFormValid || !isGeneratedVariantsValid()}
-          onClick={handleSubmit}
-        >
-          Save Changes
-        </button>
+        {!isReadOnly && (
+          <button
+            className='btn btn-primary'
+            disabled={!generalFormValid || !isGeneratedVariantsValid()}
+            onClick={handleSubmit}
+          >
+            Save Changes
+          </button>
+        )}
       </div>
     </div>
   )

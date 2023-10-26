@@ -2,12 +2,9 @@ import {FilterProductCollection} from '@/app/modules/product-collection/core/_mo
 import {getProductCollections} from '@/app/modules/product-collection/core/_requests'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {
-  DropdownSelectAsyncPaginate,
-  OptionType,
-} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import React, {useEffect, useState} from 'react'
-import {Link, useNavigate, useParams} from 'react-router-dom'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {useEffect} from 'react'
+import {useNavigate, useParams} from 'react-router-dom'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {
   addProductToCollection,
@@ -19,11 +16,10 @@ import {useProductForm} from '../core/ProductFormProvider'
 
 const ProductCollection = () => {
   const {id} = useParams()
-  const {data} = useDetailResponse()
+  const {data, isReadOnly} = useDetailResponse()
   const navigate = useNavigate()
   const {
     collections,
-    generalFormValid,
     generalFormValue,
     generatedVariants,
     isGeneratedVariantsValid,
@@ -167,41 +163,17 @@ const ProductCollection = () => {
   }
 
   return (
-    <>
-      <div className='card card-flush'>
-        <div className='card-header'>
-          <div className='card-title'>
-            <h2>Collection</h2>
-          </div>
-        </div>
-        <div className='card-body pt-0'>
-          <div className='col-12 mb-10'>
-            <label className='required form-label'>Add Collections</label>
-            <DropdownSelectAsyncPaginate
-              loadOptions={loadOptions}
-              placeholder='Select Collections'
-              isMulti
-              value={collections}
-              onChange={(newValue) => updateCollections(newValue as any[])}
-            />
-          </div>
-        </div>
-      </div>
-      <div className='d-flex justify-content-end mt-5'>
-        <Link to='/master-data/product/list'>
-          <a href='#' className='btn btn-light me-5'>
-            Cancel
-          </a>
-        </Link>
-        <button
-          className='btn btn-primary'
-          disabled={!generalFormValid || !isGeneratedVariantsValid()}
-          onClick={handleSubmit}
-        >
-          Save Changes
-        </button>
-      </div>
-    </>
+    <div className='col-6 mb-10'>
+      <label className='form-label'>Collections</label>
+      <DropdownSelectAsyncPaginate
+        loadOptions={loadOptions}
+        placeholder={isReadOnly ? 'No Collection Selected' : 'Select Collections'}
+        isMulti
+        value={collections}
+        onChange={(newValue) => updateCollections(newValue as any[])}
+        isDisabled={isReadOnly}
+      />
+    </div>
   )
 }
 

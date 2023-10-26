@@ -67,6 +67,7 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
               className={clsx(props.className, 'form-select form-select-solid py-2 px-1 border-0')}
             />
           ),
+          ClearIndicator: undefined,
           SelectContainer: (props) => (
             <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
           ),

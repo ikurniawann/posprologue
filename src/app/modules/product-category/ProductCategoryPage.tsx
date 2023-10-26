@@ -32,7 +32,7 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: 'Category',
+    title: 'Product Category List',
     path: '/master-data/product/category/list',
     isSeparator: false,
     isActive: false,

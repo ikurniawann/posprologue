@@ -13,13 +13,6 @@ const ProductListToolbar = () => {
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
       <ProductListFilter />
 
-      {/* begin::Export */}
-      <button type='button' className='btn btn-light-primary me-3'>
-        <KTIcon iconName='exit-up' className='fs-2' />
-        Export
-      </button>
-      {/* end::Export */}
-
       {/* begin::Add user */}
       <Link to='/master-data/product/add'>
         <button type='button' className='btn btn-primary'>

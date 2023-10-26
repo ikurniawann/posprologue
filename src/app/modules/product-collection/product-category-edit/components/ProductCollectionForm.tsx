@@ -142,7 +142,15 @@ const ProductCollectionForm = () => {
                 style={{
                   backgroundImage: `url(${values.image_thumbnail_url})`,
                 }}
-              />
+              >
+                {uploadLoading && (
+                  <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
+                    <div className='spinner-border'>
+                      <span className='sr-only'>Loading...</span>
+                    </div>
+                  </div>
+                )}
+              </div>
               {!isReadOnly && (
                 <label
                   className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
@@ -238,16 +246,14 @@ const ProductCollectionForm = () => {
             </div>
           </div>
         </div>
-        {!isReadOnly && (
-          <div className='d-flex justify-content-end'>
-            <Link to='/master-data/product/collection/list'>
-              <a href='#' className='btn btn-light me-5'>
-                Cancel
-              </a>
-            </Link>
-            <button className='btn btn-primary'>Save Changes</button>
-          </div>
-        )}
+        <div className='d-flex justify-content-end'>
+          <Link to='/master-data/product/collection/list'>
+            <a href='#' className='btn btn-light me-5'>
+              {isReadOnly ? 'Back' : 'Cancel'}
+            </a>
+          </Link>
+          {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
+        </div>
       </div>
     </form>
   )

@@ -4,16 +4,17 @@ import {ProductInfoCell} from './ProductInfoCell'
 import {ProductSelectionCell} from './ProductSelectionCell'
 import {ProductCustomHeader} from './ProductCustomHeader'
 import {Product} from '../../core/_models'
-import {ProductSelectionHeader} from './ProductSelectionHeader'
 import {ProductActionsCell} from './ProductActionsCell'
 import {ProductCategoryCell} from './ProductCategoryCell'
 import {ProductDescriptionCell} from './ProductDescriptionCell'
 
 const productsColumns: ReadonlyArray<Column<Product>> = [
   {
-    Header: (props) => <ProductSelectionHeader tableProps={props} />,
-    id: 'selection',
-    Cell: ({...props}) => <ProductSelectionCell id={props.data[props.row.index].id} />,
+    Header: (props) => <ProductCustomHeader tableProps={props} title='No' />,
+    id: 'no',
+    Cell: (props) => {
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+    },
   },
   {
     Header: (props) => (
@@ -27,6 +28,12 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
       <ProductCustomHeader tableProps={props} title='Name' className='min-w-125px' />
     ),
     accessor: 'name',
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Code' className='min-w-125px' />
+    ),
+    accessor: 'code_product',
   },
   {
     Header: (props) => (

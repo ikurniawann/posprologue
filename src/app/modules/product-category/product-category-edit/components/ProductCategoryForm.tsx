@@ -1,4 +1,6 @@
+import {mediaUpload} from '@/app/core/media/_requests'
 import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {useFormik} from 'formik'
 import {useEffect, useState} from 'react'
@@ -33,6 +35,7 @@ const ProductCategoryForm = () => {
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
   const {data: response} = useQuery(
     `${QUERIES.PRODUCT_CATEGORY_LIST}-category-${id}`,
@@ -45,7 +48,16 @@ const ProductCategoryForm = () => {
     }
   )
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
+  const {
+    handleChange,
+    handleBlur,
+    values,
+    errors,
+    handleSubmit,
+    setValues,
+    setFieldValue,
+    touched,
+  } = useFormik({
     validationSchema: categoryScheme,
     initialValues: categoryInitialValue,
     onSubmit: (values) => {
@@ -84,6 +96,27 @@ const ProductCategoryForm = () => {
     }
   }, [location])
 
+  const handleFileChange = async (event) => {
+    const file = event.target.files[0]
+    if (file) {
+      try {
+        setUploadLoading(true)
+        const res = await mediaUpload(file)
+
+        if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+          // setSelectedFile({...selectedFile, preview: res?.data?.url})
+          setFieldValue('image_thumbnail_url', res?.data?.url)
+        }
+      } catch (error) {
+        console.error(error)
+      } finally {
+        setUploadLoading(false)
+      }
+    } else {
+      // setSelectedFile(null)
+    }
+  }
+
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
@@ -104,20 +137,41 @@ const ProductCategoryForm = () => {
               className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
               data-kt-image-input='true'
             >
-              <div className='image-input-wrapper w-150px h-150px' />
-              <label
-                className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                data-kt-image-input-action='change'
-                data-bs-toggle='tooltip'
-                title='Change avatar'
+              <div
+                className='image-input-wrapper w-150px h-150px'
+                style={{
+                  backgroundImage: `url(${values.image_thumbnail_url})`,
+                }}
               >
-                <i className='ki-duotone ki-pencil fs-7'>
-                  <span className='path1' />
-                  <span className='path2' />
-                </i>
-                <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} />
-                <input type='hidden' name='avatar_remove' disabled={isReadOnly} />
-              </label>
+                {uploadLoading && (
+                  <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
+                    <div className='spinner-border'>
+                      <span className='sr-only'>Loading...</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+              {!isReadOnly && (
+                <label
+                  className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                  data-kt-image-input-action='change'
+                  data-bs-toggle='tooltip'
+                  title='Change avatar'
+                >
+                  <i className='ki-duotone ki-pencil fs-7'>
+                    <span className='path1' />
+                    <span className='path2' />
+                  </i>
+                  <input
+                    type='file'
+                    name='avatar'
+                    accept='.png, .jpg, .jpeg'
+                    disabled={isReadOnly}
+                    onChange={handleFileChange}
+                  />
+                  <input type='hidden' name='avatar_remove' disabled={isReadOnly} />
+                </label>
+              )}
               <span
                 className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
                 data-kt-image-input-action='cancel'
@@ -142,8 +196,7 @@ const ProductCategoryForm = () => {
               </span>
             </div>
             <div className='text-muted fs-7'>
-              Set the category thumbnail image. Only *.png, *.jpg and *.jpeg image files are
-              accepted
+              Set the thumbnail image, only *.png, *.jpg and *.jpeg image files are accepted
             </div>
           </div>
         </div>
@@ -160,7 +213,7 @@ const ProductCategoryForm = () => {
               <div className='col-12 col-lg-6 mb-10'>
                 <InputGroup
                   label='Name'
-                  isValid={!Boolean(errors?.name)}
+                  isValid={!(Boolean(errors?.name) && Boolean(touched.name))}
                   errorMessage={errors?.name}
                   value={values.name}
                   onChange={handleChange('name')}
@@ -171,7 +224,7 @@ const ProductCategoryForm = () => {
               <div className='col-12 col-lg-6 mb-10'>
                 <InputGroup
                   label='Code'
-                  isValid={!Boolean(errors?.code_category)}
+                  isValid={!(Boolean(errors?.code_category) && Boolean(touched.code_category))}
                   errorMessage={errors?.code_category}
                   value={values.code_category}
                   onChange={handleChange('code_category')}
@@ -193,16 +246,14 @@ const ProductCategoryForm = () => {
             </div>
           </div>
         </div>
-        {!isReadOnly && (
-          <div className='d-flex justify-content-end'>
-            <Link to='/master-data/product/category/list'>
-              <a href='#' className='btn btn-light me-5'>
-                Cancel
-              </a>
-            </Link>
-            <button className='btn btn-primary'>Save Changes</button>
-          </div>
-        )}
+        <div className='d-flex justify-content-end'>
+          <Link to='/master-data/product/category/list'>
+            <a href='#' className='btn btn-light me-5'>
+              {isReadOnly ? 'Back' : 'Cancel'}
+            </a>
+          </Link>
+          {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
+        </div>
       </div>
     </form>
   )

@@ -9,11 +9,13 @@ type Props = {
 
 const ProductCategoryInfoCell: FC<Props> = ({product}) => (
   <div className='d-flex align-items-center'>
-    <Image
-      src={product?.image_thumbnail_url}
+    <img
+      src={product?.image_thumbnail_url || 'https://placehold.co/500'}
       className='rounded w-65px h-65px object-fit-cover'
-      placeholder='https://placehold.co/500'
-      placeholderType='image/png'
+      onError={({currentTarget}) => {
+        currentTarget.onerror = null
+        currentTarget.src = 'https://placehold.co/500'
+      }}
     />
   </div>
 )
