@@ -61,6 +61,12 @@ const getRawMaterialUnitById = (id: string | undefined): Promise<BaseResponse<Ra
     .then((d: AxiosResponse<BaseResponse<RawMaterialUnit>>) => d.data)
 }
 
+const createRawMaterialUnit = (body: RawMaterialUnit): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${RAW_MATERIAL_API_URL}/unit`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 export {
   getRawMaterials,
   getRawMaterialById,
@@ -69,4 +75,5 @@ export {
   deleteRawMaterial,
   getRawMaterialUnits,
   getRawMaterialUnitById,
+  createRawMaterialUnit,
 }

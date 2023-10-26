@@ -7,6 +7,7 @@ import {ID, KTIcon, QUERIES} from '@/_metronic/helpers'
 // import {useListView} from '../../../core/ListViewProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useSwal} from '@/app/core/SwalProvider'
+import {deleteRawMaterial} from '../../../core/_requests'
 // import {deleteProduct} from '../../../core/_requests'
 // import {deleteUser} from '../../core/_requests'
 
@@ -25,13 +26,13 @@ const RawMaterialActionCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  // const deleteItem = useMutation(() => deleteProduct(id), {
-  //   // 💡 response of the mutation is passed to onSuccess
-  //   onSuccess: () => {
-  //     // ✅ update detail view directly
-  //     queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
-  //   },
-  // })
+  const deleteItem = useMutation(() => deleteRawMaterial(id), {
+    // 💡 response of the mutation is passed to onSuccess
+    onSuccess: () => {
+      // ✅ update detail view directly
+      queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
+    },
+  })
 
   return (
     <>
@@ -49,35 +50,35 @@ const RawMaterialActionCell: FC<Props> = ({id}) => {
         <button
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
           type='button'
-          // onClick={() => {
-          //   swal
-          //     ?.fire({
-          //       html: 'Apakah anda yakin ingin menghapus data ini?',
-          //       icon: 'warning',
-          //       buttonsStyling: false,
-          //       confirmButtonText: 'Ya, hapus!',
-          //       cancelButtonText: 'Tidak, batal',
-          //       showCancelButton: true,
-          //       customClass: {
-          //         confirmButton: 'btn fw-bold btn-danger',
-          //         cancelButton: 'btn fw-bold btn-active-light-primary',
-          //       },
-          //     })
-          //     .then(async (value) => {
-          //       if (value.isConfirmed) {
-          //         await deleteItem.mutateAsync()
-          //         swal.fire({
-          //           title: 'Data berhasil dihapus',
-          //           icon: 'success',
-          //           buttonsStyling: false,
-          //           confirmButtonText: 'Ok, mengerti!',
-          //           customClass: {
-          //             confirmButton: 'btn fw-bold btn-primary',
-          //           },
-          //         })
-          //       }
-          //     })
-          // }}
+          onClick={() => {
+            swal
+              ?.fire({
+                html: 'Apakah anda yakin ingin menghapus data ini?',
+                icon: 'warning',
+                buttonsStyling: false,
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Tidak, batal',
+                showCancelButton: true,
+                customClass: {
+                  confirmButton: 'btn fw-bold btn-danger',
+                  cancelButton: 'btn fw-bold btn-active-light-primary',
+                },
+              })
+              .then(async (value) => {
+                if (value.isConfirmed) {
+                  await deleteItem.mutateAsync()
+                  swal.fire({
+                    title: 'Data berhasil dihapus',
+                    icon: 'success',
+                    buttonsStyling: false,
+                    confirmButtonText: 'Ok, mengerti!',
+                    customClass: {
+                      confirmButton: 'btn fw-bold btn-primary',
+                    },
+                  })
+                }
+              })
+          }}
         >
           <KTIcon iconName='trash' className='fs-3 text-danger' />
         </button>
