@@ -105,6 +105,15 @@ export function AsideMenuMain() {
           title='Stock Opname'
         />
       </AsideMenuItemWithSub>
+      <AsideMenuItemWithSub to='/master-data/raw-material/list' icon='package' title='Raw Material'>
+        <AsideMenuItem to='/master-data/raw-material/list' icon='package' title='Raw Material' />
+        <AsideMenuItem
+          to='/master-data/raw-material/category/list'
+          icon='category'
+          title='Category'
+        />
+      </AsideMenuItemWithSub>
+
       <AsideMenuItemWithSub to='/master-data/outlet/list' icon='package' title='Outlet'>
         <AsideMenuItem to='/master-data/outlet/list' icon='shop' title='Outlet' />
         <AsideMenuItem
@@ -124,7 +133,11 @@ export function AsideMenuMain() {
         icon='package'
         title='Stock Raw Material'
       >
-        <AsideMenuItem to='/raw-material/stock-raw-material/stock/list' icon='category' title='Stock' />
+        <AsideMenuItem
+          to='/raw-material/stock-raw-material/stock/list'
+          icon='category'
+          title='Stock'
+        />
         <AsideMenuItem
           to='/raw-material/stock-raw-material/stock-opname'
           icon='category'
@@ -165,12 +178,12 @@ export function AsideMenuMain() {
         icon='book'
         title='Chart of Account'
       />
+      <AsideMenuItem to='/finance-of-accounting/journal-entry' icon='book' title='Journal Entry' />
       <AsideMenuItem
-        to='/finance-of-accounting/journal-entry'
-        icon='book'
-        title='Journal Entry'
+        to='/finance-of-accounting/journal-history/list'
+        icon='chart-simple-3'
+        title='Journal History'
       />
-      <AsideMenuItem to='/finance-of-accounting/journal-history/list' icon='chart-simple-3' title='Journal History' />
       <AsideMenuItemWithSub to='/invoice' icon='dollar' title='Invoice'>
         <AsideMenuItem
           to='/invoice/purchase-order-invoice/list'

@@ -67,15 +67,23 @@ const PrivateRoutes = () => {
 
   const CmsPage = lazy(() => import('../modules/cms/CmsPage'))
 
-  const MappingOutletPicPage = lazy(() => import('../modules/mapping-outlet-pic/MappingOutletPicPage'))
+  const MappingOutletPicPage = lazy(
+    () => import('../modules/mapping-outlet-pic/MappingOutletPicPage')
+  )
 
   const JournalEntryPage = lazy(() => import('../modules/journal-entry/JournalEntryPage'))
 
   const JournalHistoryPage = lazy(() => import('../modules/journal-history/JournalHistoryPage'))
 
-  const RawMaterialStockPage = lazy(() => import('../modules/raw-material-stock/RawMaterialStockPage'))
+  const RawMaterialStockPage = lazy(
+    () => import('../modules/raw-material-stock/RawMaterialStockPage')
+  )
 
-  const RawMaterialStockOpnamePage = lazy(() => import('../modules/raw-material-stock-opname/RawMaterialStockOpnamePage'))
+  const RawMaterialStockOpnamePage = lazy(
+    () => import('../modules/raw-material-stock-opname/RawMaterialStockOpnamePage')
+  )
+
+  const RawMaterialPage = lazy(() => import('../modules/raw-material/RawMaterialPage'))
 
   return (
     <Routes>
@@ -120,6 +128,14 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <OutletPage />
               <PartnershipContractPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='master-data/raw-material/*'
+          element={
+            <SuspensedView>
+              <RawMaterialPage />
             </SuspensedView>
           }
         />
