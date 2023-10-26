@@ -28,9 +28,8 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
           props.data[props.row.index].area === 'Purchase Order (Raw Material)' ? 'info' :
             props.data[props.row.index].area === 'Purchase Order (Raw Material) Payment' ? 'info' : 'warning'
 
-            console.log(color);
       return <label>
-        <div 
+        <div
           className={`badge text-${color} bg-light-${color}`}>
           {props.data[props.row.index].area}
         </div>

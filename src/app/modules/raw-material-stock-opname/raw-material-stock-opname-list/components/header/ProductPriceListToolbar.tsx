@@ -37,7 +37,7 @@ const ProductPriceListToolbar = () => {
   }, [])
 
   return (
-    <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
+    <div className='d-flex' data-kt-user-table-toolbar='base'>
       <Select
         styles={{
           control: (provided) => ({
@@ -72,12 +72,9 @@ const ProductPriceListToolbar = () => {
         // options={options}
         // onBlur={onBlur}
       />
-      <button className='btn btn-primary btn-sm me-5' type='button'>
-          Download
-        </button>
-      <button className='btn btn-primary btn-sm me-5' type='button'>
+      {/* <button className='btn btn-primary btn-sm me-5' type='button'>
           Submit
-        </button>
+        </button> */}
     </div>
   )
 }

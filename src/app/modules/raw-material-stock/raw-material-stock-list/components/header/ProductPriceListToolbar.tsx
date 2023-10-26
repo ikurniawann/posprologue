@@ -37,7 +37,7 @@ const ProductPriceListToolbar = () => {
   }, [])
 
   return (
-    <div className='d-flex justify-content-end me-5' data-kt-user-table-toolbar='base'>
+    <div className='d-flex me-5' data-kt-user-table-toolbar='base'>
       <Select
         styles={{
           control: (provided) => ({
