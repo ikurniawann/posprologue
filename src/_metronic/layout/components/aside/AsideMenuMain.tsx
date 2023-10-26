@@ -43,6 +43,7 @@ export function AsideMenuMain() {
         <AsideMenuItem to='/report/sales/sales-forecast' icon='dollar' title='Sales vs Forevast' />
         <AsideMenuItem to='/report/sales/rush-hour' icon='dollar' title='Rush Hour' />
         <AsideMenuItem to='/report/sales/trend-analysis' icon='dollar' title='Trend Analysis' />
+        <AsideMenuItem to='/report/sales/sales-by-product/list' icon='dollar' title='Sales By Product' />
       </AsideMenuItemWithSub>
 
       <div className='menu-item'>

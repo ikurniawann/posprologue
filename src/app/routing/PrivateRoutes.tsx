@@ -89,6 +89,8 @@ const PrivateRoutes = () => {
     () => import('../modules/raw-material-category/RawMaterialCategoryPage')
   )
 
+  const SalesByProductPage = lazy(() => import('../modules/sales-by-product/SalesByProductPage'))
+
   return (
     <Routes>
       <Route element={<MasterLayout />}>
@@ -194,6 +196,14 @@ const PrivateRoutes = () => {
               <CustomerPage />
               <ForcaseTargetSalesPage />
               <CmsPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='report/*'
+          element={
+            <SuspensedView>
+              <SalesByProductPage />
             </SuspensedView>
           }
         />

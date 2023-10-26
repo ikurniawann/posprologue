@@ -59,45 +59,45 @@ const SalesInvoiceFormDiscount: FC = () => {
                         <div key={index} className='row'>
                             <div className='col-10'>
                                 <div className='row'>
-                                    <div className='col-3 mb-10'>
+                                    <div className='col-3 mb-2'>
                                         <InputGroup
                                             type='text'
-                                            label='Item'
+                                            label={index === 0 ? 'Item' : null!}
                                             value={item.item}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'item')}
                                         />
                                     </div>
-                                    <div className='col-2 mb-10'>
+                                    <div className='col-2 mb-2'>
                                         <InputGroup
                                             type='number'
-                                            label='Amount'
+                                            label={index === 0 ? 'Amount' : null!}
                                             value={item.amount}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'amount')}
                                         />
                                     </div>
-                                    <div className='col-2 mb-10'>
+                                    <div className='col-2 mb-2'>
                                         <InputGroup
                                             type='number'
-                                            label='Tax'
+                                            label={index === 0 ? 'Tax' : null!}
                                             value={item.tax}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'tax')}
                                         />
                                     </div>
-                                    <div className='col-2 mb-10'>
+                                    <div className='col-2 mb-2'>
                                         <InputGroup
                                             type='number'
-                                            label='VAT'
+                                            label={index === 0 ? 'VAT' : null!}
                                             value={item.vat}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'vat')}
                                         />
                                     </div>
-                                    <div className='col-3 mb-10'>
+                                    <div className='col-3 mb-2'>
                                         <InputTextAreaGroup
-                                            label='Description'
+                                            label={index === 0 ? 'Description' : null!}
                                             value={item.description}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'description')}
