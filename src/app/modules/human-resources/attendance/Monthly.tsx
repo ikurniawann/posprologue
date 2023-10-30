@@ -51,7 +51,7 @@ const Monthly = () => {
         </div>
       </div> */}
 
-      <div className='row g-5 g-xl-8 pt-10'>
+      <div className='row g-5 g-xl-8'>
         <div className='col-xl-12'>
           <RevenueSharingChart
             className='area-wib'
