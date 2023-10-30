@@ -20,14 +20,6 @@ type DatePickerProps = {
   end: moment.Moment
 }
 
-const optionsContractType = [
-  { value: 'pkwt', label: 'PKWTT' },
-  { value: 'pkwtt', label: 'PKWT' },
-  { value: 'daily_worker', label: 'Daily Worker' },
-  { value: 'outsourcing', label: 'Outsourcing' },
-  { value: 'consultant', label: 'Consultant' },
-]
-
 const ContractEmployeeListFilter = () => {
   const { updateState } = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)

@@ -93,40 +93,6 @@ const SalesByProductListToolbar = () => {
       // options={options}
       // onBlur={onBlur}
       />
-      <Select
-        styles={{
-          control: (provided) => ({
-            ...provided,
-            border: 'none',
-          }),
-        }}
-        components={{
-          IndicatorSeparator: null,
-          DropdownIndicator: null,
-          Control: (props) => (
-            <components.Control
-              {...props}
-              className={clsx(props.className, 'form-select form-select-solid py-1 px-1 border-0')}
-            />
-          ),
-          Placeholder: (props) => (
-            <components.Placeholder {...props} className={clsx(props.className)} />
-          ),
-          SelectContainer: (props) => (
-            <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
-          ),
-          Input: (props) => <components.Input {...props} />,
-        }}
-        options={outlets}
-        className='min-w-200px me-5'
-        placeholder='Select Account'
-      // value={value}
-      // onChange={onChange}
-      // isDisabled={isDisabled}
-      // placeholder='Tipe fasilitas'
-      // options={options}
-      // onBlur={onBlur}
-      />
       <DateRangePicker
         initialSettings={{
           startDate: state.start.toDate(),
