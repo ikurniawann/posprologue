@@ -58,19 +58,19 @@ const SalesByProductListPage: FC = () => {
                 <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
                   {rows.length > 0 ? (
                     <>
-                      <tr>
+                      <tr className='bg-light-success'>
                         <td></td>
                         <td></td>
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td className='text-muted fw-bold'>TOTAL</td>
-                        <td className='text-success fw-bold'>800.000.000</td>
-                        <td className='text-success fw-bold'>422.000.000</td>
-                        <td className='text-success fw-bold'>8.000.000</td>
-                        <td className='text-success fw-bold'>1.600.000.000</td>
-                        <td className='text-success fw-bold'>132.000.000</td>
-                        <td className='text-success fw-bold'>310.000.000</td>
+                        <td className='fw-bold'></td>
+                        <td className='fw-bold'>800.000.000</td>
+                        <td className='fw-bold'>290.000.000</td>
+                        <td className='fw-bold'>8.000.000</td>
+                        <td className='fw-bold'>422.000.000</td>
+                        <td className='fw-bold'>132.000.000</td>
+                        <td className='fw-bold'>310.000.000</td>
                       </tr>
                       {rows.map((row: Row<IOutlet>, i) => {
                         prepareRow(row)
