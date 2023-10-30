@@ -34,7 +34,7 @@ const CustomGrid: FC<Props> = ({row, index}) => {
                 style={{objectFit: 'cover'}}
               />
             </div>
-            <div className='mb-2'>
+            <div className='mt-2 mb-2'>
               <div className='text-center'>
                 <span className='fw-bold text-gray-800 cursor-pointer text-hover-primary fs-3 fs-xl-1'>
                   {row.name}
@@ -42,11 +42,11 @@ const CustomGrid: FC<Props> = ({row, index}) => {
               </div>
             </div>
           </div>
-          <span className='text-success text-center fw-bold fs-1' style={{flex: 'none'}}>
+          {/* <span className='text-success text-center fw-bold fs-1' style={{flex: 'none'}}>
             <IntlProvider locale='id'>
               Rp. <FormattedNumber value={row.price || 0} />
             </IntlProvider>
-          </span>
+          </span> */}
         </div>
       </div>
     </div>
