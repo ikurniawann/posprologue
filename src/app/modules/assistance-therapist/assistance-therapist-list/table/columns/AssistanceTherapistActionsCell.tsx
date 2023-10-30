@@ -1,12 +1,13 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon, QUERIES} from '@/_metronic/helpers'
-import {useSwal} from '@/app/core/SwalProvider'
-import {FC, useEffect, useState} from 'react'
-import {useMutation, useQueryClient} from 'react-query'
-import {AssistanceTherapistModal} from '../../../components/AssistanceTherapistModal'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {deleteAssistanceTherapist, updateAssistanceTherapist} from '../../../core/_requests'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon, QUERIES } from '@/_metronic/helpers'
+import { useSwal } from '@/app/core/SwalProvider'
+import { FC, useEffect, useState } from 'react'
+import { useMutation, useQueryClient } from 'react-query'
+import { AssistanceTherapistModal } from '../../../components/AssistanceTherapistModal'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { updateAssistanceTherapist } from '../../../core/_requests'
 
 type Props = {
   id: string
@@ -14,7 +15,7 @@ type Props = {
 
 const AssistanceTherapistActionsCell: FC<Props> = ({id}) => {
   // const {setItemIdForUpdate} = useListView()
-  const {request} = useQueryResponse()
+  const {request, refetch} = useQueryResponse()
   const queryClient = useQueryClient()
 
   const [showAssistanceTherapistModal, setShowAssistanceTherapistModal] = useState<boolean>(false)
@@ -43,6 +44,7 @@ const AssistanceTherapistActionsCell: FC<Props> = ({id}) => {
       queryClient.invalidateQueries([
         `${QUERIES.ASSISTANCE_THERAPIST_LIST}-${JSON.stringify(request)}`,
       ])
+      refetch()
     },
   })
 
@@ -80,7 +82,7 @@ const AssistanceTherapistActionsCell: FC<Props> = ({id}) => {
                 if (value.isConfirmed) {
                   await updateItem.mutateAsync()
                   swal.fire({
-                    title: 'Data berhasil dihapus',
+                    title: 'Data berhasil diubah',
                     icon: 'success',
                     buttonsStyling: false,
                     confirmButtonText: 'Ok, mengerti!',
@@ -145,4 +147,5 @@ const AssistanceTherapistActionsCell: FC<Props> = ({id}) => {
   )
 }
 
-export {AssistanceTherapistActionsCell}
+export { AssistanceTherapistActionsCell }
+

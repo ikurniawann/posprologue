@@ -169,7 +169,7 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
             <label className='required form-label'>To</label>
             <DropdownSelect
               key={JSON.stringify(values.employee)}
-              options={optionOutlet}
+              options={optionOutlet.filter(item => item.value !== values.outlet_from.value)}
               value={values.outlet_to}
               onChange={onChangeSelected('outlet_to')}
               placeholder='Select Outlet'
