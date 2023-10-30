@@ -30,9 +30,10 @@ const CustomGrid: FC<Props> = ({row, index}) => {
       <div className='card-body text-center'>
         {/*begin::Food img*/}
         <img
-          src={toAbsoluteUrl(row.image)}
+          src={toAbsoluteUrl(row.image_thumbnail_url)}
           className='rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px'
           alt=''
+          style={{objectFit: 'cover'}}
         />
         {/*end::Food img*/}
         {/*begin::Info*/}
@@ -40,7 +41,7 @@ const CustomGrid: FC<Props> = ({row, index}) => {
           {/*begin::Title*/}
           <div className='text-center'>
             <span className='fw-bold text-gray-800 cursor-pointer text-hover-primary fs-3 fs-xl-1'>
-              {row.title}
+              {row.name}
             </span>
           </div>
           {/*end::Title*/}
