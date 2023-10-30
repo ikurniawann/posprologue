@@ -1,8 +1,8 @@
 import { KTCardBody } from '@/_metronic/helpers'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
 import { useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { useQueryResponseData, useQueryResponseLoading } from '../../../core/ContractQueryResponseProvider'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
+import { useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination } from '../../../core/ContractQueryResponseProvider'
 import { OutletContract } from '../../../core/_models'
 import { ContractListPagination } from '../components/pagination/ContractListPagination'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
@@ -14,10 +14,17 @@ const ContractTable = () => {
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => products, [products])
   const columns = useMemo(() => contractColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {page, totalCount} = useQueryResponsePagination()
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      initialState: {pageIndex: page - 1},
+      manualPagination: true,
+      pageCount: totalCount,
+    },
+    usePagination
+  )
 
   return (
     <KTCardBody className='py-4'>

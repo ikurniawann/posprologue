@@ -93,14 +93,16 @@ const useQueryResponsePagination = () => {
     totalCount: 1,
   }
 
-  return defaultPaginationState
-
-  // const {response} = useQueryResponse()
-  // if (!response || !response.payload || !response.payload.pagination) {
-  //   return defaultPaginationState
-  // }
-
-  // return response.payload.pagination
+  const {response} = useQueryResponse()
+  if (!response || !response.response) {
+    return defaultPaginationState
+  }
+  const res = response.response
+  return {
+    page: res.current_page,
+    pageSize: res.limit,
+    totalCount: res.total_data,
+  } as WITPaginationState
 }
 
 const useQueryResponseLoading = (): boolean => {
