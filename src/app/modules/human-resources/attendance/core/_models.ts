@@ -35,7 +35,6 @@ export const initialFilterAttendanceReportMonthly: BaseRequest<FilterAttendanceR
   sort: 'ASC',
 }
 
-
 const currentDate = new Date()
 export const initialFilterAttendanceReportDaily: BaseRequest<FilterAttendanceReport> = {
   filter: {
