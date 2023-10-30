@@ -64,19 +64,20 @@ const SalesPaymentChannelTable = () => {
               <>
                 <tr>
                   <td
-                    className='freeze-table d-flex flex-row bg-white gap-3'
+                    className='freeze-table d-flex flex-row bg-light-success gap-3'
                     style={{
                       minWidth: '462px',
                       paddingTop: '16px',
                       boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
                     }}
                   >
-                    <div className='w-100 bg-white h-100 text-white'>asdf</div>
+                    <div className='w-100 h-100 text-white'>asdf</div>
                   </td>
                   {availablePaymentChannel.map((pc, i) => {
                     if (i === 0) {
                       return (
                         <td
+                          className='fw-bold bg-light-success'
                           style={{
                             paddingLeft: '478px',
                             minWidth: '662px',
@@ -90,7 +91,7 @@ const SalesPaymentChannelTable = () => {
                     }
 
                     return (
-                      <td className='min-w-200px'>
+                      <td className='min-w-200px fw-bold bg-light-success'>
                         Rp. <FormattedNumber value={12331129} />
                       </td>
                     )
@@ -98,7 +99,7 @@ const SalesPaymentChannelTable = () => {
                 </tr>
                 <tr>
                   <td
-                    className='freeze-table d-flex flex-row bg-white gap-3'
+                    className='freeze-table d-flex flex-row bg-light-secondary gap-3'
                     style={{
                       minWidth: '462px',
                       paddingTop: '16px',
@@ -111,6 +112,7 @@ const SalesPaymentChannelTable = () => {
                     if (i === 0) {
                       return (
                         <td
+                          className='bg-light-secondary'
                           style={{
                             paddingLeft: '478px',
                             minWidth: '662px',
@@ -122,7 +124,9 @@ const SalesPaymentChannelTable = () => {
                       )
                     }
 
-                    return <td className='min-w-200px'>{Number((i * 3) / 5)}%</td>
+                    return (
+                      <td className='min-w-200px bg-light-secondary'>{Number((i * 3) / 5)}%</td>
+                    )
                   })}
                 </tr>
 
@@ -167,6 +171,73 @@ const SalesPaymentChannelTable = () => {
                     </tr>
                   )
                 })}
+                <tr>
+                  <td
+                    className='freeze-table d-flex flex-row bg-light-secondary gap-3'
+                    style={{
+                      minWidth: '462px',
+                      paddingTop: '16px',
+                      boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                    }}
+                  >
+                    <div className='w-100 h-100 text-white'>asdf</div>
+                  </td>
+                  {availablePaymentChannel.map((pc, i) => {
+                    if (i === 0) {
+                      return (
+                        <td
+                          className='bg-light-secondary'
+                          style={{
+                            paddingLeft: '478px',
+                            minWidth: '662px',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {Number((i * 3) / 5)}%
+                        </td>
+                      )
+                    }
+
+                    return (
+                      <td className='min-w-200px bg-light-secondary'>{Number((i * 3) / 5)}%</td>
+                    )
+                  })}
+                </tr>
+                <tr>
+                  <td
+                    className='freeze-table d-flex flex-row bg-light-success gap-3'
+                    style={{
+                      minWidth: '462px',
+                      paddingTop: '16px',
+                      boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                    }}
+                  >
+                    <div className='w-100 h-100 text-white'>asdf</div>
+                  </td>
+                  {availablePaymentChannel.map((pc, i) => {
+                    if (i === 0) {
+                      return (
+                        <td
+                          className='fw-bold bg-light-success'
+                          style={{
+                            paddingLeft: '478px',
+                            minWidth: '662px',
+                            whiteSpace: 'nowrap',
+                            borderWidth: '0px !important',
+                          }}
+                        >
+                          Rp. <FormattedNumber value={12331129} />
+                        </td>
+                      )
+                    }
+
+                    return (
+                      <td className='min-w-200px fw-bold bg-light-success'>
+                        Rp. <FormattedNumber value={12331129} />
+                      </td>
+                    )
+                  })}
+                </tr>
               </>
             </tbody>
           </table>
