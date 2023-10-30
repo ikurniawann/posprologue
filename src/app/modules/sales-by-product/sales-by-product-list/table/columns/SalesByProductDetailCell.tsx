@@ -8,7 +8,7 @@ type Props = {
   id: ID
 }
 
-const JournalHistoryDetailCell: FC<Props> = ({ id }) => {
+const SalesByProductDetailCell: FC<Props> = ({ id }) => {
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
@@ -72,4 +72,4 @@ const JournalHistoryDetailCell: FC<Props> = ({ id }) => {
   )
 }
 
-export { JournalHistoryDetailCell }
+export { SalesByProductDetailCell }

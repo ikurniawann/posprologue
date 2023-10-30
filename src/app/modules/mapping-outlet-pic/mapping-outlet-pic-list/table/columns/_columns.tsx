@@ -30,8 +30,8 @@ const forecaseTargetSalesColumns: ReadonlyArray<Column<MappingOutletPic>> = [
   },
   {
     Header: (props) => <MappingOutletPicCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />,
-    id: 'outlet',
-    Cell: (props) => <label>{props.data[props.row.index].employee_data?.outlet?.outlet_name}</label>,
+    accessor: 'count_outlet',
+    // Cell: (props) => <label>{props.data[props.row.index].employee_data?.outlet?.outlet_name}</label>,
   },
   {
     Header: (props) => (
