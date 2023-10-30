@@ -76,13 +76,13 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
       return false
     }
 
-    selectedTreatment?.forEach((v) => {
-      if (!v.qty) {
-        isValid = false
-      } else if (v.qty && v.qty === 0) {
-        isValid = false
-      }
-    })
+    // selectedTreatment?.forEach((v) => {
+    //   if (!v.qty) {
+    //     isValid = false
+    //   } else if (v.qty && v.qty === 0) {
+    //     isValid = false
+    //   }
+    // })
 
     return isValid
   }
@@ -157,7 +157,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
                       {isSelected && (
                         <>
                           <div className='d-flex flex-row gap-3'>
-                            <i
+                            {/* <i
                               className='bi bi-plus-circle-fill fs-1'
                               onClick={(event) => {
                                 event?.stopPropagation()
@@ -171,7 +171,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
                                 event?.stopPropagation()
                                 onChangeTreatmentQty(false, x.product_variant_sku)
                               }}
-                            ></i>
+                            ></i> */}
                           </div>
                           <i className='bi bi-check-circle-fill text-success fs-1' />
                         </>
@@ -186,7 +186,17 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
                   'btn-primary': isSelectTreatmentValid(),
                 })}
                 disabled={selectedTreatment?.length === 0}
-                onClick={() => onSave(selectedTreatment)}
+                onClick={() =>
+                  onSave(
+                    selectedTreatment.map((x) => {
+                      if (x.qty) {
+                        return x
+                      }
+
+                      return {...x, qty: 1}
+                    })
+                  )
+                }
               >
                 Simpan
               </button>
