@@ -11,11 +11,24 @@ import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { getCity } from '@/app/core/commons/city/_requests'
+import { initialFilterCity } from '@/app/core/commons/city/_models'
+import { getProvince } from '@/app/core/commons/province/_requests'
+import { initialFilterProvince } from '@/app/core/commons/province/_models'
+import { initialFilterProductVariant } from '@/app/core/product/product-variant/_models'
+import { getProductVariantDropdown } from '@/app/core/product/product-variant/_requests'
 
 type DatePickerProps = {
   start: moment.Moment
   end: moment.Moment
 }
+
+const optionsArea = [
+  { value: 'WIB', label: 'WIB' },
+  { value: 'WITA', label: 'WITA' },
+  { value: 'WIT', label: 'WIT' },
+]
 
 const SalesByProductListFilter = () => {
   const { updateState } = useQueryRequest()
@@ -91,6 +104,71 @@ const SalesByProductListFilter = () => {
     }
   }
 
+  const loadRegion = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterProvince
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 50
+      const data = await getProvince(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.provinsi_id,
+        label: item.name,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
+  const loadCity = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterCity
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 50
+      const data = await getCity(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.city_id,
+        label: item.name,
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
+  const loadProductVariant = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterProductVariant
+      requestBody!.filter!.set_variant = inputValue !== ''
+      requestBody!.filter!.variant = inputValue
+      requestBody!.limit = 50
+      const data = await getProductVariantDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.sku,
+        label: item?.combination?.map((item) => (
+          item.type + ':' + item.variant +'\n'
+        )),
+      }))
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
   return (
     <>
       {/* begin::Filter Button */}
@@ -128,18 +206,10 @@ const SalesByProductListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Outlet:</label>
               <DropdownAsyncSelect
                 loadOptions={loadOutlet}
+                isMulti
                 // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
                 // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
                 placeholder='Select Outlet'
-              />
-            </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Accounts:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadEmployee}
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Accounts'
               />
             </div>
             {/* end::Input group */}
@@ -184,12 +254,42 @@ const SalesByProductListFilter = () => {
               </DateRangePicker>
             </div>
             <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Created By:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadEmployee}
+              <label className='form-label fs-6 fw-bold'>Area:</label>
+              <DropdownSelect
+                options={optionsArea}
                 // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
                 // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Created By'
+                placeholder='Select Area'
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Region:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadRegion}
+                isMulti
+                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
+                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
+                placeholder='Select Region'
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>City:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadCity}
+                isMulti
+                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
+                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
+                placeholder='Select City'
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Product Variant:</label>
+              <DropdownAsyncSelect
+                loadOptions={loadProductVariant}
+                isMulti
+                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
+                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
+                placeholder='Select Product Variant'
               />
             </div>
           </PropagateWrapper>
