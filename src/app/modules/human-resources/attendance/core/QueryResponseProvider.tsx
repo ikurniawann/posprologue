@@ -1,23 +1,29 @@
-import { QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
-import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
-import { useQuery } from 'react-query'
+import {QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
+import {useQuery} from 'react-query'
 import {
-  AssistanceTherapist,
-  FilterAssistanceTherapist,
-  initialFilterAssistanceTherapist,
+  AttendanceReport,
+  FilterAttendanceReport,
+  initialFilterAttendanceReportDaily,
+  initialFilterAttendanceReportMonthly,
 } from './_models'
-import { getAssistanceTherapist } from './_requests'
-import { useQueryRequest } from './QueryRequestProvider'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import {getAttendanceReportDaily, getAttendanceReportMonthly} from './_requests'
+import {useDailyQueryRequest, useMonthlyQueryRequest} from './QueryRequestProvider'
 
 /**
  * Begin: Initial Values
  */
-export const initialQueryResponse = {
+export const initialMonthlyQueryResponse = {
   refetch: () => {},
   isLoading: false,
-  request: initialFilterAssistanceTherapist,
+  request: initialFilterAttendanceReportMonthly,
+}
+export const initialDailyQueryResponse = {
+  refetch: () => {},
+  isLoading: false,
+  request: initialFilterAttendanceReportDaily,
 }
 
 /**
@@ -27,24 +33,27 @@ export const initialQueryResponse = {
  * called everywhere, as long as it wrapped inside the context
  */
 type QueryResponseContextProps = {
-  response?: BaseResponse<Array<AssistanceTherapist>> | undefined
+  response?: BaseResponse<Array<AttendanceReport>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterAssistanceTherapist>
+  request: BaseRequest<FilterAttendanceReport>
 }
 
 function createResponseContext<T>(initialState: QueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<AssistanceTherapist>(initialQueryResponse)
+const MonthlyQueryResponseContext = createResponseContext<AttendanceReport>(
+  initialMonthlyQueryResponse
+)
+const DailyQueryResponseContext = createResponseContext<AttendanceReport>(initialDailyQueryResponse)
 
 /**
  * Begin: The Provider
  */
-const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterAssistanceTherapist>>(state)
+const MonthlyQueryResponseProvider: FC<WithChildren> = ({children}) => {
+  const {state} = useMonthlyQueryRequest()
+  const [request, setRequest] = useState<BaseRequest<FilterAttendanceReport>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -59,24 +68,65 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.ASSISTANCE_THERAPIST_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.ATTENDANCE_REPORT_MONTHLY}-${JSON.stringify(request)}`,
     () => {
-      return getAssistanceTherapist(request)
+      return getAttendanceReportMonthly(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
 
   return (
-    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+    <MonthlyQueryResponseContext.Provider
+      value={{isLoading: isFetching, refetch, response, request}}
+    >
       {children}
-    </QueryResponseContext.Provider>
+    </MonthlyQueryResponseContext.Provider>
+  )
+}
+const DailyQueryResponseProvider: FC<WithChildren> = ({children}) => {
+  const {state} = useDailyQueryRequest()
+  const [request, setRequest] = useState<BaseRequest<FilterAttendanceReport>>(state)
+  const updatedQuery = useMemo(() => state, [state])
+
+  useEffect(() => {
+    console.log(updatedQuery)
+    if (request !== updatedQuery) {
+      setRequest(updatedQuery)
+    }
+  }, [updatedQuery])
+
+  const {
+    isFetching,
+    refetch,
+    data: response,
+  } = useQuery(
+    `${QUERIES.ATTENDANCE_REPORT_DAILY}-${JSON.stringify(request)}`,
+    () => {
+      return getAttendanceReportDaily(request)
+    },
+    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+  )
+
+  return (
+    <DailyQueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+      {children}
+    </DailyQueryResponseContext.Provider>
   )
 }
 
-const useQueryResponse = () => useContext(QueryResponseContext)
+const useMonthlyQueryResponse = () => useContext(MonthlyQueryResponseContext)
+const useDailyQueryResponse = () => useContext(DailyQueryResponseContext)
 
-const useQueryResponseData = () => {
-  const {response} = useQueryResponse()
+const useMonthlyQueryResponseData = () => {
+  const {response} = useMonthlyQueryResponse()
+  if (!response) {
+    return []
+  }
+
+  return response?.response?.data || []
+}
+const useDailyQueryResponseData = () => {
+  const {response} = useDailyQueryResponse()
   if (!response) {
     return []
   }
@@ -84,14 +134,14 @@ const useQueryResponseData = () => {
   return response?.response?.data || []
 }
 
-const useQueryResponsePagination = () => {
+const useMonthlyQueryResponsePagination = () => {
   const defaultPaginationState: WITPaginationState = {
     page: 1,
     pageSize: 10,
     totalCount: 1,
   }
 
-  const {response} = useQueryResponse()
+  const {response} = useMonthlyQueryResponse()
   if (!response || !response.response) {
     return defaultPaginationState
   }
@@ -103,16 +153,44 @@ const useQueryResponsePagination = () => {
   } as WITPaginationState
 }
 
-const useQueryResponseLoading = (): boolean => {
-  const {isLoading} = useQueryResponse()
+const useDailyQueryResponsePagination = () => {
+  const defaultPaginationState: WITPaginationState = {
+    page: 1,
+    pageSize: 10,
+    totalCount: 1,
+  }
+
+  const {response} = useDailyQueryResponse()
+  if (!response || !response.response) {
+    return defaultPaginationState
+  }
+  const res = response.response
+  return {
+    page: res.current_page,
+    pageSize: res.limit,
+    totalCount: res.total_data,
+  } as WITPaginationState
+}
+
+const useMonthlyQueryResponseLoading = (): boolean => {
+  const {isLoading} = useMonthlyQueryResponse()
+  return isLoading
+}
+
+const useDailyQueryResponseLoading = (): boolean => {
+  const {isLoading} = useDailyQueryResponse()
   return isLoading
 }
 
 export {
-  QueryResponseProvider,
-  useQueryResponse,
-  useQueryResponseData,
-  useQueryResponseLoading,
-  useQueryResponsePagination
+  DailyQueryResponseProvider,
+  MonthlyQueryResponseProvider,
+  useDailyQueryResponse,
+  useDailyQueryResponseData,
+  useDailyQueryResponseLoading,
+  useDailyQueryResponsePagination,
+  useMonthlyQueryResponse,
+  useMonthlyQueryResponseData,
+  useMonthlyQueryResponseLoading,
+  useMonthlyQueryResponsePagination,
 }
-

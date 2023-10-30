@@ -2,17 +2,17 @@
 import clsx from 'clsx'
 import { FC, PropsWithChildren, useMemo } from 'react'
 import { HeaderProps } from 'react-table'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { AssistanceTherapist, initialFilterAssistanceTherapist } from '../../../core/_models'
+import { AttendanceReport, initialFilterAttendanceReportDaily } from '../../../core/_models'
+import { useMonthlyQueryRequest } from '../../../core/QueryRequestProvider'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<AssistanceTherapist>>
+  tableProps: PropsWithChildren<HeaderProps<AttendanceReport>>
 }
-const AssistanceTherapistCustomHeader: FC<Props> = ({className, title, tableProps}) => {
+const AttendanceReportCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
-  const {state, updateState} = useQueryRequest()
+  const {state, updateState} = useMonthlyQueryRequest()
 
   const isSelectedForSorting = useMemo(() => {
     return state.sort && state.sort === id
@@ -27,19 +27,19 @@ const AssistanceTherapistCustomHeader: FC<Props> = ({className, title, tableProp
 
     if (!isSelectedForSorting) {
       // enable sort asc
-      updateState({order: id, sort: 'ASC', ...initialFilterAssistanceTherapist})
+      updateState({order: id, sort: 'ASC', ...initialFilterAttendanceReportDaily})
       return
     }
 
     if (isSelectedForSorting && sort !== undefined) {
       if (sort === 'ASC') {
         // enable sort desc
-        updateState({order: id, sort: 'DESC', ...initialFilterAssistanceTherapist})
+        updateState({order: id, sort: 'DESC', ...initialFilterAttendanceReportDaily})
         return
       }
 
       // disable sort
-      updateState({sort: undefined, order: undefined, ...initialFilterAssistanceTherapist})
+      updateState({sort: undefined, order: undefined, ...initialFilterAttendanceReportDaily})
     }
   }
 
@@ -58,5 +58,5 @@ const AssistanceTherapistCustomHeader: FC<Props> = ({className, title, tableProp
   )
 }
 
-export { AssistanceTherapistCustomHeader }
+export { AttendanceReportCustomHeader }
 

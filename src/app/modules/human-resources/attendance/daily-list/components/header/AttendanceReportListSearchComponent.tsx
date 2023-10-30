@@ -1,11 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {initialFilterOutletContract} from '@/app/modules/partnership-contract/core/_models'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import { useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useMonthlyQueryRequest } from '../../../core/QueryRequestProvider'
 
-const AssistanceTherapistListSearchComponent = () => {
-  const {updateState} = useQueryRequest()
+const AttendanceReportListSearchComponent = () => {
+  const {updateState} = useMonthlyQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -35,7 +34,7 @@ const AssistanceTherapistListSearchComponent = () => {
       {/* begin::Search */}
       <div className='d-flex align-items-center position-relative my-1'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3 mb-1'>Attendance by Month</span>
+          <span className='card-label fw-bold fs-3 mb-1'>Attendance by Daily</span>
           {/* <span className='text-muted mt-1 fw-semibold fs-7'>Over 500 new products</span> */}
         </h3>
       </div>
@@ -44,4 +43,5 @@ const AssistanceTherapistListSearchComponent = () => {
   )
 }
 
-export {AssistanceTherapistListSearchComponent}
+export { AttendanceReportListSearchComponent }
+
