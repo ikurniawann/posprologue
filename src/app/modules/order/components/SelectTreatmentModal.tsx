@@ -5,7 +5,7 @@ import {FormattedNumber, IntlProvider} from 'react-intl'
 import clsx from 'clsx'
 import {KTIcon} from '@/_metronic/helpers'
 import {ProductPrice, initialFilter} from '../core/_models'
-import {getProductPrice} from '../core/_requests'
+import {getProductPrice, getProductTreatments} from '../core/_requests'
 
 type Props = {
   prevData: Array<ProductPrice>
@@ -19,6 +19,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
   const [keyword, setKeyword] = useState<string>('')
   const [selectedTreatment, setSelectedTreatment] = useState<Array<ProductPrice>>([])
   const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
+  console.log({selectedTreatment})
 
   useEffect(() => {
     if (prevData && prevData?.length) setSelectedTreatment(prevData)
@@ -27,7 +28,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
   const getProductList = async (limit = 10) => {
     if (!outlet_id) return
     try {
-      const res = await getProductPrice({
+      const res = await getProductTreatments({
         ...initialFilter,
         filter: {...initialFilter, set_outlet_id: true, outlet_id},
         limit,
@@ -38,7 +39,6 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
         return
       }
 
-      console.log({res})
       setTreatments(res.response?.data || [])
     } catch (error) {}
   }
@@ -51,7 +51,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
     const copyTreatments = selectedTreatment.slice(0)
     let newTreatment: Array<ProductPrice> = []
     if (copyTreatments.includes(x)) {
-      newTreatment = copyTreatments.filter((v) => v.product_variant_sku !== x.product_variant_sku)
+      newTreatment = copyTreatments.filter((v) => v.sku !== x.sku)
     } else {
       copyTreatments.push(x)
       newTreatment = copyTreatments
@@ -65,9 +65,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
       return treatments
     }
 
-    return treatments.filter((x) =>
-      x.product_variant_sku?.toLowerCase().includes(keyword?.toLowerCase())
-    )
+    return treatments.filter((x) => x.sku?.toLowerCase().includes(keyword?.toLowerCase()))
   }
 
   const isSelectTreatmentValid = () => {
@@ -88,7 +86,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
   }
 
   const onChangeTreatmentQty = (isIncrement = true, sku) => {
-    const index = selectedTreatment.findIndex((x) => x.product_variant_sku === sku)
+    const index = selectedTreatment.findIndex((x) => x.sku === sku)
     const copySelected = selectedTreatment.slice(0)
     if (isIncrement) {
       copySelected[index].qty = (copySelected[index].qty || 0) + 1
@@ -132,21 +130,22 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
               <div className='mh-250px d-flex flex-column overflow-auto mt-5'>
                 {filterTreatment().map((x) => {
                   const isSelected = selectedTreatment.find((v) => {
-                    return v.product_variant_sku === x.product_variant_sku
+                    return v.sku === x.sku
                   })
                   return (
                     <div
-                      key={x.product_variant_sku}
+                      key={x.sku}
                       className='d-flex flex-row gap-3 justify-content-between align-items-center border-bottom py-3 pe-3 cursor-pointer'
                       onClick={selectTreatment(x)}
                     >
                       <div className='d-flex flex-column' style={{flex: 1}}>
                         <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
-                          {x.product_variant_sku || ''}
+                          {x.sku || ''}
                         </span>
                         <span>
                           <IntlProvider locale='id'>
-                            Rp. <FormattedNumber value={x.sell_price || 0} currency='IDR' />
+                            Rp.{' '}
+                            <FormattedNumber value={x.price?.[0]?.sell_price || 0} currency='IDR' />
                           </IntlProvider>
                           {/* <span className='mx-3'>·</span>
                         <span>{x.} menit</span> */}
