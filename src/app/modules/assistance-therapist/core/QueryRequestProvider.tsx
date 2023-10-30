@@ -20,8 +20,6 @@ const QueryRequestProvider: FC<WithChildren> = ({children}) => {
 
   const updateState = (updates: Partial<BaseRequest<FilterAssistanceTherapist>>) => {
     const updatedState = {...state, ...updates} as BaseRequest<FilterAssistanceTherapist>
-
-    // console.log(updatedState)
   
     setState(updatedState)
   }

@@ -65,7 +65,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Hotel Padang
+                    Hotel Aston Simatupang
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp500.000</span>
@@ -91,7 +91,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Hotel Pekanbaru
+                    Hotel Mercure Simatupang
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp1.500.000</span>
@@ -117,7 +117,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Hotel Stockis Bogor
+                    Hotel Pullman Cp
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp500.000</span>
@@ -143,7 +143,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Hotel Padang
+                    Hotel Four Point
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp500.000</span>
@@ -169,7 +169,7 @@ const AccountMovable = () => {
               <div className='d-flex align-items-center flex-row-fluid flex-wrap'>
                 <div className='flex-grow-1 me-2'>
                   <a href='#' className='text-gray-800 text-hover-primary fs-6 fw-bold'>
-                    Hotel Pekanbaru
+                    Outlet Aloft Wahid Hisyam
                   </a>
                 </div>
                 <span className='badge badge-light fw-bold my-2'>+Rp500.000</span>

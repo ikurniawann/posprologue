@@ -1,6 +1,9 @@
 import { InventoryAsset } from '../../apps/dashboard/components/InventoryAsset'
 import { TablesMonthly } from './components/TableMonthly'
 import { RevenueSharingChart } from './components/RevenueSharingChart'
+import { AssistanceTherapistTable } from './monthly-list/table/AssistanceTherapistListTable'
+import { KTCard } from '@/_metronic/helpers'
+import { AssistanceTherapistListSearchComponent } from './monthly-list/components/header/AssistanceTherapistListSearchComponent'
 
 const Monthly = () => {
   return (
@@ -65,6 +68,17 @@ const Monthly = () => {
       <div className='row g-5 g-xl-8 pt-10'>
         <div className='col-xl-12'>
           <TablesMonthly className='mb-5 mb-xl-8' />
+        </div>
+      </div>
+
+      <div className='row g-5 g-xl-8 pt-10'>
+        <div className='col-xl-12'>
+        <KTCard>
+        <div className='card-header border-0 pt-6'>
+          <AssistanceTherapistListSearchComponent />
+        </div>
+        <AssistanceTherapistTable />
+      </KTCard>
         </div>
       </div>
     </>

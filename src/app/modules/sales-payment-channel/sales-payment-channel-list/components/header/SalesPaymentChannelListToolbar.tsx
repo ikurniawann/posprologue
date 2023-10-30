@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import {useState} from 'react'
+import {useCallback, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {KTIcon} from '@/_metronic/helpers'
 import {useSalesPaymentChannel} from '../../core/RequestProvider'
@@ -11,14 +11,25 @@ type DatePickerProps = {
 }
 
 const SalesPaymentChannelListToolbar = () => {
-  const {start, end, setStart, setEnd} = useSalesPaymentChannel()
+  const [state, setState] = useState<DatePickerProps>({
+    start: moment().subtract(29, 'days'),
+    end: moment(),
+  })
+  const {setStart, setEnd} = useSalesPaymentChannel()
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setStart(start)
-    setEnd(end)
+    // setStart(start)
+    // setEnd(end)
+    setState({start, end})
   }
 
+  const onLoadSales = useCallback(() => {
+    setStart(start)
+    setEnd(end)
+  }, [state])
+
+  const {start, end} = state
   const label =
     Boolean(start) && Boolean(end)
       ? start?.format('MMMM D, YYYY') + ' - ' + end?.format('MMMM D, YYYY')
@@ -61,7 +72,9 @@ const SalesPaymentChannelListToolbar = () => {
           </div>
         </DateRangePicker>
       </div>
-      <button className='btn btn-primary btn-sm'>Search</button>
+      <button className='btn btn-primary btn-sm' type='button' onClick={onLoadSales}>
+        Search
+      </button>
     </div>
   )
 }

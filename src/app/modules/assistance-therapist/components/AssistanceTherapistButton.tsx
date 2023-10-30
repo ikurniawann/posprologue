@@ -1,7 +1,7 @@
 import { useFormik } from 'formik'
 import { FC } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useAssistanceTherapistForm } from '../core/AssistanceTherapistFormProvider'
+import { useQueryResponse } from '../core/QueryResponseProvider'
 import { createAssistanceTherapist } from '../core/_requests'
 
 type Props = {
@@ -9,9 +9,10 @@ type Props = {
 }
 
 const AssistanceTherapistButton: FC<Props> = ({closeModal}) => {
-  const navigate = useNavigate()
   const {updateAssistanceTherapistListValue, assistanceTherapistListValue} =
     useAssistanceTherapistForm()
+  const {refetch} = useQueryResponse()
+
 
   let employee_list: any = []
 
@@ -32,31 +33,27 @@ const AssistanceTherapistButton: FC<Props> = ({closeModal}) => {
     onSubmit: (values) => {
       employee_list = []
       if (values.length > 0) {
-        employee_list = 
-          values?.map((x) => ({
-            employee_guid: x.employee.value,
-            outlet_guid: x.outlet_to.value,
-          }))
-      
+        employee_list = values?.map((x) => ({
+          employee_guid: x.employee.value,
+          outlet_guid: x.outlet_to.value,
+        }))
+
         const body = {
-          employee_list: employee_list,
+          employeeList: employee_list,
         }
-        console.log(body)
+
         createAssistanceTherapist(body)
           .then((data) => {
-            updateAssistanceTherapistListValue([])
-            closeModal()
-            // window.location.reload();
-            // navigate('/user-management/assistance-therapist/list')
+            if (data.response?.data !== null) {
+              refetch()
+              updateAssistanceTherapistListValue([])
+              closeModal()
+            }
           })
           .catch((err) => console.error(err))
       }
     },
   })
-
-  // useEffect(() => {
-  //   console.log(assistanceTherapistListValue)
-  // }, [assistanceTherapistListValue])
 
   return (
     <form className='form' onSubmit={handleSubmit}>

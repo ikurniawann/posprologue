@@ -1,7 +1,10 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
-import { useQueryRequest } from '@/app/modules/partnership-contract/core/ContractQueryRequestProvider'
-import { useQueryResponseLoading, useQueryResponsePagination } from '../../../core/QueryResponseProvider'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import {
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../../core/QueryResponseProvider'
 
 const AssistanceTherapistListPagination = () => {
   const pagination = useQueryResponsePagination()

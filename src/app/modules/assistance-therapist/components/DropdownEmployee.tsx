@@ -1,13 +1,13 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { FC, FocusEventHandler, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
-import { FilterEmployee } from '../../human-resources/employee/core/_models'
-import { useAssistanceTherapistForm } from '../core/AssistanceTherapistFormProvider'
+import {getEmployeeDropdown} from '@/app/core/employee/_requests'
+import {FC, FocusEventHandler, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
+import {FilterEmployee} from '../../human-resources/employee/core/_models'
+import {useAssistanceTherapistForm} from '../core/AssistanceTherapistFormProvider'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -34,7 +34,7 @@ const DropdownEmployee: FC<Props> = ({
 }) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
-  const {assistanceTherapistFormValue} = useAssistanceTherapistForm()
+  const {assistanceTherapistFormValue, assistanceTherapistListValue} = useAssistanceTherapistForm()
 
   const loadOptionsEmployees = async (search: string, page: number) => {
     try {
@@ -84,8 +84,21 @@ const DropdownEmployee: FC<Props> = ({
       const resp = await getEmployeeDropdown(body)
       if (resp?.response?.data) {
         const {data} = resp.response
+        let listData: any = []
+
+        data.forEach((item1) => {
+          if (assistanceTherapistListValue.length > 0) {
+            assistanceTherapistListValue.forEach((item2) => {
+              if (item1.guid !== item2.employee.value) {
+                listData.push(item1)
+              }
+            })
+          } else {
+            listData.push(item1)
+          }
+        })
         return {
-          options: data?.map((x) => ({label: x.fullname, value: x.guid})),
+          options: listData?.map((x) => ({label: x.fullname, value: x.guid})),
           hasMore: page < (resp?.response?.total_page || 0),
         }
       }
@@ -135,5 +148,4 @@ const DropdownEmployee: FC<Props> = ({
   )
 }
 
-export { DropdownEmployee }
-
+export {DropdownEmployee}

@@ -15,163 +15,233 @@ const availablePaymentChannel = [
 
 const SalesPaymentChannelTable = () => {
   const {start, end} = useSalesPaymentChannel()
-  const diff = useMemo(() => (end?.diff(start, 'days') || -1) + 1, [start, end])
-  console.log({diff})
+  const diff = useMemo(() => {
+    const dffs = end?.diff(start, 'days')
+    if (start?.isSame(end, 'days')) {
+      return 1
+    }
+    return (dffs || -1) + 1
+  }, [start, end])
 
   return (
     <KTCardBody className='py-4'>
       <div className='table-responsive'>
-        <table
-          id='kt_table_sales_payment_channel'
-          className='table align-middle table-row-dashed fs-6 gy-5 no-footer'
-        >
-          <thead>
-            <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              <th
-                className='freeze-table d-flex flex-row bg-white gap-3'
-                style={{minWidth: '462px'}}
-              >
-                <div>No</div>
-                <div className='min-w-200px'>Outlet</div>
-                <div className='min-w-200px'>Date</div>
-              </th>
-              {availablePaymentChannel.map((pc, i) => {
-                if (i === 0) {
+        {Boolean(start) && Boolean(end) && (
+          <table
+            id='kt_table_sales_payment_channel'
+            className='table align-middle table-row-dashed fs-6 gy-5 no-footer mb-0'
+          >
+            <thead>
+              <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+                <th
+                  className='freeze-table d-flex flex-row bg-white gap-3'
+                  style={{minWidth: '462px', boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)'}}
+                >
+                  <div>No</div>
+                  <div className='min-w-200px'>Outlet</div>
+                  <div className='min-w-200px'>Date</div>
+                </th>
+                {availablePaymentChannel.map((pc, i) => {
+                  if (i === 0) {
+                    return (
+                      <th
+                        key={pc}
+                        style={{whiteSpace: 'nowrap', paddingLeft: '478px', minWidth: '662px'}}
+                      >
+                        {pc}
+                      </th>
+                    )
+                  }
                   return (
-                    <th
-                      key={pc}
-                      style={{whiteSpace: 'nowrap', paddingLeft: '462px', minWidth: '662px'}}
-                    >
+                    <th key={pc} style={{whiteSpace: 'nowrap'}}>
                       {pc}
                     </th>
                   )
-                }
-                return (
-                  <th key={pc} style={{whiteSpace: 'nowrap'}}>
-                    {pc}
-                  </th>
-                )
-              })}
-            </tr>
-          </thead>
-          <tbody className='text-dark mb-1 fs-6'>
-            <>
-              <tr>
-                <td
-                  className='freeze-table d-flex flex-row bg-white gap-3'
-                  style={{minWidth: '462px', paddingTop: '16px'}}
-                >
-                  <div className='w-100 bg-white h-100 text-white'>asdf</div>
-                </td>
-                {availablePaymentChannel.map((pc, i) => {
-                  if (i === 0) {
-                    return (
-                      <td
-                        style={{
-                          paddingLeft: '462px',
-                          minWidth: '662px',
-                          whiteSpace: 'nowrap',
-                          borderWidth: '0px !important',
-                        }}
-                      >
-                        Rp. <FormattedNumber value={12331129} />
-                      </td>
-                    )
-                  }
-
-                  return (
-                    <td className='min-w-200px'>
-                      Rp. <FormattedNumber value={12331129} />
-                    </td>
-                  )
                 })}
               </tr>
-              <tr>
-                <td
-                  className='freeze-table d-flex flex-row bg-white gap-3'
-                  style={{minWidth: '462px', paddingTop: '16px'}}
-                >
-                  <div className='w-100 bg-white h-100 text-white'>asdf</div>
-                </td>
-                {availablePaymentChannel.map((pc, i) => {
-                  if (i === 0) {
-                    return (
-                      <td
-                        style={{
-                          paddingLeft: '462px',
-                          minWidth: '662px',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {Number((i * 3) / 5)}%
-                      </td>
-                    )
-                  }
-
-                  return <td className='min-w-200px'>{Number((i * 3) / 5)}%</td>
-                })}
-              </tr>
-
-              {/* <tr>
-                <td className='w-30px freeze-table'></td>
-                {availablePaymentChannel.map((pc, i) => {
-                  if (i === 0) {
-                    return (
-                      <td style={{paddingLeft: '442x', minWidth: '662px'}}>
-                        {Number((i * 3) / 5)}%
-                      </td>
-                    )
-                  }
-
-                  return <td className='min-w-200px'>{Number((i * 3) / 5)}%</td>
-                })}
-              </tr> */}
-              {Array.from({length: diff}).map((x, i) => {
-                console.log({i})
-                const currStart = start?.clone()
-                currStart?.add(i, 'days').format('DD MMMM yyyy')
-                return (
-                  <tr>
-                    <td
-                      className='freeze-table d-flex flex-row bg-white gap-3'
-                      style={{minWidth: '462px', paddingTop: '16px'}}
-                    >
-                      <div>{i + 1}</div>
-                      <div className='min-w-200px'>Outlet Bandung</div>
-                      <div className='min-w-200px'>{currStart?.format('DD MMMM yyyy')}</div>
-                    </td>
-                    {/* <td className='min-w-200px' style={{whiteSpace: 'nowrap'}}>
-                      Outlet Bandung
-                    </td>
-                    <td className='w-200px min-w-200px' style={{whiteSpace: 'nowrap'}}>
-                      {currStart?.format('DD MMMM yyyy')}
-                    </td> */}
-                    {availablePaymentChannel.map((pc, i) => {
-                      if (i === 0) {
-                        return (
-                          <td
-                            style={{
-                              paddingLeft: '462px',
-                              minWidth: '662px',
-                              whiteSpace: 'nowrap',
-                            }}
-                          >
-                            Rp. <FormattedNumber value={12331129} />
-                          </td>
-                        )
-                      }
+            </thead>
+            <tbody className='text-dark mb-1 fs-6'>
+              <>
+                <tr>
+                  <td
+                    className='freeze-table d-flex flex-row bg-light-success gap-3'
+                    style={{
+                      minWidth: '462px',
+                      paddingTop: '16px',
+                      boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                    }}
+                  >
+                    <div className='w-100 h-100 text-white'>asdf</div>
+                  </td>
+                  {availablePaymentChannel.map((pc, i) => {
+                    if (i === 0) {
                       return (
-                        <td className='min-w-200px'>
+                        <td
+                          className='fw-bold bg-light-success'
+                          style={{
+                            paddingLeft: '478px',
+                            minWidth: '662px',
+                            whiteSpace: 'nowrap',
+                            borderWidth: '0px !important',
+                          }}
+                        >
                           Rp. <FormattedNumber value={12331129} />
                         </td>
                       )
-                    })}
-                  </tr>
-                )
-              })}
-            </>
-          </tbody>
-        </table>
+                    }
+
+                    return (
+                      <td className='min-w-200px fw-bold bg-light-success'>
+                        Rp. <FormattedNumber value={12331129} />
+                      </td>
+                    )
+                  })}
+                </tr>
+                <tr>
+                  <td
+                    className='freeze-table d-flex flex-row bg-light-secondary gap-3'
+                    style={{
+                      minWidth: '462px',
+                      paddingTop: '16px',
+                      boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                    }}
+                  >
+                    <div className='w-100 bg-white h-100 text-white'>asdf</div>
+                  </td>
+                  {availablePaymentChannel.map((pc, i) => {
+                    if (i === 0) {
+                      return (
+                        <td
+                          className='bg-light-secondary'
+                          style={{
+                            paddingLeft: '478px',
+                            minWidth: '662px',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {Number((i * 3) / 5)}%
+                        </td>
+                      )
+                    }
+
+                    return (
+                      <td className='min-w-200px bg-light-secondary'>{Number((i * 3) / 5)}%</td>
+                    )
+                  })}
+                </tr>
+
+                {Array.from({length: diff}).map((x, i) => {
+                  const currStart = start?.clone()
+                  currStart?.add(i, 'days').format('DD MMMM yyyy')
+                  return (
+                    <tr>
+                      <td
+                        className='freeze-table d-flex flex-row bg-white gap-3'
+                        style={{
+                          minWidth: '462px',
+                          paddingTop: '16px',
+                          boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                        }}
+                      >
+                        <div>{i + 1}</div>
+                        <div className='min-w-200px'>Outlet Bandung</div>
+                        <div className='min-w-200px'>{currStart?.format('DD MMMM yyyy')}</div>
+                      </td>
+
+                      {availablePaymentChannel.map((pc, i) => {
+                        if (i === 0) {
+                          return (
+                            <td
+                              style={{
+                                paddingLeft: '478px',
+                                minWidth: '662px',
+                                whiteSpace: 'nowrap',
+                              }}
+                            >
+                              Rp. <FormattedNumber value={12331129} />
+                            </td>
+                          )
+                        }
+                        return (
+                          <td className='min-w-200px'>
+                            Rp. <FormattedNumber value={12331129} />
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  )
+                })}
+                <tr>
+                  <td
+                    className='freeze-table d-flex flex-row bg-light-secondary gap-3'
+                    style={{
+                      minWidth: '462px',
+                      paddingTop: '16px',
+                      boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                    }}
+                  >
+                    <div className='w-100 h-100 text-white'>asdf</div>
+                  </td>
+                  {availablePaymentChannel.map((pc, i) => {
+                    if (i === 0) {
+                      return (
+                        <td
+                          className='bg-light-secondary'
+                          style={{
+                            paddingLeft: '478px',
+                            minWidth: '662px',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {Number((i * 3) / 5)}%
+                        </td>
+                      )
+                    }
+
+                    return (
+                      <td className='min-w-200px bg-light-secondary'>{Number((i * 3) / 5)}%</td>
+                    )
+                  })}
+                </tr>
+                <tr>
+                  <td
+                    className='freeze-table d-flex flex-row bg-light-success gap-3'
+                    style={{
+                      minWidth: '462px',
+                      paddingTop: '16px',
+                      boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                    }}
+                  >
+                    <div className='w-100 h-100 text-white'>asdf</div>
+                  </td>
+                  {availablePaymentChannel.map((pc, i) => {
+                    if (i === 0) {
+                      return (
+                        <td
+                          className='fw-bold bg-light-success'
+                          style={{
+                            paddingLeft: '478px',
+                            minWidth: '662px',
+                            whiteSpace: 'nowrap',
+                            borderWidth: '0px !important',
+                          }}
+                        >
+                          Rp. <FormattedNumber value={12331129} />
+                        </td>
+                      )
+                    }
+
+                    return (
+                      <td className='min-w-200px fw-bold bg-light-success'>
+                        Rp. <FormattedNumber value={12331129} />
+                      </td>
+                    )
+                  })}
+                </tr>
+              </>
+            </tbody>
+          </table>
+        )}
       </div>
     </KTCardBody>
   )
