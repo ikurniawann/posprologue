@@ -2,10 +2,11 @@ import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {axios} from '@/_metronic/helpers/network/Axios'
 import {AxiosResponse} from 'axios'
-import {FilterProductPrice, ProductPrice} from './_models'
+import {FilterProductPrice, ProductPrice, ProductTreatmentRequest} from './_models'
 
 const PRODUCT_URL = '/product-services'
 const PRODUCT_PRICE_URL = `${PRODUCT_URL}/product/price/list`
+const PRODUCT_PRICE_VARIANT_URL = `${PRODUCT_URL}/product/variant/mobile/list`
 const ORDER_URL = '/booking-services'
 const ORDER_BOOKING_URL = `${ORDER_URL}/booking/`
 
@@ -15,6 +16,14 @@ export const getProductPrice = (
   return axios
     .post<BaseResponse<Array<ProductPrice>>>(PRODUCT_PRICE_URL, body)
     .then((d: AxiosResponse<BaseResponse<Array<ProductPrice>>>) => d.data)
+}
+
+export const getProductTreatments = (
+  body: ProductTreatmentRequest
+): Promise<BaseResponse<Array<ProductPrice>>> => {
+  return axios
+    .post<BaseResponse<Array<ProductPrice>>>(PRODUCT_PRICE_VARIANT_URL, body)
+    .then((d) => d.data)
 }
 
 export const createOrder = (body: any): Promise<BaseResponse<any>> => {

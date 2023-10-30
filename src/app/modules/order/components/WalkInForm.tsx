@@ -81,7 +81,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
       booking_time: moment(values.booking_time, 'HH:mm').format('HH:mm:ss'),
       notes: '',
       product: treatments?.map((x) => ({
-        sku: x.product_variant_sku,
+        sku: x.sku,
         qty: x.qty,
       })),
     }
@@ -310,8 +310,8 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   {/* begin::Table body */}
                   <tbody>
                     {treatments.map((treat) => (
-                      <tr key={treat.id}>
-                        <td>{treat.product_variant_sku}</td>
+                      <tr key={treat.sku}>
+                        <td>{treat.sku}</td>
                         <td>
                           <div className='d-flex flex-row gap-3 align-items-center'>
                             <i
@@ -320,7 +320,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                               onClick={(event) => {
                                 const qty = (treat?.qty || 0) + 1
                                 const treatment = treatments.map((x) => {
-                                  if (x.product_variant_sku === treat.product_variant_sku) {
+                                  if (x.sku === treat.sku) {
                                     return {...x, qty}
                                   }
 
@@ -336,7 +336,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                               onClick={(event) => {
                                 const qty = (treat?.qty || 0) + 1
                                 const treatment = treatments.map((x) => {
-                                  if (x.product_variant_sku === treat.product_variant_sku) {
+                                  if (x.sku === treat.sku) {
                                     return {...x, qty}
                                   }
 
@@ -350,14 +350,17 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                         {/* <td>{treat.duration} menit</td> */}
                         <td>
                           <IntlProvider locale='id'>
-                            Rp. <FormattedNumber value={(treat.price || 0) * (treat.qty || 1)} />
+                            Rp.{' '}
+                            <FormattedNumber
+                              value={(treat.price?.[0]?.sell_price || 0) * (treat.qty || 1)}
+                            />
                           </IntlProvider>
                         </td>
                         <td>
                           <i
                             className='bi bi-x-lg fs-3 text-danger cursor-pointer'
                             onClick={() => {
-                              setTreatments((prev) => prev.filter((x) => x.id !== treat.id))
+                              setTreatments((prev) => prev.filter((x) => x.sku !== treat.sku))
                             }}
                           ></i>
                         </td>
@@ -373,7 +376,8 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                           <FormattedNumber
                             value={
                               treatments.reduce(
-                                (partialSum, a) => partialSum + (a.price || 0) * (a.qty || 1),
+                                (partialSum, a) =>
+                                  partialSum + (a.price?.[0]?.sell_price || 0) * (a.qty || 1),
                                 0
                               ) || 0
                             }

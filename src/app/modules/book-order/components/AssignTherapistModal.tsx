@@ -253,7 +253,7 @@ const AssignTherapistModal: FC<Props> = ({
       const body = {
         type_facility: form.cabin,
         booking_date: form.booking_date?.format('yyyy-MM-DD'),
-        booking_time: moment(form.booking_time).format('HH:mm:ss'),
+        booking_time: moment(form.booking_time, 'HH:mm').format('HH:mm:ss'),
         room_number: order?.room_number,
         notes: form.note,
       }
@@ -673,8 +673,13 @@ const AssignTherapistModal: FC<Props> = ({
         prevData={form.treatment?.map(
           (x) =>
             ({
-              product_variant_sku: x.product?.varian_sku,
-              sell_price: x.product?.sell_price,
+              sku: x.product?.varian_sku,
+              price: [
+                {
+                  sell_price: x.product?.sell_price,
+                },
+              ],
+              // sell_price: x.product?.sell_price,
               qty: x.product?.qty,
             } as ProductPrice)
         )}
@@ -685,8 +690,8 @@ const AssignTherapistModal: FC<Props> = ({
               const obj = {
                 book_detail_guid: null,
                 product: {
-                  sell_price: x.sell_price,
-                  varian_sku: x.product_variant_sku,
+                  sell_price: x.price?.[0]?.sell_price,
+                  varian_sku: x.sku,
                   qty: x.qty,
                 },
               }
