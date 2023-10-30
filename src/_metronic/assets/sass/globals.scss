@@ -208,3 +208,10 @@ $prefix: bs- !default;
 .font-regular {
   font-weight: normal;
 }
+
+.freeze-table {
+  position: absolute;
+  display: inline-block;
+  background-color: white;
+  box-shadow: 10px 0 5px -2px #888;
+}
