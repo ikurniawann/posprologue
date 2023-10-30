@@ -1,9 +1,9 @@
 import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
 import { createContext, FC, useContext } from 'react'
 import { useQuery } from 'react-query'
-import { initialFilterMappingOutletPic, OutletData } from './_models'
-import { getMappingOutletPic } from './_requests'
 import { useAuth } from '@/app/modules/auth'
+import { initialFilterMappingOutletPic, OutletData } from '@/app/modules/assistance-therapist/core/_models'
+import { getMappingOutletPic } from '@/app/modules/assistance-therapist/core/_requests'
 
 type DetailResponseContextProps = {
   data?: OutletData[]
