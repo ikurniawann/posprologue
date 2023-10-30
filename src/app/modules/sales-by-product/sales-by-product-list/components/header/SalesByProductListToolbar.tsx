@@ -82,6 +82,7 @@ const SalesByProductListToolbar = () => {
           ),
           Input: (props) => <components.Input {...props} />,
         }}
+        isMulti
         options={outlets}
         className='min-w-200px me-5'
         placeholder='Select Outlet'

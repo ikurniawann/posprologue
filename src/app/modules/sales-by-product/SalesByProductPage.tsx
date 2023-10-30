@@ -1,10 +1,10 @@
 import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
-import JournalHistoryListWrapper from './journal-history-list/SalesByProductList'
+import JournalHistoryListWrapper from './sales-by-product-list/SalesByProductList'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Report',
-    path: '/report/sales/sales-by-product/list',
+    path: '',
     isSeparator: false,
     isActive: false,
   },
@@ -34,7 +34,7 @@ const JournalHistoryPage = () => {
     <Routes>
       <Route element={<Outlet />}>
         <Route
-          path='/sales/sales-by-product/list'
+          path='/sales-by-product/list'
           element={
             <>
               <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>
@@ -44,7 +44,7 @@ const JournalHistoryPage = () => {
             </>
           }
         />
-        <Route index element={<Navigate to='/report/sales/sales-by-product/list' />} />
+        <Route index element={<Navigate to='/sales-by-product/list' />} />
       </Route>
     </Routes>
   )
