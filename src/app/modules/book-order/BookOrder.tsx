@@ -21,7 +21,7 @@ import {Employee} from '../human-resources/employee/core/_models'
 import {getEmployees} from '../human-resources/employee/core/_requests'
 import {initialFilter as initialFilterEmployee} from '../human-resources/employee/core/_models'
 import UnAssignedOrder from './components/UnAssignedOrder'
-import {BookOrderProvider} from './core/BookOrderProvider'
+import {BookOrderProvider, useBookOrder} from './core/BookOrderProvider'
 import {UnAssignedOrderProvider, useUnassignedOrder} from './core/UnAssignedOrderProvider'
 import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvider'
 
@@ -70,11 +70,14 @@ const BookOrderPage: FC = () => {
   const [selectedOrder, setSelectedOrder] = useState<BookingOrder | undefined>(undefined)
   const [showSelectOutlet, setShowSelectOutlet] = useState(false)
   const [selectedOutlet, setSelectedOutlet] = useState<Outlet | undefined>({
-    guid: '67acde85-e1d1-49ba-92a0-44cafa32ffbf',
-    name: 'Spa Alaya Sudirman',
+    guid: '35ca55ad-fb5c-4557-b31b-24fe78a38e18',
+    name: 'Ra Premiere Simatupang',
   })
   const [request, setRequest] = useState(initialFilter)
   const [therapist, setTherapist] = useState<Array<Employee>>([])
+  const {updateOutlet} = useBookOrder()
+
+  // console.log({events})
 
   useEffect(() => {
     if (selectedOrder) {
@@ -146,6 +149,8 @@ const BookOrderPage: FC = () => {
         ...initialFilterEmployee,
         filter: {
           ...initialFilterEmployee.filter,
+          outlet_id: selectedOutlet?.guid,
+          set_outlet_id: Boolean(selectedOutlet?.guid),
           // outlet_guid: selectedOutlet?.guid,
           // set_outlet_guid: true
         },
@@ -165,8 +170,11 @@ const BookOrderPage: FC = () => {
   }
 
   useEffect(() => {
-    fetchEmployees()
-  }, [])
+    if (selectedOutlet) {
+      updateOutlet(selectedOutlet)
+      fetchEmployees()
+    }
+  }, [selectedOutlet])
 
   return (
     <ModalProvider>
