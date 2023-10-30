@@ -98,12 +98,12 @@ function getChartOptions(height: number, color: string): ApexOptions {
   return {
     series: [
       {
-        name: 'Net Profit',
-        data: [44, 55, 57, 56, 61, 58],
+        name: 'Actual Working Hours',
+        data: [70, 135, 17, 140, 160, 100],
       },
       {
-        name: 'Revenue',
-        data: [76, 85, 101, 98, 87, 105],
+        name: 'Target Working Hours',
+        data: [160, 160, 160, 160, 160, 160],
       },
     ],
     chart: {
@@ -185,7 +185,7 @@ function getChartOptions(height: number, color: string): ApexOptions {
       },
       y: {
         formatter: function (val) {
-          return '$' + val + ' thousands'
+          return + val + ' hours'
         },
       },
     },
