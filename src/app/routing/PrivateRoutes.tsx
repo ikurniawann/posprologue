@@ -49,6 +49,9 @@ const PrivateRoutes = () => {
   )
   const ChartOfAccountPage = lazy(() => import('../modules/chart-of-account/ChartOfAccountPage'))
   const SalesInvoicePage = lazy(() => import('../modules/sales-invoice/SalesInvoicePage'))
+  const SalesPaymentChannelPage = lazy(
+    () => import('../modules/sales-payment-channel/SalesPaymentChannelPage')
+  )
   const PurchaseOrderInvoicePage = lazy(
     () => import('../modules/purchase-order-invoice/PurchaseOrderInvoicePage')
   )
@@ -106,6 +109,14 @@ const PrivateRoutes = () => {
         <Route path='report/sales/sales-forecast' element={<DashboardForecastWrapper />} />
         <Route path='report/sales/rush-hour' element={<RushHourWrapper />} />
         <Route path='report/sales/trend-analysis' element={<TrendAnalysisWrapper />} />
+        <Route
+          path='report/sales/*'
+          element={
+            <SuspensedView>
+              <SalesPaymentChannelPage />
+            </SuspensedView>
+          }
+        />
         <Route
           path='master-data/product/*'
           element={
