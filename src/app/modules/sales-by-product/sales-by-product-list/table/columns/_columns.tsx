@@ -10,31 +10,21 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
     Cell: (props) => <label>{props.data[props.row.index].id}</label>
   },
   {
-    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />,
+    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Outlet' className='min-w-250px' />,
     id: 'outlet',
-    Cell: (props) => (
-      <label>
-        <div
-          className={`badge text-primary bg-light-primary`}>
-          {props.data[props.row.index].outlet}
-        </div>
-      </label>
-    )
+    Cell: ({ ...props }) => (
+      <div
+        className='d-flex flex-column'
+      >
+        <span>{props.data[props.row.index].outlet}</span>
+        <span className='text-muted'>Area: {props.data[props.row.index].area}</span>
+        <span className='text-muted'>Region: {props.data[props.row.index].region}</span>
+        <span className='text-muted'>City: {props.data[props.row.index].city}</span>
+      </div> 
+    ),
   },
   {
-    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Area' className='min-w-125px' />,
-    accessor: 'area',
-  },
-  {
-    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Region' className='min-w-125px' />,
-    accessor: 'region',
-  },
-  {
-    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='City' className='min-w-125px' />,
-    accessor: 'city',
-  },
-  {
-    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Date' className='min-w-125px' />,
+    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Date' className='min-w-150px' />,
     accessor: 'date',
   },
   {
@@ -42,12 +32,11 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
     accessor: 'type',
   },
   {
-    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Product Variant' className='min-w-125px' />,
+    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Product Variant' className='min-w-150px' />,
     id: 'product_variant',
     Cell: ({ ...props }) => (
       <div
         className='d-flex flex-column'
-        style={{ borderColor: '#ccc', borderWidth: '1px' }}
       >
         <span>{props.data[props.row.index].product_variant}</span>
         <span className='text-muted'>{props.data[props.row.index].duration}</span>
@@ -58,10 +47,10 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
     Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Category' className='min-w-125px' />,
     accessor: 'category',
   },
-  {
-    Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Collection' className='min-w-125px' />,
-    accessor: 'collection',
-  },
+  // {
+  //   Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Collection' className='min-w-125px' />,
+  //   accessor: 'collection',
+  // },
   {
     Header: (props) => <SalesByProductCustomHeader tableProps={props} title='Total Quantity' className='min-w-125px' />,
     accessor: 'total_qty',

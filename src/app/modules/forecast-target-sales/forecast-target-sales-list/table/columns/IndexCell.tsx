@@ -13,7 +13,7 @@ const IndexCell: FC<Props> = ({ index }) => {
     <span
       className='label'
     >
-      {(page > 1? page * 10 : 0) + index}
+      {(page > 1? (page * 10) - 10 : 0) + index}
     </span>
   </>
 }
