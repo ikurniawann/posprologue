@@ -48,6 +48,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
+    console.log(updatedQuery)
     if (request !== updatedQuery) {
       setRequest(updatedQuery)
     }
@@ -90,14 +91,16 @@ const useQueryResponsePagination = () => {
     totalCount: 1,
   }
 
-  return defaultPaginationState
-
-  // const {response} = useQueryResponse()
-  // if (!response || !response.payload || !response.payload.pagination) {
-  //   return defaultPaginationState
-  // }
-
-  // return response.payload.pagination
+  const {response} = useQueryResponse()
+  if (!response || !response.response) {
+    return defaultPaginationState
+  }
+  const res = response.response
+  return {
+    page: res.current_page,
+    pageSize: res.limit,
+    totalCount: res.total_data,
+  } as WITPaginationState
 }
 
 const useQueryResponseLoading = (): boolean => {

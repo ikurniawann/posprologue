@@ -45,8 +45,9 @@ const createAssistanceTherapist = (body: any): Promise<BaseResponse<any>> => {
 
 const updateAssistanceTherapist = (id: string | undefined): Promise<BaseResponse<any>> => {
   let body: any = null
+  console.log(id)
   if (id) {
-    const body = {
+    body = {
       logPerbantuanList: [{guid_log: id}],
     }
     console.log(body)
