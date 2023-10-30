@@ -60,6 +60,12 @@ const SalesPaymentChannelListOutlet = () => {
               />
             ),
             Input: (props) => <components.Input {...props} />,
+            Option: (props) => (
+              <components.Option
+                {...props}
+                className={clsx(props.className, 'text-sm font-regular')}
+              />
+            ),
           }}
           options={outlets}
           isMulti
