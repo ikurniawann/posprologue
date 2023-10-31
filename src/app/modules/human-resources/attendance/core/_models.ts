@@ -15,15 +15,16 @@ export type FilterAttendanceReport = {
   outlet_name?: string[]
 }
 
+const currentDate = new Date()
 export const initialFilterAttendanceReportMonthly: BaseRequest<FilterAttendanceReport> = {
   filter: {
-    set_months: false,
+    set_months: true,
     months: [],
-    set_years: false,
+    set_years: true,
     years: [],
     set_employee_id: false,
     employee_id: [],
-    brand_name: ['Alaya'],
+    brand_name: [],
     set_sub_brand: false,
     sub_brand_name: [],
     set_outlet: false,
@@ -35,16 +36,15 @@ export const initialFilterAttendanceReportMonthly: BaseRequest<FilterAttendanceR
   sort: 'ASC',
 }
 
-const currentDate = new Date()
 export const initialFilterAttendanceReportDaily: BaseRequest<FilterAttendanceReport> = {
   filter: {
     set_months: true,
-    months: [currentDate.getMonth() + 1],
+    months: [],
     set_years: true,
-    years: [currentDate.getFullYear()],
+    years: [],
     set_employee_id: false,
     employee_id: [],
-    brand_name: ['Alaya'],
+    brand_name: [],
     set_sub_brand: false,
     sub_brand_name: [],
     set_outlet: false,

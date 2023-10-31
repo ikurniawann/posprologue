@@ -1,11 +1,13 @@
 import { KTCard } from '@/_metronic/helpers'
-import { RevenueSharingChart } from './components/RevenueSharingChart'
-import { AttendanceReportListSearchComponent } from './monthly-list/components/header/AttendanceReportListSearchComponent'
-import { AttendanceReportMonthlyTable } from './monthly-list/table/AttendanceReportMonthlyListTable'
+import { AttendanceReportListSearchComponent } from '../monthly-list/components/header/AttendanceReportListSearchComponent'
+import { AttendanceReportMonthlyTable } from '../monthly-list/table/AttendanceReportMonthlyListTable'
+import FilterMonthly from './FilterMonthly'
+import { RevenueSharingChart } from './RevenueSharingChart'
 
-const Monthly = () => {
+const MonthlyPage = () => {
   return (
     <>
+      <FilterMonthly />
       {/* <div className='mt-8'>
         <h4>Summary Information</h4>
         <div className='d-flex flex-row gap-4'>
@@ -82,4 +84,4 @@ const Monthly = () => {
   )
 }
 
-export default Monthly
+export default MonthlyPage

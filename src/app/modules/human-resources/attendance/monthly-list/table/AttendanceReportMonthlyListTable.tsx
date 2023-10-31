@@ -15,13 +15,14 @@ import { CustomRow } from './columns/CustomRow'
 import { attendanceReportColumns } from './columns/_columns'
 
 const AttendanceReportMonthlyTable = () => {
-  const {updateState} = useMonthlyQueryRequest()
+  const {updateState, state} = useMonthlyQueryRequest()
   const {currentUser} = useAuth()
-  const products = useMonthlyQueryResponseData()
+  const datas = useMonthlyQueryResponseData()
   const isLoading = useMonthlyQueryResponseLoading()
   const {page, totalCount} = useMonthlyQueryResponsePagination()
-  const data = useMemo(() => products, [products])
+  const data = useMemo(() => datas, [datas])
   const columns = useMemo(() => attendanceReportColumns, [])
+  const currentDate = new Date()
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {
       columns,
@@ -36,10 +37,10 @@ const AttendanceReportMonthlyTable = () => {
   useEffect(() => {
     updateState({
       filter: {
-        ...initialFilterAttendanceReportMonthly.filter,
-        brand_name: currentUser?.detail_data?.outlet?.brand_name
-          ? [currentUser?.detail_data?.outlet?.brand_name]
-          : ['Alaya'],
+        ...state.filter,
+        months: [Number(currentDate.getMonth() + 1)],
+        years: [Number(currentDate.getFullYear())],
+        brand_name: [currentUser?.detail_data?.outlet?.brand_name || 'Alaya']
       },
       ...updateState,
     })

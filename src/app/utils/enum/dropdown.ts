@@ -1,16 +1,16 @@
 export const optionsMonth = [
-  { value: 'Januari', label: 'Januari' },
-  { value: 'Februari', label: 'Februari' },
-  { value: 'Maret', label: 'Maret' },
-  { value: 'April', label: 'April' },
-  { value: 'Mei', label: 'Mei' },
-  { value: 'Juni', label: 'Juni' },
-  { value: 'Juli', label: 'Juli' },
-  { value: 'Agustus', label: 'Agustus' },
-  { value: 'September', label: 'September' },
-  { value: 'Oktober', label: 'Oktober' },
-  { value: 'November', label: 'November' },
-  { value: 'Desember', label: 'Desember' },
+  { value: '1', label: 'Januari' },
+  { value: '2', label: 'Februari' },
+  { value: '3', label: 'Maret' },
+  { value: '4', label: 'April' },
+  { value: '5', label: 'Mei' },
+  { value: '6', label: 'Juni' },
+  { value: '7', label: 'Juli' },
+  { value: '8', label: 'Agustus' },
+  { value: '9', label: 'September' },
+  { value: '10', label: 'Oktober' },
+  { value: '11', label: 'November' },
+  { value: '12', label: 'Desember' },
 ]
 
 export const optionsYear = [
