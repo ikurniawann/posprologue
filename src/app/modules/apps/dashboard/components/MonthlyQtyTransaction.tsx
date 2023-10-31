@@ -47,7 +47,7 @@ const MonthlyQtyTransaction: React.FC<Props> = ({className}) => {
       {/* end::Header */}
 
       {/* begin::Body */}
-      <div className='card-body'>
+      <div className='card-body shadow-wit-2'>
         <div className='d-flex align-items-center mb-5'>
           <span className='fs-2hx fw-bold text-dark me-2 lh-1 ls-n2'>1.526</span>
         </div>

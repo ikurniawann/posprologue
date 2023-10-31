@@ -222,6 +222,40 @@ $prefix: bs- !default;
   -moz-box-shadow: 4px 4px 10px -3px rgba(0, 0, 0, 0.16);
 }
 
+.shadow-wit::before {
+  background: rgba(77,105,250,.3);
+  -webkit-backdrop-filter: blur(.5rem);
+    backdrop-filter: blur(0.5rem);
+    will-change: backdrop-filter;
+    z-index: -1;
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+    position: absolute;
+    height: 100%;
+    border-radius: inherit;
+    box-shadow: none;
+    content: "";
+    transition: all .2s ease-in-out;
+}
+
+.shadow-wit-2 {
+  box-shadow: 0 1.6rem 3rem rgba(0,0,0,.1);
+}
+
+.shadow-wit::after {
+  position: absolute;
+    height: 100%;
+    border-radius: inherit;
+    box-shadow: none;
+    content: "";
+    transition: all .2s ease-in-out;
+    background: rgba(77,105,250,.15);
+    z-index: -2;
+    top: 1.75rem;
+    right: 2rem;
+    left: 2rem;
+}
 .max-two-lines {
   overflow: hidden;
   display: -webkit-box;

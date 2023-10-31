@@ -4,24 +4,29 @@ import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 
 const inventories = [
   {
-    name: 'Product A',
+    name: 'Massage Oil',
     outlet: 2,
+    hotel: 'Mercure Jakarta Simatupang'
   },
   {
-    name: 'Product B',
+    name: 'Face Massage Cream',
     outlet: 3,
+    hotel: 'Ra Suite Simatupang'
   },
   {
-    name: 'Product C',
+    name: 'Candle',
     outlet: 3,
+    hotel: 'Aston Simatupang'
   },
   {
-    name: 'Product D',
+    name: 'Hot Stone',
     outlet: 3,
+    hotel: 'Mercure Jakarta Simatupang'
   },
   {
-    name: 'Product E',
+    name: 'Lavender Aromatherapy',
     outlet: 4,
+    hotel: 'RA Premiere Simatupang'
   },
 ]
 
@@ -56,18 +61,19 @@ const InventoryRestock: React.FC<Props> = ({className}) => {
             <thead>
               <tr className='fw-bold text-muted'>
                 <th className='min-w-150px'>Name</th>
+                <th className='min-w-140px'>Outlet</th>
                 <th className='min-w-140px'>Stock</th>
               </tr>
             </thead>
             {/* end::Table head */}
             {/* begin::Table body */}
-            <tbody>
+            <tbody className='text-dark'>
               {inventories.map((inv, index) => (
                 <tr key={index}>
                   <td>
                     <div className='d-flex align-items-center'>
                       <div className='symbol symbol-45px me-5'>
-                        <img src={toAbsoluteUrl('/media/avatars/300-14.jpg')} alt='' />
+                        <img src={toAbsoluteUrl('/media/logos/logo-square.png')} alt='' />
                       </div>
                       <div className='d-flex justify-content-start flex-column'>
                         <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
@@ -75,6 +81,9 @@ const InventoryRestock: React.FC<Props> = ({className}) => {
                         </a>
                       </div>
                     </div>
+                  </td>
+                  <td>
+                    {inv.hotel}
                   </td>
                   <td>
                     <a href='#' className='text-dark fw-bold text-hover-primary d-block fs-6'>

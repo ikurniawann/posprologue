@@ -19,13 +19,13 @@ const DashboardPage: FC = () => {
       <div className='row g-5 g-xl-10 mb-5 mb-xl-10'>
         {/* begin::Col */}
         <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3'>
-          <MonthlyTransaction className='col-12' />
+          <MonthlyTransaction className='col-12 shadow-wit' />
         </div>
         {/* end::Col */}
 
         {/* begin::Col */}
         <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3'>
-          <MonthlyQtyTransaction className='col-12' />
+          <MonthlyQtyTransaction className='col-12 shadow-wit' />
         </div>
         {/* end::Col */}
 
@@ -50,19 +50,19 @@ const DashboardPage: FC = () => {
         <div className='col-4 mb-md-5 mb-xl-3'>
           {/* begin::Col */}
           <InventoryAsset
-            className='card-xl mb-xl-8'
+            className='card-xl mb-xl-8 shadow-wit-2'
             // className='card-xl-stretch mb-xl-8'
             svgIcon='chart-simple'
             color='white'
             iconColor='primary'
-            title='Rp500M'
+            title='Rp 500.000.000'
             description='Inventory Asset'
           />
-          <InventoryCategory className='mb-5 mb-xl-10' />
+          <InventoryCategory className='mb-5 mb-xl-10 shadow-wit-2' />
           {/*   end::Col */}
         </div>
         <div className='col-8 mb-md-5 mb-xl-3'>
-          <InventoryRestock className='card-xxl-stretch mb-3 mb-xl-8' />
+          <InventoryRestock className='card-xxl-stretch mb-3 mb-xl-8 shadow-wit-2' />
         </div>
       </div>
       {/* end::Row */}

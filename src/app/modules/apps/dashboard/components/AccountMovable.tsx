@@ -36,7 +36,7 @@ const AccountMovable = () => {
   return (
     <>
       {/*begin::Mixed Widget 18*/}
-      <div className='card h-md-100'>
+      <div className='card shadow-wit h-md-100'>
         {/*begin::Beader*/}
         <div className='card-header border-0 py-5'>
           <h3 className='card-title align-items-start flex-column'>
@@ -45,7 +45,7 @@ const AccountMovable = () => {
         </div>
         {/*end::Header*/}
         {/*begin::Body*/}
-        <div className='card-body p-0 d-flex flex-column'>
+        <div className='card-body shadow-wit-2 p-0 d-flex flex-column'>
           {/*begin::Items*/}
           <div className='card-px pt-5 pb-10 flex-grow-1'>
             {/*begin::Item*/}
@@ -53,9 +53,9 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                  <img
-                    src={toAbsoluteUrl('/media/svg/brand-logos/plurk.svg')}
-                    className='h-50 align-self-center'
+                <img
+                    src={toAbsoluteUrl('/media/logos/logo-square.png')}
+                    className='h-100 align-self-center'
                     alt=''
                   />
                 </span>
@@ -79,9 +79,9 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                  <img
-                    src={toAbsoluteUrl('/media/svg/brand-logos/plurk.svg')}
-                    className='h-50 align-self-center'
+                <img
+                    src={toAbsoluteUrl('/media/logos/logo-square.png')}
+                    className='h-100 align-self-center'
                     alt=''
                   />
                 </span>
@@ -105,9 +105,9 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                  <img
-                    src={toAbsoluteUrl('/media/svg/brand-logos/plurk.svg')}
-                    className='h-50 align-self-center'
+                <img
+                    src={toAbsoluteUrl('/media/logos/logo-square.png')}
+                    className='h-100 align-self-center'
                     alt=''
                   />
                 </span>
@@ -131,9 +131,9 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                  <img
-                    src={toAbsoluteUrl('/media/svg/brand-logos/plurk.svg')}
-                    className='h-50 align-self-center'
+                <img
+                    src={toAbsoluteUrl('/media/logos/logo-square.png')}
+                    className='h-100 align-self-center'
                     alt=''
                   />
                 </span>
@@ -157,9 +157,9 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                  <img
-                    src={toAbsoluteUrl('/media/svg/brand-logos/plurk.svg')}
-                    className='h-50 align-self-center'
+                <img
+                    src={toAbsoluteUrl('/media/logos/logo-square.png')}
+                    className='h-100 align-self-center'
                     alt=''
                   />
                 </span>
@@ -199,8 +199,8 @@ export {AccountMovable}
 
 function getChartOptions(height: number): ApexOptions {
   const labelColor = getCSSVariableValue('--bs-gray-800')
-  const strokeColor = getCSSVariableValue('--bs-gray-800')
-  const fillColor = getCSSVariableValue('--bs-gray-200')
+  const strokeColor = getCSSVariableValue('--bs-primary')
+  const fillColor = getCSSVariableValue('--bs-primary-light')
 
   return {
     series: [

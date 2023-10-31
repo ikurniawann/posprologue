@@ -881,7 +881,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-1.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -892,10 +892,10 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Brooklyn Simmons
+                                                                Ronald Johan
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+                                                                Human Capital & GA Corporate
                                                             </span>
                                                         </div>
                                                     </div>
@@ -954,7 +954,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-2.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -965,10 +965,10 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Annette Black
+                                                                Zuhri Leon Aguta
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+                                                                Direktur Operasional
                                                             </span>
                                                         </div>
                                                     </div>
@@ -1029,7 +1029,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-12.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -1040,10 +1040,10 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Esther Howard
+                                                                Miming Naomi
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+                                                                Supervisor
                                                             </span>
                                                         </div>
                                                     </div>
@@ -1104,7 +1104,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-11.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -1115,10 +1115,10 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Guy Hawkins
+                                                                Sischa Nov
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+                                                            Supervisor
                                                             </span>
                                                         </div>
                                                     </div>
@@ -1179,7 +1179,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-3.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -1190,10 +1190,10 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Marvin McKinney
+                                                                Vera Indriyani
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+                                                               Therapist
                                                             </span>
                                                         </div>
                                                     </div>
@@ -1294,7 +1294,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-1.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -1305,10 +1305,11 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Brooklyn Simmons
+                                                                Vera Indriyani
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+
+                                                                RA Premiere Simatupang
                                                             </span>
                                                         </div>
                                                     </div>
@@ -1369,7 +1370,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-2.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -1380,10 +1381,10 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Annette Black
+                                                                Fitri Harjati
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+                                                                Aston Simatupang
                                                             </span>
                                                         </div>
                                                     </div>
@@ -1444,7 +1445,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-12.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -1455,10 +1456,12 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Esther Howard
+
+                                                                Virna Ria Zalda
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+
+                                                                Ra Suite Simatupang
                                                             </span>
                                                         </div>
                                                     </div>
@@ -1519,7 +1522,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-11.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -1530,10 +1533,12 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Guy Hawkins
+
+                                                                Lisdawati
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+
+                                                                Mercure Jakarta Simatupang
                                                             </span>
                                                         </div>
                                                     </div>
@@ -1594,7 +1599,7 @@ const KpiDashboard = () => {
                                                     <div className='d-flex align-items-center'>
                                                         <div className='symbol symbol-circle symbol-40px me-3'>
                                                             <img
-                                                                src={process.env.PUBLIC_URL + '/media/avatars/300-3.jpg'}
+                                                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                                                 className=''
                                                                 alt=''
                                                             />
@@ -1605,10 +1610,10 @@ const KpiDashboard = () => {
                                                                 href='#'
                                                                 className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'
                                                             >
-                                                                Marvin McKinney
+                                                                Lina
                                                             </a>
                                                             <span className='text-gray-400 fw-semibold d-block fs-7'>
-                                                                Zuid Area
+                                                                Aston Simatupang
                                                             </span>
                                                         </div>
                                                     </div>

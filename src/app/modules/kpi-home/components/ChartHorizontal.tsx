@@ -42,9 +42,9 @@ const ChartHorizontal: React.FC<Props> = ({className, category}) => {
       {/* begin::Header */}
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3 mb-1'>Sales Treatment</span>
+          <span className='card-label fw-bold fs-3 mb-1'>Revenue Stream By {category}</span>
 
-          <span className='text-muted fw-semibold fs-7'>Sales Breakdown by {category}</span>
+          <span className='text-muted fw-semibold fs-7'>Sales breakdown by {category}</span>
         </h3>
 
         {/* begin::Toolbar */}
@@ -134,7 +134,7 @@ function getChartOptions(height: number): ApexOptions {
       colors: ['transparent'],
     },
     xaxis: {
-        categories: ["Treatment 1 - 90%", "Treatment 2 - 82%", "Treatment 3 - 75%", "Treatment 4 - 60%", "Treatment 5 - 50%"],
+        categories: ["Ra Premiere Simatupang - 90%", "Aston Simatupang - 82%", "Ra Suite Simatupang - 75%", "Mercure Jakarta Simatupang - 60%", "JW Marriot Jakarta - 50%"],
         labels: {
             formatter: function(e) {
                 return e + ""
