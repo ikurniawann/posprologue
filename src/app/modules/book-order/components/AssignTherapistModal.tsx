@@ -50,6 +50,16 @@ type AssignTherapistModel = {
   note?: string
 }
 
+const initialFormValue = {
+  booking_date: moment(),
+  booking_time: '',
+  treatment: [],
+  deletedTreatment: [],
+  therapist: null,
+  cabin: '',
+  note: '',
+}
+
 const AssignTherapistModal: FC<Props> = ({
   show,
   closeModal,
@@ -59,15 +69,7 @@ const AssignTherapistModal: FC<Props> = ({
   isUpdate = false,
 }) => {
   const {swal} = useSwal()
-  const [form, setForm] = useState<AssignTherapistModel>({
-    booking_date: moment(),
-    booking_time: '',
-    treatment: [],
-    deletedTreatment: [],
-    therapist: null,
-    cabin: '',
-    note: '',
-  })
+  const [form, setForm] = useState<AssignTherapistModel>(initialFormValue)
   const [help, setHelp] = useState<boolean>(false)
   const [outlets, setOutlets] = useState<Array<OptionType>>([])
   const [bookingDetail, setBookingDetail] = useState<BookingOrderDetail | undefined>(undefined)
@@ -101,6 +103,8 @@ const AssignTherapistModal: FC<Props> = ({
           ...initialFilterEmployee.filter,
           // outlet_guid: selectedOutlet?.guid,
           // set_outlet_guid: true
+          set_job_id: true,
+          job_id: '499db2c1-bca9-46a1-b921-34a036bc0fe6',
         },
         limit,
       })
@@ -298,6 +302,12 @@ const AssignTherapistModal: FC<Props> = ({
       }
     }
   }
+
+  useEffect(() => {
+    if (!show) {
+      setForm(initialFormValue)
+    }
+  }, [show])
 
   return (
     <>
