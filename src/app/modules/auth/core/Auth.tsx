@@ -104,7 +104,7 @@ const AuthInit: FC<WithChildren> = ({children}) => {
       return () => (didRequest.current = true)
     }
 
-    if (!location?.pathname?.startsWith('/order/')) {
+    if (!location?.pathname?.startsWith('/order/') && !location?.pathname?.startsWith('/rating/')) {
       if (token) {
         requestUser(token)
       } else {
