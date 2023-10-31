@@ -1,14 +1,11 @@
-import { InventoryAsset } from '../../apps/dashboard/components/InventoryAsset'
-import { TablesMonthly } from './components/TableMonthly'
-import { RevenueSharingChart } from './components/RevenueSharingChart'
-import { AssistanceTherapistTable } from './monthly-list/table/AssistanceTherapistListTable'
 import { KTCard } from '@/_metronic/helpers'
-import { AssistanceTherapistListSearchComponent } from './monthly-list/components/header/AssistanceTherapistListSearchComponent'
+import { RevenueSharingChart } from './components/RevenueSharingChart'
+import { AttendanceReportListSearchComponent } from './monthly-list/components/header/AttendanceReportListSearchComponent'
+import { AttendanceReportMonthlyTable } from './monthly-list/table/AttendanceReportMonthlyListTable'
 
 const Monthly = () => {
   return (
     <>
-    
       {/* <div className='mt-8'>
         <h4>Summary Information</h4>
         <div className='d-flex flex-row gap-4'>
@@ -54,7 +51,7 @@ const Monthly = () => {
         </div>
       </div> */}
 
-      <div className='row g-5 g-xl-8 pt-10'>
+      <div className='row g-5 g-xl-8'>
         <div className='col-xl-12'>
           <RevenueSharingChart
             className='area-wib'
@@ -65,20 +62,20 @@ const Monthly = () => {
         </div>
       </div>
 
-      <div className='row g-5 g-xl-8 pt-10'>
+      {/* <div className='row g-5 g-xl-8 pt-10'>
         <div className='col-xl-12'>
           <TablesMonthly className='mb-5 mb-xl-8' />
         </div>
-      </div>
+      </div> */}
 
       <div className='row g-5 g-xl-8 pt-10'>
         <div className='col-xl-12'>
-        <KTCard>
-        <div className='card-header border-0 pt-6'>
-          <AssistanceTherapistListSearchComponent />
-        </div>
-        <AssistanceTherapistTable />
-      </KTCard>
+          <KTCard>
+            <div className='card-header border-0 pt-6'>
+              <AttendanceReportListSearchComponent />
+            </div>
+            <AttendanceReportMonthlyTable />
+          </KTCard>
         </div>
       </div>
     </>

@@ -1,6 +1,6 @@
 import {KTIcon} from '@/_metronic/helpers'
 import {Link} from 'react-router-dom'
-import {AssistanceTherapistListFilter} from './AssistanceTherapistListFilter'
+import {AttendanceReportListFilter} from './AttendanceReportListFilter'
 import {FC} from 'react'
 
 type Props = {
@@ -10,10 +10,10 @@ type Props = {
   onSuccess: () => void
 }
 
-const AssistanceTherapistListToolbar: FC = () => {
+const AttendanceReportListToolbar: FC = () => {
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <AssistanceTherapistListFilter />
+      <AttendanceReportListFilter />
 
       <Link to='#' className='link-primary'>
         <button type='button' className='btn btn-primary ms-5'>
@@ -25,4 +25,4 @@ const AssistanceTherapistListToolbar: FC = () => {
   )
 }
 
-export {AssistanceTherapistListToolbar}
+export {AttendanceReportListToolbar}

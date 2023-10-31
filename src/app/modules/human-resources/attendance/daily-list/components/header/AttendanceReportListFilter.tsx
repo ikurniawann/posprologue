@@ -1,25 +1,22 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
 import { getPartnerOrganizations } from '@/app/modules/partner-organization/core/_requests'
 import { useEffect, useState } from 'react'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { initialFilterOutletContract } from '@/app/modules/partnership-contract/core/_models'
-import { KTIcon } from '@/_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { useMonthlyQueryRequest } from '../../../core/QueryRequestProvider'
+import { useMonthlyQueryResponse } from '../../../core/QueryResponseProvider'
 
 const optionsStatus = [
   {value: 'active', label: 'Active'},
   {value: 'expired', label: 'Expired'},
 ]
 
-const AssistanceTherapistListFilter = () => {
-  const {updateState} = useQueryRequest()
-  const {isLoading} = useQueryResponse()
+const AttendanceReportListFilter = () => {
+  const {updateState} = useMonthlyQueryRequest()
+  const {isLoading} = useMonthlyQueryResponse()
 
   const [therapistName, setTherapistName] = useState<string>('')
   const [partnerOrganizationList, setPartnerOrganizationList] = useState<any>([])
@@ -184,5 +181,5 @@ const AssistanceTherapistListFilter = () => {
   )
 }
 
-export { AssistanceTherapistListFilter }
+export { AttendanceReportListFilter }
 

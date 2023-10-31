@@ -6,10 +6,12 @@ import {DefaultTitle} from './page-title/DefaultTitle'
 import {HeaderUserMenu, ThemeModeSwitcher} from '../../../partials'
 import {MenuComponent} from '../../../assets/ts/components'
 import {useLocation} from 'react-router-dom'
+import { useAuth } from '@/app/modules/auth'
 
 const HeaderToolbar = () => {
   const {classes} = useLayout()
   const location = useLocation()
+  const {currentUser, logout} = useAuth()
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -64,7 +66,7 @@ const HeaderToolbar = () => {
                 data-kt-menu-placement='bottom-end'
                 data-kt-menu-overflow='false'
               >
-                <img src={toAbsoluteUrl('/media/avatars/300-1.jpg')} alt='' />
+                <img src={currentUser?.detail_data?.url_profile_picture} alt='' />
               </a>
               <HeaderUserMenu />
             </div>

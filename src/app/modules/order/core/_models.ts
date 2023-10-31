@@ -1,22 +1,89 @@
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
 export type ProductPrice = {
+  sku?: string
+  price?: Price[]
+  stock?: Stock[]
+  width?: number
+  height?: number
+  length?: number
+  weight?: number
+  barcode?: string
+  product?: Product
+  variant?: Variant[]
+  created_at?: Date
+  created_by?: string
+  updated_at?: null
+  updated_by?: null
+  qty?: number
+}
+
+export type Price = {
   id?: string
   hpp?: number
   price?: number
+  outlet?: Outlet
   discount?: number
-  outlet_id?: string
-  created_at?: Date
-  created_by?: string
   hpp_before?: number
   sell_price?: number
-  updated_at?: Date
-  updated_by?: string
   price_before?: number
   discount_type?: string
   minimal_stock?: number
+}
+
+export type Outlet = {
+  id?: string
+  area?: string
+  name?: string
+  address?: string
+  outlet_code?: string
+}
+
+export type Product = {
+  id?: string
+  name?: string
+  tags?: string[]
+  category?: Category
+  collection?: Collection[]
+  images_url?: any[]
+  description?: string
+  code_product?: string
+  image_thumbnail_url?: string
+  brand_partnership_id?: null
+}
+
+export type Category = {
+  id?: string
+  name?: string
+  created_at?: Date
+  created_by?: string
+  updated_at?: Date
+  updated_by?: string
+  description?: string
+  order_number?: number
+  code_category?: string
+  image_thumbnail_url?: string
+}
+
+export type Collection = {
+  id?: string
+  name?: string
+  id_mapping?: number
+  description?: string
+  code_collection?: string
+  image_thumbnail_url?: null
+}
+
+export type Stock = {
+  outlet?: Outlet
+  current_stock?: number
   product_variant_sku?: string
-  qty?: number
+}
+
+export type Variant = {
+  type?: string
+  variant?: string
+  product_variant_id?: string
 }
 
 export type FilterProductPrice = {
@@ -24,6 +91,30 @@ export type FilterProductPrice = {
   product_variant_sku?: string
   set_outlet_id?: boolean
   outlet_id?: string
+}
+
+export type ProductTreatmentRequest = {
+  filter?: FilterProductTreatment
+  is_all_data?: boolean
+  limit?: number
+  page?: number
+  order?: string
+  sort?: string
+}
+
+export type FilterProductTreatment = {
+  set_product_id?: boolean
+  product_id?: string
+  set_outlet_id?: boolean
+  outlet_id?: string
+  set_sku?: boolean
+  sku?: string
+  set_barcode?: boolean
+  barcode?: string
+  set_type?: boolean
+  type?: string
+  set_variant?: boolean
+  variant?: string
 }
 
 export const initialFilter: BaseRequest<FilterProductPrice> = {

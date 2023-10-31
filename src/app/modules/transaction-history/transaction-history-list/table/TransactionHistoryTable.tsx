@@ -19,9 +19,6 @@ const TransactionHistoryTable = () => {
     columns,
     data,
   })
-  const [transactionHistoryDummy, setTransactionHistoryDummy] = useState(
-    ITransactionHistoryDummyState
-  )
 
   return (
     <KTCardBody className='py-4'>

@@ -1,103 +1,75 @@
 // @ts-nocheck
-import moment from 'moment'
-import {Column} from 'react-table'
-import {AssistanceTherapistActionsCell} from './AssistanceTherapistActionsCell'
-import {AssistanceTherapistCustomHeader} from './AssistanceTherapistCustomHeader'
+import { Column } from 'react-table'
+import { AttendanceReportCustomHeader } from './AttendanceReportCustomHeader'
 
-const assistanceTherapistColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
+const attendanceReportColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
   {
     Header: (props) => (
-      <AssistanceTherapistCustomHeader tableProps={props} title='No' className='min-w-50px' />
+      <AttendanceReportCustomHeader tableProps={props} title='No' className='min-w-50px' />
     ),
     id: 'no',
     Cell: (props) => <label>{props.row.index + 1}</label>,
   },
   {
     Header: (props) => (
-      <AssistanceTherapistCustomHeader
+      <AttendanceReportCustomHeader
         tableProps={props}
         title='Date'
         className='min-w-125px'
       />
     ),
-    accessor: 'employee_name',
+    accessor: 'date',
   },
   {
     Header: (props) => (
-      <AssistanceTherapistCustomHeader tableProps={props} title='Employee Name' className='min-w-125px' />
+      <AttendanceReportCustomHeader tableProps={props} title='Employee Name' className='min-w-125px' />
     ),
-    accessor: 'outlet_before_name',
+    accessor: 'fullname',
   },
   {
     Header: (props) => (
-      <AssistanceTherapistCustomHeader tableProps={props} title='Job Title' className='min-w-125px' />
+      <AttendanceReportCustomHeader tableProps={props} title='Job Title' className='min-w-125px' />
     ),
-    accessor: 'outlet_after_name',
+    accessor: 'job_title',
   },
   {
     Header: (props) => (
-      <AssistanceTherapistCustomHeader tableProps={props} title='Job Level' className='min-w-125px' />
-    ),
-    id: 'created_at',
-    Cell: (props) => (
-      <label>{moment(props.data[props.row.index].created_at).format('yyyy-MM-DD')}</label>
-    ),
-  },
-  {
-    Header: (props) => (
-      <AssistanceTherapistCustomHeader
+      <AttendanceReportCustomHeader
         tableProps={props}
         title='Working Hour'
         className='min-w-125px'
       />
     ),
-    accessor: 'created_by_name',
+    id: 'total_hour_monthly',
+    Cell: (props) => (
+      <label>
+        {props.data[props.row.index].total_hour_monthly} Hours
+      </label>
+    ),
   },
   {
     Header: (props) => (
-      <AssistanceTherapistCustomHeader
+      <AttendanceReportCustomHeader
         tableProps={props}
         title='Brand'
         className='min-w-125px'
       />
     ),
-    id: 'duration',
-    Cell: (props) => <label>{props.data[props.row.index].duration} Hours</label>,
+    accessor: 'brand_name',
   },
   {
     Header: (props) => (
-      <AssistanceTherapistCustomHeader tableProps={props} title='Sub-Brand' className='min-w-125px' />
+      <AttendanceReportCustomHeader tableProps={props} title='Sub-Brand' className='min-w-125px' />
     ),
-    id: 'status_perbantuan',
-    Cell: (props) => (
-      <label
-        className={
-          props.data[props.row.index].status_perbantuan.toLowerCase() === 'perbantuan'
-            ? 'badge text-primary bg-light-primary'
-            : 'badge text-info bg-light-info'
-        }
-      >
-        {props.data[props.row.index].status_perbantuan}
-      </label>
-    ),
+    accessor: 'sub_brand_name',
   },
   {
     Header: (props) => (
-      <AssistanceTherapistCustomHeader tableProps={props} title='Outlet Name' className='min-w-125px' />
+      <AttendanceReportCustomHeader tableProps={props} title='Outlet Name' className='min-w-125px' />
     ),
-    id: 'status_perbantuan1',
-    Cell: (props) => (
-      <label
-        className={
-          props.data[props.row.index].status_perbantuan.toLowerCase() === 'perbantuan'
-            ? 'badge text-primary bg-light-primary'
-            : 'badge text-info bg-light-info'
-        }
-      >
-        {props.data[props.row.index].status_perbantuan}
-      </label>
-    ),
+    accessor: 'outlet_name',
   },
 ]
 
-export {assistanceTherapistColumns}
+export { attendanceReportColumns }
+

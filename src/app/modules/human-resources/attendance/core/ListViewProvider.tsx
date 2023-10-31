@@ -9,15 +9,15 @@ import {
   initialListView,
 } from '@/_metronic/helpers'
 import { FC, createContext, useContext, useMemo, useState } from 'react'
-import { useQueryResponse, useQueryResponseData } from './QueryResponseProvider'
+import { useMonthlyQueryResponse, useMonthlyQueryResponseData } from './QueryResponseProvider'
 
 const ListViewContext = createContext<ListViewContextProps>(initialListView)
 
 const ListViewProvider: FC<WithChildren> = ({children}) => {
   const [selected, setSelected] = useState<Array<ID>>(initialListView.selected)
   const [itemIdForUpdate, setItemIdForUpdate] = useState<ID>(initialListView.itemIdForUpdate)
-  const {isLoading} = useQueryResponse()
-  const data = useQueryResponseData()
+  const {isLoading} = useMonthlyQueryResponse()
+  const data = useMonthlyQueryResponseData()
   const disabled = useMemo(() => calculatedGroupingIsDisabled(isLoading, data), [isLoading, data])
   const isAllSelected = useMemo(() => calculateIsAllDataSelected(data, selected), [data, selected])
 

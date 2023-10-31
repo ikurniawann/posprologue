@@ -8,6 +8,8 @@ const QUERIES = {
   OUTLET_LIST: 'outlets-list',
   OUTLET_CONTRACT_LIST: 'outlet-contract-list',
   ASSISTANCE_THERAPIST_LIST: 'assistance-therapist-list',
+  ATTENDANCE_REPORT_MONTHLY: 'attendance-report-monthly',
+  ATTENDANCE_REPORT_DAILY: 'attendance-report-daily',
   CUSTOMER_LIST: 'customer-list',
   PARTNER_ORGANIZER_LIST: 'partner-organizer-list',
   FORECAST_TARGET_SALES: 'forecast-target-sales-list',

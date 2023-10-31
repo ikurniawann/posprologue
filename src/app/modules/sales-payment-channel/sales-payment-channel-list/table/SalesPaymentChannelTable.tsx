@@ -35,7 +35,11 @@ const SalesPaymentChannelTable = () => {
               <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                 <th
                   className='freeze-table d-flex flex-row bg-white gap-3'
-                  style={{minWidth: '462px', boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)'}}
+                  style={{
+                    minWidth: '462px',
+                    boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                    border: 'none',
+                  }}
                 >
                   <div>No</div>
                   <div className='min-w-200px'>Outlet</div>
@@ -64,20 +68,21 @@ const SalesPaymentChannelTable = () => {
               <>
                 <tr>
                   <td
-                    className='freeze-table d-flex flex-row bg-light-success gap-3'
+                    className='freeze-table d-flex flex-row bg-light-success gap-3 fs-4'
                     style={{
                       minWidth: '462px',
                       paddingTop: '16px',
                       boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                      borderWidth: '0px !important',
                     }}
                   >
-                    <div className='w-100 h-100 text-white'>asdf</div>
+                    <div className='w-100 h-100 text-white'>&nbsp;</div>
                   </td>
                   {availablePaymentChannel.map((pc, i) => {
                     if (i === 0) {
                       return (
                         <td
-                          className='fw-bold bg-light-success'
+                          className='fw-bold bg-light-success fs-4'
                           style={{
                             paddingLeft: '478px',
                             minWidth: '662px',
@@ -91,7 +96,7 @@ const SalesPaymentChannelTable = () => {
                     }
 
                     return (
-                      <td className='min-w-200px fw-bold bg-light-success'>
+                      <td className='min-w-200px fw-bold bg-light-success fs-4'>
                         Rp. <FormattedNumber value={12331129} />
                       </td>
                     )
@@ -99,20 +104,21 @@ const SalesPaymentChannelTable = () => {
                 </tr>
                 <tr>
                   <td
-                    className='freeze-table d-flex flex-row bg-light-secondary gap-3'
+                    className='freeze-table d-flex flex-row bg-light-secondary gap-3 fs-4'
                     style={{
                       minWidth: '462px',
                       paddingTop: '16px',
                       boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
+                      borderWidth: '0px !important',
                     }}
                   >
-                    <div className='w-100 bg-white h-100 text-white'>asdf</div>
+                    <div className='w-100 h-100 text-white'>&nbsp;</div>
                   </td>
                   {availablePaymentChannel.map((pc, i) => {
                     if (i === 0) {
                       return (
                         <td
-                          className='bg-light-secondary'
+                          className='bg-light-secondary fs-4'
                           style={{
                             paddingLeft: '478px',
                             minWidth: '662px',
@@ -125,7 +131,9 @@ const SalesPaymentChannelTable = () => {
                     }
 
                     return (
-                      <td className='min-w-200px bg-light-secondary'>{Number((i * 3) / 5)}%</td>
+                      <td className='min-w-200px bg-light-secondary fs-4'>
+                        {Number((i * 3) / 5)}%
+                      </td>
                     )
                   })}
                 </tr>
@@ -173,20 +181,20 @@ const SalesPaymentChannelTable = () => {
                 })}
                 <tr>
                   <td
-                    className='freeze-table d-flex flex-row bg-light-secondary gap-3'
+                    className='freeze-table d-flex flex-row bg-light-secondary gap-3 fs-4'
                     style={{
                       minWidth: '462px',
                       paddingTop: '16px',
                       boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
                     }}
                   >
-                    <div className='w-100 h-100 text-white'>asdf</div>
+                    <div className='w-100 h-100 text-white'>&nbsp;</div>
                   </td>
                   {availablePaymentChannel.map((pc, i) => {
                     if (i === 0) {
                       return (
                         <td
-                          className='bg-light-secondary'
+                          className='bg-light-secondary fs-4'
                           style={{
                             paddingLeft: '478px',
                             minWidth: '662px',
@@ -205,20 +213,20 @@ const SalesPaymentChannelTable = () => {
                 </tr>
                 <tr>
                   <td
-                    className='freeze-table d-flex flex-row bg-light-success gap-3'
+                    className='freeze-table d-flex flex-row bg-light-success gap-3 fs-4'
                     style={{
                       minWidth: '462px',
                       paddingTop: '16px',
                       boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
                     }}
                   >
-                    <div className='w-100 h-100 text-white'>asdf</div>
+                    <div className='w-100 h-100 text-white'>&nbsp;</div>
                   </td>
                   {availablePaymentChannel.map((pc, i) => {
                     if (i === 0) {
                       return (
                         <td
-                          className='fw-bold bg-light-success'
+                          className='fw-bold bg-light-success fs-4'
                           style={{
                             paddingLeft: '478px',
                             minWidth: '662px',
@@ -232,7 +240,7 @@ const SalesPaymentChannelTable = () => {
                     }
 
                     return (
-                      <td className='min-w-200px fw-bold bg-light-success'>
+                      <td className='min-w-200px fw-bold bg-light-success fs-4'>
                         Rp. <FormattedNumber value={12331129} />
                       </td>
                     )

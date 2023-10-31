@@ -1,31 +1,41 @@
-// @ts-nocheck
 import { FC } from 'react'
+import { useQueryRequest } from '../../product-list/core/QueryRequestProvider'
+import { initialFilter } from '../../product-list/core/_models'
 
 type Props = {
     row: any,
     index: number,
 }
 
-const CustomRow: FC<Props> = ({ row, index }) => (
-    <li className='nav-item mb-3 me-0'>
+const CustomRow: FC<Props> = ({ row, index }) => {
+
+    const { updateState } = useQueryRequest()
+
+    return <li className='nav-item mb-3 me-0'>
         <a
-            className={`nav-link nav-link-border-solid btn btn-outline btn-flex btn-active-color-primary flex-column flex-stack pt-9 pb-7 page-bg show ${index === 0 ? 'active' : ''}`}
+            className={`nav-link nav-link-border-solid btn btn-outline btn-flex btn-active-color-primary flex-column flex-stack pt-9 pb-7 page-bg show`}
             data-bs-toggle='pill'
             href={'#' + row.id}
             style={{ height: 150, width: 130 }}
+            onClick={() => {
+                updateState({
+                    filter: {...initialFilter.filter, set_category_id: true, category_id: row.id},
+                    ...updateState,
+                  })
+            }}
         >
             <div className='nav-icon me-2'>
                 <img
-                    src={row.image}
+                    src={row.image_thumbnail_url}
                     className='w-50px'
                     alt=''
                 />
             </div>
             <div className=''>
-                <span className='text-gray-800 fw-bold fs-4 d-block'>{row.title}</span>
+                <span className='text-gray-800 fw-bold fs-4 d-block'>{row.name}</span>
             </div>
         </a>
     </li>
-)
+}
 
 export { CustomRow }

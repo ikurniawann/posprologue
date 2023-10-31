@@ -5,15 +5,15 @@ import { useSwal } from '@/app/core/SwalProvider'
 import { FC, useEffect, useState } from 'react'
 import { useMutation, useQueryClient } from 'react-query'
 import { Link } from 'react-router-dom'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { useMonthlyQueryResponse } from '../../../core/QueryResponseProvider'
 
 type Props = {
   id: string
 }
 
-const AssistanceTherapistActionsCell: FC<Props> = ({id}) => {
+const AttendanceReportActionsCell: FC<Props> = ({id}) => {
   // const {setItemIdForUpdate} = useListView()
-  const {request, refetch} = useQueryResponse()
+  const {request, refetch} = useMonthlyQueryResponse()
   const queryClient = useQueryClient()
 
   const [showAssistanceTherapistModal, setShowAssistanceTherapistModal] = useState<boolean>(false)
@@ -86,5 +86,5 @@ const AssistanceTherapistActionsCell: FC<Props> = ({id}) => {
   )
 }
 
-export { AssistanceTherapistActionsCell }
+export { AttendanceReportActionsCell }
 

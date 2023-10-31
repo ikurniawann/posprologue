@@ -1,8 +1,8 @@
 import { KTCardBody } from '@/_metronic/helpers'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
 import { useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { useQueryResponseData, useQueryResponseLoading } from '../../../core/ExpiringContractQueryResponseProvider'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
+import { useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination } from '../../../core/ExpiringContractQueryResponseProvider'
 import { OutletContract } from '../../../core/_models'
 import { ExpiringContractListPagination } from '../components/pagination/ExpiringContractListPagination'
 import { CustomRow } from './columns/CustomRow'
@@ -14,10 +14,17 @@ const ExpiringContractTable = () => {
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => products, [products])
   const columns = useMemo(() => expiringContractColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {page, totalCount} = useQueryResponsePagination()
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      initialState: {pageIndex: page - 1},
+      manualPagination: true,
+      pageCount: totalCount,
+    },
+    usePagination
+  )
 
   return (
     <KTCardBody className='py-4'>

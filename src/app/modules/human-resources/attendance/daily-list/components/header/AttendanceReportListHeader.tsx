@@ -1,6 +1,5 @@
 import { FC } from 'react'
-import {AssistanceTherapistListSearchComponent} from './AssistanceTherapistListSearchComponent'
-import {AssistanceTherapistListToolbar} from './AssistanceTherapistListToolbar'
+import { AttendanceReportListSearchComponent } from './AttendanceReportListSearchComponent'
 
 type Props = {
   show: boolean
@@ -9,10 +8,10 @@ type Props = {
   onSuccess: () => void
 }
 
-const AssistanceTherapistListHeader: FC = () => {
+const AttendanceReportListHeader: FC = () => {
   return (
     <div className='card-header border-0 pt-6'>
-      <AssistanceTherapistListSearchComponent />
+      <AttendanceReportListSearchComponent />
       {/* <div className='card-toolbar'>
         <AssistanceTherapistListToolbar />
       </div> */}
@@ -20,4 +19,5 @@ const AssistanceTherapistListHeader: FC = () => {
   )
 }
 
-export {AssistanceTherapistListHeader}
+export { AttendanceReportListHeader }
+

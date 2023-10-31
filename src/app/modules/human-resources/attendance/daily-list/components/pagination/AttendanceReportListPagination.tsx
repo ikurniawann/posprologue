@@ -1,15 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import {
-  useQueryResponseLoading,
-  useQueryResponsePagination,
-} from '../../../core/QueryResponseProvider'
+import { useMonthlyQueryResponseLoading, useMonthlyQueryResponsePagination } from '../../../core/QueryResponseProvider'
+import { useMonthlyQueryRequest } from '../../../core/QueryRequestProvider'
 
-const AssistanceTherapistListPagination = () => {
-  const pagination = useQueryResponsePagination()
-  const isLoading = useQueryResponseLoading()
-  const {updateState} = useQueryRequest()
+const AttendanceReportListPagination = () => {
+  const pagination = useMonthlyQueryResponsePagination()
+  const isLoading = useMonthlyQueryResponseLoading()
+  const {updateState} = useMonthlyQueryRequest()
   const updatePage = (page: number | undefined | null) => {
     if (!page || isLoading || pagination.page === page) {
       return
@@ -35,5 +32,5 @@ const AssistanceTherapistListPagination = () => {
   )
 }
 
-export { AssistanceTherapistListPagination }
+export { AttendanceReportListPagination }
 

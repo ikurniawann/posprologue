@@ -22,39 +22,33 @@ const CustomGrid: FC<Props> = ({row, index}) => {
   }
 
   return (
-    <div
-      className='card card-flush flex-row-fluid p-6 pb-5 mw-100 cursor-pointer'
-      onClick={addCart}
-    >
-      {/*begin::Body*/}
+    <div className='card card-flush p-6 pb-5 mw-100 cursor-pointer col col-lg-3' onClick={addCart}>
       <div className='card-body text-center'>
-        {/*begin::Food img*/}
-        <img
-          src={toAbsoluteUrl(row.image)}
-          className='rounded-3 mb-4 w-150px h-150px w-xxl-200px h-xxl-200px'
-          alt=''
-        />
-        {/*end::Food img*/}
-        {/*begin::Info*/}
-        <div className='mb-2'>
-          {/*begin::Title*/}
-          <div className='text-center'>
-            <span className='fw-bold text-gray-800 cursor-pointer text-hover-primary fs-3 fs-xl-1'>
-              {row.title}
-            </span>
+        <div className='d-flex flex-column h-100'>
+          <div style={{flex: 1}}>
+            <div className='ratio ratio-1x1'>
+              <img
+                src={toAbsoluteUrl(row.image_thumbnail_url)}
+                className='rounded-3 mb-4 w-100 h-100'
+                alt=''
+                style={{objectFit: 'cover'}}
+              />
+            </div>
+            <div className='mb-2'>
+              <div className='text-center'>
+                <span className='fw-bold text-gray-800 cursor-pointer text-hover-primary fs-3 fs-xl-1'>
+                  {row.name}
+                </span>
+              </div>
+            </div>
           </div>
-          {/*end::Title*/}
+          <span className='text-success text-center fw-bold fs-1' style={{flex: 'none'}}>
+            <IntlProvider locale='id'>
+              Rp. <FormattedNumber value={row.price || 0} />
+            </IntlProvider>
+          </span>
         </div>
-        {/*end::Info*/}
-        {/*begin::Total*/}
-        <span className='text-success text-end fw-bold fs-1'>
-          <IntlProvider locale='id'>
-            Rp. <FormattedNumber value={row.price || 0} />
-          </IntlProvider>
-        </span>
-        {/*end::Total*/}
       </div>
-      {/*end::Body*/}
     </div>
   )
 }

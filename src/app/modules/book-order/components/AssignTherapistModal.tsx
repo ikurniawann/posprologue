@@ -13,7 +13,13 @@ import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import {BookingOrder} from '../../order-list/core/_models'
 import {Employee} from '../../human-resources/employee/core/_models'
-import {assignTherapist, deleteTreatment, getBookingDetail, updateBooking} from '../core/_requests'
+import {
+  addTreatment,
+  assignTherapist,
+  deleteTreatment,
+  getBookingDetail,
+  updateBooking,
+} from '../core/_requests'
 import {BookingOrderDetail, Detail, Product} from '../core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import DropdownFacility from '../../order/components/DropdownFacility'
@@ -36,6 +42,7 @@ type AssignTherapistModel = {
   booking_date: Moment
   booking_time: string
   treatment: Detail[]
+  deletedTreatment: Detail[]
   therapist?: any
   cabin?: string
   note?: string
@@ -54,6 +61,7 @@ const AssignTherapistModal: FC<Props> = ({
     booking_date: moment(),
     booking_time: '',
     treatment: [],
+    deletedTreatment: [],
     therapist: null,
     cabin: '',
     note: '',
@@ -107,7 +115,7 @@ const AssignTherapistModal: FC<Props> = ({
     }
   }
 
-  const updateForm = (order: BookingOrderDetail | undefined) => {
+  const updateForm = (order: BookingOrderDetail | undefined, deletedTreatment: any[] = []) => {
     setForm({
       ...form,
       booking_date: moment(order?.booking_date),
@@ -119,6 +127,7 @@ const AssignTherapistModal: FC<Props> = ({
         : null,
       cabin: order?.type_facility === 'cabin' ? 'Cabin' : 'In Room',
       note: order?.notes,
+      deletedTreatment,
     })
   }
 
@@ -161,7 +170,7 @@ const AssignTherapistModal: FC<Props> = ({
       const res = await getBookingDetail(order?.guid || '')
       if (res?.response?.code === RESP.SUCCESS) {
         setBookingDetail(res?.response?.data || undefined)
-        updateForm(res?.response?.data)
+        updateForm(res?.response?.data, [])
       }
     } catch (error) {
       console.error(error)
@@ -185,30 +194,54 @@ const AssignTherapistModal: FC<Props> = ({
     return statusBadge
   }
 
-  const doDeleteTreatment = async (sku: string) => {
+  const handleDeleteTreatment = async (sku: string) => {
+    const tr = form.treatment.find((x) => x.product?.varian_sku === sku)
+    const newTr = form.treatment.filter((x) => x.product?.varian_sku !== sku)
+    const delTr = form.deletedTreatment?.slice(0)
+    if (tr) {
+      delTr.push(tr)
+    }
+    setForm({...form, treatment: newTr, deletedTreatment: delTr})
+    swal?.fire({
+      title: 'Data berhasil dihapus',
+      icon: 'success',
+      buttonsStyling: false,
+      confirmButtonText: 'Ok, mengerti!',
+      customClass: {
+        confirmButton: 'btn fw-bold btn-primary',
+      },
+    })
+    // .then((result) => {
+    //   if (result.isConfirmed) {
+    //     result?.dismiss()
+    //   }
+    // })
+  }
+
+  const doDeleteTreatment = async (skus: any) => {
     try {
-      const body = {sku}
+      const body = {skus}
       const res = await deleteTreatment(order?.guid || '', body)
       if (res?.response === RESP.MSG_SUCCESS) {
         const treatments = form.treatment?.slice(0)
-        swal
-          ?.fire({
-            title: 'Data berhasil dihapus',
-            icon: 'success',
-            buttonsStyling: false,
-            confirmButtonText: 'Ok, mengerti!',
-            customClass: {
-              confirmButton: 'btn fw-bold btn-primary',
-            },
-          })
-          .then((result) => {
-            if (result.isConfirmed) {
-              setForm({
-                ...form,
-                treatment: treatments?.filter((x) => x.product?.varian_sku !== sku),
-              })
-            }
-          })
+        // swal
+        //   ?.fire({
+        //     title: 'Data berhasil dihapus',
+        //     icon: 'success',
+        //     buttonsStyling: false,
+        //     confirmButtonText: 'Ok, mengerti!',
+        //     customClass: {
+        //       confirmButton: 'btn fw-bold btn-primary',
+        //     },
+        //   })
+        //   .then((result) => {
+        //     if (result.isConfirmed) {
+        //       setForm({
+        //         ...form,
+        //         treatment: treatments?.filter((x) => x.product?.varian_sku !== sku),
+        //       })
+        //     }
+        //   })
       }
     } catch (error) {
       console.error(error)
@@ -220,7 +253,7 @@ const AssignTherapistModal: FC<Props> = ({
       const body = {
         type_facility: form.cabin,
         booking_date: form.booking_date?.format('yyyy-MM-DD'),
-        booking_time: moment(form.booking_time).format('HH:mm:ss'),
+        booking_time: moment(form.booking_time, 'HH:mm').format('HH:mm:ss'),
         room_number: order?.room_number,
         notes: form.note,
       }
@@ -230,6 +263,22 @@ const AssignTherapistModal: FC<Props> = ({
       }
     } catch (error) {
       console.error(error)
+    }
+    if (form.treatment && form.treatment?.length) {
+      const treatments: any[] = []
+      form.treatment?.forEach((tr) => {
+        treatments.push({sku: tr.product?.varian_sku, qty: tr.product?.qty})
+      })
+
+      if (treatments?.length) {
+        const body = {
+          product: treatments,
+        }
+        await addTreatment(order?.guid || '', body)
+      }
+    }
+    if (form.deletedTreatment && form.deletedTreatment?.length) {
+      doDeleteTreatment(form.deletedTreatment?.map((x) => x.product?.varian_sku))
     }
     if (form.therapist.value !== order?.teraphist?.guid) {
       try {
@@ -353,7 +402,44 @@ const AssignTherapistModal: FC<Props> = ({
                             <tr key={treat.book_detail_guid}>
                               <td>{treat.product?.varian_sku}</td>
                               <td>60 menit</td>
-                              <td>{treat.product?.qty || 1}</td>
+                              <td>
+                                <div className='d-flex flex-row gap-3 align-items-center'>
+                                  <i
+                                    className='bi bi-plus-circle-fill fs-1'
+                                    style={{cursor: 'pointer'}}
+                                    onClick={(event) => {
+                                      const qty = (treat.product?.qty || 0) + 1
+                                      if (qty < 1) return
+                                      const treatment = form.treatment.map((x) => {
+                                        if (x.product?.varian_sku === treat.product?.varian_sku) {
+                                          return {...x, product: {...x.product, qty}}
+                                        }
+
+                                        return x
+                                      })
+                                      setForm({...form, treatment})
+                                    }}
+                                  ></i>
+                                  <span className='fs-3'>{treat.product?.qty || '0'}</span>
+                                  <i
+                                    className='bi bi-dash-circle-fill fs-1'
+                                    style={{cursor: 'pointer'}}
+                                    onClick={(event) => {
+                                      const qty = (treat.product?.qty || 0) - 1
+                                      if (qty < 1) return
+                                      const treatment = form.treatment.map((x) => {
+                                        if (x.book_detail_guid === treat.book_detail_guid) {
+                                          return {...x, product: {...x.product, qty}}
+                                        }
+
+                                        return x
+                                      })
+                                      setForm({...form, treatment})
+                                    }}
+                                  ></i>
+                                </div>
+                              </td>
+                              {/* <td>{treat.product?.qty || 1}</td> */}
                               <td>
                                 <IntlProvider locale='id'>
                                   Rp. <FormattedNumber value={treat.product?.sell_price || 0} />
@@ -388,7 +474,7 @@ const AssignTherapistModal: FC<Props> = ({
                                       })
                                       .then(async (value) => {
                                         if (value.isConfirmed) {
-                                          doDeleteTreatment(treat.product?.varian_sku || '')
+                                          handleDeleteTreatment(treat.product?.varian_sku || '')
                                         }
                                       })
                                   }}
@@ -587,8 +673,13 @@ const AssignTherapistModal: FC<Props> = ({
         prevData={form.treatment?.map(
           (x) =>
             ({
-              product_variant_sku: x.product?.varian_sku,
-              sell_price: x.product?.sell_price,
+              sku: x.product?.varian_sku,
+              price: [
+                {
+                  sell_price: x.product?.sell_price,
+                },
+              ],
+              // sell_price: x.product?.sell_price,
               qty: x.product?.qty,
             } as ProductPrice)
         )}
@@ -599,8 +690,8 @@ const AssignTherapistModal: FC<Props> = ({
               const obj = {
                 book_detail_guid: null,
                 product: {
-                  sell_price: x.sell_price,
-                  varian_sku: x.product_variant_sku,
+                  sell_price: x.price?.[0]?.sell_price,
+                  varian_sku: x.sku,
                   qty: x.qty,
                 },
               }

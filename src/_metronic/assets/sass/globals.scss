@@ -256,3 +256,12 @@ $prefix: bs- !default;
     right: 2rem;
     left: 2rem;
 }
+.max-two-lines {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}

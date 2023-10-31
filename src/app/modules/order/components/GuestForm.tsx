@@ -1,5 +1,5 @@
 import moment from 'moment'
-import {FC, useEffect, useState} from 'react'
+import {FC, useEffect, useRef, useState} from 'react'
 import {useSelectTreatmentModal} from '../core/_ModalProvider'
 import {SelectTreatmentModal} from './SelectTreatmentModal'
 import {FormattedNumber, IntlProvider} from 'react-intl'
@@ -21,13 +21,22 @@ const guestFormSchemes = Yup.object().shape({
       value: Yup.string(),
     })
     .required('Jenis kamar tidak boleh kosong'),
-  booking_date: Yup.string().required('Tanggal booking tidak boleh kosong'),
+  booking_date: Yup.string()
+    .test('someTest', 'Tanggal booking tidak boleh sebelum sekarang', function (value, context) {
+      const {booking_date} = context.parent
+      if (moment(booking_date, 'DD MMMM yyyy').isBefore(moment(), 'days')) {
+        return this.createError({message: 'Waktu booking harus lebih dari sekarang'})
+      }
+
+      return true
+    })
+    .required('Tanggal booking tidak boleh kosong'),
   booking_time: Yup.string()
     .test('someTest', 'Jam booking tidak boleh sebelum sekarang', function (value, context) {
       const {booking_date} = context.parent
       if (moment(booking_date, 'DD MMMM yyyy').isSame(new Date(), 'day')) {
         if (moment(value, 'HH:mm').isBefore(new Date())) {
-          return this.createError({message: 'coba'})
+          return this.createError({message: 'Waktu booking harus lebih dari sekarang'})
         }
       }
 
@@ -54,6 +63,8 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
   const {showModal, showSuccessModal, closeModal, closeSuccessModal} = useSelectTreatmentModal()
   const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
 
+  const dateParentEl = useRef<any>()
+
   const onClickShowTreatment = () => {
     showModal()
   }
@@ -72,7 +83,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
       booking_time: moment(values.booking_time, 'HH:mm').format('HH:mm:ss'),
       notes: '',
       product: treatments?.map((x) => ({
-        sku: x.product_variant_sku,
+        sku: x.sku,
         qty: x.qty,
       })),
     }
@@ -210,7 +221,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
             </div>
           </div>
           <div className='col-6'>
-            <div className='mb-5'>
+            <div className='mb-5 position-relative'>
               <label htmlFor='book_date' className='required form-label'>
                 Tanggal Booking
               </label>
@@ -218,13 +229,16 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                 initialSettings={{
                   singleDatePicker: true,
                   showDropdowns: true,
-                  // startDate: moment().format('MM/dd/yyyy'),
+                  parentEl: '#booking-order-date',
                 }}
                 onCallback={(start) => {
                   setFieldValue('booking_date', start.format('DD MMMM yyyy'))
                 }}
               >
-                <div className='d-flex align-items-center position-relative w-100'>
+                <div
+                  className='d-flex align-items-center position-relative w-100'
+                  id='booking-order-date'
+                >
                   <input
                     type='text'
                     id='book_date'
@@ -303,7 +317,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   <thead>
                     <tr className='fw-bold text-muted'>
                       <th className='min-w-150px'>Treatment</th>
-                      <th className='min-w-140px'>Durasi</th>
+                      <th className='min-w-140px'>Quantity</th>
                       <th className='min-w-120px'>Harga</th>
                       <th className='min-w-120px'>Aksi</th>
                     </tr>
@@ -312,20 +326,57 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   {/* begin::Table body */}
                   <tbody>
                     {treatments.map((treat) => (
-                      <tr key={treat.id}>
-                        <td>{treat.product_variant_sku}</td>
-                        <td></td>
+                      <tr key={treat.sku}>
+                        <td>{treat.sku}</td>
+                        <td>
+                          <div className='d-flex flex-row gap-3 align-items-center'>
+                            <i
+                              className='bi bi-plus-circle-fill fs-1'
+                              style={{cursor: 'pointer'}}
+                              onClick={(event) => {
+                                const qty = (treat?.qty || 0) + 1
+                                const treatment = treatments.map((x) => {
+                                  if (x.sku === treat.sku) {
+                                    return {...x, qty}
+                                  }
+
+                                  return x
+                                })
+                                setTreatments(treatment)
+                              }}
+                            ></i>
+                            <span className='fs-3'>{treat?.qty || '0'}</span>
+                            <i
+                              className='bi bi-dash-circle-fill fs-1'
+                              style={{cursor: 'pointer'}}
+                              onClick={(event) => {
+                                const qty = (treat?.qty || 0) + 1
+                                const treatment = treatments.map((x) => {
+                                  if (x.sku === treat.sku) {
+                                    return {...x, qty}
+                                  }
+
+                                  return x
+                                })
+                                setTreatments(treatment)
+                              }}
+                            ></i>
+                          </div>
+                        </td>
                         {/* <td>{treat.duration} menit</td> */}
                         <td>
                           <IntlProvider locale='id'>
-                            Rp. <FormattedNumber value={(treat.price || 0) * (treat.qty || 1)} />
+                            Rp.{' '}
+                            <FormattedNumber
+                              value={(treat.price?.[0]?.sell_price || 0) * (treat.qty || 1)}
+                            />
                           </IntlProvider>
                         </td>
                         <td>
                           <i
                             className='bi bi-x-lg fs-3 text-danger cursor-pointer'
                             onClick={() => {
-                              setTreatments((prev) => prev.filter((x) => x.id !== treat.id))
+                              setTreatments((prev) => prev.filter((x) => x.sku !== treat.sku))
                             }}
                           ></i>
                         </td>
@@ -341,7 +392,8 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                           <FormattedNumber
                             value={
                               treatments.reduce(
-                                (partialSum, a) => partialSum + (a.price || 0) * (a.qty || 1),
+                                (partialSum, a) =>
+                                  partialSum + (a.price?.[0]?.sell_price || 0) * (a.qty || 1),
                                 0
                               ) || 0
                             }

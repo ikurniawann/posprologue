@@ -7,8 +7,16 @@ type Props = {
   product: Product
 }
 
-const ProductDescriptionCell: FC<Props> = ({product}) => (
-  <div className='d-flex align-items-center'>{parse(product?.description || '')}</div>
-)
+const ProductDescriptionCell: FC<Props> = ({product}) => {
+  if ((product?.description?.length || 0) > 200) {
+    return (
+      <div className='d-flex align-items-center'>
+        {parse((product?.description || '').substring(0, 199))}...
+      </div>
+    )
+  }
+
+  return <div className='d-flex align-items-center'>{parse(product?.description || '')}</div>
+}
 
 export {ProductDescriptionCell}
