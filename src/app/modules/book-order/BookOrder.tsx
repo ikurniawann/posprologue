@@ -151,6 +151,8 @@ const BookOrderPage: FC = () => {
           ...initialFilterEmployee.filter,
           outlet_id: selectedOutlet?.guid,
           set_outlet_id: Boolean(selectedOutlet?.guid),
+          set_job_id: true,
+          job_id: '499db2c1-bca9-46a1-b921-34a036bc0fe6',
           // outlet_guid: selectedOutlet?.guid,
           // set_outlet_guid: true
         },
