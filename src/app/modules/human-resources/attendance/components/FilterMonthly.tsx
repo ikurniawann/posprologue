@@ -1,16 +1,16 @@
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {useAuth} from '@/app/modules/auth'
-import {optionsMonth, optionsSubBrand} from '@/app/utils'
-import {useEffect, useState} from 'react'
-import {useMonthlyQueryRequest} from '../core/QueryRequestProvider'
-import {FilterDropdownBrand} from './FilterDropdownBrand'
-import {FilterDropdownEmployee} from './FilterDropdownEmployee'
-import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { optionsMonth } from '@/app/utils'
+import { useEffect, useState } from 'react'
+import { useMonthlyQueryRequest } from '../core/QueryRequestProvider'
+import { FilterDropdownBrand } from './FilterDropdownBrand'
+import { FilterDropdownEmployee } from './FilterDropdownEmployee'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
 
 const FilterMonthly = () => {
   const {updateState, state} = useMonthlyQueryRequest()
-  const {currentUser} = useAuth()
   const [selectedBrand, setSelectedBrand] = useState<any>([])
+  const [selectedSubBrand, setSelectedSubBrand] = useState<any>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>([])
   const [selectedEmployee, setSelectedEmployee] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
@@ -97,7 +97,6 @@ const FilterMonthly = () => {
               currentValue={selectedBrand || null}
               onValueChange={(newValue) => {
                 if (newValue) {
-                  console.log(newValue)
                   setSelectedBrand(newValue)
                   if (
                     state.filter?.brand_name &&
@@ -118,7 +117,30 @@ const FilterMonthly = () => {
             />
           </div>
           <div className='me-4'>
-            <DropdownSelect options={optionsSubBrand} placeholder='All Sub Brand' />
+            <FilterDropdownSubBrand
+              key={JSON.stringify(selectedBrand)}
+              currentValue={selectedSubBrand || null}
+              onValueChange={(newValue) => {
+                if (newValue) {
+                  setSelectedSubBrand(newValue)
+                  if (
+                    state.filter?.sub_brand_name &&
+                    state.filter.sub_brand_name[0] !== selectedSubBrand.label
+                  ) {
+                    updateState({
+                      filter: {
+                        ...state.filter,
+                        sub_brand_name: [newValue.label],
+                        set_sub_brand: Boolean(newValue.label),
+                      },
+                      ...updateState,
+                    })
+                  }
+                } else {
+                  setSelectedSubBrand([])
+                }
+              }}
+            />
           </div>
           <div className='me-4'>
             <FilterDropdownOutlet
