@@ -57,9 +57,8 @@ const MonthlyQueryResponseProvider: FC<WithChildren> = ({children}) => {
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
-    console.log(updatedQuery)
     if (request !== updatedQuery) {
-      setRequest(updatedQuery)
+      if (request.filter?.brand_name) setRequest(updatedQuery)
     }
   }, [updatedQuery])
 
@@ -70,7 +69,8 @@ const MonthlyQueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.ATTENDANCE_REPORT_MONTHLY}-${JSON.stringify(request)}`,
     () => {
-      return getAttendanceReportMonthly(request)
+      if (request.filter?.brand_name && request.filter?.brand_name?.length > 0)
+        return getAttendanceReportMonthly(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
@@ -89,7 +89,6 @@ const DailyQueryResponseProvider: FC<WithChildren> = ({children}) => {
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
-    console.log(updatedQuery)
     if (request !== updatedQuery) {
       setRequest(updatedQuery)
     }
@@ -102,7 +101,8 @@ const DailyQueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.ATTENDANCE_REPORT_DAILY}-${JSON.stringify(request)}`,
     () => {
-      return getAttendanceReportDaily(request)
+      if (request.filter?.brand_name && request.filter?.brand_name?.length > 0)
+        return getAttendanceReportDaily(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

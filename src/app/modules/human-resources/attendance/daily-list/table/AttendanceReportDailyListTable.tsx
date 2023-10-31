@@ -15,12 +15,12 @@ import { CustomRow } from './columns/CustomRow'
 import { attendanceReportColumns } from './columns/_columns'
 
 const AttendanceReportDailyTable = () => {
-  const {updateState} = useDailyQueryRequest()
+  const {updateState, state} = useDailyQueryRequest()
   const {currentUser} = useAuth()
-  const products = useDailyQueryResponseData()
+  const datas = useDailyQueryResponseData()
   const isLoading = useDailyQueryResponseLoading()
   const {page, totalCount} = useDailyQueryResponsePagination()
-  const data = useMemo(() => products, [products])
+  const data = useMemo(() => datas, [datas])
   const columns = useMemo(() => attendanceReportColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {
@@ -37,14 +37,10 @@ const AttendanceReportDailyTable = () => {
   useEffect(() => {
     updateState({
       filter: {
-        ...initialFilterAttendanceReportDaily.filter,
-        brand_name: currentUser?.detail_data?.outlet?.brand_name
-          ? [currentUser?.detail_data?.outlet?.brand_name]
-          : ['Alaya'],
-        set_months: true,
-        months: [currentDate.getMonth() + 1],
-        set_years: true,
-        years: [currentDate.getFullYear()],
+        ...state.filter,
+        months: [Number(currentDate.getMonth() + 1)],
+        years: [Number(currentDate.getFullYear())],
+        brand_name: [currentUser?.detail_data?.outlet?.brand_name || 'Alaya']
       },
       ...updateState,
     })
