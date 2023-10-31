@@ -4,6 +4,8 @@ import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 export type FilterProduct = {
   set_brand_partnership_id?: boolean
   brand_partnership_id?: string
+  set_outlet_id?: boolean
+  outlet_id?: string
   set_category_id?: boolean
   category_id?: string
   set_code_product?: boolean
@@ -103,6 +105,8 @@ export const initialFilter: BaseRequest<FilterProduct> = {
   filter: {
     set_brand_partnership_id: false,
     brand_partnership_id: '',
+    set_outlet_id: false,
+    outlet_id: '',
     set_category_id: false,
     category_id: '',
     set_code_product: false,

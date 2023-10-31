@@ -1,6 +1,7 @@
 import { FC } from 'react'
 import { useQueryRequest } from '../../product-list/core/QueryRequestProvider'
 import { initialFilter } from '../../product-list/core/_models'
+import { useAuth } from '@/app/modules/auth/core/Auth'
 
 type Props = {
     row: any,
@@ -10,7 +11,8 @@ type Props = {
 const CustomRow: FC<Props> = ({ row, index }) => {
 
     const { updateState } = useQueryRequest()
-
+    const {currentUser} = useAuth()
+    
     return <li className='nav-item mb-3 me-0'>
         <a
             className={`nav-link nav-link-border-solid btn btn-outline btn-flex btn-active-color-primary flex-column flex-stack pt-9 pb-7 page-bg show`}
@@ -19,7 +21,11 @@ const CustomRow: FC<Props> = ({ row, index }) => {
             style={{ height: 150, width: 130 }}
             onClick={() => {
                 updateState({
-                    filter: {...initialFilter.filter, set_category_id: true, category_id: row.id},
+                    filter: {...initialFilter.filter, 
+                        set_category_id: true, 
+                        category_id: row.id, 
+                        outlet_id: currentUser?.detail_data?.outlet?.outlet_id, 
+                        set_outlet_id: true},
                     ...updateState,
                   })
             }}
