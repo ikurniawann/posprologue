@@ -12,6 +12,7 @@ import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Logout, AuthPage, useAuth} from '../modules/auth'
 import {App} from '../App'
 import OrderWrapper from '../modules/order/Order'
+import RatingWrapper from '../modules/rating/Rating'
 
 /**
  * Base URL of the website.
@@ -33,12 +34,14 @@ const AppRoutes: FC = () => {
               <Route path='/*' element={<PrivateRoutes />} />
               <Route index element={<Navigate to='/dashboard' />} />
               <Route path='order/:id' element={<OrderWrapper />} />
+              <Route path='rating/:id' element={<RatingWrapper />} />
             </>
           ) : (
             <>
               <Route path='auth/*' element={<AuthPage />} />
               <Route path='*' element={<Navigate to='/auth' />} />
               <Route path='order/:id' element={<OrderWrapper />} />
+              <Route path='rating/:id' element={<RatingWrapper />} />
             </>
           )}
         </Route>
