@@ -1,14 +1,16 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { useAuth } from '@/app/modules/auth'
-import { optionEmployee, optionsBrand, optionsMonth, optionsSubBrand } from '@/app/utils'
-import { useEffect, useState } from 'react'
-import { useMonthlyQueryRequest } from '../core/QueryRequestProvider'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {useAuth} from '@/app/modules/auth'
+import {optionEmployee, optionsBrand, optionsMonth, optionsSubBrand} from '@/app/utils'
+import {useEffect, useState} from 'react'
+import {useMonthlyQueryRequest} from '../core/QueryRequestProvider'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {FilterDropdownEmployee} from './FilterDropdownEmployee'
 
 const FilterMonthly = () => {
   const {updateState, state} = useMonthlyQueryRequest()
   const {currentUser} = useAuth()
   const [selectedOutlet, setSelectedOutlet] = useState<any>([])
+  const [selectedEmployee, setSelectedEmployee] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
   const [optionsYear, setOptionsYear] = useState<any>([])
   const [selectedYear, setSelectedYear] = useState<any>([])
@@ -77,7 +79,7 @@ const FilterMonthly = () => {
         ...state.filter,
         months: [Number(currentDate.getMonth() + 1)],
         years: [Number(currentDate.getFullYear)],
-        brand_name: [currentUser?.detail_data?.outlet?.brand_name || 'Alaya']
+        brand_name: [currentUser?.detail_data?.outlet?.brand_name || 'Alaya'],
       },
       ...updateState,
     })
@@ -130,7 +132,24 @@ const FilterMonthly = () => {
             />
           </div>
           <div className='me-4'>
-            <DropdownSelect options={optionEmployee} placeholder='Select Employee' />
+            <FilterDropdownEmployee
+              currentValue={selectedEmployee || null}
+              onValueChange={(newValue) => {
+                if (newValue) {
+                  setSelectedEmployee(newValue)
+                  updateState({
+                    filter: {
+                      ...state.filter,
+                      employee_id: [newValue.value],
+                      set_employee_id: Boolean(newValue.value),
+                    },
+                    ...updateState,
+                  })
+                } else {
+                  setSelectedEmployee([])
+                }
+              }}
+            />
           </div>
           {/* <div className='me-4'>
             <button className='border border-primary py-2 px-6 bg-primary rounded-1 text-white'>
