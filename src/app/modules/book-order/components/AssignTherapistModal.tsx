@@ -39,6 +39,8 @@ type Props = {
 }
 
 type AssignTherapistModel = {
+  // name: string
+  // phone_number: string
   booking_date: Moment
   booking_time: string
   treatment: Detail[]
@@ -381,6 +383,38 @@ const AssignTherapistModal: FC<Props> = ({
                       )}
                     </div>
                   </div>
+                  <div className='col-4'>
+                    <div className='mb-5'>
+                      <label htmlFor='customer_name' className='required form-label'>
+                        Nama Customer
+                      </label>
+
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='customer_name'
+                          className='form-control form-control-solid w-100'
+                          value={bookingDetail?.customer?.name}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className='col-4'>
+                    <div className='mb-5'>
+                      <label htmlFor='customer_phone' className='required form-label'>
+                        No HP
+                      </label>
+
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='customer_phone'
+                          className='form-control form-control-solid w-100'
+                          value={bookingDetail?.customer?.phone}
+                        />
+                      </div>
+                    </div>
+                  </div>
                   <div className='col-12'>
                     {form.treatment?.length > 0 && (
                       <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
@@ -516,7 +550,7 @@ const AssignTherapistModal: FC<Props> = ({
                   </div>
                   <div className='col-12'>
                     <div className='form-check form-switch form-check-custom form-check-solid d-flex flex-column align-items-start'>
-                      <label htmlFor='name' className='required form-label mt-5'>
+                      <label htmlFor='name' className='form-label mt-5'>
                         Perbantuan{' '}
                         <span className='fw-light'>
                           (Check jika ingin mencari therapist di outlet lain untuk perbantuan)
@@ -628,7 +662,7 @@ const AssignTherapistModal: FC<Props> = ({
                   </div>
                   <div className='col-12'>
                     <div className='mb-5'>
-                      <label htmlFor='name' className='required form-label'>
+                      <label htmlFor='name' className='form-label'>
                         Keterangan
                       </label>
                       <textarea

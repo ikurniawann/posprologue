@@ -19,7 +19,6 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
   const [keyword, setKeyword] = useState<string>('')
   const [selectedTreatment, setSelectedTreatment] = useState<Array<ProductPrice>>([])
   const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
-  console.log({selectedTreatment})
 
   useEffect(() => {
     if (prevData && prevData?.length) setSelectedTreatment(prevData)
