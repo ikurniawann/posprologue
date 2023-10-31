@@ -1,14 +1,16 @@
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { useAuth } from '@/app/modules/auth'
-import { optionsBrand, optionsMonth, optionsSubBrand } from '@/app/utils'
+import { optionsMonth, optionsSubBrand } from '@/app/utils'
 import { useEffect, useState } from 'react'
 import { useDailyQueryRequest } from '../core/QueryRequestProvider'
+import { FilterDropdownBrand } from './FilterDropdownBrand'
 import { FilterDropdownEmployee } from './FilterDropdownEmployee'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const FilterDaily = () => {
   const {updateState, state} = useDailyQueryRequest()
   const {currentUser} = useAuth()
+  const [selectedBrand, setSelectedBrand] = useState<any>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>([])
   const [selectedEmployee, setSelectedEmployee] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
@@ -52,15 +54,16 @@ const FilterDaily = () => {
       optionsMonth.filter((item) => item.value === (currentDate.getMonth() + 1).toString())
     )
 
-    updateState({
-      filter: {
-        ...state.filter,
-        months: [Number(currentDate.getMonth() + 1)],
-        years: [Number(currentDate.getFullYear)],
-        brand_name: [currentUser?.detail_data?.outlet?.brand_name || 'Alaya'],
-      },
-      ...updateState,
-    })
+    if (state.filter?.brand_name) {
+      updateState({
+        filter: {
+          ...state.filter,
+          months: [Number(currentDate.getMonth() + 1)],
+          years: [Number(currentDate.getFullYear())],
+        },
+        ...updateState,
+      })
+    }
   }, [])
 
   return (
@@ -76,7 +79,29 @@ const FilterDaily = () => {
           </div>
         </div> */}
           <div className='me-4'>
-            <DropdownSelect options={optionsBrand} placeholder='All Brand' />
+            <FilterDropdownBrand
+              currentValue={selectedBrand || null}
+              onValueChange={(newValue) => {
+                if (newValue) {
+                  console.log(newValue)
+                  setSelectedBrand(newValue)
+                  if (
+                    state.filter?.brand_name &&
+                    state.filter.brand_name[0] !== selectedBrand.label
+                  ) {
+                    updateState({
+                      filter: {
+                        ...state.filter,
+                        brand_name: [newValue.label],
+                      },
+                      ...updateState,
+                    })
+                  }
+                } else {
+                  setSelectedBrand([])
+                }
+              }}
+            />
           </div>
           <div className='me-4'>
             <DropdownSelect options={optionsSubBrand} placeholder='All Sub Brand' />

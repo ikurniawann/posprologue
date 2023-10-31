@@ -34,17 +34,17 @@ const AttendanceReportMonthlyTable = () => {
     usePagination
   )
 
-  useEffect(() => {
-    updateState({
-      filter: {
-        ...state.filter,
-        months: [Number(currentDate.getMonth() + 1)],
-        years: [Number(currentDate.getFullYear())],
-        brand_name: [currentUser?.detail_data?.outlet?.brand_name || 'Alaya']
-      },
-      ...updateState,
-    })
-  }, [])
+  // useEffect(() => {
+  //   updateState({
+  //     filter: {
+  //       ...state.filter,
+  //       months: [Number(currentDate.getMonth() + 1)],
+  //       years: [Number(currentDate.getFullYear())],
+  //       brand_name: [currentUser?.detail_data?.outlet?.brand_name || 'Alaya']
+  //     },
+  //     ...updateState,
+  //   })
+  // }, [])
 
   return (
     <KTCardBody className='py-4'>
