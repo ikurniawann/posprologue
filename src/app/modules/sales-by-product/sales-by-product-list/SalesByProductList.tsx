@@ -32,7 +32,13 @@ const SalesByProductListPage: FC = () => {
               {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
               {<SalesByProductListToolbar />}
               {<SalesByProductListFilter />}
-              <button className='btn btn-info btn-sm me-5 ms-5' type='button'>
+              <button
+                // disabled={isLoading}
+                type='button'
+                className='btn btn-info me-5 ms-5'
+                data-kt-menu-trigger='click'
+                data-kt-menu-placement='bottom-end'
+              >
                 Download
               </button>
               {/* end::Group actions */}

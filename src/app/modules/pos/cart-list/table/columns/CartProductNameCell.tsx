@@ -11,11 +11,19 @@ const CartProductNameCell: FC<Props> = ({ cart, cart_product_name }) => {
   const { set_cart } = useCartContext()
 
   return <>
-    <span 
-      className='fw-bold text-gray-800 cursor-pointer text-hover-primary fs-6 me-1'
+    <div 
+      className='d-flex flex-column cursor-pointer' 
       onClick={() => set_cart(cart)}>
+    <span 
+      className='fw-bold text-gray-800 text-hover-primary fs-6 me-1'
+      >
       {cart_product_name}
     </span>
+    <span 
+      className='text-muted text-hover-primary fs-6 me-1'>
+      {cart.variant.type.charAt(0).toUpperCase() + cart.variant.type.slice(1)}{' : '}{cart.variant.variant}
+    </span>
+    </div>
   </>
 }
 
