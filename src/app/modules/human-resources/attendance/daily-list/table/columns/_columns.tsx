@@ -53,8 +53,8 @@ const attendanceReportColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
     id: 'check_out_time',
     Cell: (props) => (
       <label>
-        {props.data[props.row.index].check_in_time
-          ? moment(props.data[props.row.index].check_in_time).format('HH:mm:ss')
+        {props.data[props.row.index].check_out_time
+          ? moment(props.data[props.row.index].check_out_time).format('HH:mm:ss')
           : ''}
       </label>
     ),
