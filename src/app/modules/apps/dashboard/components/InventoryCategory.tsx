@@ -58,13 +58,13 @@ const InventoryCategory: FC<Props> = ({
         <div className='d-flex flex-column content-justify-center flex-row-fluid'>
           <div className='d-flex fw-semibold align-items-center'>
             <div className='bullet w-8px h-3px rounded-2 bg-success me-3'></div>
-            <div className='text-gray-500 flex-grow-1 me-4'>Category 1</div>
-            <div className='fw-bolder text-gray-700 text-xxl-end'>$7,660</div>
+            <div className='text-gray-500 flex-grow-1 me-4'>Category Massage</div>
+            <div className='fw-bolder text-gray-700 text-xxl-end'>Rp. 25.000.000</div>
           </div>
           <div className='d-flex fw-semibold align-items-center my-3'>
             <div className='bullet w-8px h-3px rounded-2 bg-primary me-3'></div>
-            <div className='text-gray-500 flex-grow-1 me-4'>Category 2</div>
-            <div className='fw-bolder text-gray-700 text-xxl-end'>$2,820</div>
+            <div className='text-gray-500 flex-grow-1 me-4'>Category Promotion</div>
+            <div className='fw-bolder text-gray-700 text-xxl-end'>Rp. 5.000.000</div>
           </div>
         </div>
       </div>

@@ -57,7 +57,7 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
       </div>
       {/* end::Header */}
       {/* begin::Body */}
-      <div className='card-body py-3'>
+      <div className='card-body shadow-wit-2 py-3'>
         {/* begin::Table container */}
         <div className='table-responsive'>
           {/* begin::Table */}
@@ -80,7 +80,7 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
                   <td>
                     <div className='d-flex align-items-center'>
                       <div className='symbol symbol-45px me-5'>
-                        <img src={toAbsoluteUrl('/media/avatars/300-14.jpg')} alt='' />
+                        <img src={toAbsoluteUrl('/media/logos/logo-square.png')} alt='' />
                       </div>
                       <div className='d-flex justify-content-start flex-column'>
                         <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
