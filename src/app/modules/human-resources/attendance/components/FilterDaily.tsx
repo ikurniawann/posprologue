@@ -41,6 +41,28 @@ const FilterDaily = () => {
           ...updateState,
         })
       }
+    } else if (name === 'year') {
+      if (value) {
+        setSelectedYear(value)
+        updateState({
+          filter: {
+            ...state.filter,
+            years: [Number(value.value)],
+          },
+          ...updateState,
+        })
+      } else {
+        setSelectedYear(
+          optionsYear.filter((item) => item.value === currentDate.getFullYear().toString())
+        )
+        updateState({
+          filter: {
+            ...state.filter,
+            years: [currentDate.getFullYear()],
+          },
+          ...updateState,
+        })
+      }
     }
   }
 
