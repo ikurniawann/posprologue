@@ -6,7 +6,7 @@ import {useQueryResponseData} from '../product-list/core/QueryResponseProvider'
 const TabProduct: FC = () => {
   const products = useQueryResponseData()
   const data = useMemo(() => products, [products])
-  console.log({product: data})
+  
   return (
     <div className={`tab-pane fade show`}>
       <div className='row'>

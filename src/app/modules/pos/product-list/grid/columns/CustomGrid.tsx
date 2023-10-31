@@ -10,13 +10,15 @@ type Props = {
 
 const CustomGrid: FC<Props> = ({row, index}) => {
   const {set_cart} = useCartContext()
+  
   const addCart = () => {
     const cart = {
       product_id: row.id,
       qty: 1,
       discount: row.discount ?? 0,
       product_price: row.price,
-      cart_product_name: row.title,
+      cart_product_name: row.name,
+      product: row
     }
     set_cart(cart)
   }

@@ -1,10 +1,11 @@
-import {FC, useState} from 'react'
-import {ModalProvider} from '../../../../order/core/_ModalProvider'
-import {useCartContext} from '../../core/CartProvider'
+import { FC, useState } from 'react'
+import { ModalProvider } from '../../../../order/core/_ModalProvider'
+import { useCartContext } from '../../core/CartProvider'
 
 const CartEditForm: FC = () => {
   const [discountType, setDiscountType] = useState('money')
-  const {method_cart_data, set_cart, cart} = useCartContext()
+  const [varianSelected, setVariantSelected] = useState<any>()
+  const { method_cart_data, set_cart, cart } = useCartContext()
 
   const [qty, setQty] = useState<number>(1)
 
@@ -32,8 +33,10 @@ const CartEditForm: FC = () => {
       product_id: cart?.product_id,
       qty: qty,
       discount: cart?.discount ?? 0,
-      product_price: cart?.product_price,
+      product_price: varianSelected?.price,
+      product: cart?.product,
       cart_product_name: cart?.cart_product_name,
+      variant: varianSelected
     }
     method_cart_data(cart_data)
     set_cart(undefined!)
@@ -48,26 +51,22 @@ const CartEditForm: FC = () => {
               Variant
             </label>
             <div className='row'>
-              <div className='col-3'>
-                <button type='button' className='btn btn-outline btn-outline btn-outline-primary'>
-                  30 Minutes
-                </button>
-              </div>
-              <div className='col-3'>
-                <button type='button' className='btn btn-outline btn-outline btn-outline-primary'>
-                  40 Minutes
-                </button>
-              </div>
-              <div className='col-3'>
-                <button type='button' className='btn btn-outline btn-outline btn-outline-primary'>
-                  50 Minutes
-                </button>
-              </div>
-              <div className='col-3'>
-                <button type='button' className='btn btn-outline btn-outline btn-outline-primary'>
-                  60 Minutes
-                </button>
-              </div>
+              {cart?.product?.combination?.map((itemCombination) => (
+                itemCombination.variant.map((item) => (
+                  <div className='col-3'>
+                    <button 
+                      type='button' 
+                      className={`btn ${(varianSelected?.product_variant_id ?? '')! === item.product_variant_id?
+                           'btn-primary' : 'btn-outline btn-outline-primary'}`}
+                      onClick={() => {
+                        item.price = !itemCombination?.price || itemCombination?.price?.length === 0? 0 : itemCombination.price![0]?.price
+                        setVariantSelected(item)
+                      }}>
+                      {item.type.charAt(0).toUpperCase() + item.type.slice(1)}{' : '}{item.variant}
+                    </button>
+                  </div>
+                ))
+              ))}
             </div>
           </div>
         </div>
@@ -121,17 +120,15 @@ const CartEditForm: FC = () => {
             </label>
             <div className='row align-items-center'>
               <div
-                className={`col-1 btn ${
-                  discountType === 'percent' ? 'btn-icon-primary' : 'btn-icon-gray-400'
-                } col-1 cursor-pointer me-3`}
+                className={`col-1 btn ${discountType === 'percent' ? 'btn-icon-primary' : 'btn-icon-gray-400'
+                  } col-1 cursor-pointer me-3`}
                 onClick={() => setDiscountType('percent')}
               >
                 <i className='ki-solid ki-percentage fs-3x'></i>
               </div>
               <div
-                className={`col-1 btn ${
-                  discountType === 'money' ? 'btn-icon-primary' : 'btn-icon-gray-400'
-                } col-1 cursor-pointer me-3`}
+                className={`col-1 btn ${discountType === 'money' ? 'btn-icon-primary' : 'btn-icon-gray-400'
+                  } col-1 cursor-pointer me-3`}
                 onClick={() => setDiscountType('money')}
               >
                 <i className='ki-solid ki-dollar fs-3x'></i>
@@ -165,7 +162,7 @@ const CartEditForm: FC = () => {
             <div className='col-6'></div>
             <div className='col-6'>
               <div className='d-flex justify-content-end gap-3'>
-                <button className='btn btn-primary' onClick={handleSave}>
+                <button className={`btn btn-primary`} disabled={!varianSelected} onClick={handleSave}>
                   Save
                 </button>
                 <button className='btn btn-secondary' onClick={() => set_cart(undefined!)}>
