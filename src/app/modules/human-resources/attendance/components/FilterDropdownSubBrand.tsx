@@ -40,11 +40,11 @@ const FilterDropdownSubBrand: FC<Props> = ({currentValue, onValueChange, key}) =
       const resp = await getMasterDataDropdown(body)
       if (resp?.response?.data) {
         const {data} = resp.response
-        const item = data.find((item) => item.value === currentUser?.detail_data?.outlet?.brand_name)
-        if (item) {
-          const selected = {value: item.guid, label: item.value}
-          onValueChange(selected)
-        }
+        // const item = data.find((item) => item.value === currentUser?.detail_data?.outlet?.brand_name)
+        // if (item) {
+        //   const selected = {value: item.guid, label: item.value}
+        //   onValueChange(selected)
+        // }
         return {
           options: data?.map((x) => ({label: x.value, value: x.guid})),
           hasMore: page < (resp?.response?.total_page || 0),
@@ -84,6 +84,7 @@ const FilterDropdownSubBrand: FC<Props> = ({currentValue, onValueChange, key}) =
       loadOptions={loadOptions}
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
+      isClearable
     />
   )
 }

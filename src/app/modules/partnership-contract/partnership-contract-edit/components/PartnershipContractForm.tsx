@@ -1,21 +1,19 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
-import {
-  getPartnerOrganizations,
-} from '@/app/modules/outlet/core/_requests'
-import { useFormik } from 'formik'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {initialFilterPartnerOrganization} from '@/app/modules/outlet/core/_models'
+import {getPartnerOrganizations} from '@/app/modules/outlet/core/_requests'
+import {useFormik} from 'formik'
 import moment from 'moment'
-import { useCallback, useEffect, useState } from 'react'
+import {useCallback, useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { useDropzone } from 'react-dropzone'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {useDropzone} from 'react-dropzone'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { KTCard, KTIcon, isNotEmpty } from '../../../../../_metronic/helpers'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { createPartnershipContract, updatePartnershipContract } from '../../core/_requests'
-import { useOutletContractForm } from '../core/OutletContractFormProvider'
-import { DropdownOutlet } from './DropdownOutlet'
+import {KTCard, KTIcon, isNotEmpty} from '../../../../../_metronic/helpers'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {createPartnershipContract, updatePartnershipContract} from '../../core/_requests'
+import {useOutletContractForm} from '../core/OutletContractFormProvider'
+import {DropdownOutlet} from './DropdownOutlet'
 
 const partnershipContractScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -24,7 +22,7 @@ const partnershipContractScheme = Yup.object().shape({
       value: Yup.string(),
     })
     .required('Outlet tidak boleh kosong')
-    .default([]),
+    .default(null),
   partner_organization: Yup.object()
     .shape({
       label: Yup.string(),
@@ -34,12 +32,18 @@ const partnershipContractScheme = Yup.object().shape({
     .default([]),
   start_date: Yup.string().required('Start Date tidak boleh kosong').default(''),
   end_date: Yup.string().required('End Date tidak boleh kosong').default(''),
-  share_profit_outlet: Yup.string().required('Outlet Profit Sharing tidak boleh kosong').default(''),
-  share_profit_partner: Yup.string().required('Partner Profit Sharing tidak boleh kosong').default(''),
-  service_charge_outlet: Yup.string().required('Outlet Service Charge Sharing tidak boleh kosong').default(''),
-  service_charge_partner: Yup.string().required(
-    'Partner Service Charge Sharing tidak boleh kosong'
-  ).default(''),
+  share_profit_outlet: Yup.string()
+    .required('Outlet Profit Sharing tidak boleh kosong')
+    .default(''),
+  share_profit_partner: Yup.string()
+    .required('Partner Profit Sharing tidak boleh kosong')
+    .default(''),
+  service_charge_outlet: Yup.string()
+    .required('Outlet Service Charge Sharing tidak boleh kosong')
+    .default(''),
+  service_charge_partner: Yup.string()
+    .required('Partner Service Charge Sharing tidak boleh kosong')
+    .default(''),
   signed_by: Yup.string().nullable().default(''),
   position: Yup.string().nullable().default(''),
   remarks: Yup.string().nullable().default(''),
@@ -151,10 +155,14 @@ const PartnershipContractFormPage = () => {
     validateOnBlur: true,
     validateOnChange: true,
     validate(values) {
-      values.share_profit_outlet = parseFloat(values.share_profit_outlet).toFixed(2)
-      values.share_profit_partner = parseFloat(values.share_profit_partner).toFixed(2)
-      values.service_charge_outlet = parseFloat(values.service_charge_outlet).toFixed(2)
-      values.service_charge_partner = parseFloat(values.service_charge_partner).toFixed(2)
+      if (values.share_profit_outlet)
+        values.share_profit_outlet = parseFloat(values.share_profit_outlet).toFixed(2)
+      if (values.share_profit_partner)
+        values.share_profit_partner = parseFloat(values.share_profit_partner).toFixed(2)
+      if (values.service_charge_outlet)
+        values.service_charge_outlet = parseFloat(values.service_charge_outlet).toFixed(2)
+      if (values.service_charge_partner)
+        values.service_charge_partner = parseFloat(values.service_charge_partner).toFixed(2)
     },
     onSubmit: (values) => {
       if (!id) {
@@ -333,8 +341,9 @@ const PartnershipContractFormPage = () => {
                     setFieldValue('partner_organization', newValue)
                     partnerOrganizationList.push(newValue)
                   }}
+                  isValid={Boolean(values.partner_organization)}
                 />
-                {touched.partner_organization && errors?.partner_organization && (
+                {!Boolean(values.partner_organization) && touched?.partner_organization && (
                   <span className='text-danger mt-2'>
                     {errors?.partner_organization?.toString()}
                   </span>
@@ -374,7 +383,7 @@ const PartnershipContractFormPage = () => {
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
                   </DateRangePicker>
-                  {touched.start_date && errors?.start_date && (
+                  {!Boolean(values.start_date) && touched?.start_date && (
                     <span className='text-danger mt-2'>{errors?.start_date?.toString()}</span>
                   )}
                 </div>
@@ -412,7 +421,7 @@ const PartnershipContractFormPage = () => {
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
                   </DateRangePicker>
-                  {touched.end_date && errors?.end_date && (
+                  {!Boolean(values.end_date) && touched?.end_date && (
                     <span className='text-danger mt-2'>{errors?.end_date?.toString()}</span>
                   )}
                 </div>
@@ -423,9 +432,11 @@ const PartnershipContractFormPage = () => {
                     type='number'
                     label='Outlet Profit Sharing (%)'
                     placeholder='Outlet Profit Sharing'
-                    isValid={!Boolean(errors?.share_profit_outlet)}
+                    isValid={Boolean(values.share_profit_outlet)}
                     errorMessage={
-                      touched?.share_profit_outlet ? errors?.share_profit_outlet?.toString() : ''
+                      !Boolean(values.share_profit_outlet) && touched?.share_profit_outlet
+                        ? errors?.share_profit_outlet?.toString()
+                        : ''
                     }
                     value={values.share_profit_outlet}
                     onChange={handleChange('share_profit_outlet')}
@@ -438,9 +449,11 @@ const PartnershipContractFormPage = () => {
                     type='number'
                     label='Partner Profit Sharing (%)'
                     placeholder='Partner Profit Sharing'
-                    isValid={!Boolean(errors?.share_profit_partner)}
+                    isValid={Boolean(values.share_profit_partner)}
                     errorMessage={
-                      touched?.share_profit_partner ? errors?.share_profit_partner?.toString() : ''
+                      !Boolean(values.share_profit_partner) && touched?.share_profit_partner
+                        ? errors?.share_profit_partner?.toString()
+                        : ''
                     }
                     value={values.share_profit_partner}
                     onChange={handleChange('share_profit_partner')}
@@ -455,9 +468,9 @@ const PartnershipContractFormPage = () => {
                     type='number'
                     label='Outlet Service Charge Sharing (%)'
                     placeholder='Outlet Service Charge Sharing'
-                    isValid={!Boolean(errors?.service_charge_outlet)}
+                    isValid={Boolean(values.service_charge_outlet)}
                     errorMessage={
-                      touched?.service_charge_outlet
+                      !Boolean(values.service_charge_outlet) && touched?.service_charge_outlet
                         ? errors?.service_charge_outlet?.toString()
                         : ''
                     }
@@ -472,9 +485,9 @@ const PartnershipContractFormPage = () => {
                     type='number'
                     label='Outlet Service Charge Sharing (%)'
                     placeholder='Outlet Service Charge Sharing'
-                    isValid={!Boolean(errors?.service_charge_partner)}
+                    isValid={Boolean(values.service_charge_partner)}
                     errorMessage={
-                      touched?.service_charge_partner
+                      !Boolean(values.service_charge_partner) && touched?.service_charge_partner
                         ? errors?.service_charge_partner?.toString()
                         : ''
                     }
@@ -604,5 +617,4 @@ const PartnershipContractFormPage = () => {
   )
 }
 
-export { PartnershipContractFormPage }
-
+export {PartnershipContractFormPage}
