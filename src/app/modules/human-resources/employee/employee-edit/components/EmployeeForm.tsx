@@ -1,25 +1,26 @@
-import {isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES, toAbsoluteUrl} from '@/_metronic/helpers'
+import {initialFilterJob} from '@/app/core/master-data/job/_models'
+import {getJobDropdown} from '@/app/core/master-data/job/_requests'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES} from '@/_metronic/helpers'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import {useFormik} from 'formik'
+import moment from 'moment'
 import {useCallback, useEffect, useState} from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import {useDropzone} from 'react-dropzone'
 import {useQuery} from 'react-query'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 import {createEmployee, getEmployeeById, updateEmployee} from '../../core/_requests'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import moment from 'moment'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {initialFilterJob} from '@/app/core/master-data/job/_models'
-import {getJobDropdown} from '@/app/core/master-data/job/_requests'
-import {useDropzone} from 'react-dropzone'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import {EmployeeFormSocmed} from './EmployeeFormSocmed'
-import {mediaUpload} from '@/app/core/media/_requests'
 
 const employeeScheme = Yup.object().shape({
   fullname: Yup.string().required('Fullname tidak boleh kosong'),
@@ -710,33 +711,15 @@ const EmployeeForm = () => {
                   </div>
                   <div className='col-4 mb-10'>
                     <label className='required form-label'>Join Date</label>
-                    {/* <DateRangePicker
-                      initialSettings={{
-                        singleDatePicker: true,
-                        showDropdowns: true,
-                        startDate: moment().format('MM/dd/yyyy'),
-                      }}
-                      onCallback={(start) => {
-                        setValues({...values, join_date: moment(start).format('yyyy-MM-DD')})
-                      }}
-                    /> */}
+
                     <div className='d-flex align-items-center position-relative w-100'>
-                      <DateRangePicker
-                        initialSettings={{
-                          singleDatePicker: true,
-                          showDropdowns: true,
-                          startDate: moment().format('MM/dd/yyyy'),
-                        }}
+                      <SingleDatePicker
+                        startDate={moment().format('MM/dd/yyyy')}
                         onCallback={(start) => {
                           setValues({...values, join_date: moment(start).format('yyyy-MM-DD')})
                         }}
-                      >
-                        <input
-                          type='text'
-                          className='form-control w-100 pe-10'
-                          placeholder={'Select Join Date'}
-                        />
-                      </DateRangePicker>
+                        placeholder='Select Join Date'
+                      />
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
                   </div>
@@ -783,31 +766,16 @@ const EmployeeForm = () => {
                   <div className='col-4 mb-10'>
                     <label className='required form-label'>Date of Birth</label>
 
-                    <DateRangePicker
-                      initialSettings={{
-                        singleDatePicker: true,
-                        showDropdowns: true,
-                        startDate: moment().format('MM/dd/yyyy'),
-                      }}
+                    <SingleDatePicker
+                      startDate={moment().format('MM/dd/yyyy')}
                       onCallback={(date_of_birth) => {
                         setValues({
                           ...values,
                           date_of_birth: moment(date_of_birth).format('yyyy-MM-DD'),
                         })
                       }}
-                    >
-                      <div className='d-flex align-items-center position-relative w-100'>
-                        <input
-                          type='text'
-                          id='date_of_birth'
-                          className='form-control w-100 pe-10'
-                          placeholder={'Select Date of Birth'}
-                          value={values.date_of_birth}
-                          readOnly
-                        />
-                        <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                      </div>
-                    </DateRangePicker>
+                      placeholder='Select Date of Birth'
+                    />
                   </div>
                   <div className='col-4 mb-10'>
                     <label className='required form-label'>Marital Status</label>
