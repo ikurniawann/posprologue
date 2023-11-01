@@ -291,8 +291,6 @@ const PartnershipContractFormPage = () => {
   useEffect(() => {
     updatePartnershipContractFormValid(isValid)
     updatePartnershipContractFormValue(values)
-    console.log(isValid)
-    console.log(values)
   }, [values, isValid])
 
   return (
