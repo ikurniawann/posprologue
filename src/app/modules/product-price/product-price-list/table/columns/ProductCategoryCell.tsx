@@ -1,8 +1,8 @@
 import {FC} from 'react'
-import {Product} from '../../../core/_models'
+import {ProductByVariant} from '../../../core/_models'
 
 type Props = {
-  product: Product
+  product: ProductByVariant
 }
 
 const ProductCategoryCell: FC<Props> = ({product}) => {

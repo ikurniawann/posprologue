@@ -1,12 +1,11 @@
 import {KTCard} from '../../../../_metronic/helpers'
-import {ProductPriceListHeader} from './components/header/ProductPriceListHeader'
+import {DetailResponseProvider} from '../core/DetailResponseProvider'
+import {PriceProvider} from '../core/PriceProvider'
 import {ListViewProvider} from './../core/ListViewProvider'
 import {QueryRequestProvider} from './../core/QueryRequestProvider'
 import {QueryResponseProvider} from './../core/QueryResponseProvider'
+import {ProductPriceListHeader} from './components/header/ProductPriceListHeader'
 import {ProductTable} from './table/ProductListTable'
-import {PriceProvider} from '../core/PriceProvider'
-import {ProductPriceForm} from './components/price/ProductPriceForm'
-import {DetailResponseProvider} from '../core/DetailResponseProvider'
 
 const ProductPriceList = () => {
   return (

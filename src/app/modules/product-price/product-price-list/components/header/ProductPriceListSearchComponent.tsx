@@ -2,7 +2,7 @@
 import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
+import {initialFilter, initialFilterProductByVariant} from '../../../core/_models'
 
 const ProductPriceListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -16,7 +16,14 @@ const ProductPriceListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({filter: {...initialFilter.filter, name: searchTerm}, ...updateState})
+        updateState({
+          filter: {
+            ...initialFilterProductByVariant.filter,
+            sku: searchTerm,
+            set_sku: Boolean(searchTerm),
+          },
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
