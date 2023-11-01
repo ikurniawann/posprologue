@@ -19,7 +19,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Forecast & Target Sales Configuration',
+    title: 'Budget Configuration',
     path: '/sales-marketing/forecast-target-sales/list',
     isSeparator: false,
     isActive: false,
@@ -41,7 +41,7 @@ const ForecastTargetSalesPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>
-                Forecast & Target Sales Configuration List
+                Budget Configuration List
               </PageTitle>
               <ForecastTargetSalesListWrapper />
             </>
@@ -51,7 +51,7 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Forecast & Target Sales Configuration</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Budget Configuration</PageTitle>
               <ForecastTargetSalesEditWrapper />
             </>
           }
@@ -60,7 +60,7 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Forecast & Target Sales Configuration</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Budget Configuration</PageTitle>
               <ForecastTargetSalesEditWrapper />
             </>
           }
@@ -69,7 +69,7 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Forecast & Target Sales Configuration Detail</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Budget Configuration Detail</PageTitle>
               <ForecastTargetSalesEditWrapper />
             </>
           }

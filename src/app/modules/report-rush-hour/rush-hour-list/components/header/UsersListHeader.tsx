@@ -7,7 +7,7 @@ const UsersListHeader = () => {
   const {selected} = useListView()
   return (
     <div className='card-header border-0 pt-6'>
-      <h3>Actual Sales vs Forecast</h3>
+      <h3>Actual Sales vs Budget</h3>
       {/* begin::Card toolbar */}
       <div className='card-toolbar'>
         {/* begin::Group actions */}

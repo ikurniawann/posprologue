@@ -5,7 +5,7 @@ import {PartnerListWrapper} from './partners-list/PartnerList'
 
 const usersBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Partners Organization',
+    title: 'Hotel',
     path: '/apps/partner-organization/partner/list',
     isSeparator: false,
     isActive: false,
@@ -26,7 +26,7 @@ const PartnerOrganizationPage = () => {
           path='/partner/list'
           element={
             <>
-              <PageTitle>Partner Organization list</PageTitle>
+              <PageTitle>Hotel List</PageTitle>
               <PartnerListWrapper />
             </>
           }
@@ -35,7 +35,7 @@ const PartnerOrganizationPage = () => {
           path='/partner/add' 
           element={
             <>
-              <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Add</PageTitle>
+              <PageTitle breadcrumbs={usersBreadcrumbs}>Add Hotel</PageTitle>
               <PartnerEditWrapper />
             </>
           }
@@ -44,7 +44,7 @@ const PartnerOrganizationPage = () => {
           path='/partner/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Edit</PageTitle>
+              <PageTitle breadcrumbs={usersBreadcrumbs}>Edit Hotel</PageTitle>
               <PartnerEditWrapper />
             </>
           }
@@ -53,7 +53,7 @@ const PartnerOrganizationPage = () => {
           path='/partner/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={usersBreadcrumbs}>Partner Organizer Detail</PageTitle>
+              <PageTitle breadcrumbs={usersBreadcrumbs}>Detail Hotel</PageTitle>
               <PartnerEditWrapper />
             </>
           }

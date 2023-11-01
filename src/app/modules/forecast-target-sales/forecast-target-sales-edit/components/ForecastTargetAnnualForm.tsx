@@ -174,7 +174,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             <div className='card card-flush py-4'>
                 <div className='card-header'>
                     <div className='card-title'>
-                        <h2>Additional</h2>
+                        <h2>Data Entry</h2>
                     </div>
                 </div>
                 <div className='card-body pt-0'>
@@ -200,10 +200,10 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
                         </div>
                     </div>
                     {formData.items.map((item, index) => (
-                        <div key={index} className='row mt-5'>
+                        <div key={index} className='row mt-3'>
                             <div className='col-12'>
                                 <div className='row'>
-                                    <div className='d-flex col-3 mb-10 align-items-center'>
+                                    <div className='d-flex col-3  align-items-center'>
                                         <input
                                             className='form-check-input me-3'
                                             type="checkbox"
@@ -218,7 +218,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
                                             {item.item}
                                         </label>
                                     </div>
-                                    <div className='col-3 mb-10'>
+                                    <div className='col-3 '>
                                         <input
                                             type={'number'}
                                             name={'sales'}
@@ -228,8 +228,8 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
                                             onChange={(value) => handleInputChange(index, value, 'sales_target')}
                                         />
                                     </div>
-                                    <div className='col-1 mb-10' />
-                                    <div className='col-3 mb-10'>
+                                    <div className='col-1 ' />
+                                    <div className='col-3 '>
                                         <input
                                             type={'number'}
                                             name={'product_quantity_target'}

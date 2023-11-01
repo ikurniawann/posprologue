@@ -10,7 +10,7 @@ import { createPartnerOrganization, getPartnerOrganizationById, updatePartnerOrg
 
 const partnerOrganizationScheme = Yup.object().shape({
   organization_name: Yup.string().required('Organization name tidak boleh kosong'),
-  name: Yup.string().required('Name tidak boleh kosong'),
+  name: Yup.string().required('Hotel name tidak boleh kosong'),
   address: Yup.string().required('Address tidak boleh kosong'),
   phone_number: Yup.string().required('Phone number tidak boleh kosong'),
   email: Yup.string().required('Email tidak boleh kosong'),
@@ -120,7 +120,7 @@ const GeneralInformationForm = () => {
               </div>
               <div className='col-6 mb-10'>
                 <InputGroup
-                  label='Name'
+                  label='Hotel Name'
                   isValid={!Boolean(errors?.name)}
                   errorMessage={errors?.name}
                   value={values.name}
