@@ -56,7 +56,7 @@ const MonthlyPage = () => {
       <div className='row g-5 g-xl-8'>
         <div className='col-xl-12'>
           <RevenueSharingChart
-            className='area-wib'
+            className='area-wib shadow-wit mb-5'
             color='info'
             title='Attendance'
             subtitle='Area WIB'
