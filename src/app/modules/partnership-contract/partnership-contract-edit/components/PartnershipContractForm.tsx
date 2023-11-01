@@ -30,7 +30,7 @@ const partnershipContractScheme = Yup.object().shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('Partner Organization tidak boleh kosong')
+    .required('Partner Organization (Hotel) tidak boleh kosong')
     .default([]),
   start_date: Yup.string().required('Start Date tidak boleh kosong').default(''),
   end_date: Yup.string().required('End Date tidak boleh kosong').default(''),
@@ -304,8 +304,9 @@ const PartnershipContractFormPage = () => {
         </div>
         <div id='kt_detail_information' className='collapse show'>
           <form className='form' onSubmit={handleSubmit}>
-            <div className='card-body border-top p-9'>
-              <div className='col-12 mb-10'>
+            <div className='card-body border-top p-9'> 
+              <div className='row mb-10'>
+              <div className='col-6'>
                 <DropdownOutlet
                   currentValue={values.outlet || null}
                   onValueChange={(newValue) => {
@@ -317,13 +318,13 @@ const PartnershipContractFormPage = () => {
                   isDisabled={isReadOnly}
                 />
               </div>
-              <div className='col-12 mb-10'>
-                <label className='required form-label'>Partner Organization</label>
+              <div className='col-6'>
+                <label className='required form-label'>Partner Organization (Hotel)</label>
                 <DropdownAsyncSelect
                   options={partnerOrganizationList}
                   value={values.partner_organization}
                   onChange={onChangeSelected('partner_organization')}
-                  placeholder='Select/Create Partner Organization Name'
+                  placeholder='Select/Create Partner Organization (Hotel) Name'
                   onBlur={handleBlur('partner_organization')}
                   isDisabled={isReadOnly}
                   isCreatable
@@ -339,7 +340,6 @@ const PartnershipContractFormPage = () => {
                   </span>
                 )}
               </div>
-              <div className='row mb-10'>
                 <div className='col-6'>
                   <label className='required form-label'>Start Date</label>
                   <DateRangePicker
