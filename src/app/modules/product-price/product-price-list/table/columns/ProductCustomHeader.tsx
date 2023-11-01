@@ -3,12 +3,17 @@ import {FC, PropsWithChildren, useMemo} from 'react'
 import {HeaderProps} from 'react-table'
 import {initialQueryState} from '../../../../../../_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter, Product} from '../../../core/_models'
+import {
+  initialFilter,
+  initialFilterProductByVariant,
+  Product,
+  ProductByVariant,
+} from '../../../core/_models'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<Product>>
+  tableProps: PropsWithChildren<HeaderProps<ProductByVariant>>
 }
 const ProductCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
@@ -27,19 +32,19 @@ const ProductCustomHeader: FC<Props> = ({className, title, tableProps}) => {
 
     if (!isSelectedForSorting) {
       // enable sort asc
-      updateState({order: id, sort: 'ASC', ...initialFilter})
+      updateState({order: id, sort: 'ASC', ...initialFilterProductByVariant})
       return
     }
 
     if (isSelectedForSorting && sort !== undefined) {
       if (sort === 'ASC') {
         // enable sort desc
-        updateState({order: id, sort: 'DESC', ...initialFilter})
+        updateState({order: id, sort: 'DESC', ...initialFilterProductByVariant})
         return
       }
 
       // disable sort
-      updateState({sort: undefined, order: undefined, ...initialFilter})
+      updateState({sort: undefined, order: undefined, ...initialFilterProductByVariant})
     }
   }
 

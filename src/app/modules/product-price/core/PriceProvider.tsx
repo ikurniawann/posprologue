@@ -1,10 +1,11 @@
 import {WithChildren} from '@/_metronic/helpers'
-import {createContext, FC, useContext, useState} from 'react'
-import {Product} from './_models'
+import {createContext, FC, useContext, useEffect, useState} from 'react'
+import {useQueryResponse} from './QueryResponseProvider'
+import {ProductByVariant} from './_models'
 
 type PriceContextProps = {
-  selectedProduct: Product | undefined
-  selectProduct: (product: Product | undefined) => void
+  selectedProduct: ProductByVariant | undefined
+  selectProduct: (product: ProductByVariant | undefined) => void
 }
 
 const PriceContext = createContext<PriceContextProps>({
@@ -13,11 +14,32 @@ const PriceContext = createContext<PriceContextProps>({
 })
 
 const PriceProvider: FC<WithChildren> = ({children}) => {
-  const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(undefined)
+  const {response} = useQueryResponse()
+  const [selectedProduct, setSelectedProduct] = useState<ProductByVariant | undefined>(undefined)
 
-  const selectProduct = (product: Product | undefined) => {
+  useEffect(() => {
+    if (response) {
+      const data = response?.response?.data
+
+      // generate price form
+      const forms: any[] = []
+      data?.forEach((x) => {
+        x?.combination?.forEach((v) => {
+          const obj = {
+            product_variant_sku: v.sku,
+            // price
+          }
+
+          forms.push(obj)
+        })
+      })
+    }
+  }, [response])
+
+  const selectProduct = (product: ProductByVariant | undefined) => {
     setSelectedProduct(product)
   }
+
   return (
     <PriceContext.Provider
       value={{

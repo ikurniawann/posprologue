@@ -2,6 +2,7 @@ import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react
 import {useQuery} from 'react-query'
 import {
   initialQueryState,
+  isNotEmpty,
   PaginationState,
   QUERIES,
   WithChildren,
@@ -10,13 +11,24 @@ import {
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {useQueryRequest} from './QueryRequestProvider'
-import {FilterProduct, initialFilter, Product} from './_models'
-import {getProducts} from './_requests'
+import {
+  FilterProduct,
+  initialFilter,
+  initialFilterProductByVariant,
+  Product,
+  ProductByVariantQueryResponse,
+} from './_models'
+import {getProducts, getProductVariantMobile} from './_requests'
+import {ProductTreatmentRequest} from '../../order/core/_models'
 
 /**
  * Begin: Initial Values
  */
-export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilter}
+export const initialQueryResponse = {
+  refetch: () => {},
+  isLoading: false,
+  request: initialFilterProductByVariant,
+}
 
 /**
  * Begin: Response Context
@@ -25,10 +37,10 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * called everywhere, as long as it wrapped inside the context
  */
 type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<Product>> | undefined
+  response?: ProductByVariantQueryResponse | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterProduct>
+  request: ProductTreatmentRequest
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
@@ -42,8 +54,9 @@ const QueryResponseContext = createResponseContext<Product>(initialQueryResponse
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterProduct>>(state)
+  const [request, setRequest] = useState<ProductTreatmentRequest>(state)
   const updatedQuery = useMemo(() => state, [state])
+  const enabledQuery: boolean = isNotEmpty(request.filter?.outlet_id)
 
   useEffect(() => {
     if (request !== updatedQuery) {
@@ -58,9 +71,12 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getProducts(request)
+      return getProductVariantMobile({
+        ...request,
+        filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
+      })
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {cacheTime: 0, enabled: enabledQuery, keepPreviousData: true, refetchOnWindowFocus: false}
   )
 
   return (
