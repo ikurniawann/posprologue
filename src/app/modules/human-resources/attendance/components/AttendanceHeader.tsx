@@ -7,7 +7,7 @@ const AttendanceHeader: React.FC = () => {
   const {selectedTab, onChangeTab} = useAttendanceTab()
 
   return (
-    <div className='card mb-5'>
+    <div className='card mb-5 shadow-wit-2'>
       <div className={clsx('card-body pb-0 pt-0')}>
         <div className='d-flex overflow-auto h-55px'>
           <ul className='nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bolder flex-nowrap'>
