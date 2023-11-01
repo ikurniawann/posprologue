@@ -9,59 +9,49 @@ import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
 
 const FilterDaily = () => {
   const {updateState, state} = useDailyQueryRequest()
-  const [selectedBrand, setSelectedBrand] = useState<any>([])
-  const [selectedSubBrand, setSelectedSubBrand] = useState<any>([])
-  const [selectedOutlet, setSelectedOutlet] = useState<any>([])
-  const [selectedEmployee, setSelectedEmployee] = useState<any>([])
-  const [selectedMonth, setSelectedMonth] = useState<any>([])
-  const [optionsYear, setOptionsYear] = useState<any>([])
-  const [selectedYear, setSelectedYear] = useState<any>([])
+  const [selectedBrand, setSelectedBrand] = useState<any>(null)
+  const [selectedSubBrand, setSelectedSubBrand] = useState<any>(null)
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const [selectedEmployee, setSelectedEmployee] = useState<any>(null)
+  const [selectedMonth, setSelectedMonth] = useState<any>(null)
+  const [optionsYear, setOptionsYear] = useState<any>(null)
+  const [selectedYear, setSelectedYear] = useState<any>(null)
   const currentDate = new Date()
+
+  const filterData = () => {
+    updateState({
+      filter: {
+        ...state.filter,
+        brand_name: selectedBrand.label ? [selectedBrand.label] : [],
+        set_sub_brand: Boolean(selectedSubBrand),
+        sub_brand_name: selectedSubBrand ? [selectedSubBrand.label] : [],
+        set_outlet: Boolean(selectedOutlet),
+        outlet_name: selectedOutlet ? [selectedOutlet.label] : [],
+        months: selectedMonth ? [Number(selectedMonth.value)] : [],
+        years: selectedYear ? [Number(selectedYear.value)] : [],
+        set_employee_id: Boolean(selectedEmployee),
+        employee_id: selectedEmployee ? [selectedEmployee.value] : [],
+      },
+      ...updateState,
+    })
+  }
 
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'month') {
       if (value) {
         setSelectedMonth(value)
-        updateState({
-          filter: {
-            ...state.filter,
-            months: [Number(value.value)],
-          },
-          ...updateState,
-        })
       } else {
         setSelectedMonth(
-          optionsMonth.filter((item) => item.value === (currentDate.getMonth() + 1).toString())
+          optionsMonth.find((item) => item.value === (currentDate.getMonth() + 1).toString())
         )
-        updateState({
-          filter: {
-            ...state.filter,
-            months: [currentDate.getMonth() + 1],
-          },
-          ...updateState,
-        })
       }
     } else if (name === 'year') {
       if (value) {
         setSelectedYear(value)
-        updateState({
-          filter: {
-            ...state.filter,
-            years: [Number(value.value)],
-          },
-          ...updateState,
-        })
       } else {
         setSelectedYear(
-          optionsYear.filter((item) => item.value === currentDate.getFullYear().toString())
+          optionsYear.find((item) => item.value === currentDate.getFullYear().toString())
         )
-        updateState({
-          filter: {
-            ...state.filter,
-            years: [currentDate.getFullYear()],
-          },
-          ...updateState,
-        })
       }
     }
   }
@@ -70,56 +60,37 @@ const FilterDaily = () => {
     const currentYear = new Date().getFullYear()
     const years = Array.from({length: 7}, (_, index) => currentYear - 3 + index)
     setOptionsYear(years?.map((x) => ({label: x, value: x})))
-    setSelectedYear([{value: currentDate.getFullYear(), label: currentDate.getFullYear()}])
+    setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
 
     setSelectedMonth(
-      optionsMonth.filter((item) => item.value === (currentDate.getMonth() + 1).toString())
+      optionsMonth.find((item) => item.value === (currentDate.getMonth() + 1).toString())
     )
 
-    if (state.filter?.brand_name) {
+    if (state.filter?.brand_name && selectedBrand) {
       updateState({
         filter: {
           ...state.filter,
-          months: [Number(currentDate.getMonth() + 1)],
-          years: [Number(currentDate.getFullYear())],
+          brand_name: [selectedBrand.label],
+          months: [Number(selectedMonth.value)],
+          years: [selectedYear.value],
         },
         ...updateState,
       })
     }
-  }, [])
+  }, [selectedBrand])
 
   return (
     <>
       <div className='bg-white p-8 border-secondary rounded-4 mt-8 mb-8 shadow-wit-2'>
         <div className='d-flex align-items-center'>
-          {/* <div>
-          <div className='me-4 text-primary fs-3'>
-            <span
-              className='bi fs-3 bi-chevron-left'
-            />
-            Back
-          </div>
-        </div> */}
           <div className='me-4'>
             <FilterDropdownBrand
               currentValue={selectedBrand || null}
               onValueChange={(newValue) => {
                 if (newValue) {
                   setSelectedBrand(newValue)
-                  if (
-                    state.filter?.brand_name &&
-                    state.filter.brand_name[0] !== selectedBrand.label
-                  ) {
-                    updateState({
-                      filter: {
-                        ...state.filter,
-                        brand_name: [newValue.label],
-                      },
-                      ...updateState,
-                    })
-                  }
                 } else {
-                  setSelectedBrand([])
+                  setSelectedBrand(null)
                 }
               }}
             />
@@ -131,21 +102,8 @@ const FilterDaily = () => {
               onValueChange={(newValue) => {
                 if (newValue) {
                   setSelectedSubBrand(newValue)
-                  if (
-                    state.filter?.sub_brand_name &&
-                    state.filter.sub_brand_name[0] !== selectedSubBrand.label
-                  ) {
-                    updateState({
-                      filter: {
-                        ...state.filter,
-                        sub_brand_name: [newValue.label],
-                        set_sub_brand: Boolean(newValue.label),
-                      },
-                      ...updateState,
-                    })
-                  }
                 } else {
-                  setSelectedSubBrand([])
+                  setSelectedSubBrand(null)
                 }
               }}
             />
@@ -156,16 +114,8 @@ const FilterDaily = () => {
               onValueChange={(newValue) => {
                 if (newValue) {
                   setSelectedOutlet(newValue)
-                  updateState({
-                    filter: {
-                      ...state.filter,
-                      outlet_name: [newValue.label],
-                      set_outlet: Boolean(newValue.label),
-                    },
-                    ...updateState,
-                  })
                 } else {
-                  setSelectedOutlet([])
+                  setSelectedOutlet(null)
                 }
               }}
             />
@@ -192,25 +142,17 @@ const FilterDaily = () => {
               onValueChange={(newValue) => {
                 if (newValue) {
                   setSelectedEmployee(newValue)
-                  updateState({
-                    filter: {
-                      ...state.filter,
-                      employee_id: [newValue.value],
-                      set_employee_id: Boolean(newValue.value),
-                    },
-                    ...updateState,
-                  })
                 } else {
-                  setSelectedEmployee([])
+                  setSelectedEmployee(null)
                 }
               }}
             />
           </div>
-          {/* <div className='me-4'>
-            <button className='border border-primary py-2 px-6 bg-primary rounded-1 text-white'>
+          <div className='me-4'>
+            <button type='button' className='btn btn-primary' onClick={filterData}>
               Search
             </button>
-          </div> */}
+          </div>
         </div>
       </div>
     </>
