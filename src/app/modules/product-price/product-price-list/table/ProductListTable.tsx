@@ -1,18 +1,17 @@
-import {useEffect, useMemo} from 'react'
-import {useTable, ColumnInstance, Row, usePagination} from 'react-table'
+import {KTCardBody} from '@/_metronic/helpers'
+import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
+import {useMemo} from 'react'
+import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
 import {
   useQueryResponseData,
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
-import {Product} from '../../core/_models'
+import {ProductByVariant} from '../../core/_models'
 import {ProductPriceListPagination} from '../components/pagination/ProductPriceListPagination'
-import {productsColumns} from './columns/_columns'
-import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
-import axios from 'axios'
-import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
-import {KTCardBody} from '@/_metronic/helpers'
+import {CustomRow} from './columns/CustomRow'
+import {productsColumns} from './columns/_columns'
 
 const ProductTable = () => {
   const products = useQueryResponseData()
@@ -41,14 +40,14 @@ const ProductTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<Product>) => (
+              {headers.map((column: ColumnInstance<ProductByVariant>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<Product>, i) => {
+              rows.map((row: Row<ProductByVariant>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })

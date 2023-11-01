@@ -39,7 +39,7 @@ export const initialFilterOutlet: BaseRequest<FilterOutlet> = {
     set_outlet_code: false,
     outlet_code: '',
   },
-  limit: 10,
+  limit: 1000,
   page: 1,
   order: 'created_at',
   sort: 'ASC',

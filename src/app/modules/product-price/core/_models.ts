@@ -1,5 +1,6 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {ProductTreatmentRequest} from '../../order/core/_models'
 
 export type FilterProduct = {
   set_brand_partnership_id?: boolean
@@ -85,7 +86,76 @@ export type VariantType = {
   product_variant_type?: string
 }
 
+// Product Variant Mobile
+export type ProductByVariant = {
+  id?: string
+  name?: string
+  tags?: any[]
+  category?: Category
+  collection?: null
+  created_at?: Date
+  created_by?: string
+  images_url?: any[]
+  updated_at?: Date
+  updated_by?: string
+  combination?: VariantCombination[]
+  description?: string
+  code_product?: string
+  image_thumbnail_url?: string
+  brand_partnership_id?: null
+}
+
+export type VariantCombination = {
+  sku?: string
+  price?: Price[]
+  stock?: Stock[]
+  width?: number
+  height?: number
+  length?: number
+  weight?: number
+  barcode?: string
+  variant?: Variant[]
+  created_at?: Date
+  created_by?: string
+  updated_at?: null
+  updated_by?: null
+}
+
+export type Price = {
+  id?: string
+  hpp?: number
+  price?: number
+  outlet?: Outlet
+  discount?: number
+  hpp_before?: number
+  sell_price?: number
+  price_before?: number
+  discount_type?: string
+  minimal_stock?: number
+}
+
+export type Outlet = {
+  id?: string
+  area?: string
+  name?: string
+  address?: null
+  outlet_code?: null
+}
+
+export type Stock = {
+  outlet_id?: string
+  sum_stock?: number
+  product_variant_sku?: string
+}
+
+export type ProductVariant = {
+  type?: string
+  variant?: string
+  product_variant_id?: string
+}
+
 export type ProductQueryResponse = BaseResponse<Array<Product>>
+export type ProductByVariantQueryResponse = BaseResponse<Array<ProductByVariant>>
 
 export const initialProduct: Product = {
   image_thumbnail_url: 'https://picsum.photos/400x400',
@@ -118,4 +188,26 @@ export const initialFilter: BaseRequest<FilterProduct> = {
   page: 1,
   order: 'created_at',
   sort: 'DESC',
+}
+
+export const initialFilterProductByVariant: ProductTreatmentRequest = {
+  filter: {
+    set_product_id: false,
+    product_id: '',
+    set_outlet_id: false,
+    outlet_id: '',
+    set_sku: false,
+    sku: 'SKU-TEST-006',
+    set_barcode: false,
+    barcode: '',
+    set_type: false,
+    type: '',
+    set_variant: false,
+    variant: '',
+  },
+  is_all_data: true,
+  limit: 1,
+  page: 1,
+  order: 'created_at',
+  sort: 'ASC',
 }

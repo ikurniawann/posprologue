@@ -9,8 +9,12 @@ import {ProductActionsCell} from './ProductActionsCell'
 import {ProductCategoryCell} from './ProductCategoryCell'
 import {ProductDescriptionCell} from './ProductDescriptionCell'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {ProductByVariant} from '../../../core/_models'
+import {ProductNameCell} from './ProductNameCell'
+import {ProductVariantCell} from './ProductVariantCell'
+import {ProductBarcodeCell} from './ProductBarcodeCell'
 
-const productsColumns: ReadonlyArray<Column<Product>> = [
+const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   {
     Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
     id: 'no',
@@ -22,7 +26,8 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Name' className='min-w-125px pb-3' />
     ),
-    accessor: 'name',
+    id: 'name',
+    Cell: (props) => <ProductNameCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
@@ -36,42 +41,17 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
       <ProductCustomHeader tableProps={props} title='Variant' className='min-w-125px pb-3' />
     ),
     id: 'variant',
-    Cell: ({...props}) => (
-      <div className='d-flex flex-column align-items-center h-100' style={{flexGrow: 1}}>
-        <div
-          className='border-bottom-dashed w-100 py-3 d-flex flex-column'
-          style={{borderColor: '#ccc', borderWidth: '1px'}}
-        >
-          <span>Black - XL</span>
-          <span className='text-muted'>SKU-001</span>
-        </div>
-        <div className='w-100 py-3 d-flex flex-column'>
-          <span>White - XL</span>
-          <span className='text-muted'>SKU-002</span>
-        </div>
-      </div>
-    ),
+    Cell: ({...props}) => {
+      const product = props.data[props.row.index]
+      return <ProductVariantCell product={product} />
+    },
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Barcode' className='min-w-125px pb-3' />
     ),
     id: 'Barcode',
-    Cell: ({...props}) => (
-      <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
-        <div className='d-flex flex-column align-items-center h-100'>
-          <div
-            className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
-            style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
-          >
-            BAR-001
-          </div>
-          <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            BAR-001
-          </div>
-        </div>
-      </div>
-    ),
+    Cell: ({...props}) => <ProductBarcodeCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
