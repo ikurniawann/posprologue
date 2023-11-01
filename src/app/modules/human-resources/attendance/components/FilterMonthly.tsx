@@ -90,7 +90,7 @@ const FilterMonthly = () => {
 
   return (
     <>
-      <div className='bg-white p-8 border border-secondary rounded-4 mt-8 mb-8'>
+      <div className='bg-white p-8 border-secondary rounded-4 mt-8 mb-8 shadow-wit-2'>
         <div className='d-flex align-items-center'>
           <div className='me-4'>
             <FilterDropdownBrand
