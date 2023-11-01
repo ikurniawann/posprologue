@@ -99,7 +99,7 @@ export type ProductTreatmentRequest = {
   limit?: number
   page?: number
   order?: string
-  sort?: string
+  sort?: any
 }
 
 export type FilterProductTreatment = {

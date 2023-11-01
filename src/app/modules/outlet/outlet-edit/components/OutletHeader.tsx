@@ -7,7 +7,7 @@ const OutletHeader: React.FC = () => {
   const {selectedTab, onChangeTab} = useProductTab()
 
   return (
-    <div className='card mb-5'>
+    <div className='card mb-5 shadow-wit-2'>
       <div
         className={clsx('card-body pb-0 pt-0')}
       >

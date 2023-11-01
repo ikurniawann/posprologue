@@ -1,15 +1,16 @@
-import {Link} from 'react-router-dom'
-import {KTIcon} from '@/_metronic/helpers'
-import {useListView} from '../../../core/ListViewProvider'
-import {ProductPriceListFilter} from './ProductPriceListFilter'
-import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
+import clsx from 'clsx'
 import {useEffect, useState} from 'react'
 import Select, {components} from 'react-select'
-import clsx from 'clsx'
+import {useListView} from '../../../core/ListViewProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {ProductPriceListFilter} from './ProductPriceListFilter'
 
 const ProductPriceListToolbar = () => {
+  const {state, updateState} = useQueryRequest()
+  const [selectedOutlet, setSelectedOutlet] = useState<any>()
   const {setItemIdForUpdate} = useListView()
   const openAddUserModal = () => {
     setItemIdForUpdate(null)
@@ -46,6 +47,10 @@ const ProductPriceListToolbar = () => {
             ...provided,
             border: 'none',
           }),
+          menu: (provided) => ({
+            ...provided,
+            zIndex: 4,
+          }),
         }}
         components={{
           IndicatorSeparator: null,
@@ -67,13 +72,20 @@ const ProductPriceListToolbar = () => {
         options={outlets}
         className='min-w-300px'
         placeholder='Select Outlet'
-        // value={value}
-        // onChange={onChange}
-        // isDisabled={isDisabled}
-        // placeholder='Tipe fasilitas'
-        // options={options}
-        // onBlur={onBlur}
+        value={selectedOutlet}
+        onChange={(newValue) => {
+          setSelectedOutlet(newValue)
+        }}
       />
+      <button
+        className='btn btn-primary btn-sm ms-3'
+        type='button'
+        onClick={() => {
+          updateState({filter: {...state.filter, outlet_id: selectedOutlet?.value}, ...updateState})
+        }}
+      >
+        Search
+      </button>
     </div>
   )
 }

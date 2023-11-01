@@ -1,13 +1,14 @@
-import { KTIcon } from '@/_metronic/helpers/components/KTIcon'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { useFormik } from 'formik'
-import { FC, useEffect, useState } from 'react'
+import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {useFormik} from 'formik'
+import {FC, useEffect, useState} from 'react'
 import * as Yup from 'yup'
-import { useAssistanceTherapistForm } from '../core/AssistanceTherapistFormProvider'
-import { useDetailResponse } from '../core/DetailResponseProvider'
-import { CreateAssistanceTherapistTable } from '../create-assistance-therapist-list/table/CreateAssistanceTherapistListTable'
-import { AssistanceTherapistButton } from './AssistanceTherapistButton'
-import { DropdownEmployee } from './DropdownEmployee'
+import {useAssistanceTherapistForm} from '../core/AssistanceTherapistFormProvider'
+import {useDetailResponse} from '../core/DetailResponseProvider'
+import {CreateAssistanceTherapistTable} from '../create-assistance-therapist-list/table/CreateAssistanceTherapistListTable'
+import {AssistanceTherapistButton} from './AssistanceTherapistButton'
+import {DropdownEmployee} from './DropdownEmployee'
+import {KTCard} from '@/_metronic/helpers'
 
 type Props = {
   closeModal: () => void
@@ -169,7 +170,7 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
             <label className='required form-label'>To</label>
             <DropdownSelect
               key={JSON.stringify(values.employee)}
-              options={optionOutlet.filter(item => item.value !== values.outlet_from.value)}
+              options={optionOutlet.filter((item) => item.value !== values.outlet_from.value)}
               value={values.outlet_to}
               onChange={onChangeSelected('outlet_to')}
               placeholder='Select Outlet'
@@ -193,9 +194,9 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
           </button>
         </div>
       </form>
-      <div className='mx-2'>
+      <KTCard>
         <CreateAssistanceTherapistTable />
-      </div>
+      </KTCard>
       <div className='col-12'>
         <AssistanceTherapistButton closeModal={closeModal} />
       </div>

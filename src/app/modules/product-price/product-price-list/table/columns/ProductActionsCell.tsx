@@ -43,10 +43,10 @@ const ProductActionsCell: FC<Props> = ({id}) => {
         <button
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
           onClick={() => {
-            const product = data?.response?.data?.find((product) => product.id === id)
-            if (product) {
-              selectProduct(product)
-            }
+            // const product = data?.response?.data?.find((product) => product.id === id)
+            // if (product) {
+            // selectProduct(product)
+            // }
           }}
         >
           <KTIcon iconName='eye' className='fs-3' />

@@ -642,7 +642,7 @@ const GeneralInformationFormPage = () => {
 
   return (
     <>
-      <KTCard className='py-4 mt-9'>
+      <KTCard className='py-4 mt-9 shadow-wit-2'>
         <div
           className='card-header border-0 cursor-pointer'
           role='button'

@@ -1,4 +1,4 @@
-import {KTCard, KTCardBody, KTIcon, toAbsoluteUrl} from '@/_metronic/helpers'
+import {KTCardBody, toAbsoluteUrl} from '@/_metronic/helpers'
 import {FC} from 'react'
 import {useDetailResponse} from '../../../core/DetailResponseProvider'
 import {useProductPrice} from '../../../core/PriceProvider'

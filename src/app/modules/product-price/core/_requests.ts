@@ -1,12 +1,20 @@
-import {FilterProduct, Product, ProductQueryResponse, VariantType} from './_models'
+import {
+  FilterProduct,
+  Product,
+  ProductByVariantQueryResponse,
+  ProductQueryResponse,
+  VariantType,
+} from './_models'
 import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {ProductTreatmentRequest} from '../../order/core/_models'
 
 const PRODUCT_API_URL = '/product-services'
 const GET_PRODUCT_URL = `${PRODUCT_API_URL}/product/list`
 const GET_PRODUCT_BY_ID_URL = `${PRODUCT_API_URL}/product`
+const PRODUCT_PRICE_VARIANT_URL = `${PRODUCT_API_URL}/product/pos/list`
 
 /**
  * Product Region
@@ -15,6 +23,14 @@ const getProducts = (body: BaseRequest<FilterProduct>): Promise<ProductQueryResp
   return axios
     .post(`${GET_PRODUCT_URL}`, body)
     .then((d: AxiosResponse<ProductQueryResponse>) => d.data)
+}
+
+const getProductVariantMobile = (
+  body: ProductTreatmentRequest
+): Promise<ProductByVariantQueryResponse> => {
+  return axios
+    .post<ProductByVariantQueryResponse>(PRODUCT_PRICE_VARIANT_URL, body)
+    .then((d: AxiosResponse<ProductByVariantQueryResponse>) => d.data)
 }
 
 const getProductById = (id: string | undefined): Promise<BaseResponse<Product>> => {
@@ -90,6 +106,7 @@ const removeProductFromCollection = (body: any): Promise<BaseResponse<any>> => {
 
 export {
   getProducts,
+  getProductVariantMobile,
   getProductById,
   createProduct,
   updateProduct,
