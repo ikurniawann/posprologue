@@ -14,6 +14,7 @@ import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {createPartnershipContract, updatePartnershipContract} from '../../core/_requests'
 import {useOutletContractForm} from '../core/OutletContractFormProvider'
 import {DropdownOutlet} from './DropdownOutlet'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 
 const partnershipContractScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -231,6 +232,7 @@ const PartnershipContractFormPage = () => {
         const seconds = String(inputDate.getSeconds()).padStart(2, '0')
 
         outputStartDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+        console.log(outputStartDateString)
         setValues({
           start_date: outputStartDateString,
         })
@@ -310,50 +312,70 @@ const PartnershipContractFormPage = () => {
         </div>
         <div id='kt_detail_information' className='collapse show'>
           <form className='form' onSubmit={handleSubmit}>
-            <div className='card-body border-top p-9'> 
+            <div className='card-body border-top p-9'>
               <div className='row mb-10'>
-              <div className='col-6'>
-                <DropdownOutlet
-                  currentValue={values.outlet || null}
-                  onValueChange={(newValue) => {
-                    setFieldValue('outlet', newValue)
-                  }}
-                  onBlur={handleBlur('outlet')}
-                  errorMessage={touched?.outlet ? errors?.outlet?.toString() : ''}
-                  isValid={!Boolean(errors.outlet)}
-                  isDisabled={isReadOnly}
-                />
-              </div>
-              <div className='col-6'>
-                <label className='required form-label'>Partner Organization (Hotel)</label>
-                <DropdownAsyncSelect
-                  options={partnerOrganizationList}
-                  value={values.partner_organization}
-                  onChange={onChangeSelected('partner_organization')}
-                  placeholder='Select/Create Partner Organization (Hotel) Name'
-                  onBlur={handleBlur('partner_organization')}
-                  isDisabled={isReadOnly}
-                  isCreatable
-                  onCreateOption={(inputValue) => {
-                    const newValue = {label: inputValue, value: ''}
-                    setFieldValue('partner_organization', newValue)
-                    partnerOrganizationList.push(newValue)
-                  }}
-                  isValid={Boolean(values.partner_organization)}
-                />
-                {!Boolean(values.partner_organization) && touched?.partner_organization && (
-                  <span className='text-danger mt-2'>
-                    {errors?.partner_organization?.toString()}
-                  </span>
-                )}
-              </div>
+                <div className='col-6'>
+                  <DropdownOutlet
+                    currentValue={values.outlet || null}
+                    onValueChange={(newValue) => {
+                      setFieldValue('outlet', newValue)
+                    }}
+                    onBlur={handleBlur('outlet')}
+                    errorMessage={touched?.outlet ? errors?.outlet?.toString() : ''}
+                    isValid={!Boolean(errors.outlet)}
+                    isDisabled={isReadOnly}
+                  />
+                </div>
+                <div className='col-6'>
+                  <label className='required form-label'>Partner Organization (Hotel)</label>
+                  <DropdownAsyncSelect
+                    options={partnerOrganizationList}
+                    value={values.partner_organization}
+                    onChange={onChangeSelected('partner_organization')}
+                    placeholder='Select/Create Partner Organization (Hotel) Name'
+                    onBlur={handleBlur('partner_organization')}
+                    isDisabled={isReadOnly}
+                    isCreatable
+                    onCreateOption={(inputValue) => {
+                      const newValue = {label: inputValue, value: ''}
+                      setFieldValue('partner_organization', newValue)
+                      partnerOrganizationList.push(newValue)
+                    }}
+                    isValid={Boolean(values.partner_organization)}
+                  />
+                  {!Boolean(values.partner_organization) && touched?.partner_organization && (
+                    <span className='text-danger mt-2'>
+                      {errors?.partner_organization?.toString()}
+                    </span>
+                  )}
+                </div>
                 <div className='col-6'>
                   <label className='required form-label'>Start Date</label>
+                  {/* <SingleDatePicker
+                    startDate={moment().format('MM/DD/yyyy')}
+                    onCallback={(start_date) => {
+                      const inputDate = new Date(moment(start_date).toLocaleString())
+
+                      const year = inputDate.getFullYear()
+                      const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+                      const day = String(inputDate.getDate()).padStart(2, '0')
+                      const hours = String(inputDate.getHours()).padStart(2, '0')
+                      const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+                      const seconds = String(inputDate.getSeconds()).padStart(2, '0')
+
+                      const outputDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+                      if (!isReadOnly) setFieldValue('start_date', outputDateString)
+                    }}
+                    placeholder='Select start date'
+                  /> */}
+                 { JSON.stringify(values.start_date)}
                   <DateRangePicker
                     initialSettings={{
                       singleDatePicker: true,
                       showDropdowns: true,
-                      startDate: moment().format('MM/DD/yyyy'),
+                      startDate: values.start_date
+                        ? moment(values.start_date).format('MM/DD/yyyy')
+                        : moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(start_date) => {
                       const inputDate = new Date(moment(start_date).toLocaleString())
@@ -369,17 +391,12 @@ const PartnershipContractFormPage = () => {
                       if (!isReadOnly) setFieldValue('start_date', outputDateString)
                     }}
                   >
-                    <div className='d-flex align-items-center position-relative w-100'>
-                      <InputGroup
-                        type='text'
-                        placeholder={'Start Date'}
-                        value={values.start_date && moment(values.start_date).format('yyyy-MM-DD')}
-                        isValid={!Boolean(errors?.start_date)}
-                        onBlur={handleBlur('start_date')}
-                        readOnly={isReadOnly}
-                      />
-                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                    </div>
+                    <input
+                      type='text'
+                      className='form-control w-100 pe-10'
+                      placeholder='Select start date'
+                      // value={values.start_date && moment(values.start_date).format('MM/DD/yyyy')}
+                    />
                   </DateRangePicker>
                   {!Boolean(values.start_date) && touched?.start_date && (
                     <span className='text-danger mt-2'>{errors?.start_date?.toString()}</span>
@@ -387,7 +404,24 @@ const PartnershipContractFormPage = () => {
                 </div>
                 <div className='col-6'>
                   <label className='required form-label'>End Date</label>
-                  <DateRangePicker
+                  <SingleDatePicker
+                    startDate={moment().format('MM/DD/yyyy')}
+                    onCallback={(end_date) => {
+                      const inputDate = new Date(moment(end_date).toLocaleString())
+
+                      const year = inputDate.getFullYear()
+                      const month = String(inputDate.getMonth() + 1).padStart(2, '0')
+                      const day = String(inputDate.getDate()).padStart(2, '0')
+                      const hours = String(inputDate.getHours()).padStart(2, '0')
+                      const minutes = String(inputDate.getMinutes()).padStart(2, '0')
+                      const seconds = String(inputDate.getSeconds()).padStart(2, '0')
+
+                      const outputDateString = `${year}-${month}-${day}T${hours}:${minutes}:${seconds}Z`
+                      if (!isReadOnly) setFieldValue('end_date', outputDateString)
+                    }}
+                    placeholder='Select end date'
+                  />
+                  {/* <DateRangePicker
                     initialSettings={{
                       singleDatePicker: true,
                       showDropdowns: true,
@@ -407,6 +441,7 @@ const PartnershipContractFormPage = () => {
                       if (!isReadOnly) setFieldValue('end_date', outputDateString)
                     }}
                   >
+                    
                     <div className='d-flex align-items-center position-relative w-100'>
                       <InputGroup
                         type='text'
@@ -414,11 +449,11 @@ const PartnershipContractFormPage = () => {
                         value={values.end_date && moment(values.end_date).format('yyyy-MM-DD')}
                         isValid={!Boolean(errors?.end_date)}
                         onBlur={handleBlur('end_date')}
-                        readOnly={isReadOnly}
+                        // readOnly={isReadOnly}
                       />
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
-                  </DateRangePicker>
+                  </DateRangePicker> */}
                   {!Boolean(values.end_date) && touched?.end_date && (
                     <span className='text-danger mt-2'>{errors?.end_date?.toString()}</span>
                   )}
