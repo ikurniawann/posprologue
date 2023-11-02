@@ -368,7 +368,7 @@ const PartnershipContractFormPage = () => {
                     startDate={moment().format('MM/DD/yyyy')}
                     onCallback={(end_date) => {
                       const outputDateString = moment(end_date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-                      if (!isReadOnly) setFieldValue('start_date', outputDateString)
+                      if (!isReadOnly) setFieldValue('end_date', outputDateString)
                     }}
                     placeholder='Select end date'
                   />

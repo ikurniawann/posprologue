@@ -1,14 +1,14 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { optionsMonth } from '@/app/utils'
-import { useEffect, useState } from 'react'
-import { useMonthlyQueryRequest } from '../core/QueryRequestProvider'
-import { FilterDropdownBrand } from './FilterDropdownBrand'
-import { FilterDropdownEmployee } from './FilterDropdownEmployee'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {optionsMonth} from '@/app/utils'
+import {useEffect, useState} from 'react'
+import {useMonthlyQueryRequest} from '../core/QueryRequestProvider'
+import {FilterDropdownBrand} from './FilterDropdownBrand'
+import {FilterDropdownEmployee} from './FilterDropdownEmployee'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
 
 const FilterMonthly = () => {
-  const {updateState, state} = useMonthlyQueryRequest()
+  const {updateState, state, updateStateBrand} = useMonthlyQueryRequest()
   const [selectedBrand, setSelectedBrand] = useState<any>(null)
   const [selectedSubBrand, setSelectedSubBrand] = useState<any>(null)
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
@@ -89,8 +89,20 @@ const FilterMonthly = () => {
               onValueChange={(newValue) => {
                 if (newValue) {
                   setSelectedBrand(newValue)
+                  setSelectedSubBrand(null)
+                  updateStateBrand({
+                    type: 'monthly',
+                    value: newValue.value,
+                    ...updateState,
+                  })
                 } else {
                   setSelectedBrand(null)
+                  setSelectedSubBrand(null)
+                  updateStateBrand({
+                    type: '',
+                    value: '',
+                    ...updateState,
+                  })
                 }
               }}
             />
