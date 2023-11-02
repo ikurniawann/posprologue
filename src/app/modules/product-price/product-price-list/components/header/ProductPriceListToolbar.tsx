@@ -86,6 +86,16 @@ const ProductPriceListToolbar = () => {
       >
         Search
       </button>
+      <button
+        className='btn btn-light-primary btn-sm ms-3'
+        disabled
+        type='button'
+        // onClick={() => {
+        //   updateState({filter: {...state.filter, outlet_id: selectedOutlet?.value}, ...updateState})
+        // }}
+      >
+        Submit Price
+      </button>
     </div>
   )
 }

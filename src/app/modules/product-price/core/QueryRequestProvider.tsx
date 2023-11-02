@@ -7,17 +7,22 @@ import {ProductTreatmentRequest} from '../../order/core/_models'
 type ProductQueryRequestContextProps = {
   state: ProductTreatmentRequest
   updateState: (updates: Partial<ProductTreatmentRequest>) => void
+  keyword: string
+  setKeyword: (keyword: string) => void
 }
 
 const initialQueryRequest = {
   state: initialFilterProductByVariant,
   updateState: () => {},
+  keyword: '',
+  setKeyword: () => {},
 }
 
 const QueryRequestContext = createContext<ProductQueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
   const [state, setState] = useState<ProductTreatmentRequest>(initialQueryRequest.state)
+  const [keyword, setKeyword] = useState<string>('')
 
   const updateState = (updates: Partial<ProductTreatmentRequest>) => {
     const updatedState = {...state, ...updates} as ProductTreatmentRequest
@@ -25,7 +30,7 @@ const QueryRequestProvider: FC<WithChildren> = ({children}) => {
   }
 
   return (
-    <QueryRequestContext.Provider value={{state, updateState}}>
+    <QueryRequestContext.Provider value={{state, updateState, keyword, setKeyword}}>
       {children}
     </QueryRequestContext.Provider>
   )

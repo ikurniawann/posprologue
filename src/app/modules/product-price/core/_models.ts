@@ -206,7 +206,7 @@ export const initialFilterProductByVariant: ProductTreatmentRequest = {
     variant: '',
   },
   is_all_data: true,
-  limit: 1,
+  limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'ASC',

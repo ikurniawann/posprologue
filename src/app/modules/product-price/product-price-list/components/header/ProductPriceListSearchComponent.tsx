@@ -5,7 +5,7 @@ import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter, initialFilterProductByVariant} from '../../../core/_models'
 
 const ProductPriceListSearchComponent = () => {
-  const {updateState} = useQueryRequest()
+  const {setKeyword} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -16,14 +16,15 @@ const ProductPriceListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({
-          filter: {
-            ...initialFilterProductByVariant.filter,
-            sku: searchTerm,
-            set_sku: Boolean(searchTerm),
-          },
-          ...updateState,
-        })
+        setKeyword(debouncedSearchTerm)
+        // updateState({
+        //   filter: {
+        //     ...initialFilterProductByVariant.filter,
+        //     sku: searchTerm,
+        //     set_sku: Boolean(searchTerm),
+        //   },
+        //   ...updateState,
+        // })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

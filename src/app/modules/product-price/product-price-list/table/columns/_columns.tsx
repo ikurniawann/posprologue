@@ -13,13 +13,17 @@ import {ProductByVariant} from '../../../core/_models'
 import {ProductNameCell} from './ProductNameCell'
 import {ProductVariantCell} from './ProductVariantCell'
 import {ProductBarcodeCell} from './ProductBarcodeCell'
+import {ProductPriceCell} from './ProductPriceCell'
+import {ProductHppCell} from './ProductHppCell'
+import {ProductDiscountCell} from './ProductDiscountCell'
+import {ProductSellPriceCell} from './ProductSellPriceCell'
 
 const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   {
     Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
     id: 'no',
     Cell: (props) => {
-      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+      return <label>{props.row.index + 1}</label>
     },
   },
   {
@@ -50,50 +54,36 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Barcode' className='min-w-125px pb-3' />
     ),
-    id: 'Barcode',
+    id: 'barcode',
     Cell: ({...props}) => <ProductBarcodeCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
     ),
-    id: 'Price',
-    Cell: ({...props}) => (
-      <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
-        <div className='d-flex flex-column align-items-center h-100'>
-          <div
-            className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
-            style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
-          >
-            <input className='form-control py-1' />
-          </div>
-          <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <input className='form-control py-1' />
-          </div>
-        </div>
-      </div>
+    id: 'price',
+    Cell: ({...props}) => <ProductPriceCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Sell Price' className='min-w-125px pb-3' />
     ),
+    id: 'sell_price',
+    Cell: ({...props}) => <ProductSellPriceCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='HPP' className='min-w-125px pb-3 ps-3' />
     ),
-    id: 'HPP',
-    Cell: ({...props}) => (
-      <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100 ps-3'>
-        <div className='d-flex flex-column align-items-center h-100'>
-          <div
-            className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
-            style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
-          >
-            <input className='form-control py-1' />
-          </div>
-          <div className='w-100 py-3 d-flex align-items-center' style={{flex: 1}}>
-            <input className='form-control py-1' />
-          </div>
-        </div>
-      </div>
+    id: 'hpp',
+    Cell: ({...props}) => <ProductHppCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Discount' className='min-w-125px pb-3 ps-3' />
     ),
+    id: 'discount',
+    Cell: ({...props}) => <ProductDiscountCell product={props.data[props.row.index]} />,
   },
 ]
 
