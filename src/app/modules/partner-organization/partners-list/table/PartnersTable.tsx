@@ -20,7 +20,7 @@ const PartnersTable = () => {
   })
 
   return (
-    <KTCardBody className='py-4'>
+    <KTCardBody className='py-4 shadow-wit-2'>
       <div className='table-responsive'>
         <table
           id='kt_table_partnerOrganizer'
