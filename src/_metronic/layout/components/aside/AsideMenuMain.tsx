@@ -82,7 +82,9 @@ export function AsideMenuMain() {
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
-          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Outlet Management</span>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>
+            Outlet Management
+          </span>
         </div>
       </div>
       <AsideMenuItemWithSub to='/master-data/outlet/list' icon='package' title='Outlet'>
@@ -133,12 +135,19 @@ export function AsideMenuMain() {
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Raw Material</span>
         </div>
       </div>
-      <AsideMenuItem to='/master-data/raw-material/list' icon='package' title='Raw Material' />
-      <AsideMenuItem
+      <AsideMenuItemWithSub to='/master-data/raw-material/list' icon='package' title='Raw Material'>
+        <AsideMenuItem to='/master-data/raw-material/list' icon='category' title='Raw Material' />
+        <AsideMenuItem
           to='/master-data/raw-material/category/list'
           icon='category'
           title='Category'
         />
+        <AsideMenuItem
+          to='/master-data/raw-material/raw-material-price'
+          icon='category'
+          title='Price'
+        />
+      </AsideMenuItemWithSub>
       <AsideMenuItemWithSub
         to='/raw-material/stock-raw-material/list'
         icon='package'
@@ -155,7 +164,7 @@ export function AsideMenuMain() {
           title='Stock Opname'
         />
       </AsideMenuItemWithSub>
-      
+
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>
