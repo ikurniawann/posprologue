@@ -1,40 +1,92 @@
+import {capitalizeFirst} from '@/app/utils'
 import {WithChildren} from '@/_metronic/helpers'
-import {createContext, FC, useContext, useEffect, useState} from 'react'
+import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
 import {useQueryResponse} from './QueryResponseProvider'
 import {ProductByVariant} from './_models'
 
 type PriceContextProps = {
   selectedProduct: ProductByVariant | undefined
   selectProduct: (product: ProductByVariant | undefined) => void
+  form: any[]
+  setForm: (form: any[]) => void
+  isFormValid: boolean
 }
 
 const PriceContext = createContext<PriceContextProps>({
   selectedProduct: undefined,
   selectProduct: () => {},
+  form: [],
+  setForm: () => {},
+  isFormValid: false,
 })
 
 const PriceProvider: FC<WithChildren> = ({children}) => {
   const {response} = useQueryResponse()
   const [selectedProduct, setSelectedProduct] = useState<ProductByVariant | undefined>(undefined)
+  const [form, setForm] = useState<any[]>([])
 
   useEffect(() => {
-    if (response) {
+    if (response && form.length === 0) {
       const data = response?.response?.data
 
       // generate price form
       const forms: any[] = []
       data?.forEach((x) => {
         x?.combination?.forEach((v) => {
-          const obj = {
+          const obj: any = {
             product_variant_sku: v.sku,
-            // price
+            price_guid: undefined,
+            price: 0,
+            sell_price: 0,
+            hpp: 0,
+            discount: 0,
+            discount_type: {value: 'decimal', label: 'Decimal'},
+            minimal_stock: 0,
+          }
+
+          if (v.price?.length) {
+            const price = v.price?.[0]
+            obj.price_guid = price?.id
+            obj.price = price?.price
+            obj.hpp = price?.hpp
+            obj.sell_price = price?.sell_price
+            obj.discount = price?.discount
+            obj.discount_type = {
+              label: capitalizeFirst(price?.discount_type || ''),
+              value: price?.discount_type,
+            }
+            obj.minimal_stock = price?.minimal_stock
           }
 
           forms.push(obj)
         })
       })
+
+      setForm(forms)
     }
   }, [response])
+
+  const isFormValid = useMemo(() => {
+    let isValid = true
+    let isAllEmpty = true
+    form.forEach((x) => {
+      /**
+       * jika sudah ada yang diisi, tapi yang lain tidak diisi, maka form tidak valid
+       */
+      if (x.price || x.sell_price || x.hpp || x.discount || x.minimal_stock) {
+        isAllEmpty = false
+        if (!x.price || !x.sell_price || !x.hpp || !x.discount || !x.minimal_stock) {
+          // isValid = false
+        }
+      }
+
+      /**
+       * jika form masih kosong, tidak create/update apapun, button submit didisable
+       */
+    })
+
+    return !isAllEmpty && isValid
+  }, [form])
 
   const selectProduct = (product: ProductByVariant | undefined) => {
     setSelectedProduct(product)
@@ -45,6 +97,9 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
       value={{
         selectedProduct,
         selectProduct,
+        form,
+        setForm,
+        isFormValid,
       }}
     >
       {children}

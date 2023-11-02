@@ -15,6 +15,7 @@ const PRODUCT_API_URL = '/product-services'
 const GET_PRODUCT_URL = `${PRODUCT_API_URL}/product/list`
 const GET_PRODUCT_BY_ID_URL = `${PRODUCT_API_URL}/product`
 const PRODUCT_PRICE_VARIANT_URL = `${PRODUCT_API_URL}/product/pos/list`
+const CREATE_PRODUCT_PRICE = `${GET_PRODUCT_BY_ID_URL}/price`
 
 /**
  * Product Region
@@ -104,6 +105,17 @@ const removeProductFromCollection = (body: any): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
+/**
+ * Product Price
+ */
+const createProductPrice = (body: any): Promise<BaseResponse<any>> => {
+  return axios.post(CREATE_PRODUCT_PRICE, body).then((d) => d.data)
+}
+
+const updateProductPrice = (body: any): Promise<BaseResponse<any>> => {
+  return axios.put(CREATE_PRODUCT_PRICE, body).then((d) => d.data)
+}
+
 export {
   getProducts,
   getProductVariantMobile,
@@ -117,4 +129,6 @@ export {
   deleteProductVariant,
   addProductToCollection,
   removeProductFromCollection,
+  createProductPrice,
+  updateProductPrice,
 }
