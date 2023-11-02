@@ -17,6 +17,7 @@ import {ProductPriceCell} from './ProductPriceCell'
 import {ProductHppCell} from './ProductHppCell'
 import {ProductDiscountCell} from './ProductDiscountCell'
 import {ProductSellPriceCell} from './ProductSellPriceCell'
+import {ProductMinimalStockCell} from './ProductMinimalStockCell'
 
 const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   {
@@ -84,6 +85,17 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
     ),
     id: 'discount',
     Cell: ({...props}) => <ProductDiscountCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader
+        tableProps={props}
+        title='Minimal Stock'
+        className='min-w-125px pb-3 ps-3'
+      />
+    ),
+    id: 'minimal_stock',
+    Cell: ({...props}) => <ProductMinimalStockCell product={props.data[props.row.index]} />,
   },
 ]
 

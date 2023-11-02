@@ -68,6 +68,7 @@ const ProductGeneral = () => {
     updateGeneralFormValid,
     updateGeneralFormValue,
     checkCollections,
+    updateCollections,
   } = useProductForm()
 
   const {
@@ -178,6 +179,7 @@ const ProductGeneral = () => {
         image_thumbnail_url: data?.image_thumbnail_url,
         images_url: data?.images_url,
       })
+      updateCollections(data?.collection?.map((x) => ({value: x.id, label: x.name})) as any[])
     }
   }, [id, data])
 
