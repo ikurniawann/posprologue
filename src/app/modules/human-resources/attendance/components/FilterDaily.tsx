@@ -8,7 +8,7 @@ import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
 
 const FilterDaily = () => {
-  const {updateState, state} = useDailyQueryRequest()
+  const {updateState, state, updateStateBrand} = useDailyQueryRequest()
   const [selectedBrand, setSelectedBrand] = useState<any>(null)
   const [selectedSubBrand, setSelectedSubBrand] = useState<any>(null)
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
@@ -89,8 +89,20 @@ const FilterDaily = () => {
               onValueChange={(newValue) => {
                 if (newValue) {
                   setSelectedBrand(newValue)
+                  setSelectedSubBrand(null)
+                  updateStateBrand({
+                    type: 'daily',
+                    value: newValue.value,
+                    ...updateState,
+                  })
                 } else {
                   setSelectedBrand(null)
+                  setSelectedSubBrand(null)
+                  updateStateBrand({
+                    type: '',
+                    value: '',
+                    ...updateState,
+                  })
                 }
               }}
             />

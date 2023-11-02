@@ -8,7 +8,7 @@ import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
 import {useAuth} from '@/app/modules/auth'
 import {FC, useEffect, useState} from 'react'
 import {MultiValue} from 'react-select'
-import { useMonthlyQueryRequest } from '../core/QueryRequestProvider'
+import {useMonthlyQueryRequest} from '../core/QueryRequestProvider'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -18,14 +18,14 @@ type Props = {
 
 const FilterDropdownSubBrand: FC<Props> = ({currentValue, onValueChange, key}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
-  const {currentUser} = useAuth()
+  const {stateBrand} = useMonthlyQueryRequest()
 
   const loadOptionsBrands = async (search: string, page: number) => {
     try {
       const body = {
         filter: {
-          set_parent_id: false,
-          parent_id: '',
+          set_parent_id: stateBrand.value ? true : false,
+          parent_id: stateBrand.value,
           set_category: true,
           category: 'Sub Brand',
           set_value: false,

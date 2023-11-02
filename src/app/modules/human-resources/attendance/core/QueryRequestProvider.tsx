@@ -1,25 +1,33 @@
 import {WithChildren} from '@/_metronic/helpers'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {createContext, FC, useContext, useState} from 'react'
-import {FilterAttendanceReport, initialFilterAttendanceReportDaily, initialFilterAttendanceReportMonthly} from './_models'
+import {FilterAttendanceReport, initialFilterAttendanceReportDaily, initialFilterAttendanceReportMonthly, initialValueBrand, ValueBrand} from './_models'
 
 type MonthlyQueryRequestContextProps = {
   state: BaseRequest<FilterAttendanceReport>
   updateState: (updates: Partial<BaseRequest<FilterAttendanceReport>>) => void
+  stateBrand: ValueBrand
+  updateStateBrand: (updates: Partial<ValueBrand>) => void
 }
 type DailyQueryRequestContextProps = {
   state: BaseRequest<FilterAttendanceReport>
   updateState: (updates: Partial<BaseRequest<FilterAttendanceReport>>) => void
+  stateBrand: ValueBrand
+  updateStateBrand: (updates: Partial<ValueBrand>) => void
 }
 
 const initialMonthlyQueryRequest = {
   state: initialFilterAttendanceReportMonthly,
   updateState: () => {},
+  stateBrand: initialValueBrand,
+  updateStateBrand: () => {},
 }
 
 const initialDailyQueryRequest = {
   state: initialFilterAttendanceReportDaily,
   updateState: () => {},
+  stateBrand: initialValueBrand,
+  updateStateBrand: () => {},
 }
 
 const MonthlyQueryRequestContext = createContext<MonthlyQueryRequestContextProps>(
@@ -38,9 +46,18 @@ const MonthlyQueryRequestProvider: FC<WithChildren> = ({children}) => {
 
     setState(updatedState)
   }
+  const [stateBrand, setStateBrand] = useState<ValueBrand>(
+    initialMonthlyQueryRequest.stateBrand
+  )
+
+  const updateStateBrand = (updates: Partial<ValueBrand>) => {
+    const updatedStateBrand = {...stateBrand, ...updates} as ValueBrand
+
+    setStateBrand(updatedStateBrand)
+  }
 
   return (
-    <MonthlyQueryRequestContext.Provider value={{state, updateState}}>
+    <MonthlyQueryRequestContext.Provider value={{state, updateState, stateBrand, updateStateBrand}}>
       {children}
     </MonthlyQueryRequestContext.Provider>
   )
@@ -56,9 +73,18 @@ const DailyQueryRequestProvider: FC<WithChildren> = ({children}) => {
 
     setState(updatedState)
   }
+  const [stateBrand, setStateBrand] = useState<ValueBrand>(
+    initialMonthlyQueryRequest.stateBrand
+  )
+
+  const updateStateBrand = (updates: Partial<ValueBrand>) => {
+    const updatedStateBrand = {...stateBrand, ...updates} as ValueBrand
+
+    setStateBrand(updatedStateBrand)
+  }
 
   return (
-    <DailyQueryRequestContext.Provider value={{state, updateState}}>
+    <DailyQueryRequestContext.Provider value={{state, updateState, stateBrand, updateStateBrand}}>
       {children}
     </DailyQueryRequestContext.Provider>
   )

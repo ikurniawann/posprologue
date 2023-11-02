@@ -1,6 +1,16 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
+export type ValueBrand = {
+  type?: string
+  value?: string
+}
+
+export const initialValueBrand: ValueBrand = {
+  type: '',
+  value: '',
+}
+
 export type FilterAttendanceReport = {
   set_months?: boolean
   months?: number[]
@@ -15,7 +25,6 @@ export type FilterAttendanceReport = {
   outlet_name?: string[]
 }
 
-const currentDate = new Date()
 export const initialFilterAttendanceReportMonthly: BaseRequest<FilterAttendanceReport> = {
   filter: {
     set_months: true,
