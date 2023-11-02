@@ -66,7 +66,7 @@ const SalesInvoiceListPage: FC = () => {
             />
           </div>
         </div>
-        <KTCard className='py-4 mt-8'>
+        <KTCard className='py-4 mt-8 shadow-wit-2'>
           <div className='card-header border-0'>
             <SalesInvoiceSearchComponent />
             {/* begin::Card toolbar */}

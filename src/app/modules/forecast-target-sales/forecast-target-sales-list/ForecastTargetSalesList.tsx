@@ -14,7 +14,7 @@ const ForecastTargetSalesListPage: FC = () => {
   return (
     <>
       <ModalProvider>
-        <KTCard className='py-4'>
+        <KTCard className='py-4 shadow-wit-2'>
           <div className='card-header border-0'>
             <ForecastTargetSalesSearchComponent />
             {/* begin::Card toolbar */}

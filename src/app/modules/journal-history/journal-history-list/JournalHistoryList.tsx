@@ -23,7 +23,7 @@ const JournalHistoryListPage: FC = () => {
   return (
     <>
       <ModalProvider>
-        <KTCard className='py-4'>
+        <KTCard className='py-4 shadow-wit-2'>
           <div className='card-header border-0'>
             <JournalHistorySearchComponent />
             {/* begin::Card toolbar */}

@@ -7,10 +7,10 @@ import { JournalEntryFormAddtionalData } from './JournalEntryFormAddtionalData'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { useDropzone } from 'react-dropzone'
 import { KTIcon } from '@/_metronic/helpers'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import { useSwal } from '@/app/core/SwalProvider'
 
 const optionsStatusInvoice = [
@@ -111,28 +111,16 @@ const JournalEntryForm: FC = () => {
               </div>
               <div className='col-6 mb-10'>
                 <label className='required form-label'>Journal Date</label>
-                <DateRangePicker
-                  initialSettings={{
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
-                  }}
-                  onCallback={(start) => {
-                    // setForm({...form, booking_date: start})
-                  }}
-                >
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='text'
-                      id='book_date'
-                      className='form-control w-100 pe-10'
-                      placeholder={'Select Journal Date'}
-                      // value={form.booking_date?.format('DD MMMM yyyy')}
-                      readOnly
-                    />
-                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                  </div>
-                </DateRangePicker>
+                <div className='d-flex align-items-center position-relative w-100'>
+                      <SingleDatePicker
+                        startDate={moment().format('MM/dd/yyyy')}
+                        // onCallback={(start) => {
+                        //   setValues({...values, join_date: moment(start).format('yyyy-MM-DD')})
+                        // }}
+                        placeholder='Select Journal Date'
+                      />
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                    </div>
               </div>
             </div>
           </div>
