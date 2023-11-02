@@ -25,7 +25,7 @@ const RawMaterialPage = () => {
     <Routes>
       <Route element={<Outlet />}>
         <Route
-          path='list'
+          path='category/list'
           element={
             <>
               <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>
@@ -38,7 +38,7 @@ const RawMaterialPage = () => {
       </Route>
       <Route element={<Outlet />}>
         <Route
-          path='add'
+          path='category/add'
           element={
             <>
               <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>
@@ -51,7 +51,7 @@ const RawMaterialPage = () => {
       </Route>
       <Route element={<Outlet />}>
         <Route
-          path='edit/:id'
+          path='category/edit/:id'
           element={
             <>
               <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>Raw Material Category Edit</PageTitle>
