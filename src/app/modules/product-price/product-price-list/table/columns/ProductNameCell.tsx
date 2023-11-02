@@ -6,7 +6,7 @@ type Props = {
 }
 
 const ProductNameCell: FC<Props> = ({product}) => {
-  return <div className='d-flex align-items-center'>{product?.name || '-'}</div>
+  return <div className='d-flex align-items-center min-w-200px'>{product?.name || '-'}</div>
 }
 
 export {ProductNameCell}

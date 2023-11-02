@@ -8,27 +8,28 @@ import clsx from 'clsx'
 import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import {FilterDropdownCategory} from './FilterDropdownCategory'
 import {useLocation} from 'react-router-dom'
+import {initialFilter, initialFilterProductByVariant} from '../../../core/_models'
 
 const ProductPriceListFilter = () => {
   const location = useLocation()
   const {updateState} = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilterProductByVariant.filter)
   const {isLoading} = useQueryResponse()
-  const [role, setRole] = useState<string | undefined>()
-  const [lastLogin, setLastLogin] = useState<string | undefined>()
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [location.pathname])
 
   const resetData = () => {
-    // updateState({filter: undefined, ...initialQueryState})
+    setFilterValue(initialFilterProductByVariant.filter)
+    updateState({filter: initialFilterProductByVariant.filter})
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: {role, last_login: lastLogin},
-    //   ...initialQueryState,
-    // })
+    updateState({
+      filter: filterValue,
+      ...updateState,
+    })
   }
 
   return (
@@ -53,14 +54,18 @@ const ProductPriceListFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Category:</label>
-            <FilterDropdownCategory onValueChange={() => {}} />
+            <FilterDropdownCategory
+              onValueChange={(newValue) => {
+                // setFilterValue({...filterValue, cate})
+              }}
+            />
           </div>
 
           <div className='d-flex justify-content-end'>
             <button
               type='button'
               disabled={isLoading}
-              onClick={filterData}
+              onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='reset'
@@ -70,7 +75,7 @@ const ProductPriceListFilter = () => {
             <button
               disabled={isLoading}
               type='button'
-              onClick={resetData}
+              onClick={filterData}
               className='btn btn-primary fw-bold px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'

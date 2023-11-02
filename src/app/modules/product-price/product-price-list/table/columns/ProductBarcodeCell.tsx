@@ -10,7 +10,7 @@ const ProductBarcodeCell: FC<Props> = ({product}) => {
     <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
       <div className='d-flex flex-column align-items-center h-100'>
         {product.combination?.map((comb, i) => {
-          if (i === 0) {
+          if (i < (product.combination || []).length - 1) {
             return (
               <div
                 key={comb.sku}
