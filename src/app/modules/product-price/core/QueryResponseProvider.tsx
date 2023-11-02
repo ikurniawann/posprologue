@@ -53,7 +53,7 @@ const QueryResponseContext = createResponseContext<Product>(initialQueryResponse
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state} = useQueryRequest()
+  const {state, keyword} = useQueryRequest()
   const [request, setRequest] = useState<ProductTreatmentRequest>(state)
   const updatedQuery = useMemo(() => state, [state])
   const enabledQuery: boolean = isNotEmpty(request.filter?.outlet_id)
@@ -79,8 +79,27 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     {cacheTime: 0, enabled: enabledQuery, keepPreviousData: true, refetchOnWindowFocus: false}
   )
 
+  const realData = useMemo(() => {
+    if (keyword) {
+      const filteredData = response?.response?.data?.filter((x) =>
+        x.name?.toLowerCase().includes(keyword?.toLowerCase())
+      )
+      return {
+        ...response,
+        response: {
+          ...response?.response,
+          data: filteredData,
+        },
+      }
+    }
+
+    return response
+  }, [response, keyword])
+
   return (
-    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+    <QueryResponseContext.Provider
+      value={{isLoading: isFetching, refetch, response: realData, request}}
+    >
       {children}
     </QueryResponseContext.Provider>
   )
