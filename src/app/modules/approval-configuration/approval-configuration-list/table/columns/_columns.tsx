@@ -10,24 +10,24 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
     id: 'no',
     Cell: (props) => <label>{props.data[props.row.index].id}</label>
   },
-  {
-    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Configuration Name' className='min-w-125px' />,
-    accessor: 'configuration_name',
-  },
+  // {
+  //   Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Configuration Name' className='min-w-125px' />,
+  //   accessor: 'configuration_name',
+  // },
   {
     Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Transaction Type' className='min-w-125px' />,
     accessor: 'transaction_type',
   },
-  {
-    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Total' className='min-w-125px' />,
-    accessor: 'total',
-  },
+  // {
+  //   Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Total' className='min-w-125px' />,
+  //   accessor: 'total',
+  // },
   {
     Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Created By' className='min-w-125px' />,
     accessor: 'created_by',
   },
   {
-    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Approval' className='min-w-125px' />,
+    Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Person in Charge For Approval' className='min-w-125px' />,
     accessor: 'approval',
   },
   {

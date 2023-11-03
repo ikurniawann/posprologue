@@ -27,10 +27,9 @@ const outletBreadcrumbs: Array<PageLink> = [
 ]
 
 const optionsTransactionType = [
-  { value: 'Type 1', label: 'Type 1' },
-  { value: 'Type 2', label: 'Type 2' },
-  { value: 'Type 3', label: 'Type 3' },
-  { value: 'Type 4', label: 'Type 4' },
+  { value: 'Type 1', label: 'Stock Opname Raw Material' },
+  { value: 'Type 2', label: 'Stock Opname Product' },
+  { value: 'Type 3', label: 'Purchase Order' },
 ]
 
 const ApprovalConfigurationForm: FC = () => {
@@ -49,36 +48,12 @@ const ApprovalConfigurationForm: FC = () => {
           <div className='card card-flush py-4'>
             <div className='card-header'>
               <div className='card-title'>
-                <h2>Information</h2>
-              </div>
-            </div>
-            <div className='card-body pt-0 mt-7'>
-              <div className='row'>
-                <div className='col-6'>
-                  <InputGroup
-                    type='text'
-                    label='Configuration Name'
-                    readOnly={isView === 'true'}
-                  />
-                </div>
-                <div className='col-6 mb-10'>
-                  <InputTextAreaGroup
-                    label='Description'
-                    readOnly={isView === 'true'}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className='card card-flush py-4'>
-            <div className='card-header'>
-              <div className='card-title'>
-                <h2>Configuration Conditions</h2>
+                <h2>General Information</h2>
               </div>
             </div>
             <div className='card-body pt-0'>
               <div className='row'>
-                <div className='col-6 mb-10'>
+                <div className='col-6'>
                   <label className='required form-label'>Transaction Type</label>
                   <DropdownSelect
                     options={optionsTransactionType}
@@ -86,42 +61,12 @@ const ApprovalConfigurationForm: FC = () => {
                     isDisabled={isView === 'true'}
                   />
                 </div>
-                <div className='col-6 mb-10'>
-                  <InputGroup
-                    type='number'
-                    label='The Bill Amount is Greater Than'
-                    readOnly={isView === 'true'}
-                  />
-                </div>
-                <div className='col-12 mb-10'>
-                  <label className='required form-label'>Transactions Created By</label>
-                  <div className='row mt-3 px-4'>
-                    <div className='row-6 col-2'>
-                      <input
-                        className='form-check-input me-3'
-                        name='role'
-                        type='radio'
-                        value='All'
-                        readOnly={isView === 'true'}
-                      />
-                      <span className='form-label'>All User</span>
-                    </div>
-                    <div className='row-6 col-2'>
-                      <input
-                        className='form-check-input me-3'
-                        name='role'
-                        type='radio'
-                        value='Spesific'
-                        readOnly={isView === 'true'}
-                      />
-                      <span className='form-label'>Specific User</span>
-                    </div>
-                  </div>
+                <div className='col-6'>
+                  <ApprovalConfigurationFormLevel readOnly={isView === 'true'}/>
                 </div>
               </div>
             </div>
           </div>
-          <ApprovalConfigurationFormLevel readOnly={isView === 'true'}/>
           {isView !== 'true' && (
             <div className='d-flex justify-content-end'>
               <Link to='/master-data/product/category/list'>

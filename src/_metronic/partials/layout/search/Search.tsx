@@ -87,7 +87,7 @@ const Search: FC = () => {
           />
         </form>
 
-        <div
+        {/* <div
           data-kt-search-element='content'
           className='menu menu-sub menu-sub-dropdown p-7 w-325px w-md-375px'
         >
@@ -753,7 +753,7 @@ const Search: FC = () => {
               <button className='btn btn-sm fw-bolder btn-primary'>Save Changes</button>
             </div>
           </form>
-        </div>
+        </div> */}
       </div>
     </>
   )
