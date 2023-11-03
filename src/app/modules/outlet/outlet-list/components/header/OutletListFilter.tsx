@@ -1,19 +1,16 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {initialFilterCity} from '@/app/core/commons/city/_models'
-import {getCity} from '@/app/core/commons/city/_requests'
-import {initialFilterProvince} from '@/app/core/commons/province/_models'
-import {getProvince} from '@/app/core/commons/province/_requests'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {initialFilterOutlet} from '../../../core/_models'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
+import { KTIcon } from '../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilterOutlet } from '../../../core/_models'
+import { FilterDropdownBrand } from './FilterDropdownBrand'
+import { FilterDropdownCity } from './FilterDropdownCity'
+import { FilterDropdownProvince } from './FilterDropdownProvince'
+import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -22,26 +19,16 @@ const optionsArea = [
 ]
 
 const OutletListFilter = () => {
-  const {updateState} = useQueryRequest()
+  const {updateState, updateStateBrand, updateStateProvince} = useQueryRequest()
   const {isLoading} = useQueryResponse()
 
   const [outletName, setOutletName] = useState<string>('')
   const [area, setArea] = useState<string>('')
-  const [region, setRegion] = useState<string>('')
-  const [city, setCity] = useState<string>('')
-  const [brandId, setBrandId] = useState<string>('')
-  const [subBrandId, setSubBrandId] = useState<string>('')
-  const [selectedBrandName, setSelectedBrandName] = useState<any>([])
-  const [selectedSubBrandName, setSelectedSubBrandName] = useState<any>([])
-  const [selectedArea, setSelectedArea] = useState<any>([])
-  const [selectedRegionName, setSelectedRegionName] = useState<any>([])
-  const [selectedCityName, setSelectedCityName] = useState<any>([])
-  const [cityRequest, setCityRequest] = useState({
-    set_provinsi_id: false,
-    provinsi_id: '',
-    set_city_id: false,
-    city_id: '',
-  })
+  const [selectedBrand, setSelectedBrand] = useState<any>(null)
+  const [selectedSubBrand, setSelectedSubBrand] = useState<any>(null)
+  const [selectedArea, setSelectedArea] = useState<any>(null)
+  const [selectedRegion, setSelectedRegion] = useState<any>(null)
+  const [selectedCity, setSelectedCity] = useState<any>(null)
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -50,19 +37,18 @@ const OutletListFilter = () => {
   const resetData = () => {
     setOutletName('')
     setArea('')
-    setRegion('')
-    setCity('')
-    setBrandId('')
-    setSubBrandId('')
-    setSelectedBrandName([])
-    setSelectedSubBrandName([])
-    setSelectedArea([])
-    setSelectedRegionName([])
-    setSelectedCityName([])
-    setCityRequest({
-      ...cityRequest,
-      set_provinsi_id: false,
-      provinsi_id: '',
+    setSelectedBrand(null)
+    setSelectedSubBrand(null)
+    setSelectedArea(null)
+    setSelectedRegion(null)
+    setSelectedCity(null)
+    updateStateBrand({
+      value: '',
+      ...updateStateBrand,
+    })
+    updateStateProvince({
+      value: '',
+      ...updateStateProvince,
     })
     updateState({
       filter: {
@@ -88,126 +74,22 @@ const OutletListFilter = () => {
         ...initialFilterOutlet.filter,
         name: outletName,
         set_name: Boolean(outletName),
-        set_brand_id: Boolean(brandId),
-        brand_id: brandId,
-        set_sub_brand_id: Boolean(subBrandId),
-        sub_brand_id: subBrandId,
-        set_region_id: Boolean(region),
-        region_id: region,
-        set_city_id: Boolean(city),
-        city_id: city,
+        set_brand_id: Boolean(selectedBrand),
+        brand_id: selectedBrand && selectedBrand.value,
+        set_sub_brand_id: Boolean(selectedSubBrand),
+        sub_brand_id: selectedSubBrand && selectedSubBrand.value,
+        set_region_id: Boolean(selectedRegion),
+        region_id: selectedRegion && selectedRegion.value,
+        set_city_id: Boolean(selectedCity),
+        city_id: selectedCity && selectedCity.value,
       },
       ...updateState,
     })
   }
 
-  const loadProvince = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterProvince
-      requestBody!.filter!.set_provinsi_id = inputValue !== ''
-      requestBody!.filter!.provinsi_id = inputValue
-      const data = await getProvince(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.provinsi_id,
-        label: item.name,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadCity = async (inputValue: any) => {
-    console.log(selectedRegionName.value)
-    try {
-      const requestBody = initialFilterCity
-      requestBody!.filter! = cityRequest
-      const data = await getCity(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.city_id,
-        label: item.name,
-      })) 
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadBrand = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterMasterData
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
-      const data = await getMasterDataDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadSubBrand = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterMasterData
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Sub Brand'
-      const data = await getMasterDataDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
   const onChangeSelected = (name: string) => (value) => {
-    if (name === 'brand_id') {
-      setSelectedBrandName(value)
-      setBrandId(value.value || '')
-    } else if (name === 'sub_brand_id') {
-      setSelectedSubBrandName(value)
-      setSubBrandId(value.value || '')
-    } else if (name === 'area') {
+    if (name === 'area') {
       setSelectedArea(value)
-      setArea(value.value || '')
-    } else if (name === 'region_id') {
-      setSelectedRegionName(value)
-      setRegion(value.value || '')
-      setCityRequest({
-        ...cityRequest,
-        set_provinsi_id: value.value !== 'undefined',
-        provinsi_id: value.value,
-      })
-      setSelectedCityName('')
-      setCity('')
-    } else if (name === 'city_id') {
-      setSelectedCityName(value)
-      setCity(value.value || '')
     }
   }
 
@@ -244,20 +126,39 @@ const OutletListFilter = () => {
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Brand:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadBrand}
-                value={selectedBrandName}
-                onChange={onChangeSelected('brand_id')}
-                placeholder='Select Brand'
+              <FilterDropdownBrand
+                currentValue={selectedBrand || null}
+                onValueChange={(newValue) => {
+                  if (newValue) {
+                    setSelectedBrand(newValue)
+                    setSelectedSubBrand(null)
+                    updateStateBrand({
+                      value: newValue.value,
+                      ...updateStateBrand,
+                    })
+                  } else {
+                    setSelectedBrand(null)
+                    setSelectedSubBrand(null)
+                    updateStateBrand({
+                      value: '',
+                      ...updateStateBrand,
+                    })
+                  }
+                }}
               />
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadSubBrand}
-                value={selectedSubBrandName}
-                onChange={onChangeSelected('sub_brand_id')}
-                placeholder='Select Sub Brand'
+              <FilterDropdownSubBrand
+                key={JSON.stringify(selectedBrand)}
+                currentValue={selectedSubBrand || null}
+                onValueChange={(newValue) => {
+                  if (newValue) {
+                    setSelectedSubBrand(newValue)
+                  } else {
+                    setSelectedSubBrand(null)
+                  }
+                }}
               />
             </div>
             <div className='mb-10'>
@@ -272,22 +173,39 @@ const OutletListFilter = () => {
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Region:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadProvince}
-                value={selectedRegionName}
-                onChange={onChangeSelected('region_id')}
-                placeholder='Select Region'
-                data-kt-menu-dismiss='false'
+              <FilterDropdownProvince
+                currentValue={selectedRegion || null}
+                onValueChange={(newValue) => {
+                  if (newValue) {
+                    setSelectedRegion(newValue)
+                    setSelectedCity(null)
+                    updateStateProvince({
+                      value: newValue.value,
+                      ...updateStateProvince,
+                    })
+                  } else {
+                    setSelectedRegion(null)
+                    setSelectedCity(null)
+                    updateStateProvince({
+                      value: '',
+                      ...updateStateProvince,
+                    })
+                  }
+                }}
               />
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>City:</label>
-              <DropdownAsyncSelect
-                key={JSON.stringify(selectedRegionName)}
-                loadOptions={loadCity}
-                value={selectedCityName}
-                onChange={onChangeSelected('city_id')}
-                placeholder='Select City'
+              <FilterDropdownCity
+                key={JSON.stringify(selectedRegion)}
+                currentValue={selectedCity || null}
+                onValueChange={(newValue) => {
+                  if (newValue) {
+                    setSelectedCity(newValue)
+                  } else {
+                    setSelectedCity(null)
+                  }
+                }}
               />
             </div>
           </PropagateWrapper>
@@ -318,4 +236,5 @@ const OutletListFilter = () => {
   )
 }
 
-export {OutletListFilter}
+export { OutletListFilter }
+
