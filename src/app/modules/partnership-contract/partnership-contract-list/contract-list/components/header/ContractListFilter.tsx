@@ -1,8 +1,5 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
-import { getPartnerOrganizations } from '@/app/modules/partner-organization/core/_requests'
 import { useEffect, useState } from 'react'
 import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../../_metronic/helpers'
@@ -10,6 +7,7 @@ import { useQueryRequest } from '../../../../core/ContractQueryRequestProvider'
 import { useQueryResponse } from '../../../../core/ContractQueryResponseProvider'
 import { initialFilterOutletContract } from '../../../../core/_models'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { FilterDropdownPartnerOrganization } from './FilterDropdownPartnerOrganization'
 
 const optionsStatus = [
   {value: 'active', label: 'Active'},
@@ -20,37 +18,18 @@ const ContractListFilter = () => {
   const {updateState} = useQueryRequest()
   const {isLoading} = useQueryResponse()
 
-  const [selectedOutlet, setSelectedOutlet] = useState<any>([])
-  const [partnerOrganizationList, setPartnerOrganizationList] = useState<any>([])
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
   const [selectedStatus, setSelectedStatus] = useState<any>([])
-  const [selectedPartnerOrganization, setSelectedPartnerOrganization] = useState<any>([])
+  const [selectedPartnerOrganization, setSelectedPartnerOrganization] = useState<any>(null)
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
-  const loadPartnerOrganization = async () => {
-    try {
-      const requestBody = initialFilterPartnerOrganization
-      const data = await getPartnerOrganizations(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
   const resetData = () => {
-    setSelectedOutlet([])
+    setSelectedOutlet(null)
     setSelectedStatus([])
-    setSelectedPartnerOrganization([])
+    setSelectedPartnerOrganization(null)
     updateState({
       filter: {
         ...initialFilterOutletContract.filter,
@@ -71,7 +50,6 @@ const ContractListFilter = () => {
   }
 
   const filterData = () => {
-    console.log(selectedStatus)
     let statusList: string[] = []
     if (selectedStatus) {
       selectedStatus.forEach((element) => {
@@ -100,8 +78,6 @@ const ContractListFilter = () => {
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'status') {
       setSelectedStatus(value)
-    } else if (name === 'partner_organization') {
-      setSelectedPartnerOrganization(value)
     }
   }
 
@@ -139,11 +115,11 @@ const ContractListFilter = () => {
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Partner Organization:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadPartnerOrganization}
-                value={selectedPartnerOrganization}
-                onChange={onChangeSelected('partner_organization')}
-                placeholder='Select Partner Organization'
+              <FilterDropdownPartnerOrganization
+                currentValue={selectedPartnerOrganization || null}
+                onValueChange={(newValue) => {
+                  setSelectedPartnerOrganization(newValue)
+                }}
               />
             </div>
             <div className='mb-10'>
