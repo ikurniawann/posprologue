@@ -1,7 +1,12 @@
 import {WithChildren} from '@/_metronic/helpers'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {createContext, FC, useContext, useState} from 'react'
-import {FilterAttendanceReport, initialFilterAttendanceReportDaily, initialFilterAttendanceReportMonthly, initialValueBrand, ValueBrand} from './_models'
+import {
+  FilterAttendanceReport,
+  initialFilterAttendanceReportDaily,
+  initialFilterAttendanceReportMonthly,
+} from './_models'
+import {initialValueBrand, ValueBrand} from '@/app/core/master-data/_models'
 
 type MonthlyQueryRequestContextProps = {
   state: BaseRequest<FilterAttendanceReport>
@@ -46,9 +51,8 @@ const MonthlyQueryRequestProvider: FC<WithChildren> = ({children}) => {
 
     setState(updatedState)
   }
-  const [stateBrand, setStateBrand] = useState<ValueBrand>(
-    initialMonthlyQueryRequest.stateBrand
-  )
+  
+  const [stateBrand, setStateBrand] = useState<ValueBrand>(initialMonthlyQueryRequest.stateBrand)
 
   const updateStateBrand = (updates: Partial<ValueBrand>) => {
     const updatedStateBrand = {...stateBrand, ...updates} as ValueBrand
@@ -73,9 +77,7 @@ const DailyQueryRequestProvider: FC<WithChildren> = ({children}) => {
 
     setState(updatedState)
   }
-  const [stateBrand, setStateBrand] = useState<ValueBrand>(
-    initialMonthlyQueryRequest.stateBrand
-  )
+  const [stateBrand, setStateBrand] = useState<ValueBrand>(initialMonthlyQueryRequest.stateBrand)
 
   const updateStateBrand = (updates: Partial<ValueBrand>) => {
     const updatedStateBrand = {...stateBrand, ...updates} as ValueBrand

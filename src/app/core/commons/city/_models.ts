@@ -19,7 +19,7 @@ export const initialFilterCity: BaseRequest<FilterCity> = {
     set_name: false,
     name: '',
   },
-  limit: 1000,
+  limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'ASC',

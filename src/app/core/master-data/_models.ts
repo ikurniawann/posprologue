@@ -1,6 +1,14 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
+export type ValueBrand = {
+  value?: string
+}
+
+export const initialValueBrand: ValueBrand = {
+  value: '',
+}
+
 export type FilterMasterData = {
   set_parent_id?: boolean;
   parent_id?: string;
