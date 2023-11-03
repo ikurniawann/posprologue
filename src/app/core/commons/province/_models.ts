@@ -1,6 +1,14 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
+export type ValueProvince = {
+  value?: string
+}
+
+export const initialValueProvince: ValueProvince = {
+  value: '',
+}
+
 export type FilterProvince = {
   set_provinsi_id?: boolean
   provinsi_id?: string
@@ -15,7 +23,7 @@ export const initialFilterProvince: BaseRequest<FilterProvince> = {
     set_name: false,
     name: '',
   },
-  limit: 1000,
+  limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'ASC',

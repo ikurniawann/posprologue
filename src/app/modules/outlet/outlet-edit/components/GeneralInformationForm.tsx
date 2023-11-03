@@ -1,19 +1,13 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
 import { useFormik } from 'formik'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { KTCard, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
 import {
   CreateConfigurationRequest,
   UpdateConfigurationRequest,
@@ -30,6 +24,10 @@ import {
   updateOutletOrganization,
 } from '../../core/_requests'
 import { useOutletForm } from '../core/OutletFormProvider'
+import { DropdownBrand } from './DropdownBrand'
+import { DropdownCity } from './DropdownCity'
+import { DropdownProvince } from './DropdownProvince'
+import { DropdownSubBrand } from './DropdownSubBrand'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
@@ -124,6 +122,7 @@ const GeneralInformationFormPage = () => {
   const navigate = useNavigate()
   const {id} = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
+  const {updateStateBrand, updateStateProvince} = useQueryRequest()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [cityRequest, setCityRequest] = useState({
@@ -143,91 +142,6 @@ const GeneralInformationFormPage = () => {
     configurationFormValid,
   } = useOutletForm()
   const {data, refetch} = useDetailResponse()
-
-  const loadProvince = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterProvince
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      const data = await getProvince(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.provinsi_id,
-        label: item.name,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadCity = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterCity
-      requestBody!.filter! = cityRequest
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      const data = await getCity(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.city_id,
-        label: item.name,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadBrand = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterMasterData
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
-      const data = await getMasterDataDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadSubBrand = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterMasterData
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Sub Brand'
-      const data = await getMasterDataDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
 
   const {
     handleChange,
@@ -576,10 +490,15 @@ const GeneralInformationFormPage = () => {
     if (id && data) {
       if (generalInformationFormValue && !generalInformationFormValue.isUpdated) {
         if (data?.region?.region_id) {
-          setCityRequest({
-            ...cityRequest,
-            set_provinsi_id: Boolean(data?.region?.region_id),
-            provinsi_id: data?.region?.region_id,
+          updateStateProvince({
+            value: data?.region?.region_id,
+            ...updateStateProvince,
+          })
+        }
+        if (data.brand_id) {
+          updateStateBrand({
+            value: data?.brand_id,
+            ...updateStateBrand,
           })
         }
         setValues({
@@ -601,10 +520,15 @@ const GeneralInformationFormPage = () => {
         })
       } else {
         if (generalInformationFormValue.region.value) {
-          setCityRequest({
-            ...cityRequest,
-            set_provinsi_id: Boolean(generalInformationFormValue.region.value),
-            provinsi_id: generalInformationFormValue.region.value,
+          updateStateProvince({
+            value: data?.region?.region_id,
+            ...updateStateProvince,
+          })
+        }
+        if (generalInformationFormValue.brand.value) {
+          updateStateBrand({
+            value: generalInformationFormValue.brand.value,
+            ...updateStateBrand,
           })
         }
         setValues({
@@ -755,14 +679,27 @@ const GeneralInformationFormPage = () => {
               <div className='row mb-10'>
                 <div className='col-6'>
                   <label className='required form-label'>Brand</label>
-                  <DropdownAsyncSelect
-                    loadOptions={loadBrand}
-                    value={values.brand}
-                    onChange={onChangeSelected('brand')}
-                    placeholder='Select Brand'
+                  <DropdownBrand
+                    currentValue={values.brand || null}
                     onBlur={handleBlur('brand')}
-                    isValid={Boolean(values.brand)}
                     isDisabled={isReadOnly}
+                    onValueChange={(newValue) => {
+                      if (newValue) {
+                        setFieldValue('brand', newValue)
+                        setFieldValue('sub_brand', null)
+                        updateStateBrand({
+                          value: newValue.value,
+                          ...updateStateBrand,
+                        })
+                      } else {
+                        setFieldValue('brand', null)
+                        setFieldValue('sub_brand', null)
+                        updateStateBrand({
+                          value: '',
+                          ...updateStateBrand,
+                        })
+                      }
+                    }}
                   />
                   {!Boolean(values.brand) && touched?.brand && (
                     <span className='text-danger mt-2'>{errors?.brand?.toString()}</span>
@@ -770,14 +707,18 @@ const GeneralInformationFormPage = () => {
                 </div>
                 <div className='col-6'>
                   <label className='required form-label'>Sub Brand</label>
-                  <DropdownAsyncSelect
-                    loadOptions={loadSubBrand}
-                    value={values.sub_brand}
-                    onChange={onChangeSelected('sub_brand')}
-                    placeholder='Select Sub Brand'
+                  <DropdownSubBrand
+                    key={JSON.stringify(values.brand)}
+                    currentValue={values.sub_brand || null}
                     onBlur={handleBlur('sub_brand')}
-                    isValid={Boolean(values.sub_brand)}
                     isDisabled={isReadOnly}
+                    onValueChange={(newValue) => {
+                      if (newValue) {
+                        setFieldValue('sub_brand', newValue)
+                      } else {
+                        setFieldValue('sub_brand', null)
+                      }
+                    }}
                   />
                   {!Boolean(values.sub_brand) && touched?.sub_brand && (
                     <span className='text-danger mt-2'>{errors?.sub_brand?.toString()}</span>
@@ -802,14 +743,27 @@ const GeneralInformationFormPage = () => {
                 </div>
                 <div className='col-4'>
                   <label className='required form-label'>Region</label>
-                  <DropdownAsyncSelect
-                    loadOptions={loadProvince}
-                    value={values.region}
-                    onChange={onChangeSelected('region')}
-                    placeholder='Select Region'
+                  <DropdownProvince
+                    currentValue={values.region || null}
                     onBlur={handleBlur('region')}
-                    isValid={Boolean(values.region)}
                     isDisabled={isReadOnly}
+                    onValueChange={(newValue) => {
+                      if (newValue) {
+                        setFieldValue('region', newValue)
+                        setFieldValue('city', null)
+                        updateStateProvince({
+                          value: newValue.value,
+                          ...updateStateProvince,
+                        })
+                      } else {
+                        setFieldValue('region', null)
+                        setFieldValue('city', null)
+                        updateStateProvince({
+                          value: '',
+                          ...updateStateProvince,
+                        })
+                      }
+                    }}
                   />
                   {!Boolean(values.region) && touched?.region && (
                     <span className='text-danger mt-2'>{errors?.region?.toString()}</span>
@@ -817,15 +771,18 @@ const GeneralInformationFormPage = () => {
                 </div>
                 <div className='col-4'>
                   <label className='required form-label'>City</label>
-                  <DropdownAsyncSelect
+                  <DropdownCity
                     key={JSON.stringify(values.region)}
-                    loadOptions={loadCity}
-                    value={values.city}
-                    onChange={onChangeSelected('city')}
-                    placeholder='Select City'
+                    currentValue={values.city || null}
                     onBlur={handleBlur('city')}
-                    isValid={Boolean(values.city)}
                     isDisabled={isReadOnly}
+                    onValueChange={(newValue) => {
+                      if (newValue) {
+                        setFieldValue('city', newValue)
+                      } else {
+                        setFieldValue('city', null)
+                      }
+                    }}
                   />
                   {!Boolean(values.city) && touched?.city && (
                     <span className='text-danger mt-2'>{errors?.city?.toString()}</span>

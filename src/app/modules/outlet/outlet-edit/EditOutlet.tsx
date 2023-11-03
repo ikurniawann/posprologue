@@ -4,6 +4,7 @@ import {OutletHeader} from './components/OutletHeader'
 import {OutletFormProvider} from './core/OutletFormProvider'
 import {TabProvider} from './core/TabProvider'
 import {DetailResponseProvider} from '../core/DetailResponseProvider'
+import {QueryRequestProvider} from '../core/QueryRequestProvider'
 
 const EditOutletPage: FC = () => {
   return (
@@ -16,13 +17,15 @@ const EditOutletPage: FC = () => {
 
 const EditOutletWrapper: FC = () => {
   return (
-    <DetailResponseProvider>
-      <TabProvider>
-        <OutletFormProvider>
-          <EditOutletPage />
-        </OutletFormProvider>
-      </TabProvider>
-    </DetailResponseProvider>
+    <QueryRequestProvider>
+      <DetailResponseProvider>
+        <TabProvider>
+          <OutletFormProvider>
+            <EditOutletPage />
+          </OutletFormProvider>
+        </TabProvider>
+      </DetailResponseProvider>
+    </QueryRequestProvider>
   )
 }
 

@@ -91,7 +91,6 @@ const FilterDaily = () => {
                   setSelectedBrand(newValue)
                   setSelectedSubBrand(null)
                   updateStateBrand({
-                    type: 'daily',
                     value: newValue.value,
                     ...updateState,
                   })
@@ -99,7 +98,6 @@ const FilterDaily = () => {
                   setSelectedBrand(null)
                   setSelectedSubBrand(null)
                   updateStateBrand({
-                    type: '',
                     value: '',
                     ...updateState,
                   })

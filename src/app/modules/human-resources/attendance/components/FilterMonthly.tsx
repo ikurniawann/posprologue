@@ -91,17 +91,15 @@ const FilterMonthly = () => {
                   setSelectedBrand(newValue)
                   setSelectedSubBrand(null)
                   updateStateBrand({
-                    type: 'monthly',
                     value: newValue.value,
-                    ...updateState,
+                    ...updateStateBrand,
                   })
                 } else {
                   setSelectedBrand(null)
                   setSelectedSubBrand(null)
                   updateStateBrand({
-                    type: '',
                     value: '',
-                    ...updateState,
+                    ...updateStateBrand,
                   })
                 }
               }}

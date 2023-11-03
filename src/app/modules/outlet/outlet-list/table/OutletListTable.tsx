@@ -60,7 +60,7 @@ const OutletTable = () => {
         </table>
       </div>
       <OutletListPagination />
-      {isLoading && <TableLoading />}
+      {/* {isLoading && <TableLoading />} */}
     </KTCardBody>
   )
 }
