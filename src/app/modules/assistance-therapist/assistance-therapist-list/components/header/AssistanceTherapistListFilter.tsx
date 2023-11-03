@@ -1,108 +1,61 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
-import { getPartnerOrganizations } from '@/app/modules/partner-organization/core/_requests'
-import { useEffect, useState } from 'react'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { initialFilterOutletContract } from '@/app/modules/partnership-contract/core/_models'
 import { KTIcon } from '@/_metronic/helpers'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { useEffect, useState } from 'react'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 
 const optionsStatus = [
-  {value: 'active', label: 'Active'},
-  {value: 'expired', label: 'Expired'},
+  {value: 'perbantuan', label: 'Perbantuan'},
+  {value: 'kembali', label: 'Kembali'},
 ]
 
 const AssistanceTherapistListFilter = () => {
-  const {updateState} = useQueryRequest()
+  const {updateState, state} = useQueryRequest()
   const {isLoading} = useQueryResponse()
 
   const [therapistName, setTherapistName] = useState<string>('')
-  const [partnerOrganizationList, setPartnerOrganizationList] = useState<any>([])
   const [selectedStatus, setSelectedStatus] = useState<any>([])
-  const [selectedPartnerOrganization, setSelectedPartnerOrganization] = useState<any>([])
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
-  const loadPartnerOrganization = async () => {
-    try {
-      const requestBody = initialFilterPartnerOrganization
-      const data = await getPartnerOrganizations(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
   const resetData = () => {
     setTherapistName('')
     setSelectedStatus([])
-    setSelectedPartnerOrganization([])
-    // updateState({
-    //   filter: {
-    //     ...initialFilterOutletContract.filter,
-    //     set_outlet_guid: false,
-    //     outlet_guid: '',
-    //     set_partner_organization_guid: false,
-    //     partner_organization_guid: '',
-    //     set_status: false,
-    //     status: [],
-    //     set_date: false,
-    //     start_date: '',
-    //     end_date: '',
-    //     set_expiring_in_month: false,
-    //     expiring_in_month: 2,
-    //   },
-    //   ...updateState,
-    // })
+    updateState({
+      filter: {
+        ...state.filter,
+        set_status_perbantuan: false,
+        status_perbantuan_value: [],
+      },
+      ...updateState,
+    })
   }
 
   const filterData = () => {
-    console.log(selectedStatus)
     let statusList: string[] = []
     if (selectedStatus) {
       selectedStatus.forEach((element) => {
         statusList.push(element.value)
       })
     }
-    // updateState({
-    //   filter: {
-    //     ...initialFilterOutletContract.filter,
-    //     set_outlet_guid: Boolean(therapistName),
-    //     outlet_guid: therapistName,
-    //     set_partner_organization_guid: Boolean(selectedPartnerOrganization),
-    //     partner_organization_guid: selectedPartnerOrganization.value,
-    //     set_status: Boolean(statusList.length > 0),
-    //     status: statusList,
-    //     set_date: false,
-    //     start_date: '',
-    //     end_date: '',
-    //     set_expiring_in_month: false,
-    //     expiring_in_month: 2,
-    //   },
-    //   ...updateState,
-    // })
+    updateState({
+      filter: {
+        ...state.filter,
+        set_status_perbantuan: Boolean(statusList.length > 0),
+        status_perbantuan_value: statusList,
+      },
+      ...updateState,
+    })
   }
 
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'status') {
       setSelectedStatus(value)
-    } else if (name === 'partner_organization') {
-      setSelectedPartnerOrganization(value)
     }
   }
 
@@ -137,15 +90,6 @@ const AssistanceTherapistListFilter = () => {
                 onChange={(e) => setTherapistName(e.target.value)}
               />
             </div>
-            {/* <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Partner Organization:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadPartnerOrganization}
-                value={selectedPartnerOrganization}
-                onChange={onChangeSelected('partner_organization')}
-                placeholder='Select Partner Organization'
-              />
-            </div> */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Status:</label>
               <DropdownSelect
