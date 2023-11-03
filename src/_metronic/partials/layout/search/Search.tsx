@@ -16,60 +16,60 @@ const Search: FC = () => {
       const number = Math.floor(Math.random() * 6) + 1
 
       // Hide recently viewed
-      suggestionsElement.current!.classList.add('d-none')
+      // suggestionsElement.current!.classList.add('d-none')
 
-      if (number === 3) {
-        // Hide results
-        resultsElement.current!.classList.add('d-none')
-        // Show empty message
-        emptyElement.current!.classList.remove('d-none')
-      } else {
-        // Show results
-        resultsElement.current!.classList.remove('d-none')
-        // Hide empty message
-        emptyElement.current!.classList.add('d-none')
-      }
+      // if (number === 3) {
+      //   // Hide results
+      //   resultsElement.current!.classList.add('d-none')
+      //   // Show empty message
+      //   emptyElement.current!.classList.remove('d-none')
+      // } else {
+      //   // Show results
+      //   resultsElement.current!.classList.remove('d-none')
+      //   // Hide empty message
+      //   emptyElement.current!.classList.add('d-none')
+      // }
 
       // Complete search
-      search.complete()
+      // search.complete()
     }, 1500)
   }
 
   const clear = (search: SearchComponent) => {
     // Show recently viewed
-    suggestionsElement.current!.classList.remove('d-none')
-    // Hide results
-    resultsElement.current!.classList.add('d-none')
-    // Hide empty message
-    emptyElement.current!.classList.add('d-none')
+    // suggestionsElement.current!.classList.remove('d-none')
+    // // Hide results
+    // resultsElement.current!.classList.add('d-none')
+    // // Hide empty message
+    // emptyElement.current!.classList.add('d-none')
   }
 
   useEffect(() => {
-    // Initialize search handler
-    const searchObject = SearchComponent.createInsance('#kt_header_search')
+    // // Initialize search handler
+    // const searchObject = SearchComponent.createInsance('#kt_header_search')
 
-    // Search handler
-    searchObject!.on('kt.search.process', processs)
+    // // Search handler
+    // searchObject!.on('kt.search.process', processs)
 
-    // Clear handler
-    searchObject!.on('kt.search.clear', clear)
+    // // Clear handler
+    // searchObject!.on('kt.search.clear', clear)
   }, [])
 
   return (
     <>
       <div
-        id='kt_header_search'
+        // id='kt_header_search'
         className='header-search d-flex align-items-center w-100'
-        data-kt-search-keypress='true'
-        data-kt-search-min-length='2'
-        data-kt-search-enter='enter'
-        data-kt-search-layout='menu'
-        data-kt-search-responsive='false'
-        data-kt-menu-trigger='auto'
-        data-kt-menu-permanent='true'
-        data-kt-menu-placement='bottom-start'
-        data-kt-search='true'
-        ref={element}
+        // data-kt-search-keypress='true'
+        // data-kt-search-min-length='2'
+        // data-kt-search-enter='enter'
+        // data-kt-search-layout='menu'
+        // data-kt-search-responsive='false'
+        // data-kt-menu-trigger='auto'
+        // data-kt-menu-permanent='true'
+        // data-kt-menu-placement='bottom-start'
+        // data-kt-search='true'
+        // ref={element}
       >
         <form data-kt-search-element='form' className='w-100 position-relative' autoComplete='off'>
           <KTIcon
@@ -83,7 +83,7 @@ const Search: FC = () => {
             value={searchVal}
             onChange={(e) => setSearchVal(e.target.value)}
             placeholder='Quick Search'
-            data-kt-search-element='input'
+            // data-kt-search-element='input'
           />
         </form>
 
