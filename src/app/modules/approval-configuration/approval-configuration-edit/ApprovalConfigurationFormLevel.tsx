@@ -51,7 +51,7 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
                     {formData.items.map((item, index) => (
                         <div key={index} className='row'>
                             <div className={`col-10`}>
-                                    <div className='col-12 mb-10'>
+                                    <div className='col-12 mb-4'>
                                         <label className='form-label'>{`Approval Level ${index + 1}`}</label>
                                         <DropdownSelect
                                             options={optionsLevel}
@@ -71,13 +71,18 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
                             </div>}
                         </div>
                     ))}
-                    {!readOnly && <button type='button' className='btn btn-primary' onClick={() => {
-                        setFormData({
-                            ...formData,
-                            items: [...formData.items, initialForm],
-                        });
-                    }}>
-                        Add Approver
+                    {!readOnly && 
+                        <button 
+                            type='button'
+                            data-repeater-create=''
+                            className='btn btn-sm btn-light-primary' 
+                            onClick={() => {
+                                setFormData({
+                                    ...formData,
+                                    items: [...formData.items, initialForm],
+                            });
+                        }}>
+                        <i className='ki-duotone ki-plus fs-2'></i>Add More
                     </button>}
                 </div>
         </>
