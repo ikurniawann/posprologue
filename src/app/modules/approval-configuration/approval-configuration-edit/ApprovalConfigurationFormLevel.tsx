@@ -47,17 +47,10 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
 
     return (
         <>
-            <div className='card card-flush py-4'>
-                <div className='card-header'>
-                    <div className='card-title'>
-                        <h2>Approval Level</h2>
-                    </div>
-                </div>
-                <div className='card-body pt-0 mt-7'>
-                <div className='col-12 mb-10'>
+            <div className='col-12'>
                     {formData.items.map((item, index) => (
                         <div key={index} className='row'>
-                            <div className={`col-4`}>
+                            <div className={`col-10`}>
                                     <div className='col-12 mb-10'>
                                         <label className='form-label'>{`Approval Level ${index + 1}`}</label>
                                         <DropdownSelect
@@ -67,7 +60,7 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
                                         />
                                     </div>
                             </div>
-                            {!readOnly && <div className='col-1 d-flex justify-content-center align-items-center'>
+                            {!readOnly && index > 0 && <div className='col-1 d-flex justify-content-center align-items-center'>
                                 <button
                                     className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
                                     type='button'
@@ -78,7 +71,7 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
                             </div>}
                         </div>
                     ))}
-                    {!readOnly && <button type='submit' className='btn btn-primary' onClick={() => {
+                    {!readOnly && <button type='button' className='btn btn-primary' onClick={() => {
                         setFormData({
                             ...formData,
                             items: [...formData.items, initialForm],
@@ -87,8 +80,6 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
                         Add Approver
                     </button>}
                 </div>
-                </div>
-            </div>
         </>
     )
 }

@@ -18,7 +18,7 @@ const PaymentForm: FC = () => {
             />
           </div>
           <div className='col-12 mb-5'>
-            <button className='btn btn-primary w-100'>CASH</button>
+            <button className='btn btn-primary w-100'>Cash</button>
           </div>
         </div>
         <div className='col-6'>
@@ -26,20 +26,23 @@ const PaymentForm: FC = () => {
             <label htmlFor='name' className='form-label fs-3'>
               Other Payment
             </label>
+            {/* <div className='col-12 mb-5'>
+              <button className='btn btn-primary w-100'>Cash</button>
+            </div> */}
             <div className='col-12 mb-5'>
-              <button className='btn btn-success w-100'>Split Payment</button>
+              <button className='btn btn-primary w-100'>QRIS / Transfer Bank</button>
             </div>
             <div className='col-12 mb-5'>
-              <button className='btn btn-primary w-100'>GOPAY</button>
+              <button className='btn btn-primary w-100'>Charge in Room</button>
             </div>
             <div className='col-12 mb-5'>
-              <button className='btn btn-primary w-100'>OVO</button>
+              <button className='btn btn-primary w-100'>Debit / Credit (EDC)</button>
             </div>
             <div className='col-12 mb-5'>
-              <button className='btn btn-primary w-100'>VOUCHER</button>
+              <button className='btn btn-primary w-100'>Redeem Voucher</button>
             </div>
             <div className='col-12 mb-5'>
-              <button className='btn btn-primary w-100'>SHOPEEPAY</button>
+              <button className='btn btn-primary w-100'>Complimentary Voucher</button>
             </div>
           </div>
         </div>
