@@ -72,10 +72,7 @@ const PurchaseOrderApprovalPage = () => {
           }
         />
       </Route>
-      <Route
-        index
-        element={<Navigate to='/master-data/raw-material/purchase-order/approval/list' />}
-      />
+      <Route index element={<Navigate to='/raw-material/purchase-order/approval/list' />} />
     </Routes>
   )
 }

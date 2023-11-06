@@ -179,6 +179,11 @@ export function AsideMenuMain() {
           icon='category'
           title='Approval Purchase Order'
         />
+        <AsideMenuItem
+          to='/raw-material/purchase-order/receive/list'
+          icon='category'
+          title='Receive Purchase Order'
+        />
       </AsideMenuItemWithSub>
 
       <div className='menu-item'>
