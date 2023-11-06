@@ -1,4 +1,5 @@
 import {useListView} from '../../core/ListViewProvider'
+import FilterUserManagement from './FilterUserManagement'
 import {UsersListToolbar} from './UserListToolbar'
 import {UsersListGrouping} from './UsersListGrouping'
 import {UsersListSearchComponent} from './UsersListSearchComponent'
@@ -7,7 +8,7 @@ const UsersListHeader = () => {
   const {selected} = useListView()
   return (
     <div className='card-header border-0 pt-6'>
-      <UsersListSearchComponent />
+      <FilterUserManagement />
       {/* begin::Card toolbar */}
       <div className='card-toolbar'>
         {/* begin::Group actions */}
