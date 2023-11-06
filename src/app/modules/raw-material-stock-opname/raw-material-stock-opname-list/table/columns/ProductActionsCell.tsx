@@ -40,16 +40,56 @@ const ProductActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
+        <Link to={`/master-data/product/detail/${id}`} className='link-primary'>
+          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+            <KTIcon iconName='eye' className='fs-3 text-info' />
+          </a>
+        </Link>
+        <Link to={`/master-data/product/edit/${id}`} className='link-primary'>
+          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+            <KTIcon iconName='pencil' className='fs-3 text-primary' />
+          </a>
+        </Link>
         <button
-          className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
+          className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
+          type='button'
           onClick={() => {
-            const product = data?.response?.data?.find((product) => product.id === id)
-            if (product) {
-              selectProduct(product)
-            }
+            swal
+              ?.fire({
+                html: 'Apakah anda yakin ingin menghapus data ini?',
+                icon: 'warning',
+                buttonsStyling: false,
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Tidak, batal',
+                showCancelButton: true,
+                customClass: {
+                  confirmButton: 'btn fw-bold btn-danger',
+                  cancelButton: 'btn fw-bold btn-active-light-primary',
+                },
+              })
+              .then(async (value) => {
+                if (value.isConfirmed) {
+                  await deleteItem.mutateAsync()
+                  swal.fire({
+                    title: 'Data berhasil dihapus',
+                    icon: 'success',
+                    buttonsStyling: false,
+                    confirmButtonText: 'Ok, mengerti!',
+                    customClass: {
+                      confirmButton: 'btn fw-bold btn-primary',
+                    },
+                  })
+                }
+              })
           }}
         >
-          <KTIcon iconName='eye' className='fs-3' />
+          <KTIcon iconName='trash' className='fs-3 text-danger' />
+        </button>
+        <button
+          className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
+          type='button'
+        >
+          <KTIcon iconName='arrows-loop' className='fs-3 text-success' />
         </button>
       </div>
       {/* end::Menu */}

@@ -11,6 +11,8 @@ import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWr
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { initialFilterEmployee } from '@/app/core/employee/_model'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -54,17 +56,17 @@ const RawMaterialStockOpnameFilter = () => {
     })
   }
 
-  const loadJobTitle = async (inputValue: any) => {
+  const loadEmployee = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterJob
-      requestBody!.filter!.set_job_title = inputValue !== ''
-      requestBody!.filter!.job_title = inputValue
-      const data = await getJobDropdown(requestBody)
+      const requestBody = initialFilterEmployee
+      requestBody!.filter!.set_fullname = inputValue !== ''
+      requestBody!.filter!.fullname = inputValue
+      const data = await getEmployeeDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
-        label: item.job_title,
+        label: item.fullname,
       }))
 
       return options
@@ -107,7 +109,7 @@ const RawMaterialStockOpnameFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
             {/* begin::Input group */}
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>SKU/Barcode:</label>
               <input
                 type='text'
@@ -117,10 +119,10 @@ const RawMaterialStockOpnameFilter = () => {
                 // value={filterValue?.fullname}
                 // onChange={(e: any) => setFilterValue({ ...filterValue, fullname: e.target.value, set_fullname: e.target.value !== null })}
               />
-            </div>
+            </div> */}
             {/* end::Input group */}
             {/* begin::Input group */}
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Raw Material Name:</label>
               <input
                 type='text'
@@ -130,16 +132,16 @@ const RawMaterialStockOpnameFilter = () => {
                 // value={filterValue?.nickname}
                 // onChange={(e: any) => setFilterValue({ ...filterValue, nickname: e.target.value, set_nickname: e.target.value !== null })}
               />
-            </div>
+            </div> */}
             {/* end::Input group */}
             {/* begin::Input group */}
             <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Category:</label>
+              <label className='form-label fs-6 fw-bold'>Employee:</label>
               <DropdownAsyncSelect
-                loadOptions={loadJobTitle}
+                loadOptions={loadEmployee}
                 // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
                 // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Job Title'
+                placeholder='Select Employee'
               />
             </div>
             {/* end::Input group */}
