@@ -275,7 +275,7 @@ const ProductGeneral = () => {
       <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
         {!id && (
           <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
-            <div className='card card-flush pb-4 pt-0'>
+            <div className='card card-flush shadow-wit-2 pb-4 pt-0'>
               <div className='card-header'>
                 <div className='card-title'>
                   <h2>Thumbnail</h2>
@@ -358,7 +358,7 @@ const ProductGeneral = () => {
           </div>
         )}
         <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-          <div className='card card-flush'>
+          <div className='card shadow-wit-2 card-flush'>
             <div className='card-header'>
               <div className='card-title'>
                 <h2>General</h2>
@@ -442,7 +442,7 @@ const ProductGeneral = () => {
               </div>
             </div>
           </div>
-          <div className='card card-flush py-4 mt-5'>
+          <div className='card card-flush shadow-wit-2 py-4 mt-5'>
             <div className='card-header'>
               <div className='card-title'>
                 <h2>Media</h2>

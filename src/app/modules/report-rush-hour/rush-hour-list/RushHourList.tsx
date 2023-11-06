@@ -3,14 +3,14 @@ import {QueryRequestProvider} from './core/QueryRequestProvider'
 import {QueryResponseProvider} from './core/QueryResponseProvider'
 import {UsersTable} from './table/UsersTable'
 import {KTCard} from '../../../../_metronic/helpers'
-import { UsersListHeader } from './components/header/UsersListHeader'
+import {UsersListHeader} from './components/header/UsersListHeader'
 
 const RushHourList = () => {
   const {itemIdForUpdate} = useListView()
 
   return (
     <>
-      <KTCard>
+      <KTCard className='shadow-wit-2'>
         <UsersTable />
       </KTCard>
       {/* {itemIdForUpdate !== undefined && <UserEditModal />} */}

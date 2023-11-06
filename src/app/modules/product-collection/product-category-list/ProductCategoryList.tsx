@@ -8,7 +8,7 @@ import {ProductCollectionListHeader} from './components/header/ProductCollection
 const ProductCollectionList = () => {
   return (
     <>
-      <KTCard>
+      <KTCard className='shadow-wit-2'>
         <ProductCollectionListHeader />
         <ProductCollectionTable />
       </KTCard>

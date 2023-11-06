@@ -1,9 +1,9 @@
-import { InventoryAsset } from '../apps/dashboard/components/InventoryAsset'
-import { RevenueSharingHistory } from './components/ReveueSharingHistroy'
-import { ServiceSharingHistory } from './components/ServiceSharingHistory'
+import {InventoryAsset} from '../apps/dashboard/components/InventoryAsset'
+import {RevenueSharingHistory} from './components/ReveueSharingHistroy'
+import {ServiceSharingHistory} from './components/ServiceSharingHistory'
 import TopOutlets from './components/TopOutlets'
 import TopCities from './components/TopCities'
-import { RevenueSharingChart } from './components/RevenueSharingChart'
+import {RevenueSharingChart} from './components/RevenueSharingChart'
 
 const Overview = () => {
   return (
@@ -66,24 +66,24 @@ const Overview = () => {
 
       <div className='row g-5 g-xl-8 pt-10'>
         <div className='col-xl-6'>
-          <RevenueSharingHistory className='card-flush' />
-          <ServiceSharingHistory className='card-flush mt-5' />
+          <RevenueSharingHistory className='card-flush shadow-wit' />
+          <ServiceSharingHistory className='card-flush mt-10 shadow-wit' />
         </div>
         <div className='col-xl-6'>
           <RevenueSharingChart
-            className='area-wib'
+            className='area-wib shadow-wit'
             color='info'
             title='Revenue & Service Sharing'
             subtitle='Area WIB'
           />
           <RevenueSharingChart
-            className='area-wib mt-5'
+            className='area-wib mt-10 shadow-wit'
             color='warning'
             title='Revenue & Service Sharing'
             subtitle='Area WITA'
           />
           <RevenueSharingChart
-            className='area-wib mt-5'
+            className='area-wib mt-10 shadow-wit'
             color='primary'
             title='Revenue & Service Sharing'
             subtitle='Area WIT'

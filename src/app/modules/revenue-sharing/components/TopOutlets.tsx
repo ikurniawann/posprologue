@@ -1,6 +1,6 @@
 const TopOutlets = () => {
   return (
-    <div className='card card-flush h-xl-100'>
+    <div className='card card-flush shadow-wit-2 h-xl-100'>
       <div className='card-header pt-7'>
         <h3 className='card-title align-items-start flex-column'>
           <span className='card-label fw-bold text-gray-800'>Top Outlets</span>
@@ -37,7 +37,7 @@ const TopOutlets = () => {
 
             <tbody>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -51,14 +51,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Aston Mojokerto
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WIB - Jawa Timur</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WIB - Jawa Timur
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -82,7 +86,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -96,14 +100,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Aryaduta Bandung
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WIB - Jawa Barat</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WIB - Jawa Barat
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -127,7 +135,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -141,14 +149,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Grand Hyatt Jakarta
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WIB - DKI Jakarta</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WIB - DKI Jakarta
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -172,7 +184,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -186,14 +198,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Padma Surabaya
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WIB - Jawa Timur</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WIB - Jawa Timur
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -217,7 +233,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -231,14 +247,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Fontaine Semarang
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WIB - Jawa Tengah</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WIB - Jawa Tengah
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -262,7 +282,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -276,14 +296,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Grand Wahid Salatiga
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WIB - Jawa Tengah</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WIB - Jawa Tengah
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -307,7 +331,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -321,14 +345,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Grand Luxury Medan
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WIB - Sumatera Utara</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WIB - Sumatera Utara
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -352,7 +380,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -366,14 +394,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Vio Banjarmasin
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WITA - Kalimantan Selatan</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WITA - Kalimantan Selatan
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -397,7 +429,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -411,14 +443,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Novotel Pontianak
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WITA - Kalimantan Barat</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WITA - Kalimantan Barat
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -442,7 +478,7 @@ const TopOutlets = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -456,14 +492,18 @@ const TopOutlets = () => {
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
                         Mondstadt Salatiga
                       </a>
-                      <span className='text-gray-400 fw-semibold d-block fs-7'>Area WIB - Jawa Tengah</span>
+                      <span className='text-gray-400 fw-semibold d-block fs-7'>
+                        Area WIB - Jawa Tengah
+                      </span>
                     </div>
                   </div>
                 </td>
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 58.000.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>

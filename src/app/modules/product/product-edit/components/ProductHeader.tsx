@@ -21,7 +21,7 @@ const ProductHeader: React.FC = () => {
   }, [pathname])
 
   return (
-    <div className='card mb-5'>
+    <div className='card shadow-wit-2 mb-5'>
       <div
         className={clsx('card-body pb-0', {
           'pt-9': Boolean(id),

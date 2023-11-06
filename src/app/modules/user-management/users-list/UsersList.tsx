@@ -11,7 +11,7 @@ const UsersList = () => {
 
   return (
     <>
-      <KTCard>
+      <KTCard className='shadow-wit-2'>
         <UsersListHeader />
         <UsersTable />
       </KTCard>
