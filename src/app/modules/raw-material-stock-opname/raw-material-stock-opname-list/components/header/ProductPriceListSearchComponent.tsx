@@ -25,9 +25,9 @@ const ProductPriceListSearchComponent = () => {
   )
 
   return (
-    <div className='card-title'>
+    <div>
       {/* begin::Search */}
-      <div className='d-flex align-items-center position-relative my-1 me-5'>
+      <div className='d-flex align-items-center position-relative me-5'>
         <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
         <input
           type='text'
@@ -38,8 +38,6 @@ const ProductPriceListSearchComponent = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
-      {/* end::Search */}
-      <ProductPriceListToolbar />
     </div>
   )
 }

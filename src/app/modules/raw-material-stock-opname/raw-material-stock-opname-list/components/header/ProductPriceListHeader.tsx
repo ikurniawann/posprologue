@@ -1,18 +1,21 @@
+import { ProductPriceListToolbar } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-list/components/header/ProductPriceListToolbar'
 import {ProductPriceListSearchComponent} from './ProductPriceListSearchComponent'
 import { RawMaterialStockOpnameFilter } from './RawMaterialStockOpnameFilter'
+import { Link } from 'react-router-dom'
 
 const ProductPriceListHeader = () => {
   return (
     <div className='card-header border-0 pt-6'>
-      <ProductPriceListSearchComponent />
-      <div className='card-toolbar'>
-      <RawMaterialStockOpnameFilter />
-      <button className='btn btn-info btn-sm me-5 ms-5' type='button'>
-          Download
-        </button>
-      <button className='btn btn-primary btn-sm me-5' type='button'>
-          Submit
-        </button>
+      <div className='d-flex col-12 justify-content-between'>
+        <ProductPriceListToolbar />
+        <div className='card-toolbar'>
+          <RawMaterialStockOpnameFilter />
+          <Link to='/raw-material/stock-raw-material/stock-opname/add'>
+            <button className='btn btn-primary btn-sm ms-5' type='button'>
+              + Add Stock Opname
+            </button>
+          </Link>
+        </div>
       </div>
     </div>
   )

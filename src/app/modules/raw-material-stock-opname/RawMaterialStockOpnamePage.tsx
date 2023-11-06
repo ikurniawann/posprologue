@@ -1,6 +1,7 @@
 import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {RawMaterialStockOpnameListWrapper} from './raw-material-stock-opname-list/RawMaterialStockOpnameList'
+import RawMaterialStockOpnameDetailWrapper from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/RawMaterialStockOpnameDetail'
 
 const rawMaterialStockBreadcrumbs: Array<PageLink> = [
   {
@@ -28,6 +29,15 @@ const RawMaterialStockOpnameOpnamePage = () => {
             <>
               <PageTitle breadcrumbs={rawMaterialStockBreadcrumbs}>Stock Opname</PageTitle>
               <RawMaterialStockOpnameListWrapper />
+            </>
+          }
+        />
+        <Route
+          path='/stock-raw-material/stock-opname/add'
+          element={
+            <>
+              <PageTitle breadcrumbs={rawMaterialStockBreadcrumbs}>Add Stock Opname</PageTitle>
+              <RawMaterialStockOpnameDetailWrapper />
             </>
           }
         />
