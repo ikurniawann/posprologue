@@ -32,26 +32,24 @@ const PurchaseOrderAdd = () => {
     const tmpDetails = detailsRef.current.slice(0)
     tmpDetails.push({
       raw_material: null,
-      qty: '',
-      price: '',
-      tax: '',
-      subtotal: '',
+      qty: '0',
+      price: '0',
+      tax: '0',
+      subtotal: '0',
     })
     setDetails(tmpDetails)
   }
 
   const onDeleteDetail = (index: number) => {
     const tmpDetails = detailsRef.current.slice(0)
-    console.log({tmpDetails})
     const newDetails = tmpDetails.filter((_, i) => i !== index)
-    console.log({newDetails})
     if (newDetails.length === 0) {
       newDetails.push({
         raw_material: null,
-        qty: '',
-        price: '',
-        tax: '',
-        subtotal: '',
+        qty: '0',
+        price: '0',
+        tax: '0',
+        subtotal: '0',
       })
     }
     setDetails(newDetails)
@@ -125,14 +123,62 @@ const PurchaseOrderAdd = () => {
                     <td className='min-w-125px'>
                       {isReadOnly ? 'Oil Jasmine' : <DropdownSelect />}
                     </td>
-                    <td className='w-125px'>
-                      {isReadOnly ? '10 pcs' : <input className='form-control py-3 w-125px' />}
+                    <td className='w-125px min-w-125px'>
+                      {isReadOnly ? (
+                        '10 pcs'
+                      ) : (
+                        <div className='d-flex'>
+                          <div className='input-group'>
+                            <input
+                              type='text'
+                              className='form-control'
+                              aria-label='Quantity'
+                              aria-describedby='qty'
+                            />
+                            <span className='input-group-text' id='qty'>
+                              pcs
+                            </span>
+                          </div>
+                        </div>
+                      )}
                     </td>
                     <td className='w-125px'>
-                      {isReadOnly ? '5000/pcs' : <input className='form-control py-3 w-125px' />}
+                      {isReadOnly ? (
+                        '5000/pcs'
+                      ) : (
+                        <div className='d-flex'>
+                          <div className='input-group'>
+                            <input
+                              type='text'
+                              className='form-control'
+                              aria-label='Price'
+                              aria-describedby='price'
+                            />
+                            <span className='input-group-text' id='price'>
+                              /pcs
+                            </span>
+                          </div>
+                        </div>
+                      )}
                     </td>
                     <td className='w-125px'>
-                      {isReadOnly ? '550/pcs' : <input className='form-control py-3 w-125px' />}
+                      {isReadOnly ? (
+                        '550/pcs'
+                      ) : (
+                        <div className='d-flex'>
+                          <div className='input-group'>
+                            <input
+                              type='text'
+                              className='form-control'
+                              aria-label='Tax'
+                              aria-describedby='tax'
+                            />
+                            <span className='input-group-text' id='tax'>
+                              /pcs
+                            </span>
+                          </div>
+                        </div>
+                      )}
                     </td>
                     <td className='w-125px'>
                       {isReadOnly ? '5.550' : <input className='form-control py-3 w-125px' />}

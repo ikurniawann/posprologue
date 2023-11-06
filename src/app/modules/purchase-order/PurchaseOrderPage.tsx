@@ -79,7 +79,7 @@ const PurchaseOrderPage = () => {
           }
         />
       </Route>
-      <Route index element={<Navigate to='/master-data/raw-material/purchase-order/list' />} />
+      <Route index element={<Navigate to='/raw-material/purchase-order/list' />} />
     </Routes>
   )
 }
