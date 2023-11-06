@@ -164,6 +164,22 @@ export function AsideMenuMain() {
           title='Stock Opname'
         />
       </AsideMenuItemWithSub>
+      <AsideMenuItemWithSub
+        to='/raw-material/purchase-order/list'
+        icon='package'
+        title='Purchase Order'
+      >
+        <AsideMenuItem
+          to='/raw-material/purchase-order/list'
+          icon='category'
+          title='Purchase Order'
+        />
+        <AsideMenuItem
+          to='/raw-material/purchase-order/approval/list'
+          icon='category'
+          title='Approval Purchase Order'
+        />
+      </AsideMenuItemWithSub>
 
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
