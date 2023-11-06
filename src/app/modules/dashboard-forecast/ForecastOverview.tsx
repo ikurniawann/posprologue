@@ -1,6 +1,6 @@
-import { AchievementProgress } from './components/AchievementProgress'
-import { AverageCard } from './components/AverageCard'
-import { StatisticChart } from './components/StatisticChart'
+import {AchievementProgress} from './components/AchievementProgress'
+import {AverageCard} from './components/AverageCard'
+import {StatisticChart} from './components/StatisticChart'
 
 const ForecastOverview = () => {
   return (
@@ -10,7 +10,7 @@ const ForecastOverview = () => {
         <div className='d-flex flex-row gap-4 mt-8'>
           <div className='flex-fill'>
             <AverageCard
-              className='card-xl mb-xl-8'
+              className='card-xl mb-xl-8 shadow-wit'
               color='white'
               title='Average Sales'
               subtitle='Sales Reports'
@@ -20,7 +20,7 @@ const ForecastOverview = () => {
           </div>
           <div className='flex-fill'>
             <AverageCard
-              className='card-xl mb-xl-8'
+              className='card-xl mb-xl-8 shadow-wit'
               color='white'
               title='Average Treatments'
               subtitle='Sales Reports'
@@ -30,7 +30,7 @@ const ForecastOverview = () => {
           </div>
           <div className='flex-fill'>
             <AverageCard
-              className='card-xl mb-xl-8'
+              className='card-xl mb-xl-8 shadow-wit'
               color='white'
               title='Average Transactions'
               subtitle='Sales Reports'
@@ -41,10 +41,10 @@ const ForecastOverview = () => {
         </div>
       </div>
 
-      <div className='row g-5 g-xl-8'>
+      <div className='row g-5 g-xl-8 mt-1'>
         <div className='col-xl-6'>
           <AchievementProgress
-            className='primary'
+            className='primary shadow-wit'
             chartColor='primary'
             chartHeight='250'
             title='Sales Achievement'
@@ -57,7 +57,7 @@ const ForecastOverview = () => {
 
         <div className='col-xl-6'>
           <AchievementProgress
-            className='success'
+            className='success shadow-wit'
             chartColor='success'
             chartHeight='250'
             title='Treatments Achievement'
@@ -69,9 +69,9 @@ const ForecastOverview = () => {
         </div>
       </div>
 
-      <div className='col-xl-12 mt-8'>
+      <div className='col-xl-12 mt-15 mb-3'>
         <StatisticChart
-          className='area-wib'
+          className='area-wib shadow-wit'
           color='primary'
           title='Recent Statistics'
           subtitle=''

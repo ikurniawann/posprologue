@@ -1,5 +1,5 @@
-import { AverageCard } from './components/AverageCard'
-import { MonthlyTransaction } from './components/MonthlyTransaction'
+import {AverageCard} from './components/AverageCard'
+import {MonthlyTransaction} from './components/MonthlyTransaction'
 
 const RushHourOverview = () => {
   return (
@@ -9,7 +9,7 @@ const RushHourOverview = () => {
           <div className='flex-column gap-4 col-md-4'>
             <div className='flex-fill'>
               <AverageCard
-                className='card-xl mb-xl-5'
+                className='card-xl mb-xl-5 shadow-wit'
                 color='white'
                 title='Quantity'
                 description='100'
@@ -18,7 +18,7 @@ const RushHourOverview = () => {
             </div>
             <div className='flex-fill'>
               <AverageCard
-                className='card-xl mb-xl-5'
+                className='card-xl mb-xl-5 mt-10 shadow-wit'
                 color='white'
                 title='Transaction'
                 description='200'
@@ -27,7 +27,7 @@ const RushHourOverview = () => {
             </div>
             <div className='flex-fill'>
               <AverageCard
-                className='card-xl mb-xl-5'
+                className='card-xl mb-xl-5 mt-10 shadow-wit'
                 color='white'
                 title='Sales'
                 description='Rp. 1.526.050'
@@ -36,7 +36,7 @@ const RushHourOverview = () => {
             </div>
           </div>
           <div className='col-md-8'>
-            <MonthlyTransaction className=''/>
+            <MonthlyTransaction className='shadow-wit' />
           </div>
         </div>
       </div>

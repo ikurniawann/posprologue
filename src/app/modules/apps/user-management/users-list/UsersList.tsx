@@ -10,7 +10,7 @@ const UsersList = () => {
   const {itemIdForUpdate} = useListView()
   return (
     <>
-      <KTCard>
+      <KTCard className='shadow-wit-2'>
         <UsersListHeader />
         <UsersTable />
       </KTCard>

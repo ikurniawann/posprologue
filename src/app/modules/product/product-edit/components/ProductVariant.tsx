@@ -555,7 +555,7 @@ const ProductVariant = () => {
 
   return (
     <div className='d-flex flex-column gap-5'>
-      <div className='card card-flush'>
+      <div className='card card-flush shadow-wit-2'>
         <div className='card-header'>
           <div className='card-title'>
             <h2>Variant</h2>

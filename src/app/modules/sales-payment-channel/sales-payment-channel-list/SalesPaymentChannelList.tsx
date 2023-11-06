@@ -7,7 +7,7 @@ import {SalesPaymentChannelTable} from './table/SalesPaymentChannelTable'
 const SalesPaymentChannelList: FC = () => {
   return (
     <>
-      <KTCard>
+      <KTCard className='shadow-wit-2'>
         <SalesPaymentChannelListHeader />
         <SalesPaymentChannelTable />
       </KTCard>

@@ -120,7 +120,7 @@ const ProductCollectionForm = () => {
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
-        <div className='card card-flush py-4'>
+        <div className='card card-flush shadow-wit-2 py-4'>
           <div className='card-header'>
             <div className='card-title'>
               <h2>Thumbnail</h2>
@@ -202,7 +202,7 @@ const ProductCollectionForm = () => {
         </div>
       </div>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-        <div className='card card-flush py-4'>
+        <div className='card card-flush shadow-wit-2 py-4'>
           <div className='card-header'>
             <div className='card-title'>
               <h2>General</h2>
