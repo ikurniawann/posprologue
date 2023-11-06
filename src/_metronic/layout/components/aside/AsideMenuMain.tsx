@@ -73,7 +73,7 @@ export function AsideMenuMain() {
           <span className='menu-section text-muted text-uppercase fs-8 ls-1'>User Management</span>
         </div>
       </div>
-      <AsideMenuItem to='/apps/user-management/users' icon='setting' title='User management' />
+      <AsideMenuItem to='/user-management/user-management/list' icon='setting' title='User management' />
       <AsideMenuItem
         to='/apps/user-management/approval-configuration/list'
         icon='setting'

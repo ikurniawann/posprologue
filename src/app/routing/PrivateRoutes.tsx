@@ -15,7 +15,7 @@ import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {MenuTestPage} from '../pages/MenuTestPage'
 
 const PrivateRoutes = () => {
-  const UsersPage = lazy(() => import('../modules/apps/user-management/UsersPage'))
+  const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
   const PosPage = lazy(() => import('../modules/pos/PosPage'))
   const OrderPage = lazy(() => import('../modules/order-list/OrderPage'))
   const TransactionHistoryPage = lazy(
@@ -258,7 +258,6 @@ const PrivateRoutes = () => {
           path='apps/user-management/*'
           element={
             <SuspensedView>
-              <UsersPage />
               <ApprovalConfigurationPage />
               <MappingOutletPicPage />
             </SuspensedView>
@@ -269,6 +268,7 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <MappingOutletPicPage />
+              <UserManagementPage />
             </SuspensedView>
           }
         />

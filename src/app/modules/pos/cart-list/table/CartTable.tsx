@@ -1,10 +1,10 @@
-import {useMemo} from 'react'
-import {ColumnInstance, Row, useTable} from 'react-table'
+import { useMemo } from 'react'
+import { ColumnInstance, Row, useTable } from 'react-table'
+import { CustomHeaderColumn } from '../../../user-management/user-management-list/table/columns/CustomHeaderColumn'
 import { useCartContext } from '../core/CartProvider'
-import { cartColumns } from './columns/_columns'
-import { CustomHeaderColumn } from '../../../user-management/users-list/table/columns/CustomHeaderColumn'
 import { Cart } from '../core/_models'
 import { CustomRow } from './columns/CustomRow'
+import { cartColumns } from './columns/_columns'
 
 const CartTable = () => {
   const { cart_data } = useCartContext();
@@ -50,4 +50,5 @@ const CartTable = () => {
   )
 }
 
-export {CartTable}
+export { CartTable }
+
