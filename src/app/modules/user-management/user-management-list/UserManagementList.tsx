@@ -1,18 +1,16 @@
 import { KTCard } from '../../../../_metronic/helpers'
 import { UsersListHeader } from './components/header/UsersListHeader'
-import { ListViewProvider, useListView } from './core/ListViewProvider'
+import { ListViewProvider } from './core/ListViewProvider'
 import { QueryRequestProvider } from './core/QueryRequestProvider'
 import { QueryResponseProvider } from './core/QueryResponseProvider'
-import { UsersTable } from './table/UsersTable'
+import { UserManagementTable } from './table/UserManagementTable'
 
 const UserManagementList = () => {
-  const {itemIdForUpdate} = useListView()
-
   return (
     <>
       <KTCard>
         <UsersListHeader />
-        <UsersTable />
+        <UserManagementTable />
       </KTCard>
     </>
   )

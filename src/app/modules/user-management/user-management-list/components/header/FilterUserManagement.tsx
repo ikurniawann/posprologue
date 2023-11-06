@@ -30,11 +30,9 @@ const FilterUserManagement = () => {
     // const years = Array.from({length: 7}, (_, index) => currentYear - 3 + index)
     // setOptionsYear(years?.map((x) => ({label: x, value: x})))
     // setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
-
     // setSelectedMonth(
     //   optionsMonth.find((item) => item.value === (currentDate.getMonth() + 1).toString())
     // )
-
     // if (state.filter?.brand_name && selectedBrand) {
     //   updateState({
     //     filter: {
@@ -51,36 +49,36 @@ const FilterUserManagement = () => {
   return (
     <>
       <div className='d-flex align-items-center'>
-          <div className='me-4'>
-            <FilterDropdownBrand
-              currentValue={selectedBrand || null}
-              onValueChange={(newValue) => {
-                if (newValue) {
-                  setSelectedBrand(newValue)
-                } else {
-                  setSelectedBrand(null)
-                }
-              }}
-            />
-          </div>
-          <div className='me-4'>
-            <FilterDropdownJob
-              currentValue={selectedJob || null}
-              onValueChange={(newValue) => {
-                if (newValue) {
-                  setSelectedJob(newValue)
-                } else {
-                  setSelectedJob(null)
-                }
-              }}
-            />
-          </div>
-          {/* <div className='me-4'>
+        <div className='me-4'>
+          <FilterDropdownBrand
+            currentValue={selectedBrand || null}
+            onValueChange={(newValue) => {
+              if (newValue) {
+                setSelectedBrand(newValue)
+              } else {
+                setSelectedBrand(null)
+              }
+            }}
+          />
+        </div>
+        <div className='me-4'>
+          <FilterDropdownJob
+            currentValue={selectedJob || null}
+            onValueChange={(newValue) => {
+              if (newValue) {
+                setSelectedJob(newValue)
+              } else {
+                setSelectedJob(null)
+              }
+            }}
+          />
+        </div>
+        {/* <div className='me-4'>
             <button type='button' className='btn btn-primary' onClick={filterData}>
               Search
             </button>
           </div> */}
-        </div>
+      </div>
     </>
   )
 }
