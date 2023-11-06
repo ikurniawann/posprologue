@@ -1,29 +1,35 @@
+import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
 import { useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
 import { KTCardBody } from '../../../../../_metronic/helpers'
-import { UsersListLoading } from '../components/loading/UsersListLoading'
-import { UsersListPagination } from '../components/pagination/UsersListPagination'
+import { UserManagementPagination } from '../components/pagination/UserManagementPagination'
 import { useQueryResponseData, useQueryResponseLoading } from '../core/QueryResponseProvider'
 import { User } from '../core/_models'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { usersColumns } from './columns/_columns'
 
-const UsersTable = () => {
+const UserManagementTable = () => {
   const users = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => users, [users])
   const columns = useMemo(() => usersColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      // initialState: {pageIndex: page - 1},
+      // manualPagination: true,
+      // pageCount: totalCount,
+    },
+    usePagination
+  )
 
   return (
-    <KTCardBody className='py-4'>
+    <KTCardBody className='py-4 shadow-wit-2'>
       <div className='table-responsive'>
         <table
-          id='kt_table_users'
+          id='kt_table_transaction_history'
           className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
           {...getTableProps()}
         >
@@ -42,7 +48,7 @@ const UsersTable = () => {
               })
             ) : (
               <tr>
-                <td colSpan={7}>
+                <td colSpan={8}>
                   <div className='d-flex text-center w-100 align-content-center justify-content-center'>
                     No matching records found
                   </div>
@@ -52,11 +58,11 @@ const UsersTable = () => {
           </tbody>
         </table>
       </div>
-      <UsersListPagination />
-      {isLoading && <UsersListLoading />}
+      <UserManagementPagination />
+      {isLoading && <TableLoading />}
     </KTCardBody>
   )
 }
 
-export { UsersTable }
+export { UserManagementTable }
 

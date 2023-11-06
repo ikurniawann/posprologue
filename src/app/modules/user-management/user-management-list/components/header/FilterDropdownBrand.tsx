@@ -1,13 +1,13 @@
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {FilterMasterData} from '@/app/core/master-data/_models'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {useAuth} from '@/app/modules/auth'
-import {FC, useEffect, useState} from 'react'
-import {MultiValue} from 'react-select'
+import { FilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { useAuth } from '@/app/modules/auth'
+import { FC, useEffect, useState } from 'react'
+import { MultiValue } from 'react-select'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -87,4 +87,5 @@ const FilterDropdownBrand: FC<Props> = ({currentValue, onValueChange}) => {
   )
 }
 
-export {FilterDropdownBrand}
+export { FilterDropdownBrand }
+
