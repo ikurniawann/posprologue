@@ -1,6 +1,6 @@
 const TopCities = () => {
   return (
-    <div className='card card-flush h-xl-100'>
+    <div className='card shadow-wit-2 card-flush h-xl-100'>
       <div className='card-header pt-7'>
         <h3 className='card-title align-items-start flex-column'>
           <span className='card-label fw-bold text-gray-800'>Top Cities</span>
@@ -37,7 +37,7 @@ const TopCities = () => {
 
             <tbody>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -58,7 +58,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -82,7 +84,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -103,7 +105,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -127,7 +131,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -148,7 +152,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -172,7 +178,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -184,7 +190,7 @@ const TopCities = () => {
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
-                       Padang
+                        Padang
                       </a>
                       <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
                     </div>
@@ -193,7 +199,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -217,7 +225,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -238,7 +246,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -262,7 +272,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -283,7 +293,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -307,7 +319,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -328,7 +340,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -352,7 +366,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -373,7 +387,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -397,7 +413,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -409,7 +425,7 @@ const TopCities = () => {
                   <div className='d-flex align-items-center'>
                     <div className='d-flex justify-content-start flex-column'>
                       <a href='#' className='text-gray-800 fw-bold text-hover-primary mb-1 fs-6'>
-                       Salatiga
+                        Salatiga
                       </a>
                       <span className='text-gray-400 fw-semibold d-block fs-7'>Area Name</span>
                     </div>
@@ -418,7 +434,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>
@@ -442,7 +460,7 @@ const TopCities = () => {
                 </td>
               </tr>
               <tr>
-              <td className='text-end'>
+                <td className='text-end'>
                   <a
                     href='#'
                     className='text-gray-800 fw-bold text-hover-primary d-block mb-1 fs-6'
@@ -463,7 +481,9 @@ const TopCities = () => {
 
                 <td className='text-end'>
                   <span className='text-gray-800 fw-bold d-block mb-1 fs-6'>Rp. 115.830.000</span>
-                  <span className='fw-semibold text-gray-400 d-block'>Revenue after Tax & Service</span>
+                  <span className='fw-semibold text-gray-400 d-block'>
+                    Revenue after Tax & Service
+                  </span>
                 </td>
 
                 <td className='text-end'>

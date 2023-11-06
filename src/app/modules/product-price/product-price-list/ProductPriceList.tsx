@@ -10,7 +10,7 @@ import {ProductTable} from './table/ProductListTable'
 const ProductPriceList = () => {
   return (
     <>
-      <KTCard>
+      <KTCard className='shadow-wit-2'>
         <ProductPriceListHeader />
         <ProductTable />
       </KTCard>

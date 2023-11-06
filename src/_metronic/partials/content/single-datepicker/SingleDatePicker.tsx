@@ -6,9 +6,18 @@ type Props = {
   onCallback?: (start: any) => void
   placeholder?: string | undefined
   pickerRef?: React.LegacyRef<DateRangePicker> | undefined
+  disabled?: boolean
+  readOnly?: boolean
 }
 
-const SingleDatePicker: FC<Props> = ({startDate, onCallback, placeholder, pickerRef}) => {
+const SingleDatePicker: FC<Props> = ({
+  startDate,
+  onCallback,
+  placeholder,
+  pickerRef,
+  disabled,
+  readOnly,
+}) => {
   return (
     <DateRangePicker
       ref={pickerRef}
@@ -19,7 +28,13 @@ const SingleDatePicker: FC<Props> = ({startDate, onCallback, placeholder, picker
       }}
       onCallback={onCallback}
     >
-      <input type='text' className='form-control w-100 pe-10' placeholder={placeholder} />
+      <input
+        type='text'
+        className='form-control w-100 pe-10'
+        placeholder={placeholder}
+        disabled={disabled}
+        readOnly={readOnly}
+      />
     </DateRangePicker>
   )
 }
