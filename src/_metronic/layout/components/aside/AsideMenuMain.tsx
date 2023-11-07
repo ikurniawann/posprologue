@@ -35,6 +35,9 @@ export function AsideMenuMain() {
           title='Sales by Payment Channel'
         />
       </AsideMenuItemWithSub>
+      <AsideMenuItemWithSub to='/report/rating-by-order/list' icon='star' title='Rating'>
+        <AsideMenuItem to='/report/rating-by-order/list' icon='star' title='Rating by Order' />
+      </AsideMenuItemWithSub>
       <AsideMenuItemWithSub to='/report/sales' icon='chart-simple-3' title='KPI'>
         <AsideMenuItem to='/apps/KPI/Home' title='KPI' icon='chart-line' />
         <AsideMenuItem to='/apps/KPI/therapist' title='KPI Therapist' icon='chart-line-up' />
