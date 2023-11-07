@@ -15,11 +15,11 @@ import {useDailyQueryRequest, useMonthlyQueryRequest} from './QueryRequestProvid
 /**
  * Begin: Initial Values
  */
-export const initialMonthlyQueryResponse = {
-  refetch: () => {},
-  isLoading: false,
-  request: initialFilterAttendanceReportMonthly,
-}
+  export const initialMonthlyQueryResponse = {
+    refetch: () => {},
+    isLoading: false,
+    request: initialFilterAttendanceReportMonthly,
+  }
 export const initialDailyQueryResponse = {
   refetch: () => {},
   isLoading: false,

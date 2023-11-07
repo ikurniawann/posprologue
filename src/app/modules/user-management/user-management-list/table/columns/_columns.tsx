@@ -1,10 +1,9 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { User } from '../../core/_models'
 import { UserManagementActionsCell } from './UserManagementActionsCell'
 import { UserManagementCustomHeader } from './UserManagementCustomHeader'
 
-const usersColumns: ReadonlyArray<Column<User>> = [
+const usersColumns: ReadonlyArray<Column<any>> = [
   {
     Header: (props) => (
       <UserManagementCustomHeader tableProps={props} title='No' className='min-w-50px' />
@@ -16,14 +15,14 @@ const usersColumns: ReadonlyArray<Column<User>> = [
     Header: (props) => (
       <UserManagementCustomHeader tableProps={props} title='Brand' className='min-w-125px' />
     ),
-    id: 'last_login',
-    Cell: ({...props}) => <label>Alaya</label>,
+    id: 'brand_name',
+    Cell: ({...props}) => <label>{props.data[props.row.index].brand_name}</label>,
   },
   {
     Header: (props) => (
       <UserManagementCustomHeader tableProps={props} title='Job Title' className='min-w-125px' />
     ),
-    accessor: 'role',
+    accessor: 'job_title',
   },
   {
     Header: (props) => (

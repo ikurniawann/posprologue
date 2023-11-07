@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { KTIcon } from '../../../../../../_metronic/helpers'
 import { useListView } from '../../core/ListViewProvider'
 
-const UsersListToolbar = () => {
+const UserManagementListToolbar = () => {
   const {setItemIdForUpdate} = useListView()
   const openAddUserModal = () => {
     setItemIdForUpdate(null)
@@ -20,5 +20,5 @@ const UsersListToolbar = () => {
   )
 }
 
-export { UsersListToolbar }
+export { UserManagementListToolbar }
 

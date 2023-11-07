@@ -3,7 +3,7 @@ import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagin
 import { useQueryRequest } from '../../core/QueryRequestProvider'
 import { useQueryResponseLoading, useQueryResponsePagination } from '../../core/QueryResponseProvider'
 
-const UserManagementPagination = () => {
+const UserManagementListPagination = () => {
   const pagination = useQueryResponsePagination()
   const isLoading = useQueryResponseLoading()
   const {updateState} = useQueryRequest()
@@ -32,5 +32,5 @@ const UserManagementPagination = () => {
   )
 }
 
-export { UserManagementPagination }
+export { UserManagementListPagination }
 
