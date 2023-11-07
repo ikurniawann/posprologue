@@ -1,14 +1,16 @@
+import {
+  AttendanceReport,
+  initialFilterAttendanceReportMonthly,
+} from '@/app/modules/human-resources/attendance/core/_models'
 import clsx from 'clsx'
-import {FC, PropsWithChildren, useMemo} from 'react'
-import {HeaderProps} from 'react-table'
-import {initialQueryState} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
-import {User} from '../../core/_models'
+import { FC, PropsWithChildren, useMemo } from 'react'
+import { HeaderProps } from 'react-table'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<User>>
+  tableProps: PropsWithChildren<HeaderProps<AttendanceReport>>
 }
 const UserManagementCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
@@ -17,7 +19,7 @@ const UserManagementCustomHeader: FC<Props> = ({className, title, tableProps}) =
   const isSelectedForSorting = useMemo(() => {
     return state.sort && state.sort === id
   }, [state, id])
-  const order: 'asc' | 'desc' | undefined = useMemo(() => state.order, [state])
+  const sort: 'ASC' | 'DESC' | undefined = useMemo(() => state.sort, [state])
 
   const sortColumn = () => {
     // avoid sorting for these columns
@@ -27,19 +29,19 @@ const UserManagementCustomHeader: FC<Props> = ({className, title, tableProps}) =
 
     if (!isSelectedForSorting) {
       // enable sort asc
-      updateState({sort: id, order: 'asc', ...initialQueryState})
+      updateState({order: id, sort: 'ASC', ...initialFilterAttendanceReportMonthly})
       return
     }
 
-    if (isSelectedForSorting && order !== undefined) {
-      if (order === 'asc') {
+    if (isSelectedForSorting && sort !== undefined) {
+      if (sort === 'ASC') {
         // enable sort desc
-        updateState({sort: id, order: 'desc', ...initialQueryState})
+        updateState({order: id, sort: 'DESC', ...initialFilterAttendanceReportMonthly})
         return
       }
 
       // disable sort
-      updateState({sort: undefined, order: undefined, ...initialQueryState})
+      updateState({sort: undefined, order: undefined, ...initialFilterAttendanceReportMonthly})
     }
   }
 
@@ -48,7 +50,7 @@ const UserManagementCustomHeader: FC<Props> = ({className, title, tableProps}) =
       {...tableProps.column.getHeaderProps()}
       className={clsx(
         className,
-        isSelectedForSorting && order !== undefined && `table-sort-${order}`
+        isSelectedForSorting && sort !== undefined && `table-sort-${sort}`
       )}
       style={{cursor: 'pointer'}}
       onClick={sortColumn}
@@ -58,4 +60,5 @@ const UserManagementCustomHeader: FC<Props> = ({className, title, tableProps}) =
   )
 }
 
-export {UserManagementCustomHeader}
+export { UserManagementCustomHeader }
+

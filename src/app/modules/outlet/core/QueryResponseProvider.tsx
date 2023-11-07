@@ -1,17 +1,15 @@
-import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
-import {useQuery} from 'react-query'
 import {
-  initialQueryState,
-  PaginationState,
   QUERIES,
   WithChildren,
-  WITPaginationState,
+  WITPaginationState
 } from '@/_metronic/helpers'
-import {BaseResponse} from '../../../../_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '../../../../_metronic/helpers/crud-helper/base-request'
-import {FilterOutlet, initialFilterOutlet, Outlet} from './_models'
-import {getOutlets} from './_requests'
-import {useQueryRequest} from './QueryRequestProvider'
+import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
+import { useQuery } from 'react-query'
+import { BaseResponse } from '../../../../_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '../../../../_metronic/helpers/crud-helper/base-request'
+import { FilterOutlet, initialFilterOutlet, Outlet } from './_models'
+import { getOutlets } from './_requests'
+import { useQueryRequest } from './QueryRequestProvider'
 
 /**
  * Begin: Initial Values
@@ -115,5 +113,5 @@ export {
   useQueryResponse,
   useQueryResponseData,
   useQueryResponseLoading,
-  useQueryResponsePagination,
+  useQueryResponsePagination
 }

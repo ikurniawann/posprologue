@@ -1,10 +1,9 @@
 // @ts-nocheck
-import {FC} from 'react'
-import {ColumnInstance} from 'react-table'
-import {User} from '../../core/_models'
+import { FC } from 'react'
+import { ColumnInstance } from 'react-table'
 
 type Props = {
-  column: ColumnInstance<User>
+  column: ColumnInstance<any>
 }
 
 const CustomHeaderColumn: FC<Props> = ({column}) => (
@@ -17,4 +16,5 @@ const CustomHeaderColumn: FC<Props> = ({column}) => (
   </>
 )
 
-export {CustomHeaderColumn}
+export { CustomHeaderColumn }
+

@@ -1,5 +1,5 @@
 import { KTCard } from '../../../../_metronic/helpers'
-import { UsersListHeader } from './components/header/UsersListHeader'
+import { UserManagementListHeader } from './components/header/UsersListHeader'
 import { ListViewProvider } from './core/ListViewProvider'
 import { QueryRequestProvider } from './core/QueryRequestProvider'
 import { QueryResponseProvider } from './core/QueryResponseProvider'
@@ -9,7 +9,7 @@ const UserManagementList = () => {
   return (
     <>
       <KTCard>
-        <UsersListHeader />
+        <UserManagementListHeader />
         <UserManagementTable />
       </KTCard>
     </>
