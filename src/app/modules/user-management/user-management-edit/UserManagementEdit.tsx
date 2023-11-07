@@ -1,27 +1,24 @@
-import { ListViewProvider } from '../user-management-list/core/ListViewProvider'
-import { QueryRequestProvider } from '../user-management-list/core/QueryRequestProvider'
-import { QueryResponseProvider } from '../user-management-list/core/QueryResponseProvider'
-import { UserEditBody } from './components/body/UserEditBody'
-import { UserEditHeader } from './components/header/UserEditHeader'
+import {FC} from 'react'
+import {UserManagementFormPage} from './components/UserManagementForm'
+import {DetailResponseProvider} from './core/DetailResponseProvider'
+import {UserManagementFormProvider} from './core/UserManagementFormProvider'
 
-const UserManagementEdit = () => {
+const EditUserManagementPage: FC = () => {
   return (
     <>
-      <UserEditHeader />
-      <UserEditBody />
+      <UserManagementFormPage />
     </>
   )
 }
 
-const UserManagementEditWrapper = () => (
-  <QueryRequestProvider>
-    <QueryResponseProvider>
-      <ListViewProvider>
-        <UserManagementEdit />
-      </ListViewProvider>
-    </QueryResponseProvider>
-  </QueryRequestProvider>
-)
+const EditUserManagementWrapper: FC = () => {
+  return (
+    <DetailResponseProvider>
+      <UserManagementFormProvider>
+        <EditUserManagementPage />
+      </UserManagementFormProvider>
+    </DetailResponseProvider>
+  )
+}
 
-export { UserManagementEditWrapper }
-
+export default EditUserManagementWrapper

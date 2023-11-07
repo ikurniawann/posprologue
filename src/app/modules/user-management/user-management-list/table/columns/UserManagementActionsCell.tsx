@@ -41,7 +41,7 @@ const UserManagementActionsCell: FC<Props> = ({id}) => {
           <KTIcon iconName='eye' className='fs-3 text-info'/>
           </a>
         </Link> */}
-        <Link to={`#`} className='link-primary'>
+        <Link to={`/user-management/user-management/edit/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='pencil' className='fs-3 text-primary' />
           </a>
