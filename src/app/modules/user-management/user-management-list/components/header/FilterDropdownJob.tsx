@@ -73,7 +73,7 @@ const FilterDropdownJob: FC<Props> = ({currentValue, onValueChange}) => {
   return (
     <DropdownSelectAsyncPaginate
       key={'job'}
-      placeholder='All Job'
+      placeholder='All Job Title'
       loadOptions={loadOptions}
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}

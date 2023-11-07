@@ -1,14 +1,18 @@
-import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
-import { AttendanceReport } from '@/app/modules/human-resources/attendance/core/_models'
-import { useEffect, useMemo } from 'react'
-import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
-import { KTCardBody } from '../../../../../_metronic/helpers'
-import { UserManagementListPagination } from '../components/pagination/UserManagementListPagination'
-import { useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination } from '../core/QueryResponseProvider'
-import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
-import { CustomRow } from './columns/CustomRow'
-import { usersColumns } from './columns/_columns'
-import { useQueryRequest } from '../core/QueryRequestProvider'
+import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
+import {AttendanceReport} from '@/app/modules/human-resources/attendance/core/_models'
+import {useEffect, useMemo} from 'react'
+import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
+import {KTCardBody} from '../../../../../_metronic/helpers'
+import {UserManagementListPagination} from '../components/pagination/UserManagementListPagination'
+import {useQueryRequest} from '../core/QueryRequestProvider'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../core/QueryResponseProvider'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
+import {usersColumns} from './columns/_columns'
 
 const UserManagementTable = () => {
   const {updateState, state} = useQueryRequest()
@@ -35,7 +39,7 @@ const UserManagementTable = () => {
         ...state.filter,
         months: [Number(currentDate.getMonth() + 1)],
         years: [Number(currentDate.getFullYear())],
-        brand_name: ['Alaya']
+        brand_name: ['Alaya'],
       },
       ...updateState,
     })
@@ -80,5 +84,4 @@ const UserManagementTable = () => {
   )
 }
 
-export { UserManagementTable }
-
+export {UserManagementTable}

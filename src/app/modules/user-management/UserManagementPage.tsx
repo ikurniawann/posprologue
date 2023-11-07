@@ -1,12 +1,12 @@
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 // import { PageLink } from '../../../_metronic/layout/core'
-import { PageLink, PageTitle } from '@/_metronic/layout/core'
-import { UserManagementEditWrapper } from './user-management-edit/UserManagementEdit'
-import { UserManagementListWrapper } from './user-management-list/UserManagementList'
+import {PageLink, PageTitle} from '@/_metronic/layout/core'
+import EditUserManagementWrapper from './user-management-edit/UserManagementEdit'
+import {UserManagementListWrapper} from './user-management-list/UserManagementList'
 
 const editUserManagementBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Edit User Management',
+    title: 'User Management',
     path: '/user-management/user-management/list',
     isSeparator: false,
     isActive: false,
@@ -33,13 +33,22 @@ const UserManagementPage = () => {
           }
         />
         <Route
-          path='user-management/edit'
+          path='user-management/edit/:id'
           element={
             <>
               <PageTitle breadcrumbs={editUserManagementBreadcrumbs}>
                 Edit User Management
               </PageTitle>
-              <UserManagementEditWrapper />
+              <EditUserManagementWrapper />
+            </>
+          }
+        />
+        <Route
+          path='user-management/add'
+          element={
+            <>
+              <PageTitle breadcrumbs={editUserManagementBreadcrumbs}>Add User Management</PageTitle>
+              <EditUserManagementWrapper />
             </>
           }
         />

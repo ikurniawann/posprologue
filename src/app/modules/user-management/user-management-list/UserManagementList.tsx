@@ -1,5 +1,5 @@
 import { KTCard } from '../../../../_metronic/helpers'
-import { UserManagementListHeader } from './components/header/UsersListHeader'
+import { UserManagementListHeader } from './components/header/UserManagementListHeader'
 import { ListViewProvider } from './core/ListViewProvider'
 import { QueryRequestProvider } from './core/QueryRequestProvider'
 import { QueryResponseProvider } from './core/QueryResponseProvider'
