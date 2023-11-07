@@ -8,6 +8,7 @@ import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
 import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
 import EmployeePage from '../modules/human-resources/employee/EmployeePage'
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
+import RatingByOrderPage from '../modules/rating-by-order/RatingByOrderPage'
 import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
 import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
@@ -126,6 +127,14 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <SalesPaymentChannelPage />
               <SalesByProductPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='report/*'
+          element={
+            <SuspensedView>
+              <RatingByOrderPage />
             </SuspensedView>
           }
         />
