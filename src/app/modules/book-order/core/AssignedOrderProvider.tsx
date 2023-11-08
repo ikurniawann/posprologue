@@ -1,5 +1,5 @@
 import {QUERIES, WithChildren} from '@/_metronic/helpers'
-import {createContext, FC, useContext, useState} from 'react'
+import {createContext, FC, useContext, useEffect, useState} from 'react'
 import {useQuery} from 'react-query'
 import {getBookingOrders} from '../../order-list/core/_requests'
 import {useBookOrder} from './BookOrderProvider'
@@ -18,7 +18,7 @@ const AssignedOrderContext = createContext<AssignedOrderContextProps>({
 })
 
 const AssignedOrderProvider: FC<WithChildren> = ({children}) => {
-  const {outlet} = useBookOrder()
+  const {outlet, date} = useBookOrder()
   const [request, setRequest] = useState({
     ...initialFilter,
     filter: {
@@ -26,9 +26,27 @@ const AssignedOrderProvider: FC<WithChildren> = ({children}) => {
       set_status_booking: true,
       status_booking: 'assigned',
       set_outlet_guid: Boolean(outlet),
-      outlet_guid: outlet?.guid,
+      outlet_guid: outlet?.outlet_guid,
+      set_booking_date: Boolean(date),
+      booking_date: date,
+      set_status_booking_multiple: true,
+      status_booking_multiple: [
+        'assigned',
+        'confirmed',
+        'order expired',
+        'in treatment',
+        'awaiting payment',
+      ], //unassign, assigned, need confirm,
+      // confirmed, order expired, in treatment, awaiting payment, complete, canceled
     },
   })
+
+  useEffect(() => {
+    setRequest({
+      ...request,
+      filter: {...request.filter, set_booking_date: Boolean(date), booking_date: date},
+    })
+  }, [date])
 
   const {data, refetch, isLoading} = useQuery(
     `${QUERIES.ORDER_LIST}-${JSON.stringify(request)}`,
