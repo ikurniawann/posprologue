@@ -38,8 +38,12 @@ const Toggle: FC<Props> = ({checked, id, onChange, name, onBlur, readOnly, disab
           <label className={`form-label text-primary`} htmlFor={id}>
             {name}
           </label>
-        ) : (
+        ) : name === 'Delete' ? (
           <label className={`form-label text-danger`} htmlFor={id}>
+            {name}
+          </label>
+        ) : (
+          <label className={`form-label`} htmlFor={id}>
             {name}
           </label>
         )}

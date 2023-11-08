@@ -75,7 +75,7 @@ const AssistanceTherapistTable = () => {
         </table>
       </div>
       <AssistanceTherapistListPagination />
-      {/* {isLoading && <TableLoading />} */}
+      {isLoading && <TableLoading />}
     </KTCardBody>
   )
 }

@@ -1,22 +1,19 @@
 import { KTCardBody } from '@/_metronic/helpers'
-import { useAuth } from '@/app/modules/auth'
-import { useEffect, useMemo } from 'react'
+import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
+import { useMemo } from 'react'
 import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
-import { useDailyQueryRequest } from '../../core/QueryRequestProvider'
 import {
   useDailyQueryResponseData,
   useDailyQueryResponseLoading,
   useDailyQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
-import { AttendanceReport, initialFilterAttendanceReportDaily } from '../../core/_models'
+import { AttendanceReport } from '../../core/_models'
 import { AttendanceReportListPagination } from '../components/pagination/AttendanceReportListPagination'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { attendanceReportColumns } from './columns/_columns'
 
 const AttendanceReportDailyTable = () => {
-  const {updateState, state} = useDailyQueryRequest()
-  const {currentUser} = useAuth()
   const datas = useDailyQueryResponseData()
   const isLoading = useDailyQueryResponseLoading()
   const {page, totalCount} = useDailyQueryResponsePagination()
@@ -32,19 +29,6 @@ const AttendanceReportDailyTable = () => {
     },
     usePagination
   )
-  const currentDate = new Date()
-
-  // useEffect(() => {
-  //   updateState({
-  //     filter: {
-  //       ...state.filter,
-  //       months: [Number(currentDate.getMonth() + 1)],
-  //       years: [Number(currentDate.getFullYear())],
-  //       brand_name: [currentUser?.detail_data?.outlet?.brand_name || 'Alaya']
-  //     },
-  //     ...updateState,
-  //   })
-  // }, [])
 
   return (
     <KTCardBody className='py-4 shadow-wit-2'>
@@ -80,7 +64,7 @@ const AttendanceReportDailyTable = () => {
         </table>
       </div>
       <AttendanceReportListPagination />
-      {/* {isLoading && <TableLoading />} */}
+      {isLoading && <TableLoading />}
     </KTCardBody>
   )
 }
