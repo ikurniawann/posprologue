@@ -109,8 +109,24 @@ export type Transaction = {
   payment_method_guid?: null
 }
 
+export type OutletWithStatus = {
+  assigned?: number
+  canceled?: number
+  complete?: number
+  unassign?: number
+  confirmed?: number
+  outlet_name?: string
+  in_treatment?: number
+  need_confirm?: number
+  outlet_guid?: string
+  order_expired?: number
+  outlet_address?: string
+  awaiting_payment?: number
+}
+
 export type DetailBookingResponse = BaseResponse<BookingOrderDetail>
 export type UpdateBookingResponse = BaseResponse<any>
+export type OutletWithStatusResponse = BaseResponse<Array<OutletWithStatus>>
 
 export const AVAILABLE_THERAPIST: Therapist[] = [
   {

@@ -80,6 +80,8 @@ export type FilterBookingOrder = {
   booking_date?: string
   set_status_booking?: boolean
   status_booking?: string
+  set_status_booking_multiple?: boolean
+  status_booking_multipe?: Array<string>
 }
 
 export type BookingOrderQueryResponse = BaseResponse<Array<BookingOrder>>
@@ -110,6 +112,8 @@ export const initialFilter: BaseRequest<FilterBookingOrder> = {
     booking_date: '',
     set_status_booking: false,
     status_booking: '',
+    set_status_booking_multiple: false,
+    status_booking_multipe: [],
   },
   limit: 10,
   page: 1,

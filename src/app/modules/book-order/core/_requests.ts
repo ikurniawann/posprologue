@@ -1,6 +1,6 @@
 import {axios} from '@/_metronic/helpers/network/Axios'
 import {AxiosResponse} from 'axios'
-import {DetailBookingResponse, UpdateBookingResponse} from './_models'
+import {DetailBookingResponse, OutletWithStatusResponse, UpdateBookingResponse} from './_models'
 
 const BOOKING_URL = '/booking-services'
 const BOOKING_ID_URL = `${BOOKING_URL}/booking`
@@ -33,4 +33,10 @@ export const deleteTreatment = (id: string, body: any): Promise<UpdateBookingRes
   return axios
     .delete<UpdateBookingResponse>(`${BOOKING_ID_URL}/${id}/product`, {data: body})
     .then((d: AxiosResponse<UpdateBookingResponse>) => d.data)
+}
+
+export const getOutletWithStatus = (body: any): Promise<OutletWithStatusResponse> => {
+  return axios
+    .post<OutletWithStatusResponse>(`${BOOKING_ID_URL}/list/outlet-status`, body)
+    .then((d) => d.data)
 }

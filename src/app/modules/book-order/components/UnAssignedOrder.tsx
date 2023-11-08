@@ -2,19 +2,19 @@ import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
 import moment from 'moment'
 import {FC} from 'react'
 import {BookingOrder} from '../../order-list/core/_models'
-import {Outlet} from '../../outlet/core/_models'
 import {useUnassignedOrder} from '../core/UnAssignedOrderProvider'
+import {OutletWithStatus} from '../core/_models'
 
 type Props = {
   onSelectOrder: (order: BookingOrder) => void
-  outlet?: Outlet | undefined
+  outlet?: OutletWithStatus | undefined
 }
 
 const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
   const {data, isLoading} = useUnassignedOrder()
 
   return (
-    <div className='card h-100 p-4'>
+    <div className='card shadow-wit-2 h-100 p-4'>
       <div className='d-flex flex-row gap-3'>
         <h4>Unassigned Order</h4>
         <span className='badge badge-circle badge-danger'>{data?.response?.total_data}</span>
