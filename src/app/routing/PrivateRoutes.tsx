@@ -106,6 +106,7 @@ const PrivateRoutes = () => {
     () => import('../modules/purchase-order-receive/PurchaseOrderReceivePage')
   )
   const SalesByProductPage = lazy(() => import('../modules/sales-by-product/SalesByProductPage'))
+  const TransferPage = lazy(() => import('../modules/transfer/TransferPage'))
 
   return (
     <Routes>
@@ -189,6 +190,7 @@ const PrivateRoutes = () => {
               <PurchaseOrderPage />
               <PurchaseOrderApprovalPage />
               <PurchaseOrderReceivePage />
+              <TransferPage />
             </SuspensedView>
           }
         />
