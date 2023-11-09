@@ -10,7 +10,12 @@ import * as Yup from 'yup'
 import {useFormik} from 'formik'
 import {Link, useNavigate, useParams} from 'react-router-dom'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {createProduct, updateProduct} from '../../core/_requests'
+import {
+  addProductToCollection,
+  createProduct,
+  removeProductFromCollection,
+  updateProduct,
+} from '../../core/_requests'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useProductForm} from '../core/ProductFormProvider'
 import {mediaUpload} from '@/app/core/media/_requests'
@@ -111,10 +116,13 @@ const ProductGeneral = () => {
               product_id: [id],
             })),
           }
+
+          await addProductToCollection(body)
         }
 
         if (toRemove && toRemove?.length) {
           // mapping remove collection
+          await removeProductFromCollection({id: toRemove})
         }
 
         updateProduct(id, body)

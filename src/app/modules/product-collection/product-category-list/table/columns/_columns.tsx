@@ -45,7 +45,7 @@ const productCollectionsColumns: ReadonlyArray<Column<ProductCollection>> = [
     ),
     id: 'description',
     Cell: ({...props}) => (
-      <ProductCollectionDescriptionCell Collection={props.data[props.row.index]} />
+      <ProductCollectionDescriptionCell category={props.data[props.row.index]} />
     ),
   },
   {
