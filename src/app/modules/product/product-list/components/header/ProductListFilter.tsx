@@ -51,20 +51,25 @@ const ProductListFilter = () => {
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
+            {/* begin::Input group */}
             <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Role:</label>
-              <FilterDropdownCategory
-                onValueChange={(newValue) => {
-                  setCategory(newValue)
+              <label className='form-label fs-6 fw-bold'>Name:</label>
+              <input
+                type='text'
+                id='code'
+                className='form-control form-control-solid'
+                placeholder='Name'
+                value={filterValue?.name}
+                onChange={(e) =>
                   setFilterValue({
                     ...filterValue,
-                    category_id: newValue?.value,
-                    set_category_id: Boolean(newValue?.value),
+                    name: e.target.value,
+                    set_name: Boolean(e.target.value),
                   })
-                }}
-                currentValue={category}
+                }
               />
             </div>
+            {/* end::Input group */}
 
             {/* begin::Input group */}
             <div className='mb-10'>
@@ -85,6 +90,21 @@ const ProductListFilter = () => {
               />
             </div>
             {/* end::Input group */}
+
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Category:</label>
+              <FilterDropdownCategory
+                onValueChange={(newValue) => {
+                  setCategory(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    category_id: newValue?.value,
+                    set_category_id: Boolean(newValue?.value),
+                  })
+                }}
+                currentValue={category}
+              />
+            </div>
 
             {/* begin::Input group */}
             <div className='mb-10'>
