@@ -1,17 +1,13 @@
-import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
-import {initialFilterPartnerOrganization} from '@/app/modules/outlet/core/_models'
-import {getPartnerOrganizations} from '@/app/modules/outlet/core/_requests'
-import {useFormik} from 'formik'
-import moment from 'moment'
-import {useCallback, useEffect, useRef, useState} from 'react'
-import {useDropzone} from 'react-dropzone'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {KTCard, isNotEmpty} from '../../../../../_metronic/helpers'
-import {useDetailResponse} from '../core/DetailResponseProvider'
-import {useUserManagementForm} from '../core/UserManagementFormProvider'
-import {DropdownBrand} from './DropdownBrand'
-import {DropdownJob} from './DropdownJob'
+import { KTCard, isNotEmpty } from '../../../../../_metronic/helpers'
+import { useDetailResponse } from '../core/DetailResponseProvider'
+import { useUserManagementForm } from '../core/UserManagementFormProvider'
+import { DropdownBrand } from './DropdownBrand'
+import { DropdownJob } from './DropdownJob'
 
 const userManagementScheme = Yup.object().shape({
   brand: Yup.object()
@@ -47,8 +43,6 @@ const UserManagementFormPage = () => {
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [partnerOrganizationList, setPartnerOrganizationList] = useState<any>([])
-  const [files, setFiles] = useState([])
   const {
     updateUserManagementFormValid,
     updateUserManagementFormValue,
@@ -56,53 +50,6 @@ const UserManagementFormPage = () => {
     userManagementFormValid,
   } = useUserManagementForm()
   const {data, refetch} = useDetailResponse()
-
-  const startDateRef = useRef<any>()
-  const endDateRef = useRef<any>()
-
-  const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
-  }, [])
-
-  const {getInputProps} = useDropzone({onDrop})
-
-  const processFile = async (acceptedFiles) => {
-    const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
-
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
-          }
-          reader.readAsDataURL(file)
-        })
-      })
-    )
-    setFiles(arrFiles)
-  }
-
-  const loadPartnerOrganization = async () => {
-    try {
-      const requestBody = initialFilterPartnerOrganization
-      const data = await getPartnerOrganizations(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }))
-      setPartnerOrganizationList(options)
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
 
   const {
     handleChange,
@@ -165,48 +112,17 @@ const UserManagementFormPage = () => {
     },
   })
 
-  const onChangeSelected = (name: string) => (value) => {
-    if (name === 'partner_organization') {
-      setFieldValue('partner_organization', value)
-    }
-  }
-
-  console.log({values})
-
   useEffect(() => {
     if (id && data) {
-      let outputStartDateString = ''
-      let outputEndDateString = ''
-      if (data.start_date) {
-        const momentStart = moment(data.start_date)
-        const inputStartDate = new Date(momentStart.toLocaleString())
-        startDateRef.current.setStartDate(inputStartDate)
-        outputStartDateString = momentStart.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-      }
-      if (data.end_date) {
-        const momentEnd = moment(data.end_date)
-        const inputEndDate = new Date(momentEnd.toLocaleString())
-        endDateRef.current.setStartDate(inputEndDate)
-        outputEndDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-      }
       setValues({
-        outlet: {
+        brand: {
           value: data?.outlet_data?.guid,
           label: data?.outlet_data?.name,
         },
-        partner_organization: {
+        job_titel: {
           value: data?.partner_organization_data?.guid,
           label: data?.partner_organization_data?.organization_name,
         },
-        start_date: outputStartDateString || '',
-        end_date: outputEndDateString || '',
-        share_profit_outlet: data.share_profit_outlet?.toString() || '',
-        share_profit_partner: data.share_profit_partner?.toString() || '',
-        service_charge_outlet: data.service_charge_outlet?.toString() || '',
-        service_charge_partner: data.service_charge_partner?.toString() || '',
-        signed_by: data.signed_by || '',
-        position: '',
-        remarks: data.remarks || '',
       })
     }
   }, [id, data])
@@ -224,24 +140,9 @@ const UserManagementFormPage = () => {
   }, [location])
 
   useEffect(() => {
-    loadPartnerOrganization()
-  }, [])
-
-  useEffect(() => {
     updateUserManagementFormValid(isValid)
     updateUserManagementFormValue(values)
   }, [values, isValid])
-
-  const getStartDate = () => {
-    if (values.start_date) {
-      console.log('start date')
-    } else {
-      console.log('now')
-    }
-    return values.start_date
-      ? moment(values.start_date).format('MM/DD/yyyy')
-      : moment().format('MM/DD/yyyy')
-  }
 
   return (
     <>
@@ -344,16 +245,16 @@ const UserManagementFormPage = () => {
                 </div>
                 <div className='row'>
                   <div className='col-auto'>
-                    <Toggle name='Has Access'id='has_access_contract_employee' />
+                    <Toggle name='Has Access' id='has_access_contract_employee' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Create' id='create_contract_employee'/>
+                    <Toggle name='Create' id='create_contract_employee' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Update' id='update_contract_employee'/>
+                    <Toggle name='Update' id='update_contract_employee' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_contract_employee'/>
+                    <Toggle name='Delete' id='delete_contract_employee' />
                   </div>
                 </div>
               </div>
@@ -365,16 +266,16 @@ const UserManagementFormPage = () => {
                 </div>
                 <div className='row'>
                   <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_attendance'/>
+                    <Toggle name='Has Access' id='has_access_attendance' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Create' id='create_attendance'/>
+                    <Toggle name='Create' id='create_attendance' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Update' id='update_attendance'/>
+                    <Toggle name='Update' id='update_attendance' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_attendance'/>
+                    <Toggle name='Delete' id='delete_attendance' />
                   </div>
                 </div>
               </div>
@@ -386,16 +287,16 @@ const UserManagementFormPage = () => {
                 </div>
                 <div className='row'>
                   <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_perbantuan_therapist'/>
+                    <Toggle name='Has Access' id='has_access_perbantuan_therapist' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Create' id='create_perbantuan_therapist'/>
+                    <Toggle name='Create' id='create_perbantuan_therapist' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Update' id='update_perbantuan_therapist'/>
+                    <Toggle name='Update' id='update_perbantuan_therapist' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_perbantuan_therapist'/>
+                    <Toggle name='Delete' id='delete_perbantuan_therapist' />
                   </div>
                 </div>
               </div>
@@ -407,16 +308,16 @@ const UserManagementFormPage = () => {
                 </div>
                 <div className='row'>
                   <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_mapping_outlet_pic'/>
+                    <Toggle name='Has Access' id='has_access_mapping_outlet_pic' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Create'id='create_mapping_outlet_pic' />
+                    <Toggle name='Create' id='create_mapping_outlet_pic' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Update' id='update_mapping_outlet_pic'/>
+                    <Toggle name='Update' id='update_mapping_outlet_pic' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_mapping_outlet_pic'/>
+                    <Toggle name='Delete' id='delete_mapping_outlet_pic' />
                   </div>
                 </div>
               </div>
@@ -438,16 +339,16 @@ const UserManagementFormPage = () => {
                 </div>
                 <div className='row'>
                   <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_user_management'/>
+                    <Toggle name='Has Access' id='has_access_user_management' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Create' id='create_user_management'/>
+                    <Toggle name='Create' id='create_user_management' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Update' id='update_user_management'/>
+                    <Toggle name='Update' id='update_user_management' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_user_management'/>
+                    <Toggle name='Delete' id='delete_user_management' />
                   </div>
                 </div>
               </div>
@@ -459,16 +360,16 @@ const UserManagementFormPage = () => {
                 </div>
                 <div className='row'>
                   <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_approval_configuration'/>
+                    <Toggle name='Has Access' id='has_access_approval_configuration' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Create' id='create_approval_configuration'/>
+                    <Toggle name='Create' id='create_approval_configuration' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Update' id='update_approval_configuration'/>
+                    <Toggle name='Update' id='update_approval_configuration' />
                   </div>
                   <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_approval_configuration'/>
+                    <Toggle name='Delete' id='delete_approval_configuration' />
                   </div>
                 </div>
               </div>
@@ -503,4 +404,5 @@ const UserManagementFormPage = () => {
   )
 }
 
-export {UserManagementFormPage}
+export { UserManagementFormPage }
+
