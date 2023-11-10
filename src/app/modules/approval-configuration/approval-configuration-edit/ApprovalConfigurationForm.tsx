@@ -1,15 +1,16 @@
 import { FC, useEffect, useLayoutEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { KTCard, KTSVG, toAbsoluteUrl } from '../../../../_metronic/helpers'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { KTCard, KTSVG, QUERIES, isNotEmpty, toAbsoluteUrl } from '../../../../_metronic/helpers'
 import { PageLink, PageTitle } from '../../../../_metronic/layout/core'
-import { ModalProvider } from '../../order/core/_ModalProvider'
-import Select from 'react-select'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import moment from 'moment'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { ApprovalConfigurationFormLevel } from './ApprovalConfigurationFormLevel'
+import { useQuery } from 'react-query'
+import { createApprovalConfiguration, getApprovalConfigurationById, updateApprovalConfiguration } from '../core/_requests'
+import * as Yup from 'yup'
+import { useFormik } from 'formik'
+import { getApprovalConfigurationUserDropdown } from '@/app/core/user-management/approval=configuration-user/_requests'
+import { initialFilterApprovalConfigurationUser } from '@/app/core/user-management/approval=configuration-user/_model'
 
 const outletBreadcrumbs: Array<PageLink> = [
   {
@@ -26,6 +27,23 @@ const outletBreadcrumbs: Array<PageLink> = [
   },
 ]
 
+const approvalConfigurationScheme = Yup.object().shape({
+  activity_type: Yup.string().required('Transaction type tidak boleh kosong'),
+})
+
+const initialApprovalConfiguration = {
+  activity_type: '',
+  root_path_approved: '',
+  root_path_rejected: '',
+  is_sequential: false,
+  approval_user: [
+    {
+      approval_order_number: 1,
+      approval_user_id: ''
+    }
+  ]
+}
+
 const optionsTransactionType = [
   { value: 'Type 1', label: 'Stock Opname Raw Material' },
   { value: 'Type 2', label: 'Stock Opname Product' },
@@ -34,12 +52,61 @@ const optionsTransactionType = [
 
 const ApprovalConfigurationForm: FC = () => {
   const { isView } = useParams() // Access the user ID from the URL
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const enabledQuery: boolean = isNotEmpty(id)
   const date = new Date()
 
+  const { data: response } = useQuery(
+    `${QUERIES.APPROVAL_CONFIGURATION_LIST}-approval-configuration-${id}`,
+    () => {
+      return getApprovalConfigurationById(id)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+    }
+  )
+
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+    validationSchema: approvalConfigurationScheme,
+    initialValues: initialApprovalConfiguration,
+    onSubmit: async (values) => {
+
+      if (!id) {
+        createApprovalConfiguration(values)
+          .then((data) => {
+            navigate('/user-management/approval-configuration/list')
+          })
+          .catch((err) => console.error(err))
+        return
+      }
+
+      updateApprovalConfiguration(id, values)
+        .then((data) => {
+          navigate('/user-management/approval-configuration/list')
+        })
+        .catch((err) => console.error(err))
+    },
+  })
+
   useEffect(() => {
-    console.log(isView)
-    console.log(date)
-  }, [])
+    if (response) {
+      const data = response?.response?.data
+      setValues({
+        activity_type: data?.activity_type || '',
+        root_path_approved: data?.root_path_approved || '',
+        root_path_rejected: data?.root_path_rejected || '',
+        is_sequential: data?.is_sequential || false,
+        approval_user: [
+          {
+            approval_order_number: 1,
+            approval_user_id: ''
+          }
+        ]
+      })
+    }
+  }, [response])
 
   return (
     <>
@@ -62,14 +129,14 @@ const ApprovalConfigurationForm: FC = () => {
                   />
                 </div>
                 <div className='col-6'>
-                  <ApprovalConfigurationFormLevel readOnly={isView === 'true'}/>
+                  <ApprovalConfigurationFormLevel readOnly={isView === 'true'} />
                 </div>
               </div>
             </div>
           </div>
           {isView !== 'true' && (
             <div className='d-flex justify-content-end'>
-              <Link to='/master-data/product/category/list'>
+              <Link to='/apps/user-management/approval-configuration/list'>
                 <a href='#' className='btn btn-light me-5'>
                   Cancel
                 </a>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { initialFilter } from '../../human-resources/employee/core/_models'
+import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 type Props = {
     readOnly?: boolean
 }
@@ -18,6 +18,27 @@ const optionsLevel = [
     { value: 'Tiktok', label: 'Dummy 2' },
     { value: 'LinkedIn', label: 'Dummy 3' },
 ]
+
+const loadEmployee = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilter;
+      requestBody!.filter!.set_fullname = inputValue !== ''
+      requestBody!.filter!.fullname = inputValue
+      requestBody!.limit = 50;
+      const data = await getEmployeeDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.fullname,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
 
 const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
 
@@ -46,15 +67,15 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
     }, [])
 
     return (
-        <>
+        <> 
             <div className='col-12'>
                     {formData.items.map((item, index) => (
                         <div key={index} className='row'>
                             <div className={`col-10`}>
                                     <div className='col-12 mb-4'>
                                         <label className='form-label'>{`Approval Level ${index + 1}`}</label>
-                                        <DropdownSelect
-                                            options={optionsLevel}
+                                        <DropdownAsyncSelect
+                                            loadOptions={loadEmployee}
                                             placeholder='Select Approval Level'
                                             isDisabled={readOnly}
                                         />
