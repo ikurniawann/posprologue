@@ -6,11 +6,19 @@ import {initialQueryState, KTIcon} from '@/_metronic/helpers'
 // import {initialFilter} from '../../../core/_models'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import {FilterDropdownCategory} from '@/app/modules/product-stock/product-stock-list/components/header/FilterDropdownCategory'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {FilterDropdownEmployee} from './FilterDropdownEmployee'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {FilterDropdownSupplier} from './FilterDropdownSupplier'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import moment from 'moment'
+import {FilterDropdownStatus} from './FilterDropdownStatus'
 
 const PurchaseOrderListFilter = () => {
   //   const {updateState} = useQueryRequest()
   //   const [filterValue, setFilterValue] = useState(initialFilter.filter)
-  const [category, setCategory] = useState<any>(null)
+  const [outlet, setOutlet] = useState<any>(undefined)
+  const [pic, setPic] = useState<any>(undefined)
   //   const {isLoading} = useQueryResponse()
 
   useEffect(() => {
@@ -19,7 +27,8 @@ const PurchaseOrderListFilter = () => {
 
   const resetData = () => {
     // setFilterValue(initialFilter.filter)
-    setCategory(null)
+    setOutlet(undefined)
+    setPic(undefined)
     // updateState({filter: initialFilter.filter})
   }
 
@@ -38,11 +47,15 @@ const PurchaseOrderListFilter = () => {
         className='btn btn-light-primary'
         data-kt-menu-trigger='click'
         data-kt-menu-placement='bottom-end'
+        data-kt-menu-static='true'
       >
         <KTIcon iconName='filter' className='fs-2' />
         Filter
       </button>
-      <div className='menu menu-sub menu-sub-dropdown w-300px w-md-325px' data-kt-menu='true'>
+      <div
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px w-lg-600px'
+        data-kt-menu='true'
+      >
         <div className='px-7 py-5'>
           <div className='fs-5 text-dark fw-bolder'>Filter Options</div>
         </div>
@@ -51,60 +64,94 @@ const PurchaseOrderListFilter = () => {
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Role:</label>
-              <FilterDropdownCategory
-                onValueChange={(newValue) => {
-                  setCategory(newValue)
-                  //   setFilterValue({
-                  //     ...filterValue,
-                  //     category_id: newValue?.value,
-                  //     set_category_id: Boolean(newValue?.value),
-                  //   })
-                }}
-                currentValue={category}
-              />
-            </div>
+            <div className='row'>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>PO Number:</label>
+                  <input
+                    type='text'
+                    id='po_number'
+                    className='form-control form-control-solid'
+                    placeholder='PO Number'
+                    // value={filterValue?.code_product}
+                    // onChange={(e) =>
+                    //   setFilterValue({
+                    //     ...filterValue,
+                    //     code_product: e.target.value,
+                    //     set_code_product: Boolean(e.target.value),
+                    //   })
+                    // }
+                  />
+                </div>
+              </div>
 
-            {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Code:</label>
-              <input
-                type='text'
-                id='code'
-                className='form-control form-control-solid'
-                placeholder='Code'
-                // value={filterValue?.code_product}
-                // onChange={(e) =>
-                //   setFilterValue({
-                //     ...filterValue,
-                //     code_product: e.target.value,
-                //     set_code_product: Boolean(e.target.value),
-                //   })
-                // }
-              />
-            </div>
-            {/* end::Input group */}
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Outlet:</label>
+                  <FilterDropdownOutlet
+                    onValueChange={(newValue) => {
+                      setOutlet(newValue)
+                      // setCategory(newValue)
+                      //   setFilterValue({
+                      //     ...filterValue,
+                      //     category_id: newValue?.value,
+                      //     set_category_id: Boolean(newValue?.value),
+                      //   })
+                    }}
+                    currentValue={outlet}
+                  />
+                </div>
+              </div>
 
-            {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Description:</label>
-              <input
-                type='text'
-                id='description'
-                className='form-control form-control-solid'
-                placeholder='Description'
-                // value={filterValue?.description}
-                // onChange={(e) =>
-                //   setFilterValue({
-                //     ...filterValue,
-                //     description: e.target.value,
-                //     set_description: Boolean(e.target.value),
-                //   })
-                // }
-              />
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Supplier:</label>
+                  <FilterDropdownSupplier />
+                </div>
+              </div>
+
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>PIC:</label>
+                  <FilterDropdownEmployee
+                    onValueChange={(newValue) => {
+                      setPic(newValue)
+                      // setCategory(newValue)
+                      //   setFilterValue({
+                      //     ...filterValue,
+                      //     category_id: newValue?.value,
+                      //     set_category_id: Boolean(newValue?.value),
+                      //   })
+                    }}
+                    currentValue={pic}
+                  />
+                </div>
+              </div>
+
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Date:</label>
+                  <div className='d-flex align-items-center position-relative w-100'>
+                    <SingleDatePicker
+                      startDate={moment().format('MM/dd/yyyy')}
+                      onCallback={(start) => {
+                        // setValues({...values, join_date: moment(start).format('yyyy-MM-DD')})
+                      }}
+                      placeholder='Select date'
+                      customInput={<input className='form-control form-control-solid' />}
+                    />
+                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                  </div>
+                </div>
+              </div>
+
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Status:</label>
+                  <FilterDropdownStatus />
+                </div>
+              </div>
             </div>
-            {/* end::Input group */}
           </PropagateWrapper>
 
           <div className='d-flex justify-content-end'>

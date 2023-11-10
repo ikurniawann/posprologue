@@ -83,8 +83,8 @@ const PurchaseOrderAdd = () => {
               <DropdownSelect value={{label: 'Pasar', value: 'as'}} />
             </div>
             <div className='col-3'>
-              <label>Tanggal Purchase</label>
-              <DropdownSelect value={{label: 'R0001', value: 'as'}} />
+              <label>PO Number</label>
+              <input className='form-control' />
             </div>
             <div className='col-3'>
               <label>Tanggal Terima</label>
@@ -185,7 +185,7 @@ const PurchaseOrderAdd = () => {
               // disabled={!isValid || !isGeneratedVariantsValid()}
               //   type='submit'
             >
-              Submit
+              Receive
             </button>
           </>
         )}

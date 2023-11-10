@@ -66,6 +66,7 @@ const DropdownSelect: FC<Props> = ({
         isOptionDisabled={isOptionDisabled}
         isClearable={isClearable}
         isDisabled={isDisabled}
+        className={className}
       />
     )
   }

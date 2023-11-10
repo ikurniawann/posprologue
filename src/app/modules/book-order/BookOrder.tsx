@@ -24,6 +24,7 @@ import UnAssignedOrder from './components/UnAssignedOrder'
 import {BookOrderProvider, useBookOrder} from './core/BookOrderProvider'
 import {UnAssignedOrderProvider, useUnassignedOrder} from './core/UnAssignedOrderProvider'
 import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvider'
+import {Spinner} from 'react-bootstrap'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
@@ -76,6 +77,7 @@ const BookOrderPage: FC = () => {
   const [request, setRequest] = useState(initialFilter)
   const [therapist, setTherapist] = useState<Array<Employee>>([])
   const {updateOutlet, setDate, outlet} = useBookOrder()
+  console.log({outlet})
 
   // console.log({events})
 
@@ -208,184 +210,192 @@ const BookOrderPage: FC = () => {
           <div className='col-9'>
             <div className='w-100 card shadow-wit-2 p-6'>
               <div style={{position: 'relative', height: '600px', overflow: 'auto'}}>
-                <DnDCalendar
-                  events={events}
-                  resources={therapist?.map((x) => ({
-                    id: x.guid,
-                    title: x.fullname,
-                    image: x.url_profile_picture,
-                  }))}
-                  draggableAccessor={(event) => !!event.isDraggable}
-                  resizableAccessor={'isResizable'}
-                  localizer={momentLocalizer(moment)}
-                  defaultView={Views.DAY}
-                  date={currentDate?.toDate()}
-                  showAllEvents
-                  views={[Views.DAY]}
-                  onSelectEvent={(item) => {
-                    const order = assignedOrderData?.response?.data.find(
-                      (x) => x.guid === item.orderId
-                    )
-                    setSelectedOrder(order)
-                    // setTimeout(() => {
-                    //   setShowAssignTherapist(true)
-                    // }, 200)
-                  }}
-                  eventPropGetter={(event) => {
-                    return {
-                      style: {
-                        color: '#252f4a',
-                        backgroundColor: event.color,
-                      },
-                    }
-                  }}
-                  components={{
-                    toolbar: (props: any) => {
-                      return (
-                        <div className='mb-3'>
-                          <div className='w-100'>
-                            <div className='d-flex flex-row align-items-center'>
-                              <div className='col-6'>
-                                <h3>Jadwal Terapis</h3>
-                              </div>
-                              <div className='col-6 d-flex justify-content-end'>
-                                <div
-                                  className='btn btn-light-primary d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
-                                  style={{width: 'max-content', paddingRight: 12}}
-                                  onClick={() => setShowSelectOutlet(true)}
-                                >
-                                  <span>{outlet!?.outlet_name}</span>
-                                  <i className='fa fa-location-dot fs-3 mb-1'></i>
+                {!outlet && (
+                  <div className='d-flex flex-row justify-content-center'>
+                    <Spinner animation='border' />
+                  </div>
+                )}
+                {outlet && (
+                  <DnDCalendar
+                    events={events}
+                    resources={therapist?.map((x) => ({
+                      id: x.guid,
+                      title: x.fullname,
+                      image: x.url_profile_picture,
+                    }))}
+                    draggableAccessor={(event) => !!event.isDraggable}
+                    resizableAccessor={'isResizable'}
+                    localizer={momentLocalizer(moment)}
+                    defaultView={Views.DAY}
+                    date={currentDate?.toDate()}
+                    showAllEvents
+                    views={[Views.DAY]}
+                    onSelectEvent={(item) => {
+                      const order = assignedOrderData?.response?.data.find(
+                        (x) => x.guid === item.orderId
+                      )
+                      setSelectedOrder(order)
+                      // setTimeout(() => {
+                      //   setShowAssignTherapist(true)
+                      // }, 200)
+                    }}
+                    eventPropGetter={(event) => {
+                      return {
+                        style: {
+                          color: '#252f4a',
+                          backgroundColor: event.color,
+                        },
+                      }
+                    }}
+                    components={{
+                      toolbar: (props: any) => {
+                        return (
+                          <div className='mb-3'>
+                            <div className='w-100'>
+                              <div className='d-flex flex-row align-items-center'>
+                                <div className='col-6'>
+                                  <h3>Jadwal Terapis</h3>
+                                </div>
+                                <div className='col-6 d-flex justify-content-end'>
+                                  <div
+                                    className='btn btn-light-primary d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
+                                    style={{width: 'max-content', paddingRight: 12}}
+                                    onClick={() => setShowSelectOutlet(true)}
+                                  >
+                                    <span>{outlet?.outlet_name}</span>
+                                    <i className='fa fa-location-dot fs-3 mb-1'></i>
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                            <div className='col-12 mt-3'>
-                              <div className='d-flex flex-row justify-content-between'>
-                                <select
-                                  className='form-select form-select-sm form-select-solid w-200px'
-                                  data-control='select2'
-                                  data-placeholder='Latest'
-                                  data-hide-search='true'
-                                  placeholder='Filter'
-                                >
-                                  <option value='0'>All</option>
-                                  <option value='1'>Order Perlu Konfirmasi</option>
-                                  <option value='2'>In Treatment</option>
-                                  <option value='3'>Order Expired</option>
-                                </select>
-                                <div className='d-flex flex-row gap-2'>
-                                  <DateRangePicker
-                                    initialSettings={{
-                                      singleDatePicker: true,
-                                      showDropdowns: true,
-                                      startDate: moment().format('MM/dd/yyyy'),
-                                    }}
-                                    onCallback={(start) => {
-                                      setCurrentDate(start)
-                                    }}
+                              <div className='col-12 mt-3'>
+                                <div className='d-flex flex-row justify-content-between'>
+                                  <select
+                                    className='form-select form-select-sm form-select-solid w-200px'
+                                    data-control='select2'
+                                    data-placeholder='Latest'
+                                    data-hide-search='true'
+                                    placeholder='Filter'
                                   >
-                                    <button
-                                      type='button'
-                                      title='This week'
-                                      aria-pressed='false'
-                                      className='fc-today-button fc-button fc-button-primary mx-3'
-                                      onClick={() => props.onNavigate('TODAY')}
+                                    <option value='0'>All</option>
+                                    <option value='1'>Order Perlu Konfirmasi</option>
+                                    <option value='2'>In Treatment</option>
+                                    <option value='3'>Order Expired</option>
+                                  </select>
+                                  <div className='d-flex flex-row gap-2'>
+                                    <DateRangePicker
+                                      initialSettings={{
+                                        singleDatePicker: true,
+                                        showDropdowns: true,
+                                        startDate: moment().format('MM/dd/yyyy'),
+                                      }}
+                                      onCallback={(start) => {
+                                        setCurrentDate(start)
+                                      }}
                                     >
-                                      {moment(currentDate).format('DD MMMM yyyy')}
-                                    </button>
-                                  </DateRangePicker>
+                                      <button
+                                        type='button'
+                                        title='This week'
+                                        aria-pressed='false'
+                                        className='fc-today-button fc-button fc-button-primary mx-3'
+                                        onClick={() => props.onNavigate('TODAY')}
+                                      >
+                                        {moment(currentDate).format('DD MMMM yyyy')}
+                                      </button>
+                                    </DateRangePicker>
 
-                                  <div className='fc-button-group btn-group'>
-                                    <button
-                                      type='button'
-                                      title='Previous week'
-                                      aria-pressed='false'
-                                      className='fc-prev-button btn btn-secondary px-5 py-2'
-                                      onClick={() => props.onNavigate('PREV')}
-                                    >
-                                      <span
-                                        className='bi fs-3 bi-chevron-left'
-                                        style={{marginTop: '4px'}}
-                                      />
-                                    </button>
-                                    <button
-                                      type='button'
-                                      title='Next week'
-                                      aria-pressed='false'
-                                      className='fc-next-button btn btn-secondary px-5 py-2'
-                                      onClick={() => props.onNavigate('NEXT')}
-                                    >
-                                      <span
-                                        className='bi fs-3 bi-chevron-right'
-                                        style={{marginTop: '4px'}}
-                                      />
-                                    </button>
+                                    <div className='fc-button-group btn-group'>
+                                      <button
+                                        type='button'
+                                        title='Previous week'
+                                        aria-pressed='false'
+                                        className='fc-prev-button btn btn-secondary px-5 py-2'
+                                        onClick={() => props.onNavigate('PREV')}
+                                      >
+                                        <span
+                                          className='bi fs-3 bi-chevron-left'
+                                          style={{marginTop: '4px'}}
+                                        />
+                                      </button>
+                                      <button
+                                        type='button'
+                                        title='Next week'
+                                        aria-pressed='false'
+                                        className='fc-next-button btn btn-secondary px-5 py-2'
+                                        onClick={() => props.onNavigate('NEXT')}
+                                      >
+                                        <span
+                                          className='bi fs-3 bi-chevron-right'
+                                          style={{marginTop: '4px'}}
+                                        />
+                                      </button>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className='col-12 mt-3'>
+                                <div className='d-flex flex-row justify-content-between align-items-center'>
+                                  <div className='d-flex flex-row gap-3'>
+                                    <span className='badge badge-danger'>
+                                      <b className='me-3'>{outlet?.order_expired || 0}</b> Order
+                                      Expired
+                                    </span>
+                                    <span className='badge badge-warning'>
+                                      <b className='me-3'>{outlet?.need_confirm || 0}</b> Order
+                                      Perlu Konfirmasi
+                                    </span>
+                                    <span className='badge badge-light-success'>
+                                      <b className='me-3'>{outlet?.in_treatment || 0}</b> In
+                                      Treatment
+                                    </span>
+                                    <span className='badge badge-success'>
+                                      <b className='me-3'>{outlet?.complete || 0}</b> Complete
+                                    </span>
                                   </div>
                                 </div>
                               </div>
                             </div>
-                            <div className='col-12 mt-3'>
-                              <div className='d-flex flex-row justify-content-between align-items-center'>
-                                <div className='d-flex flex-row gap-3'>
-                                  <span className='badge badge-danger'>
-                                    <b className='me-3'>{outlet?.order_expired || 0}</b> Order
-                                    Expired
-                                  </span>
-                                  <span className='badge badge-warning'>
-                                    <b className='me-3'>{outlet?.need_confirm || 0}</b> Order Perlu
-                                    Konfirmasi
-                                  </span>
-                                  <span className='badge badge-light-success'>
-                                    <b className='me-3'>{outlet?.in_treatment || 0}</b> In Treatment
-                                  </span>
-                                  <span className='badge badge-success'>
-                                    <b className='me-3'>{outlet?.complete || 0}</b> Complete
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
                           </div>
-                        </div>
-                      )
-                    },
-                    resourceHeader: (props: any) => {
-                      const {resource} = props
-                      return (
-                        <div className='py-2 d-flex flex-column align-items-center gap-2'>
-                          <div className='symbol symbol-50px symbol-circle'>
-                            <div
-                              className='symbol-label'
-                              style={{
-                                backgroundImage: `url(${resource?.image})`,
-                              }}
-                            ></div>
-                          </div>
-                          <span>{props.label}</span>
-                        </div>
-                      )
-                    },
-                    day: {
-                      event: (props: any) => {
-                        console.log(props)
+                        )
+                      },
+                      resourceHeader: (props: any) => {
+                        const {resource} = props
                         return (
-                          <div>
-                            <p>
-                              <b>{props.event?.data?.appoinment?.status}</b>
-                              <span className='mt-3 text-white'>
-                                {props.event?.data?.appoinment?.room}
-                              </span>
-                            </p>
-                            {/* <ul>
+                          <div className='py-2 d-flex flex-column align-items-center gap-2'>
+                            <div className='symbol symbol-50px symbol-circle'>
+                              <div
+                                className='symbol-label'
+                                style={{
+                                  backgroundImage: `url(${resource?.image})`,
+                                }}
+                              ></div>
+                            </div>
+                            <span>{props.label}</span>
+                          </div>
+                        )
+                      },
+                      day: {
+                        event: (props: any) => {
+                          console.log(props)
+                          return (
+                            <div>
+                              <p>
+                                <b>{props.event?.data?.appoinment?.status}</b>
+                                <span className='mt-3 text-white'>
+                                  {props.event?.data?.appoinment?.room}
+                                </span>
+                              </p>
+                              {/* <ul>
                               {props.event?.data?.appoinment?.treatments?.map((tr) => (
                                 <li key={tr}>{tr}</li>
                               ))}
                             </ul> */}
-                          </div>
-                        )
+                            </div>
+                          )
+                        },
                       },
-                    },
-                  }}
-                />
+                    }}
+                  />
+                )}
               </div>
             </div>
           </div>

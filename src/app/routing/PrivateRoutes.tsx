@@ -109,6 +109,9 @@ const PrivateRoutes = () => {
     () => import('../modules/raw-material-supplier/RawMaterialSupplierPage')
   )
   const SalesByProductPage = lazy(() => import('../modules/sales-by-product/SalesByProductPage'))
+  const TransferPage = lazy(() => import('../modules/transfer/TransferPage'))
+  const TransferRequestPage = lazy(() => import('../modules/transfer-request/TransferRequestPage'))
+  const TransferReceivePage = lazy(() => import('../modules/transfer-receive/TransferReceivePage'))
 
   return (
     <Routes>
@@ -193,6 +196,9 @@ const PrivateRoutes = () => {
               <PurchaseOrderApprovalPage />
               <PurchaseOrderReceivePage />
               <RawMaterialSupplierPage />
+              <TransferPage />
+              <TransferRequestPage />
+              <TransferReceivePage />
             </SuspensedView>
           }
         />

@@ -56,6 +56,26 @@ const ProductCollectionListFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           {/* begin::Input group */}
           <div className='mb-10'>
+            <label className='form-label fs-6 fw-bold'>Name:</label>
+            <input
+              type='text'
+              id='name'
+              className='form-control form-control-solid'
+              placeholder='Name'
+              value={filterValue?.name}
+              onChange={(e) =>
+                setFilterValue({
+                  ...filterValue,
+                  name: e.target.value,
+                  set_name: Boolean(e.target.value),
+                })
+              }
+            />
+          </div>
+          {/* end::Input group */}
+
+          {/* begin::Input group */}
+          <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Code:</label>
             <input
               type='text'
