@@ -193,17 +193,9 @@ export function AsideMenuMain() {
         />
       </AsideMenuItemWithSub>
       <AsideMenuItemWithSub to='/raw-material/transfer/list' icon='package' title='Transfer'>
+        <AsideMenuItem to='/raw-material/transfer/request/list' icon='category' title='Request' />
         <AsideMenuItem to='/raw-material/transfer/list' icon='category' title='Transfer' />
-        <AsideMenuItem
-          to='/raw-material/transfer/approval/list'
-          icon='category'
-          title='Approval Transfer'
-        />
-        <AsideMenuItem
-          to='/raw-material/transfer/receive/list'
-          icon='category'
-          title='Receive Transfer'
-        />
+        <AsideMenuItem to='/raw-material/transfer/receive/list' icon='category' title='Receive' />
       </AsideMenuItemWithSub>
 
       <div className='menu-item'>
