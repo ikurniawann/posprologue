@@ -63,7 +63,7 @@ const RawMaterialSupplierActionsCell: FC<Props> = ({id}) => {
               })
               .then(async (value) => {
                 if (value.isConfirmed) {
-                  await deleteItem.mutateAsync()
+                  // await deleteItem.mutateAsync()
                   swal.fire({
                     title: 'Data berhasil dihapus',
                     icon: 'success',
