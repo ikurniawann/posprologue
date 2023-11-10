@@ -9,6 +9,7 @@ import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown
 import {FilterDropdownCategory} from './FilterDropdownCategory'
 import {useLocation} from 'react-router-dom'
 import {initialFilter, initialFilterProductByVariant} from '../../../core/_models'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const ProductPriceListFilter = () => {
   const location = useLocation()
@@ -37,7 +38,7 @@ const ProductPriceListFilter = () => {
       <button
         disabled={isLoading}
         type='button'
-        className='btn btn-light-primary me-3'
+        className='btn btn-light-primary'
         data-kt-menu-trigger='click'
         data-kt-menu-placement='bottom-end'
       >
@@ -52,14 +53,21 @@ const ProductPriceListFilter = () => {
         <div className='separator border-gray-200'></div>
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Category:</label>
-            <FilterDropdownCategory
-              onValueChange={(newValue) => {
-                // setFilterValue({...filterValue, cate})
-              }}
-            />
-          </div>
+          <PropagateWrapper>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Category:</label>
+              <FilterDropdownCategory
+                onValueChange={(newValue) => {
+                  // setFilterValue({...filterValue, cate})
+                }}
+              />
+            </div>
+
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Product:</label>
+              <input type='text' className='form-control form-control-solid' />
+            </div>
+          </PropagateWrapper>
 
           <div className='d-flex justify-content-end'>
             <button

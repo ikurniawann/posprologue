@@ -42,7 +42,7 @@ const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderDummy>> = [
     },
   },
   {
-    Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='PO Number' />,
+    Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='PIC' />,
     id: 'pic',
     Cell: (props) => {
       return <PurchaseOrderPicCell po={props.data[props.row.index]} />
@@ -78,7 +78,12 @@ const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderDummy>> = [
       />
     ),
     id: 'actions',
-    Cell: ({...props}) => <PurchaseOrderActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => (
+      <PurchaseOrderActionsCell
+        id={props.data[props.row.index].id}
+        status={props.data[props.row.index].status}
+      />
+    ),
   },
 ]
 

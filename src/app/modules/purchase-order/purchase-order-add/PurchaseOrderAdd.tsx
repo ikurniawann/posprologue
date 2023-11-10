@@ -112,7 +112,7 @@ const PurchaseOrderAdd = () => {
                 <th>Price</th>
                 <th>Tax</th>
                 <th>Subtotal</th>
-                <th></th>
+                {!isReadOnly && <th></th>}
               </tr>
             </thead>
             <tbody className='text-dark mb-1 fs-6'>
@@ -183,16 +183,18 @@ const PurchaseOrderAdd = () => {
                     <td className='w-125px'>
                       {isReadOnly ? '5.550' : <input className='form-control py-3 w-125px' />}
                     </td>
-                    <td className='w-125px'>
-                      <button
-                        className='btn btn-icon btn-bg-light btn-active-color-danger btn-sm me-5'
-                        onClick={() => {
-                          onDeleteDetail(i)
-                        }}
-                      >
-                        <KTIcon iconName='trash' className='fs-3 text-danger' />
-                      </button>
-                    </td>
+                    {!isReadOnly && (
+                      <td className='w-125px'>
+                        <button
+                          className='btn btn-icon btn-bg-light btn-active-color-danger btn-sm me-5'
+                          onClick={() => {
+                            onDeleteDetail(i)
+                          }}
+                        >
+                          <KTIcon iconName='trash' className='fs-3 text-danger' />
+                        </button>
+                      </td>
+                    )}
                   </tr>
                 ))}
             </tbody>

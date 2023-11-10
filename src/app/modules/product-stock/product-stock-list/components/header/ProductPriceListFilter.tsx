@@ -1,10 +1,10 @@
-import {useEffect, useState} from 'react'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {initialQueryState, KTIcon} from '@/_metronic/helpers'
+import {KTIcon} from '@/_metronic/helpers'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import {useEffect, useState} from 'react'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {FilterDropdownCategory} from './FilterDropdownCategory'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const ProductPriceListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -56,12 +56,16 @@ const ProductPriceListFilter = () => {
         {/* begin::Content */}
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
-            {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Category:</label>
               <FilterDropdownCategory onValueChange={() => {}} />
             </div>
-            {/* end::Input group */}
+
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Product:</label>
+              {/* <FilterDropdownProduct onValueChange={() => {}} /> */}
+              <input className='form-control form-control-solid' />
+            </div>
           </PropagateWrapper>
 
           {/* begin::Actions */}
