@@ -1,4 +1,4 @@
-import {FC} from 'react'
+import {FC, ReactNode} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 
 type Props = {
@@ -8,6 +8,7 @@ type Props = {
   pickerRef?: React.LegacyRef<DateRangePicker> | undefined
   disabled?: boolean
   readOnly?: boolean
+  customInput?: ReactNode
 }
 
 const SingleDatePicker: FC<Props> = ({
@@ -17,6 +18,7 @@ const SingleDatePicker: FC<Props> = ({
   pickerRef,
   disabled,
   readOnly,
+  customInput,
 }) => {
   return (
     <DateRangePicker
@@ -28,13 +30,17 @@ const SingleDatePicker: FC<Props> = ({
       }}
       onCallback={onCallback}
     >
-      <input
-        type='text'
-        className='form-control w-100 pe-10'
-        placeholder={placeholder}
-        disabled={disabled}
-        readOnly={readOnly}
-      />
+      {customInput ? (
+        customInput
+      ) : (
+        <input
+          type='text'
+          className='form-control w-100 pe-10'
+          placeholder={placeholder}
+          disabled={disabled}
+          readOnly={readOnly}
+        />
+      )}
     </DateRangePicker>
   )
 }

@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter, initialFilterProductByVariant} from '../../../core/_models'
+import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
 
 const ProductPriceListSearchComponent = () => {
   const {setKeyword} = useQueryRequest()
@@ -32,21 +33,26 @@ const ProductPriceListSearchComponent = () => {
   )
 
   return (
-    <div className='card-title'>
-      {/* begin::Search */}
-      <div className='d-flex align-items-center position-relative my-1'>
-        <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
-        <input
-          type='text'
-          data-kt-user-table-filter='search'
-          className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search product'
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
+    <>
+      <div className='card-title'>
+        <div className='card-title min-w-125px'>
+          <FilterDropdownOutlet onValueChange={() => {}} />
+        </div>
+        {/* begin::Search */}
+        <div className='d-flex align-items-center position-relative my-1'>
+          <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
+          <input
+            type='text'
+            data-kt-user-table-filter='search'
+            className='form-control form-control-solid w-250px ps-14'
+            placeholder='Search product'
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+        {/* end::Search */}
       </div>
-      {/* end::Search */}
-    </div>
+    </>
   )
 }
 

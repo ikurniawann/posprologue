@@ -32,6 +32,7 @@ type Props = {
   loadOptions: LoadOptions<OptionType, GroupBase<OptionType>, Additional>
   onBlur?: FocusEventHandler<HTMLInputElement>
   type?: 'normal' | 'filled'
+  className?: string
 }
 
 const DropdownSelectAsyncPaginate: FC<Props> = ({
@@ -47,6 +48,7 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
   isDisabled,
   loadOptions,
   onBlur,
+  className,
   type = 'normal',
 }) => {
   if (type === 'filled') {
@@ -85,6 +87,7 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
         isClearable={isClearable}
         loadOptions={loadOptions}
         isDisabled={isDisabled}
+        className={className}
       />
     )
   }
@@ -101,6 +104,9 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
         Input: (props) => (
           <components.Input {...props} className={clsx(props.className, 'custom-dropdown-input')} />
         ),
+        Option: (props) => (
+          <components.Option {...props} className={clsx(props.className, 'text-sm font-regular')} />
+        ),
       }}
       defaultValue={value}
       isMulti={isMulti}
@@ -110,6 +116,7 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
       isSearchable
       defaultOptions
       onBlur={onBlur}
+      className={className}
       additional={defaultAdditional}
       isClearable={isClearable}
       loadOptions={loadOptions}
