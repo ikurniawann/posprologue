@@ -52,16 +52,15 @@ const RawMaterialSupplierListFilter = () => {
         <div className='separator border-gray-200'></div>
         {/* end::Separator */}
 
-        {/* begin::Content */}
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Code:</label>
+            <label className='form-label fs-6 fw-bold'>Supplier Name:</label>
             <input
               type='text'
-              id='code'
+              id='supplier_name'
               className='form-control form-control-solid'
-              placeholder='Code'
+              placeholder='Supplier name'
               value={filterValue?.code_category}
               onChange={(e) =>
                 setFilterValue({
@@ -72,16 +71,32 @@ const RawMaterialSupplierListFilter = () => {
               }
             />
           </div>
-          {/* end::Input group */}
 
-          {/* begin::Input group */}
           <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Description:</label>
+            <label className='form-label fs-6 fw-bold'>Address:</label>
             <input
               type='text'
-              id='description'
+              id='address'
               className='form-control form-control-solid'
-              placeholder='Description'
+              placeholder='Address'
+              value={filterValue?.address}
+              onChange={(e) =>
+                setFilterValue({
+                  ...filterValue,
+                  address: e.target.value,
+                  // set_description: Boolean(e.target.value),
+                })
+              }
+            />
+          </div>
+
+          <div className='mb-10'>
+            <label className='form-label fs-6 fw-bold'>Email:</label>
+            <input
+              type='text'
+              id='email'
+              className='form-control form-control-solid'
+              placeholder='Email'
               value={filterValue?.description}
               onChange={(e) =>
                 setFilterValue({
@@ -92,7 +107,24 @@ const RawMaterialSupplierListFilter = () => {
               }
             />
           </div>
-          {/* end::Input group */}
+
+          <div className='mb-10'>
+            <label className='form-label fs-6 fw-bold'>Phone Number:</label>
+            <input
+              type='text'
+              id='phone_number'
+              className='form-control form-control-solid'
+              placeholder='Phone number'
+              value={filterValue?.phone_number}
+              onChange={(e) =>
+                setFilterValue({
+                  ...filterValue,
+                  phone_number: e.target.value,
+                  set_description: Boolean(e.target.value),
+                })
+              }
+            />
+          </div>
 
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
