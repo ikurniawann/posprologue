@@ -17,6 +17,7 @@ const QUERIES = {
   CMS_LIST: 'cms-list',
   ORDER_LIST: 'order-list',
   MAPPING_OUTLET_PIC_LIST: 'mapping-outlet-list',
+  APPROVAL_CONFIGURATION_LIST: 'mapping-outlet-list',
 }
 
 export {QUERIES}

@@ -81,7 +81,7 @@ const EmployeeFormSocmed: React.FC<Props> = ({ readOnly, currents, onChange }) =
                                         isDisabled={readOnly}
                                         value={item.platform ? { label: optionsSocmed.find((x) => x.value === item.platform)?.label, value: item.platform } : null}
                                         onChange={(e: any) => handleInputChange(index, e.value, 'platform')}
-                                    />
+                                    /> 
                                 </div>
                                 <div className='col-4 mb-10'>
                                     <InputGroup

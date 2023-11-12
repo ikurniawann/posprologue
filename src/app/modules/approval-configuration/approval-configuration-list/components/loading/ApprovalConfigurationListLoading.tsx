@@ -1,4 +1,4 @@
-const OutletListLoading = () => {
+const ApprovalConfigurationListLoading = () => {
   const styles = {
     borderRadius: '0.475rem',
     boxShadow: '0 0 50px 0 rgb(82 63 105 / 15%)',
@@ -15,5 +15,5 @@ const OutletListLoading = () => {
   return <div style={{...styles, position: 'absolute', textAlign: 'center'}}>Processing...</div>
 }
 
-export { OutletListLoading }
+export { ApprovalConfigurationListLoading }
 

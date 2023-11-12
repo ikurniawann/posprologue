@@ -1,14 +1,15 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { IOutlet } from '../../core/_models'
 import { ApprovalConfigurationActionsCell } from './ApprovalConfigurationActionsCell'
 import { ApprovalConfigurationCustomHeader } from './ApprovalConfigurationCustomHeader'
+import { ApprovalConfiguration } from '../../../core/_models'
+import { IndexCell } from './IndexCell'
 
-const outletColumns: ReadonlyArray<Column<IOutlet>> = [
+const approvalConfigurationColumns: ReadonlyArray<Column<ApprovalConfiguration>> = [
   {
     Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
-    Cell: (props) => <label>{props.data[props.row.index].id}</label>
+    Cell: (props) => <IndexCell index={props.row.index + 1} />,
   },
   // {
   //   Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Configuration Name' className='min-w-125px' />,
@@ -16,7 +17,7 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   // },
   {
     Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Transaction Type' className='min-w-125px' />,
-    accessor: 'transaction_type',
+    accessor: 'activity_type',
   },
   // {
   //   Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Total' className='min-w-125px' />,
@@ -24,11 +25,13 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   // },
   {
     Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Created By' className='min-w-125px' />,
-    accessor: 'created_by',
+    id: 'created_by',
+    Cell: (props) => <label>{props.data[props.row.index]?.created_by?.full_name ?? ''}</label>,
   },
   {
     Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Person in Charge For Approval' className='min-w-125px' />,
-    accessor: 'approval',
+    id: 'approval',
+    Cell: (props) => <label>{props.data[props.row.index].approval_users[0]?.approval_user_id?.full_name}</label>,
   },
   {
     Header: (props) => (
@@ -39,5 +42,5 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   },
 ]
 
-export { outletColumns }
+export { approvalConfigurationColumns }
 
