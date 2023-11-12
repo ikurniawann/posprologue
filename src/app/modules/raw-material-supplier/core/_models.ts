@@ -6,6 +6,8 @@ export type FilterProductCategory = {
   code_category?: string
   set_name?: boolean
   name?: string
+  address?: string
+  phone_number?: string
   set_description?: boolean
   description?: string
   set_order_number?: boolean
@@ -40,6 +42,8 @@ export const initialFilter: BaseRequest<FilterProductCategory> = {
     code_category: '',
     set_name: false,
     name: '',
+    address: '',
+    phone_number: '',
     set_description: false,
     description: '',
     set_order_number: false,
