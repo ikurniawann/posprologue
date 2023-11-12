@@ -10,8 +10,8 @@ type Props = {
 const RawMaterialUnitSmallCell: FC<Props> = ({raw_material}) => {
   return (
     <div className='d-flex align-items-center'>{`${raw_material?.weight}${' '}${
-      raw_material?.large_unit_name
-    }${' '}(${raw_material?.conversion}${' '}${raw_material?.small_unit_name})`}</div>
+      raw_material?.small_unit_name
+    }${' '}(${raw_material?.conversion}${' '}${raw_material?.large_unit_name})`}</div>
   )
 }
 

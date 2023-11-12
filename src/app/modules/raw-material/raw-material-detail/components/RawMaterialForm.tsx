@@ -39,7 +39,7 @@ const rawMaterialInitialValue = {
   name: '',
   small_unit_id: '',
   large_unit_id: '',
-  conversion: 0,
+  conversion: 1,
   weight: '',
   image_thumbnail: '',
   description: '',
@@ -57,9 +57,6 @@ const RawMaterialForm = () => {
   const [largeUnitLabel, setLargeUnitLabel] = useState('')
   const [categoryOptions, setCategoryOptions] = useState<any>([])
   const [unitOptions, setUnitOptions] = useState<any>([])
-  const [newCategory, setNewCategory] = useState<{value: string; label: string} | null>(null)
-  const [newSmallUnit, setNewSmallUnit] = useState<{value: string; label: string} | null>(null)
-  const [newLargeUnit, setNewLargeUnit] = useState<{value: string; label: string} | null>(null)
   const [selectedFile, setSelectedFile] = useState<any>()
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -85,7 +82,7 @@ const RawMaterialForm = () => {
           set_description: true,
           description: '',
         },
-        limit: 10,
+        limit: 1000,
         page: 1,
         order: 'created_at',
         sort: 'DESC',
@@ -108,7 +105,7 @@ const RawMaterialForm = () => {
           set_name: false,
           name: '',
         },
-        limit: 10,
+        limit: 1000,
         page: 1,
         order: 'name',
         sort: 'ASC',
@@ -137,6 +134,34 @@ const RawMaterialForm = () => {
     }
   }
 
+  const handleCreateCategory = async (input) => {
+    const response = await createRawMaterialCategory({
+      code_category: '-',
+      name: input,
+      description: '-',
+    })
+
+    if (response) {
+      fetchCategories()
+      setValues({...values, category_id: response.response?.data?.guid})
+    }
+  }
+
+  const handleCreateUnit = async (input, type) => {
+    const response = await createRawMaterialUnit({
+      name: input,
+    })
+
+    if (response) {
+      fetchUnits()
+      if (type === 'small') {
+        setValues({...values, small_unit_id: response.response?.data?.guid})
+      } else {
+        setValues({...values, large_unit_id: response.response?.data?.guid})
+      }
+    }
+  }
+
   const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: rawMaterialScheme,
     initialValues: rawMaterialInitialValue,
@@ -147,7 +172,7 @@ const RawMaterialForm = () => {
           const data = await mediaUpload(preview)
           values.image_thumbnail = data.data.url!
         } catch (error) {
-          console.log(error)
+          console.error(error)
         }
       }
       if (!id) {
@@ -157,29 +182,6 @@ const RawMaterialForm = () => {
           })
           .catch((err) => console.error(err))
         return
-      }
-
-      if (newSmallUnit) {
-        const response = await createRawMaterialUnit({
-          name: newSmallUnit.value,
-        })
-        values.small_unit_id = response.response?.data?.guid
-      }
-
-      if (newLargeUnit) {
-        const response = await createRawMaterialUnit({
-          name: newLargeUnit.value,
-        })
-        values.large_unit_id = response.response?.data?.guid
-      }
-
-      if (newCategory) {
-        const response = await createRawMaterialCategory({
-          code_category: '-',
-          name: newCategory.value,
-          description: '-',
-        })
-        values.category_id = response.response?.data?.guid
       }
 
       updateRawMaterial(id, values)
@@ -315,20 +317,6 @@ const RawMaterialForm = () => {
                   <div className='card-title'>
                     <h2>General</h2>
                   </div>
-                  <div className='d-flex my-0'>
-                    <a
-                      href='/master-data/raw-material/list'
-                      className='btn btn-active-icon-primary btn-active-text-primary'
-                    >
-                      <span className='svg-icon svg-icon-1'>
-                        <KTSVG
-                          path='/media/icons/duotune/arrows/arr002.svg'
-                          className='svg-icon-muted svg-icon-1hx me-3'
-                        />
-                      </span>
-                      Back
-                    </a>
-                  </div>
                 </div>
               </div>
               <div className='card-body pt-0'>
@@ -357,15 +345,12 @@ const RawMaterialForm = () => {
                       }
                       onChange={(e: any) => {
                         setValues({...values, category_id: e.value})
-                        setCategoryLabel(e.label) // Update the label
+                        setCategoryLabel(e.label)
                       }}
                       isCreatable
-                      options={categoryOptions.concat(newCategory ? [newCategory] : [])}
+                      options={categoryOptions}
                       onCreateOption={(inputValue) => {
-                        const createdCategory = {value: inputValue, label: inputValue}
-                        setNewCategory(createdCategory)
-                        setCategoryLabel(inputValue) // Update the label
-                        setValues({...values, category_id: inputValue})
+                        handleCreateCategory(inputValue)
                       }}
                     />
                   </div>
@@ -415,15 +400,12 @@ const RawMaterialForm = () => {
                       }
                       onChange={(e: any) => {
                         setValues({...values, small_unit_id: e.value})
-                        setSmallUnitLabel(e.label) // Update the label
+                        setSmallUnitLabel(e.label)
                       }}
                       isCreatable
-                      options={unitOptions.concat(newSmallUnit ? [newSmallUnit] : [])}
+                      options={unitOptions}
                       onCreateOption={(inputValue) => {
-                        const createdSmallUnit = {value: inputValue, label: inputValue}
-                        setNewSmallUnit(createdSmallUnit)
-                        setSmallUnitLabel(inputValue) // Update the label
-                        setValues({...values, small_unit_id: inputValue})
+                        handleCreateUnit(inputValue, 'small')
                       }}
                     />
                   </div>
@@ -434,7 +416,13 @@ const RawMaterialForm = () => {
                       isValid={!Boolean(errors?.conversion)}
                       errorMessage={errors?.conversion}
                       value={values.conversion}
-                      onChange={handleChange('conversion')}
+                      // onChange={handleChange('conversion')}
+                      onChange={(e) => {
+                        const newValue = parseFloat(e.target.value)
+                        if (!isNaN(newValue) && newValue >= 1) {
+                          setValues({...values, conversion: newValue})
+                        }
+                      }}
                       onBlur={handleBlur('conversion')}
                       readOnly={isReadOnly}
                     />
@@ -456,12 +444,9 @@ const RawMaterialForm = () => {
                         setLargeUnitLabel(e.label) // Update the label
                       }}
                       isCreatable
-                      options={unitOptions.concat(newSmallUnit ? [newSmallUnit] : [])}
+                      options={unitOptions}
                       onCreateOption={(inputValue) => {
-                        const createdLargeUnit = {value: inputValue, label: inputValue}
-                        setNewLargeUnit(createdLargeUnit)
-                        setLargeUnitLabel(inputValue) // Update the label
-                        setValues({...values, large_unit_id: inputValue})
+                        handleCreateUnit(inputValue, 'large')
                       }}
                     />
                   </div>

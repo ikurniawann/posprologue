@@ -3,7 +3,14 @@ import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {RawMaterialListWrapper} from './raw-material-list/RawMaterialList'
 import RawMaterialDetailWrapper from './raw-material-detail/RawMaterialDetail'
 
-const rawMaterialBreadCrumbs: Array<PageLink> = []
+const rawMaterialBreadCrumbs: Array<PageLink> = [
+  {
+    title: 'Raw Material',
+    path: '/master-data/raw-material/list',
+    isSeparator: false,
+    isActive: false,
+  },
+]
 
 const addRawMaterialBreadcrumbs: Array<PageLink> = [
   {
@@ -18,6 +25,12 @@ const addRawMaterialBreadcrumbs: Array<PageLink> = [
     isSeparator: true,
     isActive: false,
   },
+  {
+    title: 'Raw Material List',
+    path: '',
+    isSeparator: false,
+    isActive: false,
+  },
 ]
 
 const RawMaterialPage = () => {
@@ -28,7 +41,7 @@ const RawMaterialPage = () => {
           path='list'
           element={
             <>
-              <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>Raw Material List</PageTitle>
+              <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>Raw Material List</PageTitle>
               <RawMaterialListWrapper />
             </>
           }
@@ -50,7 +63,7 @@ const RawMaterialPage = () => {
           path='edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>Raw Material Edit</PageTitle>
+              <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>Raw Material Edit</PageTitle>
               <RawMaterialDetailWrapper />
             </>
           }
@@ -61,7 +74,7 @@ const RawMaterialPage = () => {
           path='detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>Raw Material Detail</PageTitle>
+              <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>Raw Material Detail</PageTitle>
               <RawMaterialDetailWrapper />
             </>
           }
