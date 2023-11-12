@@ -9,11 +9,14 @@ import {RawMaterialDescriptionCell} from './RawMaterialDescriptionCell'
 import {RawMaterialUnitSmallCell} from './RawMaterialUnitSmallCell'
 
 const rawMaterialColumns: ReadonlyArray<Column<RawMaterial>> = [
-  // {
-  //   Header: (props) => <RawMaterialSelectionHeader tableProps={props} />,
-  //   id: 'selection',
-  //   Cell: ({...props}) => <RawMaterialSelectionCell id={props.data[props.row.index].id} />,
-  // },
+  {
+    Header: (props) => <RawMaterialCustomHeader tableProps={props} title='No' />,
+    id: 'no',
+    Cell: (props) => {
+      // return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+      return <label>{props.row.index + 1}</label>
+    },
+  },
   {
     Header: (props) => (
       <RawMaterialCustomHeader tableProps={props} title='Photo' className='min-w-125px' />
