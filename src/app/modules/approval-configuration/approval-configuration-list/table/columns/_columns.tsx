@@ -25,11 +25,13 @@ const approvalConfigurationColumns: ReadonlyArray<Column<ApprovalConfiguration>>
   // },
   {
     Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Created By' className='min-w-125px' />,
-    accessor: 'created_by',
+    id: 'created_by',
+    Cell: (props) => <label>{props.data[props.row.index]?.created_by?.full_name ?? ''}</label>,
   },
   {
     Header: (props) => <ApprovalConfigurationCustomHeader tableProps={props} title='Person in Charge For Approval' className='min-w-125px' />,
-    accessor: 'approval',
+    id: 'approval',
+    Cell: (props) => <label>{props.data[props.row.index].approval_users[0]?.approval_user_id?.full_name}</label>,
   },
   {
     Header: (props) => (

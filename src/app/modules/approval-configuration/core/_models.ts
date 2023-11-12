@@ -8,6 +8,22 @@ export interface ApprovalConfiguration {
   is_sequential?: boolean;
   root_path_approved?: string;
   root_path_rejected?: string;
+  approval_users?: ApprovalUser[];
+}
+
+export interface ApprovalUser {
+  id?: string;
+  approval_order_number?: number;
+  approval_user_id?: ApprovalUserID;
+  created_at?: Date;
+  created_by?: string;
+}
+
+export interface ApprovalUserID {
+  id?: string;
+  full_name?: string;
+  email?: string;
+  nik?: string;
 }
 
 export interface FilterApprovalConfiguration {

@@ -1,17 +1,13 @@
-import { FC, useEffect, useLayoutEffect } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { FC, useEffect, useLayoutEffect, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { KTCard, KTSVG, QUERIES, isNotEmpty, toAbsoluteUrl } from '../../../../_metronic/helpers'
 import { PageLink, PageTitle } from '../../../../_metronic/layout/core'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { ApprovalConfigurationFormLevel } from './ApprovalConfigurationFormLevel'
 import { useQuery } from 'react-query'
 import { createApprovalConfiguration, getApprovalConfigurationById, updateApprovalConfiguration } from '../core/_requests'
 import * as Yup from 'yup'
 import { useFormik } from 'formik'
-import { getApprovalConfigurationUserDropdown } from '@/app/core/user-management/approval=configuration-user/_requests'
-import { initialFilterApprovalConfigurationUser } from '@/app/core/user-management/approval=configuration-user/_model'
-
 const outletBreadcrumbs: Array<PageLink> = [
   {
     title: 'Approval Configuration',
@@ -39,23 +35,26 @@ const initialApprovalConfiguration = {
   approval_user: [
     {
       approval_order_number: 1,
-      approval_user_id: ''
+      approval_user_id: '',
+      full_name: '',
     }
   ]
 }
 
 const optionsTransactionType = [
-  { value: 'Type 1', label: 'Stock Opname Raw Material' },
-  { value: 'Type 2', label: 'Stock Opname Product' },
-  { value: 'Type 3', label: 'Purchase Order' },
+  { value: 'Stock Opname Raw Material', label: 'Stock Opname Raw Material' },
+  { value: 'Stock Opname Product', label: 'Stock Opname Product' },
+  { value: 'Purchase Order', label: 'Purchase Order' },
 ]
 
 const ApprovalConfigurationForm: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const location = useLocation()
   const { id } = useParams()
   const navigate = useNavigate()
   const enabledQuery: boolean = isNotEmpty(id)
-  const date = new Date()
+  const [approvaUsers, setApprovaUsers] = useState<any>([])
+  
 
   const { data: response } = useQuery(
     `${QUERIES.APPROVAL_CONFIGURATION_LIST}-approval-configuration-${id}`,
@@ -72,11 +71,10 @@ const ApprovalConfigurationForm: FC = () => {
     validationSchema: approvalConfigurationScheme,
     initialValues: initialApprovalConfiguration,
     onSubmit: async (values) => {
-
       if (!id) {
         createApprovalConfiguration(values)
           .then((data) => {
-            navigate('/user-management/approval-configuration/list')
+            navigate('/apps/user-management/approval-configuration/list')
           })
           .catch((err) => console.error(err))
         return
@@ -84,27 +82,37 @@ const ApprovalConfigurationForm: FC = () => {
 
       updateApprovalConfiguration(id, values)
         .then((data) => {
-          navigate('/user-management/approval-configuration/list')
+          navigate('/apps/user-management/approval-configuration/list')
         })
         .catch((err) => console.error(err))
     },
   })
 
   useEffect(() => {
+    if (location?.pathname?.includes('/detail')) {
+      setIsReadOnly(true)
+    }
+  }, [location])
+
+  useEffect(() => {
     if (response) {
       const data = response?.response?.data
-      setValues({
+      const approval_users = data?.approval_users? data?.approval_users?.map((item, index) => (
+        {
+          approval_order_number: item.approval_order_number || 0,
+          approval_user_id: item.approval_user_id?.id || '',
+          full_name: item.approval_user_id?.full_name || '',
+        }
+      )) : []
+      const value = {
         activity_type: data?.activity_type || '',
         root_path_approved: data?.root_path_approved || '',
         root_path_rejected: data?.root_path_rejected || '',
         is_sequential: data?.is_sequential || false,
-        approval_user: [
-          {
-            approval_order_number: 1,
-            approval_user_id: ''
-          }
-        ]
-      })
+        approval_user: approval_users
+      }
+      setValues(value)
+      setApprovaUsers(approval_users)
     }
   }, [response])
 
@@ -125,23 +133,32 @@ const ApprovalConfigurationForm: FC = () => {
                   <DropdownSelect
                     options={optionsTransactionType}
                     placeholder='Select Transaction Type'
-                    isDisabled={isView === 'true'}
+                    isDisabled={isReadOnly}
+                    value={
+                      values.activity_type ? {label: values.activity_type, value: values.activity_type} : null
+                    }
+                    onChange={(e: any) => setValues({...values, activity_type: e.label})}
                   />
                 </div>
                 <div className='col-6'>
-                  <ApprovalConfigurationFormLevel readOnly={isView === 'true'} />
+                  <ApprovalConfigurationFormLevel 
+                    readOnly={isReadOnly}
+                    currents={approvaUsers}
+                    onChange={(value: any) => {
+                      setValues({...values, approval_user: value})
+                    }} />
                 </div>
               </div>
             </div>
           </div>
-          {isView !== 'true' && (
+          {!isReadOnly && (
             <div className='d-flex justify-content-end'>
               <Link to='/apps/user-management/approval-configuration/list'>
                 <a href='#' className='btn btn-light me-5'>
                   Cancel
                 </a>
               </Link>
-              <button className='btn btn-primary'>Save Changes</button>
+              <button className='btn btn-primary'type='button'  onClick={()=>handleSubmit()}>Save Changes</button>
             </div>
           )}
         </div>
@@ -151,11 +168,14 @@ const ApprovalConfigurationForm: FC = () => {
 }
 
 const ApprovalConfigurationWrapper: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [isEdit, setIsEdit] = useState<boolean>(false)
+  const location = useLocation()
+
   return (
     <>
       <PageTitle breadcrumbs={outletBreadcrumbs}>
-        {isView === 'false' ? 'Edit Approval Configuration' : 'Add Approval Configuration'}
+        'Add Approval Configuration'
       </PageTitle>
       <ApprovalConfigurationForm />
     </>

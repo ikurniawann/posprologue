@@ -4,20 +4,16 @@ import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-selec
 import { initialFilter } from '../../human-resources/employee/core/_models'
 import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 type Props = {
-    readOnly?: boolean
+    readOnly?: boolean,
+    currents?: any,
+    onChange?: any,
 }
 
 const initialForm = {
-    socmed: '',
-    username: '',
-    url: '',
+    approval_order_number: 1,
+    approval_user_id: '',
+    full_name: '',
 }
-
-const optionsLevel = [
-    { value: 'Instagram', label: 'Dummy 1' },
-    { value: 'Tiktok', label: 'Dummy 2' },
-    { value: 'LinkedIn', label: 'Dummy 3' },
-]
 
 const loadEmployee = async (inputValue: any) => {
     try {
@@ -40,12 +36,30 @@ const loadEmployee = async (inputValue: any) => {
     }
   };
 
-const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
+const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly, currents, onChange }) => {
 
     const [formData, setFormData] = useState({
         // Initialize formData with an empty list
         items: [initialForm],
     });
+
+
+    const handleInputChange = (index: number, value: any, name: string) => {
+        const updatedItems = [...formData.items];
+        const current = updatedItems[index];
+        console.log(value)
+        updatedItems[index] = { ...current, 
+            full_name: value.label, 
+            approval_order_number: index + 1,
+            approval_user_id: value.value,
+         }; // Update the value at the specified index
+        
+        setFormData({
+            ...formData,
+            items: updatedItems,
+        });
+        onChange(updatedItems)
+    };
 
     const handleRemoveItem = (index) => {
         if (formData.items.length === 1) {
@@ -60,11 +74,18 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
             ...formData,
             items: updatedItems,
         });
+        onChange(updatedItems)
     };
 
 
     useEffect(() => {
-    }, [])
+        if (currents && currents.length > 0) {
+            setFormData({ items: currents })
+        } else {
+            setFormData({ items: [initialForm] })
+        }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [currents])
 
     return (
         <> 
@@ -78,6 +99,8 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({ readOnly }) => {
                                             loadOptions={loadEmployee}
                                             placeholder='Select Approval Level'
                                             isDisabled={readOnly}
+                                            value={item.approval_user_id !== '' ? { label: item.full_name, value: item.approval_user_id, approval_order_number: item.approval_order_number } : null}
+                                            onChange={(e: any) => handleInputChange(index, e, 'approval_user')}
                                         />
                                     </div>
                             </div>
