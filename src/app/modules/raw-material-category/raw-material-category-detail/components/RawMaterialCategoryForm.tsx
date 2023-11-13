@@ -93,20 +93,6 @@ const RawMaterialCategoryForm = () => {
                   <div className='card-title'>
                     <h2>General</h2>
                   </div>
-                  <div className='d-flex my-0'>
-                    <a
-                      href='/master-data/raw-material/category/list'
-                      className='btn btn-active-icon-primary btn-active-text-primary'
-                    >
-                      <span className='svg-icon svg-icon-1'>
-                        <KTSVG
-                          path='/media/icons/duotune/arrows/arr002.svg'
-                          className='svg-icon-muted svg-icon-1hx me-3'
-                        />
-                      </span>
-                      Back
-                    </a>
-                  </div>
                 </div>
               </div>
               <div className='card-body pt-0'>
@@ -152,16 +138,15 @@ const RawMaterialCategoryForm = () => {
                 </div>
               </div>
             </div>
-            {!isReadOnly && (
-              <div className='d-flex justify-content-end'>
-                <Link to='/master-data/raw-material/category/list'>
-                  <a href='#' className='btn btn-light me-5'>
-                    Cancel
-                  </a>
-                </Link>
-                <button className='btn btn-primary'>Save Changes</button>
-              </div>
-            )}
+
+            <div className='d-flex justify-content-end'>
+              <Link to='/master-data/raw-material/category/list'>
+                <a href='#' className='btn btn-light me-5'>
+                  Cancel
+                </a>
+              </Link>
+              {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
+            </div>
           </div>
         </form>
       </div>

@@ -3,11 +3,36 @@ import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {RawMaterialCategoryListWrapper} from './raw-material-category-list/RawMaterialCategoryList'
 import RawMaterialCategoryDetailWrapper from './raw-material-category-detail/RawMaterialCategoryDetail'
 
-const rawMaterialBreadCrumbs: Array<PageLink> = []
+const rawMaterialBreadCrumbs: Array<PageLink> = [
+  {
+    title: 'Raw Material',
+    path: '/master-data/raw-material/category/list',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
 
 const addRawMaterialBreadcrumbs: Array<PageLink> = [
   {
     title: 'Raw Material',
+    path: '/master-data/raw-material/category/list',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+  {
+    title: 'Raw Material Category List',
     path: '/master-data/raw-material/category/list',
     isSeparator: false,
     isActive: false,
@@ -28,9 +53,7 @@ const RawMaterialPage = () => {
           path='category/list'
           element={
             <>
-              <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>
-                Raw Material Category List
-              </PageTitle>
+              <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>Raw Material Category List</PageTitle>
               <RawMaterialCategoryListWrapper />
             </>
           }
@@ -54,7 +77,9 @@ const RawMaterialPage = () => {
           path='category/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>Raw Material Category Edit</PageTitle>
+              <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>
+                Edit Raw Material Category
+              </PageTitle>
               <RawMaterialCategoryDetailWrapper />
             </>
           }
@@ -62,11 +87,11 @@ const RawMaterialPage = () => {
       </Route>
       <Route element={<Outlet />}>
         <Route
-          path='detail/:id'
+          path='category/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={rawMaterialBreadCrumbs}>
-                Raw Material Category Detail
+              <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>
+                View Raw Material Category
               </PageTitle>
               <RawMaterialCategoryDetailWrapper />
             </>
