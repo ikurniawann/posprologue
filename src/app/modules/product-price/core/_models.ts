@@ -204,6 +204,8 @@ export const initialFilterProductByVariant: ProductTreatmentRequest = {
     type: '',
     set_variant: false,
     variant: '',
+    set_category_id: false,
+    category_id: '',
   },
   is_all_data: true,
   limit: 10,

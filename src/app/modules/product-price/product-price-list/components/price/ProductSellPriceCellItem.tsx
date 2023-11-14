@@ -1,3 +1,4 @@
+import {formatRupiah, removeDots} from '@/app/utils'
 import {FC, useMemo} from 'react'
 import {useProductPrice} from '../../../core/PriceProvider'
 import {VariantCombination} from '../../../core/_models'
@@ -43,6 +44,25 @@ const ProductSellPriceCellItem: FC<Props> = ({isEnd, combination}) => {
     )
   }
 
+  const getValue = useMemo(() => {
+    let discount = 0,
+      price = 0
+
+    // change from formatted value to number
+    const currentPrice = parseInt(removeDots(currentCombination?.price?.toString()))
+    const currentDiscount = parseInt(removeDots(currentCombination?.discount?.toString())) ?? 0
+
+    // run the discount logic
+    if (currentCombination?.discount_type?.value === 'percent') {
+      discount = currentDiscount ? (currentDiscount / 100) * currentPrice : 0
+      price = currentPrice - discount
+    } else {
+      price = currentPrice - currentDiscount
+    }
+
+    return formatRupiah(price)
+  }, [currentCombination])
+
   if (isEnd) {
     return (
       <div
@@ -51,8 +71,10 @@ const ProductSellPriceCellItem: FC<Props> = ({isEnd, combination}) => {
       >
         <input
           className='form-control py-2'
-          value={currentCombination?.sell_price}
+          // value={currentCombination?.sell_price}
+          value={getValue}
           onChange={onChange}
+          readOnly
         />
         {renderPriceSet()}
       </div>
@@ -62,7 +84,8 @@ const ProductSellPriceCellItem: FC<Props> = ({isEnd, combination}) => {
     <div className='w-100 p-3 d-flex flex-column justify-content-center' style={{flex: 1}}>
       <input
         className='form-control py-2'
-        value={currentCombination?.sell_price}
+        // value={currentCombination?.sell_price}
+        value={getValue}
         onChange={onChange}
       />
       {renderPriceSet()}

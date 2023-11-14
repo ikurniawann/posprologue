@@ -20,6 +20,7 @@ import {
 } from './_models'
 import {getProducts, getProductVariantMobile} from './_requests'
 import {ProductTreatmentRequest} from '../../order/core/_models'
+import {useProductPrice} from './PriceProvider'
 
 /**
  * Begin: Initial Values
@@ -53,7 +54,7 @@ const QueryResponseContext = createResponseContext<Product>(initialQueryResponse
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state, keyword} = useQueryRequest()
+  const {state, keyword, filterValue} = useQueryRequest()
   const [request, setRequest] = useState<ProductTreatmentRequest>(state)
   const updatedQuery = useMemo(() => state, [state])
   const enabledQuery: boolean = isNotEmpty(request.filter?.outlet_id)
@@ -80,21 +81,35 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   )
 
   const realData = useMemo(() => {
+    let filteredData = response?.response?.data
     if (keyword) {
-      const filteredData = response?.response?.data?.filter((x) =>
+      filteredData = response?.response?.data?.filter((x) =>
         x.name?.toLowerCase().includes(keyword?.toLowerCase())
       )
-      return {
-        ...response,
-        response: {
-          ...response?.response,
-          data: filteredData,
-        },
-      }
     }
 
-    return response
-  }, [response, keyword])
+    if (filterValue?.category_id) {
+      filteredData = response?.response?.data?.filter(
+        (x) => x.category?.id === filterValue?.category_id
+      )
+    }
+
+    if (filterValue?.name) {
+      filteredData = response?.response?.data?.filter((x) =>
+        x.name?.toLowerCase().includes((filterValue?.name || '').toLowerCase())
+      )
+    }
+
+    return {
+      ...response,
+      response: {
+        ...response?.response,
+        data: filteredData,
+      },
+    }
+
+    // return response
+  }, [response, keyword, filterValue])
 
   return (
     <QueryResponseContext.Provider

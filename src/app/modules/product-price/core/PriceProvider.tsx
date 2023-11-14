@@ -1,12 +1,15 @@
 import {capitalizeFirst} from '@/app/utils'
 import {WithChildren} from '@/_metronic/helpers'
 import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
+import {FilterProductTreatment, ProductTreatmentRequest} from '../../order/core/_models'
 import {useQueryResponse} from './QueryResponseProvider'
-import {ProductByVariant} from './_models'
+import {initialFilterProductByVariant, ProductByVariant} from './_models'
 
 type PriceContextProps = {
   selectedProduct: ProductByVariant | undefined
   selectProduct: (product: ProductByVariant | undefined) => void
+  selectedOutlet: any
+  setSelectedOutlet: (outlet: any) => void
   form: any[]
   setForm: (form: any[]) => void
   isFormValid: boolean
@@ -18,12 +21,15 @@ const PriceContext = createContext<PriceContextProps>({
   form: [],
   setForm: () => {},
   isFormValid: false,
+  selectedOutlet: undefined,
+  setSelectedOutlet: () => {},
 })
 
 const PriceProvider: FC<WithChildren> = ({children}) => {
   const {response} = useQueryResponse()
   const [selectedProduct, setSelectedProduct] = useState<ProductByVariant | undefined>(undefined)
   const [form, setForm] = useState<any[]>([])
+  const [selectedOutlet, setSelectedOutlet] = useState<any>()
 
   useEffect(() => {
     if (response && form.length === 0) {
@@ -97,6 +103,8 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
       value={{
         selectedProduct,
         selectProduct,
+        selectedOutlet,
+        setSelectedOutlet,
         form,
         setForm,
         isFormValid,

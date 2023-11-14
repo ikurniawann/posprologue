@@ -58,6 +58,11 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
           control: (provided) => ({
             ...provided,
             border: 'none',
+            borderRadius: 6,
+          }),
+          option: (provided) => ({
+            ...provided,
+            fontSize: 13,
           }),
         }}
         components={{
@@ -73,7 +78,7 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
           SelectContainer: (props) => (
             <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
           ),
-          Input: (props) => <components.Input {...props} />,
+          Input: (props) => <components.Input {...props} className='py-0' />,
         }}
         defaultValue={value}
         isMulti={isMulti}
@@ -91,8 +96,15 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
       />
     )
   }
+  console.log('kesini')
   return (
     <AsyncPaginate
+      styles={{
+        option: (provided) => ({
+          ...provided,
+          fontSize: 12,
+        }),
+      }}
       components={{
         IndicatorSeparator: null,
         Control: (props) => (
@@ -103,9 +115,6 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
         ),
         Input: (props) => (
           <components.Input {...props} className={clsx(props.className, 'custom-dropdown-input')} />
-        ),
-        Option: (props) => (
-          <components.Option {...props} className={clsx(props.className, 'text-sm font-regular')} />
         ),
       }}
       defaultValue={value}

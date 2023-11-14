@@ -1,36 +1,94 @@
-import {useEffect, useState} from 'react'
+import {useSwal} from '@/app/core/SwalProvider'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {initialQueryState, KTIcon} from '@/_metronic/helpers'
+import {KTIcon} from '@/_metronic/helpers'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import {useEffect, useState} from 'react'
+import {useLocation} from 'react-router-dom'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import Select, {components} from 'react-select'
-import clsx from 'clsx'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {initialFilterProductByVariant} from '../../../core/_models'
 import {FilterDropdownCategory} from './FilterDropdownCategory'
-import {useLocation} from 'react-router-dom'
-import {initialFilter, initialFilterProductByVariant} from '../../../core/_models'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const ProductPriceListFilter = () => {
   const location = useLocation()
-  const {updateState} = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(initialFilterProductByVariant.filter)
-  const {isLoading} = useQueryResponse()
+  const {updateState, filterValue, setFilterValue} = useQueryRequest()
+  const [category, setCategory] = useState<any>(undefined)
+  const [keyword, setKeyword] = useState<string>('')
+  const {isLoading, response} = useQueryResponse()
+  const {swal} = useSwal()
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [location.pathname])
 
   const resetData = () => {
-    setFilterValue(initialFilterProductByVariant.filter)
-    updateState({filter: initialFilterProductByVariant.filter})
+    // if ((response?.response?.data ?? []).length > 0) {
+    //   swal
+    //     ?.fire({
+    //       html: 'Apakah anda yakin ingin mengubah outlet? Data harga yang sudah diinput akan dihapus',
+    //       icon: 'warning',
+    //       buttonsStyling: false,
+    //       confirmButtonText: 'Ya, ubah!',
+    //       cancelButtonText: 'Tidak, batal',
+    //       showCancelButton: true,
+    //       customClass: {
+    //         confirmButton: 'btn fw-bold btn-danger',
+    //         cancelButton: 'btn fw-bold btn-active-light-primary',
+    //       },
+    //     })
+    //     .then(async (value) => {
+    //       if (value.isConfirmed) {
+    //         setFilterValue(initialFilterProductByVariant.filter)
+    //         setTimeout(() => {
+    //           updateState({filter: initialFilterProductByVariant.filter})
+    //         }, 500)
+    //       }
+    //     })
+    //   return
+    // }
+    setFilterValue(initialFilterProductByVariant.filter!)
+    setCategory(undefined)
+    // updateState({filter: initialFilterProductByVariant.filter})
   }
 
   const filterData = () => {
-    updateState({
-      filter: filterValue,
-      ...updateState,
+    // if ((response?.response?.data ?? []).length > 0) {
+    //   swal
+    //     ?.fire({
+    //       html: 'Apakah anda yakin ingin mengubah outlet? Data harga yang sudah diinput akan dihapus',
+    //       icon: 'warning',
+    //       buttonsStyling: false,
+    //       confirmButtonText: 'Ya, ubah!',
+    //       cancelButtonText: 'Tidak, batal',
+    //       showCancelButton: true,
+    //       customClass: {
+    //         confirmButton: 'btn fw-bold btn-danger',
+    //         cancelButton: 'btn fw-bold btn-active-light-primary',
+    //       },
+    //     })
+    //     .then(async (value) => {
+    //       if (value.isConfirmed) {
+    //         setTimeout(() => {
+    //           updateState({
+    //             filter: filterValue,
+    //             ...updateState,
+    //           })
+    //         }, 500)
+    //       }
+    //     })
+    //   return
+    // }
+    setFilterValue({
+      ...filterValue,
+      category_id: category?.value,
+      set_category_id: Boolean(category?.value),
+      name: keyword,
+      set_name: Boolean(keyword),
     })
+    // updateState({
+    //   filter: filterValue,
+    //   ...updateState,
+    // })
   }
 
   return (
@@ -57,15 +115,28 @@ const ProductPriceListFilter = () => {
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Category:</label>
               <FilterDropdownCategory
+                currentValue={category}
                 onValueChange={(newValue) => {
-                  // setFilterValue({...filterValue, cate})
+                  setCategory(newValue)
+                  // setFilterValue({
+                  //   ...filterValue,
+                  //   category_id: newValue?.value,
+                  //   set_category_id: Boolean(newValue?.value),
+                  // })
                 }}
               />
             </div>
 
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Product:</label>
-              <input type='text' className='form-control form-control-solid' />
+              <input
+                type='text'
+                className='form-control form-control-solid'
+                value={keyword}
+                onChange={(e) => {
+                  setKeyword(e.target.value)
+                }}
+              />
             </div>
           </PropagateWrapper>
 

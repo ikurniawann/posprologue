@@ -86,7 +86,7 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
       loadOptions={loadOptions}
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
-      className='min-w-300px'
+      // className='min-w-300px'
       isClearable
       type='filled'
     />

@@ -116,6 +116,6 @@ export const initialFilter: BaseRequest<FilterProduct> = {
   },
   limit: 10,
   page: 1,
-  order: 'created_at',
-  sort: 'DESC',
+  order: 'name',
+  sort: 'ASC',
 }

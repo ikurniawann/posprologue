@@ -60,20 +60,6 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
-    ),
-    id: 'price',
-    Cell: ({...props}) => <ProductPriceCell product={props.data[props.row.index]} />,
-  },
-  {
-    Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Sell Price' className='min-w-125px pb-3' />
-    ),
-    id: 'sell_price',
-    Cell: ({...props}) => <ProductSellPriceCell product={props.data[props.row.index]} />,
-  },
-  {
-    Header: (props) => (
       <ProductCustomHeader tableProps={props} title='HPP' className='min-w-125px pb-3 ps-3' />
     ),
     id: 'hpp',
@@ -81,10 +67,24 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   },
   {
     Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
+    ),
+    id: 'price',
+    Cell: ({...props}) => <ProductPriceCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Discount' className='min-w-125px pb-3 ps-3' />
     ),
     id: 'discount',
     Cell: ({...props}) => <ProductDiscountCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Sell Price' className='min-w-125px pb-3' />
+    ),
+    id: 'sell_price',
+    Cell: ({...props}) => <ProductSellPriceCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

@@ -1,3 +1,4 @@
+import {initialFilterProductByVariant} from '@/app/modules/product-price/core/_models'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {KTIcon} from '@/_metronic/helpers'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
@@ -7,10 +8,10 @@ import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {FilterDropdownCategory} from './FilterDropdownCategory'
 
 const ProductPriceListFilter = () => {
-  const {updateState} = useQueryRequest()
+  const {updateState, filterValue, setFilterValue} = useQueryRequest()
   const {isLoading} = useQueryResponse()
-  const [role, setRole] = useState<string | undefined>()
-  const [lastLogin, setLastLogin] = useState<string | undefined>()
+  const [category, setCategory] = useState<any>(undefined)
+  const [keyword, setKeyword] = useState<string>('')
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -18,6 +19,8 @@ const ProductPriceListFilter = () => {
 
   const resetData = () => {
     // updateState({filter: undefined, ...initialQueryState})
+    setFilterValue(initialFilterProductByVariant.filter!)
+    setCategory(undefined)
   }
 
   const filterData = () => {
@@ -25,6 +28,13 @@ const ProductPriceListFilter = () => {
     //   filter: {role, last_login: lastLogin},
     //   ...initialQueryState,
     // })
+    setFilterValue({
+      ...filterValue,
+      category_id: category?.value,
+      set_category_id: Boolean(category?.value),
+      name: keyword,
+      set_name: Boolean(keyword),
+    })
   }
 
   return (
@@ -58,13 +68,24 @@ const ProductPriceListFilter = () => {
           <PropagateWrapper>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Category:</label>
-              <FilterDropdownCategory onValueChange={() => {}} />
+              <FilterDropdownCategory
+                currentValue={category}
+                onValueChange={(newValue) => {
+                  setCategory(newValue)
+                }}
+              />
             </div>
 
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Product:</label>
               {/* <FilterDropdownProduct onValueChange={() => {}} /> */}
-              <input className='form-control form-control-solid' />
+              <input
+                className='form-control form-control-solid'
+                value={keyword}
+                onChange={(e) => {
+                  setKeyword(e.target.value)
+                }}
+              />
             </div>
           </PropagateWrapper>
 
@@ -73,7 +94,7 @@ const ProductPriceListFilter = () => {
             <button
               type='button'
               disabled={isLoading}
-              onClick={filterData}
+              onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='reset'
@@ -83,7 +104,7 @@ const ProductPriceListFilter = () => {
             <button
               disabled={isLoading}
               type='button'
-              onClick={resetData}
+              onClick={filterData}
               className='btn btn-primary fw-bold px-6'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'

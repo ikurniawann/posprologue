@@ -13,12 +13,12 @@ import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import axios from 'axios'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
+import {ProductByVariant} from '@/app/modules/product-price/core/_models'
 
 const ProductTable = () => {
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const {page, totalCount} = useQueryResponsePagination()
-  console.log({page})
   const data = useMemo(() => products, [products])
   const columns = useMemo(() => productsColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
@@ -34,7 +34,7 @@ const ProductTable = () => {
 
   return (
     <KTCardBody className='py-4'>
-      <div className='table-responsive no-padding-table'>
+      <div className='table-responsive'>
         <table
           id='kt_table_users'
           className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -42,21 +42,21 @@ const ProductTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<Product>) => (
+              {headers.map((column: ColumnInstance<ProductByVariant>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<Product>, i) => {
+              rows.map((row: Row<ProductByVariant>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
             ) : (
               <tr>
                 <td colSpan={7}>
-                  <div className='d-flex text-center w-100 align-content-center justify-content-center'>
+                  <div className='d-flex text-center w-100 align-content-center justify-content-center py-5'>
                     No matching records found
                   </div>
                 </td>

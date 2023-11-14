@@ -2,6 +2,7 @@ import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react
 import {useQuery} from 'react-query'
 import {
   initialQueryState,
+  isNotEmpty,
   PaginationState,
   QUERIES,
   WithChildren,
@@ -12,6 +13,9 @@ import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {useQueryRequest} from './QueryRequestProvider'
 import {FilterProduct, initialFilter, Product} from './_models'
 import {getProducts} from './_requests'
+import {ProductTreatmentRequest} from '../../order/core/_models'
+import {ProductByVariantQueryResponse} from '../../product-price/core/_models'
+import {getProductVariantMobile} from '../../product-price/core/_requests'
 
 /**
  * Begin: Initial Values
@@ -25,10 +29,10 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * called everywhere, as long as it wrapped inside the context
  */
 type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<Product>> | undefined
+  response?: ProductByVariantQueryResponse | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterProduct>
+  request: ProductTreatmentRequest
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
@@ -41,9 +45,10 @@ const QueryResponseContext = createResponseContext<Product>(initialQueryResponse
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterProduct>>(state)
+  const {state, keyword, filterValue} = useQueryRequest()
+  const [request, setRequest] = useState<ProductTreatmentRequest>(state)
   const updatedQuery = useMemo(() => state, [state])
+  const enabledQuery: boolean = isNotEmpty(request.filter?.outlet_id)
 
   useEffect(() => {
     if (request !== updatedQuery) {
@@ -58,13 +63,49 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getProducts(request)
+      return getProductVariantMobile({
+        ...request,
+        filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
+      })
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {cacheTime: 0, enabled: enabledQuery, keepPreviousData: true, refetchOnWindowFocus: false}
   )
 
+  const realData = useMemo(() => {
+    let filteredData = response?.response?.data
+    if (keyword) {
+      filteredData = response?.response?.data?.filter((x) =>
+        x.name?.toLowerCase().includes(keyword?.toLowerCase())
+      )
+    }
+
+    if (filterValue?.category_id) {
+      filteredData = response?.response?.data?.filter(
+        (x) => x.category?.id === filterValue?.category_id
+      )
+    }
+
+    if (filterValue?.name) {
+      filteredData = response?.response?.data?.filter((x) =>
+        x.name?.toLowerCase().includes((filterValue?.name || '').toLowerCase())
+      )
+    }
+
+    return {
+      ...response,
+      response: {
+        ...response?.response,
+        data: filteredData,
+      },
+    }
+
+    // return response
+  }, [response, keyword, filterValue])
+
   return (
-    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+    <QueryResponseContext.Provider
+      value={{isLoading: isFetching, refetch, response: realData, request}}
+    >
       {children}
     </QueryResponseContext.Provider>
   )

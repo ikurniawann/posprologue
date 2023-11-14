@@ -5,15 +5,20 @@ import {Product} from './_models'
 type PriceContextProps = {
   selectedProduct: Product | undefined
   selectProduct: (product: Product | undefined) => void
+  selectedOutlet: any
+  setSelectedOutlet: (outlet: any) => void
 }
 
 const PriceContext = createContext<PriceContextProps>({
   selectedProduct: undefined,
   selectProduct: () => {},
+  selectedOutlet: undefined,
+  setSelectedOutlet: () => {},
 })
 
 const PriceProvider: FC<WithChildren> = ({children}) => {
   const [selectedProduct, setSelectedProduct] = useState<Product | undefined>(undefined)
+  const [selectedOutlet, setSelectedOutlet] = useState<any>()
 
   const selectProduct = (product: Product | undefined) => {
     setSelectedProduct(product)
@@ -23,6 +28,8 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
       value={{
         selectedProduct,
         selectProduct,
+        selectedOutlet,
+        setSelectedOutlet,
       }}
     >
       {children}

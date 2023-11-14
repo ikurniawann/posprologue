@@ -115,6 +115,10 @@ export type FilterProductTreatment = {
   type?: string
   set_variant?: boolean
   variant?: string
+  set_category_id?: boolean
+  category_id?: string
+  set_name?: boolean
+  name?: string
 }
 
 export const initialFilter: BaseRequest<FilterProductPrice> = {
