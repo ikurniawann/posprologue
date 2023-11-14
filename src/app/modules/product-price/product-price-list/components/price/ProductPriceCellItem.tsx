@@ -1,3 +1,4 @@
+import {formatRupiah, removeDots} from '@/app/utils'
 import {FC, useMemo} from 'react'
 import {useProductPrice} from '../../../core/PriceProvider'
 import {VariantCombination} from '../../../core/_models'
@@ -16,11 +17,19 @@ const ProductPriceCellItem: FC<Props> = ({isEnd, combination}) => {
   }, [form])
 
   const onChange = (e) => {
+    let price = e.target.value?.replaceAll('.', '')
+    if (price?.length) {
+      try {
+        price = parseInt(price)?.toString()
+      } catch (error) {
+        price = '0'
+      }
+    }
     const copyForm = form.slice(0)
     setForm(
       copyForm.map((x) => {
         if (x.product_variant_sku === combination.sku) {
-          return {...x, price: e.target.value}
+          return {...x, price: price?.length ? formatRupiah(price) : ''}
         }
 
         return x
@@ -43,24 +52,25 @@ const ProductPriceCellItem: FC<Props> = ({isEnd, combination}) => {
     )
   }
 
+  const getValue = useMemo(() => {
+    const inNum = parseInt(removeDots(currentCombination?.price?.toString()))
+    return formatRupiah(inNum ?? 0)
+  }, [currentCombination])
+
   if (isEnd) {
     return (
       <div
         className='border-bottom-dashed w-100 p-3 d-flex flex-column justify-content-center'
         style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
       >
-        <input
-          className='form-control py-2'
-          value={currentCombination?.price}
-          onChange={onChange}
-        />
+        <input className='form-control py-2' value={getValue} onChange={onChange} />
         {renderPriceSet()}
       </div>
     )
   }
   return (
     <div className='w-100 p-3 d-flex flex-column justify-content-center' style={{flex: 1}}>
-      <input className='form-control py-2' value={currentCombination?.price} onChange={onChange} />
+      <input className='form-control py-2' value={getValue} onChange={onChange} />
       {renderPriceSet()}
     </div>
   )

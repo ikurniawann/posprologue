@@ -3,10 +3,12 @@ import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter, initialFilterProductByVariant} from '../../../core/_models'
-import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 
 const ProductPriceListSearchComponent = () => {
   const {setKeyword} = useQueryRequest()
+  const {selectedOutlet, setSelectedOutlet} = useProductPrice()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -36,7 +38,12 @@ const ProductPriceListSearchComponent = () => {
     <>
       <div className='card-title'>
         <div className='card-title min-w-125px'>
-          <FilterDropdownOutlet onValueChange={() => {}} />
+          <FilterDropdownOutlet
+            currentValue={selectedOutlet}
+            onValueChange={(newValue) => {
+              setSelectedOutlet(newValue)
+            }}
+          />
         </div>
         {/* begin::Search */}
         <div className='d-flex align-items-center position-relative my-1'>

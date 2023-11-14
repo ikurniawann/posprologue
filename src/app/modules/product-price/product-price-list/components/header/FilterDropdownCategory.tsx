@@ -8,6 +8,7 @@ import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {FC, useEffect, useState} from 'react'
 import {MultiValue} from 'react-select'
 import {FilterProductCategory} from '@/app/modules/product-category/core/_models'
+import {getProductCategories} from '@/app/modules/product-category/core/_requests'
 
 type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
@@ -36,11 +37,11 @@ const FilterDropdownCategory: FC<Props> = ({currentValue, onValueChange}) => {
         order: 'name',
       } as BaseRequest<FilterProductCategory>
 
-      const resp = await getOutlets(body)
+      const resp = await getProductCategories(body)
       if (resp?.response?.data) {
         const {data} = resp.response
         return {
-          options: data?.map((x) => ({label: x.name, value: x.guid})),
+          options: data?.map((x) => ({label: x.name, value: x.id})),
           hasMore: page < (resp?.response?.total_page || 0),
         }
       }

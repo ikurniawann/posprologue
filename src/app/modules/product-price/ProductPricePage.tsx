@@ -2,7 +2,20 @@ import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {ProductPriceListWrapper} from './product-price-list/ProductPriceList'
 
-const productPriceBreadcrumbs: Array<PageLink> = []
+const productPriceBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'Product Price',
+    path: '#',
+    isSeparator: false,
+    isActive: true,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
 
 const ProductPricePage = () => {
   return (
@@ -12,7 +25,7 @@ const ProductPricePage = () => {
           path='/product-price'
           element={
             <>
-              <PageTitle breadcrumbs={productPriceBreadcrumbs}>Product Price</PageTitle>
+              <PageTitle breadcrumbs={productPriceBreadcrumbs}>Product Price List</PageTitle>
               <ProductPriceListWrapper />
             </>
           }
