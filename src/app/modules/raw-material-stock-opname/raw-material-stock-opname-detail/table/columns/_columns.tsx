@@ -3,6 +3,7 @@ import { Column } from 'react-table'
 import { RawMaterialStockOpnameDetailCustomHeader } from './RawMaterialStockOpnameDetailCustomHeader'
 import { Product } from '../../core/_models'
 import { RawMaterialStockOpnameDetailActionsCell } from './RawMaterialStockOpnameDetailActionsCell'
+import { RawMaterialStockOpnameDetailActualStockCell } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/columns/RawMaterialStockOpnameDetailActualStockCell'
 
 const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<Product>> = [
   {
@@ -10,20 +11,21 @@ const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<Product>> = [
     id: 'no',
     Cell: (props) => {
       return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
-    },
+    }
   },
   {
     Header: (props) => (
-      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Code' className='min-w-125px pb-3' />
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Code' className='min-w-75px pb-3' />
     ),
     accessor: 'name',
+    width: 250,
     Cell: ({ ...props }) => (
       <span>SK-12345</span>
     ),
   },
   {
     Header: (props) => (
-      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Name' className='min-w-125px pb-3' />
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Name' className='min-w-75px pb-3' />
     ),
     id: 'category',
     Cell: ({ ...props }) => (
@@ -32,7 +34,7 @@ const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Category' className='min-w-75px pb-3' />
     ),
     id: 'variant',
     Cell: ({ ...props }) => (
@@ -41,7 +43,7 @@ const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Stock System' className='min-w-125px pb-3' />
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Stock System' className='min-w-30px pb-3' />
     ),
     id: 'Sell Price',
     Cell: ({ ...props }) => (
@@ -50,30 +52,19 @@ const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Actual Stock' className='min-w-125px pb-3' />
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Actual Stock' className='min-w-100px pb-3' />
     ),
     id: 'Stock',
-    Cell: ({ ...props }) => (
-      <div class="input-group">
-        <input type="text" class="form-control w-30px" placeholder="" aria-label="" aria-describedby="basic-addon2" />
-        <div class="input-group-text" id="basic-addon2">
-          <select className='me-5'>
-            <option>small</option>
-            <option>large</option>
-          </select>
-          unit
-        </div>
-      </div>
-    ),
+    Cell: ({ ...props }) => <RawMaterialStockOpnameDetailActualStockCell />,
   },
   {
     Header: (props) => (
-      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Reason' className='min-w-125px pb-3 ps-3' />
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Reason' className='min-w-100px pb-3 ps-3' />
     ),
     id: 'Reason',
     Cell: ({ ...props }) => (
-      <div class="input-group ms-3">
-        <input type="text" class="form-control w-100px" placeholder="" aria-label="" aria-describedby="basic-addon2" />
+      <div class="input-group">
+        <input type="text" class="form-control w-150px" placeholder="" aria-label="" aria-describedby="basic-addon2" />
       </div>
     ),
   },

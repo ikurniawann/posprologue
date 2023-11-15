@@ -76,7 +76,7 @@ const ProductPriceListToolbar = () => {
 
   return (
     <div>
-      <div className='d-flex align-items-start' data-kt-user-table-toolbar='base'>
+      <div className='d-flex align-items-center' data-kt-user-table-toolbar='base'>
         {/* <ProductPriceListSearchComponent /> */}
         <Select
           styles={{
@@ -137,7 +137,7 @@ const ProductPriceListToolbar = () => {
             Input: (props) => <components.Input {...props} />,
           }}
           options={enumStatusOptions}
-          className='min-w-100px me-5'
+          className='min-w-100px w-180px me-5'
           placeholder='Status'
           // value={value}
           // onChange={onChange}

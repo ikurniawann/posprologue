@@ -10,14 +10,15 @@ import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/Input
 import {useFormik} from 'formik'
 import { RawMaterialStockOpnameDetailList } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/RawMaterialStockOpnameDetailList'
 import { ModalRawMaterialStockOpnameConfirmation } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/ModalRawMaterialStockOpnameConfirmation'
+import moment from 'moment'
 
 const rawMaterialCategoryScheme = Yup.object().shape({
   date: Yup.string().required('Date tidak boleh kosong'),
-  remarks: Yup.string().required('Remarks tidak boleh kosong'),
+  remarks: Yup.string(),
 })
 
 const rawMaterialCategoryInitialValue = {
-  date: '',
+  date: moment().format("YYYY-MM-DD"),
   remarks: '',
 }
 
@@ -45,20 +46,6 @@ const RawMaterialStockOpnameForm = () => {
                   <div className='card-title'>
                     <h2>General Information</h2>
                   </div>
-                  <div className='d-flex my-0'>
-                    <a
-                      href='/raw-material/stock-raw-material/stock-opname'
-                      className='btn btn-active-icon-primary btn-active-text-primary'
-                    >
-                      <span className='svg-icon svg-icon-1'>
-                        <KTSVG
-                          path='/media/icons/duotune/arrows/arr002.svg'
-                          className='svg-icon-muted svg-icon-1hx me-3'
-                        />
-                      </span>
-                      Back
-                    </a>
-                  </div>
                 </div>
               </div>
               <div className='card-body pt-0'>
@@ -77,7 +64,7 @@ const RawMaterialStockOpnameForm = () => {
                     />
                   </div>
                   <div className='col-md-6 mb-10'>
-                    <label className='required form-label'>Remarks</label>
+                    <label className='form-label'>Remarks</label>
                     <InputTextAreaGroup
                       value={values.remarks}
                       placeholder='Remarks'
