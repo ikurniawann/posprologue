@@ -2,12 +2,12 @@ import clsx from 'clsx'
 import {FC, PropsWithChildren, useMemo} from 'react'
 import {HeaderProps} from 'react-table'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter, ProductCategory} from '../../../core/_models'
+import {initialFilter, Supplier} from '../../../core/_models'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<ProductCategory>>
+  tableProps: PropsWithChildren<HeaderProps<Supplier>>
 }
 const RawMaterialSupplierCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id

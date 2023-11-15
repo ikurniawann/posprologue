@@ -1,17 +1,17 @@
-import { KTCardBody } from '@/_metronic/helpers'
-import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
-import { useMemo } from 'react'
-import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
+import {KTCardBody} from '@/_metronic/helpers'
+import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
+import {useMemo} from 'react'
+import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
 import {
   useQueryResponseData,
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
-import { ProductCategory } from '../../core/_models'
-import { RawMaterialSupplierListPagination } from '../components/pagination/RawMaterialSupplierListPagination'
-import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
-import { CustomRow } from './columns/CustomRow'
-import { rawMaterialSupplierColumns } from './columns/_columns'
+import {Supplier} from '../../core/_models'
+import {RawMaterialSupplierListPagination} from '../components/pagination/RawMaterialSupplierListPagination'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
+import {rawMaterialSupplierColumns} from './columns/_columns'
 
 const RawMaterialSupplierTable = () => {
   const products = useQueryResponseData()
@@ -40,14 +40,14 @@ const RawMaterialSupplierTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<ProductCategory>) => (
+              {headers.map((column: ColumnInstance<Supplier>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<ProductCategory>, i) => {
+              rows.map((row: Row<Supplier>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
@@ -69,5 +69,4 @@ const RawMaterialSupplierTable = () => {
   )
 }
 
-export { RawMaterialSupplierTable }
-
+export {RawMaterialSupplierTable}

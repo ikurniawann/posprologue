@@ -13,36 +13,31 @@ const rawMaterialSupplierColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <RawMaterialSupplierCustomHeader tableProps={props} title='Supplier' className='min-w-125px' />
+      <RawMaterialSupplierCustomHeader
+        tableProps={props}
+        title='Supplier'
+        className='min-w-125px'
+      />
     ),
-    id: 'supplier',
-    Cell: ({...props}) => (
-      <label>Supplier {props.row.index + 1 + props.initialState.pageIndex * 10}</label>
-    ),
+    accessor: 'name',
   },
   {
     Header: (props) => (
       <RawMaterialSupplierCustomHeader tableProps={props} title='Code' className='min-w-125px' />
     ),
-    accessor: 'code_category',
+    accessor: 'code_supplier',
   },
   {
     Header: (props) => (
       <RawMaterialSupplierCustomHeader tableProps={props} title='Address' className='min-w-125px' />
     ),
-    id: 'address',
-    Cell: ({...props}) => (
-      <label>Address {props.row.index + 1 + props.initialState.pageIndex * 10}</label>
-    ),
+    accessor: 'address',
   },
   {
     Header: (props) => (
       <RawMaterialSupplierCustomHeader tableProps={props} title='Email' className='min-w-125px' />
     ),
-    id: 'email',
-    Cell: ({...props}) => (
-      <label>Email {props.row.index + 1 + props.initialState.pageIndex * 10}</label>
-    ),
+    accessor: 'email',
   },
   {
     Header: (props) => (
@@ -52,10 +47,7 @@ const rawMaterialSupplierColumns: ReadonlyArray<Column<Product>> = [
         className='min-w-125px'
       />
     ),
-    id: 'phone_number',
-    Cell: ({...props}) => (
-      <label>Phone Number {props.row.index + 1 + props.initialState.pageIndex * 10}</label>
-    ),
+    accessor: 'phone_number',
   },
   {
     Header: (props) => (
@@ -66,7 +58,7 @@ const rawMaterialSupplierColumns: ReadonlyArray<Column<Product>> = [
       />
     ),
     id: 'actions',
-    Cell: ({...props}) => <RawMaterialSupplierActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <RawMaterialSupplierActionsCell id={props.data[props.row.index].guid} />,
   },
 ]
 

@@ -1,56 +1,51 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
-export type FilterProductCategory = {
-  set_code_category?: boolean
-  code_category?: string
+export type FilterSupplier = {
   set_name?: boolean
   name?: string
+  set_address?: boolean
   address?: string
+  set_code_supplier?: boolean
+  code_supplier?: string
+  set_phone_number?: boolean
   phone_number?: string
-  set_description?: boolean
-  description?: string
-  set_order_number?: boolean
-  order_number?: number
+  set_email?: boolean
+  email?: string
 }
 
-export type ProductCategory = {
-  id?: string
+export type Supplier = {
+  guid?: string
+  code_supplier?: string
   name?: string
+  address?: string
+  email?: string
+  phone_number?: string
+  long?: string
+  lat?: string
   created_at?: Date
   created_by?: string
-  updated_at?: null
-  updated_by?: null
-  description?: string
-  order_number?: number
-  code_category?: string
-  image_thumbnail_url?: string
+  updated_at?: Date
+  updated_by?: string
 }
 
-export type ProductQueryResponse = BaseResponse<Array<ProductCategory>>
+export type SupplierQueryResponse = BaseResponse<Array<Supplier>>
 
-export const initialProduct: ProductCategory = {
-  name: 'Category A',
-  code_category: 'CA',
-  description: '',
-  image_thumbnail_url: 'https://placehold.co/500',
-}
-
-export const initialFilter: BaseRequest<FilterProductCategory> = {
+export const initialFilter: BaseRequest<FilterSupplier> = {
   filter: {
-    set_code_category: false,
-    code_category: '',
     set_name: false,
     name: '',
+    set_address: false,
     address: '',
+    set_code_supplier: false,
+    code_supplier: '',
+    set_phone_number: false,
     phone_number: '',
-    set_description: false,
-    description: '',
-    set_order_number: false,
-    order_number: 0,
+    set_email: false,
+    email: '',
   },
   limit: 10,
   page: 1,
   order: 'created_at',
-  sort: 'DESC',
+  sort: 'ASC',
 }
