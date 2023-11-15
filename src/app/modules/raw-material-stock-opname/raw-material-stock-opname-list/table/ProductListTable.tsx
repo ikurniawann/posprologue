@@ -33,7 +33,7 @@ const ProductTable = () => {
 
   return (
     <KTCardBody className='py-4'>
-      <div className='table-responsive no-padding-table'>
+      <div className='table-responsive'>
         <table
           id='kt_table_users'
           className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'

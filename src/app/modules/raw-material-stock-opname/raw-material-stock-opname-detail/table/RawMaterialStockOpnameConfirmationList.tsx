@@ -35,12 +35,12 @@ const RawMaterialStockOpnameConfirmationList = () => {
         <div className='card-header'>
           <div className='d-flex w-100 justify-content-between align-items-center'>
             <div className='card-title'>
-              <h2>Confirmation</h2>
+              <h2>Stock Opname Confirmation</h2>
             </div>
           </div>
         </div>
         <div className='card-body'>
-          <div className='table-responsive no-padding-table'>
+          <div className='table-responsive'>
             <table
               id='kt_table_users'
               className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
