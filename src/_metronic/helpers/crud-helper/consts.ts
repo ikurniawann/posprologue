@@ -18,6 +18,7 @@ const QUERIES = {
   ORDER_LIST: 'order-list',
   MAPPING_OUTLET_PIC_LIST: 'mapping-outlet-list',
   APPROVAL_CONFIGURATION_LIST: 'mapping-outlet-list',
+  RAW_MATERIAL_STOCK_LIST: 'raw-material-stock-list',
 }
 
 export {QUERIES}

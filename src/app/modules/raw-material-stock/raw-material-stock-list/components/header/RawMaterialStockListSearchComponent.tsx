@@ -3,9 +3,9 @@ import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
-import { ProductPriceListToolbar } from './ProductPriceListToolbar'
+import { RawMaterialStockListToolbar } from './RawMaterialStockListToolbar'
 
-const ProductPriceListSearchComponent = () => {
+const RawMaterialStockListSearchComponent = () => {
   const {updateState} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
@@ -17,7 +17,12 @@ const ProductPriceListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({filter: {...initialFilter.filter, name: searchTerm}, ...updateState})
+        const parsedJsonObject = JSON.parse(localStorage!.getItem('raw_material_stock_filter')!)
+        if(parsedJsonObject){
+          initialFilter.filter!.outlet_id = parsedJsonObject?.outlet_id!
+        }
+        updateState({filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)}, ...updateState})
+        localStorage.setItem('raw_material_stock_filter', JSON.stringify({...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)}))
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
@@ -39,9 +44,9 @@ const ProductPriceListSearchComponent = () => {
         />
       </div>
       {/* end::Search */}
-      <ProductPriceListToolbar />
+      <RawMaterialStockListToolbar />
     </div>
   )
 }
 
-export {ProductPriceListSearchComponent}
+export {RawMaterialStockListSearchComponent}

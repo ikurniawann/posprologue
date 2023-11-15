@@ -10,8 +10,8 @@ import {
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {useQueryRequest} from './QueryRequestProvider'
-import {FilterProduct, initialFilter, Product} from './_models'
-import {getProducts} from './_requests'
+import {FilterRawMaterialStock, initialFilter, RawMaterialStock} from './_models'
+import {getRawMaterialStocks} from './_requests'
 
 /**
  * Begin: Initial Values
@@ -24,25 +24,25 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * It used for context response wrapper, so the response can
  * called everywhere, as long as it wrapped inside the context
  */
-type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<Product>> | undefined
+type RawMaterialStockQueryResponseContextProps = {
+  response?: BaseResponse<Array<RawMaterialStock>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterProduct>
+  request: BaseRequest<FilterRawMaterialStock>
 }
 
-function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
+function createResponseContext<T>(initialState: RawMaterialStockQueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<Product>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<RawMaterialStock>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterProduct>>(state)
+  const [request, setRequest] = useState<BaseRequest<FilterRawMaterialStock>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -56,9 +56,9 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.RAW_MATERIAL_STOCK_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getProducts(request)
+      return getRawMaterialStocks(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

@@ -7,7 +7,7 @@ import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 const PRODUCT_API_URL = '/product-services'
 const GET_PRODUCT_CATEGORY = '/product/category/list'
 const GET_PRODUCT_CATEGORY_BY_ID_URL = '/product/category'
-
+ 
 const getProductCategories = (
   body: BaseRequest<FilterProductCategory>
 ): Promise<ProductQueryResponse> => {

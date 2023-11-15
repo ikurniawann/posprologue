@@ -7,7 +7,7 @@ import {
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
 
-const ProductPriceListPagination = () => {
+const RawMaterialStockListPagination = () => {
   const pagination = useQueryResponsePagination()
   const isLoading = useQueryResponseLoading()
   const {updateState} = useQueryRequest()
@@ -36,4 +36,4 @@ const ProductPriceListPagination = () => {
   )
 }
 
-export {ProductPriceListPagination}
+export {RawMaterialStockListPagination}
