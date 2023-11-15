@@ -61,12 +61,12 @@ const RawMaterialSupplierListFilter = () => {
               id='supplier_name'
               className='form-control form-control-solid'
               placeholder='Supplier name'
-              value={filterValue?.code_category}
+              value={filterValue?.name}
               onChange={(e) =>
                 setFilterValue({
                   ...filterValue,
-                  code_category: e.target.value,
-                  set_code_category: Boolean(e.target.value),
+                  name: e.target.value,
+                  set_name: Boolean(e.target.value),
                 })
               }
             />
@@ -84,7 +84,7 @@ const RawMaterialSupplierListFilter = () => {
                 setFilterValue({
                   ...filterValue,
                   address: e.target.value,
-                  // set_description: Boolean(e.target.value),
+                  set_address: Boolean(e.target.value),
                 })
               }
             />
@@ -97,12 +97,12 @@ const RawMaterialSupplierListFilter = () => {
               id='email'
               className='form-control form-control-solid'
               placeholder='Email'
-              value={filterValue?.description}
+              value={filterValue?.email}
               onChange={(e) =>
                 setFilterValue({
                   ...filterValue,
-                  description: e.target.value,
-                  set_description: Boolean(e.target.value),
+                  email: e.target.value,
+                  set_email: Boolean(e.target.value),
                 })
               }
             />
@@ -120,7 +120,7 @@ const RawMaterialSupplierListFilter = () => {
                 setFilterValue({
                   ...filterValue,
                   phone_number: e.target.value,
-                  set_description: Boolean(e.target.value),
+                  set_phone_number: Boolean(e.target.value),
                 })
               }
             />

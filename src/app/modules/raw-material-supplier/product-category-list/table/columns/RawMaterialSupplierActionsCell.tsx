@@ -1,12 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useSwal} from '@/app/core/SwalProvider'
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon, QUERIES} from '@/_metronic/helpers'
-import {FC, useEffect, useState} from 'react'
-import {useMutation, useQueryClient} from 'react-query'
-import {Link} from 'react-router-dom'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {deleteProductCategory} from '../../../core/_requests'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon, QUERIES } from '@/_metronic/helpers'
+import { useSwal } from '@/app/core/SwalProvider'
+import { FC, useEffect } from 'react'
+import { useMutation, useQueryClient } from 'react-query'
+import { Link } from 'react-router-dom'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { deleteSupplier } from '../../../core/_requests'
 
 type Props = {
   id: string
@@ -23,11 +23,11 @@ const RawMaterialSupplierActionsCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteProductCategory(id), {
+  const deleteItem = useMutation(() => deleteSupplier(id), {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.PRODUCT_CATEGORY_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.SUPPLIER_LIST}-${JSON.stringify(request)}`])
     },
   })
 
@@ -63,7 +63,7 @@ const RawMaterialSupplierActionsCell: FC<Props> = ({id}) => {
               })
               .then(async (value) => {
                 if (value.isConfirmed) {
-                  // await deleteItem.mutateAsync()
+                  await deleteItem.mutateAsync()
                   swal.fire({
                     title: 'Data berhasil dihapus',
                     icon: 'success',
@@ -85,4 +85,5 @@ const RawMaterialSupplierActionsCell: FC<Props> = ({id}) => {
   )
 }
 
-export {RawMaterialSupplierActionsCell}
+export { RawMaterialSupplierActionsCell }
+
