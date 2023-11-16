@@ -1,11 +1,10 @@
 // @ts-nocheck
 import clsx from 'clsx'
-import {FC} from 'react'
-import {Row} from 'react-table'
-import {ProductCategory} from '../../../core/_models'
+import { FC } from 'react'
+import { Row } from 'react-table'
 
 type Props = {
-  row: Row<ProductCategory>
+  row: Row<Supplier>
 }
 
 const CustomRow: FC<Props> = ({row}) => (
@@ -23,4 +22,5 @@ const CustomRow: FC<Props> = ({row}) => (
   </tr>
 )
 
-export {CustomRow}
+export { CustomRow }
+

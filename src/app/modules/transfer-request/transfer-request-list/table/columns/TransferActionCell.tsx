@@ -1,14 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC, useEffect} from 'react'
-import {useMutation, useQueryClient} from 'react-query'
-import {Link} from 'react-router-dom'
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {ID, KTIcon, QUERIES} from '@/_metronic/helpers'
-// import {useListView} from '../../../core/ListViewProvider'
-// import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {useSwal} from '@/app/core/SwalProvider'
-// import {deleteProduct} from '../../../core/_requests'
-// import {deleteUser} from '../../core/_requests'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon, QUERIES } from '@/_metronic/helpers'
+import { useSwal } from '@/app/core/SwalProvider'
+import { FC, useEffect } from 'react'
+import { useMutation, useQueryClient } from 'react-query'
+import { Link } from 'react-router-dom'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { deleteSupplier } from '../../../core/_requests'
 
 type Props = {
   id: string
@@ -16,7 +14,7 @@ type Props = {
 
 const TransferActionsCell: FC<Props> = ({id}) => {
   // const {setItemIdForUpdate} = useListView()
-  //   const {request} = useQueryResponse()
+  const {request} = useQueryResponse()
   const queryClient = useQueryClient()
 
   useEffect(() => {
@@ -25,13 +23,13 @@ const TransferActionsCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  //   const deleteItem = useMutation(() => deleteProduct(id), {
-  //     // 💡 response of the mutation is passed to onSuccess
-  //     onSuccess: () => {
-  //       // ✅ update detail view directly
-  //       queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
-  //     },
-  //   })
+  const deleteItem = useMutation(() => deleteSupplier(id), {
+    // 💡 response of the mutation is passed to onSuccess
+    onSuccess: () => {
+      // ✅ update detail view directly
+      queryClient.invalidateQueries([`${QUERIES.SUPPLIER_LIST}-${JSON.stringify(request)}`])
+    },
+  })
 
   return (
     <>
@@ -65,7 +63,7 @@ const TransferActionsCell: FC<Props> = ({id}) => {
               })
               .then(async (value) => {
                 if (value.isConfirmed) {
-                  //   await deleteItem.mutateAsync()
+                    await deleteItem.mutateAsync()
                   swal.fire({
                     title: 'Data berhasil dihapus',
                     icon: 'success',
@@ -87,4 +85,5 @@ const TransferActionsCell: FC<Props> = ({id}) => {
   )
 }
 
-export {TransferActionsCell}
+export { TransferActionsCell }
+

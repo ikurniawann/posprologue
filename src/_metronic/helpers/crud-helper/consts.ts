@@ -2,6 +2,7 @@ const QUERIES = {
   USERS_LIST: 'users-list',
   PRODUCT_LIST: 'products-list',
   SUPPLIER_LIST: 'supplier-list',
+  TRANSFER_LIST: 'transfer-list',
   PRODUCT_CATEGORY_LIST: 'product-categories-list',
   PRODUCT_COLLECTION_LIST: 'product-categories-list',
   RAW_MATERIAL_LIST: 'raw-material-list',

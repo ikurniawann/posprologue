@@ -1,12 +1,14 @@
-import {FC} from 'react'
-import {TransferDummy} from '../../../core/_models'
+import { FC } from 'react'
+import { Transfer } from '../../../core/_models'
+import moment from 'moment'
 
 type Props = {
-  data: TransferDummy
+  data: Transfer
 }
 
 const TransferRequestDateCell: FC<Props> = ({data}) => {
-  return <div className='d-flex align-items-center'>{data?.request_date || '-'}</div>
+  return <div className='d-flex align-items-center'>{moment(data.request_date).format('DD MMMM yyyy') || '-'}</div>
 }
 
-export {TransferRequestDateCell}
+export { TransferRequestDateCell }
+
