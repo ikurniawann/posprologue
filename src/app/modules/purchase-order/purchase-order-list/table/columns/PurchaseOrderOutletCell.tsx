@@ -1,12 +1,12 @@
 import {FC} from 'react'
-import {PurchaseOrderDummy} from '../../../core/_models'
+import {PurchaseOrder} from '../../../core/_models'
 
 type Props = {
-  po: PurchaseOrderDummy
+  po: PurchaseOrder
 }
 
 const PurchaseOrderOutletCell: FC<Props> = ({po}) => {
-  return <div className='d-flex align-items-center'>{po?.outlet.name || '-'}</div>
+  return <div className='d-flex align-items-center text-nowrap'>{po?.outlet_name || '-'}</div>
 }
 
 export {PurchaseOrderOutletCell}

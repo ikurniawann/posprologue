@@ -217,7 +217,7 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
                 ),
                 Input: (props) => <components.Input {...props} />,
               }}
-              placeholder='Select supplier'
+              placeholder='Select Categories'
               options={categories}
               isMulti
               value={categories.filter(

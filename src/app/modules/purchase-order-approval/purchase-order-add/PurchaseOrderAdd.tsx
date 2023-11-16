@@ -1,6 +1,7 @@
 import {KTCard, KTIcon} from '@/_metronic/helpers'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import moment from 'moment'
 import {useEffect, useRef, useState} from 'react'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import {Link} from 'react-router-dom'
@@ -76,11 +77,33 @@ const PurchaseOrderAdd = () => {
             </div>
             <div className='col-3'>
               <label>Tanggal Purchase</label>
-              <SingleDatePicker disabled />
+              <SingleDatePicker
+                disabled
+                customInput={
+                  <input
+                    type='text'
+                    className='form-control w-100 pe-10'
+                    disabled={true}
+                    readOnly={true}
+                    value={moment().format('DD MMMM yyyy')}
+                  />
+                }
+              />
             </div>
             <div className='col-3'>
               <label>Tanggal Kirim</label>
-              <SingleDatePicker disabled />
+              <SingleDatePicker
+                disabled
+                customInput={
+                  <input
+                    type='text'
+                    className='form-control w-100 pe-10'
+                    disabled={true}
+                    readOnly={true}
+                    value={moment().format('DD MMMM yyyy')}
+                  />
+                }
+              />
             </div>
           </div>
         </div>
@@ -135,27 +158,43 @@ const PurchaseOrderAdd = () => {
                 ))}
             </tbody>
           </table>
-          <button className='btn btn-primary' type='button' onClick={onAddDetail}>
-            Add Raw Material
-          </button>
           <div className='row mt-10'>
             <div className='col-6'>
               <label>Description</label>
               <textarea className='form-control' value='Lakukan quality control' readOnly />
             </div>
-            <div className='col-2'></div>
-            <div className='col-4'>
-              <div className='border rounded p-3 h-100 d-flex flex-column justify-content-center'>
+            <div className='col-1'></div>
+            <div className='col-5'>
+              <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
+                <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>SUMMARY</h6>
                 <IntlProvider locale='id'>
                   <div className='d-flex flex-row justify-content-between'>
-                    <span className='text-muted'>Subtotal</span>
-                    <span>
+                    <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
+                    <span className='fw-bold fs-6 text-gray-800'>
+                      <FormattedNumber value={5} />
+                    </span>
+                  </div>
+                  <div className='d-flex flex-row justify-content-between'>
+                    <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Transaction</span>
+                    <span className='fw-bold fs-6 text-gray-800'>
+                      <FormattedNumber value={46} />
+                    </span>
+                  </div>
+                  <div className='d-flex flex-row justify-content-between'>
+                    <span className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</span>
+                    <span className='fw-bold fs-6 text-gray-800'>
                       Rp. <FormattedNumber value={50000} />
                     </span>
                   </div>
                   <div className='d-flex flex-row justify-content-between'>
-                    <span className='text-muted'>Total Tax</span>
-                    <span>
+                    <span className='fw-semibold pe-10 text-gray-600 fs-7'>Discount</span>
+                    <span className='fw-bold fs-6 text-gray-800'>
+                      Rp. <FormattedNumber value={30000} />
+                    </span>
+                  </div>
+                  <div className='d-flex flex-row justify-content-between'>
+                    <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Tax</span>
+                    <span className='fw-bold fs-6 text-gray-800'>
                       Rp. <FormattedNumber value={5500} />
                     </span>
                   </div>
@@ -172,7 +211,7 @@ const PurchaseOrderAdd = () => {
         </div>
       </div>
       <div className='d-flex justify-content-end gap-3 mt-5'>
-        <Link to='/master-data/raw-material/purchase-order/list'>
+        <Link to='/raw-material/purchase-order/approval/list'>
           <a href='#' className='btn btn-light me-5'>
             Cancel
           </a>

@@ -1,7 +1,6 @@
 import clsx from 'clsx'
 import {FC, FocusEventHandler, Key, ReactNode} from 'react'
-import {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
-import Creatable from 'react-select/creatable'
+import {ActionMeta, components, GroupBase, Options, OptionsOrGroups} from 'react-select'
 import {AsyncPaginate, LoadOptions} from 'react-select-async-paginate'
 
 export type OptionType = {
@@ -33,27 +32,38 @@ type Props = {
   onBlur?: FocusEventHandler<HTMLInputElement>
   type?: 'normal' | 'filled'
   className?: string
+  selectKey?: string
+  loadOptionsOnMenuOpen?: boolean
+  cacheUniqs?: any[]
+  useBody?: boolean
+  noOptionsMessage?: (obj: {inputValue: string}) => ReactNode
 }
 
 const DropdownSelectAsyncPaginate: FC<Props> = ({
-  options,
   onChange,
   placeholder,
   isMulti,
-  isCreatable = false,
-  onCreateOption,
   value,
-  isOptionDisabled,
   isClearable,
   isDisabled,
   loadOptions,
   onBlur,
   className,
   type = 'normal',
+  selectKey,
+  loadOptionsOnMenuOpen = false,
+  cacheUniqs,
+  useBody = false,
+  noOptionsMessage,
 }) => {
+  if (!document?.body) {
+    return null
+  }
+
   if (type === 'filled') {
     return (
       <AsyncPaginate
+        key={selectKey}
         styles={{
           control: (provided) => ({
             ...provided,
@@ -63,6 +73,10 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
           option: (provided) => ({
             ...provided,
             fontSize: 13,
+          }),
+          menuPortal: (provided) => ({
+            ...provided,
+            zIndex: 3,
           }),
         }}
         components={{
@@ -92,17 +106,26 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
         isClearable={isClearable}
         loadOptions={loadOptions}
         isDisabled={isDisabled}
+        noOptionsMessage={noOptionsMessage}
         className={className}
+        menuPortalTarget={useBody ? document.body : null}
+        loadOptionsOnMenuOpen={loadOptionsOnMenuOpen}
+        cacheUniqs={cacheUniqs}
       />
     )
   }
-  console.log('kesini')
+
   return (
     <AsyncPaginate
+      key={selectKey}
       styles={{
         option: (provided) => ({
           ...provided,
           fontSize: 12,
+        }),
+        menuPortal: (provided) => ({
+          ...provided,
+          zIndex: 3,
         }),
       }}
       components={{
@@ -130,6 +153,10 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
       isClearable={isClearable}
       loadOptions={loadOptions}
       isDisabled={isDisabled}
+      noOptionsMessage={noOptionsMessage}
+      menuPortalTarget={useBody ? document.body : null}
+      loadOptionsOnMenuOpen={loadOptionsOnMenuOpen}
+      cacheUniqs={cacheUniqs}
     />
   )
 }
