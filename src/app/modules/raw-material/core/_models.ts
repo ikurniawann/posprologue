@@ -16,6 +16,8 @@ export type FilterRawMaterial = {
   description?: string
   set_status_raw_material?: boolean
   status_raw_material?: string[]
+  set_category_id?: boolean
+  category_id?: string[]
 }
 
 export type RawMaterial = {
