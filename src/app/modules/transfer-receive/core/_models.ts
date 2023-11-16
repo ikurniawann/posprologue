@@ -1,34 +1,107 @@
-const dummyData = [
-  {
-    number: '12345',
-    outlet_request: 'Outlet Request',
-    request_date: '1 January 2023',
-    outlet_source: 'Outlet Source',
-    transfer_date: '1 February 2023',
-    created_at: '2023-12-01 00:00:00',
-    status: 'Draft Transfer',
-  },
-  {
-    number: '12345',
-    outlet_request: 'Outlet Request',
-    request_date: '1 February 2023',
-    outlet_source: 'Outlet Source',
-    transfer_date: '1 Maret 2023',
-    created_at: '2023-12-01 00:00:00',
-    status: 'Draft Transfer',
-  },
-]
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
-export type TransferDummy = {
-  number?: string
-  outlet_request?: string
-  request_date?: string
-  outlet_source?: string
-  transfer_date?: string
-  outlet_destination?: string
-  recieve_date?: string
-  created_at?: string
-  status?: string
+export type FilterTransfer = {
+  set_guid?: boolean
+  guid?: string
+  set_transfer_number?: boolean
+  transfer_number?: string
+  set_outlet_request_guid?: boolean
+  outlet_request_guid?: string
+  set_pic_request_guid?: boolean
+  pic_request_guid?: string
+  set_outlet_source_guid?: boolean
+  outlet_source_guid?: string
+  set_pic_source_guid?: boolean
+  pic_source_guid?: string
+  set_outlet_destination_guid?: boolean
+  outlet_destination_guid?: string
+  set_pic_destination_guid?: boolean
+  pic_destination_guid?: string
+  set_request_start_date?: boolean
+  request_start_date?: string
+  set_request_end_date?: boolean
+  request_end_date?: string
+  set_transfer_start_date?: boolean
+  transfer_start_date?: string
+  set_transfer_end_date?: boolean
+  transfer_end_date?: string
+  set_receive_start_date?: boolean
+  receive_start_date?: string
+  set_receive_end_date?: boolean
+  receive_end_date?: string
+  set_status_transfer?: boolean
+  status_transfer?: string[]
+  set_remark?: boolean
+  remark?: string
 }
 
-export {dummyData}
+export type Transfer = {
+  guid?: string
+  remark?: string
+  subtotal?: number
+  created_at?: Date
+  created_by?: string
+  updated_at?: Date
+  updated_by?: string
+  request_date?: Date
+  pic_source_id?: string
+  received_date?: Date
+  transfer_date?: Date
+  pic_request_id?: string
+  pic_source_name?: string
+  status_transfer?: string
+  transfer_number?: string
+  outlet_source_id?: string
+  pic_request_name?: string
+  outlet_request_id?: string
+  outlet_source_name?: string
+  pic_destination_id?: string
+  outlet_request_name?: string
+  pic_destination_name?: string
+  outlet_destination_id?: string
+  outlet_destination_name?: string
+}
+
+export type TransferQueryResponse = BaseResponse<Array<Transfer>>
+
+export const initialFilter: BaseRequest<FilterTransfer> = {
+  filter: {
+    set_guid: false,
+    guid: "",
+    set_transfer_number: false,
+    transfer_number: "",
+    set_outlet_request_guid: false,
+    outlet_request_guid: "",
+    set_pic_request_guid: false,
+    pic_request_guid: "",
+    set_outlet_source_guid: false,
+    outlet_source_guid: "",
+    set_pic_source_guid: false,
+    pic_source_guid: "",
+    set_outlet_destination_guid: false,
+    outlet_destination_guid: "",
+    set_pic_destination_guid: false,
+    pic_destination_guid: "",
+    set_request_start_date: false,
+    request_start_date: "",
+    set_request_end_date: false,
+    request_end_date: "",
+    set_transfer_start_date: false,
+    transfer_start_date: "",
+    set_transfer_end_date: false,
+    transfer_end_date: "",
+    set_receive_start_date: false,
+    receive_start_date: "",
+    set_receive_end_date: false,
+    receive_end_date: "",
+    set_status_transfer: false,
+    status_transfer: [],
+    set_remark: false,
+    remark: ""
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'ASC',
+}

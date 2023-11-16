@@ -1,17 +1,17 @@
-import {Column} from 'react-table'
-import {TransferDummy} from '../../../core/_models'
-import {TransferCustomHeader} from './TransferCustomHeader'
-import {TransferActionsCell} from './TransferActionCell'
-import {TransferNumberCell} from './TransferNumberCell'
-import {TransferOutletRequestCell} from './TransferOutletRequestCell'
-import {TransferRequestDateCell} from './TransferRequestDateCell'
-import {TransferOutletSourceCell} from './TransferOutletSourceCell'
-import {TransferDateCell} from './TransferDateCell'
-import {TransferStatusCell} from './TransferStatusCell'
-import {TransferReceiveDateCell} from './TransferReceiveDate'
-import {TransferOutletDestinationCell} from './TransferOutletDestinationCell'
+import { Supplier } from '@/app/modules/raw-material-supplier/core/_models'
+import { Column } from 'react-table'
+import { TransferActionsCell } from './TransferActionCell'
+import { TransferCustomHeader } from './TransferCustomHeader'
+import { TransferDateCell } from './TransferDateCell'
+import { TransferNumberCell } from './TransferNumberCell'
+import { TransferOutletRequestCell } from './TransferOutletRequestCell'
+import { TransferOutletSourceCell } from './TransferOutletSourceCell'
+import { TransferRequestDateCell } from './TransferRequestDateCell'
+import { TransferStatusCell } from './TransferStatusCell'
+import { TransferReceivedDateCell } from './TransferReceiveDateCell'
+import { TransferOutletDestinationCell } from './TransferOutletDestinationCell'
 
-const transferColumns: ReadonlyArray<Column<TransferDummy>> = [
+const transferColumns: ReadonlyArray<Column<Supplier>> = [
   {
     Header: (props) => <TransferCustomHeader tableProps={props} title='No' />,
     id: 'no',
@@ -46,14 +46,14 @@ const transferColumns: ReadonlyArray<Column<TransferDummy>> = [
     Cell: ({...props}) => <TransferDateCell data={props.data[props.row.index]} />,
   },
   {
-    Header: (props) => <TransferCustomHeader tableProps={props} title='Transfer Date' />,
-    id: 'outletReceive',
+    Header: (props) => <TransferCustomHeader tableProps={props} title='Outlet Destination' />,
+    id: 'outletDestination',
     Cell: ({...props}) => <TransferOutletDestinationCell data={props.data[props.row.index]} />,
   },
   {
-    Header: (props) => <TransferCustomHeader tableProps={props} title='Transfer Date' />,
-    id: 'receiveDate',
-    Cell: ({...props}) => <TransferReceiveDateCell data={props.data[props.row.index]} />,
+    Header: (props) => <TransferCustomHeader tableProps={props} title='Receive Date' />,
+    id: 'receivedDate',
+    Cell: ({...props}) => <TransferReceivedDateCell data={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <TransferCustomHeader tableProps={props} title='Status' />,
@@ -69,4 +69,4 @@ const transferColumns: ReadonlyArray<Column<TransferDummy>> = [
   },
 ]
 
-export {transferColumns}
+export { transferColumns }
