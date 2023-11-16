@@ -1,12 +1,8 @@
 import {FilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
 import {getEmployees} from '@/app/modules/human-resources/employee/core/_requests'
-import {FilterOutlet} from '@/app/modules/outlet/core/_models'
-import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {
-  DropdownSelectAsyncPaginate,
-  OptionType,
-} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {DropdownSelectAsyncPaginateBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
 import {useFormikContext} from 'formik'
 import {FC, useEffect, useState} from 'react'
 import {MultiValue} from 'react-select'
@@ -103,7 +99,7 @@ const DropdownPic: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
   }, [currentValue])
 
   return (
-    <DropdownSelectAsyncPaginate
+    <DropdownSelectAsyncPaginateBody
       key={'pic'}
       placeholder='Select PIC'
       loadOptions={loadOptions}
