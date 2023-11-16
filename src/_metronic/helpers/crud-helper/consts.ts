@@ -19,6 +19,7 @@ const QUERIES = {
   ORDER_LIST: 'order-list',
   MAPPING_OUTLET_PIC_LIST: 'mapping-outlet-list',
   APPROVAL_CONFIGURATION_LIST: 'mapping-outlet-list',
+  PURCHASE_ORDER_LIST: 'purchase-order-list',
 }
 
 export {QUERIES}

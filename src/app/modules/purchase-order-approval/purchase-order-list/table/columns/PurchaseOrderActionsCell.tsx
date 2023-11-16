@@ -47,7 +47,7 @@ const PurchaseOrderActionsCell: FC<Props> = ({id, status}) => {
 
         {status === 'waiting for approval' && (
           <>
-            <Link to={`/raw-material/purchase-order/detail/asdf`} className='link-primary'>
+            <Link to={`/raw-material/purchase-order/approval/detail/asdf`} className='link-primary'>
               <a
                 href='#'
                 className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
