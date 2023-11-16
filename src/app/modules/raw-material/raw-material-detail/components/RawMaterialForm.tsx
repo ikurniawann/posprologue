@@ -9,7 +9,6 @@ import {
   createRawMaterial,
   createRawMaterialUnit,
   getRawMaterialById,
-  getRawMaterialUnitById,
   getRawMaterialUnits,
   updateRawMaterial,
 } from '../../core/_requests'
@@ -57,7 +56,7 @@ const RawMaterialForm = () => {
   const [largeUnitLabel, setLargeUnitLabel] = useState('')
   const [categoryOptions, setCategoryOptions] = useState<any>([])
   const [unitOptions, setUnitOptions] = useState<any>([])
-  const [selectedFile, setSelectedFile] = useState<any>()
+  const [selectedFile, setSelectedFile] = useState<any>(null)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
   const {data: response} = useQuery(
@@ -71,7 +70,7 @@ const RawMaterialForm = () => {
     }
   )
 
-  const fetchCategories = async () => {
+  const fetchCategories = async (limit = 10) => {
     try {
       const response = await getRawMaterialCategories({
         filter: {
@@ -82,7 +81,7 @@ const RawMaterialForm = () => {
           set_description: true,
           description: '',
         },
-        limit: 1000,
+        limit: limit,
         page: 1,
         order: 'created_at',
         sort: 'DESC',
@@ -92,20 +91,24 @@ const RawMaterialForm = () => {
         label: item.name,
       }))
 
+      if (response.response?.total_data && response.response.total_data > limit) {
+        fetchCategories(response.response.total_data)
+      }
+
       setCategoryOptions(options)
     } catch (error) {
       console.error(error)
     }
   }
 
-  const fetchUnits = async () => {
+  const fetchUnits = async (limit = 10) => {
     try {
       const response = await getRawMaterialUnits({
         filter: {
           set_name: false,
           name: '',
         },
-        limit: 1000,
+        limit: limit,
         page: 1,
         order: 'name',
         sort: 'ASC',
@@ -115,6 +118,10 @@ const RawMaterialForm = () => {
         label: item.name,
       }))
 
+      if (response.response?.total_data && response.response.total_data > limit) {
+        fetchUnits(response.response.total_data)
+      }
+
       setUnitOptions(options)
     } catch (error) {
       console.error(error)
@@ -123,15 +130,25 @@ const RawMaterialForm = () => {
 
   const handleFileChange = (event) => {
     const file = event.target.files[0]
-    if (file) {
+    if (
+      file &&
+      (file.type === 'image/png' || file.type === 'image/jpeg' || file.type === 'image/jpg')
+    ) {
       const reader = new FileReader()
       reader.onload = (e) => {
         setSelectedFile({file, preview: e?.target?.result})
+      }
+      reader.onerror = (e) => {
+        // Handle errors here
+        console.error('File reading error', e)
       }
       reader.readAsDataURL(file)
     } else {
       setSelectedFile(null)
     }
+
+    // Clear the input
+    event.target.value = null
   }
 
   const handleCreateCategory = async (input) => {
@@ -142,8 +159,17 @@ const RawMaterialForm = () => {
     })
 
     if (response) {
-      fetchCategories()
-      setValues({...values, category_id: response.response?.data?.guid})
+      const newCategoryId = response.response?.data?.guid
+      const newCategoryLabel = input
+
+      setValues((prevValues) => ({
+        ...prevValues,
+        category_id: newCategoryId,
+      }))
+
+      setCategoryLabel(newCategoryLabel)
+
+      await fetchCategories()
     }
   }
 
@@ -153,11 +179,22 @@ const RawMaterialForm = () => {
     })
 
     if (response) {
-      fetchUnits()
+      const newUnitId = response.response?.data?.guid
+      const newUnitLabel = input
+
+      await fetchUnits()
       if (type === 'small') {
-        setValues({...values, small_unit_id: response.response?.data?.guid})
+        setValues((prevValues) => ({
+          ...prevValues,
+          small_unit_id: newUnitId,
+        }))
+        setSmallUnitLabel(newUnitLabel)
       } else {
-        setValues({...values, large_unit_id: response.response?.data?.guid})
+        setValues((prevValues) => ({
+          ...prevValues,
+          large_unit_id: newUnitId,
+        }))
+        setLargeUnitLabel(newUnitLabel)
       }
     }
   }
@@ -166,29 +203,23 @@ const RawMaterialForm = () => {
     validationSchema: rawMaterialScheme,
     initialValues: rawMaterialInitialValue,
     onSubmit: async (values) => {
-      if (selectedFile) {
-        try {
+      try {
+        if (selectedFile) {
           const preview = selectedFile.file
           const data = await mediaUpload(preview)
-          values.image_thumbnail = data.data.url!
-        } catch (error) {
-          console.error(error)
+          values.image_thumbnail = data.data.url || ''
         }
-      }
-      if (!id) {
-        createRawMaterial(values)
-          .then((data) => {
-            navigate('/master-data/raw-material/list')
-          })
-          .catch((err) => console.error(err))
-        return
-      }
 
-      updateRawMaterial(id, values)
-        .then((data) => {
-          navigate('/master-data/raw-material/list')
-        })
-        .catch((err) => console.error(err))
+        if (!id) {
+          await createRawMaterial(values)
+        } else {
+          await updateRawMaterial(id, values)
+        }
+
+        navigate('/master-data/raw-material/list')
+      } catch (error) {
+        console.error(error)
+      }
     },
   })
 
@@ -224,7 +255,8 @@ const RawMaterialForm = () => {
   useEffect(() => {
     fetchCategories()
     fetchUnits()
-  }, [])
+    console.log(selectedFile)
+  }, [values])
 
   return (
     <div className='row'>
@@ -324,6 +356,7 @@ const RawMaterialForm = () => {
                   <div className='col-md-6 mb-10'>
                     <label className='required form-label'>Name</label>
                     <InputGroup
+                      placeholder='Name'
                       type='text'
                       isValid={!Boolean(errors?.name)}
                       errorMessage={errors?.name}
@@ -336,7 +369,7 @@ const RawMaterialForm = () => {
                   <div className='col-md-6 mb-10'>
                     <label className='required form-label'>Category</label>
                     <DropdownAsyncSelect
-                      placeholder='Select Small unit'
+                      placeholder='Select Category'
                       isValid={!Boolean(errors?.category_id)}
                       errorMessage={errors?.category_id}
                       isDisabled={isReadOnly}
@@ -357,6 +390,7 @@ const RawMaterialForm = () => {
                   <div className='col-md-4 mb-10'>
                     <label className='form-label'>SKU</label>
                     <InputGroup
+                      placeholder='SKU'
                       type='text'
                       value={values.sku}
                       onChange={handleChange('sku')}
@@ -367,6 +401,7 @@ const RawMaterialForm = () => {
                   <div className='col-md-4 mb-10'>
                     <label className='form-label'>Barcode</label>
                     <InputGroup
+                      placeholder='Barcode'
                       type='text'
                       value={values.barcode}
                       onChange={handleChange('barcode')}
@@ -377,6 +412,7 @@ const RawMaterialForm = () => {
                   <div className='col-md-4 mb-10'>
                     <label className='required form-label'>Weight</label>
                     <InputGroup
+                      placeholder='Weight'
                       type='text'
                       isValid={!Boolean(errors?.weight)}
                       errorMessage={errors?.weight}
@@ -453,6 +489,7 @@ const RawMaterialForm = () => {
                   <div className='col-md-12 mb-10'>
                     <label className='form-label'>Description</label>
                     <InputTextAreaGroup
+                      placeholder='Description'
                       value={values.description}
                       onChange={handleChange('description')}
                       onBlur={handleBlur('description')}
