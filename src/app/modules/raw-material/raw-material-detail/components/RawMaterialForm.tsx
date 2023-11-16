@@ -255,8 +255,7 @@ const RawMaterialForm = () => {
   useEffect(() => {
     fetchCategories()
     fetchUnits()
-    console.log(selectedFile)
-  }, [values])
+  }, [])
 
   return (
     <div className='row'>
