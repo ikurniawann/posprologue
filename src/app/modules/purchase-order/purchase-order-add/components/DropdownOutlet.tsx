@@ -90,6 +90,7 @@ const DropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisabled}) =>
       className='min-w-300px'
       isDisabled={isDisabled}
       isClearable
+      useBody
     />
   )
 }

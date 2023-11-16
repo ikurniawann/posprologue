@@ -35,6 +35,8 @@ type Props = {
   selectKey?: string
   loadOptionsOnMenuOpen?: boolean
   cacheUniqs?: any[]
+  useBody?: boolean
+  noOptionsMessage?: (obj: {inputValue: string}) => ReactNode
 }
 
 const DropdownSelectAsyncPaginate: FC<Props> = ({
@@ -51,6 +53,8 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
   selectKey,
   loadOptionsOnMenuOpen = false,
   cacheUniqs,
+  useBody = false,
+  noOptionsMessage,
 }) => {
   if (!document?.body) {
     return null
@@ -102,8 +106,9 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
         isClearable={isClearable}
         loadOptions={loadOptions}
         isDisabled={isDisabled}
+        noOptionsMessage={noOptionsMessage}
         className={className}
-        menuPortalTarget={document.body}
+        menuPortalTarget={useBody ? document.body : null}
         loadOptionsOnMenuOpen={loadOptionsOnMenuOpen}
         cacheUniqs={cacheUniqs}
       />
@@ -148,7 +153,8 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
       isClearable={isClearable}
       loadOptions={loadOptions}
       isDisabled={isDisabled}
-      menuPortalTarget={document.body}
+      noOptionsMessage={noOptionsMessage}
+      menuPortalTarget={useBody ? document.body : null}
       loadOptionsOnMenuOpen={loadOptionsOnMenuOpen}
       cacheUniqs={cacheUniqs}
     />

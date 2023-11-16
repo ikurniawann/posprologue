@@ -474,7 +474,7 @@ const PurchaseOrderAdd = () => {
           {!isReadOnly && (
             <>
               <button
-                className='btn btn-light-primary'
+                className='btn btn-light-primary border border-primary'
                 disabled={!isValid}
                 onClick={() => {
                   statusRef.current = 'draft'

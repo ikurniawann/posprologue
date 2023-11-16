@@ -82,8 +82,8 @@ export type FilterPurchaseOrder = {
   set_remarks?: boolean
   remarks?: string
   set_po_date?: boolean
-  po_date_from?: null
-  po_date_to?: null
+  po_date_from?: string | null
+  po_date_to?: string | null
 }
 
 // Purchase Order

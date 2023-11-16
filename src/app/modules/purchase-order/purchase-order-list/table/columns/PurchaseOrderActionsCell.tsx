@@ -17,7 +17,7 @@ type Props = {
   status: string
 }
 
-const actionEditDeleteStatus = ['draft', 'waiting for approval', 'finished']
+const actionEditDeleteStatus = ['draft', 'waiting for approval']
 
 const PurchaseOrderActionsCell: FC<Props> = ({id, status}) => {
   // const {setItemIdForUpdate} = useListView()
