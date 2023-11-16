@@ -1,7 +1,7 @@
 import {PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
-import {PurchaseOrderAdd} from './purchase-order-add/PurchaseOrderAdd'
-import {PurchaseOrderList} from './purchase-order-list/PurchaseOrderList'
+import {PurchaseOrderAddWrapper} from './purchase-order-add/PurchaseOrderAdd'
+import {PurchaseOrderListWrapper} from './purchase-order-list/PurchaseOrderList'
 
 const purchaseOrderBreadcrumbs = [
   {
@@ -56,7 +56,7 @@ const PurchaseOrderPage = () => {
               <PageTitle breadcrumbs={purchaseOrderBreadcrumbs}>
                 Purchase Order Raw Material List
               </PageTitle>
-              <PurchaseOrderList />
+              <PurchaseOrderListWrapper />
             </>
           }
         />
@@ -65,7 +65,7 @@ const PurchaseOrderPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={addPurchaseOrderBreadcrumbs}>Add Purchase Order</PageTitle>
-              <PurchaseOrderAdd />
+              <PurchaseOrderAddWrapper />
             </>
           }
         />
@@ -74,7 +74,16 @@ const PurchaseOrderPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={addPurchaseOrderBreadcrumbs}>Purchase Order Detail</PageTitle>
-              <PurchaseOrderAdd />
+              <PurchaseOrderAddWrapper />
+            </>
+          }
+        />
+        <Route
+          path='purchase-order/edit/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addPurchaseOrderBreadcrumbs}>Edit Purchase Order</PageTitle>
+              <PurchaseOrderAddWrapper />
             </>
           }
         />
