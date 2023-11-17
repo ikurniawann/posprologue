@@ -20,7 +20,7 @@ const RawMaterialCategoryListToolbar = ({searchName, onSearchNameChange}) => {
       <Link to='/master-data/raw-material/category/add'>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
-          Add Raw Material Category
+          Add Category
         </button>
       </Link>
       {/* end::Add Raw Material */}

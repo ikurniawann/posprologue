@@ -1,26 +1,37 @@
-import {useEffect, useMemo} from 'react'
-import {useTable, ColumnInstance, Row} from 'react-table'
+import {useMemo} from 'react'
+import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
 // import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
 // import {RawMaterialListPagination} from '../components/pagination/RawMaterialListPagination'
 // import {rawMaterialColumns} from './columns/_columns'
-import {CustomRow} from './columns/CustomRow'
-import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
-import axios from 'axios'
-import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
-import {dummyData, PurchaseOrderDummy} from '../../core/_models'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../core/QueryResponseProvider'
+import {PurchaseOrder} from '../../core/_models'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
 import {purchaseOrderColumns} from './columns/_columns'
+import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
+import {PurchaseOrderListPagination} from '../components/pagination/PurchaseOrderListPagination'
 
 const PurchaseOrderTable = () => {
-  //   const products = useQueryResponseData()
-  //   const isLoading = useQueryResponseLoading()
-  //   const data = useMemo(() => products, [products])
-  const data = useMemo(() => dummyData, [dummyData])
+  const orders = useQueryResponseData()
+  const isLoading = useQueryResponseLoading()
+  const {page, totalCount} = useQueryResponsePagination()
+  const data = useMemo(() => orders, [orders])
   const columns = useMemo(() => purchaseOrderColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      initialState: {pageIndex: page - 1},
+      manualPagination: true,
+      pageCount: totalCount,
+    },
+    usePagination
+  )
 
   return (
     <KTCardBody className='py-4'>
@@ -32,20 +43,20 @@ const PurchaseOrderTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<PurchaseOrderDummy>) => (
+              {headers.map((column: ColumnInstance<PurchaseOrder>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<PurchaseOrderDummy>, i) => {
+              rows.map((row: Row<PurchaseOrder>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
             ) : (
               <tr>
-                <td colSpan={7}>
+                <td colSpan={headers.length}>
                   <div className='d-flex text-center w-100 align-content-center justify-content-center'>
                     No matching records found
                   </div>
@@ -55,8 +66,8 @@ const PurchaseOrderTable = () => {
           </tbody>
         </table>
       </div>
-      {/* <RawMaterialListPagination /> */}
-      {/* {isLoading && <TableLoading />} */}
+      <PurchaseOrderListPagination />
+      {isLoading && <TableLoading />}
     </KTCardBody>
   )
 }

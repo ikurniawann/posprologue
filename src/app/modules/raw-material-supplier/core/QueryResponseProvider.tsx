@@ -1,15 +1,11 @@
-import {
-  QUERIES,
-  WithChildren,
-  WITPaginationState
-} from '@/_metronic/helpers'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
-import { useQuery } from 'react-query'
-import { FilterProductCategory, initialFilter, ProductCategory } from './_models'
-import { getProductCategories } from './_requests'
-import { useQueryRequest } from './QueryRequestProvider'
+import {QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
+import {useQuery} from 'react-query'
+import {FilterSupplier, initialFilter, Supplier} from './_models'
+import {useQueryRequest} from './QueryRequestProvider'
+import {getSuppliers} from './_requests'
 
 /**
  * Begin: Initial Values
@@ -23,24 +19,24 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * called everywhere, as long as it wrapped inside the context
  */
 type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<ProductCategory>> | undefined
+  response?: BaseResponse<Array<Supplier>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterProductCategory>
+  request: BaseRequest<FilterSupplier>
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<ProductCategory>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<Supplier>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterProductCategory>>(state)
+  const [request, setRequest] = useState<BaseRequest<FilterSupplier>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -54,9 +50,9 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_CATEGORY_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.SUPPLIER_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getProductCategories(request)
+      return getSuppliers(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
@@ -86,14 +82,16 @@ const useQueryResponsePagination = () => {
     totalCount: 1,
   }
 
-  return defaultPaginationState
-
-  // const {response} = useQueryResponse()
-  // if (!response || !response.payload || !response.payload.pagination) {
-  //   return defaultPaginationState
-  // }
-
-  // return response.payload.pagination
+  const {response} = useQueryResponse()
+  if (!response || !response.response) {
+    return defaultPaginationState
+  }
+  const res = response.response
+  return {
+    page: res.current_page,
+    pageSize: res.limit,
+    totalCount: res.total_data,
+  } as WITPaginationState
 }
 
 const useQueryResponseLoading = (): boolean => {
@@ -104,5 +102,7 @@ const useQueryResponseLoading = (): boolean => {
 export {
   QueryResponseProvider,
   useQueryResponse,
-  useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
 }

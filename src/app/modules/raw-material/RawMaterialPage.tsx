@@ -10,6 +10,12 @@ const rawMaterialBreadCrumbs: Array<PageLink> = [
     isSeparator: false,
     isActive: false,
   },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
 ]
 
 const addRawMaterialBreadcrumbs: Array<PageLink> = [
@@ -29,6 +35,12 @@ const addRawMaterialBreadcrumbs: Array<PageLink> = [
     title: 'Raw Material List',
     path: '',
     isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
     isActive: false,
   },
 ]
@@ -63,7 +75,7 @@ const RawMaterialPage = () => {
           path='edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>Raw Material Edit</PageTitle>
+              <PageTitle breadcrumbs={addRawMaterialBreadcrumbs}>Edit Raw Material</PageTitle>
               <RawMaterialDetailWrapper />
             </>
           }

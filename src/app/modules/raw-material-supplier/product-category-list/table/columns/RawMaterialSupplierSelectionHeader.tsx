@@ -1,10 +1,10 @@
 import {FC, PropsWithChildren} from 'react'
 import {HeaderProps} from 'react-table'
 import {useListView} from '../../../core/ListViewProvider'
-import {ProductCategory} from '../../../core/_models'
+import {Supplier} from '../../../core/_models'
 
 type Props = {
-  tableProps: PropsWithChildren<HeaderProps<ProductCategory>>
+  tableProps: PropsWithChildren<HeaderProps<Supplier>>
 }
 
 const RawMaterialSupplierSelectionHeader: FC<Props> = ({tableProps}) => {

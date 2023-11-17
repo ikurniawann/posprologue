@@ -1,15 +1,15 @@
-import {Column} from 'react-table'
-import {TransferDummy} from '../../../core/_models'
-import {TransferCustomHeader} from './TransferCustomHeader'
-import {TransferActionsCell} from './TransferActionCell'
-import {TransferNumberCell} from './TransferNumberCell'
-import {TransferOutletRequestCell} from './TransferOutletRequestCell'
-import {TransferRequestDateCell} from './TransferRequestDateCell'
-import {TransferOutletSourceCell} from './TransferOutletSourceCell'
-import {TransferDateCell} from './TransferDateCell'
-import {TransferStatusCell} from './TransferStatusCell'
+import { Supplier } from '@/app/modules/raw-material-supplier/core/_models'
+import { Column } from 'react-table'
+import { TransferActionsCell } from './TransferActionCell'
+import { TransferCustomHeader } from './TransferCustomHeader'
+import { TransferDateCell } from './TransferDateCell'
+import { TransferNumberCell } from './TransferNumberCell'
+import { TransferOutletRequestCell } from './TransferOutletRequestCell'
+import { TransferOutletSourceCell } from './TransferOutletSourceCell'
+import { TransferRequestDateCell } from './TransferRequestDateCell'
+import { TransferStatusCell } from './TransferStatusCell'
 
-const transferColumns: ReadonlyArray<Column<TransferDummy>> = [
+const transferColumns: ReadonlyArray<Column<Supplier>> = [
   {
     Header: (props) => <TransferCustomHeader tableProps={props} title='No' />,
     id: 'no',
@@ -57,4 +57,4 @@ const transferColumns: ReadonlyArray<Column<TransferDummy>> = [
   },
 ]
 
-export {transferColumns}
+export { transferColumns }

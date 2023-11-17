@@ -1,11 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {initialFilter} from '../../../core/_models'
 
 const TransferListSearchComponent = () => {
-  //   const {updateState} = useQueryRequest()
+  const {updateState, state} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -15,12 +17,12 @@ const TransferListSearchComponent = () => {
   // Effect for API call
   useEffect(
     () => {
-      //   if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-      //     updateState({
-      //       filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)},
-      //       ...updateState,
-      //     })
-      //   }
+      if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
+        updateState({
+          filter: {...initialFilter.filter, transfer_number: searchTerm, set_transfer_number: Boolean(searchTerm)},
+          ...updateState,
+        })
+      }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
     // More details about useDebounce: https://usehooks.com/useDebounce/
@@ -35,8 +37,8 @@ const TransferListSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search product'
-          value={searchTerm}
+          placeholder='Search Transfer Number'
+          value={state.filter?.transfer_number}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
@@ -45,4 +47,5 @@ const TransferListSearchComponent = () => {
   )
 }
 
-export {TransferListSearchComponent}
+export { TransferListSearchComponent }
+

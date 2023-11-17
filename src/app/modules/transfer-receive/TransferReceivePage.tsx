@@ -1,7 +1,7 @@
-import {PageLink, PageTitle} from '@/_metronic/layout/core'
-import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
-import {TransferReceiveList} from './transfer-receive-list/TransferReceiveList'
-import {TransferReceiveAdd} from './transfer-receive-add/TransferReceiveAdd'
+import { PageLink, PageTitle } from '@/_metronic/layout/core'
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { TransferReceiveAdd } from './transfer-receive-add/TransferReceiveAdd'
+import { TransferReceiveListWrapper } from './transfer-receive-list/TransferReceiveList'
 
 const transferBreadcrumbs = [
   {
@@ -56,7 +56,7 @@ const TransferReceivePage = () => {
               <PageTitle breadcrumbs={transferBreadcrumbs}>
                 Raw Material Transfer Receive List
               </PageTitle>
-              <TransferReceiveList />
+              <TransferReceiveListWrapper />
             </>
           }
         />

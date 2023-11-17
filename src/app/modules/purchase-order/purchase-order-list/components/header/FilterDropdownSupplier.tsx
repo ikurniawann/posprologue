@@ -1,38 +1,88 @@
-import clsx from 'clsx'
-import Select, {components} from 'react-select'
+import {FilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {
+  DropdownSelectAsyncPaginate,
+  OptionType,
+} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
+import {FilterPoSupplier} from '../../../core/_models'
+import {getSuppliers} from '../../../core/_requests'
 
-const FilterDropdownSupplier = () => {
+type Props = {
+  currentValue?: OptionType | MultiValue<OptionType> | null
+  onValueChange?: any
+  className?: string
+}
+
+const FilterDropdownSupplier: FC<Props> = ({currentValue, onValueChange}) => {
+  const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
+
+  const loadOptionsSupplier = async (search: string, page: number) => {
+    try {
+      const body = {
+        filter: {
+          set_name: false,
+          name: '',
+          set_address: false,
+          address: '',
+          set_code_supplier: false,
+          code_supplier: '',
+          set_phone_number: false,
+          phone_number: '',
+        },
+        limit: 10,
+        page: 1,
+        order: 'created_at',
+        sort: 'ASC',
+      } as BaseRequest<FilterPoSupplier>
+
+      const resp = await getSuppliers(body)
+      if (resp?.response?.data) {
+        const {data} = resp.response
+        return {
+          options: data?.map((x) => ({label: x.name, value: x.guid})),
+          hasMore: page < (resp?.response?.total_page || 0),
+        }
+      }
+
+      return {options: [], hasMore: false, additional: page}
+    } catch (error) {
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadOptionsSupplier(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  useEffect(() => {
+    onValueChange(currentValue)
+  }, [currentValue])
+
   return (
-    <Select
-      styles={{
-        control: (provided) => ({
-          ...provided,
-          border: 'none',
-        }),
-      }}
-      components={{
-        IndicatorSeparator: null,
-        DropdownIndicator: null,
-        Control: (props) => (
-          <components.Control
-            {...props}
-            className={clsx(props.className, 'form-select form-select-solid py-2 px-1 border-0')}
-          />
-        ),
-        Placeholder: (props) => (
-          <components.Placeholder {...props} className={clsx(props.className)} />
-        ),
-        SelectContainer: (props) => (
-          <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
-        ),
-        Input: (props) => <components.Input {...props} />,
-      }}
-      //   value={value}
-      //   onChange={onChange}
-      //   isDisabled={isDisabled}
-      placeholder='Select supplier'
-      //   options={options}
-      //   onBlur={onBlur}
+    <DropdownSelectAsyncPaginate
+      key={'suppleir'}
+      placeholder='Select Suppleir'
+      loadOptions={loadOptions}
+      onChange={(newValues) => onValueChange(newValues)}
+      value={currentValue}
+      // className='min-w-300px'
+      isClearable
+      type='filled'
     />
   )
 }

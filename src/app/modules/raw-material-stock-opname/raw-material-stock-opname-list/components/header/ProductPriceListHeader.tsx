@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 const ProductPriceListHeader = () => {
   return (
     <div className='card-header border-0 pt-6'>
-      <div className='d-flex col-12 justify-content-between'>
+      <div className='d-flex col-12 justify-content-between align-items-center'>
         <ProductPriceListToolbar />
         <div className='card-toolbar'>
           <RawMaterialStockOpnameFilter />

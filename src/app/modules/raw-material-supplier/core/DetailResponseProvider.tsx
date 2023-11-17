@@ -2,11 +2,11 @@ import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
 import { createContext, FC, useContext } from 'react'
 import { useQuery } from 'react-query'
 import { useParams } from 'react-router-dom'
-import { ProductCategory } from './_models'
-import { getProductCategoryById } from './_requests'
+import { Supplier } from './_models'
+import { getSupplierById } from './_requests'
 
 type DetailResponseContextProps = {
-  data?: ProductCategory
+  data?: Supplier
   isFetching: boolean
   refetch: () => void
 }
@@ -26,9 +26,9 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_LIST}-product-${id}`,
+    `${QUERIES.SUPPLIER_LIST}-supplier-${id}`,
     () => {
-      return getProductCategoryById(id)
+      return getSupplierById(id)
     },
     {
       cacheTime: 0,

@@ -177,6 +177,11 @@ export function AsideMenuMain() {
         title='Purchase Order'
       >
         <AsideMenuItem
+          to='/raw-material/purchase-order/supplier/list'
+          icon='category'
+          title='Supplier'
+        />
+        <AsideMenuItem
           to='/raw-material/purchase-order/list'
           icon='category'
           title='Purchase Order'
@@ -190,11 +195,6 @@ export function AsideMenuMain() {
           to='/raw-material/purchase-order/receive/list'
           icon='category'
           title='Receive Purchase Order'
-        />
-        <AsideMenuItem
-          to='/raw-material/purchase-order/supplier/list'
-          icon='category'
-          title='Supplier'
         />
       </AsideMenuItemWithSub>
       <AsideMenuItemWithSub to='/raw-material/transfer/list' icon='package' title='Transfer'>

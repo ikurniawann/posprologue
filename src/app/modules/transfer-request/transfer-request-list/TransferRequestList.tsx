@@ -1,16 +1,30 @@
-import {KTCard} from '@/_metronic/helpers'
-import {TransferListHeader} from './components/header/TransferListHeader'
-import {TransferTable} from './table/TransferTable'
+import { KTCard } from '@/_metronic/helpers'
+import { ListViewProvider } from '../core/ListViewProvider'
+import { QueryRequestProvider } from '../core/QueryRequestProvider'
+import { QueryResponseProvider } from '../core/QueryResponseProvider'
+import { TransferListHeader } from './components/header/TransferListHeader'
+import { TransferRequestTable } from './table/TransferRequestTable'
 
 const TransferRequestList = () => {
   return (
     <>
-      <KTCard>
+      <KTCard className='shadow-wit-2'>
         <TransferListHeader />
-        <TransferTable />
+        <TransferRequestTable />
       </KTCard>
     </>
   )
 }
 
-export {TransferRequestList}
+const TransferRequestListWrapper = () => (
+  <QueryRequestProvider>
+    <QueryResponseProvider>
+      <ListViewProvider>
+        <TransferRequestList />
+      </ListViewProvider>
+    </QueryResponseProvider>
+  </QueryRequestProvider>
+)
+
+export { TransferRequestListWrapper }
+

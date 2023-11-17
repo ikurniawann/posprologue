@@ -5,6 +5,10 @@ import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {initialFilter} from '../../../core/_models'
 import {getRawMaterials} from '../../../core/_requests'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {getRawMaterialCategories} from '@/app/modules/raw-material-category/core/_requests'
+import Select, {components} from 'react-select'
+import clsx from 'clsx'
 
 const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
   const {updateState} = useQueryRequest()
@@ -12,6 +16,7 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [smallUnits, setSmallUnits] = useState<any>([])
   const [largeUnits, setLargeUnits] = useState<any>([])
+  const [categories, setCategories] = useState<any>([])
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -60,9 +65,32 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
     }
   }
 
+  const fetchCategories = async () => {
+    const response = await getRawMaterialCategories({
+      filter: {
+        set_code_category: false,
+        code_category: '',
+        set_name: false,
+        name: '',
+        set_description: true,
+        description: '',
+      },
+      limit: 100000,
+      page: 1,
+      order: 'created_at',
+      sort: 'DESC',
+    })
+
+    const result =
+      response.response?.data &&
+      response.response?.data.map((item) => ({label: item.name, value: item.guid}))
+    setCategories(result)
+  }
+
   useEffect(() => {
     loadData(initialFilter, setSmallUnits, 'small_unit_name')
     loadData(initialFilter, setLargeUnits, 'large_unit_name')
+    fetchCategories()
   }, [])
 
   const handleSearchChange = (e) => {
@@ -80,6 +108,7 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
         className='btn btn-light-primary me-3'
         data-kt-menu-trigger='click'
         data-kt-menu-placement='bottom-end'
+        data-kt-menu-static='true'
       >
         <KTIcon iconName='filter' className='fs-2' />
         Filter
@@ -155,6 +184,59 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
             </select>
           </div>
           {/* end::Select group */}
+
+          <div className='mb-10'>
+            <label className='form-label fs-6 fw-bold'>Categories:</label>
+            <Select
+              styles={{
+                control: (provided) => ({
+                  ...provided,
+                  border: 'none',
+                }),
+              }}
+              components={{
+                IndicatorSeparator: null,
+                DropdownIndicator: null,
+                Control: (props) => (
+                  <components.Control
+                    {...props}
+                    className={clsx(
+                      props.className,
+                      'form-select form-select-solid py-2 px-1 border-0'
+                    )}
+                  />
+                ),
+                Placeholder: (props) => (
+                  <components.Placeholder {...props} className={clsx(props.className)} />
+                ),
+                SelectContainer: (props) => (
+                  <components.SelectContainer
+                    {...props}
+                    className={clsx(props.className, 'border-0')}
+                  />
+                ),
+                Input: (props) => <components.Input {...props} />,
+              }}
+              placeholder='Select Categories'
+              options={categories}
+              isMulti
+              value={categories.filter(
+                (category) =>
+                  filterValue &&
+                  filterValue.category_id &&
+                  filterValue.category_id.includes(category.value)
+              )}
+              onChange={(selectedOptions) => {
+                const selectedValues = selectedOptions.map((option) => option.value)
+
+                setFilterValue({
+                  ...filterValue,
+                  set_category_id: selectedValues.length > 0,
+                  category_id: selectedValues,
+                })
+              }}
+            />
+          </div>
 
           {/* begin::Input group */}
           <div className='mb-10'>

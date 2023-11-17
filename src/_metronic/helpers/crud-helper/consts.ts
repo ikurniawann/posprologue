@@ -1,6 +1,8 @@
 const QUERIES = {
   USERS_LIST: 'users-list',
   PRODUCT_LIST: 'products-list',
+  SUPPLIER_LIST: 'supplier-list',
+  TRANSFER_LIST: 'transfer-list',
   PRODUCT_CATEGORY_LIST: 'product-categories-list',
   PRODUCT_COLLECTION_LIST: 'product-categories-list',
   RAW_MATERIAL_LIST: 'raw-material-list',
@@ -19,6 +21,9 @@ const QUERIES = {
   MAPPING_OUTLET_PIC_LIST: 'mapping-outlet-list',
   APPROVAL_CONFIGURATION_LIST: 'mapping-outlet-list',
   RAW_MATERIAL_STOCK_LIST: 'raw-material-stock-list',
+  PURCHASE_ORDER_LIST: 'purchase-order-list',
+  PRODUCT_PRICE_LIST: 'product-price-list',
+  PRODUCT_STOCK_LIST: 'product-stock-list',
 }
 
 export {QUERIES}

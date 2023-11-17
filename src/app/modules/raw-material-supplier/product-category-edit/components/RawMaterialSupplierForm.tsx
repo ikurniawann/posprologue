@@ -1,19 +1,15 @@
-import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { isNotEmpty } from '@/_metronic/helpers'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { mediaUpload } from '@/app/core/media/_requests'
 import { useFormik } from 'formik'
 import { useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {
-  getProductCategoryById
-} from '../../core/_requests'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { createSupplier, updateSupplier } from '../../core/_requests'
 
 const supplierScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
-  code_category: Yup.string().required('Kode tidak boleh kosong'),
+  code_supplier: Yup.string().required('Kode tidak boleh kosong'),
   address: Yup.string().required('Address tidak boleh kosong'),
   email: Yup.string().required('Email tidak boleh kosong'),
   phone_number: Yup.string().required('Phone Number tidak boleh kosong'),
@@ -21,7 +17,7 @@ const supplierScheme = Yup.object().shape({
 
 const supplierInitialValue = {
   name: '',
-  code_category: '',
+  code_supplier: '',
   address: '',
   email: '',
   phone_number: '',
@@ -35,87 +31,82 @@ const RawMaterialSupplierForm = () => {
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
-
-  const {data: response} = useQuery(
-    `${QUERIES.PRODUCT_CATEGORY_LIST}-category-${id}`,
-    () => {
-      return getProductCategoryById(id)
-    },
-    {
-      cacheTime: 0,
-      enabled: enabledQuery,
-    }
-  )
+  const {data, refetch} = useDetailResponse()
 
   const {
     handleChange,
     handleBlur,
-    values,
-    errors,
     handleSubmit,
     setValues,
     setFieldValue,
+    values,
+    errors,
     touched,
+    isValid,
   } = useFormik({
     validationSchema: supplierScheme,
     initialValues: supplierInitialValue,
     onSubmit: (values) => {
       if (!id) {
-        // createProductCategory(values)
-        //   .then((data) => {
-        //     navigate('/master-data/product/category/list')
-        //   })
-        //   .catch((err) => console.error(err))
+        const body = {
+          code_supplier: values.code_supplier,
+          name: values.name,
+          address: values.address,
+          email: values.email,
+          phone_number: values.phone_number,
+          long: null,
+          lat: null,
+        }
+
+        createSupplier(body)
+          .then((data) => {
+            navigate('/raw-material/purchase-order/supplier/list')
+          })
+          .catch((err) => console.error(err))
         return
       }
 
-      // updateProductCategory(id, values)
-      //   .then((data) => {
-      //     navigate('/master-data/product/category/list')
-      //   })
-      //   .catch((err) => console.error(err))
+      const body = {
+        code_supplier: values.code_supplier,
+        name: values.name,
+        address: values.address,
+        email: values.email,
+        phone_number: values.phone_number,
+        long: null,
+        lat: null,
+      }
+
+      updateSupplier(id, body)
+        .then((data) => {
+          navigate('/raw-material/purchase-order/supplier/list')
+        })
+        .catch((err) => console.error(err))
     },
   })
 
   useEffect(() => {
-    if (response) {
-      const data = response?.response?.data
+    if (id && data) {
       setValues({
         name: data?.name || '',
-        code_category: data?.code_category || '',
-        address: '',
-        email: '',
-        phone_number: '',
+        code_supplier: data?.code_supplier || '',
+        address: data?.address || '',
+        email: data?.email || '',
+        phone_number: data?.phone_number || '',
       })
     }
-  }, [response])
+  }, [id, data])
+
+  useEffect(() => {
+    if (id) {
+      refetch()
+    }
+  }, [id])
 
   useEffect(() => {
     if (location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
     }
   }, [location])
-
-  const handleFileChange = async (event) => {
-    const file = event.target.files[0]
-    if (file) {
-      try {
-        setUploadLoading(true)
-        const res = await mediaUpload(file)
-
-        if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
-          // setSelectedFile({...selectedFile, preview: res?.data?.url})
-          setFieldValue('image_thumbnail_url', res?.data?.url)
-        }
-      } catch (error) {
-        console.error(error)
-      } finally {
-        setUploadLoading(false)
-      }
-    } else {
-      // setSelectedFile(null)
-    }
-  }
 
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
@@ -131,23 +122,27 @@ const RawMaterialSupplierForm = () => {
               <div className='col-12 col-lg-6 mb-10'>
                 <InputGroup
                   label='Name'
-                  isValid={!(Boolean(errors?.name) && Boolean(touched.name))}
-                  errorMessage={errors?.name}
+                  placeholder='Name'
+                  isValid={!Boolean(errors?.name)}
+                  errorMessage={touched?.name ? errors?.name?.toString() : ''}
                   value={values.name}
                   onChange={handleChange('name')}
                   onBlur={handleBlur('name')}
                   readOnly={isReadOnly}
+                  required={true}
                 />
               </div>
               <div className='col-12 col-lg-6 mb-10'>
                 <InputGroup
                   label='Code'
-                  isValid={!(Boolean(errors?.code_category) && Boolean(touched.code_category))}
-                  errorMessage={errors?.code_category}
-                  value={values.code_category}
-                  onChange={handleChange('code_category')}
-                  onBlur={handleBlur('code_category')}
+                  placeholder='Code'
+                  isValid={!Boolean(errors?.code_supplier)}
+                  errorMessage={touched?.code_supplier ? errors?.code_supplier?.toString() : ''}
+                  value={values.code_supplier}
+                  onChange={handleChange('code_supplier')}
+                  onBlur={handleBlur('code_supplier')}
                   readOnly={isReadOnly}
+                  required={true}
                 />
               </div>
             </div>
@@ -155,23 +150,27 @@ const RawMaterialSupplierForm = () => {
               <div className='col-12 col-lg-6 mb-10'>
                 <InputGroup
                   label='Address'
-                  isValid={!(Boolean(errors?.address) && Boolean(touched.address))}
-                  errorMessage={errors?.address}
+                  placeholder='Address'
+                  isValid={!Boolean(errors?.address)}
+                  errorMessage={touched?.address ? errors?.address?.toString() : ''}
                   value={values.address}
                   onChange={handleChange('address')}
                   onBlur={handleBlur('address')}
                   readOnly={isReadOnly}
+                  required={true}
                 />
               </div>
               <div className='col-12 col-lg-6 mb-10'>
                 <InputGroup
                   label='Email'
-                  isValid={!(Boolean(errors?.email) && Boolean(touched.email))}
-                  errorMessage={errors?.email}
+                  placeholder='Email'
+                  isValid={!Boolean(errors?.email)}
+                  errorMessage={touched?.email ? errors?.email?.toString() : ''}
                   value={values.email}
                   onChange={handleChange('email')}
                   onBlur={handleBlur('email')}
                   readOnly={isReadOnly}
+                  required={true}
                 />
               </div>
             </div>
@@ -179,12 +178,14 @@ const RawMaterialSupplierForm = () => {
               <div className='col-12 col-lg-12 mb-10'>
                 <InputGroup
                   label='Phone Number'
-                  isValid={!(Boolean(errors?.phone_number) && Boolean(touched.phone_number))}
-                  errorMessage={errors?.phone_number}
+                  placeholder='Phone Number'
+                  isValid={!Boolean(errors?.phone_number)}
+                  errorMessage={touched?.phone_number ? errors?.phone_number?.toString() : ''}
                   value={values.phone_number}
                   onChange={handleChange('phone_number')}
                   onBlur={handleBlur('phone_number')}
                   readOnly={isReadOnly}
+                  required={true}
                 />
               </div>
             </div>
@@ -196,7 +197,11 @@ const RawMaterialSupplierForm = () => {
               {isReadOnly ? 'Back' : 'Cancel'}
             </a>
           </Link>
-          {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
+          {!isReadOnly && (
+            <button type='submit' className='btn btn-primary' disabled={!isValid}>
+              Save Changes
+            </button>
+          )}
         </div>
       </div>
     </form>
