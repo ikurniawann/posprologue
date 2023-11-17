@@ -35,7 +35,7 @@ const ProductCategoryListSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search product'
+          placeholder='Search category'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />

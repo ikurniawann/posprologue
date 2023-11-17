@@ -2,7 +2,7 @@ import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
 import {FC, createContext, useContext} from 'react'
 import {useQuery} from 'react-query'
 import {useParams} from 'react-router-dom'
-import {useProductPrice} from './PriceProvider'
+import {useProductStock} from './StockProvider'
 import {Product} from './_models'
 import {getProductById} from './_requests'
 
@@ -19,7 +19,7 @@ const DetailResponseContext = createContext<DetailResponseContextProps>({
 })
 
 const DetailResponseProvider: FC<WithChildren> = ({children}) => {
-  const {selectedProduct} = useProductPrice()
+  const {selectedProduct} = useProductStock()
   const enabledQuery: boolean = isNotEmpty(selectedProduct?.id)
 
   const {

@@ -1,8 +1,6 @@
 import {VariantCombination} from '@/app/modules/product-price/core/_models'
 import {formatRupiah, removeDots} from '@/app/utils'
 import {FC, useMemo} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
 
 type Props = {
   isMid: boolean

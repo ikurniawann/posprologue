@@ -2,17 +2,16 @@
 import clsx from 'clsx'
 import {FC} from 'react'
 import {Row} from 'react-table'
-import {useProductPrice} from '../../../core/PriceProvider'
-import {Product} from '../../../core/_models'
+import {useProductStock} from '../../../core/StockProvider'
 
 type Props = {
   row: Row<ProductByVariant>
 }
 
-const absoluteTdContents = ['barcode', 'variant', 'sell_price', 'quantity']
+const absoluteTdContents = ['barcode', 'variant', 'price', 'discount', 'sell_price', 'quantity']
 
 const CustomRow: FC<Props> = ({row}) => {
-  const {selectedProduct} = useProductPrice()
+  const {selectedProduct} = useProductStock()
   return (
     <tr {...row.getRowProps()}>
       {row.cells.map((cell) => {

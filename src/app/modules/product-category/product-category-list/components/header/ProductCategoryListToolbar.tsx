@@ -17,7 +17,7 @@ const ProductCategoryListToolbar = () => {
       <Link to='/master-data/product/category/add'>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
-          Add Product
+          Add Category
         </button>
       </Link>
       {/* end::Add user */}
