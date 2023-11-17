@@ -1,11 +1,11 @@
-import {KTCard, KTCardBody, KTIcon, toAbsoluteUrl} from '@/_metronic/helpers'
+import {KTCardBody, toAbsoluteUrl} from '@/_metronic/helpers'
 import {FC} from 'react'
 import {useDetailResponse} from '../../../core/DetailResponseProvider'
-import {useProductPrice} from '../../../core/PriceProvider'
+import {useProductStock} from '../../../core/StockProvider'
 import {ProductPriceItem} from './ProductPriceItem'
 
 const ProductPriceForm: FC = () => {
-  const {selectedProduct} = useProductPrice()
+  const {selectedProduct} = useProductStock()
   const {data} = useDetailResponse()
 
   return (

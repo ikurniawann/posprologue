@@ -14,6 +14,8 @@ import {ProductBarcodeCell} from './ProductBarcodeCell'
 import {ProductSellPriceCell} from './ProductCellPriceCell'
 import {ProductSellQuantityCell} from './ProductCellQuantityCell'
 import {ProductNameCell} from './ProductNameCell'
+import {ProductPriceCell} from './ProductPriceCell'
+import {ProductDiscountCell} from './ProductDiscountCell'
 
 const productsColumns: ReadonlyArray<Column<Product>> = [
   {
@@ -53,6 +55,20 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     ),
     id: 'barcode',
     Cell: ({...props}) => <ProductBarcodeCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
+    ),
+    id: 'price',
+    Cell: ({...props}) => <ProductPriceCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <ProductCustomHeader tableProps={props} title='Discount' className='min-w-125px pb-3 ps-3' />
+    ),
+    id: 'discount',
+    Cell: ({...props}) => <ProductDiscountCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

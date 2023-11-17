@@ -9,7 +9,7 @@ import {createProductPrice, updateProductPrice} from '../../../core/_requests'
 import {ProductPriceListFilter} from './ProductPriceListFilter'
 
 const ProductPriceListToolbar = () => {
-  const {isFormValid, form, setForm, selectedOutlet, setSelectedOutlet} = useProductPrice()
+  const {isFormValid, form, setForm, selectedOutlet} = useProductPrice()
   const {state, updateState} = useQueryRequest()
   const {setItemIdForUpdate} = useListView()
   const openAddUserModal = () => {
@@ -128,7 +128,7 @@ const ProductPriceListToolbar = () => {
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
       <ProductPriceListFilter />
 
-      <button
+      {/* <button
         className='btn btn-primary btn-sm ms-3'
         type='button'
         onClick={() => {
@@ -164,9 +164,9 @@ const ProductPriceListToolbar = () => {
         }}
       >
         Search
-      </button>
+      </button> */}
       <button
-        className='btn btn-light-primary btn-sm ms-3'
+        className='btn btn-primary btn-sm ms-3'
         disabled={!isFormValid}
         type='button'
         onClick={handleCreateUpdatePrice}

@@ -4,12 +4,12 @@ import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
 import {ProductPriceListOutlet} from './ProductPriceListOutlet'
-import {FilterDropdownOutlet} from '@/app/modules/product-price/product-price-list/components/header/FilterDropdownOutlet'
-import {useProductPrice} from '../../../core/PriceProvider'
+import {useProductStock} from '../../../core/StockProvider'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 
 const ProductPriceListSearchComponent = () => {
   const {updateState, keyword, setKeyword} = useQueryRequest()
-  const {selectedOutlet, setSelectedOutlet} = useProductPrice()
+  const {selectedOutlet, setSelectedOutlet} = useProductStock()
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
