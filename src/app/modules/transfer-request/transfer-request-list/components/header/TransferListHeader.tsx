@@ -1,5 +1,5 @@
-import {TransferListSearchComponent} from './TransferListSearchComponent'
-import {TransferListToolbar} from './TransferListToolbar'
+import { TransferListSearchComponent } from './TransferListSearchComponent'
+import { TransferListToolbar } from './TransferListToolbar'
 
 const TransferListHeader = () => {
   return (
@@ -12,4 +12,5 @@ const TransferListHeader = () => {
   )
 }
 
-export {TransferListHeader}
+export { TransferListHeader }
+
