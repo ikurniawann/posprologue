@@ -1,6 +1,7 @@
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { useAuth } from '@/app/modules/auth'
 import clsx from 'clsx'
@@ -179,10 +180,7 @@ const TransferListFilter = () => {
               <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Transfer Number:</label>
-                  <input
-                    type='text'
-                    id='supplier_name'
-                    className='form-control form-control-solid'
+                  <InputGroup
                     placeholder='Transfer Number'
                     value={filterValue?.transfer_number}
                     onChange={(e) =>

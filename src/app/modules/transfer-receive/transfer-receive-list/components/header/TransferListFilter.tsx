@@ -1,16 +1,17 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useAuth } from '@/app/modules/auth'
+import {useAuth} from '@/app/modules/auth'
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
+import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { initialFilter } from '../../../core/_models'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilter} from '../../../core/_models'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 
 const optionsStatus = [
   {value: 'Draft Request', label: 'Draft Request'},
@@ -197,10 +198,7 @@ const TransferListFilter = () => {
               <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Transfer Number:</label>
-                  <input
-                    type='text'
-                    id='supplier_name'
-                    className='form-control form-control-solid'
+                  <InputGroup
                     placeholder='Transfer Number'
                     value={filterValue?.transfer_number}
                     onChange={(e) =>
@@ -471,5 +469,4 @@ const TransferListFilter = () => {
   )
 }
 
-export { TransferListFilter }
-
+export {TransferListFilter}
