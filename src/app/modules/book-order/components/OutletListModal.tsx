@@ -27,14 +27,24 @@ const OutletListModal: FC<Props> = ({show, closeModal, onSelect}) => {
     return outlets.filter((x) => x.outlet_name?.toLowerCase().includes(keyword?.toLowerCase()))
   }
 
-  const fetchOutlets = async () => {
+  const fetchOutlets = async (limit = 20) => {
     try {
-      const res = await getOutletWithStatus(initialFilterOutlet)
+      const res = await getOutletWithStatus({...initialFilterOutlet, limit})
       if (res.response?.code === RESP.SUCCESS) {
+        // if ((res?.response?.total_data || 0) <= (res?.response?.data || []).length) {
         setOutlets(res?.response?.data || [])
         if ((res?.response?.data || []).length > 0) {
           updateOutlet(res!.response!.data![0])
         }
+        // return
+        // }
+
+        // fetchOutlets(res?.response?.total_data)
+        // const totalData = res?.response?.total_data
+        // const dataLength = res?.response?.data?.length
+        // const total = (res?.response?.total_data || 0) <= (res?.response?.data || []).length
+        // console.log({total, totalData, dataLength})
+        // // fetchOutlets(totalData)
       }
     } catch (error) {
       console.error(error)
