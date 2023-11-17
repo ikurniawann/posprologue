@@ -1,3 +1,4 @@
+import {useAuth} from '@/app/modules/auth'
 import {FilterOutlet} from '@/app/modules/outlet/core/_models'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
@@ -7,6 +8,9 @@ import {
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import {FC, useEffect, useState} from 'react'
 import {MultiValue} from 'react-select'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
 
 type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
@@ -15,7 +19,10 @@ type Props = {
 }
 
 const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
-  const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
+  const {selectedOutlet, setSelectedOutlet} = useProductPrice()
+  const {updateState} = useQueryRequest()
+  const {currentUser} = useAuth()
+  const [filterDisabled, setFilterDisabled] = useState<boolean>(false)
 
   const loadOptionsOutlet = async (search: string, page: number) => {
     try {
@@ -47,6 +54,27 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
       const resp = await getOutlets(body)
       if (resp?.response?.data) {
         const {data} = resp.response
+        if (data?.length && !selectedOutlet) {
+          const employeeData = currentUser?.detail_data
+          let firstOutlet: any = undefined
+          if (employeeData && employeeData?.outlet?.outlet_id) {
+            setFilterDisabled(true)
+            firstOutlet = {
+              name: employeeData?.outlet?.outlet_name,
+              guid: employeeData?.outlet?.outlet_id,
+            }
+          } else {
+            firstOutlet = data[0]
+          }
+          setSelectedOutlet({label: firstOutlet?.name, value: firstOutlet?.guid})
+          updateState({
+            filter: {
+              ...initialFilter.filter,
+              outlet_id: firstOutlet?.guid,
+              set_outlet_id: Boolean(firstOutlet?.guid),
+            },
+          })
+        }
         return {
           options: data?.map((x) => ({label: x.name, value: x.guid})),
           hasMore: page < (resp?.response?.total_page || 0),
@@ -88,6 +116,7 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
       value={currentValue}
       className='min-w-300px'
       isClearable
+      isDisabled={filterDisabled}
       type='filled'
     />
   )

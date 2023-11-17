@@ -4,9 +4,8 @@ import {ListViewProvider} from './../core/ListViewProvider'
 import {QueryRequestProvider} from './../core/QueryRequestProvider'
 import {QueryResponseProvider} from './../core/QueryResponseProvider'
 import {ProductTable} from './table/ProductListTable'
-import {PriceProvider} from '../core/PriceProvider'
-import {ProductPriceForm} from './components/price/ProductPriceForm'
 import {DetailResponseProvider} from '../core/DetailResponseProvider'
+import {StockProvider} from '../core/StockProvider'
 
 const ProductStockList = () => {
   return (
@@ -23,11 +22,11 @@ const ProductStockListWrapper = () => (
   <QueryRequestProvider>
     <QueryResponseProvider>
       <ListViewProvider>
-        <PriceProvider>
+        <StockProvider>
           <DetailResponseProvider>
             <ProductStockList />
           </DetailResponseProvider>
-        </PriceProvider>
+        </StockProvider>
       </ListViewProvider>
     </QueryResponseProvider>
   </QueryRequestProvider>
