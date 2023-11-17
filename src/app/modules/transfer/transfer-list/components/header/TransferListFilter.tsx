@@ -11,6 +11,7 @@ import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {initialFilter} from '../../../core/_models'
 import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 
 const optionsStatus = [
   {value: 'Draft Request', label: 'Draft Request'},
@@ -197,10 +198,7 @@ const TransferListFilter = () => {
               <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Transfer Number:</label>
-                  <input
-                    type='text'
-                    id='supplier_name'
-                    className='form-control form-control-solid'
+                  <InputGroup
                     placeholder='Transfer Number'
                     value={filterValue?.transfer_number}
                     onChange={(e) =>

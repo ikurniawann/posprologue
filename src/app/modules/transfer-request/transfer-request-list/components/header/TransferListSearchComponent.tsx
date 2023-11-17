@@ -1,10 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useEffect, useState} from 'react'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
-import {useAuth} from '@/app/modules/auth'
-import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useAuth } from '@/app/modules/auth'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {initialFilter} from '../../../core/_models'
 
@@ -17,7 +16,7 @@ const TransferListSearchComponent = () => {
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
   // ... so that we aren't hitting our API rapidly.
-  const debouncedSearchTerm = useDebounce(searchTerm, 150)
+  const debouncedSearchTerm = useDebounce(searchTerm, 0)
   const debouncedDropdownTerm = useDebounce(selectedOutletRequest, 150)
   // Effect for API call
   useEffect(
@@ -95,4 +94,5 @@ const TransferListSearchComponent = () => {
   )
 }
 
-export {TransferListSearchComponent}
+export { TransferListSearchComponent }
+
