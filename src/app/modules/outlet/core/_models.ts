@@ -42,7 +42,7 @@ export const initialFilterOutlet: BaseRequest<FilterOutlet> = {
   limit: 10,
   page: 1,
   order: 'created_at',
-  sort: 'ASC',
+  sort: 'DESC',
 }
 
 export type Outlet = {

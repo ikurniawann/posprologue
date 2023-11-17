@@ -32,7 +32,7 @@ export const initialFilterAttendanceReportMonthly: BaseRequest<FilterAttendanceR
   limit: 10,
   page: 1,
   order: 'created_at',
-  sort: 'ASC',
+  sort: 'DESC',
 }
 
 export const initialFilterAttendanceReportDaily: BaseRequest<FilterAttendanceReport> = {
@@ -52,7 +52,7 @@ export const initialFilterAttendanceReportDaily: BaseRequest<FilterAttendanceRep
   limit: 10,
   page: 1,
   order: 'created_at',
-  sort: 'ASC',
+  sort: 'DESC',
 }
 
 export type AttendanceReport = {

@@ -33,7 +33,7 @@ export const initialFilterOutletContract: BaseRequest<FilterOutletContract> = {
   limit: 10,
   page: 1,
   order: 'created_at',
-  sort: 'ASC',
+  sort: 'DESC',
 }
 
 export const initialFilterOutletExpiringContract: BaseRequest<FilterOutletContract> = {
