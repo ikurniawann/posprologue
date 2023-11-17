@@ -1,5 +1,5 @@
 import moment, {Moment} from 'moment'
-import {FC, useEffect, useState} from 'react'
+import {FC, useEffect, useMemo, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {FormattedNumber, IntlProvider} from 'react-intl'
@@ -101,8 +101,8 @@ const AssignTherapistModal: FC<Props> = ({
         ...initialFilterEmployee,
         filter: {
           ...initialFilterEmployee.filter,
-          // outlet_guid: selectedOutlet?.guid,
-          // set_outlet_guid: true
+          // outlet_id: selectedOutlet?.guid,
+          // set_outlet_id: Boolean(selectedOutlet?.guid) && help,
           set_job_id: true,
           job_id: '499db2c1-bca9-46a1-b921-34a036bc0fe6',
         },
@@ -120,6 +120,18 @@ const AssignTherapistModal: FC<Props> = ({
       console.error(error)
     }
   }
+
+  const filteredTherapist = useMemo(() => {
+    if (selectedOutlet && help) {
+      return currentTherapist?.filter((x) => x.outlet?.outlet_id === selectedOutlet?.value)
+    }
+
+    if (help) {
+      return []
+    }
+
+    return currentTherapist
+  }, [selectedOutlet, currentTherapist, help])
 
   const updateForm = (order: BookingOrderDetail | undefined, deletedTreatment: any[] = []) => {
     setForm({
@@ -570,7 +582,12 @@ const AssignTherapistModal: FC<Props> = ({
                         className='form-check-input'
                         type='checkbox'
                         checked={help}
-                        onChange={(e) => setHelp(e.target.checked)}
+                        onChange={(e) => {
+                          setHelp(e.target.checked)
+                          if (!e.target.checked) {
+                            setSelectedOutlet(null)
+                          }
+                        }}
                       />
                     </div>
                   </div>
@@ -604,7 +621,7 @@ const AssignTherapistModal: FC<Props> = ({
                         }),
                       }}
                       options={
-                        currentTherapist?.map((tr) => ({
+                        filteredTherapist?.map((tr) => ({
                           label: tr.fullname,
                           value: tr.guid,
                           // isAvailable: tr.isAvailable,
