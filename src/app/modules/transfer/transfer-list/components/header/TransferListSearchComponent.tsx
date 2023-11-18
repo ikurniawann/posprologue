@@ -1,10 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { KTIcon, useDebounce } from '@/_metronic/helpers'
-import { useAuth } from '@/app/modules/auth'
-import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import {KTIcon, useDebounce} from '@/_metronic/helpers'
+import {useAuth} from '@/app/modules/auth'
+import {useEffect, useState} from 'react'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {initialFilter} from '../../../core/_models'
 
@@ -39,11 +39,11 @@ const TransferListSearchComponent = () => {
 
   useEffect(
     () => {
-      if (debouncedDropdownTerm !== undefined && selectedOutletSource !== null) {
+      if (debouncedDropdownTerm !== undefined) {
         updateState({
           filter: {
             ...state.filter,
-            outlet_source_guid: selectedOutletSource.value,
+            outlet_source_guid: selectedOutletSource ? selectedOutletSource.value : '',
             set_outlet_source_guid: Boolean(selectedOutletSource),
           },
           ...updateState,
@@ -95,5 +95,4 @@ const TransferListSearchComponent = () => {
   )
 }
 
-export { TransferListSearchComponent }
-
+export {TransferListSearchComponent}
