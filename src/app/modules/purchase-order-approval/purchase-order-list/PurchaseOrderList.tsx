@@ -1,4 +1,7 @@
 import {KTCard} from '@/_metronic/helpers'
+import {ListViewProvider} from '../core/ListViewProvider'
+import {QueryRequestProvider} from '../core/QueryRequestProvider'
+import {QueryResponseProvider} from '../core/QueryResponseProvider'
 import {PurchaseOrderListHeader} from './components/header/PurchaseOrderListHeader'
 import {PurchaseOrderTable} from './table/PurchaseOrderTable'
 
@@ -13,4 +16,16 @@ const PurchaseOrderList = () => {
   )
 }
 
-export {PurchaseOrderList}
+const PurchaseOrderApprovalWrapper = () => {
+  return (
+    <QueryRequestProvider>
+      <QueryResponseProvider>
+        <ListViewProvider>
+          <PurchaseOrderList />
+        </ListViewProvider>
+      </QueryResponseProvider>
+    </QueryRequestProvider>
+  )
+}
+
+export {PurchaseOrderApprovalWrapper}

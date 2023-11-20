@@ -1,7 +1,7 @@
 import {PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
-import {PurchaseOrderAdd} from './purchase-order-add/PurchaseOrderAdd'
-import {PurchaseOrderList} from './purchase-order-list/PurchaseOrderList'
+import {PurchaseOrderApprovalDetailWrapper} from './purchase-order-add/PurchaseOrderAdd'
+import {PurchaseOrderApprovalWrapper} from './purchase-order-list/PurchaseOrderList'
 
 const purchaseOrderBreadcrumbs = [
   {
@@ -21,7 +21,7 @@ const purchaseOrderBreadcrumbs = [
 const addPurchaseOrderBreadcrumbs = [
   {
     title: 'Approval Purchase Order Raw Material',
-    path: '#',
+    path: '/raw-material/purchase-order/approval/list',
     isSeparator: false,
     isActive: false,
   },
@@ -33,7 +33,7 @@ const addPurchaseOrderBreadcrumbs = [
   },
   {
     title: 'Approval Purchase Order Raw Material List',
-    path: '#',
+    path: '/raw-material/purchase-order/approval/list',
     isSeparator: false,
     isActive: false,
   },
@@ -56,7 +56,7 @@ const PurchaseOrderApprovalPage = () => {
               <PageTitle breadcrumbs={purchaseOrderBreadcrumbs}>
                 Approval Purchase Order Raw Material List
               </PageTitle>
-              <PurchaseOrderList />
+              <PurchaseOrderApprovalWrapper />
             </>
           }
         />
@@ -67,7 +67,7 @@ const PurchaseOrderApprovalPage = () => {
               <PageTitle breadcrumbs={addPurchaseOrderBreadcrumbs}>
                 Approval Purchase Order
               </PageTitle>
-              <PurchaseOrderAdd />
+              <PurchaseOrderApprovalDetailWrapper />
             </>
           }
         />

@@ -1,14 +1,16 @@
 import moment from 'moment'
 import {FC} from 'react'
-import {PurchaseOrderDummy} from '../../../core/_models'
+import {PurchaseOrderApproval, PurchaseOrderDummy} from '../../../core/_models'
 
 type Props = {
-  po: PurchaseOrderDummy
+  po: PurchaseOrderApproval
 }
 
 const PurchaseOrderDateCell: FC<Props> = ({po}) => {
   return (
-    <div className='d-flex align-items-center'>{moment(po.created_at).format('DD MMMM yyyy')}</div>
+    <div className='d-flex align-items-center' style={{whiteSpace: 'nowrap'}}>
+      {moment(po.created_at).format('DD MMMM yyyy HH:mm:ss')}
+    </div>
   )
 }
 

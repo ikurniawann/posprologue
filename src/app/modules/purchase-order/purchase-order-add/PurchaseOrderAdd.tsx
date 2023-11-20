@@ -15,12 +15,13 @@ import moment from 'moment'
 import {formatRupiah, removeDots} from '@/app/utils'
 import {RowDetails} from './components/RowDetails'
 import {
+  createApprovalLog,
   createPurchaseOrder,
   createPurchaseOrderDetail,
   updateDeletePurchaseOrderDetail,
   updatePurchaseOrder,
 } from '../core/_requests'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {RESP, WORKFLOW} from '@/_metronic/helpers/network/network-consts'
 import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
 import {PurchaseOrderFormProvider, usePurchaseOrderForm} from '../core/PurchaseOrderFormProvider'
 import clsx from 'clsx'
@@ -176,6 +177,19 @@ const PurchaseOrderAdd = () => {
 
           const res = await updatePurchaseOrder(id, body)
           if (res?.response?.code === RESP.SUCCESS) {
+            if ((statusRef.current = 'waiting for approval')) {
+              const createApprovalLogBody = {
+                outlet_id: body.outlet_id,
+                workflow_id: WORKFLOW.APPROVAL,
+                request_value_id: id,
+                request_value_data: res?.response?.data,
+                reference_document: '',
+                remarks: body.remarks,
+                status: 'waiting for approval',
+              }
+
+              await createApprovalLog(createApprovalLogBody)
+            }
             navigate('/raw-material/purchase-order/list')
           }
           return
@@ -183,6 +197,19 @@ const PurchaseOrderAdd = () => {
 
         const res = await createPurchaseOrder(body)
         if (res?.response?.code === RESP.SUCCESS) {
+          if ((statusRef.current = 'waiting for approval')) {
+            const createApprovalLogBody = {
+              outlet_id: body.outlet_id,
+              workflow_id: WORKFLOW.APPROVAL,
+              request_value_id: res?.response?.data?.guid,
+              request_value_data: res?.response?.data,
+              reference_document: '',
+              remarks: body.remarks,
+              status: 'waiting for approval',
+            }
+
+            await createApprovalLog(createApprovalLogBody)
+          }
           navigate('/raw-material/purchase-order/list')
         }
       } catch (error) {
@@ -201,6 +228,14 @@ const PurchaseOrderAdd = () => {
 
   useEffect(() => {
     if (data) {
+      if (
+        data?.po_status === 'waiting for approval' &&
+        !window?.location?.pathname?.includes('/detail')
+      ) {
+        // navigate(`/raw-material/purchase-order/detail/${id}`, {replace: true})
+        window.location.href = `/raw-material/purchase-order/detail/${id}`
+        return
+      }
       const detailData: any = {
         outlet: {label: data?.outlet_name, value: data?.outlet_id},
         pic: {label: data?.pic_name, value: data?.pic_id},
@@ -234,9 +269,9 @@ const PurchaseOrderAdd = () => {
     values?.details?.forEach((x) => {
       const price = parseInt(removeDots(x?.price?.toString()) || '0')
       const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-      const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
+      // const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
 
-      const sub = price * qty + tax * qty
+      const sub = price * qty
       subtotal += sub
     })
 
@@ -454,7 +489,7 @@ const PurchaseOrderAdd = () => {
                         <div className='d-flex flex-row justify-content-between'>
                           <span className='text-muted fs-3 fw-bold'>Grand Total</span>
                           <span className='fs-3 fw-bold'>
-                            Rp. <FormattedNumber value={55500} />
+                            Rp. <FormattedNumber value={sumSubtotal + sumTax} />
                           </span>
                         </div>
                       </IntlProvider>

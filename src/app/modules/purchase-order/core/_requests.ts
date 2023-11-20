@@ -15,6 +15,8 @@ const PURCHASE_ORDER_URL = '/product-services/production-raw-material/purchase-o
 const PURCHASE_ORDER_BY_ID_URL = `${PURCHASE_ORDER_URL}/detail`
 const PURCHASE_ORDER_LIST_URL = `${PURCHASE_ORDER_URL}/list`
 const PURCHASE_ORDER_DETAIL_URL = '/product-services/production-raw-material/purchase-order-detail'
+const HR_API_URL = '/hr-services'
+const CREATE_APPROVAL_LOG = `${HR_API_URL}/approval/user`
 
 // Supplier
 const getSuppliers = (body: BaseRequest<FilterPoSupplier>): Promise<PoSupplierListResponse> => {
@@ -67,6 +69,13 @@ const createPurchaseOrderDetail = (body: any): Promise<CreatePurchaseOrderRespon
     .then((d: AxiosResponse<CreatePurchaseOrderResponse>) => d.data)
 }
 
+// Approval Log
+const createApprovalLog = (body: any): Promise<CreatePurchaseOrderResponse> => {
+  return axios
+    .post(CREATE_APPROVAL_LOG, body)
+    .then((d: AxiosResponse<CreatePurchaseOrderResponse>) => d.data)
+}
+
 export {
   getSuppliers,
   createPurchaseOrder,
@@ -76,4 +85,5 @@ export {
   updateDeletePurchaseOrderDetail,
   createPurchaseOrderDetail,
   deletePurchaseOrder,
+  createApprovalLog,
 }

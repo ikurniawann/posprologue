@@ -21,7 +21,7 @@ const purchaseOrderBreadcrumbs = [
 const addPurchaseOrderBreadcrumbs = [
   {
     title: 'Purchase Order Raw Material',
-    path: '#',
+    path: '/raw-material/purchase-order/list',
     isSeparator: false,
     isActive: false,
   },
@@ -33,7 +33,7 @@ const addPurchaseOrderBreadcrumbs = [
   },
   {
     title: 'Purchase Order Raw Material List',
-    path: '#',
+    path: '/raw-material/purchase-order/list',
     isSeparator: false,
     isActive: false,
   },
