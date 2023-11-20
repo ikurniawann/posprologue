@@ -73,14 +73,9 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.RAW_MATERIAL_LIST}-price-${JSON.stringify(request)}`,
     () => {
-      return getRawMaterials({
-        // return getRawMaterialPrices({
-        ...request,
-        filter: {...request.filter, set_sku: false},
-        // filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
-      })
+      return getRawMaterialPrices(request)
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false, enabled: enabledQuery}
+    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
 
   return (

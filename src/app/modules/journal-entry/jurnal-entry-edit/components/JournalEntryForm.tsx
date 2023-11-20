@@ -1,6 +1,4 @@
 import { FC, useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
 import moment from 'moment'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { JournalEntryFormAddtionalData } from './JournalEntryFormAddtionalData'
@@ -10,26 +8,45 @@ import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-selec
 import { useDropzone } from 'react-dropzone'
 import { KTIcon } from '@/_metronic/helpers'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import { useSwal } from '@/app/core/SwalProvider'
+import { useNavigate, useParams } from 'react-router-dom'
+import * as Yup from 'yup'
+import { useFormik } from 'formik'
+import { createJournal } from '../../core/_requests'
+import { FormattedNumber, IntlProvider } from 'react-intl'
+import { useAuth } from '@/app/modules/auth'
+import { mediaUpload } from '@/app/core/media/_requests'
 
-const optionsStatusInvoice = [
-  { value: 'Draft', label: 'Draft' },
-  { value: 'Active', label: 'Active' },
-  { value: 'Partial', label: 'Partial' },
-  { value: 'Payment Completed', label: 'Payment Completed' },
-  { value: 'Canceled', label: 'Canceled' },
-  { value: 'Deleted', label: 'Deleted' },
-]
+const journalScheme = Yup.object().shape({
+  outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
+  journal_date: Yup.string().required('Journal date tidak boleh kosong'),
+})
 
-const optionsTermofPayment = [
-  { value: '1', label: '15 Days' },
-  { value: '2', label: '30 Days' },
-  { value: '3', label: '60 Days' },
-  { value: '4', label: '90 Days' },
-  { value: '5', label: 'Custom' },
-]
-
+const journalInitialValue = {
+  brand_id: '',
+  outlet_id: '',
+  outlet_name: '',
+  journal_type: 'Journal Entry',
+  journal_date: moment().format('yyyy-MM-DD'),
+  document_reference: '',
+  memo: '',
+  detail: [
+    {
+      account_id: '',
+      debit: 0,
+      credit: 0,
+      remarks: ''
+    }
+  ],
+  file_upload: [
+    {
+      file_url: '',
+      file_name: '',
+      file_extension: '' // JPEG, PNG, SVG, GIF, PDF, MOV, etc
+    }
+  ]
+}
 
 const loadOutlet = async (inputValue: any) => {
   try {
@@ -55,8 +72,74 @@ const loadOutlet = async (inputValue: any) => {
 const JournalEntryForm: FC = () => {
   const { isView } = useParams() // Access the user ID from the URL
   const date = new Date()
-  const [files, setFiles] = useState([])
-  const {swal} = useSwal()
+  const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
+  const [thumbnailImages, setThumbnailImages] = useState<any>([])
+  const { swal } = useSwal()
+  const navigate = useNavigate()
+  const [accounts, setAccounts] = useState<any>([])
+  const { currentUser } = useAuth()
+
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+    validationSchema: journalScheme,
+    initialValues: journalInitialValue,
+    onSubmit: async (values) => {
+
+      if (thumbnailImages) {
+        let datas = [{
+          file_url: "",
+          file_name: "",
+          file_extension: ""
+        }];
+        datas = [];
+        // Use for await...of to iterate over the response body
+        for await (const file of thumbnailImages) {
+          const preview = file as File;
+          let data = await mediaUpload(preview);
+          const item = data.data.url!;
+          const newItem = {
+            file_url: item,
+            file_name: preview.name.replaceAll('.' + preview.name.split('.').pop() ?? '', ''),
+            file_extension: preview.name.split('.').pop() ?? ''
+          };
+
+          const newDatas = [...datas, newItem];
+          datas = newDatas;
+        }
+
+        values.file_upload = [...values.file_upload, ...datas];
+
+      }
+      values.file_upload = values.file_upload?.filter((file_upload) => file_upload.file_url)
+
+      const formattedDateTime = moment(values.journal_date).format('YYYY-MM-DD') + 'T00:00:00.000Z';
+      values.brand_id = currentUser?.detail_data?.outlet?.brand_id ?? '';
+      values.journal_date = formattedDateTime;
+      values.detail = values.detail.filter((detail) => detail.account_id)
+
+      createJournal(values)
+        .then((data) => {
+          setValues(journalInitialValue)
+          setAccounts([]);
+          setThumbnailImages([])
+          setThumbnailPreviewImages([])
+          swal!.fire({
+            title: 'Congratulations, the transaction was successfully made!',
+            icon: 'success',
+            buttonsStyling: false,
+            confirmButtonText: 'Ok',
+            customClass: {
+              confirmButton: 'btn fw-bold btn-success',
+            },
+          })
+          // navigate('/finance-of-accounting/journal-history/list')
+        })
+        .catch((err) => console.error(err))
+    },
+  })
+
+  const sumDebit = values.detail.reduce((accumulator, currentValue) => accumulator + currentValue.debit, 0);
+  const sumCredit = values.detail.reduce((accumulator, currentValue) => accumulator + currentValue.credit, 0);
+
 
   useEffect(() => {
     console.log(isView)
@@ -67,7 +150,9 @@ const JournalEntryForm: FC = () => {
     processFile(acceptedFiles)
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop })
+  const { getInputProps } = useDropzone({
+    onDrop
+  })
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -85,7 +170,8 @@ const JournalEntryForm: FC = () => {
         })
       })
     )
-    setFiles(arrFiles)
+    setThumbnailPreviewImages(arrFiles)
+    setThumbnailImages(acceptedFiles)
   }
 
   return (
@@ -104,28 +190,35 @@ const JournalEntryForm: FC = () => {
                 <DropdownAsyncSelect
                   loadOptions={loadOutlet}
                   placeholder='Select Outlet'
-                // isDisabled={isView}
-                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
+                  isValid={!Boolean(errors?.outlet_id)}
+                  errorMessage={errors?.outlet_id}
+                  value={values.outlet_id ? { label: values.outlet_name, value: values.outlet_id } : null}
+                  onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_id: e.value })}
                 />
               </div>
               <div className='col-6 mb-10'>
                 <label className='required form-label'>Journal Date</label>
                 <div className='d-flex align-items-center position-relative w-100'>
-                      <SingleDatePicker
-                        startDate={moment().format('MM/dd/yyyy')}
-                        // onCallback={(start) => {
-                        //   setValues({...values, join_date: moment(start).format('yyyy-MM-DD')})
-                        // }}
-                        placeholder='Select Journal Date'
-                      />
-                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                    </div>
+                  <SingleDatePicker
+                    startDate={moment().format('MM/dd/yyyy')}
+                    onCallback={(start) => {
+                      setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })
+                    }}
+                    placeholder='Select Journal Date'
+                  />
+                  <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <JournalEntryFormAddtionalData />
+        <JournalEntryFormAddtionalData
+          currents={accounts}
+          onChange={
+            (value: any) => {
+              setValues({ ...values, detail: value })
+            }}
+        />
         <div className='card card-flush py-4'>
           <div className='card-header'>
             <div className='card-title'>
@@ -139,27 +232,39 @@ const JournalEntryForm: FC = () => {
                   <InputTextAreaGroup
                     label='Description'
                     required={false}
-                  // value={item.item}
-                  // onChange={(value) => handleInputChange(index, value, 'item')}
+                    value={values.memo}
+                    onChange={handleChange('memo')}
                   />
                 </div>
               </div>
               <div className='col-2 d-flex flex-column'>
                 <label className='form-label'>Total Debit</label>
-                50.000.000
+                <IntlProvider locale='id'>
+                  <FormattedNumber
+                    value={
+                      sumDebit || 0
+                    }
+                  />
+                </IntlProvider>
               </div>
               <div className='col-2 d-flex flex-column'>
                 <label className='form-label'>Total Credit</label>
-                50.000.000
+                <IntlProvider locale='id'>
+                  <FormattedNumber
+                    value={
+                      sumCredit || 0
+                    }
+                  />
+                </IntlProvider>
               </div>
               <div className='col-12 mb-10'>
                 <div className='col-6'>
                   <div className='col-9'>
                     <InputGroup
                       label='Document Reference'
-                      // value={item.vat}
+                      value={values.document_reference}
                       required={false}
-                    // onChange={(value) => handleInputChange(index, value, 'vat')}
+                      onChange={handleChange('document_reference')}
                     />
                   </div>
                 </div>
@@ -174,7 +279,7 @@ const JournalEntryForm: FC = () => {
                       style={{ display: 'block' }}
                     />
                     <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                      {files?.length === 0 && (
+                      {thumbnailPreviewImages?.length === 0 && (
                         <div className='dz-message needsclick'>
                           <i className='ki-duotone ki-file-up text-primary fs-3x'>
                             <span className='path1' />
@@ -188,9 +293,9 @@ const JournalEntryForm: FC = () => {
                           </div>
                         </div>
                       )}
-                      {files?.length > 0 && (
+                      {thumbnailPreviewImages?.length > 0 && (
                         <div className='row'>
-                          {files?.map((file, index) => (
+                          {thumbnailPreviewImages?.map((file, index) => (
                             <div className='col-2' key={`file-${index}`}>
                               <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
                                 <div className='ratio ratio-1x1 w-100'>
@@ -204,8 +309,10 @@ const JournalEntryForm: FC = () => {
                                   data-bs-toggle='tooltip'
                                   title='Change avatar'
                                   onClick={() => {
-                                    const copyFiles = [...files]
-                                    setFiles(copyFiles.filter((_, i) => i !== index))
+                                    const copyFiles = [...thumbnailImages]
+                                    const copyPreviewFiles = [...thumbnailPreviewImages]
+                                    setThumbnailPreviewImages(copyPreviewFiles.filter((_, i) => i !== index))
+                                    setThumbnailImages(copyFiles.filter((_, i) => i !== index))
                                   }}
                                 >
                                   <KTIcon iconName='abstract-11' />
@@ -225,17 +332,11 @@ const JournalEntryForm: FC = () => {
         </div>
         {isView !== 'true' && (
           <div className='d-flex justify-content-end'>
-            <button className='btn btn-primary' type='button' onClick={() => {
-              swal!.fire({
-                title: 'Congratulations, the transaction was successfully made!',
-                icon: 'success',
-                buttonsStyling: false,
-                confirmButtonText: 'Ok',
-                customClass: {
-                  confirmButton: 'btn fw-bold btn-success',
-                },
-              })
-            }}>Save</button>
+            <button className='btn btn-primary'
+              type='button'
+              onClick={() => handleSubmit()}>
+              Save
+            </button>
           </div>
         )}
       </div>
