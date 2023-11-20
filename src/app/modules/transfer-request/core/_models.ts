@@ -19,17 +19,17 @@ export type FilterTransfer = {
   set_pic_destination_guid?: boolean
   pic_destination_guid?: string
   set_request_start_date?: boolean
-  request_start_date?: string
+  request_start_date?: string | null
   set_request_end_date?: boolean
-  request_end_date?: string
+  request_end_date?: string | null
   set_transfer_start_date?: boolean
-  transfer_start_date?: string
+  transfer_start_date?: string | null
   set_transfer_end_date?: boolean
-  transfer_end_date?: string
+  transfer_end_date?: string | null
   set_receive_start_date?: boolean
-  receive_start_date?: string
+  receive_start_date?: string | null
   set_receive_end_date?: boolean
-  receive_end_date?: string
+  receive_end_date?: string | null
   set_status_transfer?: boolean
   status_transfer?: string[]
   set_remark?: boolean
@@ -84,17 +84,17 @@ export const initialFilter: BaseRequest<FilterTransfer> = {
     set_pic_destination_guid: false,
     pic_destination_guid: "",
     set_request_start_date: false,
-    request_start_date: "",
+    request_start_date: null,
     set_request_end_date: false,
-    request_end_date: "",
+    request_end_date: null,
     set_transfer_start_date: false,
-    transfer_start_date: "",
+    transfer_start_date: null,
     set_transfer_end_date: false,
-    transfer_end_date: "",
+    transfer_end_date: null,
     set_receive_start_date: false,
-    receive_start_date: "",
+    receive_start_date: null,
     set_receive_end_date: false,
-    receive_end_date: "",
+    receive_end_date: null,
     set_status_transfer: false,
     status_transfer: [],
     set_remark: false,
@@ -103,5 +103,5 @@ export const initialFilter: BaseRequest<FilterTransfer> = {
   limit: 10,
   page: 1,
   order: 'created_at',
-  sort: 'ASC',
+  sort: 'DESC',
 }

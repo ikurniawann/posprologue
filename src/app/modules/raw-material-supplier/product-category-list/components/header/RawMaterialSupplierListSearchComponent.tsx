@@ -5,13 +5,13 @@ import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
 
 const RawMaterialSupplierListSearchComponent = () => {
-  const {updateState} = useQueryRequest()
+  const {updateState, state} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
   // ... so that we aren't hitting our API rapidly.
-  const debouncedSearchTerm = useDebounce(searchTerm, 150)
+  const debouncedSearchTerm = useDebounce(searchTerm, 0)
   // Effect for API call
   useEffect(
     () => {
@@ -36,7 +36,7 @@ const RawMaterialSupplierListSearchComponent = () => {
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
           placeholder='Search supplier name'
-          value={searchTerm}
+          value={state.filter?.name}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>

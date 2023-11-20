@@ -52,7 +52,8 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.TRANSFER_LIST}-${JSON.stringify(request)}`,
     () => {
-      if (request.filter?.set_outlet_destination_guid) return getTransfers(request)
+      // if (request.filter?.set_outlet_destination_guid) 
+      return getTransfers(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

@@ -55,6 +55,7 @@ const AssignedOrderProvider: FC<WithChildren> = ({children}) => {
     },
     {
       cacheTime: 0,
+      enabled: Boolean(outlet),
       keepPreviousData: false,
       refetchOnWindowFocus: false,
     }

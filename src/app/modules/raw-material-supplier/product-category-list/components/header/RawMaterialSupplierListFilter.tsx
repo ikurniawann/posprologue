@@ -4,6 +4,7 @@ import {useEffect, useState} from 'react'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {initialFilter} from '../../../core/_models'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 
 const RawMaterialSupplierListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -56,10 +57,7 @@ const RawMaterialSupplierListFilter = () => {
           {/* begin::Input group */}
           <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Supplier Name:</label>
-            <input
-              type='text'
-              id='supplier_name'
-              className='form-control form-control-solid'
+            <InputGroup
               placeholder='Supplier name'
               value={filterValue?.name}
               onChange={(e) =>
@@ -74,10 +72,7 @@ const RawMaterialSupplierListFilter = () => {
 
           <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Address:</label>
-            <input
-              type='text'
-              id='address'
-              className='form-control form-control-solid'
+            <InputGroup
               placeholder='Address'
               value={filterValue?.address}
               onChange={(e) =>
@@ -92,10 +87,7 @@ const RawMaterialSupplierListFilter = () => {
 
           <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Email:</label>
-            <input
-              type='text'
-              id='email'
-              className='form-control form-control-solid'
+            <InputGroup
               placeholder='Email'
               value={filterValue?.email}
               onChange={(e) =>
@@ -110,10 +102,7 @@ const RawMaterialSupplierListFilter = () => {
 
           <div className='mb-10'>
             <label className='form-label fs-6 fw-bold'>Phone Number:</label>
-            <input
-              type='text'
-              id='phone_number'
-              className='form-control form-control-solid'
+            <InputGroup
               placeholder='Phone number'
               value={filterValue?.phone_number}
               onChange={(e) =>

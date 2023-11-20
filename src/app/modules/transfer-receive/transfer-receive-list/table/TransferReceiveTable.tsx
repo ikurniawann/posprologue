@@ -1,23 +1,19 @@
 import { KTCardBody } from '@/_metronic/helpers'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
-import { useAuth } from '@/app/modules/auth'
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
 import {
   useQueryResponseData,
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
-import { Transfer, initialFilter } from '../../core/_models'
+import { Transfer } from '../../core/_models'
 import { TransferListPagination } from '../components/pagination/TransferListPagination'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { transferColumns } from './columns/_columns'
 
 const TransferReceiveTable = () => {
-  const {updateState} = useQueryRequest()
-  const {currentUser} = useAuth()
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const {page, totalCount} = useQueryResponsePagination()
@@ -33,19 +29,6 @@ const TransferReceiveTable = () => {
     },
     usePagination
   )
-
-  useEffect(() => {
-    updateState({
-      filter: {
-        ...initialFilter.filter,
-        outlet_destination_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
-          : '',
-        set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-      },
-      ...updateState,
-    })
-  }, [])
 
   return (
     <KTCardBody className='py-4 shadow-wit-2'>
