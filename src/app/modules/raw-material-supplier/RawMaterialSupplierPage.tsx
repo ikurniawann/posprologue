@@ -1,7 +1,7 @@
 import { PageLink, PageTitle } from '@/_metronic/layout/core'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
-import ProductCategoryEditWrapper from './product-category-edit/ProductCategoryEdit'
-import { RawMaterialSupplierListWrapper } from './product-category-list/RawMaterialSupplierList'
+import RawMaterialSupplierEditWrapper from './raw-material-supplier-edit/RawMaterialSupplierEdit'
+import { RawMaterialSupplierListWrapper } from './raw-material_supplier-list/RawMaterialSupplierList'
 
 const supplierBreadcrumbs: Array<PageLink> = [
   {
@@ -53,9 +53,7 @@ const RawMaterialSupplierPage = () => {
           path='/purchase-order/supplier/list'
           element={
             <>
-              <PageTitle breadcrumbs={[]}>
-                Supplier List
-              </PageTitle>
+              <PageTitle breadcrumbs={[]}>Supplier List</PageTitle>
               <RawMaterialSupplierListWrapper />
             </>
           }
@@ -65,7 +63,7 @@ const RawMaterialSupplierPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={addSupplierBreadcrumbs}>Add Supplier</PageTitle>
-              <ProductCategoryEditWrapper />
+              <RawMaterialSupplierEditWrapper />
             </>
           }
         />
@@ -74,7 +72,7 @@ const RawMaterialSupplierPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={addSupplierBreadcrumbs}>Edit Supplier</PageTitle>
-              <ProductCategoryEditWrapper />
+              <RawMaterialSupplierEditWrapper />
             </>
           }
         />
@@ -83,7 +81,7 @@ const RawMaterialSupplierPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={addSupplierBreadcrumbs}>Supplier Detail</PageTitle>
-              <ProductCategoryEditWrapper />
+              <RawMaterialSupplierEditWrapper />
             </>
           }
         />

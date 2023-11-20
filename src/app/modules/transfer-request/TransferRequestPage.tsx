@@ -1,6 +1,6 @@
 import { PageLink, PageTitle } from '@/_metronic/layout/core'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
-import { TransferRequestAdd } from './transfer-request-add/TransferRequestAdd'
+import TransferRequestAddWrapper from './transfer-request-add/TransferRequestAdd'
 import { TransferRequestListWrapper } from './transfer-request-list/TransferRequestList'
 
 const transferBreadcrumbs = [
@@ -66,7 +66,16 @@ const TransferRequestPage = () => {
         element={
           <>
             <PageTitle breadcrumbs={addTransferRequestBreadcrumbs}>Add Transfer Request</PageTitle>
-            <TransferRequestAdd />
+            <TransferRequestAddWrapper />
+          </>
+        }
+      />
+      <Route
+        path='transfer/request/edit/:id'
+        element={
+          <>
+            <PageTitle breadcrumbs={addTransferRequestBreadcrumbs}>Edit Transfer Request</PageTitle>
+            <TransferRequestAddWrapper />
           </>
         }
       />
@@ -75,9 +84,9 @@ const TransferRequestPage = () => {
         element={
           <>
             <PageTitle breadcrumbs={addTransferRequestBreadcrumbs}>
-              TransferRequest Detail
+              Transfer Request Detail
             </PageTitle>
-            <TransferRequestAdd />
+            <TransferRequestAddWrapper />
           </>
         }
       />

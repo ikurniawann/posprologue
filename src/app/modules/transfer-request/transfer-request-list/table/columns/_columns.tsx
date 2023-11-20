@@ -1,5 +1,5 @@
-import { Supplier } from '@/app/modules/raw-material-supplier/core/_models'
 import { Column } from 'react-table'
+import { Transfer } from '../../../core/_models'
 import { TransferActionsCell } from './TransferActionCell'
 import { TransferCustomHeader } from './TransferCustomHeader'
 import { TransferDateCell } from './TransferDateCell'
@@ -9,13 +9,13 @@ import { TransferOutletSourceCell } from './TransferOutletSourceCell'
 import { TransferRequestDateCell } from './TransferRequestDateCell'
 import { TransferStatusCell } from './TransferStatusCell'
 
-const transferColumns: ReadonlyArray<Column<Supplier>> = [
+const transferColumns: ReadonlyArray<Column<Transfer>> = [
   {
     Header: (props) => <TransferCustomHeader tableProps={props} title='No' />,
     id: 'no',
     Cell: (props) => {
-      //   return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
-      return <label>{props.row.index + 1}</label>
+        return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+      // return <label>{props.row.index + 1}</label>
     },
   },
   {
@@ -53,7 +53,7 @@ const transferColumns: ReadonlyArray<Column<Supplier>> = [
       <TransferCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <TransferActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <TransferActionsCell id={props.data[props.row.index].guid} />,
   },
 ]
 
