@@ -7,14 +7,17 @@ import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useEffect, useState} from 'react'
 import Select, {components} from 'react-select'
 import clsx from 'clsx'
+import { useAuth } from '@/app/modules/auth'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
-const ProductPriceListToolbar = () => {
-  const {setItemIdForUpdate} = useListView()
-  const openAddUserModal = () => {
-    setItemIdForUpdate(null)
-  }
+const RawMaterialStockListToolbar = () => {
 
+  const {updateState} = useQueryRequest()
+  const {currentUser} = useAuth()
+  
   const [outlets, setOutlets] = useState<Array<any>>([])
+  const [filterValue, setFilterValue] = useState(initialFilter.filter)
 
   const fetchOutlets = async () => {
     try {
@@ -26,15 +29,46 @@ const ProductPriceListToolbar = () => {
             value: x.guid,
           }))
         )
+        if(!initOutletSelected()){
+          setFilterValue({ 
+            ...filterValue, 
+            outlet_id: res?.response?.data![0]?.guid ?? '', 
+            outlet_name: res?.response?.data![0]?.name ?? '' 
+          })
+        }
       }
     } catch (error) {
       console.error(error)
     }
   }
 
+  const initOutletSelected = () => {
+
+    const outlet = currentUser?.detail_data?.outlet!
+    if(outlet?.outlet_id){
+      setFilterValue({ ...filterValue, outlet_id: outlet.outlet_id, outlet_name: outlet.outlet_name })
+    }
+
+    return Boolean(outlet?.outlet_id)
+
+  }
+
   useEffect(() => {
     fetchOutlets()
+    initOutletSelected()
   }, [])
+
+  useEffect(() => {
+    const parsedJsonObject = JSON.parse(localStorage!.getItem('raw_material_stock_filter')!)
+    var newValue = {...initialFilter.filter, outlet_id: filterValue?.outlet_id};
+    if(parsedJsonObject){
+      newValue = {...parsedJsonObject, outlet_id: filterValue?.outlet_id};
+    }
+    
+    updateState({filter: newValue, ...updateState})
+    localStorage.setItem('raw_material_stock_filter', JSON.stringify(newValue))
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filterValue?.outlet_id])
 
   return (
     <div className='d-flex me-5' data-kt-user-table-toolbar='base'>
@@ -65,15 +99,11 @@ const ProductPriceListToolbar = () => {
         options={outlets}
         className='min-w-300px'
         placeholder='Select Outlet'
-        // value={value}
-        // onChange={onChange}
-        // isDisabled={isDisabled}
-        // placeholder='Tipe fasilitas'
-        // options={options}
-        // onBlur={onBlur}
+        value={filterValue?.outlet_id ? { label: filterValue?.outlet_name, value: filterValue?.outlet_id } : null}
+        onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label })}
       />
     </div>
   )
 }
 
-export {ProductPriceListToolbar}
+export {RawMaterialStockListToolbar}

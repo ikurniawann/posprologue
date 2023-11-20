@@ -1,45 +1,47 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { IOutlet } from '../../core/_models'
 import { JournalHistoryDetailCell } from './JournalHistoryDetailCell'
 import { JournalHistoryCustomHeader } from './JournalHistoryCustomHeader'
+import { JournalHistory } from '../../../core/_models'
+import { IndexCell } from './IndexCell'
+import moment from 'moment'
 
-const outletColumns: ReadonlyArray<Column<IOutlet>> = [
+const journalHistoryColumns: ReadonlyArray<Column<JournalHistory>> = [
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
-    Cell: (props) => <label>{props.data[props.row.index].id}</label>
+    Cell: (props) => <IndexCell index={props.row.index + 1} />,
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Journal Number' className='min-w-125px' />,
-    accessor: 'brand',
+    accessor: 'journal_number',
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />,
-    accessor: 'sub_brand',
+    accessor: 'outlet_name',
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Category' className='min-w-125px' />,
-    id: 'area',
+    id: 'journal_type',
     Cell: (props) => {
 
       const color =
-        props.data[props.row.index].area === 'Journal Entry' ? 'primary' :
-          props.data[props.row.index].area === 'Purchase Order (Raw Material)' ? 'info' :
-            props.data[props.row.index].area === 'Purchase Order (Raw Material) Payment' ? 'info' : 'warning'
+        props.data[props.row.index].journal_type === 'Journal Entry' ? 'primary' :
+          props.data[props.row.index].journal_type === 'Purchase Order (Raw Material)' ? 'info' :
+            props.data[props.row.index].journal_type === 'Purchase Order (Raw Material) Payment' ? 'info' : 'warning'
 
       return <label>
         <div
           className={`badge text-${color} bg-light-${color}`}>
-          {props.data[props.row.index].area}
+          {props.data[props.row.index].journal_type}
         </div>
       </label>
     }
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='' className='min-w-125px' />,
-    id: 'outlet_name',
-    Cell: (props) => <JournalHistoryDetailCell />
+    id: 'detail',
+    Cell: (props) => <JournalHistoryDetailCell journalHistory={props.data[props.row.index]}/>
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Created By' className='min-w-125px' />,
@@ -47,17 +49,18 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Created At' className='min-w-125px' />,
-    accessor: 'created_at',
+    id: 'created_at',
+    Cell: (props) => <label>{moment(props.data[props.row.index].created_at).format('yyyy-MM-DD')}</label>
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Reference' className='min-w-125px' />,
-    accessor: 'reference',
+    accessor: 'document_reference',
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Remarks' className='min-w-125px' />,
-    accessor: 'remarks',
+    accessor: 'memo',
   },
 ]
 
-export { outletColumns }
+export { journalHistoryColumns }
 
