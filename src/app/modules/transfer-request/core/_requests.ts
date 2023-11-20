@@ -6,41 +6,50 @@ import { FilterTransfer, Transfer, TransferQueryResponse } from './_models'
 
 const PRODUCT_API_URL = '/product-services'
 const GET_TRANSFER_LIST = '/transfer-raw-material/list'
-const GET_TRANSFER_BY_ID_URL = 'production-raw-material/supplier'
+const GET_TRANSFER_BY_ID_URL = 'transfer-raw-material'
 
-const getTransfers = (
-  body: BaseRequest<FilterTransfer>
-): Promise<TransferQueryResponse> => {
+const getTransfers = (body: BaseRequest<FilterTransfer>): Promise<TransferQueryResponse> => {
   return axios
     .post(`${PRODUCT_API_URL}${GET_TRANSFER_LIST}`, body)
     .then((d: AxiosResponse<TransferQueryResponse>) => d.data)
 }
 
-const getSupplierById = (id: string | undefined): Promise<BaseResponse<Transfer>> => {
+const getTransferById = (id: string | undefined): Promise<BaseResponse<Transfer>> => {
   return axios
     .get(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/detail/${id}`)
     .then((d: AxiosResponse<BaseResponse<Transfer>>) => d.data)
 }
 
-const createSupplier = (body: any): Promise<BaseResponse<any>> => {
+const createTransfer = (body: any): Promise<BaseResponse<any>> => {
   return axios
     .post(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const updateSupplier = (id: string, body: any): Promise<BaseResponse<any>> => {
+const updateTransfer = (body: any): Promise<BaseResponse<any>> => {
   return axios
-    .put(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/${id}`, body)
+    .put(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/update`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const deleteSupplier = (id: string): Promise<BaseResponse<any>> => {
+const deleteTransfer = (body: any): Promise<BaseResponse<any>> => {
   return axios
-    .delete(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/${id}`)
+    .put(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/delete`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const deleteTransferWithChild = (id: string): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/delete-with-details/${id}`)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
 export {
-  createSupplier, deleteSupplier, getSupplierById, getTransfers, updateSupplier
+  createTransfer,
+  deleteTransfer,
+  deleteTransferWithChild,
+  getTransferById,
+  getTransfers,
+  updateTransfer
 }
 

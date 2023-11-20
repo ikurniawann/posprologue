@@ -3,7 +3,7 @@ import { createContext, FC, useContext } from 'react'
 import { useQuery } from 'react-query'
 import { useParams } from 'react-router-dom'
 import { Transfer } from './_models'
-import { getSupplierById } from './_requests'
+import { getTransferById } from './_requests'
 
 type DetailResponseContextProps = {
   data?: Transfer
@@ -26,9 +26,9 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.TRANSFER_LIST}-supplier-${id}`,
+    `${QUERIES.TRANSFER_LIST}-transfer-${id}`,
     () => {
-      return getSupplierById(id)
+      return getTransferById(id)
     },
     {
       cacheTime: 0,
@@ -49,3 +49,4 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
 const useDetailResponse = () => useContext(DetailResponseContext)
 
 export { DetailResponseProvider, useDetailResponse }
+

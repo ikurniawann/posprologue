@@ -1,11 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useAuth} from '@/app/modules/auth'
-import {useEffect, useState} from 'react'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {FilterDropdownOutlet} from './FilterDropdownOutlet'
-// import {useQueryRequest} from '../../../core/QueryRequestProvider'
-// import {initialFilter} from '../../../core/_models'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useAuth } from '@/app/modules/auth'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const TransferListSearchComponent = () => {
   const {updateState, state} = useQueryRequest()
@@ -94,4 +92,5 @@ const TransferListSearchComponent = () => {
   )
 }
 
-export {TransferListSearchComponent}
+export { TransferListSearchComponent }
+

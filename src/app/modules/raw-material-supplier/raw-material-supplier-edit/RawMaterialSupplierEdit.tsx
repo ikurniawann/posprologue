@@ -9,7 +9,7 @@ const RawMaterialSupplierEdit = () => {
   )
 }
 
-const ProductCategoryEditWrapper = () => {
+const RawMaterialSupplierEditWrapper = () => {
   return (
     <DetailResponseProvider>
       <RawMaterialSupplierEdit />
@@ -17,4 +17,4 @@ const ProductCategoryEditWrapper = () => {
   )
 }
 
-export default ProductCategoryEditWrapper
+export default RawMaterialSupplierEditWrapper

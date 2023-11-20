@@ -6,7 +6,7 @@ import { FC, useEffect } from 'react'
 import { useMutation, useQueryClient } from 'react-query'
 import { Link } from 'react-router-dom'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { deleteSupplier } from '../../../core/_requests'
+import { deleteTransferWithChild } from '../../../core/_requests'
 
 type Props = {
   id: string
@@ -18,12 +18,13 @@ const TransferActionsCell: FC<Props> = ({id}) => {
   const queryClient = useQueryClient()
 
   useEffect(() => {
+    console.log(id)
     MenuComponent.reinitialization()
   }, [])
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteSupplier(id), {
+  const deleteItem = useMutation(() => deleteTransferWithChild(id), {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
@@ -34,12 +35,12 @@ const TransferActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link to={`/raw-material/transfer/request/detail/dum123asdf`} className='link-primary'>
+        <Link to={`/raw-material/transfer/request/detail/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
         </Link>
-        <Link to={`/raw-material/transfer/request/detail/dum123asdf`} className='link-primary'>
+        <Link to={`/raw-material/transfer/request/edit/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='pencil' className='fs-3 text-primary' />
           </a>
@@ -63,7 +64,7 @@ const TransferActionsCell: FC<Props> = ({id}) => {
               })
               .then(async (value) => {
                 if (value.isConfirmed) {
-                    await deleteItem.mutateAsync()
+                  await deleteItem.mutateAsync()
                   swal.fire({
                     title: 'Data berhasil dihapus',
                     icon: 'success',
