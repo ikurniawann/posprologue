@@ -1,70 +1,69 @@
-import clsx from 'clsx'
-import moment from 'moment'
 import { useEffect, useState } from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import { FilterRawMaterialStock, initialFilter } from '../../../core/_models'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-
-type DatePickerProps = {
-  start: moment.Moment
-  end: moment.Moment
-}
+import { getProductCategoryDropdown } from '@/app/core/product/product-category/_requests'
+import { initialFilter as inititalFilterCategory } from '@/app/modules/product-category/core/_models'
 
 const optionsStockStatus = [
-  { value: '1', label: 'Below Minimum' },
-  { value: '2', label: 'Normal' },
+  { value: 'below minimal', label: 'Below Minimal' },
+  { value: 'above minimal', label: 'Above Minimal' },
 ]
 
-const RawMaterialStockListFilter = () => {
-  const { updateState } = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(initialFilter.filter)
-  const [state, setState] = useState<DatePickerProps>({
-    start: moment().subtract(29, 'days'),
-    end: moment(),
-  })
-  const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
-
-  const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({ start, end })
-  }
-
-  const { start, end } = state
-  const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
+const RawMaterialStockListFilter= () => {
+  const { updateState, state } = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(state.filter)
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
+    const parsedJsonObject = JSON.parse(localStorage!.getItem('raw_material_stock_filter')!)
+    if(parsedJsonObject){
+      initialFilter.filter!.outlet_id = parsedJsonObject?.outlet_id!
+    }
     setFilterValue(initialFilter.filter)
     updateState({ filter: initialFilter.filter })
+    localStorage.setItem('raw_material_stock_filter', JSON.stringify(initialFilter.filter))
   }
 
   const filterData = () => {
+    const parsedJsonObject = JSON.parse(localStorage!.getItem('raw_material_stock_filter')!)
+    if(parsedJsonObject){
+      filterValue!.outlet_id = parsedJsonObject?.outlet_id!
+    }
+
+    if (filterValue?.category_id) {
+      filterValue.category_id = filterValue?.category_id.map((item) => (
+        item.value
+      ))
+
+      filterValue.set_category_id = filterValue.category_id.length > 0;
+    } 
+    
     updateState({
       filter: filterValue,
       ...updateState,
     })
+    localStorage.setItem('raw_material_stock_filter', JSON.stringify(filterValue))
   }
 
-  const loadJobTitle = async (inputValue: any) => {
+  const loadCategory = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterJob
-      requestBody!.filter!.set_job_title = inputValue !== ''
-      requestBody!.filter!.job_title = inputValue
-      const data = await getJobDropdown(requestBody)
+      const requestBody = inititalFilterCategory
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      const data = await getProductCategoryDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.job_title,
+        value: item.id,
+        label: item.name,
       }))
 
       return options
@@ -114,8 +113,8 @@ const RawMaterialStockListFilter = () => {
                 data-kt-user-table-filter='search'
                 className='form-control form-control-solid'
                 placeholder='SKU/Barcode'
-                // value={filterValue?.fullname}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, fullname: e.target.value, set_fullname: e.target.value !== null })}
+                value={filterValue?.barcode}
+                onChange={(e: any) => setFilterValue({ ...filterValue, barcode: e.target.value, set_barcode: e.target.value !== null })}
               />
             </div>
             {/* end::Input group */}
@@ -127,8 +126,8 @@ const RawMaterialStockListFilter = () => {
                 data-kt-user-table-filter='search'
                 className='form-control form-control-solid'
                 placeholder='Raw Material Name'
-                // value={filterValue?.nickname}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, nickname: e.target.value, set_nickname: e.target.value !== null })}
+                value={filterValue?.name}
+                onChange={(e: any) => setFilterValue({ ...filterValue, name: e.target.value, set_name: e.target.value !== null })}
               />
             </div>
             {/* end::Input group */}
@@ -136,22 +135,23 @@ const RawMaterialStockListFilter = () => {
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Category:</label>
               <DropdownAsyncSelect
-                loadOptions={loadJobTitle}
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Job Title'
+                loadOptions={loadCategory}
+                isMulti
+                value={filterValue?.category_id} 
+                onChange={(newValue: any) => setFilterValue({ ...filterValue, 'category_id': newValue, set_category_id: true })}
+                // onChange={(e: any) => setFilterValue({ ...filterValue, category_id: e.value, category_name: e.label, set_category_id: true })}
+                placeholder='Select Category'
               />
             </div>
             <div className='mb-10'>
-                <label className='required form-label'>Stock Status</label>
-                <DropdownSelect
-                  options={optionsStockStatus}
-                  placeholder='Select Stock Status'
-                // isDisabled={isView}
-                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
-                />
-              </div>
+              <label className='required form-label'>Stock Status</label>
+              <DropdownSelect
+                options={optionsStockStatus}
+                placeholder='Select Stock Status'
+                value={filterValue?.stock_status ? { label: optionsStockStatus.find(item => item.value === filterValue?.stock_status)?.label, value: filterValue?.stock_status } : null}
+                onChange={(e: any) => setFilterValue({ ...filterValue, stock_status: e.value, set_stock_status: true })}
+              />
+            </div>
             {/* end::Input group */}
           </PropagateWrapper>
           {/* begin::Actions */}

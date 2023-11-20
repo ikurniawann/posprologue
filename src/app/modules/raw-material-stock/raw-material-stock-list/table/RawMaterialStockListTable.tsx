@@ -5,22 +5,24 @@ import {
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
-import {Product} from '../../core/_models'
-import {ProductPriceListPagination} from '../components/pagination/ProductPriceListPagination'
-import {productsColumns} from './columns/_columns'
+import {RawMaterialStock, initialFilter} from '../../core/_models'
+import {RawMaterialStockListPagination} from '../components/pagination/RawMaterialStockListPagination'
+import {rawMaterialStockColumns} from './columns/_columns'
 import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
-import axios from 'axios'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
+import { useAuth } from '@/app/modules/auth'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
 
-const ProductTable = () => {
-  const products = useQueryResponseData()
+const RawMaterialStockTable = () => {
+  const rawMaterialStocks = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const {page, totalCount} = useQueryResponsePagination()
-  console.log({page})
-  const data = useMemo(() => products, [products])
-  const columns = useMemo(() => productsColumns, [])
+  const {updateState} = useQueryRequest()
+  
+  const data = useMemo(() => rawMaterialStocks, [rawMaterialStocks])
+  const columns = useMemo(() => rawMaterialStockColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {
       columns,
@@ -31,7 +33,20 @@ const ProductTable = () => {
     },
     usePagination
   )
+  // const {currentUser} = useAuth()
 
+  // useEffect(() => {
+     
+  //   const outlet_id = currentUser?.detail_data?.outlet?.outlet_id;
+
+  //   if(!outlet_id){
+
+  //   }
+
+  //   updateState({filter: {...initialFilter.filter, outlet_id: outlet_id}, ...updateState})
+
+  // }, [currentUser?.detail_data?.outlet?.outlet_id, updateState])
+  
   return (
     <KTCardBody className='py-4'>
       <div className='table-responsive no-padding-table'>
@@ -42,14 +57,14 @@ const ProductTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<Product>) => (
+              {headers.map((column: ColumnInstance<RawMaterialStock>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<Product>, i) => {
+              rows.map((row: Row<RawMaterialStock>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
@@ -65,10 +80,10 @@ const ProductTable = () => {
           </tbody>
         </table>
       </div>
-      <ProductPriceListPagination />
+      <RawMaterialStockListPagination />
       {isLoading && <TableLoading />}
     </KTCardBody>
   )
 }
 
-export {ProductTable}
+export {RawMaterialStockTable}

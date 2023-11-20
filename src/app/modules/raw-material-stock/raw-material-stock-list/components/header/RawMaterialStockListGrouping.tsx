@@ -3,7 +3,7 @@ import {useListView} from '../../../core/ListViewProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 // import {deleteSelectedUsers} from '../../core/_requests'
 
-const ProductPriceListGrouping = () => {
+const RawMaterialStockListGrouping = () => {
   const {selected, clearSelected} = useListView()
   const queryClient = useQueryClient()
   const {request} = useQueryResponse()
@@ -34,4 +34,4 @@ const ProductPriceListGrouping = () => {
   )
 }
 
-export {ProductPriceListGrouping}
+export {RawMaterialStockListGrouping}

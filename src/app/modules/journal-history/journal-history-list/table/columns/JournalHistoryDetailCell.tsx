@@ -3,12 +3,14 @@ import { FC, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
 import { ID } from '../../../../../../_metronic/helpers'
+import { JournalHistory } from '../../../core/_models'
+import { FormattedNumber, IntlProvider } from 'react-intl'
 
 type Props = {
-  id: ID
+  journalHistory: JournalHistory
 }
 
-const JournalHistoryDetailCell: FC<Props> = ({ id }) => {
+const JournalHistoryDetailCell: FC<Props> = ({ journalHistory }) => {
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
@@ -29,40 +31,37 @@ const JournalHistoryDetailCell: FC<Props> = ({ id }) => {
           {/* end::Table head */}
           {/* begin::Table body */}
           <tbody>
-            <tr>
-              <td>
-                <label>
-                  Account 1
-                </label>
-              </td>
-              <td>
-                <label>
-                  500.000.000
-                </label>
-              </td>
-              <td>
-                <label>
-                  500.000.000
-                </label>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <label>
-                  Account 2
-                </label>
-              </td>
-              <td>
-                <label>
-                  500.000.000
-                </label>
-              </td>
-              <td>
-                <label>
-                  500.000.000
-                </label>
-              </td>
-            </tr>
+            {journalHistory?.detail?.map((detail, index) => (
+              <tr key={detail?.id!}>
+                <td>
+                  <label>
+                    {detail.account_name?.en}
+                  </label>
+                </td>
+                <td>
+                  <label>
+                    <IntlProvider locale='id'>
+                      <FormattedNumber
+                        value={
+                          detail.debit! || 0
+                        }
+                      />
+                    </IntlProvider>
+                  </label>
+                </td>
+                <td>
+                  <label>
+                    <IntlProvider locale='id'>
+                      <FormattedNumber
+                        value={
+                          detail.credit! || 0
+                        }
+                      />
+                    </IntlProvider>
+                  </label>
+                </td>
+              </tr>
+            ))}
           </tbody>
           {/* end::Table body */}
         </table>

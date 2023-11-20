@@ -1,11 +1,11 @@
-import {createContext, FC, useContext, useState} from 'react'
-import {WithChildren} from '@/_metronic/helpers'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {FilterProduct, initialFilter} from './_models'
+import {FC, useState, createContext, useContext} from 'react'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { FilterRawMaterialStock, initialFilter } from './_models'
+import { WithChildren } from '@/_metronic/helpers'
 
 type ProductQueryRequestContextProps = {
-  state: BaseRequest<FilterProduct>
-  updateState: (updates: Partial<BaseRequest<FilterProduct>>) => void
+  state: BaseRequest<FilterRawMaterialStock>
+  updateState: (updates: Partial<BaseRequest<FilterRawMaterialStock>>) => void
 }
 
 const initialQueryRequest = {
@@ -16,10 +16,10 @@ const initialQueryRequest = {
 const QueryRequestContext = createContext<ProductQueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const [state, setState] = useState<BaseRequest<FilterProduct>>(initialQueryRequest.state)
+  const [state, setState] = useState<BaseRequest<FilterRawMaterialStock>>(initialQueryRequest.state)
 
-  const updateState = (updates: Partial<BaseRequest<FilterProduct>>) => {
-    const updatedState = {...state, ...updates} as BaseRequest<FilterProduct>
+  const updateState = (updates: Partial<BaseRequest<FilterRawMaterialStock>>) => {
+    const updatedState = {...state, ...updates} as BaseRequest<FilterRawMaterialStock>
     setState(updatedState)
   }
 

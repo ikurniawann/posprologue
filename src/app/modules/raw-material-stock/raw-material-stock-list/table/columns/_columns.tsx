@@ -1,18 +1,12 @@
 // @ts-nocheck
 import { Column } from 'react-table'
-import { ProductInfoCell } from './ProductInfoCell'
-import { ProductSelectionCell } from './ProductSelectionCell'
-import { ProductCustomHeader } from './ProductCustomHeader'
-import { Product } from '../../core/_models'
-import { ProductSelectionHeader } from './ProductSelectionHeader'
-import { ProductActionsCell } from './ProductActionsCell'
-import { ProductCategoryCell } from './ProductCategoryCell'
-import { ProductDescriptionCell } from './ProductDescriptionCell'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { RawMaterialStockCustomHeader } from './RawMaterialStockCustomHeader'
+import { RawMaterialStock } from '../../../core/_models'
+import { IntlProvider, FormattedNumber } from 'react-intl'
 
-const productsColumns: ReadonlyArray<Column<Product>> = [
+const rawMaterialStockColumns: ReadonlyArray<Column<RawMaterialStock>> = [
   {
-    Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
+    Header: (props) => <RawMaterialStockCustomHeader tableProps={props} title='No' className='pb-3' />,
     id: 'no',
     Cell: (props) => {
       console.log({ props })
@@ -21,63 +15,67 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Name' className='min-w-125px pb-3' />
+      <RawMaterialStockCustomHeader tableProps={props} title='Name' className='min-w-125px pb-3' />
     ),
     accessor: 'name',
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
+      <RawMaterialStockCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
     ),
     id: 'category',
-    Cell: ({...props}) => <ProductCategoryCell product={props.data[props.row.index]} />,
+    Cell: ({ ...props }) => (
+      <label>{props.data[props.row.index]?.category_data?.name!}</label>
+    ),
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Code' className='min-w-125px pb-3' />
+      <RawMaterialStockCustomHeader tableProps={props} title='Code' className='min-w-125px pb-3' />
     ),
-    id: 'variant',
+    id: 'code',
     Cell: ({ ...props }) => (
       <div
         className='border-bottom-dashed w-100 py-3 d-flex flex-column'
         style={{ borderColor: '#ccc', borderWidth: '1px' }}
       >
-        <span>BAR-00{props.row.index + 1}</span>
-        <span className='text-muted'>SKU-00{props.row.index + 1}</span>
+        <span>{props.data[props.row.index]?.barcode}</span>
+        <span className='text-muted'>{props.data[props.row.index]?.sku}</span>
       </div>
     ),
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
+      <RawMaterialStockCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
     ),
     id: 'Sell Price',
     Cell: ({ ...props }) => (
-      <span>Rp. 105.000 / ml</span>
+      <IntlProvider locale='id'>
+          Rp. <FormattedNumber value={props.data[props.row.index].price || 0}/>{' / '}{props.data[props.row.index].small_unit_name}
+      </IntlProvider>
     ),
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Stock' className='min-w-125px pb-3' />
+      <RawMaterialStockCustomHeader tableProps={props} title='Stock' className='min-w-125px pb-3' />
     ),
-    id: 'Quantity',
+    id: 'Stock',
     Cell: ({ ...props }) => (
-      <span>345 ml</span>
+      <span>{props.data[props.row.index].current_stock}{' '}{props.data[props.row.index].small_unit_name}</span>
     ),
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Status Stock' className='min-w-125px pb-3' />
+      <RawMaterialStockCustomHeader tableProps={props} title='Status Stock' className='min-w-125px pb-3' />
     ),
     id: 'Status Stock',
     Cell: ({ ...props }) => {
-      const isBelow = props.row.index < 4
+      const isBelow = props.data[props.row.index].stock_status === 'Below Minimal'
       return <div
         className={`badge text-${isBelow? 'danger' : 'success'} bg-light-${isBelow? 'danger' : 'success'}`}>
-        {isBelow? 'Below Minimum' : 'Normal'}
+        {props.data[props.row.index].stock_status}
       </div>
     },
   },
 ]
 
-export { productsColumns }
+export { rawMaterialStockColumns }
