@@ -49,9 +49,23 @@ const AssignedOrderProvider: FC<WithChildren> = ({children}) => {
   }, [date])
 
   const {data, refetch, isLoading} = useQuery(
-    `${QUERIES.ORDER_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.ORDER_LIST}-${JSON.stringify({
+      ...request,
+      filter: {
+        ...request.filter,
+        outlet_guid: outlet?.outlet_guid,
+        set_outlet_guid: Boolean(outlet),
+      },
+    })}`,
     () => {
-      return getBookingOrders(request)
+      return getBookingOrders({
+        ...request,
+        filter: {
+          ...request.filter,
+          outlet_guid: outlet?.outlet_guid,
+          set_outlet_guid: Boolean(outlet),
+        },
+      })
     },
     {
       cacheTime: 0,
