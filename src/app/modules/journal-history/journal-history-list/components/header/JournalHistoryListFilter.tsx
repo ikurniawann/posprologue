@@ -213,7 +213,7 @@ const JournalHistoryListFilter = () => {
                 </div>
               </DateRangePicker>
             </div>
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Created By:</label>
               <DropdownAsyncSelect
                 loadOptions={loadEmployee}
@@ -221,7 +221,7 @@ const JournalHistoryListFilter = () => {
                 // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
                 placeholder='Select Created By'
               />
-            </div>
+            </div> */}
           </PropagateWrapper>
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
