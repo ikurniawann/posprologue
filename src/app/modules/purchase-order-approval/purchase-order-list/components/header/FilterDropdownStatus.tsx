@@ -1,7 +1,22 @@
 import clsx from 'clsx'
+import {FC} from 'react'
 import Select, {components} from 'react-select'
 
-const FilterDropdownStatus = () => {
+type Props = {
+  currentValue: any
+  onChange: (value: any) => void
+}
+
+const statuses = [
+  {label: 'Draft', value: 'draft'},
+  {label: 'Waiting For Approval', value: 'waiting for approval'},
+  {label: 'Rejected', value: 'rejected'},
+  {label: 'Approved', value: 'approved'},
+  {label: 'In Process', value: 'in process'},
+  {label: 'Finished', value: 'finished'},
+]
+
+const FilterDropdownStatus: FC<Props> = ({currentValue, onChange}) => {
   return (
     <Select
       styles={{
@@ -27,11 +42,11 @@ const FilterDropdownStatus = () => {
         ),
         Input: (props) => <components.Input {...props} />,
       }}
-      //   value={value}
-      //   onChange={onChange}
+      value={currentValue}
+      onChange={onChange}
       //   isDisabled={isDisabled}
       placeholder='Select status'
-      //   options={options}
+      options={statuses}
       //   onBlur={onBlur}
     />
   )

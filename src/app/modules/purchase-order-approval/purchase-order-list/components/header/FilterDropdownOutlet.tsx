@@ -38,7 +38,7 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
           outlet_code: '',
         },
         limit: 10,
-        page: 1,
+        page,
         order: 'created_at',
         sort: 'ASC',
       } as BaseRequest<FilterOutlet>

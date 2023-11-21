@@ -24,6 +24,7 @@ const PurchaseOrderListFilter = () => {
   const [pic, setPic] = useState<any>(undefined)
   const [startDate, setStartDate] = useState<moment.Moment>(moment())
   const [endDate, setEndDate] = useState<moment.Moment>(moment())
+  const [status, setStatus] = useState<any>(null)
   const {isLoading} = useQueryResponse()
 
   useEffect(() => {
@@ -37,6 +38,7 @@ const PurchaseOrderListFilter = () => {
     setPic(null)
     setStartDate(moment())
     setEndDate(moment())
+    setStatus(null)
     updateState({filter: initialFilterPurchaseOrder.filter})
   }
 
@@ -207,30 +209,6 @@ const PurchaseOrderListFilter = () => {
                         ></i>
                       </div>
                     </DateRangePicker>
-                    {/* <SingleDatePicker
-                      startDate={moment().format('MM/dd/yyyy')}
-                      onCallback={(start) => {
-                        // setValues({...values, join_date: moment(start).format('yyyy-MM-DD')})
-                      }}
-                      placeholder='Select date'
-                      customInput={
-<div className='position-relative'>
-                      <span
-                        className='form-control form-control-solid'
-                      >
-                        {filterValue?.po
-                          ? moment(values.po_date).format('DD MMMM yyyy')
-                          : moment().format('DD MMMM yyyy')}
-                      </span>
-                      <input
-                        type='text'
-                        className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
-                        style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
-                        readOnly={true}
-                      />
-                    </div>
-                      }
-                    /> */}
                   </div>
                 </div>
               </div>
@@ -238,7 +216,17 @@ const PurchaseOrderListFilter = () => {
               <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Status:</label>
-                  <FilterDropdownStatus />
+                  <FilterDropdownStatus
+                    currentValue={status}
+                    onChange={(newValue) => {
+                      setStatus(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        status: newValue?.value,
+                        set_po_status: Boolean(newValue?.value),
+                      })
+                    }}
+                  />
                 </div>
               </div>
             </div>

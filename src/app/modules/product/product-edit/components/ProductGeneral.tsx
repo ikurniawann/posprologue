@@ -21,6 +21,9 @@ import {useProductForm} from '../core/ProductFormProvider'
 import {mediaUpload} from '@/app/core/media/_requests'
 import {divide} from 'lodash'
 import {ProductCollection} from './ProductCollection'
+import {useAuth} from '@/app/modules/auth'
+import {getCoaDropdown} from '@/app/core/accounting/coa/_requests'
+import {initialFilterCOA} from '@/app/core/accounting/coa/_model'
 
 const productScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -61,7 +64,9 @@ const ProductGeneral = () => {
   const [selectedFile, setSelectedFile] = useState<any>()
   const [files, setFiles] = useState<any>([])
   const [tags, setTags] = useState<OptionType[]>([])
+  const [coa, setCoa] = useState<any>([])
 
+  const {currentUser} = useAuth()
   const {id} = useParams()
   const {data, refetch, file, uploadLoading, setUploadLoading, setFileUrl, isReadOnly} =
     useDetailResponse()
@@ -177,6 +182,12 @@ const ProductGeneral = () => {
   }, [id])
 
   useEffect(() => {
+    if (currentUser) {
+      fetchCoaBrands(1)
+    }
+  }, [currentUser])
+
+  useEffect(() => {
     if (id && data) {
       setValues({
         name: data?.name || '',
@@ -252,6 +263,29 @@ const ProductGeneral = () => {
     )
     setFiles(arrFiles)
     setFieldValue('images_url', arrFiles)
+  }
+
+  const fetchCoaBrands = (limit = 1) => {
+    const body: typeof initialFilterCOA = {
+      ...initialFilterCOA,
+      filter: {
+        ...initialFilterCOA.filter,
+        set_brand_id: true,
+        brand_id: currentUser?.detail_data?.outlet?.brand_id,
+      },
+      limit,
+    }
+
+    getCoaDropdown(body).then((res) => {
+      if (res?.response?.code === RESP.SUCCESS) {
+        if ((res?.response?.data || []).length < (res?.response?.total_data || 0)) {
+          fetchCoaBrands(res?.response?.total_data)
+          return
+        }
+
+        setCoa(res?.response?.data?.map((x) => ({label: x.account_name?.en, value: x.id})))
+      }
+    })
   }
 
   const isGeneratedVariantsValid = useCallback(() => {
@@ -434,6 +468,22 @@ const ProductGeneral = () => {
                   {touched.tags && errors?.tags && (
                     <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
                   )}
+                </div>
+              </div>
+              <div className='row'>
+                <div className='col-6 mb-10'>
+                  <label className='form-label'>Chart of Account</label>
+                  <DropdownSelect
+                    options={coa}
+                    // onChange={(newValue) => setFieldValue('tags', newValue)}
+                    onBlur={handleBlur('tags')}
+                    // value={values.tags}
+                    placeholder='Select chart of account'
+                    isDisabled={isReadOnly}
+                  />
+                  {/* {touched.tags && errors?.tags && (
+                    <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
+                  )} */}
                 </div>
               </div>
               <div className='row'>

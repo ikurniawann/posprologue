@@ -11,4 +11,8 @@ const API_MESSAGE = {
   USER_NOT_LOGGED_IN: 'Please login first',
 }
 
-export {RESP, API_MESSAGE}
+const WORKFLOW = {
+  APPROVAL: '543a2926-661d-451f-8eac-409769de69eb',
+}
+
+export {RESP, API_MESSAGE, WORKFLOW}

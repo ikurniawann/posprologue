@@ -1,6 +1,5 @@
 import {Column} from 'react-table'
-import {PurchaseOrderDummy} from '../../../core/_models'
-import {CustomHeaderColumn} from './CustomHeaderColumn'
+import {PurchaseOrderApproval} from '../../../core/_models'
 import {PurchaseOrderActionsCell} from './PurchaseOrderActionsCell'
 import {PurchaseOrderCustomHeader} from './PurchaseOrderCustomHeader'
 import {PurchaseOrderDateCell} from './PurchaseOrderDateCell'
@@ -11,7 +10,7 @@ import {PurchaseOrderPoNumberCell} from './PurchaseOrderPoNumberCell'
 import {PurchaseOrderStatusCell} from './PurchaseOrderStatusCell'
 import {PurchaseOrderSupplierCell} from './PurchaseOrderSupplierCell'
 
-const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderDummy>> = [
+const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderApproval>> = [
   {
     Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='No' />,
     id: 'no',
@@ -49,7 +48,7 @@ const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderDummy>> = [
     },
   },
   {
-    Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='Date' />,
+    Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='Request Date' />,
     id: 'date',
     Cell: (props) => {
       return <PurchaseOrderDateCell po={props.data[props.row.index]} />
@@ -81,7 +80,7 @@ const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderDummy>> = [
     Cell: ({...props}) => (
       <PurchaseOrderActionsCell
         id={props.data[props.row.index].id}
-        status={props.data[props.row.index].status}
+        status={props.data[props.row.index]?.status}
       />
     ),
   },
