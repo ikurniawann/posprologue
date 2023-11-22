@@ -76,6 +76,8 @@ const JournalHistoryListToolbar = () => {
       const requestBody = initialFilterCOA;
       requestBody!.filter!.set_account_name = inputValue !== ''
       requestBody!.filter!.account_name = inputValue
+      requestBody!.filter!.set_account_code = inputValue !== ''
+      requestBody!.filter!.account_code = inputValue
       requestBody!.limit = 50;
       const data = await getCoaDropdown(requestBody);
 
