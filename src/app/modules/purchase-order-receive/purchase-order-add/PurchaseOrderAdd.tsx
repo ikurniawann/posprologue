@@ -9,6 +9,7 @@ import {useEffect, useRef, useState} from 'react'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import {Link, useLocation, useNavigate} from 'react-router-dom'
 import * as Yup from 'yup'
+import {useAuth} from '../../auth'
 import {DropdownOutlet} from '../../purchase-order/purchase-order-add/components/DropdownOutlet'
 import {DropdownPic} from '../../purchase-order/purchase-order-add/components/DropdownPic'
 import {DropdownSupplier} from '../../purchase-order/purchase-order-add/components/DropdownSupplier'
@@ -80,6 +81,8 @@ const initialValueReceivePo: any = {
 const PurchaseOrderAdd = () => {
   const navigate = useNavigate()
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [outletReadOnly, setOutletReadOnly] = useState<boolean>(false)
+  const {currentUser} = useAuth()
 
   const formik = useFormik({
     validationSchema: createReceiveScheme,
@@ -127,6 +130,17 @@ const PurchaseOrderAdd = () => {
   const {values, setFieldValue, errors, handleChange, isValid, handleBlur, handleSubmit} = formik
 
   useEffect(() => {
+    if (
+      currentUser?.detail_data?.outlet?.outlet_id &&
+      currentUser?.detail_data?.outlet?.outlet_name
+    ) {
+      const outlet = currentUser?.detail_data?.outlet
+      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      setOutletReadOnly(true)
+    }
+  }, [currentUser])
+
+  useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
     }
@@ -148,7 +162,7 @@ const PurchaseOrderAdd = () => {
                   <label>Outlet</label>
                   <DropdownOutlet
                     currentValue={values.outlet}
-                    isDisabled={isReadOnly}
+                    isDisabled={isReadOnly || outletReadOnly}
                     onValueChange={(newValue) => {
                       setFieldValue('outlet', newValue)
                     }}
