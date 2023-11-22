@@ -5,6 +5,7 @@ import { JournalHistoryCustomHeader } from './JournalHistoryCustomHeader'
 import { JournalHistory } from '../../../core/_models'
 import { IndexCell } from './IndexCell'
 import moment from 'moment'
+import { JournalHistoryActionCell } from './JournalHistoryActionsCell' 
 
 const journalHistoryColumns: ReadonlyArray<Column<JournalHistory>> = [
   {
@@ -59,6 +60,11 @@ const journalHistoryColumns: ReadonlyArray<Column<JournalHistory>> = [
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Remarks' className='min-w-125px' />,
     accessor: 'memo',
+  }, 
+  {
+    Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Attachment' className='min-w-125px' />,
+    id: 'attachment',
+    Cell: (props) => <JournalHistoryActionCell journalHistory={props.data[props.row.index]}/>
   },
 ]
 

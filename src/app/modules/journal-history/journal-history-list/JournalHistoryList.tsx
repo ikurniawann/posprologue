@@ -43,7 +43,7 @@ const JournalHistoryListPage: FC = () => {
               {/* begin::Group actions */}
               {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
               {<JournalHistoryListToolbar />}
-              {<JournalHistoryListFilter />}
+              {/* {<JournalHistoryListFilter />} */}
               {/* end::Group actions */}
               {/* begin::Add user */}
               {/* end::Add user */}
