@@ -18,7 +18,6 @@ const TransferActionsCell: FC<Props> = ({id}) => {
   const queryClient = useQueryClient()
 
   useEffect(() => {
-    console.log(id)
     MenuComponent.reinitialization()
   }, [])
 
@@ -28,7 +27,7 @@ const TransferActionsCell: FC<Props> = ({id}) => {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.SUPPLIER_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.TRANSFER_LIST}-${JSON.stringify(request)}`])
     },
   })
 

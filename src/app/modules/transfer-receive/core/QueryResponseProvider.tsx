@@ -1,11 +1,11 @@
-import {QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
-import {useQuery} from 'react-query'
-import {FilterTransfer, initialFilter, Transfer} from './_models'
-import {getTransfers} from './_requests'
-import {useQueryRequest} from './QueryRequestProvider'
+import { QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
+import { useQuery } from 'react-query'
+import { FilterTransfer, initialFilter, Transfer } from './_models'
+import { getTransfers } from './_requests'
+import { useQueryRequest } from './QueryRequestProvider'
 
 /**
  * Begin: Initial Values
@@ -52,7 +52,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.TRANSFER_LIST}-${JSON.stringify(request)}`,
     () => {
-      // if (request.filter?.set_outlet_destination_guid) 
+      // if (request.filter?.set_outlet_request_guid)
       return getTransfers(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
@@ -105,5 +105,6 @@ export {
   useQueryResponse,
   useQueryResponseData,
   useQueryResponseLoading,
-  useQueryResponsePagination,
+  useQueryResponsePagination
 }
+
