@@ -1,6 +1,6 @@
 import {PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
-import {PurchaseOrderAdd} from './purchase-order-add/PurchaseOrderAdd'
+import {PurchaseOrderDetailWrapper} from './purchase-order-add/PurchaseOrderAdd'
 import {PurchaseOrderListWrapper} from './purchase-order-list/PurchaseOrderList'
 
 const purchaseOrderBreadcrumbs = [
@@ -67,7 +67,7 @@ const PurchaseOrderReceivePage = () => {
               <PageTitle breadcrumbs={addPurchaseOrderBreadcrumbs}>
                 Add Receive Purchase Order
               </PageTitle>
-              <PurchaseOrderAdd />
+              <PurchaseOrderDetailWrapper />
             </>
           }
         />
@@ -78,7 +78,7 @@ const PurchaseOrderReceivePage = () => {
               <PageTitle breadcrumbs={addPurchaseOrderBreadcrumbs}>
                 Receive Purchase Order Detail
               </PageTitle>
-              <PurchaseOrderAdd />
+              <PurchaseOrderDetailWrapper />
             </>
           }
         />

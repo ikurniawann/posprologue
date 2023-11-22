@@ -103,6 +103,7 @@ export type FilterReceivePo = {
 }
 
 export type ListReceivePurchaseOrderResponse = BaseResponse<Array<ReceivePurchaseOrder>>
+export type ReceivePurchaseOrderDetailResponse = BaseResponse<ReceivePurchaseOrder>
 export type ReceivePurchaseOrderResponse = BaseResponse<any>
 
 const initialFilterReceivePurchaseOrder: BaseRequest<FilterReceivePo> = {

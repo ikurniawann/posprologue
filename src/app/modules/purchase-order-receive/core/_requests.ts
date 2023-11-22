@@ -4,12 +4,14 @@ import {AxiosResponse} from 'axios'
 import {
   FilterReceivePo,
   ListReceivePurchaseOrderResponse,
+  ReceivePurchaseOrderDetailResponse,
   ReceivePurchaseOrderResponse,
 } from './_models'
 
 const PRODUCT_URL = '/product-services'
 const RECEIVE_PO_URL = `${PRODUCT_URL}/production-raw-material/po-receive`
 const RECEIVE_PO_LIST_URL = `${RECEIVE_PO_URL}/list`
+const RECEIVE_PO_DETAIL_URL = `${RECEIVE_PO_URL}/detail`
 
 const getReceivePo = (
   body: BaseRequest<FilterReceivePo>
@@ -25,4 +27,10 @@ const createReceivePo = (body: any): Promise<ReceivePurchaseOrderResponse> => {
     .then((d: AxiosResponse<ReceivePurchaseOrderResponse>) => d.data)
 }
 
-export {getReceivePo, createReceivePo}
+const getReceivePoById = (id: string): Promise<ReceivePurchaseOrderDetailResponse> => {
+  return axios
+    .get(`${RECEIVE_PO_DETAIL_URL}/${id}`)
+    .then((d: AxiosResponse<ReceivePurchaseOrderDetailResponse>) => d.data)
+}
+
+export {getReceivePo, createReceivePo, getReceivePoById}

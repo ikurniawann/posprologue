@@ -5,7 +5,7 @@ import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/Dropd
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import clsx from 'clsx'
 import {FieldArray, FormikProvider, useFormik} from 'formik'
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import {Link, useLocation, useNavigate} from 'react-router-dom'
 import * as Yup from 'yup'
@@ -13,6 +13,7 @@ import {useAuth} from '../../auth'
 import {DropdownOutlet} from '../../purchase-order/purchase-order-add/components/DropdownOutlet'
 import {DropdownPic} from '../../purchase-order/purchase-order-add/components/DropdownPic'
 import {DropdownSupplier} from '../../purchase-order/purchase-order-add/components/DropdownSupplier'
+import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
 import {createReceivePo} from '../core/_requests'
 import {DropdownPo} from './components/DropdownPo'
 
@@ -83,6 +84,7 @@ const PurchaseOrderAdd = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [outletReadOnly, setOutletReadOnly] = useState<boolean>(false)
   const {currentUser} = useAuth()
+  const {data} = useDetailResponse()
 
   const formik = useFormik({
     validationSchema: createReceiveScheme,
@@ -127,10 +129,22 @@ const PurchaseOrderAdd = () => {
       }
     },
   })
-  const {values, setFieldValue, errors, handleChange, isValid, handleBlur, handleSubmit} = formik
+  const {
+    values,
+    setFieldValue,
+    errors,
+    handleChange,
+    isValid,
+    handleBlur,
+    handleSubmit,
+    setValues,
+  } = formik
+
+  console.log({values})
 
   useEffect(() => {
     if (
+      !isReadOnly &&
       currentUser?.detail_data?.outlet?.outlet_id &&
       currentUser?.detail_data?.outlet?.outlet_name
     ) {
@@ -138,13 +152,65 @@ const PurchaseOrderAdd = () => {
       setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
       setOutletReadOnly(true)
     }
-  }, [currentUser])
+  }, [currentUser, isReadOnly])
 
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
     }
   }, [window?.location])
+
+  useEffect(() => {
+    if (data) {
+      setValues({
+        outlet: {label: data?.outlet_name, value: data?.outlet_id},
+        supplier: {label: data?.supplier_name, value: data?.supplier_id},
+        pic: {label: data?.pic_name, value: data?.pic_id},
+        po: {label: data?.po_number, value: data?.purchase_order_id},
+        remarks: data?.remarks,
+        details: data?.details?.map((x) => ({
+          id: x.raw_material_id,
+          raw_material: {
+            value: x.raw_material_id,
+            label: x.raw_material_name,
+          },
+          price: x.price,
+          tax: x.tax,
+          arrival_quantity: formatRupiah(x.arrival_quantity || 0),
+          receive_quantity: formatRupiah(x.receive_quantity || 0),
+          return_quantity: formatRupiah(x.return_quantity || 0),
+          outstanding_receive: formatRupiah(x.outstanding_receive || 0),
+        })),
+      })
+    }
+  }, [data])
+
+  const sumSubtotal = useMemo(() => {
+    let subtotal = 0
+    values?.details?.forEach((x) => {
+      const price = parseInt(removeDots(x?.price?.toString()) || '0')
+      const qty = parseInt(removeDots(x?.receive_quantity?.toString()) || '0')
+      // const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
+
+      const sub = price * qty
+      subtotal += sub
+    })
+
+    return subtotal
+  }, [values?.details])
+
+  const sumTax = useMemo(() => {
+    let taxes = 0
+    values?.details?.forEach((x) => {
+      const qty = parseInt(removeDots(x?.receive_quantity?.toString()) || '0')
+      const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
+
+      const sub = tax * qty
+      taxes += sub
+    })
+
+    return taxes
+  }, [values?.details])
 
   return (
     <>
@@ -206,7 +272,7 @@ const PurchaseOrderAdd = () => {
                     onValueChange={(newValue) => {
                       setFieldValue('po', newValue)
                       // populate po data
-                      if (newValue) {
+                      if (newValue && !isReadOnly) {
                         const data = newValue?.data
                         const details = data?.po_details?.map((x) => ({
                           id: x.guid,
@@ -269,91 +335,109 @@ const PurchaseOrderAdd = () => {
                             <td className='min-w-125px'>{x?.raw_material?.label}</td>
                             <td>{x?.outstanding_receive}</td>
                             <td className='w-200px'>
-                              <div className='d-flex'>
-                                <div className='input-group'>
-                                  <input
-                                    type='text'
-                                    className={clsx('form-control', {
-                                      'is-invalid': Boolean(errors?.details?.[i]?.arrival_quantity),
-                                    })}
-                                    aria-label='Price'
-                                    aria-describedby='price'
-                                    onBlur={handleBlur(`details.[${i}].arrival_quantity`)}
-                                    value={formatRupiah(values.details[i].arrival_quantity) || ''}
-                                    onChange={(e) => {
-                                      try {
-                                        const numberPrice = parseInt(
-                                          removeDots(e.target.value?.toString())
-                                        )
-                                        setFieldValue(
-                                          `details.[${i}].arrival_quantity`,
-                                          isNaN(numberPrice) ? '' : numberPrice
-                                        )
-                                      } catch (error) {
-                                        setFieldValue(`details.[${i}].arrival_quantity`, '')
-                                      }
-                                    }}
-                                  />
+                              {isReadOnly ? (
+                                values.details[i].arrival_quantity
+                              ) : (
+                                <div className='d-flex'>
+                                  <div className='input-group'>
+                                    <input
+                                      type='text'
+                                      className={clsx('form-control', {
+                                        'is-invalid': Boolean(
+                                          errors?.details?.[i]?.arrival_quantity
+                                        ),
+                                      })}
+                                      aria-label='Price'
+                                      aria-describedby='price'
+                                      onBlur={handleBlur(`details.[${i}].arrival_quantity`)}
+                                      value={formatRupiah(values.details[i].arrival_quantity) || ''}
+                                      onChange={(e) => {
+                                        try {
+                                          const numberPrice = parseInt(
+                                            removeDots(e.target.value?.toString())
+                                          )
+                                          setFieldValue(
+                                            `details.[${i}].arrival_quantity`,
+                                            isNaN(numberPrice) ? '' : numberPrice
+                                          )
+                                        } catch (error) {
+                                          setFieldValue(`details.[${i}].arrival_quantity`, '')
+                                        }
+                                      }}
+                                    />
+                                  </div>
                                 </div>
-                              </div>
+                              )}
                             </td>
                             <td className='w-200px'>
-                              <div className='d-flex'>
-                                <div className='input-group'>
-                                  <input
-                                    type='text'
-                                    className={clsx('form-control', {
-                                      'is-invalid': Boolean(errors?.details?.[i]?.receive_quantity),
-                                    })}
-                                    aria-label='Price'
-                                    aria-describedby='price'
-                                    onBlur={handleBlur(`details.[${i}].receive_quantity`)}
-                                    value={formatRupiah(values.details[i].receive_quantity) || ''}
-                                    onChange={(e) => {
-                                      try {
-                                        const numberPrice = parseInt(
-                                          removeDots(e.target.value?.toString())
-                                        )
-                                        setFieldValue(
-                                          `details.[${i}].receive_quantity`,
-                                          isNaN(numberPrice) ? '' : numberPrice
-                                        )
-                                      } catch (error) {
-                                        setFieldValue(`details.[${i}].receive_quantity`, '')
-                                      }
-                                    }}
-                                  />
+                              {isReadOnly ? (
+                                values.details[i].receive_quantity
+                              ) : (
+                                <div className='d-flex'>
+                                  <div className='input-group'>
+                                    <input
+                                      type='text'
+                                      className={clsx('form-control', {
+                                        'is-invalid': Boolean(
+                                          errors?.details?.[i]?.receive_quantity
+                                        ),
+                                      })}
+                                      aria-label='Price'
+                                      aria-describedby='price'
+                                      onBlur={handleBlur(`details.[${i}].receive_quantity`)}
+                                      value={formatRupiah(values.details[i].receive_quantity) || ''}
+                                      onChange={(e) => {
+                                        try {
+                                          const numberPrice = parseInt(
+                                            removeDots(e.target.value?.toString())
+                                          )
+                                          setFieldValue(
+                                            `details.[${i}].receive_quantity`,
+                                            isNaN(numberPrice) ? '' : numberPrice
+                                          )
+                                        } catch (error) {
+                                          setFieldValue(`details.[${i}].receive_quantity`, '')
+                                        }
+                                      }}
+                                    />
+                                  </div>
                                 </div>
-                              </div>
+                              )}
                             </td>
                             <td className='w-200px'>
-                              <div className='d-flex'>
-                                <div className='input-group'>
-                                  <input
-                                    type='text'
-                                    className={clsx('form-control', {
-                                      'is-invalid': Boolean(errors?.details?.[i]?.return_quantity),
-                                    })}
-                                    aria-label='Price'
-                                    aria-describedby='price'
-                                    onBlur={handleBlur(`details.[${i}].return_quantity`)}
-                                    value={formatRupiah(values.details[i].return_quantity) || ''}
-                                    onChange={(e) => {
-                                      try {
-                                        const numberPrice = parseInt(
-                                          removeDots(e.target.value?.toString())
-                                        )
-                                        setFieldValue(
-                                          `details.[${i}].return_quantity`,
-                                          isNaN(numberPrice) ? '' : numberPrice
-                                        )
-                                      } catch (error) {
-                                        setFieldValue(`details.[${i}].return_quantity`, '')
-                                      }
-                                    }}
-                                  />
+                              {isReadOnly ? (
+                                values.details[i].return_quantity
+                              ) : (
+                                <div className='d-flex'>
+                                  <div className='input-group'>
+                                    <input
+                                      type='text'
+                                      className={clsx('form-control', {
+                                        'is-invalid': Boolean(
+                                          errors?.details?.[i]?.return_quantity
+                                        ),
+                                      })}
+                                      aria-label='Price'
+                                      aria-describedby='price'
+                                      onBlur={handleBlur(`details.[${i}].return_quantity`)}
+                                      value={formatRupiah(values.details[i].return_quantity) || ''}
+                                      onChange={(e) => {
+                                        try {
+                                          const numberPrice = parseInt(
+                                            removeDots(e.target.value?.toString())
+                                          )
+                                          setFieldValue(
+                                            `details.[${i}].return_quantity`,
+                                            isNaN(numberPrice) ? '' : numberPrice
+                                          )
+                                        } catch (error) {
+                                          setFieldValue(`details.[${i}].return_quantity`, '')
+                                        }
+                                      }}
+                                    />
+                                  </div>
                                 </div>
-                              </div>
+                              )}
                             </td>
                           </tr>
                         ))}
@@ -380,24 +464,32 @@ const PurchaseOrderAdd = () => {
                     </div>
                     <div className='col-2'></div>
                     <div className='col-4'>
-                      <div className='border rounded p-3 h-100 d-flex flex-column justify-content-center'>
+                      <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
                         <IntlProvider locale='id'>
-                          <div className='d-flex flex-row justify-content-between'>
-                            <span className='text-muted'>Subtotal</span>
-                            <span>
-                              Rp. <FormattedNumber value={50000} />
+                          <div className='d-flex flex-row justify-content-between mb-3'>
+                            <span className='fw-semibold pe-10 text-gray-600 fs-7'>
+                              Total Items
+                            </span>
+                            <span className='fw-bold fs-6 text-gray-800'>
+                              <FormattedNumber value={values?.details?.length || 0} />
                             </span>
                           </div>
-                          <div className='d-flex flex-row justify-content-between'>
-                            <span className='text-muted'>Total Tax</span>
-                            <span>
-                              Rp. <FormattedNumber value={5500} />
+                          <div className='d-flex flex-row justify-content-between mb-3'>
+                            <span className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</span>
+                            <span className='fw-bold fs-6 text-gray-800'>
+                              Rp. <FormattedNumber value={sumSubtotal} />
+                            </span>
+                          </div>
+                          <div className='d-flex flex-row justify-content-between mb-3'>
+                            <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Tax</span>
+                            <span className='fw-bold fs-6 text-gray-800'>
+                              Rp. <FormattedNumber value={sumTax} />
                             </span>
                           </div>
                           <div className='d-flex flex-row justify-content-between'>
                             <span className='text-muted fs-3 fw-bold'>Grand Total</span>
                             <span className='fs-3 fw-bold'>
-                              Rp. <FormattedNumber value={55500} />
+                              Rp. <FormattedNumber value={sumSubtotal + sumTax} />
                             </span>
                           </div>
                         </IntlProvider>
@@ -434,4 +526,12 @@ const PurchaseOrderAdd = () => {
   )
 }
 
-export {PurchaseOrderAdd}
+const PurchaseOrderDetailWrapper = () => {
+  return (
+    <DetailResponseProvider>
+      <PurchaseOrderAdd />
+    </DetailResponseProvider>
+  )
+}
+
+export {PurchaseOrderDetailWrapper}
