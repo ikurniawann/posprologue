@@ -139,12 +139,7 @@ const JournalEntryForm: FC = () => {
 
   const sumDebit = values.detail.reduce((accumulator, currentValue) => accumulator + currentValue.debit, 0);
   const sumCredit = values.detail.reduce((accumulator, currentValue) => accumulator + currentValue.credit, 0);
-
-
-  useEffect(() => {
-    console.log(isView)
-    console.log(date)
-  }, [])
+  const validationSum = sumCredit === sumDebit;
 
   const onDrop = useCallback((acceptedFiles) => {
     processFile(acceptedFiles)
@@ -237,25 +232,30 @@ const JournalEntryForm: FC = () => {
                   />
                 </div>
               </div>
-              <div className='col-2 d-flex flex-column'>
-                <label className='form-label'>Total Debit</label>
-                <IntlProvider locale='id'>
-                  <FormattedNumber
-                    value={
-                      sumDebit || 0
-                    }
-                  />
-                </IntlProvider>
-              </div>
-              <div className='col-2 d-flex flex-column'>
-                <label className='form-label'>Total Credit</label>
-                <IntlProvider locale='id'>
-                  <FormattedNumber
-                    value={
-                      sumCredit || 0
-                    }
-                  />
-                </IntlProvider>
+              <div className='col-4'>
+                <div className='row col-12 mb-5'>
+                  <div className='col-6 d-flex flex-column'>
+                    <label className='form-label'>Total Debit</label>
+                    <IntlProvider locale='id'>
+                      <FormattedNumber
+                        value={
+                          sumDebit || 0
+                        }
+                      />
+                    </IntlProvider>
+                  </div>
+                  <div className='col-6 d-flex flex-column'>
+                    <label className='form-label'>Total Credit</label>
+                    <IntlProvider locale='id'>
+                      <FormattedNumber
+                        value={
+                          sumCredit || 0
+                        }
+                      />
+                    </IntlProvider>
+                  </div>
+                </div>
+                {!validationSum && <span className='text-danger mt-2'>{'Harap periksa kembali inputan Anda, nilai debit dan credit belum seimbang'}</span>}
               </div>
               <div className='col-12 mb-10'>
                 <div className='col-6'>
@@ -333,6 +333,7 @@ const JournalEntryForm: FC = () => {
         {isView !== 'true' && (
           <div className='d-flex justify-content-end'>
             <button className='btn btn-primary'
+              disabled={!validationSum}
               type='button'
               onClick={() => handleSubmit()}>
               Save

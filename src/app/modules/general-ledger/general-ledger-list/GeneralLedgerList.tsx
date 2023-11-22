@@ -1,0 +1,121 @@
+import { FC, useLayoutEffect, useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { ColumnInstance, Row, useTable } from 'react-table'
+import { KTCard, KTCardBody, KTIcon } from '../../../../_metronic/helpers'
+import { PageTitle, useLayout } from '../../../../_metronic/layout/core'
+import { ModalProvider } from '../../order/core/_ModalProvider'
+import { GeneralLedgerSearchComponent } from './components/header/GeneralLedgerSearchComponent'
+import { GeneralLedgerListPagination } from './components/pagination/GeneralLedgerListPagination'
+import { CustomHeaderColumn } from './table/columns/CustomHeaderColumn'
+import { CustomRow } from './table/columns/CustomRow'
+import { generalLedgerColumns } from './table/columns/_columns'
+import { GeneralLedgerListToolbar } from './components/header/GeneralLedgerListToolbar'
+import { QueryResponseProvider, useQueryResponseData, useQueryResponseLoading } from '../core/QueryResponseProvider'
+import { GeneralLedgerListLoading } from './components/loading/GeneralLedgerListLoading'
+import { GeneralLedger } from '../core/_models'
+import { QueryRequestProvider } from '../core/QueryRequestProvider'
+import { ListViewProvider } from '../core/ListViewProvider'
+
+const GeneralLedgerListPage: FC = () => {
+  // const columns = useMemo(() => outletColumns, [])
+  // const {getTableBodyProps, getTableProps, headers, rows, prepareRow} = useTable({
+  //   columns,
+  //   data: GeneralLedgerDummyState,
+  // })
+  const generalLedgers = useQueryResponseData()
+  const isLoading = useQueryResponseLoading()
+  const data = useMemo(() => generalLedgers, [generalLedgers])
+  const columns = useMemo(() => generalLedgerColumns, [])
+  const { getTableProps, getTableBodyProps, headers, rows, prepareRow } = useTable({
+    columns,
+    data,
+  })
+
+  return (
+    <>
+      <ModalProvider>
+        <KTCard className='py-4 shadow-wit-2'>
+          <div className='card-header border-0'>
+            <GeneralLedgerSearchComponent />
+            {/* begin::Card toolbar */}
+            <div className='card-toolbar'>
+              {/* begin::Group actions */}
+              {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
+              {<GeneralLedgerListToolbar />}
+              {/* {<GeneralLedgerListFilter />} */}
+              {/* end::Group actions */}
+              {/* begin::Add user */}
+              {/* end::Add user */}
+            </div>
+            {/* end::Card toolbar */}
+          </div>
+          <KTCardBody className='py-4'>
+            <div className='table-responsive'>
+              <table
+                id='kt_table_transaction_history'
+                className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+                {...getTableProps()}
+              >
+                <thead>
+                  <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+                    {headers.map((column: ColumnInstance<GeneralLedger>) => (
+                      <CustomHeaderColumn key={column.id} column={column} />
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
+                  {rows.length > 0 ? (
+                    rows.map((row: Row<GeneralLedger>, i) => {
+                      prepareRow(row)
+                      console.log([row.cells[i]])
+                      return <>
+                      <td>{generalLedgers[i].journal_number}</td>
+                      <CustomRow row={row} key={`row-${i}-${row.id}`} />
+                      <tr>
+                        <td/>
+                        <td/>
+                        <td/>
+                        <td>{generalLedgers[i].journal_number} | Ending Balance</td>
+                        <td>10.000.000</td>
+                        <td>10.000.000</td>
+                        <td>10.000.000</td>
+                      </tr>
+                      </>
+                    })
+                  ) : (
+                    <tr>
+                      <td colSpan={8}>
+                        <div className='d-flex text-center w-100 align-content-center justify-content-center'>
+                          No matching records found
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <GeneralLedgerListPagination />
+            {isLoading && <GeneralLedgerListLoading />}
+          </KTCardBody>
+        </KTCard>
+      </ModalProvider>
+    </>
+  )
+}
+
+const GeneralLedgerListWrapper: FC = () => {
+  return (
+    <QueryRequestProvider>
+      <QueryResponseProvider>
+        <ListViewProvider>
+          <>
+            <PageTitle breadcrumbs={[]}>General Ledger</PageTitle>
+            <GeneralLedgerListPage />
+          </>
+        </ListViewProvider>
+      </QueryResponseProvider>
+    </QueryRequestProvider>
+  )
+}
+
+export default GeneralLedgerListWrapper

@@ -239,6 +239,11 @@ export function AsideMenuMain() {
         icon='chart-simple-3'
         title='Journal History'
       />
+      <AsideMenuItem
+        to='/finance-of-accounting/general-ledger/list'
+        icon='chart-simple-3'
+        title='General Ledger'
+      />
       <AsideMenuItemWithSub to='/invoice' icon='dollar' title='Invoice'>
         <AsideMenuItem
           to='/invoice/purchase-order-invoice/list'

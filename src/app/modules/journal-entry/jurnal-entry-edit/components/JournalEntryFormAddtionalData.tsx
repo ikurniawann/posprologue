@@ -31,8 +31,7 @@ const loadCoa = async (inputValue: any) => {
         // Transform data to options format expected by react-select
         const options = data.response?.data?.map((item) => ({
             value: item.id,
-            label: item?.account_name?.en,
-            // label: item.account_name?.en, 
+            label: '('+item?.account_code+') '+item?.account_name?.en,
         }));
 
         return options;
