@@ -41,6 +41,7 @@ export type PurchaseOrderSupplierDummy = {
 export type ReceivePurchaseOrder = {
   guid?: string
   receive_number?: string
+  po_number?: string
   purchase_order_id?: string
   outlet_id?: string
   outlet_name?: string
@@ -93,8 +94,8 @@ export type FilterReceivePo = {
   set_pic_id?: boolean
   pic_id?: string
   set_receive_date?: boolean
-  start_receive_date?: null
-  end_receive_date?: null
+  start_receive_date?: string
+  end_receive_date?: string
   set_invoice_number?: boolean
   invoice_number?: string
   set_remarks?: boolean
@@ -117,9 +118,9 @@ const initialFilterReceivePurchaseOrder: BaseRequest<FilterReceivePo> = {
     set_pic_id: false,
     pic_id: '',
     set_receive_date: false,
-    start_receive_date: null,
+    start_receive_date: undefined,
     // Format : yyyy-mm-ddT00:00:00Z
-    end_receive_date: null,
+    end_receive_date: undefined,
     set_invoice_number: false,
     invoice_number: '',
     set_remarks: false,

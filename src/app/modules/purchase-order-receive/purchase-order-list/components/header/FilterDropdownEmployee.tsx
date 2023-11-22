@@ -11,9 +11,10 @@ import {MultiValue} from 'react-select'
 type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
   onValueChange?: any
+  outlet?: any
 }
 
-const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange}) => {
+const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange, outlet}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
   const loadOptionsEmployee = async (search: string, page: number) => {
@@ -52,11 +53,11 @@ const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange}) => {
           brand_id: '',
           set_status: false,
           status: '',
-          set_outlet_id: false,
-          outlet_id: '',
+          set_outlet_id: true,
+          outlet_id: outlet?.value ?? '',
         },
         limit: 10,
-        page: 1,
+        page,
         order: 'created_at',
         sort: 'DESC',
       } as BaseRequest<FilterEmployee>
@@ -105,6 +106,8 @@ const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange}) => {
       value={currentValue}
       isClearable
       type='filled'
+      cacheUniqs={[outlet?.value]}
+      noOptionsMessage={() => <span>Select outlet to show the PICs</span>}
     />
   )
 }
