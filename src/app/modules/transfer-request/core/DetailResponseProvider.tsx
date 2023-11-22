@@ -2,11 +2,11 @@ import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
 import { createContext, FC, useContext } from 'react'
 import { useQuery } from 'react-query'
 import { useParams } from 'react-router-dom'
-import { Transfer } from './_models'
+import { TransferDetail } from './_models'
 import { getTransferById } from './_requests'
 
 type DetailResponseContextProps = {
-  data?: Transfer
+  data?: TransferDetail
   isFetching: boolean
   refetch: () => void
 }

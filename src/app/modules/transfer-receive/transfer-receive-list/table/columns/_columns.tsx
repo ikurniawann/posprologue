@@ -4,12 +4,12 @@ import { TransferActionsCell } from './TransferActionCell'
 import { TransferCustomHeader } from './TransferCustomHeader'
 import { TransferDateCell } from './TransferDateCell'
 import { TransferNumberCell } from './TransferNumberCell'
+import { TransferOutletDestinationCell } from './TransferOutletDestinationCell'
 import { TransferOutletRequestCell } from './TransferOutletRequestCell'
 import { TransferOutletSourceCell } from './TransferOutletSourceCell'
+import { TransferReceivedDateCell } from './TransferReceiveDateCell'
 import { TransferRequestDateCell } from './TransferRequestDateCell'
 import { TransferStatusCell } from './TransferStatusCell'
-import { TransferReceivedDateCell } from './TransferReceiveDateCell'
-import { TransferOutletDestinationCell } from './TransferOutletDestinationCell'
 
 const transferColumns: ReadonlyArray<Column<Supplier>> = [
   {
@@ -65,8 +65,9 @@ const transferColumns: ReadonlyArray<Column<Supplier>> = [
       <TransferCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <TransferActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <TransferActionsCell id={props.data[props.row.index].guid} />,
   },
 ]
 
 export { transferColumns }
+

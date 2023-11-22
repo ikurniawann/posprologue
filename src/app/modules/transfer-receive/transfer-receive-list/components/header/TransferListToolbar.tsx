@@ -14,10 +14,10 @@ const TransferListToolbar = () => {
       <TransferListFilter />
 
       {/* begin::Add user */}
-      <Link to='/raw-material/transfer/request/add'>
+      <Link to='/raw-material/transfer/receive/add'>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
-          Add Transfer
+          Add Receive
         </button>
       </Link>
       {/* end::Add user */}
