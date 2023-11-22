@@ -1,6 +1,6 @@
 import { PageLink, PageTitle } from '@/_metronic/layout/core'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
-import { TransferReceiveAdd } from './transfer-receive-add/TransferReceiveAdd'
+import TransferReceiveAddWrapper from './transfer-receive-add/TransferReceiveAdd'
 import { TransferReceiveListWrapper } from './transfer-receive-list/TransferReceiveList'
 
 const transferBreadcrumbs = [
@@ -66,7 +66,16 @@ const TransferReceivePage = () => {
         element={
           <>
             <PageTitle breadcrumbs={addTransferReceiveBreadcrumbs}>Add Transfer Receive</PageTitle>
-            <TransferReceiveAdd />
+            <TransferReceiveAddWrapper />
+          </>
+        }
+      />
+      <Route
+        path='transfer/receive/edit/:id'
+        element={
+          <>
+            <PageTitle breadcrumbs={addTransferReceiveBreadcrumbs}>Edit Transfer Receive</PageTitle>
+            <TransferReceiveAddWrapper />
           </>
         }
       />
@@ -75,9 +84,9 @@ const TransferReceivePage = () => {
         element={
           <>
             <PageTitle breadcrumbs={addTransferReceiveBreadcrumbs}>
-              TransferReceive Detail
+              Transfer Receive Detail
             </PageTitle>
-            <TransferReceiveAdd />
+            <TransferReceiveAddWrapper />
           </>
         }
       />

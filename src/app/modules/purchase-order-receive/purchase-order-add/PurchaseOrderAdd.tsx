@@ -1,26 +1,144 @@
+import {formatRupiah, removeDots} from '@/app/utils'
 import {KTCard, KTIcon} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import clsx from 'clsx'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
 import {useEffect, useRef, useState} from 'react'
 import {FormattedNumber, IntlProvider} from 'react-intl'
-import {Link, useLocation} from 'react-router-dom'
+import {Link, useLocation, useNavigate} from 'react-router-dom'
+import * as Yup from 'yup'
+import {useAuth} from '../../auth'
+import {DropdownOutlet} from '../../purchase-order/purchase-order-add/components/DropdownOutlet'
+import {DropdownPic} from '../../purchase-order/purchase-order-add/components/DropdownPic'
+import {DropdownSupplier} from '../../purchase-order/purchase-order-add/components/DropdownSupplier'
+import {createReceivePo} from '../core/_requests'
+import {DropdownPo} from './components/DropdownPo'
+
+const createReceiveScheme = Yup.object().shape({
+  outlet: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .nullable()
+    .required('Outlet tidak boleh kosong'),
+  supplier: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .nullable()
+    .required('Supplier tidak boleh kosong'),
+  pic: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .nullable()
+    .required('PIC tidak boleh kosong'),
+  po: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .nullable()
+    .required('PIC tidak boleh kosong'),
+  remarks: Yup.string().nullable().default(''),
+  details: Yup.array().of(
+    Yup.object().shape({
+      id: Yup.string().nullable(),
+      raw_material: Yup.object()
+        .shape({
+          value: Yup.string().required(),
+          label: Yup.string().required(),
+          unit_large_id: Yup.string().required(),
+          unit_large_name: Yup.string().required(),
+          unit_type: Yup.string().default('large').required(),
+          conversion: Yup.string().required(),
+        })
+        .required('Raw Material tidak boleh kosong'),
+      arrival_quantity: Yup.number().required('Arrival Quantity tidak boleh kosong'),
+      receive_quantity: Yup.number().required('Receive Quantity tidak boleh kosong'),
+      return_quantity: Yup.number().required('Return Quantity tidak boleh kosong'),
+      price: Yup.number().required('Price tidak boleh kosong'),
+      tax: Yup.number().required('Tax tidak boleh kosong'),
+      outstanding_receive: Yup.number().required('Outstanding Receive tidak boleh kosong'),
+    })
+  ),
+})
+
+const initialValueReceivePo: any = {
+  outlet: null,
+  supplier: null,
+  pic: null,
+  po: null,
+  remarks: '',
+  details: [],
+}
 
 const PurchaseOrderAdd = () => {
+  const navigate = useNavigate()
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [details, setDetails] = useState<any[]>([
-    {
-      raw_material: null,
-      qty: '',
-      price: '',
-      tax: '',
-      subtotal: '',
+  const [outletReadOnly, setOutletReadOnly] = useState<boolean>(false)
+  const {currentUser} = useAuth()
+
+  const formik = useFormik({
+    validationSchema: createReceiveScheme,
+    initialValues: initialValueReceivePo,
+    onSubmit: async (values) => {
+      const body = {
+        purchase_order_id: values?.po?.value,
+        outlet_id: values?.outlet?.value,
+        outlet_name: values?.outlet?.label,
+        supplier_id: values?.supplier?.value,
+        supplier_name: values?.supplier?.label,
+        pic_id: values?.pic?.value,
+        pic_name: values?.pic?.label,
+        remarks: values?.remarks,
+        details: values?.details?.map((x) => {
+          const poOutstanding = x.outstanding_receive
+          const receiveQuantity = parseInt(removeDots(x.receive_quantity?.toString() || '0'))
+          const finalOutstading = poOutstanding - receiveQuantity
+          return {
+            raw_material_id: x.raw_material?.value,
+            unit_large_id: x.raw_material?.unit_large_id,
+            unit_large_name: x.raw_material?.unit_large_name,
+            unit_type: x.raw_material?.unit_type,
+            conversion: x.raw_material?.conversion,
+            price: x.price,
+            tax: x.tax,
+            arrival_quantity: parseInt(removeDots(x.arrival_quantity?.toString() || '0')),
+            receive_quantity: receiveQuantity,
+            return_quantity: parseInt(removeDots(x.return_quantity?.toString() || '0')),
+            outstanding_receive: finalOutstading,
+          }
+        }),
+      }
+
+      try {
+        const res = await createReceivePo(body)
+        if (res?.response?.code === RESP.SUCCESS) {
+          navigate('/raw-material/purchase-order/receive/list')
+        }
+      } catch (error) {
+        console.error(error)
+      }
     },
-  ])
-  const detailsRef = useRef<any>()
+  })
+  const {values, setFieldValue, errors, handleChange, isValid, handleBlur, handleSubmit} = formik
 
   useEffect(() => {
-    detailsRef.current = details
-  }, [details])
+    if (
+      currentUser?.detail_data?.outlet?.outlet_id &&
+      currentUser?.detail_data?.outlet?.outlet_name
+    ) {
+      const outlet = currentUser?.detail_data?.outlet
+      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      setOutletReadOnly(true)
+    }
+  }, [currentUser])
 
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
@@ -28,168 +146,290 @@ const PurchaseOrderAdd = () => {
     }
   }, [window?.location])
 
-  const onAddDetail = () => {
-    const tmpDetails = detailsRef.current.slice(0)
-    tmpDetails.push({
-      raw_material: null,
-      qty: '0',
-      price: '0',
-      tax: '0',
-      subtotal: '0',
-    })
-    setDetails(tmpDetails)
-  }
-
-  const onDeleteDetail = (index: number) => {
-    const tmpDetails = detailsRef.current.slice(0)
-    const newDetails = tmpDetails.filter((_, i) => i !== index)
-    if (newDetails.length === 0) {
-      newDetails.push({
-        raw_material: null,
-        qty: '0',
-        price: '0',
-        tax: '0',
-        subtotal: '0',
-      })
-    }
-    setDetails(newDetails)
-  }
-
   return (
     <>
-      <div className='card card-flush'>
-        <div className='card-header'>
-          <div className='card-title'>
-            <h2>General</h2>
-          </div>
-        </div>
-        <div className='card-body pt-0'>
-          <div className='row'>
-            <div className='col-3'>
-              <label>Outlet</label>
-              <DropdownSelect
-                value={{label: 'Outlet Bandung', value: 'asdf'}}
-                isDisabled={isReadOnly}
-              />
+      <FormikProvider value={formik}>
+        <>
+          <div className='card card-flush'>
+            <div className='card-header'>
+              <div className='card-title'>
+                <h2>General</h2>
+              </div>
             </div>
-            <div className='col-3'>
-              <label>PIC</label>
-              <DropdownSelect value={{label: 'Banu Rusman', value: 'ss'}} isDisabled={isReadOnly} />
-            </div>
-          </div>
-          <div className='row mt-3'>
-            <div className='col-3'>
-              <label>Supplier</label>
-              <DropdownSelect value={{label: 'Pasar', value: 'as'}} />
-            </div>
-            <div className='col-3'>
-              <label>PO Number</label>
-              <input className='form-control' />
-            </div>
-            <div className='col-3'>
-              <label>Tanggal Terima</label>
-              <SingleDatePicker disabled={isReadOnly} />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className='card card-flush mt-5'>
-        <div className='card-header'>
-          <div className='card-title'>
-            <h2>Detail</h2>
-          </div>
-        </div>
-        <div className='card-body pt-0'>
-          <table
-            id='kt_table_users'
-            className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
-          >
-            <thead>
-              <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                <th>No</th>
-                <th>Raw Material</th>
-                <th>Outstanding</th>
-                <th>Datang</th>
-                <th>Terima</th>
-                <th>Reject</th>
-              </tr>
-            </thead>
-            <tbody className='text-dark mb-1 fs-6'>
-              {details.length > 0 &&
-                details.map((x, i) => (
-                  <tr key={i}>
-                    <td>{i + 1}</td>
-                    <td className='min-w-125px'>
-                      {isReadOnly ? (
-                        'Oil Jasmine'
-                      ) : (
-                        <DropdownSelect value={{label: 'Oil Jasmine', value: 'oj'}} />
-                      )}
-                      {/* Oil Jasmine */}
-                    </td>
-                    <td>10</td>
-                    <td>8</td>
-                    <td>6</td>
-                    <td>2</td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-          <div className='row mt-10'>
-            <div className='col-6'>
-              <label>Description</label>
-              <textarea
-                className='form-control'
-                value='Lakukan quality control'
-                readOnly={isReadOnly}
-              />
-            </div>
-            <div className='col-2'></div>
-            <div className='col-4'>
-              <div className='border rounded p-3 h-100 d-flex flex-column justify-content-center'>
-                <IntlProvider locale='id'>
-                  <div className='d-flex flex-row justify-content-between'>
-                    <span className='text-muted'>Subtotal</span>
-                    <span>
-                      Rp. <FormattedNumber value={50000} />
-                    </span>
-                  </div>
-                  <div className='d-flex flex-row justify-content-between'>
-                    <span className='text-muted'>Total Tax</span>
-                    <span>
-                      Rp. <FormattedNumber value={5500} />
-                    </span>
-                  </div>
-                  <div className='d-flex flex-row justify-content-between'>
-                    <span className='text-muted fs-3 fw-bold'>Grand Total</span>
-                    <span className='fs-3 fw-bold'>
-                      Rp. <FormattedNumber value={55500} />
-                    </span>
-                  </div>
-                </IntlProvider>
+            <div className='card-body pt-0'>
+              <div className='row'>
+                <div className='col-6'>
+                  <label>Outlet</label>
+                  <DropdownOutlet
+                    currentValue={values.outlet}
+                    isDisabled={isReadOnly || outletReadOnly}
+                    onValueChange={(newValue) => {
+                      setFieldValue('outlet', newValue)
+                    }}
+                  />
+                  {/* {Boolean(errors.outlet) && Boolean(touched.outlet) && (
+                    <span className='text-danger mt-2'>{errors.outlet}</span>
+                  )} */}
+                </div>
+                <div className='col-6'>
+                  <label>PIC</label>
+                  <DropdownPic
+                    currentValue={values.pic}
+                    isDisabled={isReadOnly || !Boolean(values?.outlet)}
+                    onValueChange={(newValue) => {
+                      setFieldValue('pic', newValue)
+                    }}
+                  />
+                </div>
+              </div>
+              <div className='row mt-3'>
+                <div className='col-4'>
+                  <label>Supplier</label>
+                  <DropdownSupplier
+                    currentValue={values.supplier}
+                    isDisabled={isReadOnly}
+                    onValueChange={(newValue) => {
+                      setFieldValue('supplier', newValue)
+                    }}
+                  />
+                </div>
+                <div className='col-4'>
+                  <label>PO Number</label>
+                  <DropdownPo
+                    currentValue={values.po}
+                    isDisabled={
+                      isReadOnly ||
+                      !Boolean(values.outlet) ||
+                      !Boolean(values.supplier) ||
+                      !Boolean(values.pic)
+                    }
+                    onValueChange={(newValue) => {
+                      setFieldValue('po', newValue)
+                      // populate po data
+                      if (newValue) {
+                        const data = newValue?.data
+                        const details = data?.po_details?.map((x) => ({
+                          id: x.guid,
+                          raw_material: {
+                            value: x.raw_material_id,
+                            label: x.raw_material_name,
+                            unit_large_id: x.unit_large_id,
+                            unit_large_name: x.unit_large_name,
+                            unit_type: x.unit_type,
+                            conversion: x.conversion,
+                          },
+                          arrival_quantity: '',
+                          receive_quantity: '',
+                          return_quantity: '',
+                          price: x.price,
+                          tax: x.tax,
+                          outstanding_receive: x.outstanding_quantity,
+                        }))
+                        setFieldValue('details', details)
+                      }
+                    }}
+                  />
+                </div>
+                <div className='col-4'>
+                  <label>Tanggal Terima</label>
+                  <SingleDatePicker disabled={isReadOnly} />
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div className='d-flex justify-content-end gap-3 mt-5'>
-        <Link to='/raw-material/purchase-order/list'>
-          <a href='#' className='btn btn-light me-5'>
-            {isReadOnly ? 'Back' : 'Cancel'}
-          </a>
-        </Link>
-        {!isReadOnly && (
-          <>
-            <button
-              className='btn btn-primary'
-              // disabled={!isValid || !isGeneratedVariantsValid()}
-              //   type='submit'
-            >
-              Receive
-            </button>
-          </>
-        )}
-      </div>
+          <div className='card card-flush mt-5'>
+            <div className='card-header'>
+              <div className='card-title'>
+                <h2>Detail</h2>
+              </div>
+            </div>
+            <FieldArray
+              name='details'
+              render={(arrayHelpers) => (
+                <div className='card-body pt-0'>
+                  <table
+                    id='kt_table_users'
+                    className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+                  >
+                    <thead>
+                      <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+                        <th>No</th>
+                        <th>Raw Material</th>
+                        <th>Outstanding</th>
+                        <th>Datang</th>
+                        <th>Terima</th>
+                        <th>Reject</th>
+                      </tr>
+                    </thead>
+                    <tbody className='text-dark mb-1 fs-6'>
+                      {values?.details?.length > 0 &&
+                        values?.details?.map((x: any, i: number) => (
+                          <tr key={i}>
+                            <td>{i + 1}</td>
+                            <td className='min-w-125px'>{x?.raw_material?.label}</td>
+                            <td>{x?.outstanding_receive}</td>
+                            <td className='w-200px'>
+                              <div className='d-flex'>
+                                <div className='input-group'>
+                                  <input
+                                    type='text'
+                                    className={clsx('form-control', {
+                                      'is-invalid': Boolean(errors?.details?.[i]?.arrival_quantity),
+                                    })}
+                                    aria-label='Price'
+                                    aria-describedby='price'
+                                    onBlur={handleBlur(`details.[${i}].arrival_quantity`)}
+                                    value={formatRupiah(values.details[i].arrival_quantity) || ''}
+                                    onChange={(e) => {
+                                      try {
+                                        const numberPrice = parseInt(
+                                          removeDots(e.target.value?.toString())
+                                        )
+                                        setFieldValue(
+                                          `details.[${i}].arrival_quantity`,
+                                          isNaN(numberPrice) ? '' : numberPrice
+                                        )
+                                      } catch (error) {
+                                        setFieldValue(`details.[${i}].arrival_quantity`, '')
+                                      }
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                            </td>
+                            <td className='w-200px'>
+                              <div className='d-flex'>
+                                <div className='input-group'>
+                                  <input
+                                    type='text'
+                                    className={clsx('form-control', {
+                                      'is-invalid': Boolean(errors?.details?.[i]?.receive_quantity),
+                                    })}
+                                    aria-label='Price'
+                                    aria-describedby='price'
+                                    onBlur={handleBlur(`details.[${i}].receive_quantity`)}
+                                    value={formatRupiah(values.details[i].receive_quantity) || ''}
+                                    onChange={(e) => {
+                                      try {
+                                        const numberPrice = parseInt(
+                                          removeDots(e.target.value?.toString())
+                                        )
+                                        setFieldValue(
+                                          `details.[${i}].receive_quantity`,
+                                          isNaN(numberPrice) ? '' : numberPrice
+                                        )
+                                      } catch (error) {
+                                        setFieldValue(`details.[${i}].receive_quantity`, '')
+                                      }
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                            </td>
+                            <td className='w-200px'>
+                              <div className='d-flex'>
+                                <div className='input-group'>
+                                  <input
+                                    type='text'
+                                    className={clsx('form-control', {
+                                      'is-invalid': Boolean(errors?.details?.[i]?.return_quantity),
+                                    })}
+                                    aria-label='Price'
+                                    aria-describedby='price'
+                                    onBlur={handleBlur(`details.[${i}].return_quantity`)}
+                                    value={formatRupiah(values.details[i].return_quantity) || ''}
+                                    onChange={(e) => {
+                                      try {
+                                        const numberPrice = parseInt(
+                                          removeDots(e.target.value?.toString())
+                                        )
+                                        setFieldValue(
+                                          `details.[${i}].return_quantity`,
+                                          isNaN(numberPrice) ? '' : numberPrice
+                                        )
+                                      } catch (error) {
+                                        setFieldValue(`details.[${i}].return_quantity`, '')
+                                      }
+                                    }}
+                                  />
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      {values?.details?.length === 0 && (
+                        <tr>
+                          <td colSpan={6}>
+                            <div className='d-flex text-center w-100 align-content-center justify-content-center'>
+                              No matching records found
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                  <div className='row mt-10'>
+                    <div className='col-6'>
+                      <label>Description</label>
+                      <textarea
+                        className='form-control'
+                        value={values?.remarks}
+                        onChange={handleChange('remarks')}
+                        readOnly={isReadOnly}
+                      />
+                    </div>
+                    <div className='col-2'></div>
+                    <div className='col-4'>
+                      <div className='border rounded p-3 h-100 d-flex flex-column justify-content-center'>
+                        <IntlProvider locale='id'>
+                          <div className='d-flex flex-row justify-content-between'>
+                            <span className='text-muted'>Subtotal</span>
+                            <span>
+                              Rp. <FormattedNumber value={50000} />
+                            </span>
+                          </div>
+                          <div className='d-flex flex-row justify-content-between'>
+                            <span className='text-muted'>Total Tax</span>
+                            <span>
+                              Rp. <FormattedNumber value={5500} />
+                            </span>
+                          </div>
+                          <div className='d-flex flex-row justify-content-between'>
+                            <span className='text-muted fs-3 fw-bold'>Grand Total</span>
+                            <span className='fs-3 fw-bold'>
+                              Rp. <FormattedNumber value={55500} />
+                            </span>
+                          </div>
+                        </IntlProvider>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            />
+          </div>
+          <div className='d-flex justify-content-end gap-3 mt-5'>
+            <Link to='/raw-material/purchase-order/list'>
+              <a href='#' className='btn btn-light me-5'>
+                {isReadOnly ? 'Back' : 'Cancel'}
+              </a>
+            </Link>
+            {!isReadOnly && (
+              <>
+                <button
+                  className='btn btn-primary'
+                  disabled={!isValid}
+                  onClick={() => {
+                    handleSubmit()
+                  }}
+                >
+                  Receive
+                </button>
+              </>
+            )}
+          </div>
+        </>
+      </FormikProvider>
     </>
   )
 }

@@ -2,13 +2,17 @@ import {WithChildren} from '@/_metronic/helpers'
 import {createContext, FC, useContext, useState} from 'react'
 
 type TransferRequestFormContextProps = {
-  transferRequestFormValue: any
-  updateTransferRequestFormValue: (formValue: any) => void
+  transferDropdownRequestFormValue: any
+  transferDropdownSourceFormValue: any
+  updateTransferDropdownRequestFormValue: (formValue: any) => void
+  updateTransferDropdownSourceFormValue: (formValue: any) => void
 }
 
 const transferRequestFormContextInitial: TransferRequestFormContextProps = {
-  transferRequestFormValue: null,
-  updateTransferRequestFormValue: () => {},
+  transferDropdownRequestFormValue: null,
+  transferDropdownSourceFormValue: null,
+  updateTransferDropdownRequestFormValue: () => {},
+  updateTransferDropdownSourceFormValue: () => {},
 }
 
 const TransferRequestFormContext = createContext<TransferRequestFormContextProps>(
@@ -16,17 +20,25 @@ const TransferRequestFormContext = createContext<TransferRequestFormContextProps
 )
 
 const TransferRequestFormProvider: FC<WithChildren> = ({children}) => {
-  const [transferRequestFormValue, setTransferRequestFormValue] = useState<any>(null)
+  const [transferDropdownRequestFormValue, setTransferDropdownRequestFormValue] =
+    useState<any>(null)
+  const [transferDropdownSourceFormValue, setTransferDropdownSourceFormValue] = useState<any>(null)
 
-  const updateTransferRequestFormValue = (newValue) => {
-    setTransferRequestFormValue(newValue)
+  const updateTransferDropdownRequestFormValue = (newValue) => {
+    setTransferDropdownRequestFormValue(newValue)
+  }
+
+  const updateTransferDropdownSourceFormValue = (newValue) => {
+    setTransferDropdownSourceFormValue(newValue)
   }
 
   return (
     <TransferRequestFormContext.Provider
       value={{
-        transferRequestFormValue,
-        updateTransferRequestFormValue,
+        transferDropdownRequestFormValue,
+        updateTransferDropdownRequestFormValue,
+        transferDropdownSourceFormValue,
+        updateTransferDropdownSourceFormValue,
       }}
     >
       {children}

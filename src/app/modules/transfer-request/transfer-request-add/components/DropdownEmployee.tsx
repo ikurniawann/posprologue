@@ -34,7 +34,7 @@ const DropdownEmployee: FC<Props> = ({
 }) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
-  const {transferRequestFormValue} = useTransferRequestForm()
+  const {transferDropdownRequestFormValue} = useTransferRequestForm()
 
   const loadOptionsEmployees = async (search: string, page: number) => {
     try {
@@ -72,8 +72,8 @@ const DropdownEmployee: FC<Props> = ({
           brand_id: '',
           set_status: false,
           status: '',
-          set_outlet_id: Boolean(transferRequestFormValue.value),
-          outlet_id: transferRequestFormValue.value,
+          set_outlet_id: Boolean(transferDropdownRequestFormValue.value),
+          outlet_id: transferDropdownRequestFormValue.value,
         },
         page: page,
         limit: 10,

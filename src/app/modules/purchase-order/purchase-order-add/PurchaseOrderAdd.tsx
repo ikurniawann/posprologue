@@ -183,7 +183,7 @@ const PurchaseOrderAdd = () => {
                 workflow_id: WORKFLOW.APPROVAL,
                 request_value_id: id,
                 request_value_data: res?.response?.data,
-                reference_document: '',
+                reference_document: res?.response?.data?.po_number,
                 remarks: body.remarks,
                 status: 'waiting for approval',
               }

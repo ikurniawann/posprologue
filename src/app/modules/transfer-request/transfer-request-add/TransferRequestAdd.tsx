@@ -1,4 +1,5 @@
 import {DetailResponseProvider} from '../core/DetailResponseProvider'
+import { DynamicFormProvider } from '../core/DynamicFormProvider'
 import {TransferRequestFormProvider} from '../core/TransferRequestFormProvider'
 import {TransferRequestForm} from './components/TransferRequestForm'
 
@@ -13,9 +14,11 @@ const TransferRequestAdd = () => {
 const TransferRequestAddWrapper = () => {
   return (
     <DetailResponseProvider>
-      <TransferRequestFormProvider>
-        <TransferRequestAdd />
-      </TransferRequestFormProvider>
+      <DynamicFormProvider>
+        <TransferRequestFormProvider>
+          <TransferRequestAdd />
+        </TransferRequestFormProvider>
+      </DynamicFormProvider>
     </DetailResponseProvider>
   )
 }
