@@ -25,6 +25,7 @@ export type RawMaterialPrice = {
   order_number?: number;
   status_raw_material?: string;
   price?: number;
+  minimal_stock?: number;
 }
 
 export interface CategoryData {

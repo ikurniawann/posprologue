@@ -4,12 +4,12 @@ import {useSelectTreatmentModal} from '../core/_ModalProvider'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import clsx from 'clsx'
 import {KTIcon} from '@/_metronic/helpers'
-import {ProductPrice, initialFilter} from '../core/_models'
-import {getProductPrice, getProductTreatments} from '../core/_requests'
+import {initialFilterProductVariantMobile, ProductVariantMobile} from '../core/_models'
+import {getProductPrice, getProductTreatments, getProductVariantMobile} from '../core/_requests'
 
 type Props = {
-  prevData: Array<ProductPrice>
-  onSave: (treatments: Array<ProductPrice>) => void
+  prevData: Array<ProductVariantMobile>
+  onSave: (treatments: Array<ProductVariantMobile>) => void
   outlet_id: string
 }
 
@@ -17,8 +17,8 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
   const {show, closeModal} = useSelectTreatmentModal()
 
   const [keyword, setKeyword] = useState<string>('')
-  const [selectedTreatment, setSelectedTreatment] = useState<Array<ProductPrice>>([])
-  const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
+  const [selectedTreatment, setSelectedTreatment] = useState<Array<ProductVariantMobile>>([])
+  const [treatments, setTreatments] = useState<Array<ProductVariantMobile>>([])
 
   useEffect(() => {
     if (prevData && prevData?.length) setSelectedTreatment(prevData)
@@ -27,9 +27,9 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
   const getProductList = async (limit = 10) => {
     if (!outlet_id) return
     try {
-      const res = await getProductTreatments({
-        ...initialFilter,
-        filter: {...initialFilter, set_outlet_id: true, outlet_id},
+      const res = await getProductVariantMobile({
+        ...initialFilterProductVariantMobile,
+        filter: {...initialFilterProductVariantMobile.filter, set_outlet_id: true, outlet_id},
         limit,
       })
       const total = res?.response?.total_data || 10
@@ -46,9 +46,9 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
     if (outlet_id) getProductList()
   }, [outlet_id])
 
-  const selectTreatment = (x: ProductPrice) => () => {
+  const selectTreatment = (x: ProductVariantMobile) => () => {
     const copyTreatments = selectedTreatment.slice(0)
-    let newTreatment: Array<ProductPrice> = []
+    let newTreatment: Array<ProductVariantMobile> = []
     if (copyTreatments.includes(x)) {
       newTreatment = copyTreatments.filter((v) => v.sku !== x.sku)
     } else {

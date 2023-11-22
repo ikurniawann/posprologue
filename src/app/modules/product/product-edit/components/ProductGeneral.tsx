@@ -32,6 +32,12 @@ const productScheme = Yup.object().shape({
   image_thumbnail_url: Yup.string().nullable().default(''),
   images_url: Yup.array().of(Yup.string()).nullable().default([]),
   code_product: Yup.string().required('Kode produk tidak boleh kosong'),
+  coa: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Chart of Account tidak boleh kosong'),
   category: Yup.object()
     .shape({
       label: Yup.string(),
@@ -45,6 +51,7 @@ type ProductInitialValue = {
   code_product: string
   description: string
   tags: any[]
+  coa: any
   category: any
   image_thumb_nail_url: string
   images_url: string[]
@@ -58,6 +65,7 @@ const productInitialValue: ProductInitialValue = {
   category: null,
   image_thumb_nail_url: '',
   images_url: [],
+  coa: null,
 }
 
 const ProductGeneral = () => {
@@ -108,6 +116,7 @@ const ProductGeneral = () => {
         tags: values?.tags?.map((x) => x.value),
         description: values?.description,
         product_variant: [],
+        coa_id: values?.coa?.value,
         collections: collections?.map((x) => x.value),
       }
 
@@ -194,6 +203,7 @@ const ProductGeneral = () => {
         code_product: data?.code_product || '',
         category: {label: data?.category?.name, value: data?.category?.id},
         description: data?.description || '',
+        coa: {label: data?.coa?.account_name, value: data?.coa?.id},
         tags: data?.tags?.map((x) => ({label: x, value: x})) || [],
         image_thumbnail_url: data?.image_thumbnail_url,
         images_url: data?.images_url,
@@ -408,7 +418,7 @@ const ProductGeneral = () => {
             </div>
             <div className='card-body pt-0'>
               <div className='row'>
-                <div className='mb-10 col-12'>
+                <div className='mb-10 col-12 col-lg-6'>
                   <InputGroup
                     label='Name'
                     placeholder='Product name'
@@ -443,9 +453,9 @@ const ProductGeneral = () => {
                   isValid={!Boolean(errors.category)}
                   readOnly={isReadOnly}
                 />
+                <ProductCollection />
               </div>
               <div className='row'>
-                <ProductCollection />
                 <div className='col-6 mb-10'>
                   <label className='form-label'>Tags</label>
                   <DropdownSelect
@@ -469,15 +479,13 @@ const ProductGeneral = () => {
                     <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
                   )}
                 </div>
-              </div>
-              <div className='row'>
                 <div className='col-6 mb-10'>
                   <label className='form-label'>Chart of Account</label>
                   <DropdownSelect
                     options={coa}
-                    // onChange={(newValue) => setFieldValue('tags', newValue)}
-                    onBlur={handleBlur('tags')}
-                    // value={values.tags}
+                    onChange={(newValue) => setFieldValue('coa', newValue)}
+                    onBlur={handleBlur('coa')}
+                    value={values.coa}
                     placeholder='Select chart of account'
                     isDisabled={isReadOnly}
                   />

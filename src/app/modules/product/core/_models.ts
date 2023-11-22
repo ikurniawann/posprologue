@@ -23,6 +23,7 @@ export type Product = {
   name?: string
   tags?: string[]
   category?: Category
+  coa?: Coa
   created_at?: string
   created_by?: string
   images_url?: string[]
@@ -34,6 +35,12 @@ export type Product = {
   brand_partnership_id?: string
   variant?: Variant[]
   collection?: Collection[]
+}
+
+export type Coa = {
+  id?: string
+  account_code?: string
+  account_name?: string
 }
 
 export type Variant = {

@@ -23,6 +23,7 @@ const JournalHistoryDetailCell: FC<Props> = ({ journalHistory }) => {
           {/* begin::Table head */}
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+              <th className='min-w-150px columnheader'>Code</th>
               <th className='min-w-150px columnheader'>Account</th>
               <th className='min-w-150px columnheader'>Debit</th>
               <th className='min-w-150px columnheader'>Credit</th>
@@ -33,6 +34,11 @@ const JournalHistoryDetailCell: FC<Props> = ({ journalHistory }) => {
           <tbody>
             {journalHistory?.detail?.map((detail, index) => (
               <tr key={detail?.id!}>
+                <td>
+                  <label>
+                    {detail.account_code}
+                  </label>
+                </td>
                 <td>
                   <label>
                     {detail.account_name?.en}

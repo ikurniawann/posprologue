@@ -45,6 +45,7 @@ export interface FileUpload {
 
 export interface FilterJournalHistory {
   actor_outlet_id?: string;
+  actor_outlet_name?: string;
   set_brand_id?: boolean;
   brand_id?: string;
   set_sub_brand_id?: boolean;

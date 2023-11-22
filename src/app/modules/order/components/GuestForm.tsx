@@ -10,6 +10,8 @@ import {BookingSuccessModal} from './BookingSuccessModal'
 import {ProductPrice} from '../core/_models'
 import DropdownFacility from './DropdownFacility'
 import {validateSchema} from 'webpack'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {DropdownGender} from './DropdownGender'
 
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().nullable(),
@@ -31,6 +33,12 @@ const guestFormSchemes = Yup.object().shape({
       return true
     })
     .required('Tanggal booking tidak boleh kosong'),
+  gender: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('Jenis kelamin tidak boleh kosong'),
   booking_time: Yup.string()
     .test('someTest', 'Jam booking tidak boleh sebelum sekarang', function (value, context) {
       const {booking_date} = context.parent
@@ -52,6 +60,7 @@ const guestFormInitialValues = {
   room_type: null,
   booking_date: moment().format('DD MMMM yyyy'),
   booking_time: '',
+  gender: null,
 }
 
 type Props = {
@@ -76,6 +85,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
       customer_guid: '',
       customer_name: values.name,
       customer_phone: values.phone_number,
+      customer_gender: values.gender?.value,
       type_order: 'guest hotel',
       room_number: parseInt(values.room_number),
       type_facility: values.room_type?.value,
@@ -210,6 +220,30 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                     value: 'in-room',
                   },
                 ]}
+              />
+              {touched.room_type && errors.room_type && (
+                <div className='fv-plugins-message-container'>
+                  <div className='fv-help-block'>
+                    <span role='alert'>{errors.room_type?.toString()}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className='col-12'>
+            <div className='mb-5'>
+              <label htmlFor='room_type' className='required form-label'>
+                Jenis Kelamin
+              </label>
+              <DropdownGender
+                currentValue={values.gender}
+                onChange={(newValue) => {
+                  setFieldValue('gender', newValue)
+                  setTimeout(() => {
+                    setFieldTouched('gender', !Boolean(newValue))
+                  })
+                }}
+                onBlur={handleBlur('gender')}
               />
               {touched.room_type && errors.room_type && (
                 <div className='fv-plugins-message-container'>

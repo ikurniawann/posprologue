@@ -1,4 +1,5 @@
 import {formatRupiah, removeDots} from '@/app/utils'
+import clsx from 'clsx'
 import {FC, useMemo} from 'react'
 import {useProductPrice} from '../../../core/PriceProvider'
 import {VariantCombination} from '../../../core/_models'
@@ -53,9 +54,18 @@ const ProductPriceCellItem: FC<Props> = ({isEnd, combination}) => {
   }
 
   const getValue = useMemo(() => {
-    const inNum = parseInt(removeDots(currentCombination?.price?.toString()))
+    const inNum = parseInt(removeDots(currentCombination?.price?.toString() || '0'))
     return formatRupiah(inNum ?? 0)
   }, [currentCombination])
+
+  const isValueValid = useMemo(() => {
+    const inNum = parseInt(removeDots(getValue))
+    if (inNum) {
+      return true
+    }
+
+    return false
+  }, [getValue])
 
   if (isEnd) {
     return (
@@ -63,14 +73,26 @@ const ProductPriceCellItem: FC<Props> = ({isEnd, combination}) => {
         className='border-bottom-dashed w-100 p-3 d-flex flex-column justify-content-center'
         style={{borderColor: '#ccc', borderWidth: '1px', flex: 1}}
       >
-        <input className='form-control py-2' value={getValue} onChange={onChange} />
+        <input
+          className={clsx('form-control py-2', {
+            'is-invalid': !isValueValid,
+          })}
+          value={getValue}
+          onChange={onChange}
+        />
         {renderPriceSet()}
       </div>
     )
   }
   return (
     <div className='w-100 p-3 d-flex flex-column justify-content-center' style={{flex: 1}}>
-      <input className='form-control py-2' value={getValue} onChange={onChange} />
+      <input
+        className={clsx('form-control py-2', {
+          'is-invalid': !isValueValid,
+        })}
+        value={getValue}
+        onChange={onChange}
+      />
       {renderPriceSet()}
     </div>
   )

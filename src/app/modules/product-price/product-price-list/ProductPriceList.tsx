@@ -22,7 +22,7 @@ const ProductPriceListWrapper = () => (
   <QueryRequestProvider>
     <QueryResponseProvider>
       <ListViewProvider>
-        <PriceProvider>
+        <PriceProvider> 
           <DetailResponseProvider>
             <ProductPriceList />
           </DetailResponseProvider>

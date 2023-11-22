@@ -9,10 +9,13 @@ import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import clsx from 'clsx'
 import { removeDots } from '@/app/utils'
+import { useProductPrice } from '../../../core/PriceProvider'
+import { createProductPrice } from '@/app/modules/product-price/core/_requests'
 
 const RawMaterialListToolbar = () => {
+  const {isFormValid, form, setForm, setSelectedOutlet, selectedOutlet} = useProductPrice()
   const {state, updateState} = useQueryRequest()
-  const [selectedOutlet, setSelectedOutlet] = useState<any>()
+  // const [selectedOutlet, setSelectedOutlet] = useState<any>()
   const [outlets, setOutlets] = useState<Array<any>>([])
   const fetchOutlets = async () => {
     try {
@@ -56,46 +59,45 @@ const RawMaterialListToolbar = () => {
     //   /**
     //    * Sort Create/Update Price
     //    */
-    //   const createPrice: any[] = [],
-    //     updatePrice: any[] = []
-    //   form.forEach((x) => {
-    //     if (!x.price_guid) {
-    //       createPrice.push(x)
-    //     } else {
-    //       updatePrice.push(x)
-    //     }
-    //   })
+      const createPrice: any[] = [],
+        updatePrice: any[] = []
+      form.forEach((x) => {
+        if (!x.price) {
+          createPrice.push(x)
+        } else {
+          updatePrice.push(x)
+        }
+      })
 
-    //   let isCreateSuccess = true,
-    //     isUpdateSuccess = true
+      let isCreateSuccess = true,
+        isUpdateSuccess = true
 
-    //   /**
-    //    * Create Price API
-    //    */
-    //   if (createPrice?.length) {
-    //     const createBody = {
-    //       data: createPrice.map((x) => {
-    //         return {
-    //           product_variant_sku: x.product_variant_sku,
-    //           price: [
-    //             {
-    //               outlet_id: selectedOutlet?.value,
-    //               hpp: parseInt(removeDots(x.hpp?.toString())),
-    //               price: parseInt(removeDots(x.price?.toString())),
-    //               discount: parseInt(removeDots(x.discount?.toString())),
-    //               discount_type: x.discount_type?.value,
-    //               sell_price: getPriceSell(x.price, x.discount, x.discount_type),
-    //               minimal_stock: parseInt(x.minimal_stock),
-    //             },
-    //           ],
-    //         }
-    //       }),
-    //     }
-    //     const resCreate = await createProductPrice(createBody)
-    //     if (resCreate?.response?.code !== RESP.SUCCESS) {
-    //       isCreateSuccess = false
-    //     }
-    //   }
+        console.log(createPrice)
+
+      /**
+       * Create Price API
+       */
+      // if (createPrice?.length) {
+      //   const createBody = {
+      //     data: createPrice.map((x) => {
+      //       return {
+      //         product_variant_sku: x.product_variant_sku,
+      //         price: [
+      //           {
+      //             outlet_id: selectedOutlet?.value,
+      //             outlet_name: selectedOutlet?.label,
+      //             price: parseInt(removeDots(x.price?.toString())),
+      //             minimal_stock: parseInt(x.minimal_stock),
+      //           },
+      //         ],
+      //       }
+      //     }),
+      //   }
+      //   const resCreate = await createProductPrice(createBody)
+      //   if (resCreate?.response?.code !== RESP.SUCCESS) {
+      //     isCreateSuccess = false
+      //   }
+      // }
 
     //   /**
     //    * Update Price API
@@ -189,10 +191,8 @@ const RawMaterialListToolbar = () => {
         className='btn btn-light-primary btn-sm ms-3'
         disabled
         type='button'
-        // onClick={() => {
-        //   updateState({filter: {...state.filter, outlet_id: selectedOutlet?.value}, ...updateState})
-        // }}
-      >
+        onClick={handleCreateUpdatePrice}
+        >
         Submit Price
       </button>
     </div>

@@ -22,21 +22,14 @@ const rawMaterialColumns: ReadonlyArray<Column<RawMaterial>> = [
   },
   {
     Header: (props) => (
-      <RawMaterialCustomHeader tableProps={props} title='Price' className='min-w-125px' />
+      <RawMaterialCustomHeader tableProps={props} title='Price' className='w-500px' />
     ),
     id: 'price',
-    Cell: ({...props}) => <RawMaterialSellPriceCell raw_material={props.data[props.row.index]} />,
+    Cell: ({...props}) => <RawMaterialSellPriceCell index={props.data[props.row.index]}  raw_material={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
-      <RawMaterialCustomHeader tableProps={props} title='Cost Price' className='min-w-125px' />
-    ),
-    id: 'costPrice',
-    Cell: ({...props}) => <RawMaterialSellPriceCell raw_material={props.data[props.row.index]} />,
-  },
-  {
-    Header: (props) => (
-      <RawMaterialCustomHeader tableProps={props} title='Min. Quantity' className='min-w-125px' />
+      <RawMaterialCustomHeader tableProps={props} title='Min. Quantity' className='w-125px' />
     ),
     id: 'quantity',
     Cell: ({...props}) => <RawMaterialQuantityCell raw_material={props.data[props.row.index]} />,

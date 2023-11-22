@@ -6,11 +6,14 @@ import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-selec
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
-import { useQueryRequest } from '@/app/modules/partner-organization/core/QueryRequestProvider'
 import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
+import { initialFilter as initialFilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { initialFilter } from '../../../core/_models'
+import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
+import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -43,6 +46,11 @@ const JournalHistoryListFilter = () => {
   }
 
   const filterData = () => {
+    const formattedFromDateTime = moment(state.start).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    filterValue!.journal_date_from = formattedFromDateTime
+    filterValue!.journal_date_to = formattedEndDateTime
+    filterValue!.set_journal_date_range = true;
     updateState({
       filter: filterValue,
       ...updateState,
@@ -72,7 +80,7 @@ const JournalHistoryListFilter = () => {
 
   const loadEmployee = async (inputValue: any) => {
     try {
-      const requestBody = initialFilter
+      const requestBody = initialFilterEmployee
       requestBody!.filter!.set_fullname = inputValue !== ''
       requestBody!.filter!.fullname = inputValue
       requestBody!.limit = 50
@@ -90,6 +98,28 @@ const JournalHistoryListFilter = () => {
       return []
     }
   }
+
+  const loadCoa = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterCOA;
+      requestBody!.filter!.set_account_name = inputValue !== ''
+      requestBody!.filter!.account_name = inputValue
+      requestBody!.limit = 50;
+      const data = await getCoaDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.id,
+        label: item?.account_name?.en,
+        // label: item.account_name?.en, 
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
 
   return (
     <>
@@ -128,17 +158,17 @@ const JournalHistoryListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Outlet:</label>
               <DropdownAsyncSelect
                 loadOptions={loadOutlet}
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
+                value={filterValue?.outlet_id ? { label: filterValue?.outlet_name, value: filterValue?.outlet_id } : null}
+                onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label, set_outlet_id: true })}
                 placeholder='Select Outlet'
               />
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Accounts:</label>
               <DropdownAsyncSelect
-                loadOptions={loadEmployee}
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
+                loadOptions={loadCoa}
+                value={filterValue?.actor_outlet_id ? { label: filterValue?.actor_outlet_name, value: filterValue?.actor_outlet_id } : null}
+                onChange={(e: any) => setFilterValue({ ...filterValue, actor_outlet_id: e?.value, actor_outlet_name: e?.label })}
                 placeholder='Select Accounts'
               />
             </div>
@@ -183,7 +213,7 @@ const JournalHistoryListFilter = () => {
                 </div>
               </DateRangePicker>
             </div>
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Created By:</label>
               <DropdownAsyncSelect
                 loadOptions={loadEmployee}
@@ -191,7 +221,7 @@ const JournalHistoryListFilter = () => {
                 // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
                 placeholder='Select Created By'
               />
-            </div>
+            </div> */}
           </PropagateWrapper>
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
