@@ -76,20 +76,23 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
     let isValid = true
     let isAllEmpty = true
     form.forEach((x) => {
+      console.log({x})
       /**
        * jika sudah ada yang diisi, tapi yang lain tidak diisi, maka form tidak valid
        */
       if (x.price || x.sell_price || x.hpp || x.discount || x.minimal_stock) {
         isAllEmpty = false
-        if (!x.price || !x.sell_price || !x.hpp || !x.discount || !x.minimal_stock) {
-          // isValid = false
-        }
+      }
+      if (!x.price) {
+        isValid = false
       }
 
       /**
        * jika form masih kosong, tidak create/update apapun, button submit didisable
        */
     })
+
+    console.log({isValid})
 
     return !isAllEmpty && isValid
   }, [form])
