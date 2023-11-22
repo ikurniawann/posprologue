@@ -1,5 +1,5 @@
 import {Column} from 'react-table'
-import {PurchaseOrderDummy} from '../../../core/_models'
+import {PurchaseOrderDummy, ReceivePurchaseOrder} from '../../../core/_models'
 import {CustomHeaderColumn} from './CustomHeaderColumn'
 import {PurchaseOrderActionsCell} from './PurchaseOrderActionsCell'
 import {PurchaseOrderCustomHeader} from './PurchaseOrderCustomHeader'
@@ -12,7 +12,7 @@ import {PurchaseOrderReceiveNumberCell} from './PurchaseOrderReceiveNumberCell'
 import {PurchaseOrderStatusCell} from './PurchaseOrderStatusCell'
 import {PurchaseOrderSupplierCell} from './PurchaseOrderSupplierCell'
 
-const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderDummy>> = [
+const purchaseOrderColumns: ReadonlyArray<Column<ReceivePurchaseOrder>> = [
   {
     Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='No' />,
     id: 'no',
@@ -70,13 +70,13 @@ const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderDummy>> = [
       return <PurchaseOrderGrandTotalCell po={props.data[props.row.index]} />
     },
   },
-  {
-    Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='Status' />,
-    id: 'status',
-    Cell: (props) => {
-      return <PurchaseOrderStatusCell po={props.data[props.row.index]} />
-    },
-  },
+  // {
+  //   Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='Status' />,
+  //   id: 'status',
+  //   Cell: (props) => {
+  //     return <PurchaseOrderStatusCell po={props.data[props.row.index]} />
+  //   },
+  // },
   {
     Header: (props) => (
       <PurchaseOrderCustomHeader
@@ -86,7 +86,7 @@ const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderDummy>> = [
       />
     ),
     id: 'actions',
-    Cell: ({...props}) => <PurchaseOrderActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <PurchaseOrderActionsCell id={props.data[props.row.index].guid} />,
   },
 ]
 

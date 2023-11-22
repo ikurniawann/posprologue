@@ -8,14 +8,14 @@ import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import axios from 'axios'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
-import {dummyData, PurchaseOrderDummy} from '../../core/_models'
+import {ReceivePurchaseOrder} from '../../core/_models'
 import {purchaseOrderColumns} from './columns/_columns'
+import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
 
 const PurchaseOrderTable = () => {
-  //   const products = useQueryResponseData()
-  //   const isLoading = useQueryResponseLoading()
-  //   const data = useMemo(() => products, [products])
-  const data = useMemo(() => dummyData, [dummyData])
+  const products = useQueryResponseData()
+  const isLoading = useQueryResponseLoading()
+  const data = useMemo(() => products, [products])
   const columns = useMemo(() => purchaseOrderColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
     columns,
@@ -32,20 +32,20 @@ const PurchaseOrderTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<PurchaseOrderDummy>) => (
+              {headers.map((column: ColumnInstance<ReceivePurchaseOrder>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<PurchaseOrderDummy>, i) => {
+              rows.map((row: Row<ReceivePurchaseOrder>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
             ) : (
               <tr>
-                <td colSpan={7}>
+                <td colSpan={9}>
                   <div className='d-flex text-center w-100 align-content-center justify-content-center'>
                     No matching records found
                   </div>
@@ -56,7 +56,7 @@ const PurchaseOrderTable = () => {
         </table>
       </div>
       {/* <RawMaterialListPagination /> */}
-      {/* {isLoading && <TableLoading />} */}
+      {isLoading && <TableLoading />}
     </KTCardBody>
   )
 }
