@@ -25,6 +25,7 @@ import {BookOrderProvider, useBookOrder} from './core/BookOrderProvider'
 import {UnAssignedOrderProvider, useUnassignedOrder} from './core/UnAssignedOrderProvider'
 import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvider'
 import {Spinner} from 'react-bootstrap'
+import {useAuth} from '../auth'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
@@ -64,6 +65,7 @@ export const EVENTS: EventItem[] = [
 ]
 
 const BookOrderPage: FC = () => {
+  const {currentUser} = useAuth()
   const [events, setEvents] = useState([])
   const [currentDate, setCurrentDate] = useState(moment())
   const [showNewReservation, setShowNewReservation] = useState<boolean>(false)
@@ -226,7 +228,14 @@ const BookOrderPage: FC = () => {
                             <div
                               className='btn btn-light-primary d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
                               style={{width: 'max-content', paddingRight: 12}}
-                              onClick={() => setShowSelectOutlet(true)}
+                              onClick={() => {
+                                // const outlet = currentUser?.detail_data?.outlet
+                                // if (outlet?.outlet_id && outlet?.outlet_name) {
+                                //   return
+                                // }
+
+                                setShowSelectOutlet(true)
+                              }}
                             >
                               <span>{outlet?.outlet_name}</span>
                               <i className='fa fa-location-dot fs-3 mb-1'></i>

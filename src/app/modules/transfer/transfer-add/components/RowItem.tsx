@@ -7,19 +7,17 @@ import { uniqueId } from 'lodash'
 import { FC, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useDynamicForm } from '../../core/DynamicFormProvider'
-import { useTransferRequestForm } from '../../core/TransferFormProvider'
 import { DropdownRawMaterialPriceHasMapping } from './DropdownRawMaterialPriceHasMapping'
 
 type Props = {
   isReadOnly?: boolean
   arrayHelpers: FieldArrayRenderProps
   index: number
+  data: any
 }
-const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
+const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
   const [unit, setUnit] = useState<any>([])
-
-  const {transferDropdownSourceFormValue} = useTransferRequestForm()
 
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'unit') {
@@ -88,11 +86,10 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
       <tr key={x.id}>
         <td>{i + 1}</td>
         <td className='min-w-150px'>
-          {isReadOnly ? (
+          {data?.status_transfer === 'Request' || isReadOnly ? (
             x.raw_material?.label
           ) : (
             <DropdownRawMaterialPriceHasMapping
-              // key={JSON.stringify(transferDropdownSourceFormValue)}
               currentValue={x.raw_material}
               onValueChange={(newValue) => {
                 if (newValue) {
@@ -140,7 +137,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
           )}
         </td>
         <td className='min-w-200px'>
-          {isReadOnly ? (
+          {data?.status_transfer === 'Request' || isReadOnly ? (
             `${x.category} ${x?.category}`
           ) : (
             <InputGroup
@@ -155,19 +152,29 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
           <>
             <div className='row'>
               <div className='w-125px'>
+                {data?.status_transfer === 'Request' ? `${x.quantity_request}` : '-'}
+              </div>
+              <div className='w-175px'>{data?.status_transfer === 'Request' && x.unit?.label}</div>
+            </div>
+          </>
+        </td>
+        <td className='min-w-150px w-300px'>
+          <>
+            <div className='row'>
+              <div className='w-125px'>
                 {isReadOnly ? (
-                  `${x.quantity}`
+                  `${x.quantity_transfer}`
                 ) : (
                   <InputGroup
                     placeholder='Qty'
-                    value={values.details[i].quantity}
-                    onChange={handleChange(`details.[${i}].quantity`)}
+                    value={values.details[i].quantity_transfer}
+                    onChange={handleChange(`details.[${i}].quantity_transfer`)}
                     readOnly={!Boolean(x.raw_material)}
                   />
                 )}
               </div>
               <div className='w-175px'>
-                {isReadOnly ? (
+                {data?.status_transfer === 'Request' || isReadOnly ? (
                   x.unit?.label
                 ) : (
                   <DropdownSelectBody
@@ -182,7 +189,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
             </div>
           </>
         </td>
-        {!isReadOnly && (
+        {data?.status_transfer !== 'Request' && !isReadOnly && (
           <td className='text-start w-125px'>
             <button
               className='btn btn-icon btn-bg-light btn-active-color-danger btn-sm me-5'

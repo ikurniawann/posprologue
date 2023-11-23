@@ -19,6 +19,7 @@ import './_metronic/assets/sass/style.react.scss'
 import {AppRoutes} from './app/routing/AppRoutes'
 import {AuthProvider} from './app/modules/auth'
 import {SwalProvider} from './app/core/SwalProvider'
+import {ToastContainer} from 'react-toastify'
 
 Chart.register(...registerables)
 
@@ -34,6 +35,18 @@ if (container) {
           </SwalProvider>
         </AuthProvider>
       </MetronicI18nProvider>
+      <ToastContainer
+        position='top-right'
+        autoClose={5000}
+        hideProgressBar={true}
+        newestOnTop={true}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme='light'
+      />
       {/* <ReactQueryDevtools initialIsOpen={false} /> */}
     </QueryClientProvider>
   )

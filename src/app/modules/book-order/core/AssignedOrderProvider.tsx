@@ -74,6 +74,13 @@ const AssignedOrderProvider: FC<WithChildren> = ({children}) => {
       refetchOnWindowFocus: false,
     }
   )
+
+  useEffect(() => {
+    if ((data?.response?.total_data || 0) > (request.limit || 10)) {
+      setRequest({...request, limit: data?.response?.total_data})
+    }
+  }, [data])
+
   return (
     <AssignedOrderContext.Provider
       value={{

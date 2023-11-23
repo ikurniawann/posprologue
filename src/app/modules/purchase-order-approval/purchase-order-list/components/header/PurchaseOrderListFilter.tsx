@@ -96,14 +96,14 @@ const PurchaseOrderListFilter = () => {
                     id='po_number'
                     className='form-control form-control-solid'
                     placeholder='PO Number'
-                    // value={filterValue?.code_product}
-                    // onChange={(e) =>
-                    //   setFilterValue({
-                    //     ...filterValue,
-                    //     code_product: e.target.value,
-                    //     set_code_product: Boolean(e.target.value),
-                    //   })
-                    // }
+                    value={filterValue?.reference_document}
+                    onChange={(e) =>
+                      setFilterValue({
+                        ...filterValue,
+                        reference_document: e.target.value,
+                        set_reference_document: Boolean(e.target.value),
+                      })
+                    }
                   />
                 </div>
               </div>
@@ -125,14 +125,14 @@ const PurchaseOrderListFilter = () => {
                 </div>
               </div>
 
-              <div className='col-6'>
+              {/* <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Supplier:</label>
                   <FilterDropdownSupplier />
                 </div>
-              </div>
+              </div> */}
 
-              <div className='col-6'>
+              {/* <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>PIC:</label>
                   <FilterDropdownEmployee
@@ -148,7 +148,7 @@ const PurchaseOrderListFilter = () => {
                     currentValue={pic}
                   />
                 </div>
-              </div>
+              </div> */}
 
               <div className='col-6'>
                 <div className='mb-10'>

@@ -14,7 +14,7 @@ const transferColumns: ReadonlyArray<Column<Transfer>> = [
     Header: (props) => <TransferCustomHeader tableProps={props} title='No' />,
     id: 'no',
     Cell: (props) => {
-        return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
       // return <label>{props.row.index + 1}</label>
     },
   },
@@ -53,8 +53,14 @@ const transferColumns: ReadonlyArray<Column<Transfer>> = [
       <TransferCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <TransferActionsCell id={props.data[props.row.index].guid} />,
+    Cell: ({...props}) => (
+      <TransferActionsCell
+        id={props.data[props.row.index].guid}
+        status={props.data[props.row.index].status_transfer}
+      />
+    ),
   },
 ]
 
 export { transferColumns }
+

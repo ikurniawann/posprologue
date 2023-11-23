@@ -1,6 +1,8 @@
 import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {isAxiosError} from 'axios'
 import {FC} from 'react'
 import {Modal} from 'react-bootstrap'
+import {toast} from 'react-toastify'
 import BookingForm from '../../order/components/BookingForm'
 import {createOrder} from '../../order/core/_requests'
 
@@ -18,9 +20,17 @@ const BookingFormModal: FC<Props> = ({show, closeModal, outlet_id, onSuccess}) =
       if (res?.response?.code === RESP.SUCCESS) {
         // showSuccessModal()
         onSuccess()
+        return
       }
+
+      toast.error(res?.response?.message_id)
     } catch (error) {
-      console.error(error)
+      // console.error(error)
+      if (isAxiosError(error)) {
+        const message = error.response?.data?.response?.message_id
+        console.log(error.response)
+        toast.error(message)
+      }
     }
   }
 

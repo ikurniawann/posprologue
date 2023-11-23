@@ -11,26 +11,27 @@ import { FormattedNumber, IntlProvider } from 'react-intl'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useTransferRequestForm } from '../../core/TransferRequestFormProvider'
-import { createTransfer, updateTransfer } from '../../core/_requests'
-import { DropdownEmployee } from './DropdownEmployee'
+import { useTransferReceiveForm } from '../../core/TransferReceiveFormProvider'
+import { updateTransfer } from '../../core/_requests'
+import { DropdownEmployeeDestination } from './DropdownEmployeeDestination'
+import { DropdownEmployeeRequest } from './DropdownEmployeeRequest'
+import { DropdownEmployeeSource } from './DropdownEmployeeSource'
 import { DropdownOutlet } from './DropdownOutlet'
 import { RowDetails } from './RowDetails'
 
-const requestScheme = Yup.object().shape({
+const receiveScheme = Yup.object().shape({
   outlet_source: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
     .required('Outlet source tidak boleh kosong'),
-  pic: Yup.object()
+  outlet_destination: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('PIC tidak boleh kosong')
-    .default(undefined),
+    .required('Outlet destination tidak boleh kosong'),
   outlet_request: Yup.object()
     .shape({
       label: Yup.string(),
@@ -38,7 +39,34 @@ const requestScheme = Yup.object().shape({
     })
     .required('Outlet request tidak boleh kosong')
     .default(undefined),
+  pic_request: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('PIC request tidak boleh kosong')
+    .default(undefined),
+  pic_source: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('PIC source tidak boleh kosong')
+    .default(undefined),
+  pic_destination: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('PIC destination tidak boleh kosong')
+    .default(undefined),
   request_date: Yup.string()
+    .required('Request Date tidak boleh kosong')
+    .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
+  transfer_date: Yup.string()
+    .required('Request Date tidak boleh kosong')
+    .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
+  receive_date: Yup.string()
     .required('Request Date tidak boleh kosong')
     .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
   remark: Yup.string().default(''),
@@ -59,7 +87,9 @@ const requestScheme = Yup.object().shape({
           })
           .required('Raw Material tidak boleh kosong'),
         category: Yup.string().notRequired(),
-        quantity: Yup.number().required('Quantity tidak boleh kosong'),
+        price: Yup.number().notRequired(),
+        quantity_request: Yup.number().notRequired(),
+        quantity_transfer: Yup.number().notRequired(),
         unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
         type: Yup.string().notRequired(),
       })
@@ -67,25 +97,32 @@ const requestScheme = Yup.object().shape({
     .required(),
 })
 
-const requestInitialValue: any = {
+const receiveInitialValue: any = {
   outlet_source: undefined,
-  pic: undefined,
   outlet_request: undefined,
+  outlet_destination: undefined,
+  pic_request: undefined,
+  pic_source: undefined,
+  pic_destination: undefined,
   request_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+  transfer_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+  receive_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
   remark: '',
   details: [
     {
       id: uniqueId(),
       raw_material: undefined,
       category: '',
-      quantity: '0',
+      quantity_request: '0',
+      quantity_transfer: '0',
+      price: '0',
       unit: undefined,
       type: '',
     },
   ],
 }
 
-const TransferRequestForm = () => {
+const TransferReceiveForm = () => {
   const {swal} = useSwal()
   const location = useLocation()
   const navigate = useNavigate()
@@ -94,14 +131,19 @@ const TransferRequestForm = () => {
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {data, refetch} = useDetailResponse()
-  const {updateTransferDropdownRequestFormValue, updateTransferDropdownSourceFormValue} =
-    useTransferRequestForm()
+  const {
+    updateTransferDropdownRequestFormValue,
+    updateTransferDropdownSourceFormValue,
+    updateTransferDropdownDestinationFormValue,
+  } = useTransferReceiveForm()
   const requestDateRef = useRef<any>()
+  const transferDateRef = useRef<any>()
+  const receiveDateRef = useRef<any>()
   const statusRef = useRef<string>('draft')
 
   const formik = useFormik({
-    validationSchema: requestScheme,
-    initialValues: requestInitialValue,
+    validationSchema: receiveScheme,
+    initialValues: receiveInitialValue,
     validateOnMount: true,
     validateOnChange: true,
     onSubmit: async (values: any) => {
@@ -110,64 +152,28 @@ const TransferRequestForm = () => {
           const bodyUpdate = {
             guid: id,
             outlet_request_id: values?.outlet_request?.value,
-            pic_request_id: values?.pic?.value,
+            pic_request_id: values?.pic_request?.value,
             outlet_source_id: values?.outlet_source?.value,
             outlet_source_name: values?.outlet_source?.label,
-            pic_source_id: '',
-            outlet_destination_id: '',
-            pic_destination_id: '',
+            pic_source_id: values?.pic_source?.value,
+            outlet_destination_id: values?.outlet_destination?.value,
+            pic_destination_id: values?.pic_destination?.value,
             request_date: values?.request_date,
-            transfer_date: '',
-            received_date: '',
-            param_subtotal: 0,
+            transfer_date: values?.transfer_date,
+            received_date: values?.receive_date,
+            param_subtotal: paramSubtotal,
             remarks: values?.remark,
             status_transfer: statusRef.current,
           }
 
           updateTransfer(bodyUpdate)
             .then((data) => {
-              navigate('/raw-material/transfer/request/list')
+              navigate('/raw-material/transfer/receive/list')
             })
             .catch((err) => console.error(err))
 
           return
         }
-
-        const bodyCreate = {
-          outlet_request_id: values?.outlet_request?.value,
-          pic_request_id: values?.pic?.value,
-          outlet_source_id: values?.outlet_source?.value,
-          outlet_source_name: values?.outlet_source?.label,
-          pic_source_id: '',
-          outlet_destination_id: '',
-          pic_destination_id: '',
-          request_date: values?.request_date,
-          transfer_date: '',
-          received_date: '',
-          param_subtotal: 0,
-          remarks: values?.remark,
-          status_transfer: statusRef.current,
-          transfer_detail: values?.details?.map((x) => ({
-            raw_material_id: x.raw_material?.value,
-            unit_id: x.unit?.value,
-            unit_name: x.unit?.label,
-            unit_type: x.unit?.other,
-            raw_material_unit: x.unit?.other,
-            conversion: x.raw_material?.conversion,
-            request: parseInt(removeDots(x.quantity?.toString())),
-            subtotal_request: 0,
-            transfer: 0,
-            subtotal_transfer: 0,
-            receive: 0,
-            subtotal_receive: 0,
-          })),
-        }
-
-        createTransfer(bodyCreate)
-          .then((data) => {
-            navigate('/raw-material/transfer/request/list')
-          })
-          .catch((err) => console.error(err))
       } catch (error) {
         console.error(error)
       }
@@ -195,6 +201,20 @@ const TransferRequestForm = () => {
         requestDateRef.current.setStartDate(inputEndDate)
         outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
+      let outputTransferDateString = ''
+      if (data.transfer_date) {
+        const momentEnd = moment(data.transfer_date)
+        const inputEndDate = new Date(momentEnd.toLocaleString())
+        transferDateRef.current.setStartDate(inputEndDate)
+        outputTransferDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+      }
+      let outputReceiveDateString = ''
+      if (data.received_date) {
+        const momentEnd = moment(data.received_date)
+        const inputEndDate = new Date(momentEnd.toLocaleString())
+        receiveDateRef.current.setStartDate(inputEndDate)
+        outputReceiveDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+      }
       if (data.outlet_request_id) {
         updateTransferDropdownRequestFormValue({
           value: data.outlet_request_id,
@@ -207,6 +227,12 @@ const TransferRequestForm = () => {
           label: data.outlet_source_name,
         })
       }
+      if (data.outlet_destination_id) {
+        updateTransferDropdownDestinationFormValue({
+          value: data.outlet_destination_id,
+          label: data.outlet_destination_name,
+        })
+      }
 
       const detailData: any = {
         outlet_request: {
@@ -217,11 +243,25 @@ const TransferRequestForm = () => {
           value: data.outlet_source_id,
           label: data.outlet_source_name,
         },
-        pic: {
+        outlet_destination: {
+          value: data.outlet_destination_id,
+          label: data.outlet_destination_name,
+        },
+        pic_request: {
           value: data.pic_request_id,
           label: data.pic_request_name,
         },
+        pic_source: {
+          value: data.pic_source_id,
+          label: data.pic_source_name,
+        },
+        pic_destination: {
+          value: data.pic_destination_id,
+          label: data.pic_destination_name,
+        },
         request_date: outputRequestDateString || moment().format('MM/DD/yyyy'),
+        transfer_date: outputTransferDateString || moment().format('MM/DD/yyyy'),
+        receive_date: outputReceiveDateString || moment().format('MM/DD/yyyy'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
           id: x.transfer_id,
@@ -235,8 +275,10 @@ const TransferRequestForm = () => {
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
           },
+          price: Math.round(x.price || 0),
           category: '',
-          quantity: Math.round(x.request || 0),
+          quantity_request: Math.round(x.request || 0),
+          quantity_transfer: Math.round(x.transfer || 0),
           unit: {
             label: x.unit_name,
             value: x.unit_id,
@@ -260,21 +302,26 @@ const TransferRequestForm = () => {
     }
   }, [window?.location])
 
-
-
-  const sumSubtotal = useMemo(() => {
-    console.log(values)
-    let subtotal = 0
+  const sumQuantity = useMemo(() => {
+    let quantity = 0
     values?.details?.forEach((x) => {
-      const price = parseInt(removeDots(x?.price?.toString()) || '0')
-      const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-      // const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
-
-      const sub = price * qty
-      subtotal += sub
+      quantity += parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
     })
 
-    return subtotal
+    return quantity
+  }, [values?.details])
+
+  const paramSubtotal = useMemo(() => {
+    let conversion = 0
+    values?.details?.forEach((x) => {
+      const price = parseInt(removeDots(x?.price?.toString()) || '0')
+      const qty = parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
+
+      const conv = price * qty
+      conversion += conv
+    })
+
+    return conversion
   }, [values?.details])
 
   const sumTax = useMemo(() => {
@@ -302,7 +349,7 @@ const TransferRequestForm = () => {
             </div>
             <div className='card-body pt-0'>
               <div className='row'>
-                <div className='col-6'>
+                <div className='col-4'>
                   <DropdownOutlet
                     label='Outlet Request'
                     currentValue={values.outlet_request || null}
@@ -313,37 +360,103 @@ const TransferRequestForm = () => {
                     onBlur={handleBlur('outlet_request')}
                     errorMessage={touched?.outlet_request ? errors?.outlet_request?.toString() : ''}
                     isValid={!Boolean(errors.outlet_request)}
-                    isDisabled={isReadOnly}
+                    isDisabled={true}
                   />
                 </div>
-                <div className='col-6'>
-                  <DropdownEmployee
+                <div className='col-4'>
+                  <DropdownEmployeeRequest
                     key={JSON.stringify(values.outlet_request)}
-                    label='PIC'
-                    currentValue={values.pic || null}
+                    label='PIC Request'
+                    currentValue={values.pic_request || null}
                     onValueChange={(newValue) => {
-                      setFieldValue('pic', newValue)
+                      setFieldValue('pic_request', newValue)
                     }}
-                    onBlur={handleBlur('pic')}
-                    errorMessage={touched?.pic ? errors?.pic?.toString() : ''}
-                    isValid={Boolean(values.pic)}
-                    isDisabled={isReadOnly}
+                    onBlur={handleBlur('pic_request')}
+                    errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
+                    isValid={Boolean(values.pic_request)}
+                    isDisabled={true}
                   />
+                </div>
+                <div className='col-4'>
+                  <label className='required form-label'>Request Date</label>
+                  <SingleDatePicker
+                    pickerRef={requestDateRef}
+                    startDate={moment().format('MM/DD/yyyy')}
+                    onCallback={(request_date) => {
+                      const outputDateString = moment(request_date).format(
+                        'yyyy-MM-DD[T]HH:mm:ss[Z]'
+                      )
+                      if (!isReadOnly) setFieldValue('request_date', outputDateString)
+                    }}
+                    disabled={true}
+                    placeholder='Select request date'
+                  />
+                  {!Boolean(values.request_date) && touched?.request_date && (
+                    <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
+                  )}
                 </div>
               </div>
               <div className='row'>
-                <div className='col-6'>
+                <div className='col-4'>
                   <DropdownOutlet
                     label='Outlet Source'
                     currentValue={values.outlet_source || null}
                     onValueChange={(newValue) => {
+                      setFieldValue('outlet_source', newValue)
+                      updateTransferDropdownSourceFormValue(newValue)
+                    }}
+                    onBlur={handleBlur('outlet_source')}
+                    errorMessage={touched?.outlet_source ? errors?.outlet_source?.toString() : ''}
+                    isValid={!Boolean(errors.outlet_source)}
+                    isDisabled={true}
+                  />
+                </div>
+                <div className='col-4'>
+                  <DropdownEmployeeSource
+                    key={JSON.stringify(values.outlet_source)}
+                    label='PIC Source'
+                    currentValue={values.pic_source || null}
+                    onValueChange={(newValue) => {
+                      setFieldValue('pic_source', newValue)
+                    }}
+                    onBlur={handleBlur('pic_source')}
+                    errorMessage={touched?.pic_source ? errors?.pic_source?.toString() : ''}
+                    isValid={Boolean(values.pic_source)}
+                    isDisabled={true}
+                  />
+                </div>
+                <div className='col-4'>
+                  <label className='required form-label'>Transfer Date</label>
+                  <SingleDatePicker
+                    pickerRef={transferDateRef}
+                    startDate={moment().format('MM/DD/yyyy')}
+                    onCallback={(transfer_date) => {
+                      const outputDateString = moment(transfer_date).format(
+                        'yyyy-MM-DD[T]HH:mm:ss[Z]'
+                      )
+                      if (!isReadOnly) setFieldValue('transfer_date', outputDateString)
+                    }}
+                    disabled={true}
+                    placeholder='Select transfer date'
+                  />
+                  {!Boolean(values.transfer_date) && touched?.transfer_date && (
+                    <span className='text-danger mt-2'>{errors?.transfer_date?.toString()}</span>
+                  )}
+                </div>
+              </div>
+              <div className='row'>
+                <div className='col-4'>
+                  <DropdownOutlet
+                    label='Outlet Destination'
+                    currentValue={values.outlet_destination || null}
+                    onValueChange={(newValue) => {
                       if (
-                        values?.outlet_source &&
-                        newValue.value !== values?.outlet_source?.value
+                        values?.outlet_destination &&
+                        newValue.value !== values?.outlet_destination?.value
                       ) {
                         swal
                           ?.fire({
-                            html: 'Apakah anda yakin ingin menghapus data ini?',
+                            html: 'Apakah anda yakin ingin menghapus semua data Raw Material?',
                             icon: 'warning',
                             buttonsStyling: false,
                             confirmButtonText: 'Ya, hapus!',
@@ -356,7 +469,8 @@ const TransferRequestForm = () => {
                           })
                           .then(async (value) => {
                             if (value.isConfirmed) {
-                              setFieldValue('outlet_source', newValue)
+                              setFieldValue('outlet_destination', newValue)
+                              updateTransferDropdownDestinationFormValue(newValue)
                               setFieldValue('details', [
                                 {
                                   id: uniqueId('detail-transfer-'),
@@ -367,36 +481,53 @@ const TransferRequestForm = () => {
                                   type: '',
                                 },
                               ])
-                              // updateTransferDropdownSourceFormValue(newValue)
                             }
                           })
                       } else {
-                        setFieldValue('outlet_source', newValue)
-                        // updateTransferDropdownSourceFormValue(newValue)
+                        setFieldValue('outlet_destination', newValue)
+                        updateTransferDropdownDestinationFormValue(newValue)
                       }
                     }}
-                    onBlur={handleBlur('outlet_source')}
-                    errorMessage={touched?.outlet_source ? errors?.outlet_source?.toString() : ''}
-                    isValid={!Boolean(errors.outlet_source)}
+                    onBlur={handleBlur('outlet_destination')}
+                    errorMessage={
+                      touched?.outlet_destination ? errors?.outlet_destination?.toString() : ''
+                    }
+                    isValid={!Boolean(errors.outlet_destination)}
+                    isDisabled={true}
+                  />
+                </div>
+                <div className='col-4'>
+                  <DropdownEmployeeDestination
+                    key={JSON.stringify(values.outlet_destination)}
+                    label='PIC Destination'
+                    currentValue={values.pic_destination || null}
+                    onValueChange={(newValue) => {
+                      setFieldValue('pic_destination', newValue)
+                    }}
+                    onBlur={handleBlur('pic_destination')}
+                    errorMessage={
+                      touched?.pic_destination ? errors?.pic_destination?.toString() : ''
+                    }
+                    isValid={Boolean(values.pic_destination)}
                     isDisabled={isReadOnly}
                   />
                 </div>
-                <div className='col-6'>
-                  <label className='required form-label'>Request Date</label>
+                <div className='col-4'>
+                  <label className='required form-label'>Receive Date</label>
                   <SingleDatePicker
-                    pickerRef={requestDateRef}
+                    pickerRef={receiveDateRef}
                     startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(request_date) => {
-                      const outputDateString = moment(request_date).format(
+                    onCallback={(receive_date) => {
+                      const outputDateString = moment(receive_date).format(
                         'yyyy-MM-DD[T]HH:mm:ss[Z]'
                       )
-                      if (!isReadOnly) setFieldValue('request_date', outputDateString)
+                      if (!isReadOnly) setFieldValue('receive_date', outputDateString)
                     }}
                     disabled={isReadOnly}
-                    placeholder='Select request date'
+                    placeholder='Select receive date'
                   />
-                  {!Boolean(values.request_date) && touched?.request_date && (
-                    <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
+                  {!Boolean(values.receive_date) && touched?.receive_date && (
+                    <span className='text-danger mt-2'>{errors?.receive_date?.toString()}</span>
                   )}
                 </div>
               </div>
@@ -423,17 +554,22 @@ const TransferRequestForm = () => {
                           <th>Raw Material</th>
                           <th>Category</th>
                           <th>Request</th>
+                          <th>Transfer</th>
                           {!isReadOnly && <th></th>}
                         </tr>
                       </thead>
                       <tbody className='text-dark mb-1 fs-6'>
                         <>
-                          <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
+                          <RowDetails
+                            isReadOnly={isReadOnly}
+                            arrayHelpers={arrayHelpers}
+                            data={data}
+                          />
                         </>
                       </tbody>
                     </table>
                   </div>
-                  {!isReadOnly && (
+                  {/* {!isReadOnly && (
                     <button
                       className='btn btn-primary mt-3'
                       type='button'
@@ -450,7 +586,7 @@ const TransferRequestForm = () => {
                     >
                       Add Raw Material
                     </button>
-                  )}
+                  )} */}
                 </div>
               )}
             />
@@ -465,45 +601,45 @@ const TransferRequestForm = () => {
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)
                     }}
-                    readOnly={isReadOnly}
+                    readOnly={true}
                   />
                 </div>
                 <div className='col-1'></div>
-                  <div className='col-5'>
-                    <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
-                      <IntlProvider locale='id'>
-                        <div className='d-flex flex-row justify-content-between mb-3'>
-                          <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
-                          <span className='fw-bold fs-6 text-gray-800'>
-                            <FormattedNumber value={values?.details?.length || 0} />
-                          </span>
-                        </div>
-                        <div className='d-flex flex-row justify-content-between mb-3'>
-                          <span className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</span>
-                          <span className='fw-bold fs-6 text-gray-800'>
-                            Rp. <FormattedNumber value={sumSubtotal} />
-                          </span>
-                        </div>
-                        <div className='d-flex flex-row justify-content-between mb-3'>
-                          <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Tax</span>
-                          <span className='fw-bold fs-6 text-gray-800'>
-                            Rp. <FormattedNumber value={sumTax} />
-                          </span>
-                        </div>
-                        <div className='d-flex flex-row justify-content-between'>
-                          <span className='text-muted fs-3 fw-bold'>Grand Total</span>
-                          <span className='fs-3 fw-bold'>
-                            Rp. <FormattedNumber value={sumSubtotal + sumTax} />
-                          </span>
-                        </div>
-                      </IntlProvider>
-                    </div>
+                <div className='col-5'>
+                  <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
+                    <IntlProvider locale='id'>
+                      <div className='d-flex flex-row justify-content-between mb-3'>
+                        <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
+                        <span className='fw-bold fs-6 text-gray-800'>
+                          <FormattedNumber value={values?.details?.length || 0} />
+                        </span>
+                      </div>
+                      {/* <div className='d-flex flex-row justify-content-between mb-3'>
+                        <span className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</span>
+                        <span className='fw-bold fs-6 text-gray-800'>
+                          Rp. <FormattedNumber value={sumSubtotal} />
+                        </span>
+                      </div>
+                      <div className='d-flex flex-row justify-content-between mb-3'>
+                        <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Tax</span>
+                        <span className='fw-bold fs-6 text-gray-800'>
+                          Rp. <FormattedNumber value={sumTax} />
+                        </span>
+                      </div> */}
+                      <div className='d-flex flex-row justify-content-between'>
+                        <span className='text-muted fs-3 fw-bold'>Total Quantity Transfer</span>
+                        <span className='fs-3 fw-bold'>
+                          <FormattedNumber value={sumQuantity} />
+                        </span>
+                      </div>
+                    </IntlProvider>
                   </div>
+                </div>
               </div>
             </div>
           </div>
           <div className='d-flex justify-content-end gap-3 mt-5'>
-            <Link to='/raw-material/transfer/request/list'>
+            <Link to='/raw-material/transfer/receive/list'>
               <a href='#' className='btn btn-light me-5'>
                 {isReadOnly ? 'Back' : 'Cancel'}
               </a>
@@ -539,5 +675,5 @@ const TransferRequestForm = () => {
   )
 }
 
-export { TransferRequestForm }
+export { TransferReceiveForm }
 
