@@ -7,7 +7,7 @@ import { FilterEmployee } from '@/app/core/employee/_model'
 import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 import { FC, FocusEventHandler, useEffect, useState } from 'react'
 import { MultiValue } from 'react-select'
-import { useTransferRequestForm } from '../../core/TransferFormProvider'
+import { useTransferForm } from '../../core/TransferFormProvider'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -34,7 +34,7 @@ const DropdownEmployee: FC<Props> = ({
 }) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
-  const {transferDropdownRequestFormValue} = useTransferRequestForm()
+  const {transferDropdownSourceFormValue} = useTransferForm()
 
   const loadOptionsEmployees = async (search: string, page: number) => {
     try {
@@ -72,8 +72,8 @@ const DropdownEmployee: FC<Props> = ({
           brand_id: '',
           set_status: false,
           status: '',
-          set_outlet_id: Boolean(transferDropdownRequestFormValue.value),
-          outlet_id: transferDropdownRequestFormValue.value,
+          set_outlet_id: Boolean(transferDropdownSourceFormValue.value),
+          outlet_id: transferDropdownSourceFormValue.value,
         },
         page: page,
         limit: 10,

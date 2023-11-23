@@ -1,31 +1,29 @@
-import {WithChildren} from '@/_metronic/helpers'
-import {createContext, FC, useContext, useState} from 'react'
+import { WithChildren } from '@/_metronic/helpers'
+import { createContext, FC, useContext, useState } from 'react'
 
 type TransferFormContextProps = {
-  transferDropdownRequestFormValue: any
+  transferDropdownDestinationFormValue: any
   transferDropdownSourceFormValue: any
-  updateTransferDropdownRequestFormValue: (formValue: any) => void
+  updateTransferDropdownDestinationFormValue: (formValue: any) => void
   updateTransferDropdownSourceFormValue: (formValue: any) => void
 }
 
-const transferRequestFormContextInitial: TransferFormContextProps = {
-  transferDropdownRequestFormValue: null,
+const transferFormContextInitial: TransferFormContextProps = {
+  transferDropdownDestinationFormValue: null,
   transferDropdownSourceFormValue: null,
-  updateTransferDropdownRequestFormValue: () => {},
+  updateTransferDropdownDestinationFormValue: () => {},
   updateTransferDropdownSourceFormValue: () => {},
 }
 
-const TransferRequestFormContext = createContext<TransferFormContextProps>(
-  transferRequestFormContextInitial
-)
+const TransferFormContext = createContext<TransferFormContextProps>(transferFormContextInitial)
 
-const TransferRequestFormProvider: FC<WithChildren> = ({children}) => {
-  const [transferDropdownRequestFormValue, setTransferDropdownRequestFormValue] =
+const TransferFormProvider: FC<WithChildren> = ({children}) => {
+  const [transferDropdownDestinationFormValue, setTransferDropdownDestinationFormValue] =
     useState<any>(null)
   const [transferDropdownSourceFormValue, setTransferDropdownSourceFormValue] = useState<any>(null)
 
-  const updateTransferDropdownRequestFormValue = (newValue) => {
-    setTransferDropdownRequestFormValue(newValue)
+  const updateTransferDropdownDestinationFormValue = (newValue) => {
+    setTransferDropdownDestinationFormValue(newValue)
   }
 
   const updateTransferDropdownSourceFormValue = (newValue) => {
@@ -33,19 +31,20 @@ const TransferRequestFormProvider: FC<WithChildren> = ({children}) => {
   }
 
   return (
-    <TransferRequestFormContext.Provider
+    <TransferFormContext.Provider
       value={{
-        transferDropdownRequestFormValue,
-        updateTransferDropdownRequestFormValue,
+        transferDropdownDestinationFormValue,
+        updateTransferDropdownDestinationFormValue,
         transferDropdownSourceFormValue,
         updateTransferDropdownSourceFormValue,
       }}
     >
       {children}
-    </TransferRequestFormContext.Provider>
+    </TransferFormContext.Provider>
   )
 }
 
-const useTransferRequestForm = () => useContext(TransferRequestFormContext)
+const useTransferForm = () => useContext(TransferFormContext)
 
-export {TransferRequestFormProvider, useTransferRequestForm}
+export { TransferFormProvider, useTransferForm }
+
