@@ -8,12 +8,12 @@ type Props = {
 }
 
 const statuses = [
-  {label: 'Draft', value: 'draft'},
+  // {label: 'Draft', value: 'draft'},
   {label: 'Waiting For Approval', value: 'waiting for approval'},
   {label: 'Rejected', value: 'rejected'},
   {label: 'Approved', value: 'approved'},
-  {label: 'In Process', value: 'in process'},
-  {label: 'Finished', value: 'finished'},
+  // {label: 'In Process', value: 'in process'},
+  // {label: 'Finished', value: 'finished'},
 ]
 
 const FilterDropdownStatus: FC<Props> = ({currentValue, onChange}) => {
