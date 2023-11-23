@@ -17,7 +17,7 @@ const GeneralLedgerSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: { ...initialFilter.filter, journal_number: searchTerm, set_journal_number: Boolean(searchTerm) },
+           ...initialFilter, account_id: searchTerm, set_account_id: Boolean(searchTerm) ,
           ...updateState,
         })
       }

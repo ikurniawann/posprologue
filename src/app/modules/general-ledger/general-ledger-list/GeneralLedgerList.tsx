@@ -5,7 +5,6 @@ import { KTCard, KTCardBody, KTIcon } from '../../../../_metronic/helpers'
 import { PageTitle, useLayout } from '../../../../_metronic/layout/core'
 import { ModalProvider } from '../../order/core/_ModalProvider'
 import { GeneralLedgerSearchComponent } from './components/header/GeneralLedgerSearchComponent'
-import { GeneralLedgerListPagination } from './components/pagination/GeneralLedgerListPagination'
 import { CustomHeaderColumn } from './table/columns/CustomHeaderColumn'
 import { CustomRow } from './table/columns/CustomRow'
 import { generalLedgerColumns } from './table/columns/_columns'
@@ -15,6 +14,7 @@ import { GeneralLedgerListLoading } from './components/loading/GeneralLedgerList
 import { GeneralLedger } from '../core/_models'
 import { QueryRequestProvider } from '../core/QueryRequestProvider'
 import { ListViewProvider } from '../core/ListViewProvider'
+import { FormattedNumber, IntlProvider } from 'react-intl'
 
 const GeneralLedgerListPage: FC = () => {
   // const columns = useMemo(() => outletColumns, [])
@@ -36,7 +36,7 @@ const GeneralLedgerListPage: FC = () => {
       <ModalProvider>
         <KTCard className='py-4 shadow-wit-2'>
           <div className='card-header border-0'>
-            <GeneralLedgerSearchComponent />
+            {/* <GeneralLedgerSearchComponent /> */}
             {/* begin::Card toolbar */}
             <div className='card-toolbar'>
               {/* begin::Group actions */}
@@ -67,19 +67,103 @@ const GeneralLedgerListPage: FC = () => {
                   {rows.length > 0 ? (
                     rows.map((row: Row<GeneralLedger>, i) => {
                       prepareRow(row)
-                      console.log([row.cells[i]])
+                      const generalLedger = generalLedgers[i];
+                      const last = (i === (generalLedgers || []).length - 1)
+
+                      const sumDebit = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_debit!, 0);
+                      const sumCredit = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_credit!, 0);
+                      const sumBalance = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_balance!, 0);
+
                       return <>
-                      <td>{generalLedgers[i].journal_number}</td>
-                      <CustomRow row={row} key={`row-${i}-${row.id}`} />
-                      <tr>
-                        <td/>
-                        <td/>
-                        <td/>
-                        <td>{generalLedgers[i].journal_number} | Ending Balance</td>
-                        <td>10.000.000</td>
-                        <td>10.000.000</td>
-                        <td>10.000.000</td>
-                      </tr>
+                        <td className='fw-bold'>
+                          <span className='h5'>{`(${generalLedger.account_code}) ${generalLedger.name?.en}`}</span>
+                        </td>
+                        <CustomRow row={row} key={`row-${i}-${row.id}`} />
+                        <tr>
+                          <td />
+                          <td />
+                          <td />
+                          <td style={{ paddingLeft: '0.75rem' }}>
+                            <span className=''>{`((${generalLedger.account_code}) ${generalLedger.name?.en})`} | Ending Balance
+                            </span>
+                          </td>
+                          <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                            <span className='h5'>
+                              <IntlProvider locale='id'>
+                                <FormattedNumber
+                                  value={
+                                    generalLedger.total_debit || 0
+                                  }
+                                />
+                              </IntlProvider>
+                            </span>
+                          </td>
+                          <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                            <span className='h5'>
+                              <IntlProvider locale='id'>
+                                <FormattedNumber
+                                  value={
+                                    generalLedger.total_credit || 0
+                                  }
+                                />
+                              </IntlProvider>
+                            </span>
+                          </td>
+                          <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                            <span className='h5'>
+                              <IntlProvider locale='id'>
+                                <FormattedNumber
+                                  value={
+                                    generalLedger.total_balance || 0
+                                  }
+                                />
+                              </IntlProvider>
+                            </span>
+                          </td>
+                        </tr>
+                        {last &&
+                          <tr>
+                            <td />
+                            <td />
+                            <td />
+                            <td style={{ paddingLeft: '0.75rem' }}>
+                              <span className='h5'>{`Grand Total`}
+                              </span>
+                            </td>
+                            <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                              <span className='h5'>
+                                <IntlProvider locale='id'>
+                                  <FormattedNumber
+                                    value={
+                                      sumDebit || 0
+                                    }
+                                  />
+                                </IntlProvider>
+                              </span>
+                            </td>
+                            <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                              <span className='h5'>
+                                <IntlProvider locale='id'>
+                                  <FormattedNumber
+                                    value={
+                                      sumCredit || 0
+                                    }
+                                  />
+                                </IntlProvider>
+                              </span>
+                            </td>
+                            <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                              <span className='h5'>
+                                <IntlProvider locale='id'>
+                                  <FormattedNumber
+                                    value={
+                                      sumBalance || 0
+                                    }
+                                  />
+                                </IntlProvider>
+                              </span>
+                            </td>
+                          </tr>}
                       </>
                     })
                   ) : (
@@ -94,7 +178,6 @@ const GeneralLedgerListPage: FC = () => {
                 </tbody>
               </table>
             </div>
-            <GeneralLedgerListPagination />
             {isLoading && <GeneralLedgerListLoading />}
           </KTCardBody>
         </KTCard>

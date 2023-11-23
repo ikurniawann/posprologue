@@ -22,7 +22,7 @@ type DatePickerProps = {
 
 const GeneralLedgerListToolbar = () => {
   const { updateState } = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [filterValue, setFilterValue] = useState(initialFilter)
 
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
@@ -44,10 +44,7 @@ const GeneralLedgerListToolbar = () => {
     filterValue!.journal_date_from = formattedFromDateTime
     filterValue!.journal_date_to = formattedEndDateTime
     filterValue!.set_journal_date_range = true;
-    updateState({
-      filter: filterValue,
-      ...updateState,
-    })
+    updateState(filterValue)
   }
 
   const loadOutlet = async (inputValue: any) => {
@@ -110,8 +107,8 @@ const GeneralLedgerListToolbar = () => {
           loadOptions={loadCoa}
           placeholder='Select Account'
           isClearable
-          value={filterValue?.actor_outlet_id ? { label: filterValue?.actor_outlet_name, value: filterValue?.actor_outlet_id } : null}
-          onChange={(e: any) => setFilterValue({ ...filterValue, actor_outlet_name: e?.label, actor_outlet_id: e?.value })}
+          value={filterValue?.account_id ? { label: filterValue?.account_name, value: filterValue?.account_id } : null}
+          onChange={(e: any) => setFilterValue({ ...filterValue, account_name: e?.label, account_id: e?.value, set_account_id: Boolean(e?.value) })}
         />
       </div>
       <DateRangePicker

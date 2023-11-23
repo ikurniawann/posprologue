@@ -4,8 +4,8 @@ import { FilterGeneralLedger, initialFilter } from './_models'
 import { WithChildren } from '@/_metronic/helpers'
 
 type ProductQueryRequestContextProps = {
-  state: BaseRequest<FilterGeneralLedger>
-  updateState: (updates: Partial<BaseRequest<FilterGeneralLedger>>) => void
+  state: FilterGeneralLedger
+  updateState: (updates: Partial<FilterGeneralLedger>) => void
 }
 
 const initialQueryRequest = {
@@ -16,10 +16,10 @@ const initialQueryRequest = {
 const QueryRequestContext = createContext<ProductQueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const [state, setState] = useState<BaseRequest<FilterGeneralLedger>>(initialQueryRequest.state)
+  const [state, setState] = useState<FilterGeneralLedger>(initialQueryRequest.state)
 
-  const updateState = (updates: Partial<BaseRequest<FilterGeneralLedger>>) => {
-    const updatedState = {...state, ...updates} as BaseRequest<FilterGeneralLedger>
+  const updateState = (updates: Partial<FilterGeneralLedger>) => {
+    const updatedState = {...state, ...updates} as FilterGeneralLedger
     setState(updatedState)
   }
 
