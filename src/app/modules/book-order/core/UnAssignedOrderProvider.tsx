@@ -31,6 +31,7 @@ const UnAssignedOrderProvider: FC<WithChildren> = ({children}) => {
       set_outlet_guid: Boolean(outlet),
       outlet_guid: outlet?.outlet_guid,
     },
+    limit: 100,
   })
 
   const {data, refetch, isLoading} = useQuery(
