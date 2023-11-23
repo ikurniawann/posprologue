@@ -145,8 +145,8 @@ const BookOrderPage: FC = () => {
             appoinment: {
               // treatments: order.treatment?.map((x) => x.name),
               treatments: ['check'] as Array<string>,
-              // room: order.type_facility?.toLowerCase() === 'cabin' ? 'Cabin' : 'In Room',
-              room: capitalizeEachWord(order.status_booking),
+              room: order.type_facility?.toLowerCase() === 'cabin' ? 'Cabin' : 'In Room',
+              status: capitalizeEachWord(order.status_booking),
             },
           },
         } as EventItem
@@ -357,7 +357,7 @@ const BookOrderPage: FC = () => {
                       eventPropGetter={(event) => {
                         let bgColor = '#3174ad',
                           color = 'white'
-                        if (event?.data?.appoinment?.room?.toLowerCase() === 'in treatment') {
+                        if (event?.data?.appoinment?.status?.toLowerCase() === 'in treatment') {
                           color = '#50cd89'
                           bgColor = '#50cd89'
                         }
@@ -365,7 +365,7 @@ const BookOrderPage: FC = () => {
                           style: {
                             color,
                             backgroundColor: bgColor,
-                            border: 'none',
+                            borderColor: 'white',
                           },
                         }
                       }}
@@ -396,7 +396,14 @@ const BookOrderPage: FC = () => {
                                 <p>
                                   {/* <b>{props.event?.data?.appoinment?.status}</b> */}
                                   <span className='mt-3 text-white'>
-                                    {props.event?.data?.appoinment?.room}
+                                    <span style={{fontSize: 12}}>
+                                      {props.event?.data?.appoinment?.room}
+                                    </span>
+                                    <br />
+                                    <br />
+                                    <span className='mt-3' style={{fontSize: 13, fontWeight: 600}}>
+                                      {props.event?.data?.appoinment?.status}
+                                    </span>
                                   </span>
                                 </p>
                                 {/* <ul>
