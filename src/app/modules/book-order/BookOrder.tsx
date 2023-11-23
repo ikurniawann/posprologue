@@ -229,10 +229,10 @@ const BookOrderPage: FC = () => {
                               className='btn btn-light-primary d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
                               style={{width: 'max-content', paddingRight: 12}}
                               onClick={() => {
-                                const outlet = currentUser?.detail_data?.outlet
-                                if (outlet?.outlet_id && outlet?.outlet_name) {
-                                  return
-                                }
+                                // const outlet = currentUser?.detail_data?.outlet
+                                // if (outlet?.outlet_id && outlet?.outlet_name) {
+                                //   return
+                                // }
 
                                 setShowSelectOutlet(true)
                               }}
