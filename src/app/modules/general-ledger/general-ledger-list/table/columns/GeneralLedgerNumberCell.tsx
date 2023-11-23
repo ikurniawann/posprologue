@@ -30,18 +30,6 @@ const GeneralLedgerNumberCell: FC<Props> = ({ generalLedger }) => {
     </div>
   </div>
 
-  return <div>
-    {generalLedger.transaction?.map((detail) => (
-      <tr key={detail?.id!}>
-        <td className='min-w-150px'>
-          <label>
-            {detail?.journal_number}
-          </label>
-        </td>
-      </tr>
-    ))}
-  </div>
-
 }
 
 export { GeneralLedgerNumberCell }
