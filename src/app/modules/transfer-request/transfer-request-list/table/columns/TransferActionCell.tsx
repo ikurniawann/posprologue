@@ -12,13 +12,13 @@ type Props = {
   id: string
   status: string
 }
-
-const actionEditDeleteStatus = ['request']
+const actionEditDeleteStatus = ['Draft Request']
 
 const TransferActionsCell: FC<Props> = ({id, status}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
+  console.log(status)
 
   useEffect(() => {
     MenuComponent.reinitialization()
