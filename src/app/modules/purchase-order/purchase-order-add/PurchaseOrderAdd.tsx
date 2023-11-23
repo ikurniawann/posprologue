@@ -25,11 +25,12 @@ import {RESP, WORKFLOW} from '@/_metronic/helpers/network/network-consts'
 import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
 import {PurchaseOrderFormProvider, usePurchaseOrderForm} from '../core/PurchaseOrderFormProvider'
 import clsx from 'clsx'
+import {useAuth} from '../../auth'
 
 const purchaseOrderInitialValues = {
-  outlet: undefined,
-  pic: undefined,
-  supplier: undefined,
+  outlet: null,
+  pic: null,
+  supplier: null,
   due_date_receive: moment().format('MM/DD/yyyy'),
   down_payment: '0',
   po_date: moment().format('MM/DD/yyyy'),
@@ -37,7 +38,7 @@ const purchaseOrderInitialValues = {
   details: [
     {
       id: uniqueId(),
-      raw_material: undefined,
+      raw_material: null,
       conversion: 0,
       quantity: 0,
       price: 0,
@@ -47,12 +48,18 @@ const purchaseOrderInitialValues = {
 }
 
 const purchaseOrderSchemes = Yup.object().shape({
-  outlet: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
-  pic: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
-  supplier: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
-  due_date_receive: Yup.string().required(),
+  outlet: Yup.object()
+    .shape({value: Yup.string(), label: Yup.string()})
+    .required('Outlet tidak boleh kosong'),
+  pic: Yup.object()
+    .shape({value: Yup.string(), label: Yup.string()})
+    .required('PIC tidak boleh kosong'),
+  supplier: Yup.object()
+    .shape({value: Yup.string(), label: Yup.string()})
+    .required('Supplier tidak boleh kosong'),
+  due_date_receive: Yup.string().required('Tanggal kirim tidak boleh kosong'),
   down_payment: Yup.string().default('0'),
-  po_date: Yup.string().required(),
+  po_date: Yup.string().required('Tanggal PO tidak boleh kosong'),
   remarks: Yup.string().nullable().default(''),
   details: Yup.array()
     .of(
@@ -82,6 +89,7 @@ const PurchaseOrderAdd = () => {
   const {id} = useParams()
   const {data} = useDetailResponse()
   const {toDelete} = usePurchaseOrderForm()
+  const {currentUser} = useAuth()
 
   const navigate = useNavigate()
   const statusRef = useRef<string>('draft')
@@ -220,6 +228,22 @@ const PurchaseOrderAdd = () => {
   const {values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues} =
     formik
 
+  const hasOutlet = useMemo(
+    () =>
+      Boolean(
+        currentUser?.detail_data?.outlet?.outlet_id && currentUser?.detail_data?.outlet?.outlet_name
+      ),
+    [currentUser]
+  )
+
+  useEffect(() => {
+    if (!isReadOnly && hasOutlet) {
+      const outlet = currentUser?.detail_data?.outlet
+      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      // setOutletReadOnly(true)
+    }
+  }, [hasOutlet, isReadOnly])
+
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
@@ -306,9 +330,10 @@ const PurchaseOrderAdd = () => {
                 <label>Outlet</label>
                 <DropdownOutlet
                   currentValue={values.outlet}
-                  isDisabled={isReadOnly}
+                  isDisabled={isReadOnly || hasOutlet}
                   onValueChange={(newValue) => {
                     setFieldValue('outlet', newValue)
+                    setFieldValue('pic', null)
                   }}
                 />
                 {Boolean(errors.outlet) && Boolean(touched.outlet) && (
@@ -336,9 +361,9 @@ const PurchaseOrderAdd = () => {
                     setFieldValue('supplier', newValue)
                   }}
                 />
-                {/* {Boolean(errors.supplier) && (
+                {Boolean(errors.supplier) && Boolean(touched.supplier) && (
                   <span className='text-danger mt-2'>{errors.supplier}</span>
-                )} */}
+                )}
               </div>
               <div className='col-4'>
                 <label>Tanggal Purchase</label>
