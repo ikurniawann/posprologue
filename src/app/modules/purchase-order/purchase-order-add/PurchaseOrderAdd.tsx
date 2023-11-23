@@ -85,6 +85,7 @@ const purchaseOrderSchemes = Yup.object().shape({
 
 const PurchaseOrderAdd = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [isApproved, setIsApproved] = useState<boolean>(false)
 
   const {id} = useParams()
   const {data} = useDetailResponse()
@@ -185,7 +186,7 @@ const PurchaseOrderAdd = () => {
 
           const res = await updatePurchaseOrder(id, body)
           if (res?.response?.code === RESP.SUCCESS) {
-            if ((statusRef.current = 'waiting for approval')) {
+            if (statusRef.current === 'waiting for approval') {
               const createApprovalLogBody = {
                 outlet_id: body.outlet_id,
                 workflow_id: WORKFLOW.APPROVAL,
@@ -205,7 +206,8 @@ const PurchaseOrderAdd = () => {
 
         const res = await createPurchaseOrder(body)
         if (res?.response?.code === RESP.SUCCESS) {
-          if ((statusRef.current = 'waiting for approval')) {
+          if (statusRef.current === 'waiting for approval') {
+            console.log(statusRef.current)
             const createApprovalLogBody = {
               outlet_id: body.outlet_id,
               workflow_id: WORKFLOW.APPROVAL,
@@ -284,6 +286,11 @@ const PurchaseOrderAdd = () => {
         })),
       }
 
+      if (data?.po_status === 'approved') {
+        setIsReadOnly(true)
+        setIsApproved(true)
+      }
+
       setValues(detailData)
     }
   }, [data])
@@ -314,6 +321,33 @@ const PurchaseOrderAdd = () => {
 
     return taxes
   }, [values?.details])
+
+  const handleProcessOrder = () => {
+    const copyValues: any = Object.assign({}, values)
+    const body = {
+      outlet_id: copyValues?.outlet?.value,
+      outlet_name: copyValues?.outlet?.label,
+      supplier_id: copyValues?.supplier?.value,
+      supplier_name: copyValues?.supplier?.label,
+      pic_id: copyValues?.pic?.value,
+      pic_name: copyValues?.pic?.label,
+      po_date: moment(copyValues?.po_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      due_date_receive: moment(copyValues?.due_date_receive)
+        .local()
+        .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      down_payment: copyValues?.down_payment?.toString(),
+      remarks: copyValues?.remarks,
+      status: 'in process',
+    }
+
+    updatePurchaseOrder(id || '', body)
+      .then((d) => {
+        if (d?.response?.code === RESP.SUCCESS) {
+          navigate('/raw-material/purchase-order/list')
+        }
+      })
+      .catch((err) => console.error(err))
+  }
 
   return (
     <>
@@ -531,6 +565,19 @@ const PurchaseOrderAdd = () => {
               {isReadOnly ? 'Back' : 'Cancel'}
             </a>
           </Link>
+          {isApproved && (
+            <button
+              className='btn btn-primary'
+              disabled={!isValid}
+              onClick={() => {
+                // statusRef.current = 'waiting for approval'
+                // handleSubmit()
+                handleProcessOrder()
+              }}
+            >
+              Process Order
+            </button>
+          )}
           {!isReadOnly && (
             <>
               <button

@@ -63,7 +63,7 @@ axios.interceptors.response.use(undefined, async (error) => {
       }
     }
   }
-  return error
+  return Promise.reject(error)
 })
 
 export {axios}
