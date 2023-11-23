@@ -14,7 +14,6 @@ type Props = {
 const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
   const {ref, inView} = useInView()
   const {data, hasNextPage, fetchNextPage} = useUnassignedOrder()
-  console.log({data})
 
   const orders = useMemo(() => data?.pages?.flatMap((x) => x.response?.data || []), [data])
 
