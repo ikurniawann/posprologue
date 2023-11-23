@@ -11,8 +11,8 @@ type Props = {
 const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
   const {form, setForm} = useProductPrice()
 
-  const currentCombination = useMemo(() => {
-    const comb = form.find((x) => x.product_variant_sku)
+  const currentPrice = useMemo(() => {
+    const comb = form.find((x) => x.guid === raw_material?.guid)
     return comb
   }, [form])
 
@@ -25,21 +25,21 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
         price = '0'
       }
     }
-    console.log(price)
-    // const copyForm = form.slice(0)
-    // setForm(
-    //   copyForm.map((x) => {
-    //     if (x.product_variant_sku) {
-    //       return {...x, price: price?.length ? formatRupiah(price) : ''}
-    //     }
 
-    //     return x
-    //   })
-    // )
+    const copyForm = form
+    setForm(
+      copyForm.map((x) => {
+        if (x.guid === raw_material?.guid) {
+          return {...x, price: price?.length ? formatRupiah(price) : ''}
+        }
+
+        return x
+      })
+    )
   }
 
   const renderPriceSet = () => {
-    if (currentCombination?.price_guid) {
+    if (!currentPrice?.is_add) {
       return (
         <span className='text-success' style={{fontSize: 10}}>
           Harga sudah diset
@@ -54,9 +54,9 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
   }
 
   const getValue = useMemo(() => {
-    const inNum = parseInt(removeDots(currentCombination?.price?.toString()))
-    return formatRupiah(inNum ?? 0)
-  }, [currentCombination])
+    const inNum = parseInt(removeDots(currentPrice?.price?.toString()))
+    return isNaN(inNum)? 0 : formatRupiah(inNum ?? 0)
+  }, [currentPrice])
 
   return (
     <div>
@@ -69,7 +69,7 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
             disabled
           />
        <input
-            // value={getValue}
+            value={getValue}
             className='form-control py-2 border-start-0'
             onChange={onChange}
             style={{borderRadius: '0 5px 5px 0'}}

@@ -1,14 +1,21 @@
-const RawMaterialQuantityCell = () => {
+import { RawMaterial } from "@/app/modules/raw-material/core/_models"
+import { ProductPriceMinQtyCellItem } from "../../components/price/ProductPriceMinQtyCellItem"
+
+type Props = {
+  index?: number,
+  raw_material?: RawMaterial,
+}
+
+const RawMaterialQuantityCell = ({ index, raw_material }) => {
   return (
-    <div className='w-100 h-100 min-w-200px'>
-      <div className='d-flex align-items-center h-100'>
-        <input type='number' className='form-control py-2' />
+    <div className='h-100 min-w-200px'>
+      <div className='d-flex align-items-center h-100 gap-2'>
+        <ProductPriceMinQtyCellItem
+          index={index}
+          raw_material={raw_material} />
       </div>
-      <span className='text-danger' style={{fontSize: 10}}>
-        Quantity belum ditentukan
-      </span>
     </div>
   )
 }
 
-export {RawMaterialQuantityCell}
+export { RawMaterialQuantityCell }
