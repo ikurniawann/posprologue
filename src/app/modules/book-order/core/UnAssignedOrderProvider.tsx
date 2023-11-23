@@ -26,6 +26,8 @@ const UnAssignedOrderProvider: FC<WithChildren> = ({children}) => {
       ...initialFilter.filter,
       set_status_booking: true,
       status_booking: 'unassign',
+      set_status_booking_multiple: false,
+      status_booking_multipe: ['unassign'],
       set_outlet_guid: Boolean(outlet),
       outlet_guid: outlet?.outlet_guid,
     },

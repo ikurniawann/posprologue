@@ -320,6 +320,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   <button
                     className='btn d-flex flex-row align-items-center gap-2'
                     onClick={onClickShowTreatment}
+                    type='button'
                   >
                     <div className='bg-primary text-white w-25px h-25px rounded'>
                       <i className='bi-plus fs-3'></i>

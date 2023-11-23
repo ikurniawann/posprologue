@@ -2,6 +2,7 @@ import {KTIcon} from '@/_metronic/helpers'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {FC, useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
+import {useAuth} from '../../auth'
 import {initialFilterOutlet} from '../../outlet/core/_models'
 import {useBookOrder} from '../core/BookOrderProvider'
 import {OutletWithStatus} from '../core/_models'
@@ -16,6 +17,7 @@ type Props = {
 const OutletListModal: FC<Props> = ({show, closeModal, onSelect}) => {
   const [keyword, setKeyword] = useState<string>('')
   const [outlets, setOutlets] = useState<Array<OutletWithStatus>>([])
+  const {currentUser} = useAuth()
 
   const {updateOutlet} = useBookOrder()
 
@@ -34,7 +36,15 @@ const OutletListModal: FC<Props> = ({show, closeModal, onSelect}) => {
         // if ((res?.response?.total_data || 0) <= (res?.response?.data || []).length) {
         setOutlets(res?.response?.data || [])
         if ((res?.response?.data || []).length > 0) {
-          updateOutlet(res!.response!.data![0])
+          if (
+            currentUser?.detail_data?.outlet?.outlet_id &&
+            currentUser?.detail_data?.outlet?.outlet_name
+          ) {
+            const outlet = currentUser?.detail_data?.outlet
+            updateOutlet({outlet_guid: outlet?.outlet_id, outlet_name: outlet?.outlet_name})
+          } else {
+            updateOutlet(res!.response!.data![0])
+          }
         }
         // return
         // }

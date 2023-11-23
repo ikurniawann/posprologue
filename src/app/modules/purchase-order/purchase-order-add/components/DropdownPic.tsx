@@ -108,7 +108,7 @@ const DropdownPic: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
       className='min-w-300px'
       isClearable
       isDisabled={isDisabled}
-      cacheUniqs={[values?.outlet]}
+      cacheUniqs={[values?.outlet || 'po-receive-pic']}
     />
   )
 }

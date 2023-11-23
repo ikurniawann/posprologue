@@ -23,7 +23,7 @@ type ProductQueryResponseContextProps = {
   response?: BaseResponse<Array<GeneralLedger>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterGeneralLedger>
+  request: FilterGeneralLedger
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
@@ -37,7 +37,7 @@ const QueryResponseContext = createResponseContext<GeneralLedger>(initialQueryRe
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterGeneralLedger>>(state)
+  const [request, setRequest] = useState<FilterGeneralLedger>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {

@@ -4,13 +4,13 @@ import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 
 const ACCOUNTING_API_URL = '/accounting-services'
-const GET_JOURNAL_HISTORY = '/transaction-journal/list'
+const GET_GENERAL_LEDGER = '/transaction-journal/general-ledger'
 
 const getGeneralLedgers = (
-  body: BaseRequest<FilterGeneralLedger>
+  body: FilterGeneralLedger
 ): Promise<GeneralLedgerQueryResponse> => {
   return axios
-    .post(`${ACCOUNTING_API_URL}${GET_JOURNAL_HISTORY}`, body, {
+    .post(`${ACCOUNTING_API_URL}${GET_GENERAL_LEDGER}`, body, {
       headers: {
         'is-all-language': '1',
       },
