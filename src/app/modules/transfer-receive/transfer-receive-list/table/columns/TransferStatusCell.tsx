@@ -1,3 +1,4 @@
+import { capitalizeEachWord } from '@/app/utils'
 import { FC } from 'react'
 import { Transfer } from '../../../core/_models'
 
@@ -6,25 +7,35 @@ type Props = {
 }
 
 const TransferStatusCell: FC<Props> = ({data}) => {
-  return (
-    <div
-      className={`d-flex align-items-center ${
-        data?.status_transfer?.toLowerCase() === 'finished'
-          ? 'text-success'
-          : data?.status_transfer?.toLowerCase() === 'draft request'
-          ? 'text-muted'
-          : data?.status_transfer?.toLowerCase() === 'draft transfer'
-          ? 'text-muted'
-          : data?.status_transfer?.toLowerCase() === 'rejected'
-          ? 'text-danger'
-          : data?.status_transfer?.toLowerCase() === 'in process'
-          ? 'text-primary'
-          : 'text-body'
-      }`}
-    >
-      {data?.status_transfer || '-'}
-    </div>
-  )
+  const renderStatus = () => {
+    let className = 'badge badge-secondary'
+
+    switch (data?.status_transfer?.toLowerCase()) {
+      case 'request':
+        className = 'badge badge-dark'
+        break
+      case 'rejected':
+        className = 'badge badge-danger'
+        break
+      case 'draft request':
+        className = 'badge badge-secondary'
+        break
+      case 'draft transfer':
+        className = 'badge badge-secondary'
+        break
+      case 'in process':
+        className = 'badge badge-primary'
+        break
+      case 'finished':
+        className = 'badge badge-success'
+        break
+      default:
+        break
+    }
+
+    return <span className={className}>{capitalizeEachWord(data?.status_transfer || '')}</span>
+  }
+  return <div className='d-flex align-items-center text-nowrap'>{renderStatus()}</div>
 }
 
 export { TransferStatusCell }
