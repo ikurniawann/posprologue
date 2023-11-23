@@ -12,15 +12,6 @@ const TransferListToolbar = () => {
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
       <TransferListFilter />
-
-      {/* begin::Add user */}
-      <Link to='/raw-material/transfer/receive/add'>
-        <button type='button' className='btn btn-primary'>
-          <KTIcon iconName='plus' className='fs-2' />
-          Add Receive
-        </button>
-      </Link>
-      {/* end::Add user */}
     </div>
   )
 }

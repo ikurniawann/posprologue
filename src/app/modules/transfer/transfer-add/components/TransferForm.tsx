@@ -2,6 +2,7 @@ import { isNotEmpty } from '@/_metronic/helpers'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import { useSwal } from '@/app/core/SwalProvider'
+import { useAuth } from '@/app/modules/auth'
 import { removeDots } from '@/app/utils'
 import { FieldArray, FormikProvider, useFormik } from 'formik'
 import { uniqueId } from 'lodash'
@@ -59,7 +60,9 @@ const requestScheme = Yup.object().shape({
           })
           .required('Raw Material tidak boleh kosong'),
         category: Yup.string().notRequired(),
-        quantity: Yup.number().required('Quantity tidak boleh kosong'),
+        price: Yup.number().notRequired(),
+        quantity_request: Yup.number().notRequired(),
+        quantity_transfer: Yup.number().required('Quantity Transfer tidak boleh kosong'),
         unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
         type: Yup.string().notRequired(),
       })
@@ -78,7 +81,9 @@ const requestInitialValue: any = {
       id: uniqueId(),
       raw_material: undefined,
       category: '',
-      quantity: '0',
+      quantity_request: '0',
+      quantity_transfer: '0',
+      price: '0',
       unit: undefined,
       type: '',
     },
@@ -91,6 +96,7 @@ const TransferForm = () => {
   const navigate = useNavigate()
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
+  const {currentUser} = useAuth()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {data, refetch} = useDetailResponse()
@@ -109,17 +115,17 @@ const TransferForm = () => {
         if (id) {
           const bodyUpdate = {
             guid: id,
-            outlet_request_id: '',
-            pic_request_id: '',
+            outlet_request_id: data?.outlet_request_id || '',
+            pic_request_id: data?.pic_request_id || '',
             outlet_source_id: values?.outlet_source?.value,
             outlet_source_name: values?.outlet_source?.label,
             pic_source_id: values?.pic?.value,
             outlet_destination_id: values?.outlet_destination?.value,
             pic_destination_id: '',
-            request_date: '',
+            request_date: data?.request_date || '',
             transfer_date: values?.transfer_date,
             received_date: '',
-            param_subtotal: 0,
+            param_subtotal: sumConversion,
             remarks: values?.remark,
             status_transfer: statusRef.current,
           }
@@ -144,7 +150,7 @@ const TransferForm = () => {
           request_date: '',
           transfer_date: values?.transfer_date,
           received_date: '',
-          param_subtotal: 0,
+          param_subtotal: sumConversion,
           remarks: values?.remark,
           status_transfer: statusRef.current,
           transfer_detail: values?.details?.map((x) => ({
@@ -154,9 +160,9 @@ const TransferForm = () => {
             unit_type: x.unit?.other,
             raw_material_unit: x.unit?.other,
             conversion: x.raw_material?.conversion,
-            request: parseInt(removeDots(x.quantity?.toString())),
+            request: parseInt(removeDots(x.quantity_request?.toString())),
             subtotal_request: 0,
-            transfer: 0,
+            transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
             subtotal_transfer: 0,
             receive: 0,
             subtotal_receive: 0,
@@ -197,8 +203,8 @@ const TransferForm = () => {
       }
       if (data.outlet_destination_id) {
         updateTransferDropdownDestinationFormValue({
-          value: data.outlet_destination_id,
-          label: data.outlet_destination_name,
+          value: data.outlet_request_id,
+          label: data.outlet_request_name,
         })
       }
       if (data.outlet_source_id) {
@@ -207,20 +213,29 @@ const TransferForm = () => {
           label: data.outlet_source_name,
         })
       }
+      let tmp_pic_source: any = null
+      if (data.pic_source_id) {
+        tmp_pic_source = {
+          value: data.pic_source_id,
+          label: data.pic_source_name,
+        }
+      } else {
+        tmp_pic_source = {
+          label: currentUser?.detail_data?.fullname,
+          value: currentUser?.detail_data?.guid,
+        }
+      }
 
       const detailData: any = {
         outlet_destination: {
-          value: data.outlet_destination_id,
-          label: data.outlet_destination_name,
+          value: data.outlet_request_id,
+          label: data.outlet_request_name,
         },
         outlet_source: {
           value: data.outlet_source_id,
           label: data.outlet_source_name,
         },
-        pic: {
-          value: data.pic_source_id,
-          label: data.pic_source_name,
-        },
+        pic: tmp_pic_source,
         request_date: outputTransferDateString || moment().format('MM/DD/yyyy'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
@@ -235,8 +250,10 @@ const TransferForm = () => {
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
           },
+          price: Math.round(x.price || 0),
           category: '',
-          quantity: Math.round(x.request || 0),
+          quantity_request: Math.round(x.request || 0),
+          quantity_transfer: Math.round(x.transfer || 0),
           unit: {
             label: x.unit_name,
             value: x.unit_id,
@@ -245,6 +262,21 @@ const TransferForm = () => {
         })),
       }
       setValues(detailData)
+    } else {
+      if (
+        currentUser?.detail_data?.outlet?.outlet_id &&
+        currentUser?.detail_data?.outlet?.outlet_name
+      ) {
+        const selected = {
+          label: currentUser?.detail_data?.outlet?.outlet_name,
+          value: currentUser?.detail_data?.outlet?.outlet_id,
+        }
+        setFieldValue('outlet_source', selected)
+        setFieldValue('pic', {
+          label: currentUser?.detail_data?.fullname,
+          value: currentUser?.detail_data?.guid,
+        })
+      }
     }
   }, [data])
 
@@ -264,31 +296,30 @@ const TransferForm = () => {
     console.log(values)
     let quantity = 0
     values?.details?.forEach((x) => {
-      quantity += parseInt(removeDots(x?.quantity?.toString()) || '0')
+      quantity += parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
     })
 
     return quantity
   }, [values?.details])
 
-  const sumSubtotal = useMemo(() => {
+  const sumConversion = useMemo(() => {
     console.log(values)
-    let subtotal = 0
+    let conversion = 0
     values?.details?.forEach((x) => {
       const price = parseInt(removeDots(x?.price?.toString()) || '0')
-      const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-      // const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
+      const qty = parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
 
-      const sub = price * qty
-      subtotal += sub
+      const conv = price * qty
+      conversion += conv
     })
 
-    return subtotal
+    return conversion
   }, [values?.details])
 
   const sumTax = useMemo(() => {
     let taxes = 0
     values?.details?.forEach((x) => {
-      const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
+      const qty = parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
       const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
 
       const sub = tax * qty
@@ -321,7 +352,12 @@ const TransferForm = () => {
                     onBlur={handleBlur('outlet_source')}
                     errorMessage={touched?.outlet_source ? errors?.outlet_source?.toString() : ''}
                     isValid={!Boolean(errors.outlet_source)}
-                    isDisabled={isReadOnly}
+                    isDisabled={
+                      Boolean(
+                        currentUser?.detail_data?.outlet?.outlet_id &&
+                          currentUser?.detail_data?.outlet?.outlet_name
+                      ) || isReadOnly
+                    }
                   />
                 </div>
                 <div className='col-6'>
@@ -388,7 +424,7 @@ const TransferForm = () => {
                       touched?.outlet_destination ? errors?.outlet_destination?.toString() : ''
                     }
                     isValid={!Boolean(errors.outlet_destination)}
-                    isDisabled={isReadOnly}
+                    isDisabled={Boolean(data?.status_transfer === 'Request') || isReadOnly}
                   />
                 </div>
                 <div className='col-6'>
@@ -433,17 +469,22 @@ const TransferForm = () => {
                           <th>Raw Material</th>
                           <th>Category</th>
                           <th>Request</th>
+                          <th>Transfer</th>
                           {!isReadOnly && <th></th>}
                         </tr>
                       </thead>
                       <tbody className='text-dark mb-1 fs-6'>
                         <>
-                          <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
+                          <RowDetails
+                            isReadOnly={isReadOnly}
+                            arrayHelpers={arrayHelpers}
+                            data={data}
+                          />
                         </>
                       </tbody>
                     </table>
                   </div>
-                  {!isReadOnly && (
+                  {data?.status_transfer !== 'Request' && !isReadOnly && (
                     <button
                       className='btn btn-primary mt-3'
                       type='button'
@@ -452,7 +493,9 @@ const TransferForm = () => {
                           id: uniqueId('detail-transfer-'),
                           raw_material: undefined,
                           category: '',
-                          quantity: '0',
+                          quantity_request: '0',
+                          quantity_transfer: '0',
+                          price: '0',
                           unit: undefined,
                           type: '',
                         })
@@ -475,7 +518,7 @@ const TransferForm = () => {
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)
                     }}
-                    readOnly={isReadOnly}
+                    readOnly={Boolean(data?.status_transfer === 'Request') || isReadOnly}
                   />
                 </div>
                 <div className='col-1'></div>
@@ -501,7 +544,7 @@ const TransferForm = () => {
                         </span>
                       </div> */}
                       <div className='d-flex flex-row justify-content-between'>
-                        <span className='text-muted fs-3 fw-bold'>Total Quantity</span>
+                        <span className='text-muted fs-3 fw-bold'>Total Quantity Transfer</span>
                         <span className='fs-3 fw-bold'>
                           <FormattedNumber value={sumQuantity} />
                         </span>
@@ -513,7 +556,7 @@ const TransferForm = () => {
             </div>
           </div>
           <div className='d-flex justify-content-end gap-3 mt-5'>
-            <Link to='/raw-material/transfer/request/list'>
+            <Link to='/raw-material/transfer/list'>
               <a href='#' className='btn btn-light me-5'>
                 {isReadOnly ? 'Back' : 'Cancel'}
               </a>
@@ -530,6 +573,18 @@ const TransferForm = () => {
                 >
                   Save as Draft
                 </button>
+                {data?.status_transfer === 'Request' && (
+                  <button
+                    className='btn btn-light-danger border border-danger'
+                    disabled={!isValid}
+                    onClick={() => {
+                      statusRef.current = 'Rejected'
+                      handleSubmit()
+                    }}
+                  >
+                    Rejected
+                  </button>
+                )}
                 <button
                   className='btn btn-primary'
                   disabled={!isValid}
