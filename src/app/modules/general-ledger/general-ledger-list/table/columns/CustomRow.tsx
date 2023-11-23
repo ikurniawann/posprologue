@@ -8,14 +8,22 @@ type Props = {
   row: Row<GeneralLedger>
 }
 
+const absoluteTdContents = ['debit', 'credit', 'balance']
+
 const CustomRow: FC<Props> = ({row}) => (
   <tr {...row.getRowProps()}>
     {row.cells.map((cell, index) => {
       return (
         <td
           {...cell.getCellProps()}
-          className={clsx({'text-end w-100px': cell.column.id === 'actions'})}
-          style={{ paddingLeft: '20px' }}
+          className={clsx({
+            'text-start': absoluteTdContents.includes(cell.column.id)
+          })}
+          style={{ 
+            paddingLeft: index === 0? '20px' : '0', 
+            paddingRight: '0',
+            paddingBottom: '0' 
+          }}
         >
           {cell.render('Cell')}
         </td>
