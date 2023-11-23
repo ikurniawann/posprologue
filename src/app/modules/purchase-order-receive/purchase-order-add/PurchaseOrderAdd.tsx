@@ -233,7 +233,7 @@ const PurchaseOrderAdd = () => {
                   <label>Outlet</label>
                   <DropdownOutlet
                     currentValue={values.outlet}
-                    isDisabled={isReadOnly || hasOutlet || false}
+                    isDisabled={isReadOnly || hasOutlet}
                     onValueChange={(newValue) => {
                       setFieldValue('outlet', newValue)
                     }}
