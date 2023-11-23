@@ -361,6 +361,9 @@ const BookOrderPage: FC = () => {
                           color = '#50cd89'
                           bgColor = '#50cd89'
                         }
+                        if (event?.data?.appoinment?.status?.toLowerCase() === 'awaiting payment') {
+                          bgColor = '#ffc700'
+                        }
                         return {
                           style: {
                             color,
