@@ -53,8 +53,14 @@ const transferColumns: ReadonlyArray<Column<Supplier>> = [
       <TransferCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <TransferActionsCell id={props.data[props.row.index].guid} />,
+    Cell: ({...props}) => (
+      <TransferActionsCell
+        id={props.data[props.row.index].guid}
+        status={props.data[props.row.index].status_transfer}
+      />
+    ),
   },
 ]
 
 export { transferColumns }
+
