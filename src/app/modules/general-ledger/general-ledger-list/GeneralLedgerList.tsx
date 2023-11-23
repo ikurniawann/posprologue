@@ -84,7 +84,7 @@ const GeneralLedgerListPage: FC = () => {
                           <td />
                           <td />
                           <td style={{ paddingLeft: '0.75rem' }}>
-                            <span className=''>{`((${generalLedger.account_code}) ${generalLedger.name?.en})`} | Ending Balance
+                            <span className='h5'>{`((${generalLedger.account_code}) ${generalLedger.name?.en})`} | Ending Balance
                             </span>
                           </td>
                           <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
