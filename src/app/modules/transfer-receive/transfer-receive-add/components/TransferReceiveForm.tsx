@@ -12,7 +12,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
 import { useTransferReceiveForm } from '../../core/TransferReceiveFormProvider'
-import { createTransfer, updateTransfer } from '../../core/_requests'
+import { updateTransfer } from '../../core/_requests'
 import { DropdownEmployeeDestination } from './DropdownEmployeeDestination'
 import { DropdownEmployeeRequest } from './DropdownEmployeeRequest'
 import { DropdownEmployeeSource } from './DropdownEmployeeSource'
@@ -87,7 +87,9 @@ const receiveScheme = Yup.object().shape({
           })
           .required('Raw Material tidak boleh kosong'),
         category: Yup.string().notRequired(),
-        quantity: Yup.number().required('Quantity tidak boleh kosong'),
+        price: Yup.number().notRequired(),
+        quantity_request: Yup.number().notRequired(),
+        quantity_transfer: Yup.number().notRequired(),
         unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
         type: Yup.string().notRequired(),
       })
@@ -111,7 +113,9 @@ const receiveInitialValue: any = {
       id: uniqueId(),
       raw_material: undefined,
       category: '',
-      quantity: '0',
+      quantity_request: '0',
+      quantity_transfer: '0',
+      price: '0',
       unit: undefined,
       type: '',
     },
@@ -153,11 +157,11 @@ const TransferReceiveForm = () => {
             outlet_source_name: values?.outlet_source?.label,
             pic_source_id: values?.pic_source?.value,
             outlet_destination_id: values?.outlet_destination?.value,
-            pic_destination_id: values?.pic_receive?.value,
+            pic_destination_id: values?.pic_destination?.value,
             request_date: values?.request_date,
             transfer_date: values?.transfer_date,
             received_date: values?.receive_date,
-            param_subtotal: 0,
+            param_subtotal: paramSubtotal,
             remarks: values?.remark,
             status_transfer: statusRef.current,
           }
@@ -170,42 +174,6 @@ const TransferReceiveForm = () => {
 
           return
         }
-
-        const bodyCreate = {
-          outlet_request_id: values?.outlet_request?.value,
-          pic_request_id: values?.pic_request?.value,
-          outlet_source_id: values?.outlet_source?.value,
-          outlet_source_name: values?.outlet_source?.label,
-          pic_source_id: values?.pic_source?.value,
-          outlet_destination_id: values?.outlet_destination?.value,
-          pic_destination_id: values?.pic_receive?.value,
-          request_date: values?.request_date,
-          transfer_date: values?.transfer_date,
-          received_date: values?.receive_date,
-          param_subtotal: 0,
-          remarks: values?.remark,
-          status_transfer: statusRef.current,
-          transfer_detail: values?.details?.map((x) => ({
-            raw_material_id: x.raw_material?.value,
-            unit_id: x.unit?.value,
-            unit_name: x.unit?.label,
-            unit_type: x.unit?.other,
-            raw_material_unit: x.unit?.other,
-            conversion: x.raw_material?.conversion,
-            request: parseInt(removeDots(x.quantity?.toString())),
-            subtotal_request: 0,
-            transfer: 0,
-            subtotal_transfer: 0,
-            receive: 0,
-            subtotal_receive: 0,
-          })),
-        }
-
-        createTransfer(bodyCreate)
-          .then((data) => {
-            navigate('/raw-material/transfer/receive/list')
-          })
-          .catch((err) => console.error(err))
       } catch (error) {
         console.error(error)
       }
@@ -307,8 +275,10 @@ const TransferReceiveForm = () => {
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
           },
+          price: Math.round(x.price || 0),
           category: '',
-          quantity: Math.round(x.request || 0),
+          quantity_request: Math.round(x.request || 0),
+          quantity_transfer: Math.round(x.transfer || 0),
           unit: {
             label: x.unit_name,
             value: x.unit_id,
@@ -333,28 +303,25 @@ const TransferReceiveForm = () => {
   }, [window?.location])
 
   const sumQuantity = useMemo(() => {
-    console.log(values)
     let quantity = 0
     values?.details?.forEach((x) => {
-      quantity += parseInt(removeDots(x?.quantity?.toString()) || '0')
+      quantity += parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
     })
 
     return quantity
   }, [values?.details])
 
-  const sumSubtotal = useMemo(() => {
-    console.log(values)
-    let subtotal = 0
+  const paramSubtotal = useMemo(() => {
+    let conversion = 0
     values?.details?.forEach((x) => {
       const price = parseInt(removeDots(x?.price?.toString()) || '0')
-      const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-      // const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
+      const qty = parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
 
-      const sub = price * qty
-      subtotal += sub
+      const conv = price * qty
+      conversion += conv
     })
 
-    return subtotal
+    return conversion
   }, [values?.details])
 
   const sumTax = useMemo(() => {
@@ -393,7 +360,7 @@ const TransferReceiveForm = () => {
                     onBlur={handleBlur('outlet_request')}
                     errorMessage={touched?.outlet_request ? errors?.outlet_request?.toString() : ''}
                     isValid={!Boolean(errors.outlet_request)}
-                    isDisabled={isReadOnly}
+                    isDisabled={true}
                   />
                 </div>
                 <div className='col-4'>
@@ -407,7 +374,7 @@ const TransferReceiveForm = () => {
                     onBlur={handleBlur('pic_request')}
                     errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
                     isValid={Boolean(values.pic_request)}
-                    isDisabled={isReadOnly}
+                    isDisabled={true}
                   />
                 </div>
                 <div className='col-4'>
@@ -421,7 +388,7 @@ const TransferReceiveForm = () => {
                       )
                       if (!isReadOnly) setFieldValue('request_date', outputDateString)
                     }}
-                    disabled={isReadOnly}
+                    disabled={true}
                     placeholder='Select request date'
                   />
                   {!Boolean(values.request_date) && touched?.request_date && (
@@ -441,7 +408,7 @@ const TransferReceiveForm = () => {
                     onBlur={handleBlur('outlet_source')}
                     errorMessage={touched?.outlet_source ? errors?.outlet_source?.toString() : ''}
                     isValid={!Boolean(errors.outlet_source)}
-                    isDisabled={isReadOnly}
+                    isDisabled={true}
                   />
                 </div>
                 <div className='col-4'>
@@ -455,7 +422,7 @@ const TransferReceiveForm = () => {
                     onBlur={handleBlur('pic_source')}
                     errorMessage={touched?.pic_source ? errors?.pic_source?.toString() : ''}
                     isValid={Boolean(values.pic_source)}
-                    isDisabled={isReadOnly}
+                    isDisabled={true}
                   />
                 </div>
                 <div className='col-4'>
@@ -469,7 +436,7 @@ const TransferReceiveForm = () => {
                       )
                       if (!isReadOnly) setFieldValue('transfer_date', outputDateString)
                     }}
-                    disabled={isReadOnly}
+                    disabled={true}
                     placeholder='Select transfer date'
                   />
                   {!Boolean(values.transfer_date) && touched?.transfer_date && (
@@ -526,7 +493,7 @@ const TransferReceiveForm = () => {
                       touched?.outlet_destination ? errors?.outlet_destination?.toString() : ''
                     }
                     isValid={!Boolean(errors.outlet_destination)}
-                    isDisabled={isReadOnly}
+                    isDisabled={true}
                   />
                 </div>
                 <div className='col-4'>
@@ -587,17 +554,22 @@ const TransferReceiveForm = () => {
                           <th>Raw Material</th>
                           <th>Category</th>
                           <th>Request</th>
+                          <th>Transfer</th>
                           {!isReadOnly && <th></th>}
                         </tr>
                       </thead>
                       <tbody className='text-dark mb-1 fs-6'>
                         <>
-                          <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
+                          <RowDetails
+                            isReadOnly={isReadOnly}
+                            arrayHelpers={arrayHelpers}
+                            data={data}
+                          />
                         </>
                       </tbody>
                     </table>
                   </div>
-                  {!isReadOnly && (
+                  {/* {!isReadOnly && (
                     <button
                       className='btn btn-primary mt-3'
                       type='button'
@@ -614,7 +586,7 @@ const TransferReceiveForm = () => {
                     >
                       Add Raw Material
                     </button>
-                  )}
+                  )} */}
                 </div>
               )}
             />
@@ -629,7 +601,7 @@ const TransferReceiveForm = () => {
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)
                     }}
-                    readOnly={isReadOnly}
+                    readOnly={true}
                   />
                 </div>
                 <div className='col-1'></div>
@@ -655,7 +627,7 @@ const TransferReceiveForm = () => {
                         </span>
                       </div> */}
                       <div className='d-flex flex-row justify-content-between'>
-                        <span className='text-muted fs-3 fw-bold'>Total Quantity</span>
+                        <span className='text-muted fs-3 fw-bold'>Total Quantity Transfer</span>
                         <span className='fs-3 fw-bold'>
                           <FormattedNumber value={sumQuantity} />
                         </span>
@@ -667,7 +639,7 @@ const TransferReceiveForm = () => {
             </div>
           </div>
           <div className='d-flex justify-content-end gap-3 mt-5'>
-            <Link to='/raw-material/transfer/request/list'>
+            <Link to='/raw-material/transfer/receive/list'>
               <a href='#' className='btn btn-light me-5'>
                 {isReadOnly ? 'Back' : 'Cancel'}
               </a>

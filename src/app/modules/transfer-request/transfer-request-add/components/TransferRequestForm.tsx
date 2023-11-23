@@ -1,21 +1,22 @@
-import { isNotEmpty } from '@/_metronic/helpers'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { useSwal } from '@/app/core/SwalProvider'
-import { removeDots } from '@/app/utils'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { uniqueId } from 'lodash'
+import {isNotEmpty} from '@/_metronic/helpers'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {useSwal} from '@/app/core/SwalProvider'
+import {useAuth} from '@/app/modules/auth'
+import {removeDots} from '@/app/utils'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {uniqueId} from 'lodash'
 import moment from 'moment'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useTransferRequestForm } from '../../core/TransferRequestFormProvider'
-import { createTransfer, updateTransfer } from '../../core/_requests'
-import { DropdownEmployee } from './DropdownEmployee'
-import { DropdownOutlet } from './DropdownOutlet'
-import { RowDetails } from './RowDetails'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {useTransferRequestForm} from '../../core/TransferRequestFormProvider'
+import {createTransfer, updateTransfer} from '../../core/_requests'
+import {DropdownEmployee} from './DropdownEmployee'
+import {DropdownOutlet} from './DropdownOutlet'
+import {RowDetails} from './RowDetails'
 
 const requestScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -91,6 +92,7 @@ const TransferRequestForm = () => {
   const navigate = useNavigate()
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
+  const {currentUser} = useAuth()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {data, refetch} = useDetailResponse()
@@ -245,6 +247,21 @@ const TransferRequestForm = () => {
         })),
       }
       setValues(detailData)
+    } else {
+      if (
+        currentUser?.detail_data?.outlet?.outlet_id &&
+        currentUser?.detail_data?.outlet?.outlet_name
+      ) {
+        const selected = {
+          label: currentUser?.detail_data?.outlet?.outlet_name,
+          value: currentUser?.detail_data?.outlet?.outlet_id,
+        }
+        setFieldValue('outlet_request', selected)
+        setFieldValue('pic', {
+          label: currentUser?.detail_data?.fullname,
+          value: currentUser?.detail_data?.guid,
+        })
+      }
     }
   }, [data])
 
@@ -321,7 +338,12 @@ const TransferRequestForm = () => {
                     onBlur={handleBlur('outlet_request')}
                     errorMessage={touched?.outlet_request ? errors?.outlet_request?.toString() : ''}
                     isValid={!Boolean(errors.outlet_request)}
-                    isDisabled={isReadOnly}
+                    isDisabled={
+                      Boolean(
+                        currentUser?.detail_data?.outlet?.outlet_id &&
+                          currentUser?.detail_data?.outlet?.outlet_name
+                      ) || isReadOnly
+                    }
                   />
                 </div>
                 <div className='col-6'>
@@ -547,5 +569,4 @@ const TransferRequestForm = () => {
   )
 }
 
-export { TransferRequestForm }
-
+export {TransferRequestForm}
