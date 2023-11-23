@@ -23,8 +23,8 @@ const AssignedOrderProvider: FC<WithChildren> = ({children}) => {
     ...initialFilter,
     filter: {
       ...initialFilter.filter,
-      set_status_booking: true,
-      status_booking: 'assigned',
+      // set_status_booking: true,
+      // status_booking: 'assigned',
       set_outlet_guid: Boolean(outlet),
       outlet_guid: outlet?.outlet_guid,
       set_booking_date: Boolean(date),
