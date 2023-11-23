@@ -2,6 +2,7 @@
 import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilterPoApproval} from '../../../core/_models'
 // import {initialFilterPoApproval} from '../../../core/_models'
 
 const PurchaseOrderListSearchComponent = () => {
@@ -16,14 +17,14 @@ const PurchaseOrderListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({
-        //   filter: {
-        //     ...initialFilterPoApproval.filter,
-        //     set_po_number: Boolean(searchTerm),
-        //     po_number: searchTerm,
-        //   },
-        //   ...updateState,
-        // })
+        updateState({
+          filter: {
+            ...initialFilterPoApproval.filter,
+            set_reference_document: Boolean(searchTerm),
+            reference_document: searchTerm,
+          },
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
