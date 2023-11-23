@@ -26,6 +26,7 @@ import {UnAssignedOrderProvider, useUnassignedOrder} from './core/UnAssignedOrde
 import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvider'
 import {Spinner} from 'react-bootstrap'
 import {useAuth} from '../auth'
+import {capitalizeEachWord} from '@/app/utils'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
@@ -123,6 +124,7 @@ const BookOrderPage: FC = () => {
   useEffect(() => {
     if (assignedOrderData?.response?.data?.length) {
       const orders = assignedOrderData?.response?.data?.map((order: any) => {
+        console.log({order})
         const startTime = moment(order.booking_date, 'yyyy-MM-DD HH:mm:ss')
         // const totalDuration = order.treatment.reduce(
         //   (partialSum, a) => partialSum + (a.duration || 0),
@@ -143,7 +145,8 @@ const BookOrderPage: FC = () => {
             appoinment: {
               // treatments: order.treatment?.map((x) => x.name),
               treatments: ['check'] as Array<string>,
-              room: order.type_facility === 'cabin' ? 'Cabin' : 'In Room',
+              // room: order.type_facility?.toLowerCase() === 'cabin' ? 'Cabin' : 'In Room',
+              room: capitalizeEachWord(order.status_booking),
             },
           },
         } as EventItem
@@ -381,7 +384,6 @@ const BookOrderPage: FC = () => {
                         },
                         day: {
                           event: (props: any) => {
-                            console.log(props)
                             return (
                               <div>
                                 <p>

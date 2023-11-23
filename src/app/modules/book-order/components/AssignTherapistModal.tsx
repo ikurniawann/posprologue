@@ -1,5 +1,5 @@
 import moment, {Moment} from 'moment'
-import {FC, useEffect, useMemo, useState} from 'react'
+import {FC, useCallback, useEffect, useMemo, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {FormattedNumber, IntlProvider} from 'react-intl'
@@ -28,6 +28,7 @@ import {ProductPrice} from '../../order/core/_models'
 import {useSwal} from '@/app/core/SwalProvider'
 import {getEmployees} from '../../human-resources/employee/core/_requests'
 import {initialFilter as initialFilterEmployee} from '../../human-resources/employee/core/_models'
+import {useBookOrder} from '../core/BookOrderProvider'
 
 type Props = {
   show: boolean
@@ -77,6 +78,8 @@ const AssignTherapistModal: FC<Props> = ({
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
   const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
 
+  const {outlet} = useBookOrder()
+
   useEffect(() => {
     if (order) {
       // updateForm(order)
@@ -93,7 +96,7 @@ const AssignTherapistModal: FC<Props> = ({
     // if (selectedOutlet) {
     fetchEmployees()
     // }
-  }, [selectedOutlet])
+  }, [outlet])
 
   const fetchEmployees = async (limit = 10) => {
     try {
@@ -121,9 +124,13 @@ const AssignTherapistModal: FC<Props> = ({
     }
   }
 
-  const filteredTherapist = useMemo(() => {
+  const filteredTherapist = useCallback(() => {
     if (selectedOutlet && help) {
       return currentTherapist?.filter((x) => x.outlet?.outlet_id === selectedOutlet?.value)
+    }
+
+    if (outlet) {
+      return currentTherapist?.filter((x) => x.outlet?.outlet_id === outlet?.outlet_guid)
     }
 
     if (help) {
@@ -131,7 +138,7 @@ const AssignTherapistModal: FC<Props> = ({
     }
 
     return currentTherapist
-  }, [selectedOutlet, currentTherapist, help])
+  }, [outlet, selectedOutlet, currentTherapist, help])
 
   const updateForm = (order: BookingOrderDetail | undefined, deletedTreatment: any[] = []) => {
     setForm({
@@ -621,7 +628,7 @@ const AssignTherapistModal: FC<Props> = ({
                         }),
                       }}
                       options={
-                        filteredTherapist?.map((tr) => ({
+                        filteredTherapist().map((tr) => ({
                           label: tr.fullname,
                           value: tr.guid,
                           // isAvailable: tr.isAvailable,
