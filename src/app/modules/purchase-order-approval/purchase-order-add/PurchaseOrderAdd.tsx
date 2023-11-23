@@ -8,7 +8,7 @@ import {useMemo} from 'react'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import {Link, useNavigate, useParams} from 'react-router-dom'
 import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
-import {approveOrder} from '../core/_requests'
+import {approveOrder, rejectOrder} from '../core/_requests'
 
 const PurchaseOrderAdd = () => {
   const {id} = useParams()
@@ -49,7 +49,7 @@ const PurchaseOrderAdd = () => {
         html: 'Apakah anda yakin ingin approve order ini?',
         icon: 'warning',
         buttonsStyling: false,
-        confirmButtonText: 'Ya, Ubah!',
+        confirmButtonText: 'Ya',
         cancelButtonText: 'Tidak, batal',
         showCancelButton: true,
         customClass: {
@@ -60,6 +60,50 @@ const PurchaseOrderAdd = () => {
       .then(async (value) => {
         if (value.isConfirmed) {
           const res = await approveOrder(id || '')
+          if (res?.response?.code === RESP.SUCCESS) {
+            // swal.fire({
+            //   title: 'Data berhasil di-approve',
+            //   icon: 'success',
+            //   buttonsStyling: false,
+            //   confirmButtonText: 'Ok, mengerti!',
+            //   customClass: {
+            //     confirmButton: 'btn fw-bold btn-primary',
+            //   },
+            // })
+            navigate('/raw-material/purchase-order/approval/list')
+            return
+          }
+
+          swal.fire({
+            title: res?.response?.message_id,
+            icon: 'error',
+            buttonsStyling: false,
+            confirmButtonText: 'Ok, mengerti!',
+            customClass: {
+              confirmButton: 'btn fw-bold btn-primary',
+            },
+          })
+        }
+      })
+  }
+
+  const confirmReject = () => {
+    swal
+      ?.fire({
+        html: 'Apakah anda yakin ingin reject order ini?',
+        icon: 'warning',
+        buttonsStyling: false,
+        confirmButtonText: 'Ya',
+        cancelButtonText: 'Tidak, batal',
+        showCancelButton: true,
+        customClass: {
+          confirmButton: 'btn fw-bold btn-primary',
+          cancelButton: 'btn fw-bold btn-active-light-primary',
+        },
+      })
+      .then(async (value) => {
+        if (value.isConfirmed) {
+          const res = await rejectOrder(id || '')
           if (res?.response?.code === RESP.SUCCESS) {
             // swal.fire({
             //   title: 'Data berhasil di-approve',
@@ -252,7 +296,9 @@ const PurchaseOrderAdd = () => {
             Cancel
           </a>
         </Link>
-
+        <button className='btn btn-danger' type='button' onClick={confirmReject}>
+          Reject
+        </button>
         <button className='btn btn-primary' type='button' onClick={confirmApprove}>
           Approve
         </button>
