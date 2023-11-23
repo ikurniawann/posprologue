@@ -7,7 +7,6 @@ import { uniqueId } from 'lodash'
 import { FC, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useDynamicForm } from '../../core/DynamicFormProvider'
-import { useTransferRequestForm } from '../../core/TransferRequestFormProvider'
 import { DropdownRawMaterialPriceHasMapping } from './DropdownRawMaterialPriceHasMapping'
 
 type Props = {
@@ -18,8 +17,6 @@ type Props = {
 const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
   const [unit, setUnit] = useState<any>([])
-
-  const {transferDropdownSourceFormValue} = useTransferRequestForm()
 
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'unit') {
@@ -92,7 +89,6 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
             x.raw_material?.label
           ) : (
             <DropdownRawMaterialPriceHasMapping
-              // key={JSON.stringify(transferDropdownSourceFormValue)}
               currentValue={x.raw_material}
               onValueChange={(newValue) => {
                 if (newValue) {

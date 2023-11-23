@@ -260,7 +260,15 @@ const TransferRequestForm = () => {
     }
   }, [window?.location])
 
+  const sumQuantity = useMemo(() => {
+    console.log(values)
+    let quantity = 0
+    values?.details?.forEach((x) => {
+      quantity += parseInt(removeDots(x?.quantity?.toString()) || '0')
+    })
 
+    return quantity
+  }, [values?.details])
 
   const sumSubtotal = useMemo(() => {
     console.log(values)
@@ -343,7 +351,7 @@ const TransferRequestForm = () => {
                       ) {
                         swal
                           ?.fire({
-                            html: 'Apakah anda yakin ingin menghapus data ini?',
+                            html: 'Apakah anda yakin ingin menghapus semua data Raw Material?',
                             icon: 'warning',
                             buttonsStyling: false,
                             confirmButtonText: 'Ya, hapus!',
@@ -469,36 +477,36 @@ const TransferRequestForm = () => {
                   />
                 </div>
                 <div className='col-1'></div>
-                  <div className='col-5'>
-                    <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
-                      <IntlProvider locale='id'>
-                        <div className='d-flex flex-row justify-content-between mb-3'>
-                          <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
-                          <span className='fw-bold fs-6 text-gray-800'>
-                            <FormattedNumber value={values?.details?.length || 0} />
-                          </span>
-                        </div>
-                        <div className='d-flex flex-row justify-content-between mb-3'>
-                          <span className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</span>
-                          <span className='fw-bold fs-6 text-gray-800'>
-                            Rp. <FormattedNumber value={sumSubtotal} />
-                          </span>
-                        </div>
-                        <div className='d-flex flex-row justify-content-between mb-3'>
-                          <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Tax</span>
-                          <span className='fw-bold fs-6 text-gray-800'>
-                            Rp. <FormattedNumber value={sumTax} />
-                          </span>
-                        </div>
-                        <div className='d-flex flex-row justify-content-between'>
-                          <span className='text-muted fs-3 fw-bold'>Grand Total</span>
-                          <span className='fs-3 fw-bold'>
-                            Rp. <FormattedNumber value={sumSubtotal + sumTax} />
-                          </span>
-                        </div>
-                      </IntlProvider>
-                    </div>
+                <div className='col-5'>
+                  <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
+                    <IntlProvider locale='id'>
+                      <div className='d-flex flex-row justify-content-between mb-3'>
+                        <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
+                        <span className='fw-bold fs-6 text-gray-800'>
+                          <FormattedNumber value={values?.details?.length || 0} />
+                        </span>
+                      </div>
+                      {/* <div className='d-flex flex-row justify-content-between mb-3'>
+                        <span className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</span>
+                        <span className='fw-bold fs-6 text-gray-800'>
+                          Rp. <FormattedNumber value={sumSubtotal} />
+                        </span>
+                      </div>
+                      <div className='d-flex flex-row justify-content-between mb-3'>
+                        <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Tax</span>
+                        <span className='fw-bold fs-6 text-gray-800'>
+                          Rp. <FormattedNumber value={sumTax} />
+                        </span>
+                      </div> */}
+                      <div className='d-flex flex-row justify-content-between'>
+                        <span className='text-muted fs-3 fw-bold'>Total Quantity</span>
+                        <span className='fs-3 fw-bold'>
+                          <FormattedNumber value={sumQuantity} />
+                        </span>
+                      </div>
+                    </IntlProvider>
                   </div>
+                </div>
               </div>
             </div>
           </div>
