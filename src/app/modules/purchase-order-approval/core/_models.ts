@@ -49,6 +49,8 @@ export type FilterPoApproval = {
   set_created_at_range?: boolean
   created_at_from?: string
   created_at_to?: string
+  set_reference_document?: boolean
+  reference_document?: string
 }
 
 // PO Request Approval
@@ -119,6 +121,8 @@ const initialFilterPoApproval: BaseRequest<FilterPoApproval> = {
     set_created_at_range: false,
     created_at_from: '0001-01-01T00:00:00Z',
     created_at_to: '0001-01-01T00:00:00Z',
+    set_reference_document: false,
+    reference_document: '',
   },
   limit: 10,
   page: 1,

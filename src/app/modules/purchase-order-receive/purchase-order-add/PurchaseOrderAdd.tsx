@@ -5,6 +5,7 @@ import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/Dropd
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import clsx from 'clsx'
 import {FieldArray, FormikProvider, useFormik} from 'formik'
+import moment from 'moment'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import {Link, useLocation, useNavigate} from 'react-router-dom'
@@ -47,6 +48,7 @@ const createReceiveScheme = Yup.object().shape({
     .nullable()
     .required('PIC tidak boleh kosong'),
   remarks: Yup.string().nullable().default(''),
+  receive_date: Yup.string().required(),
   details: Yup.array().of(
     Yup.object().shape({
       id: Yup.string().nullable(),
@@ -76,6 +78,7 @@ const initialValueReceivePo: any = {
   pic: null,
   po: null,
   remarks: '',
+  receive_date: moment().format('MM/DD/yyyy'),
   details: [],
 }
 
@@ -140,19 +143,21 @@ const PurchaseOrderAdd = () => {
     setValues,
   } = formik
 
-  console.log({values})
+  const hasOutlet = useMemo(
+    () =>
+      Boolean(
+        currentUser?.detail_data?.outlet?.outlet_id && currentUser?.detail_data?.outlet?.outlet_name
+      ),
+    [currentUser]
+  )
 
   useEffect(() => {
-    if (
-      !isReadOnly &&
-      currentUser?.detail_data?.outlet?.outlet_id &&
-      currentUser?.detail_data?.outlet?.outlet_name
-    ) {
+    if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
       setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
-      setOutletReadOnly(true)
+      // setOutletReadOnly(true)
     }
-  }, [currentUser, isReadOnly])
+  }, [hasOutlet, isReadOnly])
 
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
@@ -228,7 +233,7 @@ const PurchaseOrderAdd = () => {
                   <label>Outlet</label>
                   <DropdownOutlet
                     currentValue={values.outlet}
-                    isDisabled={isReadOnly || outletReadOnly}
+                    isDisabled={isReadOnly || hasOutlet || false}
                     onValueChange={(newValue) => {
                       setFieldValue('outlet', newValue)
                     }}
@@ -298,7 +303,33 @@ const PurchaseOrderAdd = () => {
                 </div>
                 <div className='col-4'>
                   <label>Tanggal Terima</label>
-                  <SingleDatePicker disabled={isReadOnly} />
+                  <SingleDatePicker
+                    disabled={isReadOnly}
+                    onCallback={(value) => {
+                      setFieldValue('receive_date', value)
+                    }}
+                    customInput={
+                      <div className='position-relative'>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            'bg-disabled': isReadOnly,
+                          })}
+                          style={{zIndex: 1}}
+                        >
+                          {values.receive_date
+                            ? moment(values.receive_date).format('DD MMMM yyyy')
+                            : moment().format('DD MMMM yyyy')}
+                        </span>
+                        <input
+                          type='text'
+                          disabled={isReadOnly}
+                          className='position-absolute form-control w-100 h-100 pe-10'
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          readOnly={true}
+                        />
+                      </div>
+                    }
+                  />
                 </div>
               </div>
             </div>
@@ -501,7 +532,7 @@ const PurchaseOrderAdd = () => {
             />
           </div>
           <div className='d-flex justify-content-end gap-3 mt-5'>
-            <Link to='/raw-material/purchase-order/list'>
+            <Link to='/raw-material/purchase-order/receive/list'>
               <a href='#' className='btn btn-light me-5'>
                 {isReadOnly ? 'Back' : 'Cancel'}
               </a>
