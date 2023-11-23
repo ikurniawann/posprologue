@@ -355,10 +355,17 @@ const BookOrderPage: FC = () => {
                         // }, 200)
                       }}
                       eventPropGetter={(event) => {
+                        let bgColor = '#3174ad',
+                          color = 'white'
+                        if (event?.data?.appoinment?.room?.toLowerCase() === 'in treatment') {
+                          color = '#50cd89'
+                          bgColor = '#50cd89'
+                        }
                         return {
                           style: {
-                            color: '#252f4a',
-                            backgroundColor: event.color,
+                            color,
+                            backgroundColor: bgColor,
+                            border: 'none',
                           },
                         }
                       }}
@@ -387,7 +394,7 @@ const BookOrderPage: FC = () => {
                             return (
                               <div>
                                 <p>
-                                  <b>{props.event?.data?.appoinment?.status}</b>
+                                  {/* <b>{props.event?.data?.appoinment?.status}</b> */}
                                   <span className='mt-3 text-white'>
                                     {props.event?.data?.appoinment?.room}
                                   </span>
