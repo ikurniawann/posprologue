@@ -4,7 +4,7 @@ import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import moment from 'moment'
-import {useMemo} from 'react'
+import {useMemo, useState} from 'react'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import {Link, useNavigate, useParams} from 'react-router-dom'
 import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
@@ -15,6 +15,10 @@ const PurchaseOrderAdd = () => {
   const {data} = useDetailResponse()
   const {swal} = useSwal()
   const navigate = useNavigate()
+
+  const onlyView = useMemo(() => {
+    return data?.status?.toLowerCase() === 'approved' || data?.status?.toLowerCase() === 'rejected'
+  }, [data])
 
   const sumSubtotal = useMemo(() => {
     let subtotal = 0
@@ -141,7 +145,7 @@ const PurchaseOrderAdd = () => {
         </div>
         <div className='card-body pt-0'>
           <div className='row'>
-            <div className='col-3'>
+            <div className='col-6'>
               <label>Outlet</label>
               <DropdownSelect
                 value={{
@@ -151,7 +155,7 @@ const PurchaseOrderAdd = () => {
                 isDisabled
               />
             </div>
-            <div className='col-3'>
+            <div className='col-6'>
               <label>PIC</label>
               <DropdownSelect
                 value={{
@@ -163,7 +167,7 @@ const PurchaseOrderAdd = () => {
             </div>
           </div>
           <div className='row mt-3'>
-            <div className='col-3'>
+            <div className='col-4'>
               <label>Supplier</label>
               <DropdownSelect
                 value={{
@@ -173,7 +177,7 @@ const PurchaseOrderAdd = () => {
                 isDisabled
               />
             </div>
-            <div className='col-3'>
+            <div className='col-4'>
               <label>Tanggal Purchase</label>
               <SingleDatePicker
                 disabled
@@ -188,7 +192,7 @@ const PurchaseOrderAdd = () => {
                 }
               />
             </div>
-            <div className='col-3'>
+            <div className='col-4'>
               <label>Tanggal Kirim</label>
               <SingleDatePicker
                 disabled
@@ -292,16 +296,20 @@ const PurchaseOrderAdd = () => {
       </div>
       <div className='d-flex justify-content-end gap-3 mt-5'>
         <Link to='/raw-material/purchase-order/approval/list'>
-          <a href='#' className='btn btn-light me-5'>
+          <a href='#' className='btn btn-light'>
             Cancel
           </a>
         </Link>
-        <button className='btn btn-danger' type='button' onClick={confirmReject}>
-          Reject
-        </button>
-        <button className='btn btn-primary' type='button' onClick={confirmApprove}>
-          Approve
-        </button>
+        {!onlyView && (
+          <>
+            <button className='btn btn-danger' type='button' onClick={confirmReject}>
+              Reject
+            </button>
+            <button className='btn btn-primary' type='button' onClick={confirmApprove}>
+              Approve
+            </button>
+          </>
+        )}
       </div>
     </>
   )

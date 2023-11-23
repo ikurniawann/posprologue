@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {useEffect, useMemo, useState} from 'react'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {initialQueryState, KTIcon} from '@/_metronic/helpers'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
@@ -15,6 +15,7 @@ import {initialFilterPurchaseOrder} from '../../../core/_models'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
+import {useAuth} from '@/app/modules/auth'
 
 const PurchaseOrderListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -27,13 +28,31 @@ const PurchaseOrderListFilter = () => {
   const [status, setStatus] = useState<any>(null)
   const {isLoading} = useQueryResponse()
 
+  const {currentUser} = useAuth()
+  const userOutlet = currentUser?.detail_data?.outlet
+  const hasOutlet = useMemo(() => {
+    return Boolean(userOutlet?.outlet_id && userOutlet?.outlet_name)
+  }, [currentUser, userOutlet])
+
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
+  useEffect(() => {
+    if (hasOutlet) {
+      setOutlet({label: userOutlet?.outlet_name, value: userOutlet?.outlet_id})
+      updateState({
+        filter: {...filterValue, outlet_id: userOutlet?.outlet_id, set_outlet_id: true},
+        ...updateState,
+      })
+    }
+  }, [hasOutlet])
+
   const resetData = () => {
     setFilterValue(initialFilterPurchaseOrder.filter)
-    setOutlet(null)
+    if (!hasOutlet) {
+      setOutlet(null)
+    }
     setSupplier(null)
     setPic(null)
     setStartDate(moment())
@@ -119,6 +138,7 @@ const PurchaseOrderListFilter = () => {
                       })
                     }}
                     currentValue={outlet}
+                    isDisabled={hasOutlet}
                   />
                 </div>
               </div>
@@ -222,7 +242,7 @@ const PurchaseOrderListFilter = () => {
                       setStatus(newValue)
                       setFilterValue({
                         ...filterValue,
-                        status: newValue?.value,
+                        status: newValue?.map((x) => x.value),
                         set_po_status: Boolean(newValue?.value),
                       })
                     }}
