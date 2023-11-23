@@ -1,6 +1,7 @@
 import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
 import moment from 'moment'
-import {FC} from 'react'
+import {FC, useEffect, useMemo} from 'react'
+import {useInView} from 'react-intersection-observer'
 import {BookingOrder} from '../../order-list/core/_models'
 import {useUnassignedOrder} from '../core/UnAssignedOrderProvider'
 import {OutletWithStatus} from '../core/_models'
@@ -11,13 +12,25 @@ type Props = {
 }
 
 const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
-  const {data, isLoading} = useUnassignedOrder()
+  const {ref, inView} = useInView()
+  const {data, hasNextPage, fetchNextPage} = useUnassignedOrder()
+  console.log({data})
+
+  const orders = useMemo(() => data?.pages?.flatMap((x) => x.response?.data || []), [data])
+
+  useEffect(() => {
+    if (inView) {
+      fetchNextPage()
+    }
+  }, [inView])
 
   return (
     <div className='card shadow-wit-2 h-100 p-4'>
       <div className='d-flex flex-row gap-3'>
         <h4>Unassigned Order</h4>
-        <span className='badge badge-circle badge-danger'>{data?.response?.total_data}</span>
+        <span className='badge badge-circle badge-danger'>
+          {data?.pages?.[0]?.response?.total_data || ''}
+        </span>
       </div>
       <div className='d-flex flex-row align-items-center border mt-3 rounded'>
         <div className='d-flex align-items-center position-relative w-100'>
@@ -46,7 +59,8 @@ const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
       </div>
       <div className='h-100 position-relative overflow-y-auto mt-3'>
         <div className='mh-100 w-100 position-absolute overflow-auto'>
-          {data?.response?.data?.map((x: BookingOrder) => {
+          {orders?.map((x: BookingOrder) => {
+            console.log(x)
             const rawStartTime = moment(x.booking_date)
             const startTime = rawStartTime.format('HH:mm')
             // const totalDuration = x.treatment.reduce(
@@ -81,8 +95,8 @@ const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
               </div>
             )
           })}
-          {isLoading && (
-            <div className='d-flex justify-content-center'>
+          {hasNextPage && (
+            <div className='d-flex justify-content-center' ref={ref}>
               <div className='spinner-border' role='status'>
                 <span className='visually-hidden'>Loading...</span>
               </div>
