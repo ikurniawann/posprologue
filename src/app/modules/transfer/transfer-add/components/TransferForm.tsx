@@ -12,6 +12,7 @@ import { FormattedNumber, IntlProvider } from 'react-intl'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
 import { useTransferForm } from '../../core/TransferFormProvider'
 import { createTransfer, updateTransfer } from '../../core/_requests'
 import { DropdownEmployee } from './DropdownEmployee'
@@ -97,6 +98,7 @@ const TransferForm = () => {
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const {currentUser} = useAuth()
+  const {toDelete} = useRawMaterialForm()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {data, refetch} = useDetailResponse()
@@ -113,6 +115,73 @@ const TransferForm = () => {
     onSubmit: async (values: any) => {
       try {
         if (id) {
+          // filter details, create or update
+          const toCreate: any[] = [],
+            toUpdate: any[] = []
+          values?.details?.forEach((x) => {
+            if (x.id?.startsWith('detail-transfer-')) {
+              toCreate.push({
+                raw_material_id: x.raw_material?.value,
+                unit_id: x.unit?.value,
+                unit_name: x.unit?.label,
+                unit_type: x.unit?.other,
+                raw_material_unit: x.unit?.other,
+                conversion: x.raw_material?.conversion,
+                request: parseInt(removeDots(x.quantity_request?.toString())),
+                subtotal_request: 0,
+                transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+                subtotal_transfer: 0,
+                receive: 0,
+                subtotal_receive: 0,
+              })
+              return
+            }
+
+            toUpdate.push({
+              guid: x.id,
+              raw_material_id: x.raw_material?.value,
+              unit_id: x.unit?.value,
+              unit_name: x.unit?.label,
+              unit_type: x.unit?.other,
+              raw_material_unit: x.unit?.other,
+              conversion: x.raw_material?.conversion,
+              request: parseInt(removeDots(x.quantity_request?.toString())),
+              subtotal_request: 0,
+              transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+              subtotal_transfer: 0,
+              receive: 0,
+              subtotal_receive: 0,
+            })
+          })
+
+          if (toCreate?.length) {
+            const toCreateBody = {
+              transfer_guid: id,
+              transfer_detail: toCreate,
+            }
+
+            console.log('toCreateBody', toCreateBody)
+            // await createTransferDetail(toCreateBody)
+          }
+
+          if (toUpdate?.length) {
+            const toUpdateBody = {
+              transfer_guid: id,
+              transfer_detail: toUpdate,
+            }
+
+            console.log('toUpdateBody', toUpdateBody)
+            // await updateTransferDetail(toUpdateDeleteBody)
+          }
+
+          if (toDelete?.length) {
+            const toDeleteBody = {
+              transfer_detail_guid: toDelete,
+            }
+            console.log('toDeleteBody', toDeleteBody)
+            // await deleteTransferDetail(toUpdateDeleteBody)
+          }
+
           const bodyUpdate = {
             guid: id,
             outlet_request_id: data?.outlet_request_id || '',
@@ -236,7 +305,7 @@ const TransferForm = () => {
           label: data.outlet_source_name,
         },
         pic: tmp_pic_source,
-        request_date: outputTransferDateString || moment().format('MM/DD/yyyy'),
+        transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
           id: x.transfer_id,
