@@ -41,13 +41,13 @@ const RawMaterialSellPriceCell: FC<Props> = ({index, raw_material}) => {
         <ProductPriceCellItem 
         index={index}
         raw_material={raw_material}/>
-        <Select
+        {/* <Select
           className='h-100'
           options={options}
           value={selectedOption}
           styles={{ control: (base) => ({ ...base, width: '100px' }) }}
           onChange={handleOptionChange}
-        />
+        /> */}
       </div>
     </div>
   )

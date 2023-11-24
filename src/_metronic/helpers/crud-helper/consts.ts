@@ -26,6 +26,7 @@ const QUERIES = {
   PRODUCT_STOCK_LIST: 'product-stock-list',
   PURCHASE_ORDER_APPROVAL_LIST: 'purchase-order-approval-list',
   RECEIVE_PURCHASE_ORDER_LIST: 'receive-purchase-order-list',
+  PAYMENT_CHANNEL_LIST: 'payment-channel-list',
 }
 
 export {QUERIES}

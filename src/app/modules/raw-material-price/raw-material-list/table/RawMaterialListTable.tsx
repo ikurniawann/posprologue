@@ -53,7 +53,7 @@ const RawMaterialTable = () => {
           </tbody>
         </table>
       </div>
-      <RawMaterialListPagination />
+      {/* <RawMaterialListPagination /> */}
       {isLoading && <TableLoading />}
     </KTCardBody>
   )

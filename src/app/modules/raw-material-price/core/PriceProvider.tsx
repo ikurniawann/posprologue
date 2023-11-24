@@ -33,16 +33,20 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
       const forms: any[] = []
       data?.forEach((v) => {
         const obj: any = {
-          product_variant_sku: v.sku,
+          guid: v.guid,
+          name: v.name,
           price: v.price,
           outlet_id: selectedOutlet?.value,
           outlet_name: selectedOutlet?.label,
           minimal_stock: v.minimal_stock,
+          is_add: !Boolean(v.price),
+          is_add_stock: !Boolean(v.minimal_stock),
+          raw_material_price_id: v.raw_material_price_id
         }
 
         forms.push(obj)
       })
-
+      console.log(forms)
       setForm(forms)
     }
   }, [response])
