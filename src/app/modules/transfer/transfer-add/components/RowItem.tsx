@@ -152,9 +152,9 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
           <>
             <div className='row'>
               <div className='w-125px'>
-                {data?.status_transfer === 'Request' ? `${x.quantity_request}` : '-'}
+                {`${x.quantity_request}`}
               </div>
-              <div className='w-175px'>{data?.status_transfer === 'Request' && x.unit?.label}</div>
+              <div className='w-175px'>{x.unit?.label}</div>
             </div>
           </>
         </td>
