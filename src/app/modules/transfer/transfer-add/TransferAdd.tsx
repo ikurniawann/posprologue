@@ -1,5 +1,4 @@
 import { DetailResponseProvider } from '../core/DetailResponseProvider'
-import { DynamicFormProvider } from '../core/DynamicFormProvider'
 import { RawMaterialFormProvider } from '../core/RawMaterialFormProvider'
 import { TransferFormProvider } from '../core/TransferFormProvider'
 import { TransferForm } from './components/TransferForm'
@@ -16,11 +15,9 @@ const TransferAddWrapper = () => {
   return (
     <DetailResponseProvider>
       <RawMaterialFormProvider>
-        <DynamicFormProvider>
-          <TransferFormProvider>
-            <TransferAdd />
-          </TransferFormProvider>
-        </DynamicFormProvider>
+        <TransferFormProvider>
+          <TransferAdd />
+        </TransferFormProvider>
       </RawMaterialFormProvider>
     </DetailResponseProvider>
   )

@@ -14,7 +14,13 @@ import * as Yup from 'yup'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
 import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
 import { useTransferForm } from '../../core/TransferFormProvider'
-import { createTransfer, updateTransfer } from '../../core/_requests'
+import {
+  createTransfer,
+  createTransferDetail,
+  deleteTransferDetail,
+  updateTransfer,
+  updateTransferDetail,
+} from '../../core/_requests'
 import { DropdownEmployee } from './DropdownEmployee'
 import { DropdownOutlet } from './DropdownOutlet'
 import { RowDetails } from './RowDetails'
@@ -161,7 +167,7 @@ const TransferForm = () => {
             }
 
             console.log('toCreateBody', toCreateBody)
-            // await createTransferDetail(toCreateBody)
+            await createTransferDetail(toCreateBody)
           }
 
           if (toUpdate?.length) {
@@ -171,7 +177,7 @@ const TransferForm = () => {
             }
 
             console.log('toUpdateBody', toUpdateBody)
-            // await updateTransferDetail(toUpdateDeleteBody)
+            await updateTransferDetail(toUpdateBody)
           }
 
           if (toDelete?.length) {
@@ -179,7 +185,7 @@ const TransferForm = () => {
               transfer_detail_guid: toDelete,
             }
             console.log('toDeleteBody', toDeleteBody)
-            // await deleteTransferDetail(toUpdateDeleteBody)
+            await deleteTransferDetail(toDeleteBody)
           }
 
           const bodyUpdate = {
@@ -270,11 +276,25 @@ const TransferForm = () => {
         transferDateRef.current.setStartDate(inputEndDate)
         outputTransferDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
+      let tmpOutletDestination: any = null
       if (data.outlet_destination_id) {
+        updateTransferDropdownDestinationFormValue({
+          value: data.outlet_destination_id,
+          label: data.outlet_destination_name,
+        })
+        tmpOutletDestination = {
+          value: data.outlet_destination_id,
+          label: data.outlet_destination_name,
+        }
+      } else if (data.outlet_request_id) {
         updateTransferDropdownDestinationFormValue({
           value: data.outlet_request_id,
           label: data.outlet_request_name,
         })
+        tmpOutletDestination = {
+          value: data.outlet_request_id,
+          label: data.outlet_request_name,
+        }
       }
       if (data.outlet_source_id) {
         updateTransferDropdownSourceFormValue({
@@ -296,10 +316,7 @@ const TransferForm = () => {
       }
 
       const detailData: any = {
-        outlet_destination: {
-          value: data.outlet_request_id,
-          label: data.outlet_request_name,
-        },
+        outlet_destination: tmpOutletDestination,
         outlet_source: {
           value: data.outlet_source_id,
           label: data.outlet_source_name,
@@ -478,12 +495,10 @@ const TransferForm = () => {
                                   type: '',
                                 },
                               ])
-                              // updateTransferDropdownSourceFormValue(newValue)
                             }
                           })
                       } else {
                         setFieldValue('outlet_destination', newValue)
-                        // updateTransferDropdownSourceFormValue(newValue)
                       }
                     }}
                     onBlur={handleBlur('outlet_destination')}
@@ -630,16 +645,18 @@ const TransferForm = () => {
             </Link>
             {!isReadOnly && (
               <>
-                <button
-                  className='btn btn-light-primary border border-primary'
-                  disabled={!isValid}
-                  onClick={() => {
-                    statusRef.current = 'Draft Transfer'
-                    handleSubmit()
-                  }}
-                >
-                  Save as Draft
-                </button>
+                {data?.status_transfer !== 'Request' && (
+                  <button
+                    className='btn btn-light-primary border border-primary'
+                    disabled={!isValid}
+                    onClick={() => {
+                      statusRef.current = 'Draft Transfer'
+                      handleSubmit()
+                    }}
+                  >
+                    Save as Draft
+                  </button>
+                )}
                 {data?.status_transfer === 'Request' && (
                   <button
                     className='btn btn-light-danger border border-danger'
