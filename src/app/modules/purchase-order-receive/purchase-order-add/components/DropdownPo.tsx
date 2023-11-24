@@ -30,8 +30,8 @@ const DropdownPo: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
           outlet_id: values?.outlet?.value,
           set_supplier_id: true,
           supplier_id: values?.supplier?.value,
-          set_pic_id: true,
-          pic_id: values?.pic?.value,
+          set_pic_id: false,
+          pic_id: '',
           set_due_date_receive: false,
           due_date_receive_from: null, // Format : yyyy-mm-ddThh:mm:ssZ
           due_date_receive_to: null, // Format : yyyy-mm-ddThh:mm:ssZ
@@ -97,7 +97,7 @@ const DropdownPo: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
       className='min-w-300px'
       isClearable
       isDisabled={isDisabled}
-      cacheUniqs={[values?.outlet, values?.supplier, values?.pic]}
+      cacheUniqs={[values?.outlet, values?.supplier]}
     />
   )
 }

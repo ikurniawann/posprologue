@@ -12,6 +12,7 @@ const HR_API_URL = '/hr-services'
 const APPROVAL_URL = `${HR_API_URL}/approval/user`
 const APPROVAL_LIST_URL = `${APPROVAL_URL}/list`
 const APPROVE_ORDER_URL = `${APPROVAL_URL}/approve`
+const REJECT_ORDER_URL = `${APPROVAL_URL}/reject`
 
 // Approval
 const getApprovalPurchaseOrders = (
@@ -35,4 +36,10 @@ const approveOrder = (approvalUserId: string): Promise<ApproveOrderResponse> => 
     .then((d: AxiosResponse<ApproveOrderResponse>) => d.data)
 }
 
-export {getApprovalPurchaseOrders, getApprovalPurchaseOrderById, approveOrder}
+const rejectOrder = (approvalUserId: string): Promise<ApproveOrderResponse> => {
+  return axios
+    .put(`${REJECT_ORDER_URL}/${approvalUserId}`)
+    .then((d: AxiosResponse<ApproveOrderResponse>) => d.data)
+}
+
+export {getApprovalPurchaseOrders, getApprovalPurchaseOrderById, approveOrder, rejectOrder}

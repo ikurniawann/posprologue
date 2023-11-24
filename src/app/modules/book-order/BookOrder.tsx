@@ -26,6 +26,7 @@ import {UnAssignedOrderProvider, useUnassignedOrder} from './core/UnAssignedOrde
 import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvider'
 import {Spinner} from 'react-bootstrap'
 import {useAuth} from '../auth'
+import {capitalizeEachWord} from '@/app/utils'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
@@ -123,6 +124,7 @@ const BookOrderPage: FC = () => {
   useEffect(() => {
     if (assignedOrderData?.response?.data?.length) {
       const orders = assignedOrderData?.response?.data?.map((order: any) => {
+        console.log({order})
         const startTime = moment(order.booking_date, 'yyyy-MM-DD HH:mm:ss')
         // const totalDuration = order.treatment.reduce(
         //   (partialSum, a) => partialSum + (a.duration || 0),
@@ -143,7 +145,8 @@ const BookOrderPage: FC = () => {
             appoinment: {
               // treatments: order.treatment?.map((x) => x.name),
               treatments: ['check'] as Array<string>,
-              room: order.type_facility === 'cabin' ? 'Cabin' : 'In Room',
+              room: order.type_facility?.toLowerCase() === 'cabin' ? 'Cabin' : 'In Room',
+              status: capitalizeEachWord(order.status_booking),
             },
           },
         } as EventItem
@@ -352,10 +355,20 @@ const BookOrderPage: FC = () => {
                         // }, 200)
                       }}
                       eventPropGetter={(event) => {
+                        let bgColor = '#3174ad',
+                          color = 'white'
+                        if (event?.data?.appoinment?.status?.toLowerCase() === 'in treatment') {
+                          color = '#50cd89'
+                          bgColor = '#50cd89'
+                        }
+                        if (event?.data?.appoinment?.status?.toLowerCase() === 'awaiting payment') {
+                          bgColor = '#ffc700'
+                        }
                         return {
                           style: {
-                            color: '#252f4a',
-                            backgroundColor: event.color,
+                            color,
+                            backgroundColor: bgColor,
+                            borderColor: 'white',
                           },
                         }
                       }}
@@ -381,13 +394,19 @@ const BookOrderPage: FC = () => {
                         },
                         day: {
                           event: (props: any) => {
-                            console.log(props)
                             return (
                               <div>
                                 <p>
-                                  <b>{props.event?.data?.appoinment?.status}</b>
+                                  {/* <b>{props.event?.data?.appoinment?.status}</b> */}
                                   <span className='mt-3 text-white'>
-                                    {props.event?.data?.appoinment?.room}
+                                    <span style={{fontSize: 12}}>
+                                      {props.event?.data?.appoinment?.room}
+                                    </span>
+                                    <br />
+                                    <br />
+                                    <span className='mt-3' style={{fontSize: 13, fontWeight: 600}}>
+                                      {props.event?.data?.appoinment?.status}
+                                    </span>
                                   </span>
                                 </p>
                                 {/* <ul>

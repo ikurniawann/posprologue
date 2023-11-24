@@ -59,7 +59,6 @@ const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
       <div className='h-100 position-relative overflow-y-auto mt-3'>
         <div className='mh-100 w-100 position-absolute overflow-auto'>
           {orders?.map((x: BookingOrder) => {
-            console.log(x)
             const rawStartTime = moment(x.booking_date)
             const startTime = rawStartTime.format('HH:mm')
             // const totalDuration = x.treatment.reduce(

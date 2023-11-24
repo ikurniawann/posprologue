@@ -11,9 +11,10 @@ import {MultiValue} from 'react-select'
 type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
   onValueChange?: any
+  isDisabled?: boolean
 }
 
-const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
+const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
   const loadOptionsOutlet = async (search: string, page: number) => {
@@ -86,6 +87,7 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
       isClearable
+      isDisabled={isDisabled}
       type='filled'
     />
   )

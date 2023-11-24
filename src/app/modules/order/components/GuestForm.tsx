@@ -69,7 +69,8 @@ type Props = {
 }
 
 const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
-  const {showModal, showSuccessModal, closeModal, closeSuccessModal} = useSelectTreatmentModal()
+  const {showModal, show, showSuccessModal, closeModal, closeSuccessModal} =
+    useSelectTreatmentModal()
   const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
 
   const dateParentEl = useRef<any>()
@@ -385,7 +386,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                               className='bi bi-dash-circle-fill fs-1'
                               style={{cursor: 'pointer'}}
                               onClick={(event) => {
-                                const qty = (treat?.qty || 0) + 1
+                                const qty = (treat?.qty || 0) - 1
                                 const treatment = treatments.map((x) => {
                                   if (x.sku === treat.sku) {
                                     return {...x, qty}
@@ -461,14 +462,16 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
         />
       </form>
 
-      <SelectTreatmentModal
-        outlet_id={outlet_id}
-        prevData={treatments}
-        onSave={(data: Array<ProductPrice>) => {
-          setTreatments(data)
-          closeModal()
-        }}
-      />
+      {show && (
+        <SelectTreatmentModal
+          outlet_id={outlet_id}
+          prevData={treatments}
+          onSave={(data: Array<ProductPrice>) => {
+            setTreatments(data)
+            closeModal()
+          }}
+        />
+      )}
     </>
   )
 }

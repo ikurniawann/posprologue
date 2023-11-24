@@ -1,3 +1,4 @@
+import {useAuth} from '@/app/modules/auth'
 import {FilterOutlet} from '@/app/modules/outlet/core/_models'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
@@ -12,10 +13,13 @@ type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
   onValueChange?: any
   className?: string
+  isDisabled?: boolean
 }
 
-const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
+const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
+
+  const {currentUser} = useAuth()
 
   const loadOptionsOutlet = async (search: string, page: number) => {
     try {
@@ -86,6 +90,7 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
       loadOptions={loadOptions}
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
+      isDisabled={isDisabled}
       // className='min-w-300px'
       isClearable
       type='filled'

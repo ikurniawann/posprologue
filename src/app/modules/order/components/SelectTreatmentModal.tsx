@@ -139,7 +139,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
                     >
                       <div className='d-flex flex-column' style={{flex: 1}}>
                         <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
-                          {x.sku || ''}
+                          {`${x.product?.name} - ${x.variant?.[0]?.variant}`}
                         </span>
                         <span>
                           <IntlProvider locale='id'>

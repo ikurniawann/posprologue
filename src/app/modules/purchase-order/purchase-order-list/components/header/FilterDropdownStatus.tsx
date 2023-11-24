@@ -44,6 +44,7 @@ const FilterDropdownStatus: FC<Props> = ({currentValue, onChange}) => {
       }}
       value={currentValue}
       onChange={onChange}
+      isMulti
       //   isDisabled={isDisabled}
       placeholder='Select status'
       options={statuses}

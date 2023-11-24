@@ -64,7 +64,7 @@ const createReceiveScheme = Yup.object().shape({
         .required('Raw Material tidak boleh kosong'),
       arrival_quantity: Yup.number().required('Arrival Quantity tidak boleh kosong'),
       receive_quantity: Yup.number().required('Receive Quantity tidak boleh kosong'),
-      return_quantity: Yup.number().required('Return Quantity tidak boleh kosong'),
+      // return_quantity: Yup.number().required('Return Quantity tidak boleh kosong'),
       price: Yup.number().required('Price tidak boleh kosong'),
       tax: Yup.number().required('Tax tidak boleh kosong'),
       outstanding_receive: Yup.number().required('Outstanding Receive tidak boleh kosong'),
@@ -104,8 +104,12 @@ const PurchaseOrderAdd = () => {
         remarks: values?.remarks,
         details: values?.details?.map((x) => {
           const poOutstanding = x.outstanding_receive
+          const arrivalQuantity = parseInt(removeDots(x.arrival_quantity?.toString() || '0'))
           const receiveQuantity = parseInt(removeDots(x.receive_quantity?.toString() || '0'))
-          const finalOutstading = poOutstanding - receiveQuantity
+          let finalOutstading = poOutstanding - receiveQuantity
+          if (finalOutstading < 0) {
+            finalOutstading = finalOutstading * -1
+          }
           return {
             raw_material_id: x.raw_material?.value,
             unit_large_id: x.raw_material?.unit_large_id,
@@ -114,9 +118,9 @@ const PurchaseOrderAdd = () => {
             conversion: x.raw_material?.conversion,
             price: x.price,
             tax: x.tax,
-            arrival_quantity: parseInt(removeDots(x.arrival_quantity?.toString() || '0')),
+            arrival_quantity: arrivalQuantity,
             receive_quantity: receiveQuantity,
-            return_quantity: parseInt(removeDots(x.return_quantity?.toString() || '0')),
+            return_quantity: arrivalQuantity - receiveQuantity,
             outstanding_receive: finalOutstading,
           }
         }),
@@ -178,6 +182,7 @@ const PurchaseOrderAdd = () => {
           raw_material: {
             value: x.raw_material_id,
             label: x.raw_material_name,
+            unit_large_name: x.unit_large_name,
           },
           price: x.price,
           tax: x.tax,
@@ -268,12 +273,7 @@ const PurchaseOrderAdd = () => {
                   <label>PO Number</label>
                   <DropdownPo
                     currentValue={values.po}
-                    isDisabled={
-                      isReadOnly ||
-                      !Boolean(values.outlet) ||
-                      !Boolean(values.supplier) ||
-                      !Boolean(values.pic)
-                    }
+                    isDisabled={isReadOnly || !Boolean(values.outlet) || !Boolean(values.supplier)}
                     onValueChange={(newValue) => {
                       setFieldValue('po', newValue)
                       // populate po data
@@ -360,118 +360,140 @@ const PurchaseOrderAdd = () => {
                     </thead>
                     <tbody className='text-dark mb-1 fs-6'>
                       {values?.details?.length > 0 &&
-                        values?.details?.map((x: any, i: number) => (
-                          <tr key={i}>
-                            <td>{i + 1}</td>
-                            <td className='min-w-125px'>{x?.raw_material?.label}</td>
-                            <td>{x?.outstanding_receive}</td>
-                            <td className='w-200px'>
-                              {isReadOnly ? (
-                                values.details[i].arrival_quantity
-                              ) : (
-                                <div className='d-flex'>
-                                  <div className='input-group'>
-                                    <input
-                                      type='text'
-                                      className={clsx('form-control', {
-                                        'is-invalid': Boolean(
-                                          errors?.details?.[i]?.arrival_quantity
-                                        ),
-                                      })}
-                                      aria-label='Price'
-                                      aria-describedby='price'
-                                      onBlur={handleBlur(`details.[${i}].arrival_quantity`)}
-                                      value={formatRupiah(values.details[i].arrival_quantity) || ''}
-                                      onChange={(e) => {
-                                        try {
-                                          const numberPrice = parseInt(
-                                            removeDots(e.target.value?.toString())
-                                          )
-                                          setFieldValue(
-                                            `details.[${i}].arrival_quantity`,
-                                            isNaN(numberPrice) ? '' : numberPrice
-                                          )
-                                        } catch (error) {
-                                          setFieldValue(`details.[${i}].arrival_quantity`, '')
+                        values?.details?.map((x: any, i: number) => {
+                          let calcReject = 0
+                          const arrival = parseInt(
+                            removeDots(values.details[i].arrival_quantity?.toString() || '0')
+                          )
+                          const receive = parseInt(
+                            removeDots(values.details[i].receive_quantity?.toString() || '0')
+                          )
+                          calcReject = arrival - receive
+
+                          return (
+                            <tr key={i}>
+                              <td>{i + 1}</td>
+                              <td className='min-w-125px'>{x?.raw_material?.label}</td>
+                              <td>{x?.outstanding_receive}</td>
+                              <td className='w-200px'>
+                                {isReadOnly ? (
+                                  `${formatRupiah(values.details[i].arrival_quantity || 0)} ${
+                                    values.details[i].raw_material?.unit_large_name
+                                  }`
+                                ) : (
+                                  <div className='d-flex'>
+                                    <div className='input-group'>
+                                      <input
+                                        type='text'
+                                        className={clsx('form-control', {
+                                          'is-invalid': Boolean(
+                                            errors?.details?.[i]?.arrival_quantity
+                                          ),
+                                        })}
+                                        aria-label='Price'
+                                        aria-describedby='price'
+                                        onBlur={handleBlur(`details.[${i}].arrival_quantity`)}
+                                        value={
+                                          formatRupiah(values.details[i].arrival_quantity) || ''
                                         }
-                                      }}
-                                    />
+                                        onChange={(e) => {
+                                          try {
+                                            const numberPrice = parseInt(
+                                              removeDots(e.target.value?.toString())
+                                            )
+                                            setFieldValue(
+                                              `details.[${i}].arrival_quantity`,
+                                              isNaN(numberPrice) ? '' : numberPrice
+                                            )
+                                          } catch (error) {
+                                            setFieldValue(`details.[${i}].arrival_quantity`, '')
+                                          }
+                                        }}
+                                      />
+                                    </div>
                                   </div>
-                                </div>
-                              )}
-                            </td>
-                            <td className='w-200px'>
-                              {isReadOnly ? (
-                                values.details[i].receive_quantity
-                              ) : (
-                                <div className='d-flex'>
-                                  <div className='input-group'>
-                                    <input
-                                      type='text'
-                                      className={clsx('form-control', {
-                                        'is-invalid': Boolean(
-                                          errors?.details?.[i]?.receive_quantity
-                                        ),
-                                      })}
-                                      aria-label='Price'
-                                      aria-describedby='price'
-                                      onBlur={handleBlur(`details.[${i}].receive_quantity`)}
-                                      value={formatRupiah(values.details[i].receive_quantity) || ''}
-                                      onChange={(e) => {
-                                        try {
-                                          const numberPrice = parseInt(
-                                            removeDots(e.target.value?.toString())
-                                          )
-                                          setFieldValue(
-                                            `details.[${i}].receive_quantity`,
-                                            isNaN(numberPrice) ? '' : numberPrice
-                                          )
-                                        } catch (error) {
-                                          setFieldValue(`details.[${i}].receive_quantity`, '')
+                                )}
+                              </td>
+                              <td className='w-200px'>
+                                {isReadOnly ? (
+                                  `${formatRupiah(values.details[i].receive_quantity || 0)} ${
+                                    values.details[i].raw_material?.unit_large_name
+                                  }`
+                                ) : (
+                                  <div className='d-flex'>
+                                    <div className='input-group'>
+                                      <input
+                                        type='text'
+                                        className={clsx('form-control', {
+                                          'is-invalid': Boolean(
+                                            errors?.details?.[i]?.receive_quantity
+                                          ),
+                                        })}
+                                        aria-label='Price'
+                                        aria-describedby='price'
+                                        onBlur={handleBlur(`details.[${i}].receive_quantity`)}
+                                        value={
+                                          formatRupiah(values.details[i].receive_quantity) || ''
                                         }
-                                      }}
-                                    />
+                                        onChange={(e) => {
+                                          try {
+                                            const numberPrice = parseInt(
+                                              removeDots(e.target.value?.toString())
+                                            )
+                                            setFieldValue(
+                                              `details.[${i}].receive_quantity`,
+                                              isNaN(numberPrice) ? '' : numberPrice
+                                            )
+                                          } catch (error) {
+                                            setFieldValue(`details.[${i}].receive_quantity`, '')
+                                          }
+                                        }}
+                                      />
+                                    </div>
                                   </div>
-                                </div>
-                              )}
-                            </td>
-                            <td className='w-200px'>
-                              {isReadOnly ? (
-                                values.details[i].return_quantity
-                              ) : (
-                                <div className='d-flex'>
-                                  <div className='input-group'>
-                                    <input
-                                      type='text'
-                                      className={clsx('form-control', {
-                                        'is-invalid': Boolean(
-                                          errors?.details?.[i]?.return_quantity
-                                        ),
-                                      })}
-                                      aria-label='Price'
-                                      aria-describedby='price'
-                                      onBlur={handleBlur(`details.[${i}].return_quantity`)}
-                                      value={formatRupiah(values.details[i].return_quantity) || ''}
-                                      onChange={(e) => {
-                                        try {
-                                          const numberPrice = parseInt(
-                                            removeDots(e.target.value?.toString())
-                                          )
-                                          setFieldValue(
-                                            `details.[${i}].return_quantity`,
-                                            isNaN(numberPrice) ? '' : numberPrice
-                                          )
-                                        } catch (error) {
-                                          setFieldValue(`details.[${i}].return_quantity`, '')
-                                        }
-                                      }}
-                                    />
+                                )}
+                              </td>
+                              <td className='w-200px'>
+                                {isReadOnly ? (
+                                  `${formatRupiah(values.details[i].return_quantity || 0)} ${
+                                    values.details[i].raw_material?.unit_large_name
+                                  }`
+                                ) : (
+                                  <div className='d-flex'>
+                                    <div className='input-group'>
+                                      <input
+                                        type='text'
+                                        className={clsx('form-control', {
+                                          // 'is-invalid': Boolean(
+                                          //   errors?.details?.[i]?.return_quantity
+                                          // ),
+                                        })}
+                                        aria-label='Price'
+                                        aria-describedby='price'
+                                        disabled
+                                        onBlur={handleBlur(`details.[${i}].return_quantity`)}
+                                        value={formatRupiah(calcReject) || ''}
+                                        onChange={(e) => {
+                                          try {
+                                            const numberPrice = parseInt(
+                                              removeDots(e.target.value?.toString())
+                                            )
+                                            setFieldValue(
+                                              `details.[${i}].return_quantity`,
+                                              isNaN(numberPrice) ? '' : numberPrice
+                                            )
+                                          } catch (error) {
+                                            setFieldValue(`details.[${i}].return_quantity`, '')
+                                          }
+                                        }}
+                                      />
+                                    </div>
                                   </div>
-                                </div>
-                              )}
-                            </td>
-                          </tr>
-                        ))}
+                                )}
+                              </td>
+                            </tr>
+                          )
+                        })}
                       {values?.details?.length === 0 && (
                         <tr>
                           <td colSpan={6}>
