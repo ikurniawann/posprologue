@@ -57,7 +57,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PARTNER_ORGANIZER_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.PAYMENT_CHANNEL_LIST}-${JSON.stringify(request)}`,
     () => {
       return getPaymentChannels(request)
     },
