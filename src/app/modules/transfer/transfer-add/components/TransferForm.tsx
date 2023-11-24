@@ -362,7 +362,6 @@ const TransferForm = () => {
   }, [window?.location])
 
   const sumQuantity = useMemo(() => {
-    console.log(values)
     let quantity = 0
     values?.details?.forEach((x) => {
       quantity += parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
@@ -372,7 +371,6 @@ const TransferForm = () => {
   }, [values?.details])
 
   const sumConversion = useMemo(() => {
-    console.log(values)
     let conversion = 0
     values?.details?.forEach((x) => {
       const price = parseInt(removeDots(x?.price?.toString()) || '0')
