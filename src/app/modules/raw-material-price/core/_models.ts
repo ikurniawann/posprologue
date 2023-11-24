@@ -9,6 +9,7 @@ export type FilterRawMaterialPrice = {
 
 export type RawMaterialPrice = {
   guid?: string;
+  raw_material_price_id?: string;
   category_id?: string;
   category_data?: CategoryData;
   sku?: string;

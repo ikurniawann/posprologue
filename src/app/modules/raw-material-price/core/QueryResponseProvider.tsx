@@ -10,15 +10,20 @@ import {
 } from '@/_metronic/helpers'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {useQueryRequest} from './QueryRequestProvider'
-import {FilterRawMaterialPrice, initialFilter, RawMaterialPrice} from './_models'
-import {getRawMaterialPrices} from './_requests'
-import {getRawMaterials} from '../../raw-material/core/_requests'
+import {ProductTreatmentRequest} from '../../order/core/_models'
+import {useProductPrice} from './PriceProvider'
+import { initialFilter, RawMaterialPrice, RawMaterialQueryResponse } from './_models'
+import { getRawMaterialPrices } from './_requests'
+import { useQueryRequest } from './QueryRequestProvider'
 
 /**
  * Begin: Initial Values
  */
-export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilter}
+export const initialQueryResponse = {
+  refetch: () => {},
+  isLoading: false,
+  request: initialFilter,
+}
 
 /**
  * Begin: Response Context
@@ -26,14 +31,14 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * It used for context response wrapper, so the response can
  * called everywhere, as long as it wrapped inside the context
  */
-type RawMaterialQueryResponseContextProps = {
-  response?: BaseResponse<Array<RawMaterialPrice>> | undefined
+type ProductQueryResponseContextProps = {
+  response?: RawMaterialQueryResponse | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterRawMaterialPrice>
+  request: ProductTreatmentRequest
 }
 
-function createResponseContext<T>(initialState: RawMaterialQueryResponseContextProps) {
+function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
   return createContext(initialState)
 }
 
@@ -43,8 +48,8 @@ const QueryResponseContext = createResponseContext<RawMaterialPrice>(initialQuer
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterRawMaterialPrice>>(state)
+  const {state, keyword, filterValue} = useQueryRequest()
+  const [request, setRequest] = useState<ProductTreatmentRequest>(state)
   const updatedQuery = useMemo(() => state, [state])
   const enabledQuery: boolean = isNotEmpty(request.filter?.outlet_id)
 
@@ -54,32 +59,59 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     }
   }, [updatedQuery])
 
-  // const {
-  //   isFetching,
-  //   refetch,
-  //   data: response,
-  // } = useQuery(
-  //   `${QUERIES.RAW_MATERIAL_LIST}-price-${JSON.stringify(request)}`,
-  //   () => {
-  //     return getRawMaterialPrices(request)
-  //   },
-  //   {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false, enabled: enabledQuery}
-  // )
-
   const {
     isFetching,
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.RAW_MATERIAL_LIST}-price-${JSON.stringify(request)}`,
+    `${QUERIES.PRODUCT_PRICE_LIST}-${JSON.stringify({
+      ...request,
+      filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
+    })}`,
     () => {
-      return getRawMaterialPrices(request)
+      return getRawMaterialPrices({
+        ...request,
+        filter: {...request.filter},
+      })
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {cacheTime: 0, enabled: enabledQuery, keepPreviousData: true, refetchOnWindowFocus: false}
   )
 
+  const realData = useMemo(() => {
+    let filteredData = response?.response?.data
+    if (keyword) {
+      filteredData = response?.response?.data?.filter((x) =>
+        x.name?.toLowerCase().includes(keyword?.toLowerCase())
+      )
+    }
+
+    if (filterValue?.category_id) {
+      filteredData = response?.response?.data?.filter(
+        (x) => x.category_id === filterValue?.category_id
+      )
+    }
+
+    if (filterValue?.name) {
+      filteredData = response?.response?.data?.filter((x) =>
+        x.name?.toLowerCase().includes((filterValue?.name || '').toLowerCase())
+      )
+    }
+
+    return {
+      ...response,
+      response: {
+        ...response?.response,
+        data: filteredData,
+      },
+    }
+
+    // return response
+  }, [response, keyword, filterValue])
+
   return (
-    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+    <QueryResponseContext.Provider
+      value={{isLoading: isFetching, refetch, response: realData, request}}
+    >
       {children}
     </QueryResponseContext.Provider>
   )

@@ -10,13 +10,16 @@ import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import clsx from 'clsx'
 import { removeDots } from '@/app/utils'
 import { useProductPrice } from '../../../core/PriceProvider'
-import { createProductPrice } from '@/app/modules/product-price/core/_requests'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { createRawMaterialPrice, updateRawMaterialPrice } from '../../../core/_requests'
+import { useSwal } from '@/app/core/SwalProvider'
 
 const RawMaterialListToolbar = () => {
   const {isFormValid, form, setForm, setSelectedOutlet, selectedOutlet} = useProductPrice()
   const {state, updateState} = useQueryRequest()
   // const [selectedOutlet, setSelectedOutlet] = useState<any>()
   const [outlets, setOutlets] = useState<Array<any>>([])
+  const {swal} = useSwal()
   const fetchOutlets = async () => {
     try {
       const res = await getOutlets(initialFilterOutlet)
@@ -55,94 +58,91 @@ const RawMaterialListToolbar = () => {
   }
 
   const handleCreateUpdatePrice = async () => {
-    // try {
+    try {
     //   /**
     //    * Sort Create/Update Price
     //    */
       const createPrice: any[] = [],
         updatePrice: any[] = []
       form.forEach((x) => {
-        if (!x.price) {
-          createPrice.push(x)
+        if (x.is_add) {
+          if(x.price){
+            createPrice.push(x)
+          }
         } else {
           updatePrice.push(x)
         }
       })
-
+   
       let isCreateSuccess = true,
         isUpdateSuccess = true
-
-        console.log(createPrice)
 
       /**
        * Create Price API
        */
-      // if (createPrice?.length) {
-      //   const createBody = {
-      //     data: createPrice.map((x) => {
-      //       return {
-      //         product_variant_sku: x.product_variant_sku,
-      //         price: [
-      //           {
-      //             outlet_id: selectedOutlet?.value,
-      //             outlet_name: selectedOutlet?.label,
-      //             price: parseInt(removeDots(x.price?.toString())),
-      //             minimal_stock: parseInt(x.minimal_stock),
-      //           },
-      //         ],
-      //       }
-      //     }),
-      //   }
-      //   const resCreate = await createProductPrice(createBody)
-      //   if (resCreate?.response?.code !== RESP.SUCCESS) {
-      //     isCreateSuccess = false
-      //   }
-      // }
+      if (createPrice?.length) {
+        const createBody = {
+          data: createPrice.map((x) => {
+            return {
+              raw_material_id: x.guid,
+              raw_material_name: x.name,
+              price: [
+                {
+                  outlet_id: selectedOutlet?.value,
+                  outlet_name: selectedOutlet?.label,
+                  price: parseInt(removeDots(x.price?.toString())),
+                  minimal_stock: parseInt(x.minimal_stock),
+                },
+              ],
+            }
+          }),
+        }
+        const resCreate = await createRawMaterialPrice(createBody)
+        if (resCreate?.response?.code !== RESP.SUCCESS) {
+          isCreateSuccess = false
+        }
+      }
 
-    //   /**
-    //    * Update Price API
-    //    */
-    //   if (updatePrice?.length) {
-    //     const updateBody = {
-    //       data: updatePrice.map((x) => {
-    //         return {
-    //           product_price_id: x.price_guid,
-    //           hpp: parseInt(removeDots(x.hpp?.toString())),
-    //           price: parseInt(removeDots(x.price?.toString())),
-    //           discount: parseInt(removeDots(x.discount?.toString())),
-    //           discount_type: x.discount_type?.value,
-    //           sell_price: getPriceSell(x.price, x.discount, x.discount_type),
-    //           minimal_stock: parseInt(x.minimal_stock),
-    //         }
-    //       }),
-    //     }
-    //     const resUpdate = await updateProductPrice(updateBody)
-    //     if (resUpdate?.response?.code !== RESP.SUCCESS) {
-    //       isUpdateSuccess = false
-    //     }
-    //   }
+      /**
+       * Update Price API
+       */
+      if (updatePrice?.length) {
+        const updateBody = {
+          data: updatePrice.map((x) => {
+            return {
+              raw_material_price_id: x.raw_material_price_id,
+              price: parseInt(removeDots(x.price?.toString())),
+              minimal_stock: parseInt(x.minimal_stock ?? 0),
+            }
+          }),
+        }
+        const resUpdate = await updateRawMaterialPrice(updateBody)
+        if (resUpdate?.response?.code !== RESP.SUCCESS) {
+          isUpdateSuccess = false
+        }
+      }
 
-    //   if (isUpdateSuccess && isCreateSuccess) {
-    //     swal?.fire({
-    //       html: 'Data Price berhasil diubah',
-    //       icon: 'success',
-    //       buttonsStyling: false,
-    //       confirmButtonText: 'Tutup',
-    //       customClass: {
-    //         confirmButton: 'btn fw-bold btn-danger',
-    //       },
-    //     })
-    //   }
-    // } catch (error) {
-    //   console.error(error)
-    // }
+      if (isUpdateSuccess && isCreateSuccess) {
+        swal?.fire({
+          html: 'Data Raw Material Price berhasil diubah',
+          icon: 'success',
+          buttonsStyling: false,
+          confirmButtonText: 'Tutup',
+          customClass: {
+            confirmButton: 'btn fw-bold btn-danger',
+          },
+        })
+      }
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <RawMaterialListFilter />
+      {/* <RawMaterialListFilter /> */}
 
-      <Select
+      {/* <Select
         styles={{
           control: (provided) => ({
             ...provided,
@@ -177,8 +177,8 @@ const RawMaterialListToolbar = () => {
         onChange={(newValue) => {
           setSelectedOutlet(newValue)
         }}
-      />
-      <button
+      /> */}
+      {/* <button
         className='btn btn-primary btn-sm ms-3'
         type='button'
         onClick={() => {
@@ -186,11 +186,11 @@ const RawMaterialListToolbar = () => {
         }}
       >
         Search
-      </button>
+      </button> */}
       <button
-        className='btn btn-light-primary btn-sm ms-3'
-        disabled
+        className='btn btn-primary btn-sm ms-3'
         type='button'
+        disabled={!isFormValid}
         onClick={handleCreateUpdatePrice}
         >
         Submit Price
