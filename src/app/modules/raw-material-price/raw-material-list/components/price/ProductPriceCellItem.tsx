@@ -1,20 +1,32 @@
-import {formatRupiah, removeDots} from '@/app/utils'
-import {FC, useMemo} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
+import { formatRupiah, removeDots } from '@/app/utils'
+import { FC, useMemo } from 'react'
+import { useProductPrice } from '../../../core/PriceProvider'
 import { RawMaterial } from '@/app/modules/raw-material/core/_models'
+import Select from 'react-select'
 
 type Props = {
   index?: number,
   raw_material?: RawMaterial,
 }
 
-const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
-  const {form, setForm} = useProductPrice()
+const ProductPriceCellItem: FC<Props> = ({ index, raw_material }) => {
+  const { form, setForm } = useProductPrice()
 
   const currentPrice = useMemo(() => {
     const comb = form.find((x) => x.guid === raw_material?.guid)
     return comb
   }, [form])
+
+  const options = [
+    {
+      value: raw_material?.large_unit_id,
+      label: raw_material?.large_unit_name
+    },
+    {
+      value: raw_material?.small_unit_id,
+      label: raw_material?.small_unit_name
+    },
+  ]
 
   const onChange = (e) => {
     let price = e.target.value?.replaceAll('.', '')
@@ -30,7 +42,7 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
     setForm(
       copyForm.map((x) => {
         if (x.guid === raw_material?.guid) {
-          return {...x, price: price?.length ? formatRupiah(price) : ''}
+          return { ...x, price: price?.length ? formatRupiah(price) : '' }
         }
 
         return x
@@ -41,13 +53,13 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
   const renderPriceSet = () => {
     if (!currentPrice?.is_add) {
       return (
-        <span className='text-success' style={{fontSize: 10}}>
+        <span className='text-success' style={{ fontSize: 10 }}>
           Harga sudah diset
         </span>
       )
     }
     return (
-      <span className='text-danger' style={{fontSize: 10}}>
+      <span className='text-danger' style={{ fontSize: 10 }}>
         Harga belum diset
       </span>
     )
@@ -55,31 +67,43 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
 
   const getValue = useMemo(() => {
     const inNum = parseInt(removeDots(currentPrice?.price?.toString()))
-    return isNaN(inNum)? 0 : formatRupiah(inNum ?? 0)
+    return isNaN(inNum) ? 0 : formatRupiah(inNum ?? 0)
   }, [currentPrice])
 
   return (
     <div>
-      <div className='d-flex w-100'>
-      <input
+      <div className='row'>
+        <div className='d-flex col-9'>
+          <input
             type='text'
             className='form-control py-2 w-25'
             value={'Rp.'}
-            style={{borderRadius: '5px 0 0 5px'}}
+            style={{ borderRadius: '5px 0 0 5px' }}
             disabled
           />
-       <input
+          <input
             value={getValue}
             className='form-control py-2 border-start-0'
             onChange={onChange}
-            style={{borderRadius: '0 5px 5px 0'}}
+            style={{ borderRadius: '0 5px 5px 0' }}
           />
-      {/* <input className='form-control py-2' value={getValue} onChange={onChange} /> */}
+          {/* <input className='form-control py-2' value={getValue} onChange={onChange} /> */}
+        </div>
+        <div className='col-3'>
+          <Select
+            className='h-100'
+            placeholder='Unit'
+            options={options}
+            // value={selectedOption}
+            styles={{ control: (base) => ({ ...base, width: '100px' }) }}
+          // onChange={handleOptionChange}
+          />
+        </div>
+      </div>
+      {renderPriceSet()}
     </div>
-    {renderPriceSet()}
-    </div>
-    
+
   )
 }
 
-export {ProductPriceCellItem}
+export { ProductPriceCellItem }
