@@ -110,7 +110,7 @@ const RawMaterialListToolbar = () => {
         const updateBody = {
           data: updatePrice.map((x) => {
             return {
-              raw_material_price_id: x.guid,
+              raw_material_price_id: x.raw_material_price_id,
               price: parseInt(removeDots(x.price?.toString())),
               minimal_stock: parseInt(x.minimal_stock ?? 0),
             }
