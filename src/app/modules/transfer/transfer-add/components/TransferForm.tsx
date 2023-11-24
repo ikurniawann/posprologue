@@ -308,7 +308,7 @@ const TransferForm = () => {
         transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
-          id: x.transfer_id,
+          id: x.transfer_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
