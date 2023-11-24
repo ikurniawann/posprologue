@@ -223,7 +223,7 @@ const TransferRequestForm = () => {
           value: data.pic_request_id,
           label: data.pic_request_name,
         },
-        request_date: outputRequestDateString || moment().format('MM/DD/yyyy'),
+        request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
           id: x.transfer_id,
