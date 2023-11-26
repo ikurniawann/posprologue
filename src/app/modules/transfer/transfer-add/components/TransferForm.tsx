@@ -12,8 +12,15 @@ import { FormattedNumber, IntlProvider } from 'react-intl'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
 import { useTransferForm } from '../../core/TransferFormProvider'
-import { createTransfer, updateTransfer } from '../../core/_requests'
+import {
+  createTransfer,
+  createTransferDetail,
+  deleteTransferDetail,
+  updateTransfer,
+  updateTransferDetail,
+} from '../../core/_requests'
 import { DropdownEmployee } from './DropdownEmployee'
 import { DropdownOutlet } from './DropdownOutlet'
 import { RowDetails } from './RowDetails'
@@ -97,6 +104,7 @@ const TransferForm = () => {
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const {currentUser} = useAuth()
+  const {toDelete} = useRawMaterialForm()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {data, refetch} = useDetailResponse()
@@ -113,6 +121,73 @@ const TransferForm = () => {
     onSubmit: async (values: any) => {
       try {
         if (id) {
+          // filter details, create or update
+          const toCreate: any[] = [],
+            toUpdate: any[] = []
+          values?.details?.forEach((x) => {
+            if (x.id?.startsWith('detail-transfer-')) {
+              toCreate.push({
+                raw_material_id: x.raw_material?.value,
+                unit_id: x.unit?.value,
+                unit_name: x.unit?.label,
+                unit_type: x.unit?.other,
+                raw_material_unit: x.unit?.other,
+                conversion: x.raw_material?.conversion,
+                request: parseInt(removeDots(x.quantity_request?.toString())),
+                subtotal_request: 0,
+                transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+                subtotal_transfer: 0,
+                receive: 0,
+                subtotal_receive: 0,
+              })
+              return
+            }
+
+            toUpdate.push({
+              guid: x.id,
+              raw_material_id: x.raw_material?.value,
+              unit_id: x.unit?.value,
+              unit_name: x.unit?.label,
+              unit_type: x.unit?.other,
+              raw_material_unit: x.unit?.other,
+              conversion: x.raw_material?.conversion,
+              request: parseInt(removeDots(x.quantity_request?.toString())),
+              subtotal_request: 0,
+              transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+              subtotal_transfer: 0,
+              receive: 0,
+              subtotal_receive: 0,
+            })
+          })
+
+          if (toCreate?.length) {
+            const toCreateBody = {
+              transfer_guid: id,
+              transfer_detail: toCreate,
+            }
+
+            console.log('toCreateBody', toCreateBody)
+            await createTransferDetail(toCreateBody)
+          }
+
+          if (toUpdate?.length) {
+            const toUpdateBody = {
+              transfer_guid: id,
+              transfer_detail: toUpdate,
+            }
+
+            console.log('toUpdateBody', toUpdateBody)
+            await updateTransferDetail(toUpdateBody)
+          }
+
+          if (toDelete?.length) {
+            const toDeleteBody = {
+              transfer_detail_guid: toDelete,
+            }
+            console.log('toDeleteBody', toDeleteBody)
+            await deleteTransferDetail(toDeleteBody)
+          }
+
           const bodyUpdate = {
             guid: id,
             outlet_request_id: data?.outlet_request_id || '',
@@ -201,11 +276,25 @@ const TransferForm = () => {
         transferDateRef.current.setStartDate(inputEndDate)
         outputTransferDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
+      let tmpOutletDestination: any = null
       if (data.outlet_destination_id) {
+        updateTransferDropdownDestinationFormValue({
+          value: data.outlet_destination_id,
+          label: data.outlet_destination_name,
+        })
+        tmpOutletDestination = {
+          value: data.outlet_destination_id,
+          label: data.outlet_destination_name,
+        }
+      } else if (data.outlet_request_id) {
         updateTransferDropdownDestinationFormValue({
           value: data.outlet_request_id,
           label: data.outlet_request_name,
         })
+        tmpOutletDestination = {
+          value: data.outlet_request_id,
+          label: data.outlet_request_name,
+        }
       }
       if (data.outlet_source_id) {
         updateTransferDropdownSourceFormValue({
@@ -227,19 +316,16 @@ const TransferForm = () => {
       }
 
       const detailData: any = {
-        outlet_destination: {
-          value: data.outlet_request_id,
-          label: data.outlet_request_name,
-        },
+        outlet_destination: tmpOutletDestination,
         outlet_source: {
           value: data.outlet_source_id,
           label: data.outlet_source_name,
         },
         pic: tmp_pic_source,
-        request_date: outputTransferDateString || moment().format('MM/DD/yyyy'),
+        transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
-          id: x.transfer_id,
+          id: x.transfer_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
@@ -293,7 +379,6 @@ const TransferForm = () => {
   }, [window?.location])
 
   const sumQuantity = useMemo(() => {
-    console.log(values)
     let quantity = 0
     values?.details?.forEach((x) => {
       quantity += parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
@@ -303,7 +388,6 @@ const TransferForm = () => {
   }, [values?.details])
 
   const sumConversion = useMemo(() => {
-    console.log(values)
     let conversion = 0
     values?.details?.forEach((x) => {
       const price = parseInt(removeDots(x?.price?.toString()) || '0')
@@ -411,12 +495,10 @@ const TransferForm = () => {
                                   type: '',
                                 },
                               ])
-                              // updateTransferDropdownSourceFormValue(newValue)
                             }
                           })
                       } else {
                         setFieldValue('outlet_destination', newValue)
-                        // updateTransferDropdownSourceFormValue(newValue)
                       }
                     }}
                     onBlur={handleBlur('outlet_destination')}
@@ -563,16 +645,18 @@ const TransferForm = () => {
             </Link>
             {!isReadOnly && (
               <>
-                <button
-                  className='btn btn-light-primary border border-primary'
-                  disabled={!isValid}
-                  onClick={() => {
-                    statusRef.current = 'Draft Transfer'
-                    handleSubmit()
-                  }}
-                >
-                  Save as Draft
-                </button>
+                {data?.status_transfer !== 'Request' && (
+                  <button
+                    className='btn btn-light-primary border border-primary'
+                    disabled={!isValid}
+                    onClick={() => {
+                      statusRef.current = 'Draft Transfer'
+                      handleSubmit()
+                    }}
+                  >
+                    Save as Draft
+                  </button>
+                )}
                 {data?.status_transfer === 'Request' && (
                   <button
                     className='btn btn-light-danger border border-danger'

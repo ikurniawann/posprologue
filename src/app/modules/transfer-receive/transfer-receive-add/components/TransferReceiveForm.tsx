@@ -259,12 +259,12 @@ const TransferReceiveForm = () => {
           value: data.pic_destination_id,
           label: data.pic_destination_name,
         },
-        request_date: outputRequestDateString || moment().format('MM/DD/yyyy'),
-        transfer_date: outputTransferDateString || moment().format('MM/DD/yyyy'),
-        receive_date: outputReceiveDateString || moment().format('MM/DD/yyyy'),
+        request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        receive_date: outputReceiveDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
-          id: x.transfer_id,
+          id: x.transfer_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,

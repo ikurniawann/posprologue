@@ -3,7 +3,7 @@ import { FieldArrayRenderProps, useFormikContext } from 'formik'
 import { uniqueId } from 'lodash'
 import { FC, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { useDynamicForm } from '../../core/DynamicFormProvider'
+import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
 
 type Props = {
   isReadOnly?: boolean
@@ -31,7 +31,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
 
   const {id} = useParams()
   const {swal} = useSwal()
-  const {toDelete, setToDelete} = useDynamicForm()
+  const {toDelete, setToDelete} = useRawMaterialForm()
 
   const handleDeleteDetail = () => {
     if (id) {

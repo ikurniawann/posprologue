@@ -1,22 +1,29 @@
-import {isNotEmpty} from '@/_metronic/helpers'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import {useSwal} from '@/app/core/SwalProvider'
-import {useAuth} from '@/app/modules/auth'
-import {removeDots} from '@/app/utils'
-import {FieldArray, FormikProvider, useFormik} from 'formik'
-import {uniqueId} from 'lodash'
+import { isNotEmpty } from '@/_metronic/helpers'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { useSwal } from '@/app/core/SwalProvider'
+import { useAuth } from '@/app/modules/auth'
+import { removeDots } from '@/app/utils'
+import { FieldArray, FormikProvider, useFormik } from 'formik'
+import { uniqueId } from 'lodash'
 import moment from 'moment'
-import {useEffect, useMemo, useRef, useState} from 'react'
-import {FormattedNumber, IntlProvider} from 'react-intl'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { FormattedNumber, IntlProvider } from 'react-intl'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {useTransferRequestForm} from '../../core/TransferRequestFormProvider'
-import {createTransfer, updateTransfer} from '../../core/_requests'
-import {DropdownEmployee} from './DropdownEmployee'
-import {DropdownOutlet} from './DropdownOutlet'
-import {RowDetails} from './RowDetails'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
+import { useTransferRequestForm } from '../../core/TransferRequestFormProvider'
+import {
+  createTransfer,
+  createTransferDetail,
+  deleteTransferDetail,
+  updateTransfer,
+  updateTransferDetail,
+} from '../../core/_requests'
+import { DropdownEmployee } from './DropdownEmployee'
+import { DropdownOutlet } from './DropdownOutlet'
+import { RowDetails } from './RowDetails'
 
 const requestScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -93,6 +100,7 @@ const TransferRequestForm = () => {
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const {currentUser} = useAuth()
+  const {toDelete} = useRawMaterialForm()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {data, refetch} = useDetailResponse()
@@ -109,6 +117,73 @@ const TransferRequestForm = () => {
     onSubmit: async (values: any) => {
       try {
         if (id) {
+          // filter details, create or update
+          const toCreate: any[] = [],
+            toUpdate: any[] = []
+          values?.details?.forEach((x) => {
+            if (x.id?.startsWith('detail-transfer-')) {
+              toCreate.push({
+                raw_material_id: x.raw_material?.value,
+                unit_id: x.unit?.value,
+                unit_name: x.unit?.label,
+                unit_type: x.unit?.other,
+                raw_material_unit: x.unit?.other,
+                conversion: x.raw_material?.conversion,
+                request: parseInt(removeDots(x.quantity?.toString())),
+                subtotal_request: 0,
+                transfer: 0,
+                subtotal_transfer: 0,
+                receive: 0,
+                subtotal_receive: 0,
+              })
+              return
+            }
+
+            toUpdate.push({
+              guid: x.id,
+              raw_material_id: x.raw_material?.value,
+              unit_id: x.unit?.value,
+              unit_name: x.unit?.label,
+              unit_type: x.unit?.other,
+              raw_material_unit: x.unit?.other,
+              conversion: x.raw_material?.conversion,
+              request: parseInt(removeDots(x.quantity?.toString())),
+              subtotal_request: 0,
+              transfer: 0,
+              subtotal_transfer: 0,
+              receive: 0,
+              subtotal_receive: 0,
+            })
+          })
+
+          if (toCreate?.length) {
+            const toCreateBody = {
+              transfer_guid: id,
+              transfer_detail: toCreate,
+            }
+
+            console.log('toCreateBody', toCreateBody)
+            await createTransferDetail(toCreateBody)
+          }
+
+          if (toUpdate?.length) {
+            const toUpdateBody = {
+              transfer_guid: id,
+              transfer_detail: toUpdate,
+            }
+
+            console.log('toUpdateBody', toUpdateBody)
+            await updateTransferDetail(toUpdateBody)
+          }
+
+          if (toDelete?.length) {
+            const toDeleteBody = {
+              transfer_detail_guid: toDelete,
+            }
+            console.log('toDeleteBody', toDeleteBody)
+            await deleteTransferDetail(toDeleteBody)
+          }
+
           const bodyUpdate = {
             guid: id,
             outlet_request_id: values?.outlet_request?.value,
@@ -223,10 +298,10 @@ const TransferRequestForm = () => {
           value: data.pic_request_id,
           label: data.pic_request_name,
         },
-        request_date: outputRequestDateString || moment().format('MM/DD/yyyy'),
+        request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
-          id: x.transfer_id,
+          id: x.transfer_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
@@ -569,4 +644,5 @@ const TransferRequestForm = () => {
   )
 }
 
-export {TransferRequestForm}
+export { TransferRequestForm }
+

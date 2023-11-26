@@ -6,7 +6,7 @@ import { FieldArrayRenderProps, useFormikContext } from 'formik'
 import { uniqueId } from 'lodash'
 import { FC, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { useDynamicForm } from '../../core/DynamicFormProvider'
+import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
 import { DropdownRawMaterialPriceHasMapping } from './DropdownRawMaterialPriceHasMapping'
 
 type Props = {
@@ -35,7 +35,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
 
   const {id} = useParams()
   const {swal} = useSwal()
-  const {toDelete, setToDelete} = useDynamicForm()
+  const {toDelete, setToDelete} = useRawMaterialForm()
 
   const handleDeleteDetail = () => {
     if (id) {
@@ -152,9 +152,9 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
           <>
             <div className='row'>
               <div className='w-125px'>
-                {data?.status_transfer === 'Request' ? `${x.quantity_request}` : '-'}
+                {`${x.quantity_request}`}
               </div>
-              <div className='w-175px'>{data?.status_transfer === 'Request' && x.unit?.label}</div>
+              <div className='w-175px'>{x.unit?.label}</div>
             </div>
           </>
         </td>
