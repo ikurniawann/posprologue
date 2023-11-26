@@ -1,7 +1,7 @@
 import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import ChartOfAccountListWrapper from './chart-of-account-list/ChartOfAccountList'
-import ChartOfAccountWrapper from './chart-of-account-edit/ChartOfAccountForm'
+import ChartOfAccountEdit from './chart-of-account-edit/components/ChartOfAccountForm'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Finance & Accounting',
@@ -20,18 +20,6 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Chart Of Account',
-    path: '/finance-of-accounting/chart-of-account/list',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-  {
-    title: ' Chart Of Account',
     path: '/finance-of-accounting/chart-of-account/list',
     isSeparator: false,
     isActive: false,
@@ -63,8 +51,8 @@ const ChartOfAccountPage = () => {
           path='/chart-of-account/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add  Employee</PageTitle>
-              <ChartOfAccountWrapper />
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Chart Of Account</PageTitle>
+              <ChartOfAccountEdit />
             </>
           }
         />
@@ -72,8 +60,8 @@ const ChartOfAccountPage = () => {
           path='/chart-of-account/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit  Employee</PageTitle>
-              <ChartOfAccountWrapper />
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Chart Of Account</PageTitle>
+              <ChartOfAccountEdit />
             </>
           }
         />
@@ -82,7 +70,7 @@ const ChartOfAccountPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Chart Of Account Detail</PageTitle>
-              <ChartOfAccountWrapper />
+              <ChartOfAccountEdit />
             </>
           }
         />
