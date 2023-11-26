@@ -1,10 +1,10 @@
 // @ts-nocheck
 import { FC } from 'react'
 import { ColumnInstance } from 'react-table'
-import { IOutlet } from '../../core/_models'
+import { ChartofAccount } from '../../../core/_models'
 
 type Props = {
-  column: ColumnInstance<IOutlet>
+  column: ColumnInstance<ChartofAccount>
 }
 
 const CustomHeaderColumn: FC<Props> = ({column}) => (

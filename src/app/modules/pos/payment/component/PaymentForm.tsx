@@ -34,11 +34,16 @@ const PaymentForm: FC = () => {
       <QueryRequestProvider>
         <QueryResponseProvider>
           <div className='row'>
-            {removeDuplicates(paymentMethodList).map((item: PaymentMethod) => (
-              <div className='col-12'>
-                <div className='mb-3'>
+            {removeDuplicates(paymentMethodList).map((item: PaymentMethod, i: number) => (
+              <div
+                className={`col-12 
+                ${i === (paymentMethodList.length - 1) ? '' :
+                    'border-bottom w-100 py-3'}`}>
+                <div className='mb-5'>
                   <label htmlFor='name' className='form-label'>
-                    {item?.payment_method_name}
+                    <span className='h3'>
+                      {item?.payment_method_name}
+                    </span>
                   </label>
                   {
                     item.payment_method_name === 'Cash' && <input
