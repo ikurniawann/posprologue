@@ -1,9 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {FC, useContext, useState, useEffect, useMemo, createContext} from 'react'
 import {useQuery} from 'react-query'
-import {useQueryRequest} from './QueryRequestProvider'
-import {PaymentChannel, FilterPaymentChannel, initialFilter} from './_models'
-import {getPaymentChannels} from './_requests'
+import {useQueryPaymentMethodRequest} from './QueryRequestPaymentMethodProvider'
+import {PaymentChannel, FilterPaymentChannel, initialFilter} from './_model_payment_methods'
+import {getPaymentChannels} from './_request_payment_methods'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
@@ -41,8 +41,8 @@ const QueryResponseContext = createResponseContext<PaymentChannel>(initialQueryR
 /**
  * Begin: The Provider
  */
-const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state} = useQueryRequest()
+const QueryResponsePaymentMethodProvider: FC<WithChildren> = ({children}) => {
+  const {state} = useQueryPaymentMethodRequest()
   const [request, setRequest] = useState<BaseRequest<FilterPaymentChannel>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
@@ -107,7 +107,7 @@ const useQueryResponseLoading = (): boolean => {
 }
 
 export {
-  QueryResponseProvider,
+  QueryResponsePaymentMethodProvider,
   useQueryResponse,
   useQueryResponseData,
   useQueryResponsePagination,

@@ -74,6 +74,7 @@ const JournalEntryForm: FC = () => {
   const date = new Date()
   const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
   const [thumbnailImages, setThumbnailImages] = useState<any>([])
+  const [isLoading, setLoading] = useState<boolean>(false)
   const { swal } = useSwal()
   const navigate = useNavigate()
   const [accounts, setAccounts] = useState<any>([])
@@ -83,7 +84,7 @@ const JournalEntryForm: FC = () => {
     validationSchema: journalScheme,
     initialValues: journalInitialValue,
     onSubmit: async (values) => {
-
+      setLoading(true)  
       if (thumbnailImages) {
         let datas = [{
           file_url: "",
@@ -118,6 +119,7 @@ const JournalEntryForm: FC = () => {
 
       createJournal(values)
         .then((data) => {
+          setLoading(false)
           setValues(journalInitialValue)
           setAccounts([]);
           setThumbnailImages([])
@@ -133,7 +135,10 @@ const JournalEntryForm: FC = () => {
           })
           // navigate('/finance-of-accounting/journal-history/list')
         })
-        .catch((err) => console.error(err))
+        .catch((err) => {
+          setLoading(false)
+          console.error(err)
+        })
     },
   })
 
@@ -333,7 +338,7 @@ const JournalEntryForm: FC = () => {
         {isView !== 'true' && (
           <div className='d-flex justify-content-end'>
             <button className='btn btn-primary'
-              disabled={!validationSum}
+              disabled={isLoading && !validationSum}
               type='button'
               onClick={() => handleSubmit()}>
               Save

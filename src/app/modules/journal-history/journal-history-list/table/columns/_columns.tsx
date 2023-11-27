@@ -51,7 +51,7 @@ const journalHistoryColumns: ReadonlyArray<Column<JournalHistory>> = [
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Created At' className='min-w-125px' />,
     id: 'created_at',
-    Cell: (props) => <label>{moment(props.data[props.row.index].created_at).format('yyyy-MM-DD')}</label>
+    Cell: (props) => <label>{moment(props.data[props.row.index].created_at).format('yyyy-MM-DD HH:mm')}</label>
   },
   {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Reference' className='min-w-125px' />,
