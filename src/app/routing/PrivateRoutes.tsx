@@ -8,7 +8,6 @@ import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
 import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
 import EmployeePage from '../modules/human-resources/employee/EmployeePage'
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
-import RatingByOrderPage from '../modules/rating-by-order/RatingByOrderPage'
 import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
 import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
@@ -114,6 +113,10 @@ const PrivateRoutes = () => {
   const TransferPage = lazy(() => import('../modules/transfer/TransferPage'))
   const TransferRequestPage = lazy(() => import('../modules/transfer-request/TransferRequestPage'))
   const TransferReceivePage = lazy(() => import('../modules/transfer-receive/TransferReceivePage'))
+  const RatingByOrderPage = lazy(() => import('../modules/rating-by-order/RatingByOrderPage'))
+  const RatingByTherapistPage = lazy(
+    () => import('../modules/rating-by-therapist/RatingByTherapistPage')
+  )
 
   return (
     <Routes>
@@ -143,6 +146,7 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <RatingByOrderPage />
+              <RatingByTherapistPage />
             </SuspensedView>
           }
         />

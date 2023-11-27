@@ -159,7 +159,6 @@ const PurchaseOrderAdd = () => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
       setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
-      // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
 
@@ -200,7 +199,6 @@ const PurchaseOrderAdd = () => {
     values?.details?.forEach((x) => {
       const price = parseInt(removeDots(x?.price?.toString()) || '0')
       const qty = parseInt(removeDots(x?.receive_quantity?.toString()) || '0')
-      // const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
 
       const sub = price * qty
       subtotal += sub
