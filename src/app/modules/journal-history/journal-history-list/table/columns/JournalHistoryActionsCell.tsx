@@ -28,10 +28,10 @@ const JournalHistoryActionCell: FC<Props> = ({ journalHistory }) => {
         return
       }
 
-      const proxyUrl = 'https://cors-server.fly.dev/';
+      // const proxyUrl = 'https://cors-server.fly.dev/';
       const fileURL = file_upload.file_url!;
       try {
-        const response = await axios.get(proxyUrl + fileURL, {
+        const response = await axios.get(fileURL, {
           responseType: 'blob',
         });
         const blob = await response.data;

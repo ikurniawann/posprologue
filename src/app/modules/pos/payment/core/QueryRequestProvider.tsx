@@ -1,25 +1,24 @@
 import {FC, useState, createContext, useContext} from 'react'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { FilterPaymentChannel, initialFilter } from './_models'
+import { Payment, initialPayment } from './_models'
 import { WithChildren } from '@/_metronic/helpers'
 
 type ProductQueryRequestContextProps = {
-  state: BaseRequest<FilterPaymentChannel>
-  updateState: (updates: Partial<BaseRequest<FilterPaymentChannel>>) => void
+  state: Payment,
+  updateState: (updates: Partial<Payment>) => void
 }
 
 const initialQueryRequest = {
-  state: initialFilter,
+  state: initialPayment,
   updateState: () => {},
 }
 
 const QueryRequestContext = createContext<ProductQueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const [state, setState] = useState<BaseRequest<FilterPaymentChannel>>(initialQueryRequest.state)
+  const [state, setState] = useState<Payment>(initialQueryRequest.state)
 
-  const updateState = (updates: Partial<BaseRequest<FilterPaymentChannel>>) => {
-    const updatedState = {...state, ...updates} as BaseRequest<FilterPaymentChannel>
+  const updateState = (updates: Partial<Payment>) => {
+    const updatedState = {...state, ...updates} as Payment
     setState(updatedState)
   }
 

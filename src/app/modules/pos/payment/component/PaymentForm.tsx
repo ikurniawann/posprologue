@@ -1,11 +1,12 @@
 import { FC, useEffect, useMemo } from 'react'
 import { ModalProvider } from '../../../order/core/_ModalProvider'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
-import { QueryRequestProvider } from '../core/QueryRequestProvider'
-import { QueryResponseProvider, useQueryResponseData, useQueryResponseLoading } from '../core/QueryResponseProvider'
-import { IPaymentDummyState, PaymentChannel, PaymentMethod } from '../core/_models'
+import { useQueryResponseLoading } from '../core/QueryResponsePaymentMethodProvider'
+import { IPaymentDummyState, PaymentChannel, PaymentMethod } from '../core/_model_payment_methods'
 import { useCartContext } from '../../cart-list/core/CartProvider'
 import { FormattedNumber, IntlProvider } from 'react-intl'
+import { QueryRequestPaymentMethodProvider } from '../core/QueryRequestPaymentMethodProvider'
+import { QueryResponsePaymentMethodProvider } from '../core/QueryResponsePaymentMethodProvider'
 
 const PaymentForm: FC = () => {
   const { calculate } = useCartContext()
@@ -31,15 +32,15 @@ const PaymentForm: FC = () => {
 
   return (
     <ModalProvider>
-      <QueryRequestProvider>
-        <QueryResponseProvider>
+      <QueryRequestPaymentMethodProvider>
+        <QueryResponsePaymentMethodProvider>
           <div className='row'>
             {removeDuplicates(paymentMethodList).map((item: PaymentMethod, i: number) => (
               <div
                 className={`col-12 
                 ${i === (paymentMethodList.length - 1) ? '' :
                     'border-bottom w-100 py-3'}`}>
-                <div className='mb-5'>
+                <div className='mb-3'>
                   <label htmlFor='name' className='form-label'>
                     <span className='h3'>
                       {item?.payment_method_name}
@@ -99,8 +100,8 @@ const PaymentForm: FC = () => {
             ))}
           </div>
           {isLoading && <TableLoading />}
-        </QueryResponseProvider>
-      </QueryRequestProvider>
+        </QueryResponsePaymentMethodProvider>
+      </QueryRequestPaymentMethodProvider>
     </ModalProvider>
   )
 }
