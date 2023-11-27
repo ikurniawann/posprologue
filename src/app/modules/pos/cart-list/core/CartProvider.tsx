@@ -6,6 +6,7 @@ type CartContextType = {
     remove_data: (cart?: Cart) => void;
     cart?: Cart;
     set_cart: (cart: Cart) => void;
+    set_carts: (cart: Cart[]) => void;
     cart_data: Cart[];
     calculate: CalculateCart;
 };
@@ -43,9 +44,8 @@ export function CartProvider({ children }: CartProviderProps) {
         //     setCartData(updatedItemsCart);
         // } else {
             updatedItemsCart = [...cart_data, cart];
-            setCartData([...cart_data, cart]);
+            setCartData(updatedItemsCart);
         // }
-
         calculate_data(updatedItemsCart);
 
     };
@@ -69,16 +69,24 @@ export function CartProvider({ children }: CartProviderProps) {
         setCalculate({
             ...calculate, subtotal, total_qty, grand_total
         })
+        const data = JSON.stringify(updatedItemsCart)
+        localStorage.setItem('cart', data)
     }
 
     const set_cart = (cart: Cart) => {
         setCartEdit(cart);
     }
 
+    const set_carts = (cart: Cart[]) => {
+        setCartData(cart);
+        calculate_data(cart);
+    }
+
 
 
     return (
-        <CartContext.Provider value={{ cart_data, method_cart_data, cart, set_cart, calculate, remove_data }}>
+        <CartContext.Provider 
+            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, calculate, remove_data }}>
             {children}
         </CartContext.Provider>
     );

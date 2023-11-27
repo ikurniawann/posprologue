@@ -1,34 +1,34 @@
-import {useEffect, useState} from 'react'
+import { useEffect, useState } from 'react'
 import React from 'react'
-import {KTIcon, toAbsoluteUrl} from '../../../_metronic/helpers'
-import {getLayout, ILayout, useLayout} from '../../../_metronic/layout/core'
-import {ProductListWrapper} from './product-list/ProductList'
-import {CartListWrapper} from './cart-list/CartList'
-import {CartProvider, useCartContext} from './cart-list/core/CartProvider'
-import {CalculateCart} from './cart-list/components/calculate/CalculateCart'
-import {CartListHeader} from './cart-list/components/header/CarttListHeader'
-import {CartTotalDiscountFormModal} from './cart-list/components/modal/CartTotalDiskonFormModal'
-import {CartNoteFormModal} from './cart-list/components/modal/CartNoteFormModal'
-import {CartPriceFormModal} from './cart-list/components/cart-edit-modal/CartEditFormModal'
-import {SelectCustomerModal} from './component/SelectCustomerModal'
-import {Treatment} from '../order/core/_Mocks'
-import {ModalProvider, useSelectTreatmentModal} from '../order/core/_ModalProvider'
-import {Customer} from './customer/_Mocks'
-import {PaymentModal} from './payment/component/PaymentModal'
+import { KTIcon, toAbsoluteUrl } from '../../../_metronic/helpers'
+import { getLayout, ILayout, useLayout } from '../../../_metronic/layout/core'
+import { ProductListWrapper } from './product-list/ProductList'
+import { CartListWrapper } from './cart-list/CartList'
+import { CartProvider, useCartContext } from './cart-list/core/CartProvider'
+import { CalculateCart } from './cart-list/components/calculate/CalculateCart'
+import { CartListHeader } from './cart-list/components/header/CarttListHeader'
+import { CartTotalDiscountFormModal } from './cart-list/components/modal/CartTotalDiskonFormModal'
+import { CartNoteFormModal } from './cart-list/components/modal/CartNoteFormModal'
+import { CartPriceFormModal } from './cart-list/components/cart-edit-modal/CartEditFormModal'
+import { SelectCustomerModal } from './component/SelectCustomerModal'
+import { Treatment } from '../order/core/_Mocks'
+import { ModalProvider, useSelectTreatmentModal } from '../order/core/_ModalProvider'
+import { Customer } from './customer/_Mocks'
+import { PaymentModal } from './payment/component/PaymentModal'
 
 const PosList = () => {
-  const {cart} = useCartContext()
-  const {setLayout} = useLayout()
+  const { cart, set_carts, cart_data } = useCartContext()
+  const { setLayout } = useLayout()
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false)
-  const {showModal, closeModal} = useSelectTreatmentModal()
+  const { showModal, closeModal } = useSelectTreatmentModal()
   const [customers, setCustomers] = useState<Treatment[]>([])
 
   const [config, setConfig] = useState<ILayout>(getLayout())
 
   const updateData = (fieldsToUpdate: Partial<ILayout>) => {
-    const updatedData = {...config, ...fieldsToUpdate}
+    const updatedData = { ...config, ...fieldsToUpdate }
     setConfig(updatedData)
   }
 
@@ -60,11 +60,23 @@ const PosList = () => {
       if (toggleAside) {
         toggleAside.click()
       }
-      setLayout({...config, header: {...config.header, posPage: false}})
+      setLayout({ ...config, header: { ...config.header, posPage: false } })
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    const localCart = localStorage.getItem('cart')
+    if (localCart) {
+      const cartParseds = JSON.parse(localCart);
+      set_carts(cartParseds)
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+
 
   return (
     <>
@@ -98,8 +110,8 @@ const PosList = () => {
                   data-allow-clear='true'
                   data-kt-user-table-filter='two-step'
                   data-hide-search='true'
-                  // onChange={(e) => setLastLogin(e.target.value)}
-                  // value={lastLogin}
+                // onChange={(e) => setLastLogin(e.target.value)}
+                // value={lastLogin}
                 >
                   <option value='Yesterday'>POS</option>
                   <option value='20 mins ago'>Gojek</option>
@@ -157,8 +169,13 @@ const PosList = () => {
               <CalculateCart />
               <div className='m-0'>
                 <div className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-12'>
-                  <button className='btn btn-warning fs-2 w-50 py-4'>Order</button>
                   <button
+                    disabled={cart_data.length === 0}
+                    className='btn btn-warning fs-2 w-50 py-4'>
+                    Order
+                  </button>
+                  <button
+                    disabled={cart_data.length === 0}
                     className='btn btn-primary fs-2 w-50 py-4'
                     onClick={() => setShowPaymentModal(true)}
                   >
@@ -198,4 +215,4 @@ const PosListWrapper = () => {
   )
 }
 
-export {PosListWrapper}
+export { PosListWrapper }
