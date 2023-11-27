@@ -37,6 +37,11 @@ export function AsideMenuMain() {
       </AsideMenuItemWithSub>
       <AsideMenuItemWithSub to='/report/rating-by-order/list' icon='star' title='Rating'>
         <AsideMenuItem to='/report/rating-by-order/list' icon='star' title='Rating by Order' />
+        <AsideMenuItem
+          to='/report/rating-by-therapist/list'
+          icon='star'
+          title='Rating by Therapist'
+        />
       </AsideMenuItemWithSub>
       <AsideMenuItemWithSub to='/report/sales' icon='chart-simple-3' title='KPI'>
         <AsideMenuItem to='/apps/KPI/Home' title='KPI' icon='chart-line' />

@@ -4,6 +4,8 @@ import {RatingByOrderActionsCell} from './RatingByOrderActionsCell'
 import {RatingByOrderCommonCell} from './RatingByOrderCommonCell'
 import {RatingByOrderCustomHeader} from './RatingByOrderCustomHeader'
 import {RatingByOrderObjectNameCell} from './RatingByOrderObjectNameCell'
+import {RatingByOrderOrderDateCell} from './RatingByOrderOrderDateCell'
+import {RatingByOrderOutletCell} from './RatingByOrderOutletCell'
 import {RatingByOrderRatingCell} from './RatingByOrderRatingCell'
 import {RatingByOrderTotalCell} from './RatingByOrderTotalCell'
 
@@ -38,23 +40,9 @@ const ratingByOrderColumns: ReadonlyArray<Column<RatingByOrder>> = [
     ),
   },
   {
-    Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Area' />,
-    id: 'area',
-    Cell: (props) => <RatingByOrderCommonCell order={props.data[props.row.index]} name='area' />,
-  },
-  {
-    Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Province' />,
-    id: 'province',
-    Cell: (props) => (
-      <RatingByOrderCommonCell order={props.data[props.row.index]} name='province' />
-    ),
-  },
-  {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Outlet' />,
     id: 'outlet',
-    Cell: (props) => (
-      <RatingByOrderObjectNameCell order={props.data[props.row.index]} name='outlet' />
-    ),
+    Cell: (props) => <RatingByOrderOutletCell order={props.data[props.row.index]} name='outlet' />,
   },
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Therapist' />,
@@ -67,6 +55,11 @@ const ratingByOrderColumns: ReadonlyArray<Column<RatingByOrder>> = [
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Total' />,
     id: 'total',
     Cell: (props) => <RatingByOrderTotalCell order={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Order Date' />,
+    id: 'order_date',
+    Cell: (props) => <RatingByOrderOrderDateCell order={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Rating' />,
