@@ -29,6 +29,8 @@ import {useSwal} from '@/app/core/SwalProvider'
 import {getEmployees} from '../../human-resources/employee/core/_requests'
 import {initialFilter as initialFilterEmployee} from '../../human-resources/employee/core/_models'
 import {useBookOrder} from '../core/BookOrderProvider'
+import {toast} from 'react-toastify'
+import {isAxiosError} from 'axios'
 
 type Props = {
   show: boolean
@@ -315,9 +317,17 @@ const AssignTherapistModal: FC<Props> = ({
         const res = await assignTherapist(order?.guid || '', body)
         if (res?.response?.code === RESP.SUCCESS) {
           onSuccessAssign?.()
+          return
+        }
+
+        if (res?.response?.message_en) {
+          toast.error(res?.response?.message_id || '')
         }
       } catch (error) {
         console.error(error)
+        if (isAxiosError(error)) {
+          toast.error(error?.response?.data?.response?.message_id)
+        }
       }
     }
   }
