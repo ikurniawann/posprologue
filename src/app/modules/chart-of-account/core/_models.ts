@@ -7,7 +7,13 @@ export interface ChartofAccount {
   account_code?: string;
   account_name?: Name;
   is_automation?: boolean;
+  brand?: Brand;
   account_category?: AccountCategory;
+}
+
+export interface Brand {
+  id?: string;
+  brand?: string;
 }
 
 export interface AccountCategory {
@@ -53,8 +59,8 @@ export const initialFilter: BaseRequest<FilterChartofAccount> = {
     set_account_name: false,
     account_name: ''
   },
-  limit: 10,
+  limit: 99999,
   page: 1,
-  order: 'created_at',
-  sort: 'DESC',
+  order: 'account_code',
+  sort: 'ASC',
 }

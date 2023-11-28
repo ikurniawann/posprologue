@@ -36,7 +36,7 @@ const ChartOfAccountSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search'
+          placeholder='Search by code or name'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />

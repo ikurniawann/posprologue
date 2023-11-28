@@ -7,14 +7,17 @@ import { useSwal } from '@/app/core/SwalProvider'
 import { KTIcon, QUERIES } from '@/_metronic/helpers'
 import { useMutation, useQueryClient } from 'react-query'
 import { deleteChartofAccount } from '../../../core/_requests'
+import { ChartofAccount } from '../../../core/_models'
 
 type Props = {
-  id: string
+  chartofAccount: ChartofAccount
 } 
 
-const ChartOfAccountActionsCell: FC<Props> = ({id}) => {
+const ChartOfAccountActionsCell: FC<Props> = ({chartofAccount}) => {
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
+  const id = chartofAccount?.id!
+  const is_locked = chartofAccount?.is_looked!
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -38,12 +41,12 @@ const ChartOfAccountActionsCell: FC<Props> = ({id}) => {
           <KTIcon iconName='eye' className='fs-3 text-info'/>
         </a>
       </Link>
-      <Link to={`/finance-of-accounting/chart-of-account/edit/${id}`} className='link-primary'>
+      {!is_locked && <Link to={`/finance-of-accounting/chart-of-account/edit/${id}`} className='link-primary'>
         <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
           <KTIcon iconName='pencil' className='fs-3 text-primary' />
         </a>
-      </Link>
-      <button
+      </Link>}
+      {!is_locked && <button
         className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
         type='button'
         onClick={() => {
@@ -78,6 +81,7 @@ const ChartOfAccountActionsCell: FC<Props> = ({id}) => {
       >
         <KTIcon iconName='trash' className='fs-3 text-danger' />
       </button>
+      }
     </div>
     </>
   )

@@ -153,7 +153,7 @@ const GeneralLedgerListPage: FC = () => {
                               </span>
                             </td>
                             <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                              <span className='h5'>
+                              {/* <span className='h5'>
                                 <IntlProvider locale='id'>
                                   <FormattedNumber
                                     value={
@@ -161,7 +161,7 @@ const GeneralLedgerListPage: FC = () => {
                                     }
                                   />
                                 </IntlProvider>
-                              </span>
+                              </span> */}
                             </td>
                           </tr>}
                       </>
