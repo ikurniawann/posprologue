@@ -1,12 +1,12 @@
 import {WithChildren} from '@/_metronic/helpers'
 import {createContext, FC, useContext, useEffect, useState} from 'react'
-import {RatingByOrder} from './_models'
+import {Rating} from './_models'
 
 type ModalRatingContextProps = {
   show: boolean
   setShow: (show: boolean) => void
-  order: RatingByOrder | undefined
-  setOrder: (order: RatingByOrder) => void
+  order: Rating | undefined
+  setOrder: (order: Rating) => void
 }
 
 const initialValues: ModalRatingContextProps = {
@@ -20,7 +20,7 @@ const ModalRatingContext = createContext<ModalRatingContextProps>(initialValues)
 
 const ModalRatingProvider: FC<WithChildren> = ({children}) => {
   const [show, setShow] = useState<boolean>(false)
-  const [order, setOrder] = useState<RatingByOrder | undefined>(undefined)
+  const [order, setOrder] = useState<Rating | undefined>(undefined)
 
   useEffect(() => {
     if (!show) {

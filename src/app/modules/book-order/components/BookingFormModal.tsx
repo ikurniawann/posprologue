@@ -4,6 +4,7 @@ import {FC} from 'react'
 import {Modal} from 'react-bootstrap'
 import {toast} from 'react-toastify'
 import BookingForm from '../../order/components/BookingForm'
+import {useBookingFormState} from '../../order/core/FormStateProvider'
 import {createOrder} from '../../order/core/_requests'
 
 type Props = {
@@ -14,6 +15,7 @@ type Props = {
 }
 
 const BookingFormModal: FC<Props> = ({show, closeModal, outlet_id, onSuccess}) => {
+  const {setIsLoading} = useBookingFormState()
   const handleCreateOrder = async (body: any) => {
     try {
       const res = await createOrder(body)
@@ -31,6 +33,8 @@ const BookingFormModal: FC<Props> = ({show, closeModal, outlet_id, onSuccess}) =
         console.log(error.response)
         toast.error(message)
       }
+    } finally {
+      setIsLoading(false)
     }
   }
 

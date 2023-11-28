@@ -1,14 +1,16 @@
 import moment from 'moment'
 import {FC} from 'react'
-import {RatingByOrder} from '../../../core/_models'
+import {Rating, RatingByOrder} from '../../../core/_models'
 
 type Props = {
-  order: RatingByOrder
+  order: Rating
 }
 
 const RatingByOrderOrderDateCell: FC<Props> = ({order}) => {
   return (
-    <div className='d-flex align-items-center min-w-150px'>{moment().format('DD MMMM yyyy')}</div>
+    <div className='d-flex align-items-center min-w-150px'>
+      {moment(order.book_order?.booking_date).format('DD MMMM yyyy')}
+    </div>
   )
 }
 
