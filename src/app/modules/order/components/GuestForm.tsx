@@ -12,6 +12,8 @@ import DropdownFacility from './DropdownFacility'
 import {validateSchema} from 'webpack'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {DropdownGender} from './DropdownGender'
+import {useBookingFormState} from '../core/FormStateProvider'
+import {Spinner} from 'react-bootstrap'
 
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().nullable(),
@@ -69,11 +71,19 @@ type Props = {
 }
 
 const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
-  const {showModal, show, showSuccessModal, closeModal, closeSuccessModal} =
+  const {isLoading, setIsLoading} = useBookingFormState()
+  const {showModal, show, showSuccess, showSuccessModal, closeModal, closeSuccessModal} =
     useSelectTreatmentModal()
   const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
 
   const dateParentEl = useRef<any>()
+
+  useEffect(() => {
+    if (!showSuccess) {
+      handleReset(guestFormInitialValues)
+      setTreatments([])
+    }
+  }, [showSuccess])
 
   const onClickShowTreatment = () => {
     showModal()
@@ -98,6 +108,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
         qty: x.qty,
       })),
     }
+    setIsLoading(true)
     handleSubmit(body)
   }
 
@@ -123,6 +134,8 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
     validationSchema: guestFormSchemes,
     onSubmit,
   })
+
+  const isFormInvalid = !isValid || !treatments.length || isLoading
 
   return (
     <>
@@ -444,19 +457,15 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
             </div>
           </div>
           <div className='col-12'>
-            <button
-              className='btn btn-sm btn-primary w-100'
-              //   disabled={!isValid || treatments.length === 0}
-              disabled={!isValid || !treatments.length}
-            >
-              Book
+            <button className='btn btn-sm btn-primary w-100' disabled={isFormInvalid}>
+              {isLoading ? <Spinner animation='border' color='white' size='sm' /> : 'Book'}
             </button>
           </div>
         </div>
         <BookingSuccessModal
           onReserve={() => {
-            handleReset(null)
-            setTreatments([])
+            // handleReset(null)
+            // setTreatments([])
             closeSuccessModal()
           }}
         />

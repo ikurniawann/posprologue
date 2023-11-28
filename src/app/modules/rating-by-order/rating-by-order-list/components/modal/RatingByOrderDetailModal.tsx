@@ -1,12 +1,12 @@
-import {Rating} from '@smastrom/react-rating'
+import {Rating as ReactRating} from '@smastrom/react-rating'
 import moment from 'moment'
 import React, {FC} from 'react'
 import {FormattedNumber} from 'react-intl'
 import {useModalRating} from '../../../core/ModalRatingProvider'
-import {RatingByOrder} from '../../../core/_models'
+import {Rating, RatingByOrder} from '../../../core/_models'
 
 type Props = {
-  order: RatingByOrder | undefined
+  order: Rating | undefined
 }
 
 const RatingByOrderDetailModal: FC<Props> = ({order}) => {
@@ -24,19 +24,19 @@ const RatingByOrderDetailModal: FC<Props> = ({order}) => {
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Order ID</span>
-                  <span>{order?.order_id}</span>
+                  <span>{order?.book_order_number}</span>
                 </div>
               </div>
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Customer Name</span>
-                  <span>{order?.customer?.name}</span>
+                  <span>-</span>
                 </div>
               </div>
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Phone</span>
-                  <span>{order?.customer?.phone}</span>
+                  <span>-</span>
                 </div>
               </div>
               <div className='col-12'>
@@ -97,7 +97,7 @@ const RatingByOrderDetailModal: FC<Props> = ({order}) => {
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Rating</span>
-                  <Rating value={5} readOnly className='w-150px' />
+                  <ReactRating value={5} readOnly className='w-150px' />
                 </div>
               </div>
               <div className='col-12'>
