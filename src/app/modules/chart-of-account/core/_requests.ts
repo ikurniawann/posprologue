@@ -5,8 +5,8 @@ import {axios} from '@/_metronic/helpers/network/Axios'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 
 const ACCOUNTING_API_URL = '/accounting-services'
-const GET_CHART_OF_ACCOUNT = '/coa/list'
-const GET_CHART_OF_ACCOUNT_BY_ID_URL = '/coa'
+const GET_CHART_OF_ACCOUNT = '/coa-brand/list'
+const GET_CHART_OF_ACCOUNT_BY_ID_URL = '/coa-brand'
 
 const getChartofAccounts = (
   body: BaseRequest<FilterChartofAccount>

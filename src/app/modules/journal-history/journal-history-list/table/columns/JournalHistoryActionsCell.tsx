@@ -23,6 +23,10 @@ const JournalHistoryActionCell: FC<Props> = ({ journalHistory }) => {
   }, [])
 
   const downloadMultipleFiles = async () => {
+    for (let link of journalHistory?.file_upload!) {
+      window.open(link.file_url, '_blank');
+    }
+    return
     journalHistory?.file_upload?.map(async (file_upload) => {
       if (journalHistory!.file_upload?.length! < 1 || !file_upload?.file_url) {
         return
@@ -30,20 +34,35 @@ const JournalHistoryActionCell: FC<Props> = ({ journalHistory }) => {
 
       // const proxyUrl = 'https://cors-server.fly.dev/';
       const fileURL = file_upload.file_url!;
-      try {
-        const response = await axios.get(fileURL, {
-          responseType: 'blob',
-        });
-        const blob = await response.data;
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute('download', file_upload.file_name! + '.' + file_upload.file_extension!);
-        document.body.appendChild(link);
-        link.click();
-      } catch (error) {
-        console.error('Error downloading file:', error);
-      }
+
+
+      /** @type {HTMLLinkElement} LINK */
+      const LINK = document.createElement('a');
+
+      LINK.href = fileURL;
+      LINK.setAttribute('download', 'download');
+
+      document.body.appendChild(LINK);
+
+      LINK.click();
+      LINK.parentNode!.removeChild(LINK);
+
+      window.URL.revokeObjectURL(fileURL);
+
+      // try {
+      //   const response = await axios.get(fileURL, {
+      //     responseType: 'blob',
+      //   });
+      //   const blob = await response.data;
+      //   const url = URL.createObjectURL(blob);
+      //   const link = document.createElement('a');
+      //   link.href = url;
+      //   link.setAttribute('download', file_upload.file_name! + '.' + file_upload.file_extension!);
+      //   document.body.appendChild(link);
+      //   link.click();
+      // } catch (error) {
+      //   console.error('Error downloading file:', error);
+      // }
       return file_upload;
     })
   };
