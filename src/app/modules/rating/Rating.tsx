@@ -6,6 +6,10 @@ import {BookingOrderDetail} from '../book-order/core/_models'
 import {getBookingDetail} from '../book-order/core/_requests'
 import {Rating as RatingInput} from '@smastrom/react-rating'
 import {Modal} from 'react-bootstrap'
+import {createRating} from './core/_requests'
+import {isAxiosError} from 'axios'
+import {toast} from 'react-toastify'
+import {useSwal} from '@/app/core/SwalProvider'
 
 const initialRatingFormValue = {
   rating: 5,
@@ -17,11 +21,37 @@ const Rating = () => {
   const [bookingDetail, setBookingDetail] = useState<BookingOrderDetail | undefined>()
   const [form, setForm] = useState<any>(initialRatingFormValue)
   const [showSuccessRate, setShowSuccessRate] = useState<boolean>(false)
+  const {swal} = useSwal()
 
   const fetchBookingDetail = async () => {
     try {
       const res = await getBookingDetail(id || '')
       if (res?.response?.code === RESP.SUCCESS) {
+        if (res?.response?.data?.rating?.guid) {
+          swal
+            ?.fire({
+              html: 'Order sudah diberi rating',
+              icon: 'warning',
+              buttonsStyling: false,
+              // confirmButtonText: 'Tutup',
+              // cancelButtonText: 'Tidak, batal',
+              showConfirmButton: false,
+              showCancelButton: false,
+              allowOutsideClick: false,
+              allowEscapeKey: false,
+              // customClass: {
+              //   confirmButton: 'btn fw-bold btn-danger',
+              //   cancelButton: 'btn fw-bold btn-active-light-primary',
+              // },
+            })
+            .then(async (value) => {
+              if (value.isConfirmed) {
+                setTimeout(() => {
+                  window.close()
+                }, 1000)
+              }
+            })
+        }
         setBookingDetail(res?.response?.data)
       }
     } catch (error) {
@@ -38,6 +68,30 @@ const Rating = () => {
       setForm(initialRatingFormValue)
     }
   }, [showSuccessRate])
+
+  const handleCreateRating = () => {
+    const body = {
+      book_order_guid: id,
+      rating: form.rating,
+      comment: form.feedback,
+    }
+
+    createRating(body)
+      .then((res) => {
+        if (res?.response?.code === RESP.SUCCESS) {
+          setShowSuccessRate(true)
+          setForm(initialRatingFormValue)
+          return
+        }
+
+        toast.error(res?.response?.message_id || '')
+      })
+      .catch((err) => {
+        if (isAxiosError(err)) {
+          toast.error(err?.response?.data?.response?.message_id || '')
+        }
+      })
+  }
 
   return (
     <div className='container'>
@@ -77,12 +131,7 @@ const Rating = () => {
                 />
               </div>
               <div className='col-12 mt-10'>
-                <button
-                  className='btn btn-sm btn-primary w-100'
-                  onClick={() => setShowSuccessRate(true)}
-                  //   disabled={!isValid || treatments.length === 0}
-                  //   disabled={!isValid || !treatments.length}
-                >
+                <button className='btn btn-sm btn-primary w-100' onClick={handleCreateRating}>
                   Submit
                 </button>
               </div>

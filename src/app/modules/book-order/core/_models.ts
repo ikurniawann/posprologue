@@ -61,6 +61,7 @@ export type BookingOrderDetail = {
   created_by?: string
   updated_at?: null
   updated_by?: null
+  rating?: Rating
 }
 
 export type Customer = {
@@ -107,6 +108,12 @@ export type Transaction = {
   transaction_id?: null
   subtotal?: number
   payment_method_guid?: null
+}
+
+export type Rating = {
+  guid?: string
+  rating?: number
+  comment?: string
 }
 
 export type OutletWithStatus = {
