@@ -1,9 +1,9 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useEffect, useRef} from 'react'
-import ApexCharts, {ApexOptions} from 'apexcharts'
-import {useThemeMode} from '../../../../../_metronic/partials'
-import {getCSS, getCSSVariableValue} from '../../../../../_metronic/assets/ts/_utils'
-import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import ApexCharts, { ApexOptions } from 'apexcharts'
+import { useEffect, useRef } from 'react'
+import { getCSS, getCSSVariableValue } from '../../../../../_metronic/assets/ts/_utils'
+import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { useThemeMode } from '../../../../../_metronic/partials'
 
 const AccountMovable = () => {
   const chartRef = useRef<HTMLDivElement | null>(null)
@@ -53,7 +53,7 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                <img
+                  <img
                     src={toAbsoluteUrl('/media/logos/logo-square.png')}
                     className='h-100 align-self-center'
                     alt=''
@@ -79,7 +79,7 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                <img
+                  <img
                     src={toAbsoluteUrl('/media/logos/logo-square.png')}
                     className='h-100 align-self-center'
                     alt=''
@@ -105,7 +105,7 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                <img
+                  <img
                     src={toAbsoluteUrl('/media/logos/logo-square.png')}
                     className='h-100 align-self-center'
                     alt=''
@@ -131,7 +131,7 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                <img
+                  <img
                     src={toAbsoluteUrl('/media/logos/logo-square.png')}
                     className='h-100 align-self-center'
                     alt=''
@@ -157,7 +157,7 @@ const AccountMovable = () => {
               {/*begin::Symbol*/}
               <div className='symbol symbol-50px me-5'>
                 <span className='symbol-label'>
-                <img
+                  <img
                     src={toAbsoluteUrl('/media/logos/logo-square.png')}
                     className='h-100 align-self-center'
                     alt=''
@@ -195,7 +195,7 @@ const AccountMovable = () => {
   )
 }
 
-export {AccountMovable}
+export { AccountMovable }
 
 function getChartOptions(height: number): ApexOptions {
   const labelColor = getCSSVariableValue('--bs-gray-800')
@@ -306,6 +306,8 @@ function getChartOptions(height: number): ApexOptions {
       },
     },
     tooltip: {
+      enabled: false,
+      enabledOnSeries: undefined,
       style: {
         fontSize: '12px',
       },
