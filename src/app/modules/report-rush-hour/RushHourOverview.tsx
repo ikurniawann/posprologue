@@ -1,5 +1,5 @@
-import {AverageCard} from './components/AverageCard'
-import {MonthlyTransaction} from './components/MonthlyTransaction'
+import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
+import { AverageCard } from './components/AverageCard'
 
 const RushHourOverview = () => {
   return (
@@ -36,7 +36,25 @@ const RushHourOverview = () => {
             </div>
           </div>
           <div className='col-md-8'>
-            <MonthlyTransaction className='shadow-wit' />
+            <BarChart
+              className='shadow-wit'
+              color='primary'
+              title='Sales'
+              subtitle=''
+              height='260px'
+              series={[
+                {
+                  name: 'Net Profit',
+                  data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
+                },
+                {
+                  name: 'Revenue',
+                  data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+                },
+              ]}
+              categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+              total={80500000}
+            />
           </div>
         </div>
       </div>

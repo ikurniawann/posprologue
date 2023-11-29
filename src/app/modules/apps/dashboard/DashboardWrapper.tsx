@@ -1,17 +1,15 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC, useLayoutEffect} from 'react'
-import {useIntl} from 'react-intl'
+import { FC } from 'react'
+import { useIntl } from 'react-intl'
 
-import {MonthlyTransaction} from './components/MonthlyTransaction'
-import {MonthlyQtyTransaction} from './components/MonthlyQtyTransaction'
-import {AccountPayable} from './components/AccountPayable'
-import {AccountMovable} from './components/AccountMovable'
-import {TopEmployees} from './components/TopEmployee'
-import {InventoryAsset} from './components/InventoryAsset'
-import {InventoryCategory} from './components/InventoryCategory'
-import {InventoryRestock} from './components/InventoryRestorck'
-import {PageTitle} from '../../../../_metronic/layout/core'
-import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
+import { PageTitle } from '../../../../_metronic/layout/core'
+import { AccountMovable } from './components/AccountMovable'
+import { AccountPayable } from './components/AccountPayable'
+import { InventoryAsset } from './components/InventoryAsset'
+import { InventoryCategory } from './components/InventoryCategory'
+import { InventoryRestock } from './components/InventoryRestorck'
+import { TopEmployees } from './components/TopEmployee'
 
 const DashboardPage: FC = () => {
   return (
@@ -116,4 +114,4 @@ const DashboardWrapper: FC = () => {
   )
 }
 
-export {DashboardWrapper}
+export { DashboardWrapper }

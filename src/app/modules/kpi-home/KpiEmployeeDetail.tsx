@@ -1,9 +1,5 @@
-import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
-import {ChartHorizontal} from './components/ChartHorizontal'
-import {LineChart} from './components/LineChart'
-import {ProfileHeader} from './components/ProfileHeader'
-import {SimpleLineChart} from './components/SimpleLineChart'
-import {TableList} from './components/TableList'
+import { ProfileHeader } from './components/ProfileHeader'
+import { TableList } from './components/TableList'
 
 const KpiEmployeeDetail = () => {
   return (
