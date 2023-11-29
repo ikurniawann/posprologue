@@ -1,21 +1,29 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, {useEffect, useRef} from 'react'
-import ApexCharts, {ApexOptions} from 'apexcharts'
-import {KTIcon} from '../../../../../_metronic/helpers'
-import {Dropdown1} from '../../../../../_metronic/partials/content/dropdown/Dropdown1'
-import {getCSS, getCSSVariableValue} from '../../../../../_metronic/assets/ts/_utils'
-import {useThemeMode} from '../../../../../_metronic/partials/layout/theme-mode/ThemeModeProvider'
+import ApexCharts, { ApexOptions } from 'apexcharts'
+import React, { useEffect, useRef } from 'react'
+import { getCSS, getCSSVariableValue } from '../../../../../_metronic/assets/ts/_utils'
+import { useThemeMode } from '../../../../../_metronic/partials/layout/theme-mode/ThemeModeProvider'
 
 type Props = {
-  className: string;
-  color: string;
-  title?: string;
-  subtitle?: string;
+  className: string
+  color: string
+  title?: string
+  subtitle?: string
+  series?: any
+  categories?: any
+  height?: string
+  total?: number
 }
 
 const RevenueSharingChart: React.FC<Props> = ({
   className,
-  color = 'primary'
+  color = 'primary',
+  title = '',
+  subtitle = '',
+  height = '300px',
+  series = [],
+  categories = [],
+  total = 0,
 }) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
@@ -37,7 +45,10 @@ const RevenueSharingChart: React.FC<Props> = ({
 
     const height = parseInt(getCSS(chartRef.current, 'height'))
 
-    const chart = new ApexCharts(chartRef.current, getChartOptions(height, color))
+    const chart = new ApexCharts(
+      chartRef.current,
+      getChartOptions(height, color, series, categories)
+    )
     if (chart) {
       chart.render()
     }
@@ -51,28 +62,15 @@ const RevenueSharingChart: React.FC<Props> = ({
       <div className='card-header border-0 pt-5'>
         {/* begin::Title */}
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3 mb-1'>Attendance Trends</span>
-{/* 
-          <span className='text-muted fw-semibold fs-7'>More than 400 new members</span> */}
+          <span className='card-label fw-bold fs-3 mb-1'>{title}</span>
+
+          {subtitle && <span className='text-muted fw-semibold fs-7'>{subtitle}</span>}
         </h3>
         {/* end::Title */}
 
-        {/* begin::Toolbar */}
         <div className='card-toolbar'>
-          {/* begin::Menu */}
-          <button
-            type='button'
-            className='btn btn-sm btn-icon btn-color-primary btn-active-light-primary'
-            data-kt-menu-trigger='click'
-            data-kt-menu-placement='bottom-end'
-            data-kt-menu-flip='top-end'
-          >
-            <KTIcon iconName='category' className='fs-2' />
-          </button>
-          <Dropdown1 />
-          {/* end::Menu */}
+          <span className={`card-title fw-bold fs-1 text-${color}`}>{total} Hours</span>
         </div>
-        {/* end::Toolbar */}
       </div>
       {/* end::Header */}
 
@@ -87,25 +85,16 @@ const RevenueSharingChart: React.FC<Props> = ({
   )
 }
 
-export {RevenueSharingChart}
+export { RevenueSharingChart }
 
-function getChartOptions(height: number, color: string): ApexOptions {
+function getChartOptions(height: number, color: string, series: any, categories): ApexOptions {
   const labelColor = getCSSVariableValue('--bs-gray-500')
   const borderColor = getCSSVariableValue('--bs-gray-200')
   const baseColor = getCSSVariableValue(`--bs-${color}`)
   const secondaryColor = getCSSVariableValue('--bs-gray-300')
 
   return {
-    series: [
-      {
-        name: 'Actual Working Hours',
-        data: [70, 135, 17, 140, 160, 100],
-      },
-      {
-        name: 'Target Working Hours',
-        data: [160, 160, 160, 160, 160, 160],
-      },
-    ],
+    series: series,
     chart: {
       fontFamily: 'inherit',
       type: 'bar',
@@ -133,7 +122,7 @@ function getChartOptions(height: number, color: string): ApexOptions {
       colors: ['transparent'],
     },
     xaxis: {
-      categories: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+      categories: categories,
       axisBorder: {
         show: false,
       },
@@ -152,6 +141,9 @@ function getChartOptions(height: number, color: string): ApexOptions {
         style: {
           colors: labelColor,
           fontSize: '12px',
+        },
+        formatter: function (val) {
+          return val + ' hours'
         },
       },
     },
@@ -185,7 +177,7 @@ function getChartOptions(height: number, color: string): ApexOptions {
       },
       y: {
         formatter: function (val) {
-          return + val + ' hours'
+          return val + ' hours'
         },
       },
     },

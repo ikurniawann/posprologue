@@ -22,8 +22,8 @@ function numberWithCommas(x) {
 const BarChart: React.FC<Props> = ({
   className,
   color = 'primary',
-  title,
-  subtitle,
+  title = '',
+  subtitle = '',
   height = '300px',
   series = [],
   categories = [],

@@ -22,7 +22,6 @@ const DashboardPage: FC = () => {
             className='area-wib shadow-wit'
             color='primary'
             title='Sales'
-            subtitle=''
             series={[
               {
                 name: 'Net Profit',
@@ -45,7 +44,6 @@ const DashboardPage: FC = () => {
             className='area-wib shadow-wit'
             color='success'
             title='Orders'
-            subtitle=''
             series={[
               {
                 name: 'Net Profit',
