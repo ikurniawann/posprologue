@@ -21,9 +21,8 @@ const DashboardPage: FC = () => {
           <BarChart
             className='area-wib shadow-wit'
             color='primary'
-            title='Revenue & Service Sharing'
-            subtitle='Area WIB'
-            // height='250px'
+            title='Sales'
+            subtitle=''
             series={[
               {
                 name: 'Net Profit',
@@ -45,9 +44,8 @@ const DashboardPage: FC = () => {
           <BarChart
             className='area-wib shadow-wit'
             color='success'
-            title='Revenue & Service Sharing'
-            subtitle='Area WIB'
-            // height='250px'
+            title='Orders'
+            subtitle=''
             series={[
               {
                 name: 'Net Profit',
