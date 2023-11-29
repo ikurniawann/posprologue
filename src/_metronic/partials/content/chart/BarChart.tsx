@@ -67,7 +67,7 @@ const BarChart: React.FC<Props> = ({
         <h3 className='card-title align-items-start flex-column'>
           <span className='card-label fw-bold fs-3 mb-1'>{title}</span>
 
-          <span className='text-muted fw-semibold fs-7'>{subtitle}</span>
+          {subtitle && <span className='text-muted fw-semibold fs-7'>{subtitle}</span>}
         </h3>
         <div className='card-toolbar'>
           <span className={`card-title fw-bold fs-1 text-${color}`}>
