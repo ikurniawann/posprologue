@@ -24,8 +24,8 @@ const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange, isDisab
         filter: {
           set_guid: false,
           guid: '',
-          set_fullname: false,
-          fullname: '',
+          set_fullname: Boolean(search),
+          fullname: search,
           set_nickname: false,
           nickname: '',
           set_gender: false,

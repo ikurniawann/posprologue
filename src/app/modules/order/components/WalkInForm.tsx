@@ -10,6 +10,8 @@ import {Formik, FormikValues, useFormik} from 'formik'
 import {ProductPrice} from '../core/_models'
 import DropdownFacility from './DropdownFacility'
 import {DropdownGender} from './DropdownGender'
+import {useBookingFormState} from '../core/FormStateProvider'
+import {Spinner} from 'react-bootstrap'
 
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -67,14 +69,22 @@ type Props = {
 }
 
 const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
-  const {showModal, closeModal, show, showSuccessModal, closeSuccessModal} =
+  const {showModal, closeModal, show, showSuccess, showSuccessModal, closeSuccessModal} =
     useSelectTreatmentModal()
   const [treatments, setTreatments] = useState<Array<ProductPrice>>([])
   const [bookDate] = useState(null)
+  const {isLoading, setIsLoading} = useBookingFormState()
 
   const onClickShowTreatment = () => {
     showModal()
   }
+
+  useEffect(() => {
+    if (!showSuccess) {
+      handleReset(guestFormInitialValues)
+      setTreatments([])
+    }
+  }, [showSuccess])
 
   const onSubmit = (values: FormikValues) => {
     const body = {
@@ -95,6 +105,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
         qty: x.qty,
       })),
     }
+    setIsLoading(true)
     handleSubmit(body)
   }
 
@@ -429,9 +440,9 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
           <div className='col-12'>
             <button
               className='btn btn-sm btn-primary w-100'
-              disabled={!isValid || !treatments.length}
+              disabled={!isValid || !treatments.length || isLoading}
             >
-              Book
+              {isLoading ? <Spinner color='white' size='sm' animation='border' /> : 'Book'}
             </button>
           </div>
         </div>

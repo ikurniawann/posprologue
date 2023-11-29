@@ -27,6 +27,7 @@ import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvi
 import {Spinner} from 'react-bootstrap'
 import {useAuth} from '../auth'
 import {capitalizeEachWord} from '@/app/utils'
+import {FormStateProvider} from '../order/core/FormStateProvider'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
@@ -475,7 +476,9 @@ const BookOrderWrapper = () => {
       <BookOrderProvider>
         <UnAssignedOrderProvider>
           <AssignedOrderProvider>
-            <BookOrderPage />
+            <FormStateProvider>
+              <BookOrderPage />
+            </FormStateProvider>
           </AssignedOrderProvider>
         </UnAssignedOrderProvider>
       </BookOrderProvider>

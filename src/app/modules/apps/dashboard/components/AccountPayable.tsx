@@ -265,7 +265,7 @@ function getChartOptions(height: number): ApexOptions {
         },
       },
       tooltip: {
-        enabled: true,
+        enabled: false,
         formatter: undefined,
         offsetY: 0,
         style: {
@@ -306,6 +306,8 @@ function getChartOptions(height: number): ApexOptions {
       },
     },
     tooltip: {
+      enabled: false,
+      enabledOnSeries: undefined,
       style: {
         fontSize: '12px',
       },

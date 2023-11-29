@@ -1,9 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, {useEffect, useRef} from 'react'
-import ApexCharts, {ApexOptions} from 'apexcharts'
-import { KTIcon } from '../../../../_metronic/helpers'
+import ApexCharts, { ApexOptions } from 'apexcharts'
+import React, { useEffect, useRef } from 'react'
 import { getCSSVariableValue } from '../../../../_metronic/assets/ts/_utils'
-import { Dropdown1 } from '../../../../_metronic/partials'
 import { useThemeMode } from '../../../../_metronic/partials'
 
 type Props = {
@@ -178,6 +176,8 @@ const chartOptions = (chartHeight: string, chartColor: string): ApexOptions => {
       },
     },
     tooltip: {
+      enabled: false,
+      enabledOnSeries: undefined,
       style: {
         fontSize: '12px',
       },
@@ -196,4 +196,5 @@ const chartOptions = (chartHeight: string, chartColor: string): ApexOptions => {
   }
 }
 
-export {SimpleLineChart}
+export { SimpleLineChart }
+

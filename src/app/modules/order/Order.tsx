@@ -7,11 +7,13 @@ import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {Outlet} from '../outlet/core/_models'
 import {createOrder} from './core/_requests'
 import {ModalProvider, useSelectTreatmentModal} from './core/_ModalProvider'
+import {FormStateProvider, useBookingFormState} from './core/FormStateProvider'
 
 const OrderPage: FC = () => {
   const {id} = useParams()
   const [outlet, setOutlet] = useState<Outlet | undefined>(undefined)
   const {showSuccessModal} = useSelectTreatmentModal()
+  const {setIsLoading} = useBookingFormState()
 
   const getOutletData = async () => {
     try {
@@ -36,6 +38,8 @@ const OrderPage: FC = () => {
       }
     } catch (error) {
       console.error(error)
+    } finally {
+      setIsLoading(false)
     }
   }
 
@@ -66,9 +70,11 @@ const OrderPage: FC = () => {
 const OrderWrapper: FC = () => {
   return (
     <>
-      <ModalProvider>
-        <OrderPage />
-      </ModalProvider>
+      <FormStateProvider>
+        <ModalProvider>
+          <OrderPage />
+        </ModalProvider>
+      </FormStateProvider>
     </>
   )
 }

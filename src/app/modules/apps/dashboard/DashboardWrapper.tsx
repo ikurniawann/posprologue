@@ -1,16 +1,15 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC, useLayoutEffect} from 'react'
-import {useIntl} from 'react-intl'
+import { FC } from 'react'
+import { useIntl } from 'react-intl'
 
-import {MonthlyTransaction} from './components/MonthlyTransaction'
-import {MonthlyQtyTransaction} from './components/MonthlyQtyTransaction'
-import {AccountPayable} from './components/AccountPayable'
-import {AccountMovable} from './components/AccountMovable'
-import {TopEmployees} from './components/TopEmployee'
-import {InventoryAsset} from './components/InventoryAsset'
-import {InventoryCategory} from './components/InventoryCategory'
-import {InventoryRestock} from './components/InventoryRestorck'
-import {PageTitle} from '../../../../_metronic/layout/core'
+import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
+import { PageTitle } from '../../../../_metronic/layout/core'
+import { AccountMovable } from './components/AccountMovable'
+import { AccountPayable } from './components/AccountPayable'
+import { InventoryAsset } from './components/InventoryAsset'
+import { InventoryCategory } from './components/InventoryCategory'
+import { InventoryRestock } from './components/InventoryRestorck'
+import { TopEmployees } from './components/TopEmployee'
 
 const DashboardPage: FC = () => {
   return (
@@ -19,13 +18,47 @@ const DashboardPage: FC = () => {
       <div className='row g-5 g-xl-10 mb-5 mb-xl-10'>
         {/* begin::Col */}
         <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3'>
-          <MonthlyTransaction className='col-12 shadow-wit' />
+          <BarChart
+            className='area-wib shadow-wit'
+            color='primary'
+            title='Sales'
+            subtitle=''
+            series={[
+              {
+                name: 'Net Profit',
+                data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
+              },
+              {
+                name: 'Revenue',
+                data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+              },
+            ]}
+            categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+            total={80500000}
+          />
         </div>
         {/* end::Col */}
 
         {/* begin::Col */}
         <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3'>
-          <MonthlyQtyTransaction className='col-12 shadow-wit' />
+          <BarChart
+            className='area-wib shadow-wit'
+            color='success'
+            title='Orders'
+            subtitle=''
+            series={[
+              {
+                name: 'Net Profit',
+                data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
+              },
+              {
+                name: 'Revenue',
+                data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+              },
+            ]}
+            categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+            total={80500000}
+          />
         </div>
         {/* end::Col */}
 
@@ -79,4 +112,4 @@ const DashboardWrapper: FC = () => {
   )
 }
 
-export {DashboardWrapper}
+export { DashboardWrapper }

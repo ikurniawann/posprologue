@@ -1,9 +1,7 @@
-import {InventoryAsset} from '../apps/dashboard/components/InventoryAsset'
-import {RevenueSharingHistory} from './components/ReveueSharingHistroy'
-import {ServiceSharingHistory} from './components/ServiceSharingHistory'
-import TopOutlets from './components/TopOutlets'
+import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
+import { InventoryAsset } from '../apps/dashboard/components/InventoryAsset'
 import TopCities from './components/TopCities'
-import {RevenueSharingChart} from './components/RevenueSharingChart'
+import TopOutlets from './components/TopOutlets'
 
 const Overview = () => {
   return (
@@ -66,27 +64,102 @@ const Overview = () => {
 
       <div className='row g-5 g-xl-8 pt-10'>
         <div className='col-xl-6'>
-          <RevenueSharingHistory className='card-flush shadow-wit' />
-          <ServiceSharingHistory className='card-flush mt-10 shadow-wit' />
+          <BarChart
+            className='area-wib shadow-wit'
+            color='success'
+            title='Revenue Sharing History'
+            subtitle=''
+            height='465px'
+            series={[
+              {
+                name: 'Net Profit',
+                data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
+              },
+              {
+                name: 'Revenue',
+                data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+              },
+            ]}
+            categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+            total={80500000}
+          />
+          <BarChart
+            className='mt-10 area-wib shadow-wit'
+            color='primary'
+            title='Service Sharing History'
+            subtitle=''
+            height='465px'
+            series={[
+              {
+                name: 'Net Profit',
+                data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
+              },
+              {
+                name: 'Revenue',
+                data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+              },
+            ]}
+            categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+            total={80500000}
+          />
         </div>
         <div className='col-xl-6'>
-          <RevenueSharingChart
+          <BarChart
             className='area-wib shadow-wit'
             color='info'
             title='Revenue & Service Sharing'
             subtitle='Area WIB'
+            height='250px'
+            series={[
+              {
+                name: 'Net Profit',
+                data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
+              },
+              {
+                name: 'Revenue',
+                data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+              },
+            ]}
+            categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+            total={80500000}
           />
-          <RevenueSharingChart
+          <BarChart
             className='area-wib mt-10 shadow-wit'
             color='warning'
             title='Revenue & Service Sharing'
             subtitle='Area WITA'
+            height='250px'
+            series={[
+              {
+                name: 'Net Profit',
+                data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
+              },
+              {
+                name: 'Revenue',
+                data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+              },
+            ]}
+            categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+            total={80500000}
           />
-          <RevenueSharingChart
+          <BarChart
             className='area-wib mt-10 shadow-wit'
             color='primary'
             title='Revenue & Service Sharing'
             subtitle='Area WIT'
+            height='250px'
+            series={[
+              {
+                name: 'Net Profit',
+                data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
+              },
+              {
+                name: 'Revenue',
+                data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+              },
+            ]}
+            categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+            total={80500000}
           />
         </div>
       </div>
