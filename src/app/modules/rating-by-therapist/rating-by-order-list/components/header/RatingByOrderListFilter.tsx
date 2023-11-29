@@ -1,17 +1,20 @@
+import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
+import {FilterDropdownArea} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownArea'
+import {FilterDropdownBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
+import {FilterDropdownCity} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownCity'
+import {FilterDropdownEmployee} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownEmployee'
+import {FilterDropdownProvince} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownProvince'
+import {FilterDropdownSubBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownSubBrand'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {KTIcon} from '@/_metronic/helpers'
-import {useEffect, useState} from 'react'
-import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import clsx from 'clsx'
 import moment, {Moment} from 'moment'
+import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {FilterDropdownBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
-import {FilterDropdownSubBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownSubBrand'
-import {FilterDropdownArea} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownArea'
-import {FilterDropdownProvince} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownProvince'
-import {FilterDropdownCity} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownCity'
-import {FilterDropdownEmployee} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownEmployee'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilterRatingByTherapist} from '../../../core/_models'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -28,46 +31,61 @@ const optionsRating = [
 ]
 
 const RatingByOrderListFilter = () => {
-  //   const {updateState} = useQueryRequest()
-  //   const [filterValue, setFilterValue] = useState(initialFilter.filter)
-  const [category, setCategory] = useState<any>(null)
+  const {updateState} = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilterRatingByTherapist.filter)
+  const [brand, setBrand] = useState<any>()
+  const [subBrand, setSubBrand] = useState<any>()
+  const [area, setArea] = useState<any>()
+  const [city, setCity] = useState<any>()
   const [province, setProvince] = useState<any>(null)
   const [startDate, setStartDate] = useState<Moment | null>(moment())
   const [endDate, setEndDate] = useState<Moment | null>(moment())
-  //   const {isLoading} = useQueryResponse()
+  const [outlet, setOutlet] = useState<any>()
+  const [employee, setEmployee] = useState<any>()
+  const [rating, setRating] = useState<any>()
+  const {isLoading} = useQueryResponse()
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    // setFilterValue(initialFilter.filter)
-    setCategory(null)
-    // updateState({filter: initialFilter.filter})
+    setFilterValue(initialFilterRatingByTherapist.filter)
+    setBrand(null)
+    setSubBrand(null)
+    setArea(null)
+    setCity(null)
+    setProvince(null)
+    setStartDate(moment())
+    setEndDate(moment())
+    setOutlet(null)
+    setEmployee(null)
+    setRating(null)
+    updateState({filter: initialFilterRatingByTherapist.filter})
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: filterValue,
-    //   ...updateState,
-    // })
+    updateState({
+      filter: filterValue,
+      ...updateState,
+    })
   }
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
     setStartDate(start)
     setEndDate(end)
-    // setFilterValue({
-    //   ...filterValue,
-    //   set_created_at_range: Boolean(start && end),
-    //   created_at_from: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-    //   created_at_to: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-    // })
+    setFilterValue({
+      ...filterValue,
+      set_date: Boolean(start && end),
+      start_date_value: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      end_date_value: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+    })
   }
 
   return (
     <>
       <button
-        // disabled={isLoading}
+        disabled={isLoading}
         type='button'
         className='btn btn-light-primary me-3'
         data-kt-menu-trigger='click'
@@ -92,21 +110,52 @@ const RatingByOrderListFilter = () => {
               <div className='col-4'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Brand:</label>
-                  <FilterDropdownBrand onValueChange={(newValue) => {}} />
+                  <FilterDropdownBrand
+                    currentValue={brand}
+                    onValueChange={(newValue) => {
+                      setBrand(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        set_brand: Boolean(newValue),
+                        brand_value: newValue?.value,
+                      })
+                    }}
+                  />
                 </div>
               </div>
 
               <div className='col-4'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-                  <FilterDropdownSubBrand onValueChange={(newValue) => {}} />
+                  <FilterDropdownSubBrand
+                    currentValue={subBrand}
+                    onValueChange={(newValue) => {
+                      setSubBrand(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        set_sub_brand: Boolean(newValue),
+                        sub_brand_value: newValue?.value,
+                      })
+                    }}
+                  />
                 </div>
               </div>
 
               <div className='col-4'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Area:</label>
-                  <FilterDropdownArea options={optionsArea} value={null} />
+                  <FilterDropdownArea
+                    options={optionsArea}
+                    onChange={(newValue: any) => {
+                      setArea(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        set_area: Boolean(newValue),
+                        area_value: newValue?.value,
+                      })
+                    }}
+                    value={area}
+                  />
                 </div>
               </div>
 
@@ -114,8 +163,14 @@ const RatingByOrderListFilter = () => {
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Province:</label>
                   <FilterDropdownProvince
+                    currentValue={province}
                     onValueChange={(newValue) => {
                       setProvince(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        region_value: newValue?.value,
+                        set_region: Boolean(newValue),
+                      })
                     }}
                   />
                 </div>
@@ -124,7 +179,18 @@ const RatingByOrderListFilter = () => {
               <div className='col-4'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>City:</label>
-                  <FilterDropdownCity province={province} onValueChange={(newValue) => {}} />
+                  <FilterDropdownCity
+                    currentValue={city}
+                    province={province}
+                    onValueChange={(newValue) => {
+                      setCity(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        set_city: Boolean(newValue),
+                        city_value: newValue?.value,
+                      })
+                    }}
+                  />
                 </div>
               </div>
 
@@ -186,21 +252,52 @@ const RatingByOrderListFilter = () => {
               <div className='col-4'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Outlet:</label>
-                  <FilterDropdownOutlet onValueChange={(newValue) => {}} />
+                  <FilterDropdownOutlet
+                    currentValue={outlet}
+                    onValueChange={(newValue) => {
+                      setOutlet(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        outlet_guid_value: newValue?.value,
+                        set_outlet_guid: Boolean(newValue),
+                      })
+                    }}
+                  />
                 </div>
               </div>
 
               <div className='col-4'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Employee:</label>
-                  <FilterDropdownEmployee onValueChange={(newValue) => {}} />
+                  <FilterDropdownEmployee
+                    currentValue={employee}
+                    onValueChange={(newValue: any) => {
+                      setEmployee(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        employee_name_value: newValue?.label,
+                        set_employee_name: Boolean(newValue),
+                      })
+                    }}
+                  />
                 </div>
               </div>
 
               <div className='col-4'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Rating:</label>
-                  <FilterDropdownArea options={optionsRating} value={null} />
+                  <FilterDropdownArea
+                    options={optionsRating}
+                    value={rating}
+                    onChange={(newValue: any) => {
+                      setRating(newValue)
+                      // setFilterValue({
+                      //   ...filterValue,
+                      //   rating_value: newValue?.value,
+                      //   set_rating: Boolean(newValue),
+                      // })
+                    }}
+                  />
                 </div>
               </div>
             </div>
@@ -209,7 +306,7 @@ const RatingByOrderListFilter = () => {
           <div className='d-flex justify-content-end'>
             <button
               type='button'
-              //   disabled={isLoading}
+              disabled={isLoading}
               onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
               data-kt-menu-dismiss='true'
@@ -218,7 +315,7 @@ const RatingByOrderListFilter = () => {
               Reset
             </button>
             <button
-              //   disabled={isLoading}
+              disabled={isLoading}
               type='button'
               onClick={filterData}
               className='btn btn-primary fw-bold px-6'

@@ -1,0 +1,398 @@
+[
+  {
+    "name": "Dashboard",
+    "to": "/dashboard",
+    "icon": "element-11"
+  },
+  {
+    "name": "Report",
+    "to": null,
+    "icon": null,
+    "child": [
+      {
+        "name": "Sales",
+        "to": "/report/sales",
+        "icon": "chart-simple-3",
+        "child": [
+          {
+            "name": "Revenue Sharing",
+            "to": "/report/sales/revenue-sharing",
+            "icon": "dollar"
+          },
+          {
+            "name": "Sales vs Forecast",
+            "to": "/report/sales/sales-forecast",
+            "icon": "dollar"
+          },
+          {
+            "name": "Rush Hour",
+            "to": "/report/sales/rush-hour",
+            "icon": "dollar"
+          },
+          {
+            "name": "Trend Analysis",
+            "to": "/report/sales/trend-analysis",
+            "icon": "dollar"
+          },
+          {
+            "name": "Sales By Product",
+            "to": "/report/sales/sales-by-product/list",
+            "icon": "dollar"
+          },
+          {
+            "name": "Sales by Payment Channel",
+            "to": "/report/sales/sales-payment-channel/list",
+            "icon": "dollar"
+          }
+        ]
+      },
+      {
+        "name": "Rating",
+        "to": "/report/rating-by-order/list",
+        "icon": "star",
+        "child": [
+          {
+            "name": "Rating by Order",
+            "to": "/report/rating-by-order/list",
+            "icon": "star"
+          },
+          {
+            "name": "Rating by Therapist",
+            "to": "/report/rating-by-therapist/list",
+            "icon": "star"
+          }
+        ]
+      },
+      {
+        "name": "KPI",
+        "to": "/apps/KPI/Home",
+        "icon": "chart-simple-3",
+        "child": [
+          {
+            "name": "KPI",
+            "to": "/apps/KPI/Home",
+            "icon": "chart-line"
+          },
+          {
+            "name": "KPI Therapist",
+            "to": "/apps/KPI/therapist",
+            "icon": "chart-line-up"
+          },
+          {
+            "name": "KPI Manager",
+            "to": "/apps/KPI/manager",
+            "icon": "chart-line-down"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Human Resources",
+    "to": null,
+    "icon": null,
+    "child": [
+      {
+        "name": "Employee",
+        "to": "/human-resources/employee/list",
+        "icon": "profile-user"
+      },
+      {
+        "name": "Contract Employee",
+        "to": "/human-resources/contract-employee/list",
+        "icon": "book-open"
+      },
+      {
+        "name": "Attendance",
+        "to": "/human-resources/attendance/list",
+        "icon": "delivery-door"
+      },
+      {
+        "name": "Perbantuan Therapist",
+        "to": "/user-management/assistance-therapist/list",
+        "icon": "profile-user"
+      },
+      {
+        "name": "Mapping Outlet PIC",
+        "to": "/user-management/mapping-outlet-pic/list",
+        "icon": "setting"
+      }
+    ]
+  },
+  {
+    "name": "User Management",
+    "to": null,
+    "icon": null,
+    "child": [
+      {
+        "name": "User Management",
+        "to": "/user-management/user-management/list",
+        "icon": "setting"
+      },
+      {
+        "name": "Approval Configuration",
+        "to": "/apps/user-management/approval-configuration/list",
+        "icon": "setting"
+      }
+    ]
+  },
+  {
+    "name": "Outlet Management",
+    "to": null,
+    "icon": null,
+    "child": [
+      {
+        "name": "Outlet",
+        "to": "/master-data/outlet/list",
+        "icon": "shop"
+      },
+      {
+        "name": "Hotel",
+        "to": "/apps/partner-organization/partner/list",
+        "icon": "delivery-door"
+      },
+      {
+        "name": "Hotel Partnership Contract",
+        "to": "/master-data/outlet/partnership-contract/list",
+        "icon": "book-open"
+      },
+      {
+        "name": "CMS",
+        "to": "/sales-marketing/cms/list",
+        "icon": "book"
+      }
+    ]
+  },
+  {
+    "name": "Product",
+    "to": null,
+    "icon": null,
+    "child": [
+      {
+        "name": "Product",
+        "icon": "tag",
+        "to": "/master-data/product/list",
+        "child": [
+          {
+            "name": "Product",
+            "icon": "tag",
+            "to": "/master-data/product/list"
+          },
+          {
+            "name": "Category",
+            "icon": "category",
+            "to": "/master-data/product/category/list"
+          },
+          {
+            "name": "Collection",
+            "icon": "category",
+            "to": "/master-data/product/collection/list"
+          },
+          {
+            "name": "Price",
+            "icon": "category",
+            "to": "/master-data/product/product-price"
+          }
+        ]
+      },
+      {
+        "name": "Stock Product",
+        "icon": "package",
+        "to": "/master-data/product/product-stock/list",
+        "child": [
+          {
+            "name": "Stock",
+            "icon": "category",
+            "to": "/master-data/product/product-stock/list"
+          },
+          {
+            "name": "Product",
+            "icon": "tag",
+            "to": "/master-data/product/product-stock/stock-opname"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Raw Material",
+    "icon": null,
+    "to": null,
+    "child": [
+      {
+        "name": "Raw Material",
+        "to": "/master-data/raw-material/list",
+        "icon": "package",
+        "child": [
+          {
+            "name": "Raw Material",
+            "to": "/master-data/raw-material/list",
+            "icon": "package"
+          },
+          {
+            "name": "Category",
+            "to": "/master-data/raw-material/category/list",
+            "icon": "category"
+          },
+          {
+            "name": "Price",
+            "to": "/master-data/raw-material/raw-material-price",
+            "icon": "category"
+          }
+        ]
+      },
+      {
+        "name": "Stock Raw Material",
+        "to": "/master-data/raw-material/list",
+        "icon": "package",
+        "child": [
+          {
+            "name": "Stock",
+            "to": "/master-data/stock-raw-material/stock/list",
+            "icon": "category"
+          },
+          {
+            "name": "Stock Opname",
+            "to": "/master-data/stock-raw-material/stock-opname",
+            "icon": "category"
+          }
+        ]
+      },
+      {
+        "name": "Purchase Order",
+        "to": "/raw-material/purchase-order/list",
+        "icon": "category",
+        "child": [
+          {
+            "name": "Supplier",
+            "to": "/raw-material/purchase-order/supplier/list",
+            "icon": "category"
+          },
+          {
+            "name": "Purchase Order",
+            "to": "/raw-material/purchase-order/list",
+            "icon": "category"
+          },
+          {
+            "name": "Approval Purchase Order",
+            "to": "/raw-material/purchase-order/approval/list",
+            "icon": "category"
+          },
+          {
+            "name": "Receive Purchase Order",
+            "to": "/raw-material/purchase-order/receive/list",
+            "icon": "category"
+          }
+        ]
+      },
+      {
+        "name": "Transfer",
+        "to": "/raw-material/transfer/list",
+        "icon": "category",
+        "child": [
+          {
+            "name": "Request",
+            "to": "/raw-material/transfer/request/list",
+            "icon": "category"
+          },
+          {
+            "name": "Transfer",
+            "to": "/raw-material/transfer/list",
+            "icon": "category"
+          },
+          {
+            "name": "Receive",
+            "to": "/raw-material/transfer/receive/list",
+            "icon": "category"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sales & Marketing",
+    "icon": null,
+    "to": null,
+    "child": [
+      {
+        "name": "Point of Sale",
+        "icon": "finance-calculator",
+        "to": "/app/store/pos"
+      },
+      {
+        "name": "Transaction History",
+        "icon": "note-2",
+        "to": "/apps/transaction-history"
+      },
+      {
+        "name": "Transaction Report",
+        "icon": "book",
+        "to": "/apps/report-transaction"
+      },
+      {
+        "name": "Book Order",
+        "icon": "tablet-book",
+        "to": "/apps/order/book-order"
+      },
+      {
+        "name": "Order List",
+        "icon": "notepad",
+        "to": "/apps/order/list"
+      },
+      {
+        "name": "Customer",
+        "icon": "people",
+        "to": "/sales-marketing/customer/list"
+      },
+      {
+        "name": "Budget Configuration",
+        "icon": "people",
+        "to": "/sales-marketing/forecase-target-sales/list"
+      }
+    ]
+  },
+  {
+    "name": "Finance & Accounting",
+    "icon": null,
+    "to": null,
+    "child": [
+      {
+        "name": "Chart of Account",
+        "icon": "book",
+        "to": "/finance-of-accounting/chart-of-account/list"
+      },
+      {
+        "name": "Journal Entry",
+        "icon": "book",
+        "to": "/finance-of-accounting/journal-entry"
+      },
+      {
+        "name": "Journal History",
+        "icon": "chart-simple-3",
+        "to": "/finance-of-accounting/journal-history/list"
+      },
+      {
+        "name": "General Ledger",
+        "icon": "chart-simple-3",
+        "to": "/finance-of-accounting/general-ledger/list"
+      }
+    ]
+  },
+  {
+    "name": "Invoice",
+    "icon": null,
+    "to": null,
+    "child": [
+      {
+        "name": "Purchase Order Invoice",
+        "icon": "dollar",
+        "to": "/invoice/purchase-order-invoice/list"
+      },
+      {
+        "name": "Sales Invoice",
+        "icon": "dollar",
+        "to": "/invoice/sales-invoices/list"
+      }
+    ]
+  }
+]
