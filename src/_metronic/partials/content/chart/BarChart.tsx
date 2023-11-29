@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import ApexCharts, { ApexOptions } from 'apexcharts'
 import React, { useEffect, useRef } from 'react'
 import { FormattedNumber } from 'react-intl'
