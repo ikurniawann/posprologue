@@ -58,8 +58,19 @@ const MonthlyPage = () => {
           <RevenueSharingChart
             className='area-wib shadow-wit mb-5'
             color='info'
-            title='Attendance'
-            subtitle='Area WIB'
+            title='Attendance Trends'
+            series={[
+              {
+                name: 'Actual Working Hours',
+                data: [70, 135, 17, 140, 160, 100],
+              },
+              {
+                name: 'Target Working Hours',
+                data: [160, 160, 160, 160, 160, 160],
+              },
+            ]}
+            categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
+            total={622}
           />
         </div>
       </div>
