@@ -6,31 +6,14 @@ import { PageTitle, useLayout } from '../../../../_metronic/layout/core'
 import { ModalProvider } from '../../order/core/_ModalProvider'
 import { JournalHistoryListFilter } from './components/header/JournalHistoryListFilter'
 import { JournalHistorySearchComponent } from './components/header/JournalHistorySearchComponent'
-import { JournalHistoryListPagination } from './components/pagination/JournalHistoryListPagination'
-import { CustomHeaderColumn } from './table/columns/CustomHeaderColumn'
-import { CustomRow } from './table/columns/CustomRow'
 import { journalHistoryColumns } from './table/columns/_columns'
 import { JournalHistoryListToolbar } from './components/header/JournalHistoryListToolbar'
 import { QueryResponseProvider, useQueryResponseData, useQueryResponseLoading } from '../core/QueryResponseProvider'
-import { JournalHistoryListLoading } from './components/loading/JournalHistoryListLoading'
-import { JournalHistory } from '../core/_models'
 import { QueryRequestProvider } from '../core/QueryRequestProvider'
 import { ListViewProvider } from '../core/ListViewProvider'
+import JournalHistoryTable from './table/JournalHistoryTable'
 
 const JournalHistoryListPage: FC = () => {
-  // const columns = useMemo(() => outletColumns, [])
-  // const {getTableBodyProps, getTableProps, headers, rows, prepareRow} = useTable({
-  //   columns,
-  //   data: JournalHistoryDummyState,
-  // })
-  const users = useQueryResponseData()
-  const isLoading = useQueryResponseLoading()
-  const data = useMemo(() => users, [users])
-  const columns = useMemo(() => journalHistoryColumns, [])
-  const { getTableProps, getTableBodyProps, headers, rows, prepareRow } = useTable({
-    columns,
-    data,
-  })
 
   return (
     <>
@@ -50,41 +33,7 @@ const JournalHistoryListPage: FC = () => {
             </div>
             {/* end::Card toolbar */}
           </div>
-          <KTCardBody className='py-4'>
-            <div className='table-responsive'>
-              <table
-                id='kt_table_transaction_history'
-                className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
-                {...getTableProps()}
-              >
-                <thead>
-                  <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                    {headers.map((column: ColumnInstance<JournalHistory>) => (
-                      <CustomHeaderColumn key={column.id} column={column} />
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
-                  {rows.length > 0 ? (
-                    rows.map((row: Row<JournalHistory>, i) => {
-                      prepareRow(row)
-                      return <CustomRow row={row} key={`row-${i}-${row.id}`} />
-                    })
-                  ) : (
-                    <tr>
-                      <td colSpan={8}>
-                        <div className='d-flex text-center w-100 align-content-center justify-content-center'>
-                          No matching records found
-                        </div>
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-            <JournalHistoryListPagination />
-            {isLoading && <JournalHistoryListLoading />}
-          </KTCardBody>
+          <JournalHistoryTable />
         </KTCard>
       </ModalProvider>
     </>
