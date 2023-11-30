@@ -3,16 +3,16 @@ import clsx from 'clsx'
 import {FC} from 'react'
 import {toAbsoluteUrl} from '../../../../../../_metronic/helpers'
 import {Image} from '@/_metronic/partials/content/image/Image'
-import {Product} from '../../../core/_models'
+import {RawMaterialStockOpname} from '../../../core/_models'
 
 type Props = {
-  product: Product
+  product: RawMaterialStockOpname
 }
 
 const RawMaterialStockOpnameDetailInfoCell: FC<Props> = ({product}) => (
   <div className='d-flex align-items-center'>
     <Image
-      src={product?.image_thumbnail_url}
+      src={product?.guid}
       className='rounded w-65px h-65px object-fit-cover'
       placeholder='https://placehold.co/500'
       placeholderType='image/png'

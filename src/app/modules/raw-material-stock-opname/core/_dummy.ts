@@ -1,6 +1,6 @@
-import {Product} from './_models'
+import {RawMaterialStockOpname} from './_models'
 
-export const dummyProduct: Array<Product> = [
+export const dummyProduct: Array<RawMaterialStockOpname> = [
   // {
   //   photo: 'https://placehold.co/400x400',
   //   name: 'Product A',

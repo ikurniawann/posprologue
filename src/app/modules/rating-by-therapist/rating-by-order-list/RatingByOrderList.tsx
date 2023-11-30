@@ -2,6 +2,8 @@ import {KTCard} from '@/_metronic/helpers'
 import {Modal} from 'react-bootstrap'
 import {IntlProvider} from 'react-intl'
 import {ModalRatingProvider, useModalRating} from '../core/ModalRatingProvider'
+import {QueryRequestProvider} from '../core/QueryRequestProvider'
+import {QueryResponseProvider} from '../core/QueryResponseProvider'
 import {RatingByOrderListHeader} from './components/header/RatingByOrderHeader'
 import {RatingByOrderDetailModal} from './components/modal/RatingByOrderDetailModal'
 import {RatingByOrderTable} from './table/RatingByOrderTable'
@@ -30,11 +32,15 @@ const RatingByOrderList = () => {
 const RatingByOrderWrapper = () => {
   return (
     <>
-      <IntlProvider locale='id'>
-        <ModalRatingProvider>
-          <RatingByOrderList />
-        </ModalRatingProvider>
-      </IntlProvider>
+      <QueryRequestProvider>
+        <QueryResponseProvider>
+          <IntlProvider locale='id'>
+            <ModalRatingProvider>
+              <RatingByOrderList />
+            </ModalRatingProvider>
+          </IntlProvider>
+        </QueryResponseProvider>
+      </QueryRequestProvider>
     </>
   )
 }

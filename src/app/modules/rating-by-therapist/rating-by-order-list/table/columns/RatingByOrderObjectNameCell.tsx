@@ -1,8 +1,8 @@
 import {FC} from 'react'
-import {RatingByOrder} from '../../../core/_models'
+import {RatingByTherapist} from '../../../core/_models'
 
 type Props = {
-  order: RatingByOrder
+  order: RatingByTherapist
   name: string
 }
 

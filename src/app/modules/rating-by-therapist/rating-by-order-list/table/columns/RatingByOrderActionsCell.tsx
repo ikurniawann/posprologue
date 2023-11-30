@@ -7,13 +7,13 @@ import {ID, KTIcon, QUERIES} from '@/_metronic/helpers'
 // import {useListView} from '../../../core/ListViewProvider'
 // import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useSwal} from '@/app/core/SwalProvider'
-import {RatingByOrder} from '../../../core/_models'
 import {useModalRating} from '../../../core/ModalRatingProvider'
+import {RatingByTherapist} from '../../../core/_models'
 // import {deleteProduct} from '../../../core/_requests'
 // import {deleteUser} from '../../core/_requests'
 
 type Props = {
-  order: RatingByOrder
+  order: RatingByTherapist
 }
 
 const RatingByOrderActionsCell: FC<Props> = ({order}) => {

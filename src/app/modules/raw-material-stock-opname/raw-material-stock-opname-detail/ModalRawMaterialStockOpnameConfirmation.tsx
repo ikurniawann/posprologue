@@ -1,3 +1,4 @@
+import { RawMaterialStockOpname } from "@/app/modules/raw-material-stock-opname/core/_models"
 import { RawMaterialStockOpnameConfirmationList } from "@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/RawMaterialStockOpnameConfirmationList"
 import { FC } from "react"
 import { Modal } from "react-bootstrap"
@@ -5,17 +6,13 @@ import { Modal } from "react-bootstrap"
 type Props = {
   show: boolean
   closeModal: () => void
-  rawMaterials?: any
-  onSuccess?: () => void
-  isUpdate?: boolean
+  onSuccess?: any
 }
 
 const ModalRawMaterialStockOpnameConfirmation: FC<Props> = ({
   show,
   closeModal,
-  rawMaterials,
   onSuccess,
-  isUpdate = false,
 }) => {
   return (
     <Modal className='modal fade' dialogClassName='modal-xl' show={show} onHide={closeModal}>
@@ -27,8 +24,8 @@ const ModalRawMaterialStockOpnameConfirmation: FC<Props> = ({
             <button onClick={closeModal} className='btn btn-light me-5'>
               Cancel
             </button>
-          <button onClick={closeModal} className='btn bg-transparent border border-primary text-primary me-5'>Save as Draft</button>
-          <button onClick={closeModal} className='btn btn-primary'>Submit for Approval</button>
+          <button onClick={() => onSuccess("Draft")} className='btn bg-transparent border border-primary text-primary me-5'>Save as Draft</button>
+          <button onClick={() => onSuccess("Waiting For Approval")} className='btn btn-primary'>Submit for Approval</button>
         </div>
       </div>
     </Modal>

@@ -1,82 +1,77 @@
-export type RatingByOrder = {
-  order_id: string
-  brand: RatingByOrderBrand
-  sub_brand: RatingByOrderSubBrand
-  area: string
-  province: string
-  outlet: RatingByOrderOutlet
-  therapist: RatingByOrderEmployee
-  customer: RatingByOrderCustomer
-  total: number
-  rating: number
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+
+export type RatingByTherapist = {
+  outlet?: Outlet
+  employee?: Employee
+  total_qty?: number
+  avg_rating?: number
+  total_order?: number
+  total_grandtotal?: number
 }
 
-export type RatingByOrderBrand = {
-  name: string
+export type Employee = {
+  guid?: string
+  name?: string
 }
 
-export type RatingByOrderSubBrand = {
-  name: string
+export type Outlet = {
+  area?: string
+  guid?: string
+  name?: string
+  city_id?: string
+  city_name?: string
+  region_id?: string
+  region_name?: string
 }
 
-export type RatingByOrderOutlet = {
-  name: string
+export type FilterRatingByTherapist = {
+  set_date?: boolean
+  end_date_value?: string
+  start_date_value?: string
+  outlet_guid_value?: any[]
+  set_outlet_guid?: boolean
+  employee_name_value?: string
+  set_employee_name?: boolean
+  area_value?: string
+  set_area?: boolean
+  region_value?: string
+  set_region?: boolean
+  city_value?: string
+  set_city?: boolean
+  brand_value?: string
+  set_brand?: boolean
+  sub_brand_value?: string
+  set_sub_brand?: boolean
 }
 
-export type RatingByOrderEmployee = {
-  name: string
-}
+export type ListRatingByTherapistResponse = BaseResponse<Array<RatingByTherapist>>
+export type FilterRatingByTherapistRequest = BaseRequest<FilterRatingByTherapist>
 
-export type RatingByOrderCustomer = {
-  name: string
-  phone: string
-}
-
-export const dummyDataRatingByOrder: Array<RatingByOrder> = [
-  {
-    order_id: 'ORD0001',
-    brand: {
-      name: 'Brand Name',
-    },
-    sub_brand: {
-      name: 'Sub Brand Name',
-    },
-    area: 'WIB',
-    province: 'Banten',
-    outlet: {
-      name: 'Outlet Tanggerang',
-    },
-    therapist: {
-      name: 'Banu Rusman',
-    },
-    customer: {
-      name: 'Arie Anggono',
-      phone: '081234567890',
-    },
-    total: 500000,
-    rating: 5,
+const initialFilterRatingByTherapist: FilterRatingByTherapistRequest = {
+  filter: {
+    set_date: false,
+    end_date_value: '',
+    start_date_value: '',
+    outlet_guid_value: [],
+    set_outlet_guid: false,
+    employee_name_value: '',
+    set_employee_name: false,
+    area_value: '',
+    set_area: false,
+    region_value: '',
+    set_region: false,
+    city_value: '',
+    set_city: false,
+    brand_value: '',
+    set_brand: false,
+    sub_brand_value: '',
+    set_sub_brand: false,
   },
-  {
-    order_id: 'ORD0002',
-    brand: {
-      name: 'Brand Name',
-    },
-    sub_brand: {
-      name: 'Sub Brand Name',
-    },
-    area: 'WIB',
-    province: 'Jawa Barat',
-    outlet: {
-      name: 'Outlet Bandung',
-    },
-    therapist: {
-      name: 'Yogie',
-    },
-    customer: {
-      name: 'Arie Anggono',
-      phone: '081234567890',
-    },
-    total: 350000,
-    rating: 3,
-  },
-]
+  limit: 100,
+  page: 1,
+  order: 'created_at',
+  sort: 'DESC',
+}
+
+export {initialFilterRatingByTherapist}
