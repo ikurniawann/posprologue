@@ -98,7 +98,7 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     ),
     id: 'Quantity',
     Cell: ({ ...props }) => (
-      <ProductActionsCell id={props.data[props.row.index].guid} />
+      <ProductActionsCell id={props.data[props.row.index].guid} status={props.data[props.row.index].stock_opname_status} />
     ),
   },
 ]

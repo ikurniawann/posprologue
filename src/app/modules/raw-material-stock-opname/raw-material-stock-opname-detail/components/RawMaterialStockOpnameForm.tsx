@@ -94,7 +94,7 @@ const RawMaterialStockOpnameForm = () => {
       ...values,
       guid: id ? id : undefined,
       outlet_id: outletId,
-      stock_opname_status: !id ? status : data?.stock_opname_status,
+      stock_opname_status: status,
       stock_opname_detail: !id ? stockOpnameDetail : undefined
     }
 
