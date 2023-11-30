@@ -30,7 +30,7 @@ const RawMaterialStockOpnameDetailActualStockCell: FC<Props> = ({
   tableProps
 }) => {
   const {id} = useParams()
-  const {updateStockOpnameDetail, stockOpnameData} = useStockOpnameDetail()
+  const {updateStockOpnameDetail, stockOpnameData, setInitialUnitForEdit} = useStockOpnameDetail()
   const [options, setOptions] = useState<any[]>([
     {
       label: tableProps.data[tableProps.row.index]?.small_unit_name,
@@ -73,13 +73,14 @@ const RawMaterialStockOpnameDetailActualStockCell: FC<Props> = ({
           type: tableProps.data[tableProps.row.index]?.unit_type
         }
       ])
+      setSelectedOption({
+        label: tableProps.data[tableProps.row.index]?.unit_name_selected,
+        value: tableProps.data[tableProps.row.index]?.unit_id_selected,
+        type: tableProps.data[tableProps.row.index]?.unit_type_selected
+      })
       updateStockOpnameDetail(tableProps.data[tableProps.row.index], "qty_after", stockOpnameDataDetail?.qty_after, id ? "edit" : "add")
       setTimeout(() => {
-        handleOptionChange({
-          label: tableProps.data[tableProps.row.index]?.unit_name_selected,
-          value: tableProps.data[tableProps.row.index]?.unit_id_selected,
-          type: tableProps.data[tableProps.row.index]?.unit_type_selected
-        })
+        setInitialUnitForEdit()
       }, 500)
     }
   }, [id])

@@ -18,7 +18,7 @@ const RawMaterialStockOpnameConfirmationList = () => {
   const isLoading = useQueryResponseLoading()
   const {stockOpnameData} = useStockOpnameDetail()
   const {page, totalCount} = useQueryResponsePagination()
-  const data = useMemo(() => stockOpnameData, [stockOpnameData]) as RawMaterialStockOpnameDetail[]
+  const data = useMemo(() => stockOpnameData ? stockOpnameData : [], [stockOpnameData]) as RawMaterialStockOpnameDetail[]
   const columns = useMemo(() => rawMaterialStockOpnameConfirmationColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {

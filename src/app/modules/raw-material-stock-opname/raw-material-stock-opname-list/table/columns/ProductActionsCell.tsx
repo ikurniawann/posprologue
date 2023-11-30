@@ -12,9 +12,10 @@ import {deleteRawMaterialStockOpname, deleteRawMaterialStockOpnameWithDetail} fr
 
 type Props = {
   id: string
+  status: string
 }
 
-const ProductActionsCell: FC<Props> = ({id}) => {
+const ProductActionsCell: FC<Props> = ({id, status}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
@@ -43,11 +44,15 @@ const ProductActionsCell: FC<Props> = ({id}) => {
             <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
         </Link>
-        <Link to={`/raw-material/stock-raw-material/stock-opname/edit/${id}`} className='link-primary'>
-          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-            <KTIcon iconName='pencil' className='fs-3 text-primary' />
-          </a>
-        </Link>
+        {
+          status.toLowerCase() === 'draft' ? (
+            <Link to={`/raw-material/stock-raw-material/stock-opname/edit/${id}`} className='link-primary'>
+              <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+                <KTIcon iconName='pencil' className='fs-3 text-primary' />
+              </a>
+            </Link>
+          ) : ''
+        }
         <button
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
           type='button'

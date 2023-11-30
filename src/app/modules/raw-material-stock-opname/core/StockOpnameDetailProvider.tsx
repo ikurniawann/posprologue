@@ -7,6 +7,7 @@ type StockOpnameDetailContextProps = {
   stockOpnameData: RawMaterialStockOpnameDetail[] | undefined
   mapStockOpnameData: (detail: RawMaterialStockOpnameDetail[] | undefined) => void
   updateStockOpnameDetail: (detail: any, field: string, value: any, type: string) => void
+  setInitialUnitForEdit: () => void
   readOnly: boolean,
   updateReadOnly: (readOnly: boolean) => void
   confirm: boolean
@@ -19,6 +20,7 @@ const StockOpnameDetailContext = createContext<StockOpnameDetailContextProps>({
   stockOpnameData: undefined,
   updateStockOpnameDetail: () => {},
   mapStockOpnameData: () => {},
+  setInitialUnitForEdit: () => {},
   readOnly: false,
   updateReadOnly: () => {},
   confirm: false,
@@ -79,6 +81,19 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
     }
   }
 
+  const setInitialUnitForEdit = () => {
+    const updatedData: RawMaterialStockOpnameDetail[] = []
+    stockOpnameData?.map((item: RawMaterialStockOpnameDetail) => {
+      updatedData.push({
+        ...item,
+        unit_id: item?.unit_id_selected,
+        unit_name: item?.unit_name_selected,
+        unit_type: item?.unit_type_selected
+      })
+    })
+    setStockOpnameData(updatedData)
+  }
+
   const mapStockOpnameData = (detail: RawMaterialStockOpnameDetail[] | undefined) => {
     setStockOpnameData(detail)
   }
@@ -101,6 +116,7 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
         stockOpnameData,
         updateStockOpnameDetail,
         mapStockOpnameData,
+        setInitialUnitForEdit,
         readOnly,
         updateReadOnly,
         confirm,
