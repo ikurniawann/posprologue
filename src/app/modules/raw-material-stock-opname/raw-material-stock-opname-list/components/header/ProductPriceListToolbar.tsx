@@ -5,11 +5,12 @@ import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useEffect, useState} from 'react'
-import Select, {components} from 'react-select'
+import Select, {GroupBase, components} from 'react-select'
 import clsx from 'clsx'
 import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { ProductPriceListSearchComponent } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-list/components/header/ProductPriceListSearchComponent'
+import { useQueryRequest } from '@/app/modules/raw-material-stock-opname/core/QueryRequestProvider'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -22,8 +23,8 @@ const enumStatusOptions = [
     value: "Draft"
   },
   {
-    label: "Waiting for Approval",
-    value: "Waiting for Approval"
+    label: "Waiting For Approval",
+    value: "Waiting For Approval"
   },
   {
     label: "Rejected",
@@ -40,30 +41,69 @@ const ProductPriceListToolbar = () => {
   const openAddUserModal = () => {
     setItemIdForUpdate(null)
   }
+  const {updateState, state} = useQueryRequest()
 
   const [outlets, setOutlets] = useState<Array<any>>([])
   const [dateState, setDateState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
     end: moment(),
   })
+  const [outletState, setOutletState] = useState<GroupBase<string>>()
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
   const { start, end } = dateState
   const dateLabel = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
     setDateState({ start, end })
+    updateState({
+      filter:{
+        ...state.filter,
+        set_created_at: true,
+        created_at_from: start.toISOString(),
+        created_at_to: end.toISOString()
+      }
+    })
+  }
+
+  const handleChangeFilter = (field: string) => (e: any) => {
+    console.log(e)
+    switch (field) {
+      case "outlet_id":
+        setOutletState(e)
+        updateState({
+          filter:{
+            ...state.filter,
+            [`set_${field}`]: e.value !== "All" ? true : false,
+            [`${field}`]: e.value !== "All" ? e.value : ""
+          }
+        })
+      break;
+      case "stock_opname_status":
+        setOutletState(e)
+        updateState({
+          filter:{
+            ...state.filter,
+            [`set_${field}`]: e.length > 0 ? true : false,
+            [`${field}`]: e.map((item: any) => item.value)
+          }
+        })
+      break;
+    }
   }
 
   const fetchOutlets = async () => {
     try {
       const res = await getOutlets(initialFilterOutlet)
       if (res.response?.code === RESP.SUCCESS) {
-        setOutlets(
-          (res?.response?.data || []).map((x) => ({
-            label: x.name,
-            value: x.guid,
-          }))
-        )
+        const outlets = (res?.response?.data || []).map((x) => ({
+          label: x.name,
+          value: x.guid,
+        }))
+        outlets.unshift({
+          label: "All",
+          value: "All"
+        })
+        setOutlets(outlets)
       }
     } catch (error) {
       console.error(error)
@@ -105,8 +145,8 @@ const ProductPriceListToolbar = () => {
           options={outlets}
           className='min-w-250px me-5'
           placeholder='Select Outlet'
-          // value={value}
-          // onChange={onChange}
+          value={outletState}
+          onChange={handleChangeFilter("outlet_id")}
           // isDisabled={isDisabled}
           // placeholder='Tipe fasilitas'
           // options={options}
@@ -139,8 +179,12 @@ const ProductPriceListToolbar = () => {
           options={enumStatusOptions}
           className='min-w-100px w-180px me-5'
           placeholder='Status'
-          // value={value}
-          // onChange={onChange}
+          isMulti
+          value={state?.filter?.stock_opname_status?.map((item: string) => ({
+            label: item,
+            value: item
+          }))}
+          onChange={handleChangeFilter("stock_opname_status")}
           // isDisabled={isDisabled}
           // placeholder='Tipe fasilitas'
           // options={options}

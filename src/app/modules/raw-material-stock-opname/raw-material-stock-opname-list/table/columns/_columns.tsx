@@ -9,6 +9,7 @@ import { ProductActionsCell } from './ProductActionsCell'
 import { ProductCategoryCell } from './ProductCategoryCell'
 import { ProductDescriptionCell } from './ProductDescriptionCell'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import moment from 'moment'
 
 const productsColumns: ReadonlyArray<Column<Product>> = [
   {
@@ -22,47 +23,45 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='ID' className='min-w-125px pb-3' />
     ),
-    accessor: 'name',
+    accessor: 'stock_opname_number',
     Cell: ({ ...props }) => (
-      <span>SK-12345</span>
+      <label>{props.data[props.row.index]?.stock_opname_number}</label>
     ),
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Outlet' className='min-w-125px pb-3' />
     ),
-    id: 'category',
+    id: 'outlet_name',
     Cell: ({ ...props }) => (
-      <span>RA Suite Simatupang</span>
+      <label>{props.data[props.row.index]?.outlet_name}</label>
     ),
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Created By' className='min-w-125px pb-3' />
     ),
-    id: 'variant',
+    id: 'created_by',
     Cell: ({ ...props }) => (
-      <span>Admin</span>
+      <label>{props.data[props.row.index]?.created_by_name}</label>
     ),
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Date' className='min-w-125px pb-3' />
     ),
-    id: 'Sell Price',
+    id: 'stock_opname_date',
     Cell: ({ ...props }) => (
-      <span>30 November 2023</span>
+      <label>{moment(props.data[props.row.index]?.stock_opname_date).format("DD MMMM YYYY")}</label>
     ),
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Remarks' className='min-w-125px pb-3' />
     ),
-    id: 'Stock',
+    id: 'remark',
     Cell: ({ ...props }) => (
-      <div className='w-100 py-3 d-flex align-items-center' style={{ flex: 1 }}>
-        105
-      </div>
+      <label>{props.data[props.row.index]?.remark}</label>
     ),
   },
   {
@@ -71,23 +70,26 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     ),
     id: 'status',
     Cell: ({...props}) => {
-      const status = 'finished'
+      const status = props.data[props.row.index]?.stock_opname_status.toLowerCase()
       let statusBadge
       switch (status) {
         case 'rejected':
-          statusBadge = <span className='badge badge-danger'>Rejected</span>
+          statusBadge = 'badge badge-danger'
           break
         case 'finished':
-          statusBadge = <span className='badge badge-success'>Finished</span>
+          statusBadge = 'badge badge-success'
           break
         case 'waiting for approval':
-          statusBadge = <span className='badge badge-warning'>Waiting for Approval</span>
+          statusBadge = 'badge badge-warning'
+          break
+        case 'draft':
+          statusBadge = 'badge badge-light'
           break
         default:
-          statusBadge = <span className='badge badge-warning'>Draft</span>
+          statusBadge = 'badge badge-warning'
           break
       }
-      return statusBadge
+      return <span className={statusBadge}>{props.data[props.row.index]?.stock_opname_status}</span>
     },
   },
   {
@@ -97,23 +99,8 @@ const productsColumns: ReadonlyArray<Column<Product>> = [
     id: 'Quantity',
     Cell: ({ ...props }) => (
       <ProductActionsCell id={props.data[props.row.index].guid} />
-      // <div class="input-group">
-      //   <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="basic-addon2" />
-      //   <span class="input-group-text" id="basic-addon2">ml</span>
-      // </div>
     ),
   },
-  // {
-  //   Header: (props) => (
-  //     <ProductCustomHeader tableProps={props} title='Reason' className='min-w-125px pb-3 ps-3' />
-  //   ),
-  //   id: 'Reason',
-  //   Cell: ({ ...props }) => (
-  //     <div class="input-group ms-3">
-  //       <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="basic-addon2" />
-  //     </div>
-  //   ),
-  // },
 ]
 
 export { productsColumns }

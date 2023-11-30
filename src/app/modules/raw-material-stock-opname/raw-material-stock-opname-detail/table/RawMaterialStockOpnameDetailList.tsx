@@ -1,22 +1,38 @@
 import {useEffect, useMemo} from 'react'
 import {useTable, ColumnInstance, Row, usePagination} from 'react-table'
-import {
-  useQueryResponseData,
-  useQueryResponseLoading,
-  useQueryResponsePagination,
-} from '../../core/QueryResponseProvider'
-import {Product} from '../../core/_models'
+import {RawMaterialStockOpname} from '../../core/_models'
 import {rawMaterialStockOpnameDetailColumns} from './columns/_columns'
 import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
+import { useAuth } from '@/app/modules/auth'
+import { useQueryRequest } from '@/app/modules/raw-material-stock/core/QueryRequestProvider'
+import { initialFilter } from '@/app/modules/raw-material-stock/core/_models'
+import { useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination } from '@/app/modules/raw-material-stock/core/QueryResponseProvider'
+import { useStockOpnameDetail } from '@/app/modules/raw-material-stock-opname/core/StockOpnameDetailProvider'
 
 const RawMaterialStockOpnameDetailList = () => {
-  const products = useQueryResponseData()
+  const { auth } = useAuth()
+  const {updateState} = useQueryRequest()
+  const {updateStockOpnameDetail} = useStockOpnameDetail()
+  const outletId = auth?.employee_detail?.outlet?.outlet_id
+
+  useEffect(() => {
+    if (outletId) {
+      updateState({
+        filter:{
+          ...initialFilter.filter,
+          outlet_id: outletId
+        }
+      })
+    }
+  }, [])
+
+  const details = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const {page, totalCount} = useQueryResponsePagination()
-  const data = useMemo(() => products, [products])
+  const data = useMemo(() => details, [details])
   const columns = useMemo(() => rawMaterialStockOpnameDetailColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {
@@ -28,6 +44,10 @@ const RawMaterialStockOpnameDetailList = () => {
     },
     usePagination
   )
+
+  // useEffect(() => {
+  //   updateStockOpnameDetail()
+  // }, [data])
 
   return (
     <div className='card card-flush py-4'>
@@ -48,14 +68,14 @@ const RawMaterialStockOpnameDetailList = () => {
             >
               <thead>
                 <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                  {headers.map((column: ColumnInstance<Product>) => (
+                  {headers.map((column: ColumnInstance<RawMaterialStockOpname>) => (
                     <CustomHeaderColumn key={column.id} column={column} />
                   ))}
                 </tr>
               </thead>
               <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
                 {rows.length > 0 ? (
-                  rows.map((row: Row<Product>, i) => {
+                  rows.map((row: Row<RawMaterialStockOpname>, i) => {
                     prepareRow(row)
                     return <CustomRow row={row} key={`row-${i}-${row.id}`} />
                   })

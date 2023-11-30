@@ -2,12 +2,11 @@ import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
 import {FC, createContext, useContext} from 'react'
 import {useQuery} from 'react-query'
 import {useParams} from 'react-router-dom'
-import {useProductPrice} from './PriceProvider'
-import {Product} from './_models'
-import {getProductById} from './_requests'
+import {RawMaterialStockOpname} from './_models'
+import {getRawMaterialStockOpnameById} from './_requests'
 
 type DetailResponseContextProps = {
-  data?: Product
+  data?: RawMaterialStockOpname
   isFetching: boolean
   refetch: () => void
 }
@@ -19,17 +18,17 @@ const DetailResponseContext = createContext<DetailResponseContextProps>({
 })
 
 const DetailResponseProvider: FC<WithChildren> = ({children}) => {
-  const {selectedProduct} = useProductPrice()
-  const enabledQuery: boolean = isNotEmpty(selectedProduct?.id)
+  const {id} = useParams()
+  const enabledQuery: boolean = isNotEmpty(id)
 
   const {
     isFetching,
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_LIST}-product-${selectedProduct?.id}`,
+    `${QUERIES.RAW_MATERIAL_STOCK_OPNAME_LIST}-${id}`,
     () => {
-      return getProductById(selectedProduct?.id)
+      return getRawMaterialStockOpnameById(id)
     },
     {
       cacheTime: 0,

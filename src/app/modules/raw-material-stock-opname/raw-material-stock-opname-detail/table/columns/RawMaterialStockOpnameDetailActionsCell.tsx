@@ -7,8 +7,7 @@ import {ID, KTIcon, QUERIES} from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useSwal} from '@/app/core/SwalProvider'
-import {deleteProduct} from '../../../core/_requests'
-import {useProductPrice} from '../../../core/PriceProvider'
+import {deleteRawMaterialStockOpname, deleteRawMaterialStockOpnameWithDetail} from '../../../core/_requests'
 // import {deleteUser} from '../../core/_requests'
 
 type Props = {
@@ -19,7 +18,6 @@ const RawMaterialStockOpnameDetailActionsCell: FC<Props> = ({id}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
-  const {selectProduct} = useProductPrice()
 
   const {response: data} = useQueryResponse()
 
@@ -29,11 +27,11 @@ const RawMaterialStockOpnameDetailActionsCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteProduct(id), {
+  const deleteItem = useMutation(() => deleteRawMaterialStockOpnameWithDetail(id), {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.RAW_MATERIAL_STOCK_OPNAME_LIST}-${JSON.stringify(request)}`])
     },
   })
 
