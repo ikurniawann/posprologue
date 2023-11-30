@@ -113,16 +113,15 @@ const RawMaterialStockOpnameForm = () => {
         })
       })
     } else {
-      console.log(stockOpnameDetail)
-      // updateRawMaterialStockOpname(body).then(({response}) => {
-      //   const detailBody = {
-      //     stock_opname_guid: response?.data?.guid,
-      //     stock_opname_detail: stockOpnameDetail
-      //   }
-      //   updateRawMaterialStockOpnameDetail(detailBody).then(({response}) => {
-      //     navigate("/raw-material/stock-raw-material/stock-opname")
-      //   })
-      // })
+      updateRawMaterialStockOpname(body).then(({response}) => {
+        const detailBody = {
+          stock_opname_guid: response?.data?.guid,
+          stock_opname_detail: stockOpnameDetail
+        }
+        updateRawMaterialStockOpnameDetail(detailBody).then(({response}) => {
+          navigate("/raw-material/stock-raw-material/stock-opname")
+        })
+      })
     }
   }
 
