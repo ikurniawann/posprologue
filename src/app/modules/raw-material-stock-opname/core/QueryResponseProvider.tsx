@@ -10,8 +10,8 @@ import {
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {useQueryRequest} from './QueryRequestProvider'
-import {FilterProduct, initialFilter, Product} from './_models'
-import {getProducts} from './_requests'
+import {FilterRawMaterialStockOpname, initialFilter, RawMaterialStockOpname} from './_models'
+import {getRawMaterialStockOpnameList} from './_requests'
 
 /**
  * Begin: Initial Values
@@ -25,24 +25,24 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * called everywhere, as long as it wrapped inside the context
  */
 type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<Product>> | undefined
+  response?: BaseResponse<Array<RawMaterialStockOpname>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterProduct>
+  request: BaseRequest<FilterRawMaterialStockOpname>
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<Product>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<RawMaterialStockOpname>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterProduct>>(state)
+  const [request, setRequest] = useState<BaseRequest<FilterRawMaterialStockOpname>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -56,9 +56,9 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.RAW_MATERIAL_STOCK_OPNAME_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getProducts(request)
+      return getRawMaterialStockOpnameList(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

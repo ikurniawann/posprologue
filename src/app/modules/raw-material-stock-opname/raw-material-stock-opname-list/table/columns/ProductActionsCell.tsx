@@ -7,8 +7,7 @@ import {ID, KTIcon, QUERIES} from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useSwal} from '@/app/core/SwalProvider'
-import {deleteProduct} from '../../../core/_requests'
-import {useProductPrice} from '../../../core/PriceProvider'
+import {deleteRawMaterialStockOpname, deleteRawMaterialStockOpnameWithDetail} from '../../../core/_requests'
 // import {deleteUser} from '../../core/_requests'
 
 type Props = {
@@ -19,7 +18,6 @@ const ProductActionsCell: FC<Props> = ({id}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
-  const {selectProduct} = useProductPrice()
 
   const {response: data} = useQueryResponse()
 
@@ -29,23 +27,23 @@ const ProductActionsCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteProduct(id), {
+  const deleteItem = useMutation(() => deleteRawMaterialStockOpnameWithDetail(id), {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.RAW_MATERIAL_STOCK_OPNAME_LIST}-${JSON.stringify(request)}`])
     },
   })
 
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link to={`/master-data/product/detail/${id}`} className='link-primary'>
+        <Link to={`/raw-material/stock-raw-material/stock-opname/detail/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
         </Link>
-        <Link to={`/master-data/product/edit/${id}`} className='link-primary'>
+        <Link to={`/raw-material/stock-raw-material/stock-opname/edit/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='pencil' className='fs-3 text-primary' />
           </a>
@@ -85,12 +83,12 @@ const ProductActionsCell: FC<Props> = ({id}) => {
         >
           <KTIcon iconName='trash' className='fs-3 text-danger' />
         </button>
-        <button
+        {/* <button
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
           type='button'
         >
           <KTIcon iconName='arrows-loop' className='fs-3 text-success' />
-        </button>
+        </button> */}
       </div>
       {/* end::Menu */}
     </>

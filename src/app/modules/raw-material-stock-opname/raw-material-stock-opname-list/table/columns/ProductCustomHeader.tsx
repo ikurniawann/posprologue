@@ -3,12 +3,12 @@ import {FC, PropsWithChildren, useMemo} from 'react'
 import {HeaderProps} from 'react-table'
 import {initialQueryState} from '../../../../../../_metronic/helpers'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter, Product} from '../../../core/_models'
+import {initialFilter, RawMaterialStockOpname} from '../../../core/_models'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<Product>>
+  tableProps: PropsWithChildren<HeaderProps<RawMaterialStockOpname>>
 }
 const ProductCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id

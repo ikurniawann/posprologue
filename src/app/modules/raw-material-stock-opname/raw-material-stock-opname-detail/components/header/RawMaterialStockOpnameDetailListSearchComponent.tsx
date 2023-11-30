@@ -17,7 +17,7 @@ const RawMaterialStockOpnameDetailListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({filter: {...initialFilter.filter, name: searchTerm}, ...updateState})
+        updateState({filter: {...initialFilter.filter, raw_material_id: searchTerm}, ...updateState})
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

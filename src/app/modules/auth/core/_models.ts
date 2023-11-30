@@ -15,6 +15,7 @@ export type AuthModel = {
   users_guid?: string
   username?: string
   roles?: Roles
+  employee_detail?: DetailData
   is_active?: boolean
   created_at?: string
   created_by?: string
