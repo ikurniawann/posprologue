@@ -7,7 +7,11 @@ type Props = {
 }
 
 const TransferReceivedDateCell: FC<Props> = ({data}) => {
-  return <div className='d-flex align-items-center'>{data.request_date ? moment(data.request_date).format('DD MMMM yyyy') : '-'}</div>
+  return (
+    <div className='d-flex align-items-center'>
+      {data.received_date ? moment(data.received_date).format('DD MMMM yyyy') : '-'}
+    </div>
+  )
 }
 
 export {TransferReceivedDateCell}

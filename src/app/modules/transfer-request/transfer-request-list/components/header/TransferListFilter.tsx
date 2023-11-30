@@ -15,7 +15,7 @@ import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const optionsStatus = [
   {value: 'Draft Request', label: 'Draft Request'},
-  {value: 'Draft Transfer', label: 'Draft Transfer'},
+  // {value: 'Draft Transfer', label: 'Draft Transfer'},
   {value: 'Request', label: 'Request'},
   {value: 'Rejected', label: 'Rejected'},
   {value: 'In Process', label: 'In Process'},
@@ -56,6 +56,8 @@ const TransferListFilter = () => {
             ? currentUser?.detail_data?.outlet?.outlet_id
             : '',
           set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+          set_status_transfer: true,
+          status_transfer: ['Draft Request', 'Request', 'Rejected', 'In Process', 'Finished'],
         },
         ...updateState,
       })
@@ -97,6 +99,8 @@ const TransferListFilter = () => {
           ? currentUser?.detail_data?.outlet?.outlet_id
           : '',
         set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_status_transfer: true,
+        status_transfer: ['Draft Request', 'Request', 'Rejected', 'In Process', 'Finished'],
       },
       ...updateState,
     })
