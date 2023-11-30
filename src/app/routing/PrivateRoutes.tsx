@@ -82,6 +82,10 @@ const PrivateRoutes = () => {
 
   const GeneralLedgerPage = lazy(() => import('../modules/general-ledger/GeneralLedgerPage'))
 
+  const ProfitLossPage = lazy(() => import('../modules/profit-loss/ProfitLossPage'))
+
+  const BalanceSheetPage = lazy(() => import('../modules/balance-sheet/BalanceSheetPage'))
+
   const RawMaterialStockPage = lazy(
     () => import('../modules/raw-material-stock/RawMaterialStockPage')
   )
@@ -224,6 +228,8 @@ const PrivateRoutes = () => {
               <JournalEntryPage />
               <JournalHistoryPage />
               <GeneralLedgerPage />
+              <ProfitLossPage />
+              <BalanceSheetPage />
             </SuspensedView>
           }
         />

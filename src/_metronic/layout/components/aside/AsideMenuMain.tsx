@@ -249,6 +249,16 @@ export function AsideMenuMain() {
         icon='chart-simple-3'
         title='General Ledger'
       />
+      <AsideMenuItem
+        to='/finance-of-accounting/profit-loss/list'
+        icon='chart-simple-3'
+        title='Profit and Loss'
+      />
+      <AsideMenuItem
+        to='/finance-of-accounting/balance-sheet/list'
+        icon='chart-simple-3'
+        title='Balance Sheet'
+      />
       <AsideMenuItemWithSub to='/invoice' icon='dollar' title='Invoice'>
         <AsideMenuItem
           to='/invoice/purchase-order-invoice/list'
