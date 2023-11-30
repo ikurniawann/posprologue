@@ -60,6 +60,7 @@ const CartEditForm: FC = () => {
                            'btn-primary' : 'btn-outline btn-outline-primary'}`}
                       onClick={() => {
                         item.price = !itemCombination?.price || itemCombination?.price?.length === 0? 0 : itemCombination.price![0]?.price
+                        item.combination = itemCombination![0]
                         setVariantSelected(item)
                       }}>
                       {item.type.charAt(0).toUpperCase() + item.type.slice(1)}{' : '}{item.variant}

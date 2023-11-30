@@ -15,9 +15,12 @@ import { Treatment } from '../order/core/_Mocks'
 import { ModalProvider, useSelectTreatmentModal } from '../order/core/_ModalProvider'
 import { Customer } from './customer/_Mocks'
 import { PaymentModal } from './payment/component/PaymentModal'
+import { createTransaction } from './core/_requests'
+import { useAuth } from '../auth'
 
 const PosList = () => {
   const { cart, set_carts, cart_data } = useCartContext()
+  const {currentUser} = useAuth()
   const { setLayout } = useLayout()
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
@@ -30,6 +33,45 @@ const PosList = () => {
   const updateData = (fieldsToUpdate: Partial<ILayout>) => {
     const updatedData = { ...config, ...fieldsToUpdate }
     setConfig(updatedData)
+  }
+
+  const handleTransaction = () => {
+
+    const localCart = localStorage.getItem('cart')
+    const cartParseds = JSON.parse(localCart!);
+    const cartProducts = cartParseds.map((cart) => (
+      {
+        product_guid: cart?.product_id || '',
+        product_name: cart?.product?.name || '',
+        product_thumbnail: cart?.product?.image_thumbnail_url || '',
+        varian_guid: cart?.variant?.product_variant_id || '',
+        varian_name: cart?.variant?.type + ' ' + cart?.variant?.variant,
+        varian_sku: 'BG-001',
+        sell_price: cart?.price || 0,
+        qty: cart.qty,
+        hpp: 125000.00,
+        price: cart?.price,
+        discount: 0,
+        discount_type: 'decimal',
+        remarks: ''
+      }
+    ))
+    console.log(cartParseds)
+    const body = {
+      outlet_guid: currentUser?.detail_data?.outlet?.outlet_id,
+      customer_guid: '',
+      customer_name: 'Agus',
+      transaction_type: 'Point of Sales',
+      remarks: 'testing pos',
+      reference_id: '',
+      product: cartProducts
+    }
+
+    // createTransaction(body)
+    //   .then((data) => {
+    //     setShowPaymentModal(true)
+    //   })
+    //   .catch((err) => console.error(err))
   }
 
   useEffect(() => {
@@ -177,8 +219,7 @@ const PosList = () => {
                   <button
                     disabled={cart_data.length === 0}
                     className='btn btn-primary fs-2 w-50 py-4'
-                    onClick={() => setShowPaymentModal(true)}
-                  >
+                    onClick={handleTransaction}>
                     Payment
                   </button>
                 </div>
