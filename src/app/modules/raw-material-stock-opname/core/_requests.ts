@@ -1,103 +1,116 @@
-import {FilterProduct, Product, ProductQueryResponse, VariantType} from './_models'
+import {FilterRawMaterialStockOpname, RawMaterialStockOpname, RawMaterialQueryResponse, RawMaterialStockOpnameDetail, FilterRawMaterialStockOpnameDetail } from './_models'
 import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import { FilterRawMaterialStock, RawMaterialStockQueryResponse } from '@/app/modules/raw-material-stock/core/_models'
 
+/**
+ * Raw Material Stock Opname
+ */
 const PRODUCT_API_URL = '/product-services'
-const GET_PRODUCT_URL = `${PRODUCT_API_URL}/product/list`
-const GET_PRODUCT_BY_ID_URL = `${PRODUCT_API_URL}/product`
+const GET_RAW_MATERIAL_STOCK_OPNAME_LIST_URL = `${PRODUCT_API_URL}/raw-material/stock-opname/list`
+const GET_RAW_MATERIAL_STOCK_OPNAME_BY_ID_URL = `${PRODUCT_API_URL}/raw-material/stock-opname/detail`
+const CREATE_RAW_MATERIAL_STOCK_OPNAME_URL = `${PRODUCT_API_URL}/raw-material/stock-opname`
+const UPDATE_RAW_MATERIAL_STOCK_OPNAME_URL = `${PRODUCT_API_URL}/raw-material/stock-opname/update`
+const DELETE_RAW_MATERIAL_STOCK_OPNAME_URL = `${PRODUCT_API_URL}/raw-material/stock-opname/delete`
+const DELETE_RAW_MATERIAL_STOCK_OPANME_WITH_DETAIL_URL = `${PRODUCT_API_URL}/raw-material/stock-opname/delete-with-details`
 
 /**
- * Product Region
+ * Raw Material Stock Opname Detail
  */
-const getProducts = (body: BaseRequest<FilterProduct>): Promise<ProductQueryResponse> => {
-  return axios
-    .post(`${GET_PRODUCT_URL}`, body)
-    .then((d: AxiosResponse<ProductQueryResponse>) => d.data)
-}
-
-const getProductById = (id: string | undefined): Promise<BaseResponse<Product>> => {
-  return axios
-    .get(`${GET_PRODUCT_BY_ID_URL}/${id}`)
-    .then((d: AxiosResponse<BaseResponse<Product>>) => d.data)
-}
-
-const createProduct = (body: any): Promise<BaseResponse<any>> => {
-  return axios
-    .post(GET_PRODUCT_BY_ID_URL, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-const updateProduct = (id: string, body: any): Promise<BaseResponse<any>> => {
-  return axios
-    .put(`${GET_PRODUCT_BY_ID_URL}/${id}`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-const deleteProduct = (id: string): Promise<BaseResponse<any>> => {
-  return axios
-    .delete(`${GET_PRODUCT_BY_ID_URL}/${id}`)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
+const CREATE_RAW_MATERIAL_STOCK_OPNAME_DETAIL_URL = `${PRODUCT_API_URL}/raw-material/stock-opname-detail`
+const GET_RAW_MATERIAL_STOCK_OPNAME_DETAIL_LIST_URL = `${PRODUCT_API_URL}/raw-material/stock-opname-detail/list`
+const UPDATE_RAW_MATERIAL_STOCK_OPNAME_DETAIL_URL = `${PRODUCT_API_URL}/raw-material/stock-opname-detail/update`
+const DELETE_RAW_MATERIAL_STOCK_OPNAME_DETAIL_URL = `${PRODUCT_API_URL}/raw-material/stock-opname-detail/delete`
 
 /**
- * Product Variant Type
+ * Raw Material Stock Opname Region
  */
-
-const getProductVariantType = (): Promise<BaseResponse<Array<VariantType>>> => {
+const getRawMaterialStockOpnameList = (body: BaseRequest<FilterRawMaterialStockOpname>): Promise<RawMaterialQueryResponse> => {
   return axios
-    .get(`${GET_PRODUCT_BY_ID_URL}/variant/type`)
-    .then((d: AxiosResponse<BaseResponse<Array<VariantType>>>) => d.data)
+    .post(`${GET_RAW_MATERIAL_STOCK_OPNAME_LIST_URL}`, body)
+    .then((d: AxiosResponse<RawMaterialQueryResponse>) => d.data)
 }
 
-/**
- * Product Variant
- */
-const createProductVariant = (body: any): Promise<BaseResponse<any>> => {
+const getRawMaterialStockOpnameById = (id: string | undefined): Promise<BaseResponse<RawMaterialStockOpname>> => {
   return axios
-    .post(`${GET_PRODUCT_BY_ID_URL}/variant`, body)
+    .get(`${GET_RAW_MATERIAL_STOCK_OPNAME_BY_ID_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<RawMaterialStockOpname>>) => d.data)
+}
+
+const createRawMaterialStockOpname = (body: any): Promise<BaseResponse<RawMaterialStockOpname>> => {
+  return axios
+    .post(CREATE_RAW_MATERIAL_STOCK_OPNAME_URL, body)
+    .then((d: AxiosResponse<BaseResponse<RawMaterialStockOpname>>) => d.data)
+}
+
+const updateRawMaterialStockOpname = (body: any): Promise<BaseResponse<RawMaterialStockOpname>> => {
+  return axios
+    .put(`${UPDATE_RAW_MATERIAL_STOCK_OPNAME_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<RawMaterialStockOpname>>) => d.data)
+}
+
+const deleteRawMaterialStockOpname = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${DELETE_RAW_MATERIAL_STOCK_OPNAME_URL}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const updateProductVariant = (id: string, body: any): Promise<BaseResponse<any>> => {
+const deleteRawMaterialStockOpnameWithDetail = (id: string): Promise<BaseResponse<any>> => {
   return axios
-    .put(`${GET_PRODUCT_BY_ID_URL}/variant/${id}`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-const deleteProductVariant = (id: string): Promise<BaseResponse<any>> => {
-  return axios
-    .delete(`${GET_PRODUCT_BY_ID_URL}/variant/${id}`)
+    .delete(`${DELETE_RAW_MATERIAL_STOCK_OPANME_WITH_DETAIL_URL}/${id}`)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
 /**
- * Product Collection
+ * Raw Material Stock Opname Detail
  */
 
-const addProductToCollection = (body: any): Promise<BaseResponse<any>> => {
+const getRawMaterialStockOpnameDetailList = (body: BaseRequest<FilterRawMaterialStockOpnameDetail>): Promise<BaseResponse<Array<RawMaterialStockOpnameDetail>>> => {
   return axios
-    .post(`${GET_PRODUCT_BY_ID_URL}/collection/mapping`, body)
+    .post(`${GET_RAW_MATERIAL_STOCK_OPNAME_DETAIL_LIST_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<Array<RawMaterialStockOpnameDetail>>>) => d.data)
+}
+
+const createRawMaterialStockOpnameDetail = (body: any): Promise<BaseResponse<RawMaterialStockOpnameDetail>> => {
+  return axios
+    .post(`${CREATE_RAW_MATERIAL_STOCK_OPNAME_DETAIL_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<RawMaterialStockOpnameDetail>>) => d.data)
+}
+
+const updateRawMaterialStockOpnameDetail = (body: any): Promise<BaseResponse<RawMaterialStockOpnameDetail>> => {
+  return axios
+    .put(`${UPDATE_RAW_MATERIAL_STOCK_OPNAME_DETAIL_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<RawMaterialStockOpnameDetail>>) => d.data)
+}
+
+const deleteRawMaterialStockOpnameDetail = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${DELETE_RAW_MATERIAL_STOCK_OPNAME_DETAIL_URL}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const removeProductFromCollection = (body: any): Promise<BaseResponse<any>> => {
+/**
+ * Raw Material Has Stock Region
+ */
+
+const getRawMaterialHasStockList = (body: BaseRequest<FilterRawMaterialStock>): Promise<RawMaterialStockQueryResponse> => {
   return axios
-    .post(`${GET_PRODUCT_BY_ID_URL}/collection/mapping/remove`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+    .post(`${GET_RAW_MATERIAL_STOCK_OPNAME_LIST_URL}`, body)
+    .then((d: AxiosResponse<RawMaterialQueryResponse>) => d.data)
 }
 
 export {
-  getProducts,
-  getProductById,
-  createProduct,
-  updateProduct,
-  deleteProduct,
-  getProductVariantType,
-  createProductVariant,
-  updateProductVariant,
-  deleteProductVariant,
-  addProductToCollection,
-  removeProductFromCollection,
+  getRawMaterialStockOpnameList,
+  getRawMaterialStockOpnameById,
+  createRawMaterialStockOpname,
+  updateRawMaterialStockOpname,
+  deleteRawMaterialStockOpname,
+  deleteRawMaterialStockOpnameWithDetail,
+  getRawMaterialStockOpnameDetailList,
+  createRawMaterialStockOpnameDetail,
+  updateRawMaterialStockOpnameDetail,
+  deleteRawMaterialStockOpnameDetail,
+  getRawMaterialHasStockList
 }

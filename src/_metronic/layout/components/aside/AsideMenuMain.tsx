@@ -175,6 +175,11 @@ export function AsideMenuMain() {
           icon='category'
           title='Stock Opname'
         />
+        <AsideMenuItem
+          to='/raw-material/stock-raw-material/approval/list'
+          icon='category'
+          title='Stock Opname Approval'
+        />
       </AsideMenuItemWithSub>
       <AsideMenuItemWithSub
         to='/raw-material/purchase-order/list'

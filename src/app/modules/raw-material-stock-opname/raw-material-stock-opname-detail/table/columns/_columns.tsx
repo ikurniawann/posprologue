@@ -4,6 +4,7 @@ import { RawMaterialStockOpnameDetailCustomHeader } from './RawMaterialStockOpna
 import { Product } from '../../core/_models'
 import { RawMaterialStockOpnameDetailActionsCell } from './RawMaterialStockOpnameDetailActionsCell'
 import { RawMaterialStockOpnameDetailActualStockCell } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/columns/RawMaterialStockOpnameDetailActualStockCell'
+import { RawMaterialStockOpnameDetailReasonCell } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/columns/RawMaterialStockOpnameDetailReasonCell'
 
 const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<Product>> = [
   {
@@ -17,70 +18,118 @@ const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<Product>> = [
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Code' className='min-w-75px pb-3' />
     ),
-    accessor: 'name',
+    accessor: 'sku',
     width: 250,
     Cell: ({ ...props }) => (
-      <span>SK-12345</span>
+      <label>{props.data[props.row.index]?.sku}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Name' className='min-w-75px pb-3' />
     ),
-    id: 'category',
+    id: 'name',
     Cell: ({ ...props }) => (
-      <span>Body Glow</span>
+      <label>{props.data[props.row.index]?.name}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Category' className='min-w-75px pb-3' />
     ),
-    id: 'variant',
+    id: 'category_data',
     Cell: ({ ...props }) => (
-      <span>Skin Care</span>
+      <label>{props.data[props.row.index]?.category_data?.name}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Stock System' className='min-w-30px pb-3' />
     ),
-    id: 'Sell Price',
+    id: 'current_stock',
     Cell: ({ ...props }) => (
-      <span>5</span>
+      <label>{props.data[props.row.index]?.current_stock}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Actual Stock' className='min-w-100px pb-3' />
     ),
-    id: 'Stock',
-    Cell: ({ ...props }) => <RawMaterialStockOpnameDetailActualStockCell />,
+    id: 'stock',
+    Cell: ({ ...props }) => <RawMaterialStockOpnameDetailActualStockCell tableProps={props} />,
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Reason' className='min-w-100px pb-3 ps-3' />
     ),
-    id: 'Reason',
+    id: 'reason',
     Cell: ({ ...props }) => (
-      <div class="input-group">
-        <input type="text" class="form-control w-150px" placeholder="" aria-label="" aria-describedby="basic-addon2" />
-      </div>
+      <RawMaterialStockOpnameDetailReasonCell tableProps={props} />
     ),
   },
-  // {
-  //   Header: (props) => (
-  //     <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Action' className='w-125px pb-3' />
-  //   ),
-  //   id: 'Quantity',
-  //   Cell: ({ ...props }) => (
-  //     <RawMaterialStockOpnameDetailActionsCell id={props.data[props.row.index].guid} />
-  //     // <div class="input-group">
-  //     //   <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="basic-addon2" />
-  //     //   <span class="input-group-text" id="basic-addon2">ml</span>
-  //     // </div>
-  //   ),
-  // },
+]
+
+const rawMaterialStockOpnameDetailEditColumns: ReadonlyArray<Column<Product>> = [
+  {
+    Header: (props) => <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='No' className='pb-3' />,
+    id: 'no',
+    Cell: (props) => {
+      return <label>{props.row.index + 1}</label>
+    }
+  },
+  {
+    Header: (props) => (
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Code' className='min-w-75px pb-3' />
+    ),
+    accessor: 'sku',
+    width: 250,
+    Cell: ({ ...props }) => (
+      <label>{props.data[props.row.index]?.sku}</label>
+    ),
+  },
+  {
+    Header: (props) => (
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Name' className='min-w-75px pb-3' />
+    ),
+    id: 'name',
+    Cell: ({ ...props }) => (
+      <label>{props.data[props.row.index]?.raw_material_name}</label>
+    ),
+  },
+  {
+    Header: (props) => (
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Category' className='min-w-75px pb-3' />
+    ),
+    id: 'category_data',
+    Cell: ({ ...props }) => (
+      <label>{props.data[props.row.index]?.raw_category_name}</label>
+    ),
+  },
+  {
+    Header: (props) => (
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Stock System' className='min-w-30px pb-3' />
+    ),
+    id: 'current_stock',
+    Cell: ({ ...props }) => (
+      <label>{props.data[props.row.index]?.qty_before}</label>
+    ),
+  },
+  {
+    Header: (props) => (
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Actual Stock' className='min-w-100px pb-3' />
+    ),
+    id: 'stock',
+    Cell: ({ ...props }) => <RawMaterialStockOpnameDetailActualStockCell tableProps={props} />,
+  },
+  {
+    Header: (props) => (
+      <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Reason' className='min-w-100px pb-3 ps-3' />
+    ),
+    id: 'reason',
+    Cell: ({ ...props }) => (
+      <RawMaterialStockOpnameDetailReasonCell tableProps={props} />
+    ),
+  },
 ]
 
 const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> = [
@@ -95,64 +144,64 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Code' className='min-w-125px pb-3' />
     ),
-    accessor: 'name',
+    accessor: 'sku',
     Cell: ({ ...props }) => (
-      <span>SK-12345</span>
+      <label>{props.data[props.row.index]?.sku}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Name' className='min-w-125px pb-3' />
     ),
-    id: 'category',
+    id: 'raw_material_name',
     Cell: ({ ...props }) => (
-      <span>Body Glow</span>
+      <label>{props.data[props.row.index]?.raw_material_name}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
     ),
-    id: 'variant',
+    id: 'raw_material_category',
     Cell: ({ ...props }) => (
-      <span>Skin Care</span>
+      <label>{props.data[props.row.index]?.raw_material_category}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Stock System' className='min-w-125px pb-3' />
     ),
-    id: 'Sell Price',
+    id: 'qty_before',
     Cell: ({ ...props }) => (
-      <span>5</span>
+      <label>{props.data[props.row.index]?.qty_before}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Actual Stock' className='min-w-125px pb-3' />
     ),
-    id: 'Stock',
+    id: 'qty_after',
     Cell: ({ ...props }) => (
-      <span>7</span>
+      <label>{props.data[props.row.index]?.qty_after}</label>
     ),
   },
   {
     Header: (props) => (
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Qty Difference' className='min-w-125px pb-3' />
     ),
-    id: 'QtyDifference',
+    id: 'qty_difference',
     Cell: ({...props}) => {
-      const status = 'increase'
+      const qtyDifference = props.data[props.row.index]?.qty_after - props.data[props.row.index]?.qty_before
       let statusBadge
-      switch (status) {
-        case 'decrease':
-          statusBadge = <span className='badge badge-danger'>3</span>
+      switch (Math.sign(qtyDifference)) {
+        case -1:
+          statusBadge = <span className='badge badge-danger'>{qtyDifference.toString().replace("-", "")}</span>
           break
-        case 'increase':
-          statusBadge = <span className='badge badge-success'>2</span>
+        case 1:
+          statusBadge = <span className='badge badge-success'>{qtyDifference}</span>
           break
         default:
-          statusBadge = <span className='badge badge-secondary'>5</span>
+          statusBadge = <span className='badge badge-secondary'>{qtyDifference}</span>
           break
       }
       return statusBadge
@@ -164,25 +213,9 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
     ),
     id: 'Reason',
     Cell: ({ ...props }) => (
-      <span>Wasted 2</span>
-      // <div class="input-group ms-3">
-      //   <input type="text" class="form-control w-100px" placeholder="" aria-label="" aria-describedby="basic-addon2" />
-      // </div>
+      <label>{props.data[props.row.index]?.reason}</label>
     ),
   },
-  // {
-  //   Header: (props) => (
-  //     <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Action' className='w-125px pb-3' />
-  //   ),
-  //   id: 'Quantity',
-  //   Cell: ({ ...props }) => (
-  //     <RawMaterialStockOpnameDetailActionsCell id={props.data[props.row.index].guid} />
-  //     // <div class="input-group">
-  //     //   <input type="text" class="form-control" placeholder="" aria-label="" aria-describedby="basic-addon2" />
-  //     //   <span class="input-group-text" id="basic-addon2">ml</span>
-  //     // </div>
-  //   ),
-  // },
 ]
 
-export { rawMaterialStockOpnameDetailColumns, rawMaterialStockOpnameConfirmationColumns }
+export { rawMaterialStockOpnameDetailColumns, rawMaterialStockOpnameConfirmationColumns, rawMaterialStockOpnameDetailEditColumns }

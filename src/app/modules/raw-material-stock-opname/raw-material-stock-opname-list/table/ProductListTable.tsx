@@ -5,20 +5,19 @@ import {
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
-import {Product} from '../../core/_models'
+import {RawMaterialStockOpname} from '../../core/_models'
 import {ProductPriceListPagination} from '../components/pagination/ProductPriceListPagination'
 import {productsColumns} from './columns/_columns'
 import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
-import axios from 'axios'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
 
 const ProductTable = () => {
-  const products = useQueryResponseData()
+  const rawMaterialStockOpnames = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const {page, totalCount} = useQueryResponsePagination()
-  const data = useMemo(() => products, [products])
+  const data = useMemo(() => rawMaterialStockOpnames, [rawMaterialStockOpnames])
   const columns = useMemo(() => productsColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {
@@ -41,14 +40,14 @@ const ProductTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<Product>) => (
+              {headers.map((column: ColumnInstance<RawMaterialStockOpname>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<Product>, i) => {
+              rows.map((row: Row<RawMaterialStockOpname>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
@@ -64,6 +63,7 @@ const ProductTable = () => {
           </tbody>
         </table>
       </div>
+      <ProductPriceListPagination />
       {isLoading && <TableLoading />}
     </KTCardBody>
   )

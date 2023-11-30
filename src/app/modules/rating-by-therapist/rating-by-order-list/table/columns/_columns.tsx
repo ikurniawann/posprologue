@@ -1,15 +1,16 @@
 import {Column} from 'react-table'
-import {RatingByOrder} from '../../../core/_models'
+import {RatingByTherapist} from '../../../core/_models'
 import {RatingByOrderActionsCell} from './RatingByOrderActionsCell'
-import {RatingByOrderCommonCell} from './RatingByOrderCommonCell'
 import {RatingByOrderCustomHeader} from './RatingByOrderCustomHeader'
-import {RatingByOrderObjectNameCell} from './RatingByOrderObjectNameCell'
 import {RatingByOrderRatingCell} from './RatingByOrderRatingCell'
-import {RatingByOrderTotalCell} from './RatingByOrderTotalCell'
+import {RatingByTherapistBrandCell} from './RatingByTherapistBrandCell'
 import {RatingByTherapistOrderCountCell} from './RatingByTherapistOrderCountCell'
+import {RatingByTherapistOrderTotalCell} from './RatingByTherapistOrderTotalCell'
 import {RatingByTherapistOutletCell} from './RatingByTherapistOutletCell'
+import {RatingByTherapistPicNameCell} from './RatingByTherapistPicNameCell'
+import {RatingByTherapistSubBrandCell} from './RatingByTherapistSubBrandCell'
 
-const ratingByOrderColumns: ReadonlyArray<Column<RatingByOrder>> = [
+const ratingByOrderColumns: ReadonlyArray<Column<RatingByTherapist>> = [
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='No' />,
     id: 'no',
@@ -21,23 +22,17 @@ const ratingByOrderColumns: ReadonlyArray<Column<RatingByOrder>> = [
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Therapist' />,
     id: 'therapist',
-    Cell: (props) => (
-      <RatingByOrderObjectNameCell order={props.data[props.row.index]} name='therapist' />
-    ),
+    Cell: (props) => <RatingByTherapistPicNameCell order={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Brand' />,
     id: 'brand',
-    Cell: (props) => (
-      <RatingByOrderObjectNameCell order={props.data[props.row.index]} name='brand' />
-    ),
+    Cell: (props) => <RatingByTherapistBrandCell order={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Sub Brand' />,
     id: 'sub_brand',
-    Cell: (props) => (
-      <RatingByOrderObjectNameCell order={props.data[props.row.index]} name='sub_brand' />
-    ),
+    Cell: (props) => <RatingByTherapistSubBrandCell order={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Outlet' />,
@@ -54,7 +49,7 @@ const ratingByOrderColumns: ReadonlyArray<Column<RatingByOrder>> = [
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Total' />,
     id: 'total',
-    Cell: (props) => <RatingByOrderTotalCell order={props.data[props.row.index]} />,
+    Cell: (props) => <RatingByTherapistOrderTotalCell order={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <RatingByOrderCustomHeader tableProps={props} title='Rating' />,

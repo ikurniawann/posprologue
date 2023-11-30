@@ -1,11 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '@/_metronic/helpers'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilterRatingByTherapist} from '../../../core/_models'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {initialFilter} from '../../../core/_models'
 
 const RatingByOrderListSearchComponent = () => {
-  //   const {updateState} = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -15,12 +17,16 @@ const RatingByOrderListSearchComponent = () => {
   // Effect for API call
   useEffect(
     () => {
-      //   if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-      //     updateState({
-      //       filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)},
-      //       ...updateState,
-      //     })
-      //   }
+      if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
+        updateState({
+          filter: {
+            ...initialFilterRatingByTherapist.filter,
+            employee_name_value: searchTerm,
+            set_employee_name: Boolean(searchTerm),
+          },
+          ...updateState,
+        })
+      }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
     // More details about useDebounce: https://usehooks.com/useDebounce/
