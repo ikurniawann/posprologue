@@ -14,10 +14,10 @@ import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 
 const optionsStatus = [
-  {value: 'Draft Request', label: 'Draft Request'},
-  {value: 'Draft Transfer', label: 'Draft Transfer'},
-  {value: 'Request', label: 'Request'},
-  {value: 'Rejected', label: 'Rejected'},
+  // {value: 'Draft Request', label: 'Draft Request'},
+  // {value: 'Draft Transfer', label: 'Draft Transfer'},
+  // {value: 'Request', label: 'Request'},
+  // {value: 'Rejected', label: 'Rejected'},
   {value: 'In Process', label: 'In Process'},
   {value: 'Finished', label: 'Finished'},
 ]
@@ -59,6 +59,8 @@ const TransferListFilter = () => {
             ? currentUser?.detail_data?.outlet?.outlet_id
             : '',
           set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+          set_status_transfer: true,
+          status_transfer: ['Finished', 'In Process']
         },
         ...updateState,
       })
@@ -103,6 +105,8 @@ const TransferListFilter = () => {
           ? currentUser?.detail_data?.outlet?.outlet_id
           : '',
         set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_status_transfer: true,
+        status_transfer: ['Finished', 'In Process']
       },
       ...updateState,
     })
