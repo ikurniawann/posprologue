@@ -1,26 +1,33 @@
-import { isNotEmpty, KTIcon, QUERIES } from '@/_metronic/helpers'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useFormik } from 'formik'
-import { useCallback, useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {isNotEmpty, KTIcon, QUERIES} from '@/_metronic/helpers'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useFormik} from 'formik'
+import {useCallback, useEffect, useState} from 'react'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { createContractEmployee, getContractEmployeeById, updateContractEmployee } from '../../core/_requests'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {
+  createContractEmployee,
+  getContractEmployeeById,
+  updateContractEmployee,
+} from '../../core/_requests'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
-import { useDropzone } from 'react-dropzone'
-import { useAuth } from '@/app/modules/auth'
-import { getUserByToken } from '@/app/modules/auth/core/_requests'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { initialFilter } from '../../../employee/core/_models'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {initialFilterJob} from '@/app/core/master-data/job/_models'
+import {getJobDropdown} from '@/app/core/master-data/job/_requests'
+import {useDropzone} from 'react-dropzone'
+import {useAuth} from '@/app/modules/auth'
+import {getUserByToken} from '@/app/modules/auth/core/_requests'
+import {getEmployeeDropdown} from '@/app/core/employee/_requests'
+import {initialFilter} from '../../../employee/core/_models'
+import {formatRupiah} from '@/app/utils'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import clsx from 'clsx'
 
 const contractEmployeeScheme = Yup.object().shape({
   employee_guid: Yup.string().required('Employee tidak boleh kosong'),
@@ -52,27 +59,27 @@ const contractEmployeeInitialValue = {
   file_upload: [],
   basic_salary: '',
   allowances: [],
-  company: ''
+  company: '',
 }
 
 const optionsContractType = [
-  { value: 'pkwt', label: 'PKWTT' },
-  { value: 'pkwtt', label: 'PKWT' },
-  { value: 'daily_worker', label: 'Daily Worker' },
-  { value: 'outsourcing', label: 'Outsourcing' },
-  { value: 'consultant', label: 'Consultant' },
+  {value: 'pkwt', label: 'PKWTT'},
+  {value: 'pkwtt', label: 'PKWT'},
+  {value: 'daily_worker', label: 'Daily Worker'},
+  {value: 'outsourcing', label: 'Outsourcing'},
+  {value: 'consultant', label: 'Consultant'},
 ]
 
 const optionsContractStatus = [
-  { value: 'Contract', label: 'Contract' },
-  { value: 'Promotion', label: 'Promotion' },
-  { value: 'Demotion', label: 'Demotion' },
+  {value: 'Contract', label: 'Contract'},
+  {value: 'Promotion', label: 'Promotion'},
+  {value: 'Demotion', label: 'Demotion'},
 ]
 
 const ContractEmployeeForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [contractsType] = useState(optionsContractType)
   const [contractsStatus] = useState(optionsContractStatus)
@@ -81,8 +88,7 @@ const ContractEmployeeForm = () => {
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-
-  const { data: response } = useQuery(
+  const {data: response} = useQuery(
     `${QUERIES.CONTRACT_EMPLOYEE_LIST}-employee-${id}`,
     () => {
       return getContractEmployeeById(id)
@@ -95,74 +101,74 @@ const ContractEmployeeForm = () => {
 
   const loadOutlet = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterOutlet;
+      const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getOutletDropdown(requestBody);
+      requestBody!.limit = 50
+      const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
-      }));
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
   const loadEmployee = async (inputValue: any) => {
     try {
-      const requestBody = initialFilter;
+      const requestBody = initialFilter
       requestBody!.filter!.set_fullname = inputValue !== ''
       requestBody!.filter!.fullname = inputValue
-      requestBody!.limit = 50;
-      const data = await getEmployeeDropdown(requestBody);
+      requestBody!.limit = 50
+      const data = await getEmployeeDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.fullname,
-      }));
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
   const loadDepartment = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterMasterData;
+      const requestBody = initialFilterMasterData
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
       requestBody!.filter!.category = 'Department'
-      const data = await getMasterDataDropdown(requestBody);
+      const data = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.value,
-      }));
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
   const loadJobs = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterJob;
+      const requestBody = initialFilterJob
       requestBody!.filter!.set_job_title = inputValue !== ''
       requestBody!.filter!.job_title = inputValue
-      const data = await getJobDropdown(requestBody);
+      const data = await getJobDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
@@ -170,36 +176,37 @@ const ContractEmployeeForm = () => {
         label: item.job_title,
         job_level: 'Job 1',
         // job_level: item?.level?.guid,
-      }));
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
-    validationSchema: contractEmployeeScheme,
-    initialValues: contractEmployeeInitialValue,
-    onSubmit: async (values) => {
-      values.basic_salary = `${values.basic_salary}`;
-      if (!id) {
-        createContractEmployee(values)
+  const {handleChange, handleBlur, values, errors, handleSubmit, setFieldValue, setValues} =
+    useFormik({
+      validationSchema: contractEmployeeScheme,
+      initialValues: contractEmployeeInitialValue,
+      onSubmit: async (values) => {
+        values.basic_salary = `${values.basic_salary}`
+        if (!id) {
+          createContractEmployee(values)
+            .then((data) => {
+              navigate('/human-resources/contract-employee/list')
+            })
+            .catch((err) => console.error(err))
+          return
+        }
+
+        updateContractEmployee(id, values)
           .then((data) => {
             navigate('/human-resources/contract-employee/list')
           })
           .catch((err) => console.error(err))
-        return
-      }
-
-      updateContractEmployee(id, values)
-        .then((data) => {
-          navigate('/human-resources/contract-employee/list')
-        })
-        .catch((err) => console.error(err))
-    },
-  })
+      },
+    })
 
   useEffect(() => {
     if (response) {
@@ -221,7 +228,7 @@ const ContractEmployeeForm = () => {
         file_upload: data?.file_upload || [],
         basic_salary: data?.basic_salary! || 0,
         allowances: data?.allowances || [],
-        company: data?.company || ''
+        company: data?.company || '',
       })
     }
   }, [response])
@@ -236,7 +243,7 @@ const ContractEmployeeForm = () => {
     processFile(acceptedFiles)
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop })
+  const {getInputProps} = useDropzone({onDrop})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -257,6 +264,8 @@ const ContractEmployeeForm = () => {
     setFiles(arrFiles)
   }
 
+  console.log({values})
+
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
@@ -276,8 +285,14 @@ const ContractEmployeeForm = () => {
                   isValid={!Boolean(errors?.employee_guid)}
                   errorMessage={errors?.employee_guid}
                   isDisabled={isReadOnly}
-                  value={values.employee_guid ? { label: values.employee_name, value: values.employee_guid } : null}
-                  onChange={(e: any) => setValues({ ...values, employee_name: e.label, employee_guid: e.value })}
+                  value={
+                    values.employee_guid
+                      ? {label: values.employee_name, value: values.employee_guid}
+                      : null
+                  }
+                  onChange={(e: any) =>
+                    setValues({...values, employee_name: e.label, employee_guid: e.value})
+                  }
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -288,8 +303,14 @@ const ContractEmployeeForm = () => {
                   isValid={!Boolean(errors?.outlet_guid)}
                   errorMessage={errors?.outlet_guid}
                   isDisabled={isReadOnly}
-                  value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                  onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
+                  value={
+                    values.outlet_guid
+                      ? {label: values.outlet_name, value: values.outlet_guid}
+                      : null
+                  }
+                  onChange={(e: any) =>
+                    setValues({...values, outlet_name: e.label, outlet_guid: e.value})
+                  }
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -300,8 +321,12 @@ const ContractEmployeeForm = () => {
                   isValid={!Boolean(errors?.contract_type)}
                   errorMessage={errors?.contract_type}
                   isDisabled={isReadOnly}
-                  value={values.contract_type ? { label: values.contract_type, value: values.contract_type } : null}
-                  onChange={(e: any) => setValues({ ...values, contract_type: e.label })}
+                  value={
+                    values.contract_type
+                      ? {label: values.contract_type, value: values.contract_type}
+                      : null
+                  }
+                  onChange={(e: any) => setValues({...values, contract_type: e.label})}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -312,8 +337,12 @@ const ContractEmployeeForm = () => {
                   isValid={!Boolean(errors?.contract_status)}
                   errorMessage={errors?.contract_status}
                   isDisabled={isReadOnly}
-                  value={values.contract_status ? { label: values.contract_status, value: values.contract_status } : null}
-                  onChange={(e: any) => setValues({ ...values, contract_status: e.label })}
+                  value={
+                    values.contract_status
+                      ? {label: values.contract_status, value: values.contract_status}
+                      : null
+                  }
+                  onChange={(e: any) => setValues({...values, contract_status: e.label})}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -324,8 +353,14 @@ const ContractEmployeeForm = () => {
                   isValid={!Boolean(errors?.department)}
                   errorMessage={errors?.department}
                   isDisabled={isReadOnly}
-                  value={values.department ? { label: values.department_name, value: values.department } : null}
-                  onChange={(e: any) => setValues({ ...values, department: e.label, department_name: e.label })}
+                  value={
+                    values.department
+                      ? {label: values.department_name, value: values.department}
+                      : null
+                  }
+                  onChange={(e: any) =>
+                    setValues({...values, department: e.label, department_name: e.label})
+                  }
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -336,152 +371,198 @@ const ContractEmployeeForm = () => {
                   isValid={!Boolean(errors?.job_title)}
                   errorMessage={errors?.job_title}
                   isDisabled={isReadOnly}
-                  value={values.job_title ? { label: values.job_title, value: values.job_title } : null}
-                  onChange={(e: any) => setValues({ ...values, job_title: e.label, job_level: e.job_level })}
+                  value={
+                    values.job_title ? {label: values.job_title, value: values.job_title} : null
+                  }
+                  onChange={(e: any) =>
+                    setValues({...values, job_title: e.label, job_level: e.job_level})
+                  }
                 />
               </div>
               <div className='col-6 mb-10'>
                 <label className='required form-label'>Join Date</label>
-                <DateRangePicker
-                  initialSettings={{
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
-                  }}
-                  onCallback={(start) => {
-                    setValues({ ...values, join_date: moment(start).format('yyyy-MM-DD') })
-                  }}
-                >
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='text'
-                      id='join_date'
-                      className='form-control w-100 pe-10'
-                      placeholder={'Select Join Date'}
-                      value={values.join_date}
-                      readOnly
-                    />
-                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                  </div>
-                </DateRangePicker>
+                <div className='d-flex align-items-center position-relative w-100'>
+                  <SingleDatePicker
+                    startDate={moment().format('MM/dd/yyyy')}
+                    placeholder='Select Join Date'
+                    onCallback={(start) => {
+                      setFieldValue('join_date', moment(start).format('yyyy-MM-DD'))
+                    }}
+                    disabled={isReadOnly}
+                    customInput={
+                      <div className='position-relative w-100'>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            'bg-disabled': isReadOnly,
+                          })}
+                          style={{zIndex: 1}}
+                        >
+                          {values.join_date
+                            ? moment(values.join_date).format('DD MMMM yyyy')
+                            : moment().format('DD MMMM yyyy')}
+                        </span>
+                        <input
+                          type='text'
+                          disabled={isReadOnly}
+                          className='position-absolute form-control w-100 h-100 pe-10'
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          readOnly={true}
+                        />
+                      </div>
+                    }
+                  />
+                  <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                </div>
               </div>
               <div className='col-6 mb-10'>
                 <InputGroup
-                  type='number'
+                  type='text'
                   label='Basic Salary'
                   isValid={!Boolean(errors?.basic_salary)}
                   errorMessage={errors?.basic_salary}
-                  value={values.basic_salary}
-                  onChange={handleChange('basic_salary')}
+                  value={formatRupiah(parseInt(values.basic_salary))}
+                  onChange={(e) => {
+                    let salary: any = e.target.value?.replaceAll('.', '')
+                    if (salary?.length) {
+                      try {
+                        salary = parseInt(salary)
+                      } catch (error) {
+                        salary = 0
+                      }
+                    }
+                    setFieldValue('basic_salary', salary)
+                  }}
                   onBlur={handleBlur('basic_salary')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-6 mb-10'>
                 <label className='required form-label'>Start of Contract</label>
-                <DateRangePicker
-                  initialSettings={{
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
-                  }}
-                  onCallback={(start) => {
-                    setValues({ ...values, start_of_contract: moment(start).format('yyyy-MM-DD') })
-                  }}
-                >
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='text'
-                      id='start_contract'
-                      className='form-control w-100 pe-10'
-                      placeholder={'Select Start of Contract'}
-                      value={values.start_of_contract}
-                      readOnly
-                    />
-                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                  </div>
-                </DateRangePicker>
+                <div className='d-flex align-items-center position-relative w-100'>
+                  <SingleDatePicker
+                    startDate={moment().format('MM/dd/yyyy')}
+                    placeholder='Select Start of Contract'
+                    onCallback={(start) => {
+                      setFieldValue('start_of_contract', moment(start).format('yyyy-MM-DD'))
+                    }}
+                    disabled={isReadOnly}
+                    customInput={
+                      <div className='position-relative w-100'>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            'bg-disabled': isReadOnly,
+                          })}
+                          style={{zIndex: 1}}
+                        >
+                          {values.start_of_contract
+                            ? moment(values.start_of_contract).format('DD MMMM yyyy')
+                            : moment().format('DD MMMM yyyy')}
+                        </span>
+                        <input
+                          type='text'
+                          disabled={isReadOnly}
+                          className='position-absolute form-control w-100 h-100 pe-10'
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          readOnly={true}
+                        />
+                      </div>
+                    }
+                  />
+                  <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                </div>
               </div>
               <div className='col-6 mb-10'>
                 <label className='required form-label'>End of Contract</label>
-                <DateRangePicker
-                  initialSettings={{
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
-                  }}
-                  onCallback={(end) => {
-                    setValues({ ...values, end_of_contract: moment(end).format('yyyy-MM-DD') })
-                  }}
-                >
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='text'
-                      id='start_contract'
-                      className='form-control w-100 pe-10'
-                      placeholder={'Select End of Contract'}
-                      value={values.end_of_contract}
-                      readOnly
-                    />
-                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                  </div>
-                </DateRangePicker>
-              </div>
-              <div className='col-12'>
-              <div className='col-6 mb-10'>
-                <label className='form-label'>Media</label>
-                <div className='card-body pt-0'>
-                  <div className='fv-row mb-2 position-relative'>
-                    <input
-                      {...getInputProps()}
-                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{ display: 'block' }}
-                    />
-                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                      {files?.length === 0 && (
-                        <div className='dz-message needsclick'>
-                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                            <span className='path1' />
-                            <span className='path2' />
-                          </i>
-                          <div className='ms-4'>
-                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                              Drop files here or click to upload.
-                            </h3>
-                            <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
-                          </div>
-                        </div>
-                      )}
-                      {files?.length > 0 && (
-                        <div className='row'>
-                          {files?.map((file, index) => (
-                            <div className='col-2' key={`file-${index}`}>
-                              <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
-                                <div className='ratio ratio-1x1 w-100'>
-                                  <img src={file} className='rounded object-fit-cover' />
-                                </div>
-                                <button
-                                  className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                                  data-kt-image-input-action='change'
-                                  data-bs-toggle='tooltip'
-                                  title='Change avatar'
-                                  onClick={() => {
-                                    const copyFiles = [...files]
-                                    setFiles(copyFiles.filter((_, i) => i !== index))
-                                  }}
-                                >
-                                  <KTIcon iconName='abstract-11' />
-                                </button>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className='text-muted fs-7'>Set the product media gallery.</div>
+                <div className='d-flex align-items-center position-relative w-100'>
+                  <SingleDatePicker
+                    startDate={moment().format('MM/dd/yyyy')}
+                    placeholder='Select End of Contract'
+                    onCallback={(start) => {
+                      setFieldValue('end_of_contract', moment(start).format('yyyy-MM-DD'))
+                    }}
+                    disabled={isReadOnly}
+                    customInput={
+                      <div className='position-relative w-100'>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            'bg-disabled': isReadOnly,
+                          })}
+                          style={{zIndex: 1}}
+                        >
+                          {values.end_of_contract
+                            ? moment(values.end_of_contract).format('DD MMMM yyyy')
+                            : moment().format('DD MMMM yyyy')}
+                        </span>
+                        <input
+                          type='text'
+                          disabled={isReadOnly}
+                          className='position-absolute form-control w-100 h-100 pe-10'
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          readOnly={true}
+                        />
+                      </div>
+                    }
+                  />
+                  <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                 </div>
               </div>
+              <div className='col-12'>
+                <div className='col-6 mb-10'>
+                  <label className='form-label'>Media</label>
+                  <div className='pt-0'>
+                    <div className='fv-row mb-2 position-relative'>
+                      <input
+                        {...getInputProps()}
+                        className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                        style={{display: 'block'}}
+                      />
+                      <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                        {files?.length === 0 && (
+                          <div className='dz-message needsclick'>
+                            <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                              <span className='path1' />
+                              <span className='path2' />
+                            </i>
+                            <div className='ms-4'>
+                              <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                Drop files here or click to upload.
+                              </h3>
+                              <span className='fs-7 fw-semibold text-gray-400'>
+                                Upload up to 10 files
+                              </span>
+                            </div>
+                          </div>
+                        )}
+                        {files?.length > 0 && (
+                          <div className='row'>
+                            {files?.map((file, index) => (
+                              <div className='col-2' key={`file-${index}`}>
+                                <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                  <div className='ratio ratio-1x1 w-100'>
+                                    <img src={file} className='rounded object-fit-cover' />
+                                  </div>
+                                  <button
+                                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                    data-kt-image-input-action='change'
+                                    data-bs-toggle='tooltip'
+                                    title='Change avatar'
+                                    onClick={() => {
+                                      const copyFiles = [...files]
+                                      setFiles(copyFiles.filter((_, i) => i !== index))
+                                    }}
+                                  >
+                                    <KTIcon iconName='abstract-11' />
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div className='text-muted fs-7'>Set the product media gallery.</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -501,4 +582,4 @@ const ContractEmployeeForm = () => {
   )
 }
 
-export { ContractEmployeeForm }
+export {ContractEmployeeForm}

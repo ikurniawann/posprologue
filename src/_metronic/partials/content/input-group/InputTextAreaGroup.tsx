@@ -1,4 +1,10 @@
-import {ChangeEventHandler, FC, FocusEventHandler, HTMLInputTypeAttribute, TextareaHTMLAttributes} from 'react'
+import {
+  ChangeEventHandler,
+  FC,
+  FocusEventHandler,
+  HTMLInputTypeAttribute,
+  TextareaHTMLAttributes,
+} from 'react'
 
 type Props = {
   label?: string | undefined
@@ -12,6 +18,7 @@ type Props = {
   readOnly?: boolean
   rows?: number
   required?: boolean
+  disabled?: boolean
 }
 
 const InputTextAreaGroup: FC<Props> = ({
@@ -26,6 +33,7 @@ const InputTextAreaGroup: FC<Props> = ({
   readOnly,
   rows,
   required = true,
+  disabled,
 }) => {
   return (
     <>
@@ -39,6 +47,7 @@ const InputTextAreaGroup: FC<Props> = ({
         onBlur={onBlur}
         readOnly={readOnly}
         rows={rows}
+        disabled={disabled}
       />
       {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
     </>

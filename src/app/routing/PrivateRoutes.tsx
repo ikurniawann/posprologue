@@ -6,7 +6,7 @@ import {WithChildren} from '../../_metronic/helpers'
 import {MasterLayout} from '../../_metronic/layout/MasterLayout'
 import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
 import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
-import EmployeePage from '../modules/human-resources/employee/EmployeePage'
+// import EmployeePage from '../modules/human-resources/employee/EmployeePage'
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
 import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
 import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
@@ -121,6 +121,7 @@ const PrivateRoutes = () => {
   const RatingByTherapistPage = lazy(
     () => import('../modules/rating-by-therapist/RatingByTherapistPage')
   )
+  const EmployeePage = lazy(() => import('../modules/human-resources/employee/EmployeePage'))
 
   return (
     <Routes>
