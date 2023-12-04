@@ -1,17 +1,16 @@
-import { FC } from 'react'
-import { KTCard, KTIcon } from '../../../../../_metronic/helpers'
-import { PageTitle } from '../../../../../_metronic/layout/core'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import { EmployeeListFilter } from './components/header/EmployeeListFilter'
-import { EmployeeSearchComponent } from './components/header/EmployeeSearchComponent'
-import { Link } from 'react-router-dom'
-import { ListViewProvider } from '../core/ListViewProvider'
-import { QueryRequestProvider } from '../core/QueryRequestProvider'
-import { QueryResponseProvider } from '../core/QueryResponseProvider'
-import { EmployeeTable } from './table/EmployeeTable'
+import {FC} from 'react'
+import {KTCard, KTIcon} from '../../../../../_metronic/helpers'
+import {PageTitle} from '../../../../../_metronic/layout/core'
+import {ModalProvider} from '../../../order/core/_ModalProvider'
+import {EmployeeListFilter} from './components/header/EmployeeListFilter'
+import {EmployeeSearchComponent} from './components/header/EmployeeSearchComponent'
+import {Link} from 'react-router-dom'
+import {ListViewProvider} from '../core/ListViewProvider'
+import {QueryRequestProvider} from '../core/QueryRequestProvider'
+import {QueryResponseProvider} from '../core/QueryResponseProvider'
+import {EmployeeTable} from './table/EmployeeTable'
 
 const EmployeeListPage: FC = () => {
-
   return (
     <>
       <ModalProvider>
@@ -34,7 +33,7 @@ const EmployeeListPage: FC = () => {
             </div>
             {/* end::Card toolbar */}
           </div>
-          <EmployeeTable/>
+          <EmployeeTable />
         </KTCard>
       </ModalProvider>
     </>
@@ -46,14 +45,10 @@ const EmployeeListWrapper: FC = () => {
     <QueryRequestProvider>
       <QueryResponseProvider>
         <ListViewProvider>
-          <>
-            <PageTitle breadcrumbs={[]}>Employee</PageTitle>
-            <EmployeeListPage />
-          </>
+          <EmployeeListPage />
         </ListViewProvider>
       </QueryResponseProvider>
     </QueryRequestProvider>
-
   )
 }
 
