@@ -16,10 +16,10 @@ const BalanceSheetSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({
-           ...initialFilter, account_id: searchTerm, set_account_id: Boolean(searchTerm) ,
-          ...updateState,
-        })
+        // updateState({
+        //    ...initialFilter, account_id: searchTerm, set_account_id: Boolean(searchTerm) ,
+        //   ...updateState,
+        // })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

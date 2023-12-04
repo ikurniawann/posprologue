@@ -17,12 +17,16 @@ import { Customer } from './customer/_Mocks'
 import { PaymentModal } from './payment/component/PaymentModal'
 import { createTransaction } from './core/_requests'
 import { useAuth } from '../auth'
+import { PaymentProvider, usePaymentContext } from './core/PaymentProvider'
+import { initialPayment } from './payment/core/_models'
 
 const PosList = () => {
   const { cart, set_carts, cart_data } = useCartContext()
-  const {currentUser} = useAuth()
+  const { set_payment } = usePaymentContext()
+  const { currentUser } = useAuth()
   const { setLayout } = useLayout()
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
+  const [transactionGuid, setTransactionGuid] = useState<string>('')
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false)
   const { showModal, closeModal } = useSelectTreatmentModal()
@@ -46,17 +50,17 @@ const PosList = () => {
         product_thumbnail: cart?.product?.image_thumbnail_url || '',
         varian_guid: cart?.variant?.product_variant_id || '',
         varian_name: cart?.variant?.type + ' ' + cart?.variant?.variant,
-        varian_sku: 'BG-001',
-        sell_price: cart?.price || 0,
+        varian_sku: cart?.variant?.sku || '',
+        sell_price: cart?.variant?.price_combination?.sell_price ?? 0,
         qty: cart.qty,
-        hpp: 125000.00,
-        price: cart?.price,
-        discount: 0,
-        discount_type: 'decimal',
+        hpp: cart?.variant?.price_combination?.hpp ?? 0,
+        price: cart?.product_price,
+        discount: cart?.variant?.price_combination?.discount ?? 0,
+        discount_type: cart?.variant?.price_combination?.discount_type ?? 'percent',
         remarks: ''
       }
     ))
-    console.log(cartParseds)
+
     const body = {
       outlet_guid: currentUser?.detail_data?.outlet?.outlet_id,
       customer_guid: '',
@@ -67,11 +71,13 @@ const PosList = () => {
       product: cartProducts
     }
 
-    // createTransaction(body)
-    //   .then((data) => {
-    //     setShowPaymentModal(true)
-    //   })
-    //   .catch((err) => console.error(err))
+    createTransaction(body)
+      .then((data: any) => {
+        setTransactionGuid(data?.response?.data?.guid!)
+        set_payment({ ...initialPayment, transaction_guid: data?.response?.data?.guid! })
+        setShowPaymentModal(true)
+      })
+      .catch((err) => console.error(err))
   }
 
   useEffect(() => {
@@ -228,7 +234,10 @@ const PosList = () => {
           </div>
         </div>
       </div>
-      <PaymentModal show={showPaymentModal} closeModal={() => setShowPaymentModal(false)} />
+      <PaymentModal
+        show={showPaymentModal}
+        closeModal={() => setShowPaymentModal(false)}
+        transaction_guid={transactionGuid} />
       <CartTotalDiscountFormModal
         show={showDiscountTotalModal}
         closeModal={() => setShowDiscountTotalModal(false)}
@@ -249,9 +258,11 @@ const PosList = () => {
 const PosListWrapper = () => {
   return (
     <CartProvider>
-      <ModalProvider>
-        <PosList />
-      </ModalProvider>
+      <PaymentProvider>
+        <ModalProvider>
+          <PosList />
+        </ModalProvider>
+      </PaymentProvider>
     </CartProvider>
   )
 }

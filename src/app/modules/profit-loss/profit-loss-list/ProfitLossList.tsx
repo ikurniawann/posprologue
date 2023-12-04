@@ -69,18 +69,16 @@ const ProfitLossListPage: FC = () => {
                       const profitLoss = profitLosss[i];
                       const last = (i === (profitLosss || []).length - 1)
 
-                      const sumDebit = !last? 0 : profitLosss?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_debit!, 0);
-                      const sumCredit = !last? 0 : profitLosss?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_credit!, 0);
-                      const sumBalance = !last? 0 : profitLosss?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_balance!, 0);
+                      const sumBalance = !last? 0 : profitLoss.accounts?.reduce((accumulator, currentValue) => accumulator + currentValue?.balance!, 0);
 
                       return <>
                         <td className='fw-bold'>
-                        <span className='col-12'>{`${profitLoss.name?.en}`}</span>
+                        <span className='col-12'>{`${profitLoss.category?.category_name?.en}`}</span>
                         </td>
                         <CustomRow row={row} key={`row-${i}-${row.id}`} />
                         <tr>
                           <td style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>{`Total ${profitLoss.name?.en}`}
+                            <span className='h5'>{`Total ${profitLoss.category?.category_name?.en}`}
                             </span>
                           </td>
                           <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
@@ -88,7 +86,7 @@ const ProfitLossListPage: FC = () => {
                               <IntlProvider locale='id'>
                                 <FormattedNumber
                                   value={
-                                    profitLoss.total_balance || 0
+                                    sumBalance || 0
                                   }
                                 />
                               </IntlProvider>
