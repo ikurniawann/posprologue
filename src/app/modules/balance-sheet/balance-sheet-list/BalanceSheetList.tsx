@@ -69,55 +69,29 @@ const BalanceSheetListPage: FC = () => {
                       const balanceSheet = balanceSheets[i];
                       const last = (i === (balanceSheets || []).length - 1)
 
-                      const sumDebit = !last? 0 : balanceSheets?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_debit!, 0);
-                      const sumCredit = !last? 0 : balanceSheets?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_credit!, 0);
-                      const sumBalance = !last? 0 : balanceSheets?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_balance!, 0);
-
                       return <>
-                        <tr>
                         <td className='fw-bold'>
-                        <span className='col-12'>{`Assets`}</span>
-                        </td>
-                        </tr>
-                        <td className='fw-bold'>
-                        <span className='col-12'>{`${balanceSheet.name?.en}`}</span>
+                        <span className='col-12'>{`${balanceSheet.assets_liability}`}</span>
                         </td>
                         <CustomRow row={row} key={`row-${i}-${row.id}`} />
-                        <tr>
-                          <td style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>{`Total ${balanceSheet.name?.en}`}
-                            </span>
-                          </td>
-                          <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>
-                              <IntlProvider locale='id'>
-                                <FormattedNumber
-                                  value={
-                                    balanceSheet.total_balance || 0
-                                  }
-                                />
-                              </IntlProvider>
-                            </span>
-                          </td>
-                        </tr>
-                        {/* {last &&
+                        {last &&
                           <tr>
                             <td style={{ paddingLeft: '0.75rem' }}>
-                              <span className='h5'>{`Total Liability & Equity`}
+                              <span className='h5'>Total {balanceSheet.assets_liability}
                               </span>
                             </td>
                             <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
                               <span className='h5'>
                                 <IntlProvider locale='id'>
                                   <FormattedNumber
-                                    value={
-                                      sumCredit || 0
+                                    value={ 
+                                      balanceSheet.total_assets_liability || 0
                                     }
                                   />
                                 </IntlProvider>
                               </span>
                             </td>
-                          </tr>} */}
+                          </tr>}
                       </>
                     })
                   ) : (
