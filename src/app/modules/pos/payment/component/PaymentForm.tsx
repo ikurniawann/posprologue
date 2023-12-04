@@ -1,5 +1,4 @@
-import { FC, useEffect, useMemo, useState } from 'react'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
+import { useMemo, useState } from 'react'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
 import { useQueryResponseLoading } from '../core/QueryResponsePaymentMethodProvider'
 import { IPaymentDummyState, PaymentChannel } from '../core/_model_payment_methods'
@@ -9,12 +8,13 @@ import { QueryRequestPaymentMethodProvider } from '../core/QueryRequestPaymentMe
 import { QueryResponsePaymentMethodProvider } from '../core/QueryResponsePaymentMethodProvider'
 import { formatRupiah, removeDots } from '@/app/utils'
 import { usePaymentContext } from '../../core/PaymentProvider'
+import { PaymentNoteModal } from '../../payment-note/component/PaymentNoteModal'
 
 type Props = {
-  transaction_guid: string
+  showNoteModal: () => void
 }
 
-const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
+const PaymentForm: React.FC<Props> = ({ showNoteModal }) => {
   const { calculate } = useCartContext()
   const { payment, set_payment } = usePaymentContext()
   const paymentChannels = IPaymentDummyState
@@ -22,6 +22,7 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => paymentChannels, [paymentChannels])
   const [value, setValue] = useState(payment)
+  // const [showPaymentNoteModal, setShowPaymentNoteModal] = useState<boolean>(false)
 
   const paymentMethodList = paymentChannels.map((item) => (
     item
@@ -34,7 +35,7 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
     return uniqueObjects;
   };
 
-  const onChange = (e: any, payment_channel_guid: string, payment_channel_name: string, payment_method_guid: string) => {
+  const onChange = (e: any, payment_channel_guid: string, payment_channel_name: string, payment_method_guid: string, cash?: boolean) => {
     let price = e?.target?.value?.replaceAll('.', '')
     if (price?.length) {
       try {
@@ -42,11 +43,11 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
       } catch (error) {
         price = '0'
       }
-    }else {
+    } else {
       price = e?.toString()
     }
 
-    if(isNaN(price)){
+    if (isNaN(price)) {
       price = '0'
     }
 
@@ -55,13 +56,18 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
       payment_channel_guid: payment_channel_guid,
       payment_channel_name: payment_channel_name,
       payment_method_guid: payment_method_guid,
-      amount: parseInt(price),
+      amount: !cash ? 0 : parseInt(price),
     }
 
     set_payment(newValue)
     setValue(
       newValue
     )
+
+    if (!cash) {
+      showNoteModal()
+    }
+
   }
 
   const getValuePrice = useMemo(() => {
@@ -70,7 +76,7 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
   }, [value?.amount])
 
   return (
-    <ModalProvider>
+    <>
       <QueryRequestPaymentMethodProvider>
         <QueryResponsePaymentMethodProvider>
           <div className='row'>
@@ -99,7 +105,7 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
                       className='form-control form-control-solid'
                       placeholder={`${calculate.grand_total || 0}`}
                       value={getValuePrice}
-                      onChange={(e) => onChange(e, item.guid!, item.payment_channel_name!, item.payment_method?.guid!)}
+                      onChange={(e) => onChange(e, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}
                     />
                   }
                 </div>
@@ -108,7 +114,7 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
                   <div className='d-flex flex-row col-12 mb-5 gap-3'>
                     <button
                       className={styleSelected1}
-                      onClick={() => onChange(calculate.grand_total, item.guid!, item.payment_channel_name!, item.payment_method?.guid!) }>
+                      onClick={() => onChange(calculate.grand_total, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
                       <IntlProvider locale='id'>
                         <FormattedNumber
                           value={
@@ -121,14 +127,14 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
                       calculate.grand_total < 50000 &&
                       <button
                         className={styleSelected2}
-                        onClick={() => onChange(50000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!) }>
+                        onClick={() => onChange(50000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
                         50.000
                       </button>}
                     {
                       calculate.grand_total < 100000 &&
                       <button
                         className={styleSelected3}
-                        onClick={() => onChange(100000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!) }>
+                        onClick={() => onChange(100000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
                         100.000
                       </button>
                     }
@@ -155,7 +161,7 @@ const PaymentForm: React.FC<Props> = ({ transaction_guid }) => {
           {isLoading && <TableLoading />}
         </QueryResponsePaymentMethodProvider>
       </QueryRequestPaymentMethodProvider>
-    </ModalProvider>
+    </>
   )
 }
 

@@ -19,6 +19,7 @@ import { createTransaction } from './core/_requests'
 import { useAuth } from '../auth'
 import { PaymentProvider, usePaymentContext } from './core/PaymentProvider'
 import { initialPayment } from './payment/core/_models'
+import { PaymentNoteModal } from './payment-note/component/PaymentNoteModal'
 
 const PosList = () => {
   const { cart, set_carts, cart_data } = useCartContext()
@@ -26,9 +27,9 @@ const PosList = () => {
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
-  const [transactionGuid, setTransactionGuid] = useState<string>('')
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false)
+  const [showPaymentNoteModal, setShowPaymentNoteModal] = useState<boolean>(false)
   const { showModal, closeModal } = useSelectTreatmentModal()
   const [customers, setCustomers] = useState<Treatment[]>([])
 
@@ -73,7 +74,6 @@ const PosList = () => {
 
     createTransaction(body)
       .then((data: any) => {
-        setTransactionGuid(data?.response?.data?.guid!)
         set_payment({ ...initialPayment, transaction_guid: data?.response?.data?.guid! })
         setShowPaymentModal(true)
       })
@@ -237,7 +237,11 @@ const PosList = () => {
       <PaymentModal
         show={showPaymentModal}
         closeModal={() => setShowPaymentModal(false)}
-        transaction_guid={transactionGuid} />
+        showNoteModal={() => setShowPaymentNoteModal(true)}/>
+      <PaymentNoteModal
+        show={showPaymentNoteModal}
+        closeModal={() => setShowPaymentNoteModal(false)}
+        closeModalPayment={() => setShowPaymentModal(false)} />
       <CartTotalDiscountFormModal
         show={showDiscountTotalModal}
         closeModal={() => setShowDiscountTotalModal(false)}
