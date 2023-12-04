@@ -30,6 +30,7 @@ const CartEditForm: FC = () => {
 
     const cart_data = {
       id: randomNumber,
+      sku: cart?.sku,
       product_id: cart?.product_id,
       qty: qty,
       discount: cart?.discount ?? 0,
@@ -59,8 +60,9 @@ const CartEditForm: FC = () => {
                       className={`btn ${(varianSelected?.product_variant_id ?? '')! === item.product_variant_id?
                            'btn-primary' : 'btn-outline btn-outline-primary'}`}
                       onClick={() => {
+                        item.sku = itemCombination.sku
                         item.price = !itemCombination?.price || itemCombination?.price?.length === 0? 0 : itemCombination.price![0]?.price
-                        item.combination = itemCombination![0]
+                        item.price_combination = !itemCombination?.price || itemCombination?.price?.length === 0? null : itemCombination.price![0]
                         setVariantSelected(item)
                       }}>
                       {item.type.charAt(0).toUpperCase() + item.type.slice(1)}{' : '}{item.variant}
