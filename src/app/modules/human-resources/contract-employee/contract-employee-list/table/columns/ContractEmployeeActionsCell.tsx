@@ -6,6 +6,7 @@ import {ID, KTIcon, QUERIES} from '../../../../../../../_metronic/helpers'
 import {useSwal} from '@/app/core/SwalProvider'
 import {useQueryClient, useMutation} from 'react-query'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {useQueryResponse as useExprQueryResponse} from '../../../expiring_contract-list/core/QueryResponseProvider'
 import {deleteContractEmployee} from '../../../core/_requests'
 
 type Props = {
@@ -15,6 +16,7 @@ type Props = {
 const ContractEmployeeActionCell: FC<Props> = ({id}) => {
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
+  const {request: exprRequest} = useExprQueryResponse()
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -26,7 +28,12 @@ const ContractEmployeeActionCell: FC<Props> = ({id}) => {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([
+        `${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(request)}`,
+      ])
+      queryClient.invalidateQueries([
+        `${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(exprRequest)}`,
+      ])
     },
   })
 

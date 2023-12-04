@@ -1,31 +1,30 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../_metronic/helpers'
-import { initialFilter } from '../../../core/_models'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../_metronic/helpers'
+import {initialFilter} from '../../../core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const optionsRole = [
-  { value: 'Manager', label: 'Manager' },
-  { value: 'Supervisor', label: 'Supervisor' },
+  {value: 'Manager', label: 'Manager'},
+  {value: 'Supervisor', label: 'Supervisor'},
 ]
 
 const MappingOutletPicListFilter = () => {
-
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [periode, setPeriode] = useState<any>([])
 
   useEffect(() => {
     MenuComponent.reinitialization()
 
-    const currentYear = new Date().getFullYear() - 4;
+    const currentYear = new Date().getFullYear() - 4
     let currentMonth = new Date().getMonth() + 1
     if (currentMonth > 12) {
       currentMonth = 12
@@ -33,14 +32,14 @@ const MappingOutletPicListFilter = () => {
     const periods = [] as any
     for (let index = 0; index < 7; index++) {
       const periodeYear = currentYear + (index + 1)
-      periods.push({ value: periodeYear, label: periodeYear })
+      periods.push({value: periodeYear, label: periodeYear})
     }
     setPeriode(periods)
   }, [])
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
@@ -90,9 +89,15 @@ const MappingOutletPicListFilter = () => {
                 type='text'
                 data-kt-user-table-filter='search'
                 className='form-control form-control-solid'
-                placeholder=''
+                placeholder='Employee'
                 value={filterValue?.employee_name}
-                onChange={(e: any) => setFilterValue({ ...filterValue, employee_name: e.target.value, set_employee_name: e.target.value !== null })}
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    employee_name: e.target.value,
+                    set_employee_name: e.target.value !== null,
+                  })
+                }
               />
             </div>
             {/* end::Input group */}
@@ -101,9 +106,15 @@ const MappingOutletPicListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Role:</label>
               <DropdownSelect
                 options={optionsRole}
-                placeholder='-'
-                value={filterValue?.role ? { label: filterValue.role, filterValue: filterValue.role } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, role: [e.label], set_role : true })}
+                placeholder='Select role'
+                value={
+                  filterValue?.role
+                    ? {label: filterValue.role, filterValue: filterValue.role}
+                    : null
+                }
+                onChange={(e: any) =>
+                  setFilterValue({...filterValue, role: [e.label], set_role: true})
+                }
               />
             </div>
             {/* end::Input group */}
@@ -140,4 +151,4 @@ const MappingOutletPicListFilter = () => {
   )
 }
 
-export { MappingOutletPicListFilter }
+export {MappingOutletPicListFilter}

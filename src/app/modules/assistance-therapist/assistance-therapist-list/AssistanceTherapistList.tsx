@@ -7,45 +7,31 @@ import {QueryResponseProvider} from '../core/QueryResponseProvider'
 import {AssistanceTherapistListFilter} from './components/header/AssistanceTherapistListFilter'
 import {AssistanceTherapistListSearchComponent} from './components/header/AssistanceTherapistListSearchComponent'
 import {AssistanceTherapistTable} from './table/AssistanceTherapistListTable'
-import {AssistanceTherapistFormProvider} from '../core/AssistanceTherapistFormProvider'
+import {
+  AssistanceTherapistFormProvider,
+  useAssistanceTherapistForm,
+} from '../core/AssistanceTherapistFormProvider'
 import {DetailResponseProvider} from '../core/DetailResponseProvider'
+import {AssistanceTherapistListHeader} from './components/header/AssistanceTherapistListHeader'
 
 const AssistanceTherapistListPage: FC = () => {
-  const [showAssistanceTherapistModal, setShowAssistanceTherapistModal] = useState<boolean>(false)
-  const [modalPage, setModalPage] = useState<string>('')
+  // const [showAssistanceTherapistModal, setShowAssistanceTherapistModal] = useState<boolean>(false)
+  // const [modalPage, setModalPage] = useState<string>('')
+  const {modalPage, showAssistanceTherapistModal, closeAdd} = useAssistanceTherapistForm()
 
   return (
     <>
-      <KTCard>
-        <div className='card-header border-0 pt-6'>
-          <AssistanceTherapistListSearchComponent />
-          <div className='card-toolbar'>
-            <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-              <AssistanceTherapistListFilter />
-
-              <button
-                type='button'
-                className='btn btn-primary ms-5'
-                onClick={() => {
-                  setShowAssistanceTherapistModal(true)
-                  setModalPage('Add')
-                }}
-              >
-                <KTIcon iconName='plus' className='fs-2' />
-                Add Perbantuan Therapist
-              </button>
-            </div>
-          </div>
-        </div>
+      <KTCard className='shadow-wit-2'>
+        <AssistanceTherapistListHeader />
         <AssistanceTherapistTable />
       </KTCard>
       <AssistanceTherapistModal
         modal_page={modalPage}
         show={showAssistanceTherapistModal}
-        closeModal={() => setShowAssistanceTherapistModal(false)}
+        closeModal={() => closeAdd()}
         id={''}
         onSuccess={() => {
-          setShowAssistanceTherapistModal(false)
+          closeAdd()
           // refetch()
           // setRequest({...request, page: 1})
         }}
@@ -56,17 +42,17 @@ const AssistanceTherapistListPage: FC = () => {
 
 const AssistanceTherapistListWrapper: FC = () => {
   return (
-    <QueryRequestProvider>
-      <QueryResponseProvider>
-        <ListViewProvider>
-          <AssistanceTherapistFormProvider>
-            <DetailResponseProvider>
+    <DetailResponseProvider>
+      <QueryRequestProvider>
+        <QueryResponseProvider>
+          <ListViewProvider>
+            <AssistanceTherapistFormProvider>
               <AssistanceTherapistListPage />
-            </DetailResponseProvider>
-          </AssistanceTherapistFormProvider>
-        </ListViewProvider>
-      </QueryResponseProvider>
-    </QueryRequestProvider>
+            </AssistanceTherapistFormProvider>
+          </ListViewProvider>
+        </QueryResponseProvider>
+      </QueryRequestProvider>
+    </DetailResponseProvider>
   )
 }
 

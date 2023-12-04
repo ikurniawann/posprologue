@@ -4,6 +4,7 @@ import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {QueryResponseProvider, useQueryResponseData} from './core/QueryResponseProvider'
 import {ExpiringContractListPagination} from './components/pagination/ExpiringContractListPagination'
 import {QueryRequestProvider} from '../core/QueryRequestProvider'
+import moment from 'moment'
 
 type Props = {
   className?: string
@@ -44,7 +45,9 @@ const ExpiringContractList: React.FC<Props> = ({className}) => {
                   </div>
                 </div>
                 <div className='text-end py-lg-0 py-2'>
-                  <span className='card-title fw-bold text-danger'>{row.end_of_contract}</span>
+                  <span className='card-title fw-bold text-danger text-nowrap'>
+                    {moment(row.end_of_contract).format('DD-MMM-yyyy')}
+                  </span>
                 </div>
               </div>
             )
@@ -64,11 +67,9 @@ const ExpiringContractList: React.FC<Props> = ({className}) => {
 
 const ExpiringContractListWrapper: FC = () => {
   return (
-    <QueryRequestProvider>
-      <QueryResponseProvider>
-        <ExpiringContractList />
-      </QueryResponseProvider>
-    </QueryRequestProvider>
+    <QueryResponseProvider>
+      <ExpiringContractList />
+    </QueryResponseProvider>
   )
 }
 

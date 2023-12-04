@@ -1,9 +1,9 @@
-import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
-import { createContext, FC, useContext } from 'react'
-import { useQuery } from 'react-query'
-import { useAuth } from '../../auth'
-import { initialFilterMappingOutletPic, OutletData } from './_models'
-import { getMappingOutletPic } from './_requests'
+import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
+import {createContext, FC, useContext} from 'react'
+import {useQuery} from 'react-query'
+import {useAuth} from '../../auth'
+import {initialFilterMappingOutletPic, OutletData} from './_models'
+import {getMappingOutletPic} from './_requests'
 
 type DetailResponseContextProps = {
   data?: OutletData[]
@@ -28,10 +28,17 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.MAPPING_OUTLET_PIC_LIST}-guid-${currentUser?.detail_data?.guid}`,
     () => {
-      const body = initialFilterMappingOutletPic
-      body!.filter!.set_employee_guid = Boolean(currentUser?.detail_data?.guid)
-      body!.filter!.employee_guid = currentUser?.detail_data?.guid
-      return getMappingOutletPic(body)
+      // const body = initialFilterMappingOutletPic
+      // body!.filter!.set_employee_guid = Boolean(currentUser?.detail_data?.guid)
+      // body!.filter!.employee_guid = currentUser?.detail_data?.guid
+      return getMappingOutletPic({
+        ...initialFilterMappingOutletPic,
+        filter: {
+          ...initialFilterMappingOutletPic.filter,
+          set_employee_guid: Boolean(currentUser?.detail_data?.guid),
+          employee_guid: currentUser?.detail_data?.guid,
+        },
+      })
     },
     {
       cacheTime: 0,
@@ -57,5 +64,4 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
 
 const useDetailResponse = () => useContext(DetailResponseContext)
 
-export { DetailResponseProvider, useDetailResponse }
-
+export {DetailResponseProvider, useDetailResponse}
