@@ -3,13 +3,13 @@ import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 
 const ACCOUNTING_API_URL = '/accounting-services'
-const GET_GENERAL_LEDGER = '/transaction-journal/general-ledger'
+const GET_PROFIT_LOSS = '/profit-loss'
 
 const getProfitLosss = (
   body: FilterProfitLoss
 ): Promise<ProfitLossQueryResponse> => {
   return axios
-    .post(`${ACCOUNTING_API_URL}${GET_GENERAL_LEDGER}`, body, {
+    .post(`${ACCOUNTING_API_URL}${GET_PROFIT_LOSS}`, body, {
       headers: {
         'is-all-language': '1',
       },
