@@ -63,8 +63,12 @@ const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
           </div>
         </div>
       </div>
-      {bookingType === 'guest' && <GuestForm outlet_id={outlet_id} handleSubmit={handleSubmit} />}
-      {bookingType === 'walkin' && <WalkInForm outlet_id={outlet_id} handleSubmit={handleSubmit} />}
+      {bookingType === 'guest' && (
+        <GuestForm key='guest' outlet_id={outlet_id} handleSubmit={handleSubmit} />
+      )}
+      {bookingType === 'walkin' && (
+        <WalkInForm key='walkin' outlet_id={outlet_id} handleSubmit={handleSubmit} />
+      )}
     </>
   )
 }

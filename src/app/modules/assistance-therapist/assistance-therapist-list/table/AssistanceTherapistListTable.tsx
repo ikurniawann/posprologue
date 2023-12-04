@@ -6,7 +6,11 @@ import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {CustomRow} from './columns/CustomRow'
 import {assistanceTherapistColumns} from './columns/_columns'
 import {AssistanceTherapistListPagination} from '../components/pagination/AssistanceTherapistListPagination'
-import {useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination} from '../../core/QueryResponseProvider'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../core/QueryResponseProvider'
 import {AssistanceTherapist, initialFilterAssistanceTherapist} from '../../core/_models'
 import {useQueryRequest} from '../../core/QueryRequestProvider'
 import {useAuth} from '@/app/modules/auth'
@@ -42,7 +46,7 @@ const AssistanceTherapistTable = () => {
   }, [])
 
   return (
-    <KTCardBody className='py-4 shadow-wit-2'>
+    <KTCardBody className='py-4'>
       <div className='table-responsive'>
         <table
           id='kt_table_transaction_history'

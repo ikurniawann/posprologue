@@ -40,7 +40,7 @@ const assistanceTherapistColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
     ),
     id: 'created_at',
     Cell: (props) => (
-      <label>{moment(props.data[props.row.index].created_at).format('yyyy-MM-DD')}</label>
+      <label>{moment(props.data[props.row.index].created_at).format('DD MMMM yyyy')}</label>
     ),
   },
   {
@@ -90,7 +90,12 @@ const assistanceTherapistColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
       />
     ),
     id: 'actions',
-    Cell: ({...props}) => <AssistanceTherapistActionsCell id={props.data[props.row.index].guid} />,
+    Cell: ({...props}) => (
+      <AssistanceTherapistActionsCell
+        id={props.data[props.row.index].guid}
+        status={props.data[props.row.index].status_perbantuan}
+      />
+    ),
   },
 ]
 

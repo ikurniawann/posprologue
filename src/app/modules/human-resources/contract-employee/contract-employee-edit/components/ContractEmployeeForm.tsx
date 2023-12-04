@@ -52,12 +52,12 @@ const contractEmployeeInitialValue = {
   department_name: '',
   job_title: '',
   job_level: '',
-  join_date: '',
-  start_of_contract: '',
-  end_of_contract: '',
+  join_date: moment().format('yyyy-MM-DD'),
+  start_of_contract: moment().format('yyyy-MM-DD'),
+  end_of_contract: moment().format('yyyy-MM-DD'),
   contract_status: '',
   file_upload: [],
-  basic_salary: '',
+  basic_salary: '0',
   allowances: [],
   company: '',
 }
@@ -189,6 +189,8 @@ const ContractEmployeeForm = () => {
     useFormik({
       validationSchema: contractEmployeeScheme,
       initialValues: contractEmployeeInitialValue,
+      validateOnBlur: false,
+      validateOnChange: false,
       onSubmit: async (values) => {
         values.basic_salary = `${values.basic_salary}`
         if (!id) {
@@ -217,7 +219,7 @@ const ContractEmployeeForm = () => {
         outlet_guid: data?.outlet_guid || '',
         outlet_name: data?.outlet_data?.name || '',
         contract_type: data?.contract_type || '',
-        department: data?.employee_data?.department_id || '',
+        department: data?.department || '',
         department_name: data?.department || '',
         job_title: data?.job_title || '',
         job_level: data?.job_level || '',
@@ -413,6 +415,9 @@ const ContractEmployeeForm = () => {
                   />
                   <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                 </div>
+                {Boolean(errors.join_date) && (
+                  <span className='text-danger mt-2'>{errors.join_date}</span>
+                )}
               </div>
               <div className='col-6 mb-10'>
                 <InputGroup
@@ -420,18 +425,20 @@ const ContractEmployeeForm = () => {
                   label='Basic Salary'
                   isValid={!Boolean(errors?.basic_salary)}
                   errorMessage={errors?.basic_salary}
-                  value={formatRupiah(parseInt(values.basic_salary))}
-                  onChange={(e) => {
-                    let salary: any = e.target.value?.replaceAll('.', '')
-                    if (salary?.length) {
-                      try {
-                        salary = parseInt(salary)
-                      } catch (error) {
-                        salary = 0
-                      }
-                    }
-                    setFieldValue('basic_salary', salary)
-                  }}
+                  // value={formatRupiah(values.basic_salary ? parseInt(values.basic_salary) : 0)}
+                  value={values.basic_salary}
+                  onChange={handleChange('basic_salary')}
+                  // onChange={(e) => {
+                  //   let salary: any = e.target.value?.replaceAll('.', '')
+                  //   if (salary?.length) {
+                  //     try {
+                  //       salary = parseInt(salary)?.toString()
+                  //     } catch (error) {
+                  //       salary = '0'
+                  //     }
+                  //   }
+                  //   setFieldValue('basic_salary', salary?.length ? formatRupiah(salary) : '')
+                  // }}
                   onBlur={handleBlur('basic_salary')}
                   disabled={isReadOnly}
                 />
@@ -470,6 +477,9 @@ const ContractEmployeeForm = () => {
                   />
                   <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                 </div>
+                {Boolean(errors.start_of_contract) && (
+                  <span className='text-danger mt-2'>{errors.start_of_contract}</span>
+                )}
               </div>
               <div className='col-6 mb-10'>
                 <label className='required form-label'>End of Contract</label>
@@ -505,6 +515,9 @@ const ContractEmployeeForm = () => {
                   />
                   <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                 </div>
+                {Boolean(errors.end_of_contract) && (
+                  <span className='text-danger mt-2'>{errors.end_of_contract}</span>
+                )}
               </div>
               <div className='col-12'>
                 <div className='col-6 mb-10'>
@@ -515,6 +528,7 @@ const ContractEmployeeForm = () => {
                         {...getInputProps()}
                         className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
                         style={{display: 'block'}}
+                        readOnly={isReadOnly}
                       />
                       <div className='dropzone' id='kt_ecommerce_add_product_media'>
                         {files?.length === 0 && (
@@ -567,16 +581,14 @@ const ContractEmployeeForm = () => {
             </div>
           </div>
         </div>
-        {!isReadOnly && (
-          <div className='d-flex justify-content-end'>
-            <Link to='/human-resources/contract-employee/list'>
-              <a href='#' className='btn btn-light me-5'>
-                Cancel
-              </a>
-            </Link>
-            <button className='btn btn-primary'>Save Changes</button>
-          </div>
-        )}
+        <div className='d-flex justify-content-end'>
+          <Link to='/human-resources/contract-employee/list'>
+            <a href='#' className='btn btn-light me-5'>
+              {isReadOnly ? 'Back' : 'Cancel'}
+            </a>
+          </Link>
+          {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
+        </div>
       </div>
     </form>
   )

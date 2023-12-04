@@ -15,6 +15,8 @@ import {BookOrderProvider, useBookOrder} from '../book-order/core/BookOrderProvi
 import {FormStateProvider} from '../order/core/FormStateProvider'
 import {OutletListModal} from '../book-order/components/OutletListModal'
 import {BookingFormModal} from '../book-order/components/BookingFormModal'
+import {OrderAssignProvider, useOrderAssign} from './core/OrderAssignProvider'
+import {AssignTherapistModal} from '../book-order/components/AssignTherapistModal'
 
 const OrderListPage: FC = () => {
   const [selectedDate, setSelectedDate] = useState(moment())
@@ -22,6 +24,7 @@ const OrderListPage: FC = () => {
   const [showSelectOutlet, setShowSelectOutlet] = useState<boolean>(false)
 
   const {updateOutlet, outlet} = useBookOrder()
+  const {selectedOrder, showAssignTherapist, setShowAssignTherapist} = useOrderAssign()
 
   const {updateState, state} = useQueryRequest()
   const {refetch} = useQueryResponse()
@@ -194,36 +197,42 @@ const OrderListPage: FC = () => {
             </table>
           </div> */}
         </KTCard>
+
+        <OutletListModal
+          show={showSelectOutlet}
+          closeModal={() => setShowSelectOutlet(false)}
+          onSelect={(data) => {
+            setShowSelectOutlet(false)
+            updateOutlet(data)
+            setShowNewReservation(true)
+            // setRequest({
+            //   ...request,
+            //   filter: {
+            //     ...request.filter,
+            //     set_outlet_guid: Boolean(data),
+            //     outlet_guid: data?.outlet_guid,
+            //   },
+            // })
+          }}
+        />
+
+        <BookingFormModal
+          show={showNewReservation}
+          closeModal={() => setShowNewReservation(false)}
+          outlet_id={outlet?.outlet_guid || ''}
+          onSuccess={() => {
+            setShowNewReservation(false)
+            refetch()
+            updateState({page: 1, ...updateState})
+          }}
+        />
+
+        <AssignTherapistModal
+          show={showAssignTherapist}
+          closeModal={() => setShowAssignTherapist(false)}
+          order={selectedOrder}
+        />
       </ModalProvider>
-
-      <OutletListModal
-        show={showSelectOutlet}
-        closeModal={() => setShowSelectOutlet(false)}
-        onSelect={(data) => {
-          setShowSelectOutlet(false)
-          updateOutlet(data)
-          setShowNewReservation(true)
-          // setRequest({
-          //   ...request,
-          //   filter: {
-          //     ...request.filter,
-          //     set_outlet_guid: Boolean(data),
-          //     outlet_guid: data?.outlet_guid,
-          //   },
-          // })
-        }}
-      />
-
-      <BookingFormModal
-        show={showNewReservation}
-        closeModal={() => setShowNewReservation(false)}
-        outlet_id={outlet?.outlet_guid || ''}
-        onSuccess={() => {
-          setShowNewReservation(false)
-          refetch()
-          updateState({page: 1, ...updateState})
-        }}
-      />
     </>
   )
 }
@@ -235,10 +244,9 @@ const OrderListWrapper: FC = () => {
         <QueryResponseProvider>
           <ListViewProvider>
             <FormStateProvider>
-              <>
-                <PageTitle breadcrumbs={[]}>Order List</PageTitle>
+              <OrderAssignProvider>
                 <OrderListPage />
-              </>
+              </OrderAssignProvider>
             </FormStateProvider>
           </ListViewProvider>
         </QueryResponseProvider>

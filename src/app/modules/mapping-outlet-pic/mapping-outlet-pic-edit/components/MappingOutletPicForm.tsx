@@ -1,19 +1,18 @@
-import { ChangeEvent, FC, useEffect, useState } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {ChangeEvent, FC, useEffect, useState} from 'react'
+import {useLocation, useNavigate, useParams} from 'react-router-dom'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import * as Yup from 'yup'
-import { useFormik } from 'formik'
-import { createMappingOutletPic, updateMappingOutletPic } from '../../core/_requests'
-import { KTIcon, isNotEmpty } from '@/_metronic/helpers'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
-import { useListView } from '../../core/ListViewProvider'
-import { MappingOutletPic } from '../../core/_models'
-import { useQueryResponse } from '../../core/QueryResponseProvider'
-
+import {useFormik} from 'formik'
+import {createMappingOutletPic, updateMappingOutletPic} from '../../core/_requests'
+import {KTIcon, isNotEmpty} from '@/_metronic/helpers'
+import {getEmployeeDropdown} from '@/app/core/employee/_requests'
+import {initialFilter} from '@/app/modules/human-resources/employee/core/_models'
+import {useListView} from '../../core/ListViewProvider'
+import {MappingOutletPic} from '../../core/_models'
+import {useQueryResponse} from '../../core/QueryResponseProvider'
 
 type Props = {
   isLoading?: boolean
@@ -27,19 +26,19 @@ const initialForecast = {
   employee_guid: '',
   employee_name: '',
   role: '',
-  temp_outlet: [{
-    value: '',
-    label: '',
-    outlet_guid: '',
-    outlet: '',
-    area: '',
-    region: '',
-    city: '',
-    address: ''
-  }],
-  outlet_guid: [
-    '',
+  temp_outlet: [
+    {
+      value: '',
+      label: '',
+      outlet_guid: '',
+      outlet: '',
+      area: '',
+      region: '',
+      city: '',
+      address: '',
+    },
   ],
+  outlet_guid: [''],
   outlet_current: [
     {
       outlet_guid: '',
@@ -47,59 +46,55 @@ const initialForecast = {
       area: '',
       region: '',
       city: '',
-      address: ''
+      address: '',
     },
   ],
-  add_outlet_guid: [
-    ''
-  ],
-  remove_outlet_guid: [
-    ''
-  ]
+  add_outlet_guid: [''],
+  remove_outlet_guid: [''],
 }
 
 const optionsRole = [
-  { value: 'Manager', label: 'Manager' },
-  { value: 'Supervisor', label: 'Supervisor' },
+  {value: 'Manager', label: 'Manager'},
+  {value: 'Supervisor', label: 'Supervisor'},
 ]
 
 const loadEmployee = async (inputValue: any) => {
   try {
-    const requestBody = initialFilter;
+    const requestBody = initialFilter
     requestBody!.filter!.set_fullname = inputValue !== ''
     requestBody!.filter!.fullname = inputValue
-    requestBody!.limit = 50;
-    const data = await getEmployeeDropdown(requestBody);
+    requestBody!.limit = 50
+    const data = await getEmployeeDropdown(requestBody)
 
     // Transform data to options format expected by react-select
     const options = data.response?.data?.map((item) => ({
       value: item.guid,
       label: item.fullname,
-    }));
+    }))
 
-    return options;
+    return options
   } catch (error) {
-    console.error(error);
-    return [];
+    console.error(error)
+    return []
   }
-};
+}
 
-const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
+const MappingOutletPicForm: React.FC<Props> = ({data}) => {
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const location = useLocation()
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const { itemIdForUpdate, itemId, setItemId } = useListView()
+  const {itemIdForUpdate, itemId, setItemId} = useListView()
   const {refetch} = useQueryResponse()
 
   const loadOutlet = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterOutlet;
+      const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getOutletDropdown(requestBody);
+      requestBody!.limit = 50
+      const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
@@ -111,7 +106,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
         region: item.region?.region_name,
         city: item.region?.city_name,
         address: item.region?.address,
-      }));
+      }))
 
       // const currents = values?.outlet_current?.map((item) => (
       //   item.outlet_guid
@@ -124,36 +119,31 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
       //   itemOption.value
       // )).includes(item));
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
   const handleRemoveItem = (index) => {
-    const removeItem = values.outlet_current[index].outlet_guid;
-    const updatedItems = [...values.outlet_current];
-    updatedItems.splice(index, 1); // Remove the item at the specified index
+    const removeItem = values.outlet_current[index].outlet_guid
+    const updatedItems = [...values.outlet_current]
+    updatedItems.splice(index, 1) // Remove the item at the specified index
     setValues({
       ...values,
       outlet_current: updatedItems,
-      remove_outlet_guid: [...values.remove_outlet_guid, removeItem]
-    });
-  };
+      remove_outlet_guid: [...values.remove_outlet_guid, removeItem],
+    })
+  }
 
-  const { values, errors, handleSubmit, setValues, setFieldValue } = useFormik({
+  const {values, errors, handleSubmit, setValues, setFieldValue} = useFormik({
     validationSchema: forecastScheme,
     initialValues: initialForecast,
     onSubmit: (values) => {
+      values.outlet_guid = values?.outlet_current?.map((item) => item.outlet_guid)
 
-      values.outlet_guid = values?.outlet_current?.map((item) => (
-        item.outlet_guid
-      ));
-
-      values.remove_outlet_guid = values.remove_outlet_guid.filter((item) =>
-        item !== ''
-      )
+      values.remove_outlet_guid = values.remove_outlet_guid.filter((item) => item !== '')
 
       if (!itemId) {
         createMappingOutletPic(values)
@@ -178,24 +168,22 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
 
   useEffect(() => {
     setValues({
-      ...values, outlet_current: [], temp_outlet: []
+      ...values,
+      outlet_current: [],
+      temp_outlet: [],
     })
 
     if (data) {
       setValues({
-        outlet_guid: data.outlet_data?.map((item) => (
-          item.guid!
-        ))!,
-        outlet_current: data.outlet_data?.map((item) => (
-          {
-            outlet_guid: item.guid || '',
-            outlet: item.name || '',
-            area: item.region?.area || '',
-            region: item.region?.region_name || '',
-            city: item.region?.city_name || '',
-            address: item.region?.address || ''
-          }
-        ))!,
+        outlet_guid: data.outlet_data?.map((item) => item.guid!)!,
+        outlet_current: data.outlet_data?.map((item) => ({
+          outlet_guid: item.guid || '',
+          outlet: item.name || '',
+          area: item.region?.area || '',
+          region: item.region?.region_name || '',
+          city: item.region?.city_name || '',
+          address: item.region?.address || '',
+        }))!,
         temp_outlet: [],
         add_outlet_guid: [],
         remove_outlet_guid: [],
@@ -213,7 +201,8 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-        <div className='d-flex flex-column scroll-y me-n7 pe-7'
+        <div
+          className='d-flex flex-column scroll-y me-n7 pe-7'
           id='kt_modal_add_user_scroll'
           data-kt-scroll='true'
           data-kt-scroll-activate='{default: false, lg: true}'
@@ -221,13 +210,14 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
           data-kt-scroll-dependencies='#kt_modal_add_user_header'
           data-kt-scroll-wrappers='#kt_modal_add_user_scroll'
           data-kt-scroll-offset='300px'
-          style={{ minHeight: "60vh", maxHeight: "60vh" }}>
+          style={{minHeight: '60vh', maxHeight: '60vh'}}
+        >
           <div className='row'>
             <div className='col-12'>
               <div className='card card-flush'>
                 <div className='card-body pt-0 mt-7'>
                   <div className='row'>
-                    <div className='col-3'>
+                    <div className='col'>
                       <label className='form-label'>Select Employee</label>
                       <DropdownAsyncSelect
                         loadOptions={loadEmployee}
@@ -235,11 +225,17 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                         isDisabled={itemId !== null}
                         isValid={!Boolean(errors?.employee_guid)}
                         errorMessage={errors?.employee_guid}
-                        value={values?.employee_guid ? { label: values.employee_name, value: values.employee_guid } : null}
-                        onChange={(e: any) => setValues({ ...values, employee_name: e.label, employee_guid: e.value })}
+                        value={
+                          values?.employee_guid
+                            ? {label: values.employee_name, value: values.employee_guid}
+                            : null
+                        }
+                        onChange={(e: any) =>
+                          setValues({...values, employee_name: e.label, employee_guid: e.value})
+                        }
                       />
                     </div>
-                    <div className='col-3'>
+                    <div className='col'>
                       <label className='form-label'>Select Role</label>
                       <DropdownSelect
                         options={optionsRole}
@@ -247,11 +243,11 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                         isValid={!Boolean(errors?.role)}
                         errorMessage={errors?.role}
                         isDisabled={isReadOnly}
-                        value={values.role ? { label: values.role, value: values.role } : null}
-                        onChange={(e: any) => setValues({ ...values, role: e.label })}
+                        value={values.role ? {label: values.role, value: values.role} : null}
+                        onChange={(e: any) => setValues({...values, role: e.label})}
                       />
                     </div>
-                    <div className='col-3'>
+                    <div className='col'>
                       <label className='form-label'>Select Outlet</label>
                       <DropdownAsyncSelect
                         loadOptions={loadOutlet}
@@ -260,32 +256,33 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                         isDisabled={enabledQuery || isReadOnly}
                         value={values?.temp_outlet}
                         onChange={(e: any) => {
-                          setFieldValue('temp_outlet', e);
+                          setFieldValue('temp_outlet', e)
                         }}
                       />
                     </div>
-                    <div className='d-flex col-2 justify-content-center align-items-center'>
-                      {!isReadOnly &&
-                        <button className='btn btn-primary align-items-center' type='button' onClick={() => {
-                          if (values.temp_outlet.length === 0) {
-                            return;
-                          }
-                          console.log(values.temp_outlet);
-                          setValues(
-                            {
-                              ...values,
-                              outlet_current:
-                                [...values.outlet_current,
-                                ...values.temp_outlet
-                                ],
-                              add_outlet_guid: [...values.add_outlet_guid, ...values.temp_outlet.map((item) => (
-                                item.value!
-                              ))]
+                    <div className='d-flex col-auto justify-content-center align-items-end'>
+                      {!isReadOnly && (
+                        <button
+                          className='btn btn-primary align-items-center'
+                          type='button'
+                          onClick={() => {
+                            if (values.temp_outlet.length === 0) {
+                              return
                             }
-                          )
-                        }}>
+                            console.log(values.temp_outlet)
+                            setValues({
+                              ...values,
+                              outlet_current: [...values.outlet_current, ...values.temp_outlet],
+                              add_outlet_guid: [
+                                ...values.add_outlet_guid,
+                                ...values.temp_outlet.map((item) => item.value!),
+                              ],
+                            })
+                          }}
+                        >
                           Add
-                        </button>}
+                        </button>
+                      )}
                     </div>
                     <div className='col-12 mt-9'>
                       <div className='table-responsive'>
@@ -305,48 +302,36 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                           {/* end::Table head */}
                           {/* begin::Table body */}
                           <tbody>
-                            {
-                              values.outlet_current.map((item, index) => (
-                                <tr key={index}>
-                                  <td>
-                                    <label>
-                                      {item.outlet}
-                                    </label>
-                                  </td>
-                                  <td>
-                                    <label>
-                                      {item.area}
-                                    </label>
-                                  </td>
-                                  <td>
-                                    <label>
-                                      {item.region}
-                                    </label>
-                                  </td>
-                                  <td>
-                                    <label>
-                                      {item.city}
-                                    </label>
-                                  </td>
-                                  <td>
-                                    <label>
-                                      {item.address}
-                                    </label>
-                                  </td>
-                                  <td>
-                                    <button
-                                      type='button'
-                                      data-repeater-delete=''
-                                      onClick={() => handleRemoveItem(index)}
-                                      className='btn btn-sm btn-light-danger'
-                                    >
-                                      <KTIcon iconName='cross' className='fs-1' />
-                                      {/* Delete */}
-                                    </button>
-                                  </td>
-                                </tr>
-                              ))
-                            }
+                            {values.outlet_current.map((item, index) => (
+                              <tr key={index}>
+                                <td>
+                                  <label>{item.outlet}</label>
+                                </td>
+                                <td>
+                                  <label>{item.area}</label>
+                                </td>
+                                <td>
+                                  <label>{item.region}</label>
+                                </td>
+                                <td>
+                                  <label>{item.city}</label>
+                                </td>
+                                <td>
+                                  <label>{item.address}</label>
+                                </td>
+                                <td>
+                                  <button
+                                    type='button'
+                                    data-repeater-delete=''
+                                    onClick={() => handleRemoveItem(index)}
+                                    className='btn btn-sm btn-light-danger'
+                                  >
+                                    <KTIcon iconName='cross' className='fs-1' />
+                                    {/* Delete */}
+                                  </button>
+                                </td>
+                              </tr>
+                            ))}
                           </tbody>
                           {/* end::Table body */}
                         </table>
@@ -369,7 +354,9 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
             >
               Discard
             </button>
-            <button type='submit' className='btn btn-primary'>Submit</button>
+            <button type='submit' className='btn btn-primary'>
+              Submit
+            </button>
           </div>
         )}
       </div>
@@ -377,4 +364,4 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
   )
 }
 
-export { MappingOutletPicForm }
+export {MappingOutletPicForm}
