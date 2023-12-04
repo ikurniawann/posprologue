@@ -12,6 +12,7 @@ type Props = {
   errorMessage?: string
   readOnly?: boolean
   required?: boolean
+  disabled?: boolean
 }
 
 const InputGroup: FC<Props> = ({
@@ -26,6 +27,7 @@ const InputGroup: FC<Props> = ({
   errorMessage,
   readOnly,
   required = true,
+  disabled,
 }) => {
   return (
     <>
@@ -39,6 +41,7 @@ const InputGroup: FC<Props> = ({
         onChange={onChange}
         onBlur={onBlur}
         readOnly={readOnly}
+        disabled={disabled}
       />
       {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
     </>

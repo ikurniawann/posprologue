@@ -98,6 +98,8 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
     setSelectedTreatment(copySelected)
   }
 
+  console.log('huwiw treatment')
+
   return (
     <Modal
       show={show}

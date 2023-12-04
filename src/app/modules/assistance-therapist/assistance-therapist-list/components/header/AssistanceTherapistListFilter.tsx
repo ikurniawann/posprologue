@@ -1,11 +1,11 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import {useEffect, useState} from 'react'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
 
 const optionsStatus = [
   {value: 'perbantuan', label: 'Perbantuan'},
@@ -71,7 +71,7 @@ const AssistanceTherapistListFilter = () => {
         Filter
       </button>
       <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-500px'
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll'
         data-kt-menu='true'
       >
         <div className='px-7 py-5'>
@@ -82,14 +82,14 @@ const AssistanceTherapistListFilter = () => {
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Therapist Name:</label>
               <InputGroup
                 placeholder='Therapist Name'
                 value={therapistName}
                 onChange={(e) => setTherapistName(e.target.value)}
               />
-            </div>
+            </div> */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Status:</label>
               <DropdownSelect
@@ -128,5 +128,4 @@ const AssistanceTherapistListFilter = () => {
   )
 }
 
-export { AssistanceTherapistListFilter }
-
+export {AssistanceTherapistListFilter}

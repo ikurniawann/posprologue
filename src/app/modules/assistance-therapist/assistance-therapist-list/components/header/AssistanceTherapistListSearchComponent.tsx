@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useState } from 'react'
-import { KTIcon, useDebounce } from '@/_metronic/helpers'
-import { initialFilterOutletContract } from '@/app/modules/partnership-contract/core/_models'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import {useEffect, useState} from 'react'
+import {KTIcon, useDebounce} from '@/_metronic/helpers'
+import {initialFilterOutletContract} from '@/app/modules/partnership-contract/core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
 
 const AssistanceTherapistListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -32,8 +32,8 @@ const AssistanceTherapistListSearchComponent = () => {
 
   return (
     <div className='card-title'>
-    {/* begin::Search */}
-    <div className='d-flex align-items-center position-relative my-1'>
+      {/* begin::Search */}
+      {/* <div className='d-flex align-items-center position-relative my-1'>
       <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
       <input
         type='text'
@@ -43,11 +43,10 @@ const AssistanceTherapistListSearchComponent = () => {
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
+    </div> */}
+      {/* end::Search */}
     </div>
-    {/* end::Search */}
-  </div>
   )
 }
 
-export { AssistanceTherapistListSearchComponent }
-
+export {AssistanceTherapistListSearchComponent}
