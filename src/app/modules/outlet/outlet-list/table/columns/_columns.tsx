@@ -1,14 +1,22 @@
 // @ts-nocheck
-import { Column } from 'react-table'
-import { IOutlet } from '../../core/_models'
-import { OutletActionsCell } from './OutletActionsCell'
-import { OutletCustomHeader } from './OutletCustomHeader'
+import {Column} from 'react-table'
+import {IOutlet} from '../../core/_models'
+import {OutletActionsCell} from './OutletActionsCell'
+import {OutletCustomHeader} from './OutletCustomHeader'
+import {OutletNameCell} from './OutletNameCell'
 
 const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   {
     Header: (props) => <OutletCustomHeader tableProps={props} title='No' className='min-w-50px' />,
     id: 'no',
-    Cell: (props) => <label>{props.row.index+1}</label>,
+    Cell: (props) => <label>{props.row.index + 1}</label>,
+  },
+  {
+    Header: (props) => (
+      <OutletCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />
+    ),
+    id: 'region_name',
+    Cell: (props) => <OutletNameCell outlet={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
@@ -18,37 +26,11 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   },
   {
     Header: (props) => (
-      <OutletCustomHeader tableProps={props} title='Sub Brand' className='min-w-125px' />
+      <OutletCustomHeader tableProps={props} title='Sub Brand' className='min-w-100px' />
     ),
     accessor: 'sub_brand_name',
   },
-  {
-    Header: (props) => (
-      <OutletCustomHeader tableProps={props} title='Area' className='min-w-125px' />
-    ),
-    id: 'area',
-    Cell: (props) => <label>{props.data[props.row.index].region.area}</label>,
-  },
-  {
-    Header: (props) => (
-      <OutletCustomHeader tableProps={props} title='Region' className='min-w-125px' />
-    ),
-    id: 'region_name',
-    Cell: (props) => <label>{props.data[props.row.index].region.region_name}</label>,
-  },
-  {
-    Header: (props) => (
-      <OutletCustomHeader tableProps={props} title='City' className='min-w-125px' />
-    ),
-    id: 'city_name',
-    Cell: (props) => <label>{props.data[props.row.index].region.city_name}</label>,
-  },
-  {
-    Header: (props) => (
-      <OutletCustomHeader tableProps={props} title='Outlet Name' className='min-w-125px' />
-    ),
-    accessor: 'name',
-  },
+
   {
     Header: (props) => (
       <OutletCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
@@ -58,5 +40,4 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   },
 ]
 
-export { outletColumns }
-
+export {outletColumns}

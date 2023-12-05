@@ -1,13 +1,13 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../../core/ContractQueryRequestProvider'
-import { useQueryResponse } from '../../../../core/ContractQueryResponseProvider'
-import { initialFilterOutletContract } from '../../../../core/_models'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { FilterDropdownPartnerOrganization } from './FilterDropdownPartnerOrganization'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../../../core/ContractQueryRequestProvider'
+import {useQueryResponse} from '../../../../core/ContractQueryResponseProvider'
+import {initialFilterOutletContract} from '../../../../core/_models'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {FilterDropdownPartnerOrganization} from './FilterDropdownPartnerOrganization'
 
 const optionsStatus = [
   {value: 'active', label: 'Active'},
@@ -53,16 +53,16 @@ const ContractListFilter = () => {
     let statusList: string[] = []
     if (selectedStatus) {
       selectedStatus.forEach((element) => {
-        statusList.push(element.value)
+        statusList.push(element?.value)
       })
     }
     updateState({
       filter: {
         ...initialFilterOutletContract.filter,
         set_outlet_guid: Boolean(selectedOutlet),
-        outlet_guid: selectedOutlet.value,
+        outlet_guid: selectedOutlet?.value,
         set_partner_organization_guid: Boolean(selectedPartnerOrganization),
-        partner_organization_guid: selectedPartnerOrganization.value,
+        partner_organization_guid: selectedPartnerOrganization?.value,
         set_status: Boolean(statusList.length > 0),
         status: statusList,
         set_date: false,
@@ -160,5 +160,4 @@ const ContractListFilter = () => {
   )
 }
 
-export { ContractListFilter }
-
+export {ContractListFilter}

@@ -1,13 +1,15 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { KTCard, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
+import {KTCard, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
 import {
   CreateConfigurationRequest,
   UpdateConfigurationRequest,
@@ -23,11 +25,11 @@ import {
   updateOutletConfiguration,
   updateOutletOrganization,
 } from '../../core/_requests'
-import { useOutletForm } from '../core/OutletFormProvider'
-import { DropdownBrand } from './DropdownBrand'
-import { DropdownCity } from './DropdownCity'
-import { DropdownProvince } from './DropdownProvince'
-import { DropdownSubBrand } from './DropdownSubBrand'
+import {useOutletForm} from '../core/OutletFormProvider'
+import {DropdownBrand} from './DropdownBrand'
+import {DropdownCity} from './DropdownCity'
+import {DropdownProvince} from './DropdownProvince'
+import {DropdownSubBrand} from './DropdownSubBrand'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
@@ -124,6 +126,8 @@ const GeneralInformationFormPage = () => {
   const enabledQuery: boolean = isNotEmpty(id)
   const {updateStateBrand, updateStateProvince} = useQueryRequest()
 
+  const [uploadLoading, setUploadLoading] = useState<boolean>(false)
+  const [selectedFile, setSelectedFile] = useState<any>()
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [cityRequest, setCityRequest] = useState({
     set_provinsi_id: false,
@@ -160,7 +164,7 @@ const GeneralInformationFormPage = () => {
     validateOnBlur: true,
     validateOnChange: true,
     validate(values) {
-      if (values.phone_number) values.phone_number = values.phone_number.toString()
+      values.phone_number = values.phone_number?.toString()
     },
     onSubmit: async (values) => {
       if (
@@ -195,9 +199,9 @@ const GeneralInformationFormPage = () => {
               if (data.response?.data) {
                 if (organizationFormValid) {
                   const bodyOrganization = {
-                    bank_account: organizationFormValue?.bank_account.toString() || '',
+                    bank_account: organizationFormValue?.bank_account?.toString(),
                     organization_name: organizationFormValue?.organization_name?.label,
-                    bank_name: organizationFormValue?.bank_name.value,
+                    bank_name: organizationFormValue?.bank_name?.value,
                   }
 
                   if (organizationFormValue.organization_name.value) {
@@ -564,6 +568,32 @@ const GeneralInformationFormPage = () => {
     }
   }, [location])
 
+  const handleFileChange = async (event) => {
+    const file = event.target.files?.[0]
+    handleUploadFile(file)
+  }
+
+  const handleUploadFile = async (file: any) => {
+    if (file) {
+      try {
+        setUploadLoading(true)
+        const res = await mediaUpload(file)
+
+        if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+          setSelectedFile({...selectedFile, preview: res?.data?.url})
+          setFieldValue('image_url', res?.data?.url)
+          // setFileUrl(res?.data?.url)
+        }
+      } catch (error) {
+        console.error(error)
+      } finally {
+        setUploadLoading(false)
+      }
+    } else {
+      setSelectedFile(null)
+    }
+  }
+
   return (
     <>
       <KTCard className='py-4 mt-9 shadow-wit-2'>
@@ -587,20 +617,34 @@ const GeneralInformationFormPage = () => {
                   <span className=''>Profile Picture</span>
                 </label>
                 <div className='col-lg-10'>
+                  <style
+                    dangerouslySetInnerHTML={{
+                      __html:
+                        ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
+                    }}
+                  />
                   <div
-                    className='image-input image-input-outline'
+                    className='image-input image-input-empty image-input-outline image-input-placeholder input-image-wrapper w-125px h-125px position-relative'
                     data-kt-image-input='true'
                     style={{
-                      backgroundImage:
-                        'url("/metronic8/demo1/assets/media/svg/files/blank-image.svg")',
+                      backgroundImage: `url(${values.image_url})`,
                     }}
                   >
                     {/*begin::Preview existing avatar*/}
-                    <img
-                      src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
-                      alt={'No Photo'}
-                      className='image-input-wrapper w-125px h-125px'
-                    />
+                    {uploadLoading && (
+                      <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
+                        <div className='spinner-border'>
+                          <span className='sr-only'>Loading...</span>
+                        </div>
+                      </div>
+                    )}
+                    {!values.image_url && (
+                      <img
+                        src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
+                        alt={'No Photo'}
+                        className='image-input-wrapper w-125px h-125px'
+                      />
+                    )}
                     {/*end::Preview existing avatar*/}
                     {/*begin::Label*/}
                     {!isReadOnly ? (
@@ -617,7 +661,12 @@ const GeneralInformationFormPage = () => {
                           <span className='path2' />
                         </i>
                         {/*begin::Inputs*/}
-                        <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+                        <input
+                          type='file'
+                          name='avatar'
+                          accept='.png, .jpg, .jpeg'
+                          onChange={handleFileChange}
+                        />
                         <input type='hidden' name='avatar_remove' />
                         {/*end::Inputs*/}
                       </label>
@@ -673,7 +722,7 @@ const GeneralInformationFormPage = () => {
                   value={values.name}
                   onChange={handleChange('name')}
                   onBlur={handleBlur('name')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='row mb-10'>
@@ -796,7 +845,7 @@ const GeneralInformationFormPage = () => {
                   placeholder='Address'
                   value={values.address}
                   onChange={handleChange('address')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-12 mb-10'>
@@ -806,7 +855,7 @@ const GeneralInformationFormPage = () => {
                   placeholder='Phone Number'
                   value={values.phone_number}
                   onChange={handleChange('phone_number')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                   required={false}
                 />
               </div>
@@ -816,7 +865,7 @@ const GeneralInformationFormPage = () => {
                   placeholder='Email'
                   value={values.email}
                   onChange={handleChange('email')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                   required={false}
                 />
               </div>
@@ -827,7 +876,7 @@ const GeneralInformationFormPage = () => {
                     placeholder='Url Website'
                     value={values.url_website}
                     onChange={handleChange('url_website')}
-                    readOnly={isReadOnly}
+                    disabled={isReadOnly}
                     required={false}
                   />
                 </div>
@@ -837,7 +886,7 @@ const GeneralInformationFormPage = () => {
                     placeholder='Url Instagram'
                     value={values.url_instagram}
                     onChange={handleChange('url_instagram')}
-                    readOnly={isReadOnly}
+                    disabled={isReadOnly}
                     required={false}
                   />
                 </div>
@@ -847,7 +896,7 @@ const GeneralInformationFormPage = () => {
                     placeholder='Url Tiktok'
                     value={values.url_tiktok}
                     onChange={handleChange('url_tiktok')}
-                    readOnly={isReadOnly}
+                    disabled={isReadOnly}
                     required={false}
                   />
                 </div>
@@ -880,5 +929,4 @@ const GeneralInformationFormPage = () => {
   )
 }
 
-export { GeneralInformationFormPage }
-
+export {GeneralInformationFormPage}

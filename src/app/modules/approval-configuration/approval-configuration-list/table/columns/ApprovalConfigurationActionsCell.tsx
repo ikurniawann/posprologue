@@ -1,12 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import {FC, useEffect} from 'react'
 import {Link} from 'react-router-dom'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon, QUERIES } from '../../../../../../_metronic/helpers'
-import { useSwal } from '@/app/core/SwalProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { useMutation, useQueryClient } from 'react-query'
-import { deleteApprovalConfiguration } from '../../../core/_requests'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {KTIcon, QUERIES} from '../../../../../../_metronic/helpers'
+import {useSwal} from '@/app/core/SwalProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {useMutation, useQueryClient} from 'react-query'
+import {deleteApprovalConfiguration} from '../../../core/_requests'
 
 type Props = {
   id: string
@@ -26,24 +26,32 @@ const ApprovalConfigurationActionsCell: FC<Props> = ({id}) => {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.APPROVAL_CONFIGURATION_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([
+        `${QUERIES.APPROVAL_CONFIGURATION_LIST}-${JSON.stringify(request)}`,
+      ])
     },
   })
 
   return (
     <>
-       <div className='d-flex justify-content-end flex-shrink-0'>
-      <Link to={`/apps/user-management/approval-configuration/detail/${id}`} className='link-primary'>
-        <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-          <KTIcon iconName='eye' className='fs-3 text-info'/>
-        </a>
-      </Link>
-      <Link to={`/apps/user-management/approval-configuration/edit/${id}`} className='link-primary'>
-        <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-          <KTIcon iconName='pencil' className='fs-3 text-primary' />
-        </a>
-      </Link>
-      <button
+      <div className='d-flex justify-content-end flex-shrink-0'>
+        <Link
+          to={`/apps/user-management/approval-configuration/detail/${id}`}
+          className='link-primary'
+        >
+          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+            <KTIcon iconName='eye' className='fs-3 text-info' />
+          </a>
+        </Link>
+        <Link
+          to={`/apps/user-management/approval-configuration/edit/${id}`}
+          className='link-primary'
+        >
+          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+            <KTIcon iconName='pencil' className='fs-3 text-primary' />
+          </a>
+        </Link>
+        {/* <button
         className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
         type='button'
         onClick={() => {
@@ -77,8 +85,8 @@ const ApprovalConfigurationActionsCell: FC<Props> = ({id}) => {
         }}
       >
         <KTIcon iconName='trash' className='fs-3 text-danger' />
-      </button>
-    </div>
+      </button> */}
+      </div>
     </>
   )
 }

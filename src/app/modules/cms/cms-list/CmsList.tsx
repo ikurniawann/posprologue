@@ -1,18 +1,17 @@
-import { FC, useLayoutEffect, useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { KTCard, KTCardBody, KTIcon } from '../../../../_metronic/helpers'
-import { PageTitle, useLayout } from '../../../../_metronic/layout/core'
-import { ModalProvider } from '../../order/core/_ModalProvider'
-import { CmsListFilter } from './components/header/CmsListFilter'
-import { CmsSearchComponent } from './components/header/CmsSearchComponent'
-import { ListViewProvider } from '../core/ListViewProvider'
-import { QueryRequestProvider } from '../core/QueryRequestProvider'
-import { QueryResponseProvider } from '../core/QueryResponseProvider'
-import { CmsTable } from './table/CmsTable'
+import {FC, useLayoutEffect, useMemo} from 'react'
+import {Link} from 'react-router-dom'
+import {ColumnInstance, Row, useTable} from 'react-table'
+import {KTCard, KTCardBody, KTIcon} from '../../../../_metronic/helpers'
+import {PageTitle, useLayout} from '../../../../_metronic/layout/core'
+import {ModalProvider} from '../../order/core/_ModalProvider'
+import {CmsListFilter} from './components/header/CmsListFilter'
+import {CmsSearchComponent} from './components/header/CmsSearchComponent'
+import {ListViewProvider} from '../core/ListViewProvider'
+import {QueryRequestProvider} from '../core/QueryRequestProvider'
+import {QueryResponseProvider} from '../core/QueryResponseProvider'
+import {CmsTable} from './table/CmsTable'
 
 const CmsListPage: FC = () => {
-
   return (
     <>
       <KTCard className='py-4 shadow-wit-2'>
@@ -47,7 +46,6 @@ const CmsListWrapper: FC = () => {
       <QueryResponseProvider>
         <ListViewProvider>
           <>
-            <PageTitle breadcrumbs={[]}>Content Management System (CMS)</PageTitle>
             <CmsListPage />
           </>
         </ListViewProvider>

@@ -1,13 +1,13 @@
-import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { KTCard, isNotEmpty } from '../../../../../_metronic/helpers'
-import { useDetailResponse } from '../core/DetailResponseProvider'
-import { useUserManagementForm } from '../core/UserManagementFormProvider'
-import { DropdownBrand } from './DropdownBrand'
-import { DropdownJob } from './DropdownJob'
+import {KTCard, isNotEmpty} from '../../../../../_metronic/helpers'
+import {useDetailResponse} from '../core/DetailResponseProvider'
+import {useUserManagementForm} from '../core/UserManagementFormProvider'
+import {DropdownBrand} from './DropdownBrand'
+import {DropdownJob} from './DropdownJob'
 
 const userManagementScheme = Yup.object().shape({
   brand: Yup.object()
@@ -65,7 +65,7 @@ const UserManagementFormPage = () => {
     validationSchema: userManagementScheme,
     initialValues: userManagementFormValue || userManagementInitialValue,
     validateOnMount: false,
-    validateOnBlur: true,
+    validateOnBlur: false,
     onSubmit: (values) => {
       if (!id) {
         const createRequestBody = {
@@ -377,32 +377,29 @@ const UserManagementFormPage = () => {
           </div>
         </KTCard>
 
-        <KTCard className='py-4 shadow-wit-2 mt-10'>
-          {isReadOnly ? (
-            <div className='d-flex justify-content-end py-6 px-9'>
-              <Link to='/user-management/user-management/list'>
-                <a href='#' className='btn btn-light'>
-                  {isReadOnly ? 'Back' : 'Cancel'}
-                </a>
-              </Link>
-            </div>
-          ) : (
-            <div className='d-flex justify-content-end py-6 px-9'>
-              <Link to='/user-management/user-management/list'>
-                <a href='#' className='btn btn-light me-5'>
-                  {isReadOnly ? 'Back' : 'Cancel'}
-                </a>
-              </Link>
-              <button type='submit' className='btn btn-primary' disabled={!isValid}>
-                Save
-              </button>
-            </div>
-          )}
-        </KTCard>
+        {isReadOnly ? (
+          <div className='d-flex justify-content-end py-6'>
+            <Link to='/user-management/user-management/list'>
+              <a href='#' className='btn btn-light'>
+                {isReadOnly ? 'Back' : 'Cancel'}
+              </a>
+            </Link>
+          </div>
+        ) : (
+          <div className='d-flex justify-content-end py-6'>
+            <Link to='/user-management/user-management/list'>
+              <a href='#' className='btn btn-light me-5'>
+                {isReadOnly ? 'Back' : 'Cancel'}
+              </a>
+            </Link>
+            <button type='submit' className='btn btn-primary'>
+              Save Changes
+            </button>
+          </div>
+        )}
       </form>
     </>
   )
 }
 
-export { UserManagementFormPage }
-
+export {UserManagementFormPage}

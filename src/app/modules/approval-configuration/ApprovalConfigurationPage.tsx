@@ -2,9 +2,10 @@ import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import ApprovalConfigurationListWrapper from './approval-configuration-list/ApprovalConfigurationList'
 import ApprovalConfigurationWrapper from './approval-configuration-edit/ApprovalConfigurationForm'
+
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'User Management',
+    title: 'Approval Configuration',
     path: '/apps/user-management/approval-configuration/list',
     isSeparator: false,
     isActive: false,
@@ -31,7 +32,7 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: ' Approval Configuration',
+    title: 'Approval Configuration',
     path: '/apps/user-management/approval-configuration/list',
     isSeparator: false,
     isActive: false,
@@ -63,7 +64,9 @@ const ApprovalConfigurationPage = () => {
           path='/approval-configuration/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Approval Configuration</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                Add Approval Configuration
+              </PageTitle>
               <ApprovalConfigurationWrapper />
             </>
           }
@@ -72,7 +75,9 @@ const ApprovalConfigurationPage = () => {
           path='/approval-configuration/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Approval Configuration</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                Edit Approval Configuration
+              </PageTitle>
               <ApprovalConfigurationWrapper />
             </>
           }
@@ -81,12 +86,18 @@ const ApprovalConfigurationPage = () => {
           path='/approval-configuration/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Approval Configuration Detail</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                {' '}
+                Approval Configuration Detail
+              </PageTitle>
               <ApprovalConfigurationWrapper />
             </>
           }
         />
-        <Route index element={<Navigate to='/apps/user-management/approval-configuration/list' />} />
+        <Route
+          index
+          element={<Navigate to='/apps/user-management/approval-configuration/list' />}
+        />
       </Route>
     </Routes>
   )

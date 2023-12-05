@@ -4,7 +4,7 @@ import MappingOutletPicListWrapper from './mapping-outlet-pic-list/MappingOutlet
 import MappingOutletPicEditWrapper from './mapping-outlet-pic-edit/MappingOutletPicEdit'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'User Management',
+    title: 'Mapping Outlet PIC',
     path: '/user-management/mapping-outlet-pic/list',
     isSeparator: false,
     isActive: false,
@@ -18,6 +18,18 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 ]
 
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'Mapping Outlet PIC',
+    path: '/user-management/mapping-outlet-pic/list',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
   {
     title: 'Mapping Outlet PIC',
     path: '/user-management/mapping-outlet-pic/list',
@@ -51,7 +63,9 @@ const MappingOutletPicPage = () => {
           path='/mapping-outlet-pic/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Mapping Outlet PIC</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                Add Mapping Outlet PIC
+              </PageTitle>
               <MappingOutletPicEditWrapper />
             </>
           }
@@ -60,7 +74,9 @@ const MappingOutletPicPage = () => {
           path='/mapping-outlet-pic/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Mapping Outlet PIC</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                Edit Mapping Outlet PIC
+              </PageTitle>
               <MappingOutletPicEditWrapper />
             </>
           }
@@ -69,7 +85,9 @@ const MappingOutletPicPage = () => {
           path='/mapping-outlet-pic/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Mapping Outlet PIC Detail</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                Mapping Outlet PIC Detail
+              </PageTitle>
               <MappingOutletPicEditWrapper />
             </>
           }
