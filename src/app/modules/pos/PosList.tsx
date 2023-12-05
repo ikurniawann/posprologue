@@ -10,19 +10,19 @@ import { CartListHeader } from './cart-list/components/header/CarttListHeader'
 import { CartTotalDiscountFormModal } from './cart-list/components/modal/CartTotalDiskonFormModal'
 import { CartNoteFormModal } from './cart-list/components/modal/CartNoteFormModal'
 import { CartPriceFormModal } from './cart-list/components/cart-edit-modal/CartEditFormModal'
-import { SelectCustomerModal } from './component/SelectCustomerModal'
-import { Treatment } from '../order/core/_Mocks'
-import { ModalProvider, useSelectTreatmentModal } from '../order/core/_ModalProvider'
-import { Customer } from './customer/_Mocks'
+import { SelectCustomerModal } from './customer/component/SelectCustomerModal'
 import { PaymentModal } from './payment/component/PaymentModal'
-import { createTransaction } from './core/_requests'
+import { applyDiscount, createTransaction } from './core/_requests'
 import { useAuth } from '../auth'
 import { PaymentProvider, usePaymentContext } from './core/PaymentProvider'
 import { initialPayment } from './payment/core/_models'
 import { PaymentNoteModal } from './payment-note/component/PaymentNoteModal'
+import moment from 'moment'
+import { Customer, initialCustomer } from '../sales-marketing/customer/core/_models'
+import { ModalProvider, useSelectCustomerModal } from './customer/core/_ModalProvider'
 
 const PosList = () => {
-  const { cart, set_carts, cart_data } = useCartContext()
+  const { cart, set_carts, cart_data, calculate, customer, set_customer } = useCartContext()
   const { set_payment } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
@@ -30,8 +30,7 @@ const PosList = () => {
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false)
   const [showPaymentNoteModal, setShowPaymentNoteModal] = useState<boolean>(false)
-  const { showModal, closeModal } = useSelectTreatmentModal()
-  const [customers, setCustomers] = useState<Treatment[]>([])
+  const { showModal, closeModal } = useSelectCustomerModal()
 
   const [config, setConfig] = useState<ILayout>(getLayout())
 
@@ -47,7 +46,9 @@ const PosList = () => {
     const cartProducts = cartParseds.map((cart) => (
       {
         product_guid: cart?.product_id || '',
+        product_category_id: cart?.product?.category?.id || '',
         product_name: cart?.product?.name || '',
+        product_category_name: cart?.product?.category?.name || '',
         product_thumbnail: cart?.product?.image_thumbnail_url || '',
         varian_guid: cart?.variant?.product_variant_id || '',
         varian_name: cart?.variant?.type + ' ' + cart?.variant?.variant,
@@ -64,20 +65,45 @@ const PosList = () => {
 
     const body = {
       outlet_guid: currentUser?.detail_data?.outlet?.outlet_id,
-      customer_guid: '',
-      customer_name: 'Agus',
+      customer_guid: customer.guid,
+      customer_name: customer.full_name,
       transaction_type: 'Point of Sales',
-      remarks: 'testing pos',
+      remarks: '',
       reference_id: '',
       product: cartProducts
     }
 
+    return
+
     createTransaction(body)
       .then((data: any) => {
-        set_payment({ ...initialPayment, transaction_guid: data?.response?.data?.guid! })
+
+        const transaction_guid = data?.response?.data?.guid!
+        if (calculate.total_discount > 0) {
+
+          const discount_type = calculate.total_discount_perc > 0 ? 'percentage' : 'amount'
+          const discount_value = discount_type === 'percentage' ? calculate.total_discount / 100 : calculate.total_discount
+          const body = {
+            transaction_guid: transaction_guid!,
+            discount: {
+              guid: '',
+              discount_type: discount_type, // percentage, amount
+              discount_value: discount_value.toString()
+            },
+            remarks: ''
+          }
+
+          applyDiscount(body)
+
+        }
+        set_payment({ ...initialPayment, transaction_guid: transaction_guid })
         setShowPaymentModal(true)
       })
       .catch((err) => console.error(err))
+  }
+
+  const clearCustomer = () => {
+    set_customer(initialCustomer)
   }
 
   useEffect(() => {
@@ -116,9 +142,14 @@ const PosList = () => {
 
   useEffect(() => {
     const localCart = localStorage.getItem('cart')
+    const localCustomer = localStorage.getItem('customer')
     if (localCart) {
       const cartParseds = JSON.parse(localCart);
       set_carts(cartParseds)
+    }
+    if (localCustomer) {
+      const customerParseds = JSON.parse(localCustomer);
+      set_customer(customerParseds)
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,19 +166,19 @@ const PosList = () => {
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Nama Outlet</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  Outlet 1
+                  {currentUser?.detail_data?.outlet?.outlet_name!}
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Nama User</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  Jhon Doe
+                  {currentUser?.detail_data?.fullname}
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Tanggal</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  22 September 2023
+                  {moment().format('DD MMMM yyyy')}
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
@@ -175,11 +206,20 @@ const PosList = () => {
             <div className='card-header'>
               <h1 className='card-title fw-bold fs-3'>
                 <img
-                  src={toAbsoluteUrl('/media/svg/avatars/blank.svg')}
+                  src={customer && customer?.profile_picture ? customer?.profile_picture! : toAbsoluteUrl('/media/svg/avatars/blank.svg')}
                   className='w-50px h-50px rounded-3 me-3'
                   alt=''
                 />{' '}
-                Guest
+                {customer?.full_name!}
+                {customer.guid !== '' &&
+                  <button
+                    onClick={clearCustomer}
+                    type='button'
+                    className='btn btn-icon btn-sm btn-light btn-icon-danger'
+                    data-kt-dialer-control='increase'
+                  >
+                    <i className="ki-solid ki-cross-square fs-2x" />
+                  </button>}
               </h1>
               <div className='card-toolbar'>
                 <button type='button' className='btn btn-primary' onClick={() => showModal()}>
@@ -237,7 +277,7 @@ const PosList = () => {
       <PaymentModal
         show={showPaymentModal}
         closeModal={() => setShowPaymentModal(false)}
-        showNoteModal={() => setShowPaymentNoteModal(true)}/>
+        showNoteModal={() => setShowPaymentNoteModal(true)} />
       <PaymentNoteModal
         show={showPaymentNoteModal}
         closeModal={() => setShowPaymentNoteModal(false)}
@@ -248,9 +288,9 @@ const PosList = () => {
       />
       <CartNoteFormModal show={showNoteModal} closeModal={() => setShowNoteModal(false)} />
       <SelectCustomerModal
-        prevData={customers}
-        onSave={(data: Customer[]) => {
-          setCustomers(data)
+        prevData={customer!}
+        onSave={(data: Customer) => {
+          set_customer(data)
           closeModal()
         }}
       />

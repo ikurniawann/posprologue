@@ -36,7 +36,7 @@ export interface FilterPaymentChannel {
 
 export type PaymentChannelQueryResponse = BaseResponse<Array<PaymentChannel>>
 
-export const initialFilter: BaseRequest<FilterPaymentChannel> = {
+export const initialFilterPaymentChannel: BaseRequest<FilterPaymentChannel> = {
   filter: {
     set_guid: false,
     guid_value: '',

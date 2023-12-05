@@ -16,6 +16,7 @@ export type CalculateCart = {
   total_qty: number
   subtotal: number
   total_discount: number
+  total_discount_perc: number
   total_shipping: number
   total_tax: number
   total_service: number
@@ -28,6 +29,7 @@ export const initialCalculateCart: CalculateCart = {
   total_qty: 0,
   subtotal: 0,
   total_discount: 0,
+  total_discount_perc: 0,
   total_shipping: 0,
   total_tax: 0,
   total_service: 0,

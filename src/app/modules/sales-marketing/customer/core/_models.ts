@@ -1,5 +1,5 @@
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 
 export interface Customer {
   city?: string
@@ -106,4 +106,23 @@ export const initialFilter: BaseRequest<FilterCustomer> = {
   page: 1,
   order: 'created_at',
   sort: 'DESC',
+}
+
+export const initialCustomer: Customer = {
+  guid: '',
+  outlet_guid: '',
+  outlet_data: null!,
+  customer_type_guid: '62574c19-c2aa-41c7-886d-83264aed70cf',
+  customer_type_data: null!,
+  full_name: 'Guest',
+  phone_number: 'guest-phone-number-2',
+  email: 'guest-email-1',
+  profile_picture: null!,
+  date_of_birth: '',
+  gender: 'Laki-laki',
+  main_address: null!,
+  additional_address: null!,
+  province: '',
+  city: '',
+  status: 'Active',
 }

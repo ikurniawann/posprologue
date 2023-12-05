@@ -1,9 +1,32 @@
 import {FC, useState} from 'react'
 import {ModalProvider} from '../../../../order/core/_ModalProvider'
 import clsx from 'clsx'
+import { useCartContext } from '../../core/CartProvider'
 
-const CartTotalDiscountForm: FC = () => {
-  const [discountType, setDiscountType] = useState('money')
+type Props = {
+  closeModal: () => void
+}
+
+const CartTotalDiscountForm: FC<Props> = ({ closeModal }) => {
+  const [discountType, setDiscountType] = useState('percentage')
+  const [discountTotal, setDiscountTotal] = useState(0)
+  const { calculate, set_discount_total } = useCartContext()
+
+  const handleDiscount = (event) => {
+    let discount = parseFloat(event.target.value);
+    if(isNaN(discount)) {
+      discount = 0
+    }
+
+    if(discount>100 && discountType === 'percentage'){
+      discount = 100
+    }else if(discount>calculate.grand_total && discountType === 'amount'){
+      discount = calculate.grand_total
+    }
+
+    set_discount_total(discount, discountType)
+    setDiscountTotal(discount)
+  }
 
   return (
     <ModalProvider>
@@ -16,14 +39,14 @@ const CartTotalDiscountForm: FC = () => {
             <div className='col-lg-2'>
               <div
                 className='position-relative overflow-hidden cursor-pointer'
-                onClick={() => setDiscountType('percent')}
+                onClick={() => setDiscountType('percentage')}
               >
                 <label
                   className={clsx(
                     'btn btn-outline btn-outline-dashed btn-outline-default p-2 d-flex align-items-center mb-10',
                     {
-                      'border-primary text-primary bi-primary': discountType === 'percent',
-                      bi: discountType !== 'percent',
+                      'border-primary text-primary bi-primary': discountType === 'percentage',
+                      bi: discountType !== 'percentage',
                     }
                   )}
                   htmlFor='kt_create_account_form_account_type_personal'
@@ -36,14 +59,14 @@ const CartTotalDiscountForm: FC = () => {
             <div className='col-lg-2'>
               <div
                 className='position-relative overflow-hidden cursor-pointer'
-                onClick={() => setDiscountType('money')}
+                onClick={() => setDiscountType('amount')}
               >
                 <label
                   className={clsx(
                     'btn btn-outline btn-outline-dashed btn-outline-default p-2 d-flex align-items-center mb-10',
                     {
-                      'border-primary text-primary bi-primary': discountType === 'money',
-                      bi: discountType !== 'money',
+                      'border-primary text-primary bi-primary': discountType === 'amount',
+                      bi: discountType !== 'amount',
                     }
                   )}
                   htmlFor='kt_create_account_form_account_type_personal'
@@ -59,12 +82,27 @@ const CartTotalDiscountForm: FC = () => {
             </label>
             <input
               type='number'
-              id='open_price'
+              id='discount_total'
               className='form-control form-control-solid'
               placeholder='0'
+              value={discountTotal}
+              onChange={handleDiscount}
             />
           </div>
         </div>
+        <div className='col-12'>
+            <div className='row'>
+              <div className='col-6'/>
+              <div className='col-6'>
+                <div className='d-flex justify-content-end gap-3'>
+                  <button className='btn btn-primary' onClick={closeModal}>Save</button>
+                  <button className='btn btn-secondary' onClick={closeModal}>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
       </div>
     </ModalProvider>
   )

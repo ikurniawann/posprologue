@@ -1,47 +1,62 @@
-import {Modal} from 'react-bootstrap'
-import {FC, useEffect, useState} from 'react'
+import { Modal } from 'react-bootstrap'
+import { FC, useEffect, useState } from 'react'
 import clsx from 'clsx'
-import {KTIcon} from '../../../../_metronic/helpers'
-import {useSelectTreatmentModal} from '../../order/core/_ModalProvider'
-import {CUSTOMERS, Customer} from '../customer/_Mocks'
+import { KTIcon } from '../../../../../_metronic/helpers'
+import { useSelectCustomerModal } from '../core/_ModalProvider'
+import { Customer, initialFilter } from '@/app/modules/sales-marketing/customer/core/_models'
+import { getCustomers } from '@/app/modules/sales-marketing/customer/core/_requests'
+
 
 type Props = {
-  prevData: Customer[]
-  onSave: (treatments: Customer[]) => void
+  prevData: Customer
+  onSave: (treatments: Customer) => void
 }
 
-const SelectCustomerModal: FC<Props> = ({onSave, prevData}) => {
-  const {show, closeModal} = useSelectTreatmentModal()
+const SelectCustomerModal: FC<Props> = ({ onSave, prevData }) => {
+  const { show, closeModal } = useSelectCustomerModal()
 
   const [keyword, setKeyword] = useState<string>('')
-  const [selectedCustomer, setSelectedCustomer] = useState<Customer[]>(prevData)
+  const [selectedCustomer, setSelectedCustomer] = useState<Customer>(prevData)
+  const [customers, setCustomers] = useState<Array<Customer>>([])
 
   useEffect(() => {
-    if (!show) {
-      setSelectedCustomer([])
-    }
-  }, [show])
+    if (prevData) setSelectedCustomer(prevData)
+  }, [prevData])
 
-  const selectTreatment = (x: Customer) => () => {
-    let copyCustomer = selectedCustomer.slice(0)
-    let newCustomer: Customer[] = []
-    if (copyCustomer.includes(x)) {
-      newCustomer = copyCustomer.filter((v) => v.id !== x.id)
-    } else {
-      copyCustomer = []
-      copyCustomer.push(x)
-      newCustomer = copyCustomer
-    }
+  const getCustomerList = async (limit = 10) => {
 
-    setSelectedCustomer(newCustomer)
+    try {
+      const res = await getCustomers({
+        ...initialFilter,
+        filter: { ...initialFilter.filter },
+        limit,
+      })
+      const total = res?.response?.total_data || 10
+      if (total > limit) {
+        getCustomerList(total)
+        return
+      }
+
+      setCustomers(res.response?.data || [])
+    } catch (error) { }
+  }
+
+  useEffect(() => {
+    getCustomerList()
+  }, [])
+
+  const selectCustomer = (x: Customer) => () => {
+    let copyCustomer = x
+
+    setSelectedCustomer(copyCustomer)
   }
 
   const filterCustomer = () => {
     if (!keyword.length) {
-      return CUSTOMERS
+      return customers
     }
 
-    return CUSTOMERS.filter((x) => x.name?.toLowerCase().includes(keyword?.toLowerCase()))
+    return customers.filter((x) => x.full_name?.toLowerCase().includes(keyword?.toLowerCase()))
   }
 
   return (
@@ -75,19 +90,19 @@ const SelectCustomerModal: FC<Props> = ({onSave, prevData}) => {
               <div className='mh-250px d-flex flex-column overflow-auto mt-5'>
                 {filterCustomer().map((x) => (
                   <div
-                    key={x.id}
+                    key={x?.guid}
                     className='d-flex flex-row justify-content-between align-items-center border-bottom py-3 pe-3 cursor-pointer'
-                    onClick={selectTreatment(x)}
+                    onClick={selectCustomer(x)}
                   >
                     <div className='d-flex flex-column'>
                       <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
-                        {x.name || ''}
+                        {x.full_name || ''}
                       </span>
                       <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
-                        {x.phone || ''}
+                        {x.phone_number || ''}
                       </span>
                     </div>
-                    {selectedCustomer.includes(x) && (
+                    {selectedCustomer?.guid!.includes(x?.guid!) && (
                       <i className='bi bi-check-circle-fill text-success fs-1' />
                     )}
                   </div>
@@ -95,10 +110,10 @@ const SelectCustomerModal: FC<Props> = ({onSave, prevData}) => {
               </div>
               <button
                 className={clsx('btn w-100 mt-3', {
-                  'btn-secondary': selectedCustomer?.length === 0,
-                  'btn-primary': selectedCustomer?.length > 0,
+                  'btn-secondary': !selectedCustomer,
+                  'btn-primary': selectedCustomer,
                 })}
-                disabled={selectTreatment?.length === 0}
+                disabled={!selectCustomer}
                 onClick={() => onSave(selectedCustomer)}
               >
                 Simpan
@@ -111,4 +126,4 @@ const SelectCustomerModal: FC<Props> = ({onSave, prevData}) => {
   )
 }
 
-export {SelectCustomerModal}
+export { SelectCustomerModal }

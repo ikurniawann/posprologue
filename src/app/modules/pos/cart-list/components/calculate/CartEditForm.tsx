@@ -1,4 +1,4 @@
-import { FC, useState } from 'react'
+import { FC, useEffect, useState } from 'react'
 import { ModalProvider } from '../../../../order/core/_ModalProvider'
 import { useCartContext } from '../../core/CartProvider'
 
@@ -20,13 +20,13 @@ const CartEditForm: FC = () => {
     setQty(qty - 1)
   }
 
-  const handleSave = () => {
-    if (cart?.id) {
-      set_cart(undefined!)
-      return
-    }
+  const handleSave = () => { 
 
-    const randomNumber = Math.floor(Math.random() * 100) + 1
+    let randomNumber = Math.floor(Math.random() * 100) + 1
+
+    if (cart?.id) {
+      randomNumber = cart?.id
+    }
 
     const cart_data = {
       id: randomNumber,
@@ -42,6 +42,14 @@ const CartEditForm: FC = () => {
     method_cart_data(cart_data)
     set_cart(undefined!)
   }
+
+  useEffect(() => {
+    if(cart){
+      setVariantSelected(cart?.variant)
+      setQty(cart?.qty ?? 1)
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <ModalProvider>

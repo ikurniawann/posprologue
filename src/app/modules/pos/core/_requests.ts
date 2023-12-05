@@ -1,10 +1,11 @@
-import { Transaction, TransactionQueryResponse } from './_models'
+import { DiscountQueryResponse, DiscountRequest, Transaction, TransactionQueryResponse } from './_models'
 import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 
 const TRANSACTION_API_URL = '/transaction-services'
 const GET_TRANSACTION = '/transaction'
+const APPLY_DISCOUNT = GET_TRANSACTION+'/discount'
 
 const createTransaction = (body: Transaction): Promise<BaseResponse<TransactionQueryResponse>> => {
   return axios
@@ -12,5 +13,11 @@ const createTransaction = (body: Transaction): Promise<BaseResponse<TransactionQ
     .then((d: AxiosResponse<BaseResponse<TransactionQueryResponse>>) => d.data)
 }
 
+const applyDiscount = (body: DiscountRequest): Promise<BaseResponse<DiscountQueryResponse>> => {
+  return axios
+    .post(`${TRANSACTION_API_URL}${APPLY_DISCOUNT}`, body)
+    .then((d: AxiosResponse<BaseResponse<DiscountQueryResponse>>) => d.data)
+}
 
-export {createTransaction}
+
+export {createTransaction, applyDiscount}
