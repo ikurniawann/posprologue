@@ -4,6 +4,7 @@ import { usePaymentContext } from '../../core/PaymentProvider'
 import { useSwal } from '@/app/core/SwalProvider'
 import { formatRupiah } from '@/app/utils'
 import { createPayment } from '../../payment/core/_requests'
+import { initialCustomer } from '@/app/modules/sales-marketing/customer/core/_models'
 
 type Props = {
   closeModal: () => void
@@ -12,7 +13,7 @@ type Props = {
 
 const PaymentNoteModalHeader: FC<Props> = ({ closeModal, closeModalPayment }) => {
 
-  const { set_carts, calculate } = useCartContext()
+  const { set_carts, calculate, set_customer } = useCartContext()
   const { payment } = usePaymentContext()
   const { swal } = useSwal()
 
@@ -23,6 +24,7 @@ const PaymentNoteModalHeader: FC<Props> = ({ closeModal, closeModalPayment }) =>
 
         const change = payment.amount! - calculate.grand_total;
         set_carts([])
+        set_customer(initialCustomer)
         closeModal()
         closeModalPayment()
         swal?.fire({

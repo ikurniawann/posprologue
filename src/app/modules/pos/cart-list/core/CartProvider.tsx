@@ -1,5 +1,6 @@
 import { ReactNode, createContext, useContext, useState } from 'react';
 import { CalculateCart, Cart, initialCalculateCart } from './_models';
+import { Customer, initialCustomer } from '@/app/modules/sales-marketing/customer/core/_models';
 
 type CartContextType = {
     method_cart_data: (cart: Cart) => void;
@@ -7,9 +8,11 @@ type CartContextType = {
     set_cart: (cart: Cart) => void;
     set_carts: (cart: Cart[]) => void;
     set_discount_total: (discount: number, discount_type: string) => void;
+    set_customer: (customer: Customer) => void;
     cart?: Cart;
     cart_data: Cart[];
     calculate: CalculateCart;
+    customer: Customer;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -30,6 +33,7 @@ export function CartProvider({ children }: CartProviderProps) {
     const [cart_data, setCartData] = useState<Cart[]>([]);
     const [cart, setCartEdit] = useState<Cart>();
     const [calculate, setCalculate] = useState<CalculateCart>(initialCalculateCart);
+    const [customer, setCustomerData] = useState<Customer>(initialCustomer);
 
     const method_cart_data = (cart: Cart) => {
         const index = cart_data.findIndex((item) => item.product_id === cart.product_id);
@@ -109,11 +113,16 @@ export function CartProvider({ children }: CartProviderProps) {
         calculate_data(cart);
     }
 
+    const set_customer = (customer: Customer) => {
+        setCustomerData(customer);
+        const dataCustomer = JSON.stringify(customer)
+        localStorage.setItem('customer', dataCustomer!)
+    }
 
 
     return (
         <CartContext.Provider 
-            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, calculate, remove_data, set_discount_total }}>
+            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, calculate, remove_data, set_discount_total, set_customer, customer }}>
             {children}
         </CartContext.Provider>
     );

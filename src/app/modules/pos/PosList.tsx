@@ -10,10 +10,7 @@ import { CartListHeader } from './cart-list/components/header/CarttListHeader'
 import { CartTotalDiscountFormModal } from './cart-list/components/modal/CartTotalDiskonFormModal'
 import { CartNoteFormModal } from './cart-list/components/modal/CartNoteFormModal'
 import { CartPriceFormModal } from './cart-list/components/cart-edit-modal/CartEditFormModal'
-import { SelectCustomerModal } from './component/SelectCustomerModal'
-import { Treatment } from '../order/core/_Mocks'
-import { ModalProvider, useSelectTreatmentModal } from '../order/core/_ModalProvider'
-import { Customer } from './customer/_Mocks'
+import { SelectCustomerModal } from './customer/component/SelectCustomerModal'
 import { PaymentModal } from './payment/component/PaymentModal'
 import { applyDiscount, createTransaction } from './core/_requests'
 import { useAuth } from '../auth'
@@ -21,9 +18,11 @@ import { PaymentProvider, usePaymentContext } from './core/PaymentProvider'
 import { initialPayment } from './payment/core/_models'
 import { PaymentNoteModal } from './payment-note/component/PaymentNoteModal'
 import moment from 'moment'
+import { Customer, initialCustomer } from '../sales-marketing/customer/core/_models'
+import { ModalProvider, useSelectCustomerModal } from './customer/core/_ModalProvider'
 
 const PosList = () => {
-  const { cart, set_carts, cart_data, calculate } = useCartContext()
+  const { cart, set_carts, cart_data, calculate, customer, set_customer } = useCartContext()
   const { set_payment } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
@@ -31,8 +30,7 @@ const PosList = () => {
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false)
   const [showPaymentNoteModal, setShowPaymentNoteModal] = useState<boolean>(false)
-  const { showModal, closeModal } = useSelectTreatmentModal()
-  const [customers, setCustomers] = useState<Treatment[]>([])
+  const { showModal, closeModal } = useSelectCustomerModal()
 
   const [config, setConfig] = useState<ILayout>(getLayout())
 
@@ -65,8 +63,8 @@ const PosList = () => {
 
     const body = {
       outlet_guid: currentUser?.detail_data?.outlet?.outlet_id,
-      customer_guid: '',
-      customer_name: 'Agus',
+      customer_guid: customer.guid,
+      customer_name: customer.full_name,
       transaction_type: 'Point of Sales',
       remarks: '',
       reference_id: '',
@@ -98,6 +96,10 @@ const PosList = () => {
         setShowPaymentModal(true)
       })
       .catch((err) => console.error(err))
+  }
+
+  const clearCustomer = () => {
+    set_customer(initialCustomer)
   }
 
   useEffect(() => {
@@ -136,9 +138,14 @@ const PosList = () => {
 
   useEffect(() => {
     const localCart = localStorage.getItem('cart')
+    const localCustomer = localStorage.getItem('customer')
     if (localCart) {
       const cartParseds = JSON.parse(localCart);
       set_carts(cartParseds)
+    }
+    if (localCustomer) {
+      const customerParseds = JSON.parse(localCustomer);
+      set_customer(customerParseds)
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -195,11 +202,20 @@ const PosList = () => {
             <div className='card-header'>
               <h1 className='card-title fw-bold fs-3'>
                 <img
-                  src={toAbsoluteUrl('/media/svg/avatars/blank.svg')}
+                  src={customer && customer?.profile_picture ? customer?.profile_picture! : toAbsoluteUrl('/media/svg/avatars/blank.svg')}
                   className='w-50px h-50px rounded-3 me-3'
                   alt=''
                 />{' '}
-                Guest
+                {customer?.full_name!}
+                {customer.guid !== '' &&
+                  <button
+                    onClick={clearCustomer}
+                    type='button'
+                    className='btn btn-icon btn-sm btn-light btn-icon-danger'
+                    data-kt-dialer-control='increase'
+                  >
+                    <i className="ki-solid ki-cross-square fs-2x" />
+                  </button>}
               </h1>
               <div className='card-toolbar'>
                 <button type='button' className='btn btn-primary' onClick={() => showModal()}>
@@ -268,9 +284,9 @@ const PosList = () => {
       />
       <CartNoteFormModal show={showNoteModal} closeModal={() => setShowNoteModal(false)} />
       <SelectCustomerModal
-        prevData={customers}
-        onSave={(data: Customer[]) => {
-          setCustomers(data)
+        prevData={customer!}
+        onSave={(data: Customer) => {
+          set_customer(data)
           closeModal()
         }}
       />
