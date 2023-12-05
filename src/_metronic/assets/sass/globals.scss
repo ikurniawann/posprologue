@@ -274,3 +274,12 @@ $prefix: bs- !default;
 .bg-disabled {
   background-color: #f2f2f2;
 }
+
+.bg-illustration-order {
+  background-image: url('../../../../public/media/illustrations/ilustration_card_order.png'); 
+  background-color: #fff; 
+  height: 100%;
+  background-position: top left; 
+  background-repeat: no-repeat; 
+  background-size: 300px; 
+}
