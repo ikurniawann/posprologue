@@ -1,13 +1,14 @@
-import {FC, useEffect, useState} from 'react'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { FC, useEffect, useState } from 'react'
+import SVG from 'react-inlinesvg'
+import { useParams } from 'react-router-dom'
+import { toAbsoluteUrl } from '../../../_metronic/helpers'
+import { Outlet } from '../outlet/core/_models'
+import { getOutletById } from '../outlet/core/_requests'
 import BookingForm from './components/BookingForm'
-import {toAbsoluteUrl} from '../../../_metronic/helpers'
-import {useParams} from 'react-router-dom'
-import {getOutletById} from '../outlet/core/_requests'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {Outlet} from '../outlet/core/_models'
-import {createOrder} from './core/_requests'
-import {ModalProvider, useSelectTreatmentModal} from './core/_ModalProvider'
-import {FormStateProvider, useBookingFormState} from './core/FormStateProvider'
+import { FormStateProvider, useBookingFormState } from './core/FormStateProvider'
+import { ModalProvider, useSelectTreatmentModal } from './core/_ModalProvider'
+import { createOrder } from './core/_requests'
 
 const OrderPage: FC = () => {
   const {id} = useParams()
@@ -55,7 +56,8 @@ const OrderPage: FC = () => {
               <div className='text-center'>
                 <h1 className='fw-bolder mt-4'>Booking Reservation</h1>
                 <p className='text-gray-600'>
-                  Anda berada di <b className='text-gray-800'>Outlet {outlet?.name}</b>
+                  <SVG src={toAbsoluteUrl('/media/svg/orders/location_tick.svg')} /> Anda berada di{' '}
+                  <b className='text-gray-800'>Outlet {outlet?.name}</b>
                 </p>
               </div>
               {Boolean(id) && <BookingForm outlet_id={id || ''} handleSubmit={handleCreateOrder} />}

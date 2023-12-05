@@ -1,45 +1,93 @@
-import axios, {AxiosResponse} from 'axios'
-import {ID, Response} from '../../../../../_metronic/helpers'
-import {User, UsersQueryResponse} from './_models'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { axios } from '@/_metronic/helpers/network/Axios'
+import { AxiosResponse } from 'axios'
+import {
+  FilterRawMaterialPriceHasMapping,
+  FilterTransfer,
+  RawMaterialPriceHasMappingQueryResponse,
+  TransferDetail,
+  TransferQueryResponse,
+} from './_models'
 
-const API_URL = process.env.REACT_APP_THEME_API_URL
-const USER_URL = `${API_URL}/user`
-const GET_USERS_URL = `${API_URL}/users/query`
+const PRODUCT_API_URL = '/product-services'
+const GET_TRANSFER_LIST = '/transfer-raw-material/list'
+const GET_RAW_MATERIAL_PRICE_HAS_MAPPING_LIST = '/raw-material/price/list-has-mapping'
+const GET_TRANSFER_BY_ID_URL = '/transfer-raw-material'
+const GET_TRANSFER_DETAIL_BY_ID_URL = '/transfer-detail-raw-material'
 
-const getUsers = (query: string): Promise<UsersQueryResponse> => {
+const getRawMaterialPriceHasMapping = (
+  body: BaseRequest<FilterRawMaterialPriceHasMapping>
+): Promise<RawMaterialPriceHasMappingQueryResponse> => {
   return axios
-    .get(`${GET_USERS_URL}?${query}`)
-    .then((d: AxiosResponse<UsersQueryResponse>) => d.data)
+    .post(`${PRODUCT_API_URL}${GET_RAW_MATERIAL_PRICE_HAS_MAPPING_LIST}`, body)
+    .then((d: AxiosResponse<RawMaterialPriceHasMappingQueryResponse>) => d.data)
 }
 
-const getUserById = (id: ID): Promise<User | undefined> => {
+const getTransfers = (body: BaseRequest<FilterTransfer>): Promise<TransferQueryResponse> => {
   return axios
-    .get(`${USER_URL}/${id}`)
-    .then((response: AxiosResponse<Response<User>>) => response.data)
-    .then((response: Response<User>) => response.data)
+    .post(`${PRODUCT_API_URL}${GET_TRANSFER_LIST}`, body)
+    .then((d: AxiosResponse<TransferQueryResponse>) => d.data)
 }
 
-const createUser = (user: User): Promise<User | undefined> => {
+const getTransferById = (id: string | undefined): Promise<BaseResponse<TransferDetail>> => {
   return axios
-    .put(USER_URL, user)
-    .then((response: AxiosResponse<Response<User>>) => response.data)
-    .then((response: Response<User>) => response.data)
+    .get(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/detail/${id}`)
+    .then((d: AxiosResponse<BaseResponse<TransferDetail>>) => d.data)
 }
 
-const updateUser = (user: User): Promise<User | undefined> => {
+const createTransfer = (body: any): Promise<BaseResponse<any>> => {
   return axios
-    .post(`${USER_URL}/${user.id}`, user)
-    .then((response: AxiosResponse<Response<User>>) => response.data)
-    .then((response: Response<User>) => response.data)
+    .post(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const deleteUser = (userId: ID): Promise<void> => {
-  return axios.delete(`${USER_URL}/${userId}`).then(() => {})
+const updateTransfer = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/update`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const deleteSelectedUsers = (userIds: Array<ID>): Promise<void> => {
-  const requests = userIds.map((id) => axios.delete(`${USER_URL}/${id}`))
-  return axios.all(requests).then(() => {})
+const deleteTransfer = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/delete`, {data: body})
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-export {getUsers, deleteUser, deleteSelectedUsers, getUserById, createUser, updateUser}
+const deleteTransferWithChild = (id: string): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/delete-with-details/${id}`)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const createTransferDetail = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${PRODUCT_API_URL}${GET_TRANSFER_DETAIL_BY_ID_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updateTransferDetail = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${PRODUCT_API_URL}${GET_TRANSFER_DETAIL_BY_ID_URL}/update`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const deleteTransferDetail = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .delete(`${PRODUCT_API_URL}${GET_TRANSFER_DETAIL_BY_ID_URL}/delete`, {data: body})
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+export {
+  createTransfer,
+  createTransferDetail,
+  deleteTransfer,
+  deleteTransferDetail,
+  deleteTransferWithChild,
+  getRawMaterialPriceHasMapping,
+  getTransferById,
+  getTransfers,
+  updateTransfer,
+  updateTransferDetail
+}
+

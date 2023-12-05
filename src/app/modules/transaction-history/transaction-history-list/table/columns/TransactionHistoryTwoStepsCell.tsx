@@ -1,17 +1,18 @@
-import {FC} from 'react'
+import moment from 'moment'
+import { FC } from 'react'
+import { Transfer } from '../../core/_models'
 
 type Props = {
-  two_steps?: string
+  data: Transfer
 }
 
-const UserTwoStepsCell: FC<Props> = ({two_steps}) => (
-  <>
-    {two_steps === 'Completed' ? (
-      <div className='badge badge-light-success fw-bolder'>{two_steps}</div>
-    ) : (
-      <div className='badge badge-light-warning fw-bolder'>{two_steps}</div>
-    )}
-  </>
-)
+const OrderDateCell: FC<Props> = ({data}) => {
+  return (
+    <div className='d-flex align-items-center'>
+      {data.transfer_date ? moment(data.transfer_date).format('DD MMMM yyyy') : '-'}
+    </div>
+  )
+}
 
-export {UserTwoStepsCell}
+export { OrderDateCell }
+

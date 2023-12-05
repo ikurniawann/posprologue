@@ -1,7 +1,6 @@
-import {useListView} from '../../core/ListViewProvider'
-import {TransactionHistoryListToolbar} from './TransactionHistoryListToolbar'
-import {TransactionHistoryListGrouping} from './TransactionHistoryListGrouping'
-import {TransactionHistoryListSearchComponent} from './TransactionHistoryListSearchComponent'
+import { useListView } from '../../core/ListViewProvider'
+import { TransactionHistoryListSearchComponent } from './TransactionHistoryListSearchComponent'
+import { TransactionHistoryListToolbar } from './TransactionHistoryListToolbar'
 
 const TransactionHistoryListHeader = () => {
   const {selected} = useListView()
@@ -20,4 +19,4 @@ const TransactionHistoryListHeader = () => {
   )
 }
 
-export {TransactionHistoryListHeader}
+export { TransactionHistoryListHeader }
