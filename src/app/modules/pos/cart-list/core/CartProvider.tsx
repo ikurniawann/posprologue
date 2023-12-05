@@ -4,9 +4,10 @@ import { CalculateCart, Cart, initialCalculateCart } from './_models';
 type CartContextType = {
     method_cart_data: (cart: Cart) => void;
     remove_data: (cart?: Cart) => void;
-    cart?: Cart;
     set_cart: (cart: Cart) => void;
     set_carts: (cart: Cart[]) => void;
+    set_discount_total: (discount: number, discount_type: string) => void;
+    cart?: Cart;
     cart_data: Cart[];
     calculate: CalculateCart;
 };
@@ -63,14 +64,40 @@ export function CartProvider({ children }: CartProviderProps) {
     }
 
     const calculate_data = (updatedItemsCart: Cart[]) => {
+        if(updatedItemsCart.length === 0){
+            localStorage.setItem('discount_total', null!)
+            setCalculate({
+                ...calculate, total_discount_perc: 0
+            })
+        }
+        const discount_total = JSON.parse(localStorage?.getItem('discount_total')!)
         const total_qty = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + currentValue.qty!, 0);
         const subtotal = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + ((currentValue.product_price! - (currentValue.discount ?? 0))* currentValue.qty!)!, 0);
-        const grand_total = subtotal;
+        const total_discount = discount_total? discount_total?.discount_type === 'percentage'? (subtotal * discount_total?.discount) / 100 : discount_total?.discount : 0;
+        const total_discount_perc = discount_total? discount_total?.discount_type === 'percentage'? discount_total?.discount : 0 : 0;
+        const discountedPrice = subtotal - total_discount;
+        const grand_total = discountedPrice;
         setCalculate({
-            ...calculate, subtotal, total_qty, grand_total
+            ...calculate, subtotal, total_qty, grand_total, total_discount, total_discount_perc
         })
         const data = JSON.stringify(updatedItemsCart)
         localStorage.setItem('cart', data)
+    }
+
+    const set_discount_total = (discount: number, discount_type: string) => {
+        
+        setCalculate({
+            ...calculate, total_discount: discount
+        })
+
+        const discount_total = {
+            discount: discount,
+            discount_type: discount_type,
+        }
+
+        const data = JSON.stringify(discount_total)
+        localStorage.setItem('discount_total', data)
+        calculate_data(cart_data)
     }
 
     const set_cart = (cart: Cart) => {
@@ -86,7 +113,7 @@ export function CartProvider({ children }: CartProviderProps) {
 
     return (
         <CartContext.Provider 
-            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, calculate, remove_data }}>
+            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, calculate, remove_data, set_discount_total }}>
             {children}
         </CartContext.Provider>
     );

@@ -27,13 +27,19 @@ const CalculateCart = () => {
                     </IntlProvider>
                 </span>
                 <span className='d-block lh-1 mb-3 fs-3' data-kt-pos-element='discount'>
-                    <IntlProvider locale='id'>
-                        <FormattedNumber
-                            value={
-                                calculate.total_discount || 0
-                            }
-                        />
-                    </IntlProvider>
+
+                    <>
+                        {calculate.total_discount_perc > 0 && calculate.total_discount_perc + '% '}
+                        {calculate.total_discount_perc > 0 && '('}
+                        <IntlProvider locale='id'>
+                            <FormattedNumber
+                                value={
+                                    calculate.total_discount || 0
+                                }
+                            />
+                        </IntlProvider>
+                        {calculate.total_discount_perc > 0 && ')'}
+                    </>
                 </span>
                 {/* <span className='d-block lh-1 mb-3 fs-3' data-kt-pos-element='shipping'>
                     <IntlProvider locale='id'>

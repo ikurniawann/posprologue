@@ -20,6 +20,7 @@ import { useAuth } from '../auth'
 import { PaymentProvider, usePaymentContext } from './core/PaymentProvider'
 import { initialPayment } from './payment/core/_models'
 import { PaymentNoteModal } from './payment-note/component/PaymentNoteModal'
+import moment from 'moment'
 
 const PosList = () => {
   const { cart, set_carts, cart_data } = useCartContext()
@@ -135,19 +136,19 @@ const PosList = () => {
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Nama Outlet</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  Outlet 1
+                  {currentUser?.detail_data?.outlet?.outlet_name!}
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Nama User</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  Jhon Doe
+                {currentUser?.detail_data?.fullname}
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Tanggal</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  22 September 2023
+                  {moment().format('DD MMMM yyyy')}
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
