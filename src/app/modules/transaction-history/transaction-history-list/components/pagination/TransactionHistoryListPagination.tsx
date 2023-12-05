@@ -1,10 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import clsx from 'clsx'
-import {useQueryResponseLoading, useQueryResponsePagination} from '../../core/QueryResponseProvider'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
-import {PaginationState} from '../../../../../../_metronic/helpers'
-import {useMemo} from 'react'
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
+import { useQueryResponseLoading, useQueryResponsePagination } from '../../core/QueryResponseProvider'
 
 const mappedLabel = (label: string): string => {
   if (label === '&laquo; Previous') {
@@ -47,4 +44,5 @@ const TransactionHistoryListPagination = () => {
   )
 }
 
-export {TransactionHistoryListPagination}
+export { TransactionHistoryListPagination }
+

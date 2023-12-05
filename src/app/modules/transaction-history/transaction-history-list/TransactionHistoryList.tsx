@@ -1,21 +1,19 @@
-import {KTCard} from '../../../../_metronic/helpers'
-import {TransactionHistoryListHeader} from './components/header/TransactionHistoryListHeader'
-import {ListViewProvider, useListView} from './core/ListViewProvider'
-import {QueryRequestProvider} from './core/QueryRequestProvider'
-import {QueryResponseProvider} from './core/QueryResponseProvider'
-import {TransactionHistoryTable} from './table/TransactionHistoryTable'
-import {TransactionHistoryEditModal} from './transaction-history-edit-modal/TransactionHistoryEditModal'
+import { KTCard } from '../../../../_metronic/helpers'
+import { TransactionHistoryListHeader } from './components/header/TransactionHistoryListHeader'
+import { ListViewProvider, useListView } from './core/ListViewProvider'
+import { QueryRequestProvider } from './core/QueryRequestProvider'
+import { QueryResponseProvider } from './core/QueryResponseProvider'
+import { TransactionHistoryTable } from './table/TransactionHistoryTable'
 
 const TransactionHistoryList = () => {
   const {itemIdForUpdate} = useListView()
 
   return (
     <>
-      <KTCard>
+      <KTCard className='shadow-wit-2'>
         <TransactionHistoryListHeader />
         <TransactionHistoryTable />
       </KTCard>
-      {itemIdForUpdate !== undefined && <TransactionHistoryEditModal />}
     </>
   )
 }
@@ -30,4 +28,5 @@ const TransactionHistoryListWrapper = () => (
   </QueryRequestProvider>
 )
 
-export {TransactionHistoryListWrapper}
+export { TransactionHistoryListWrapper }
+

@@ -160,7 +160,7 @@ const GeneralInformationFormPage = () => {
     validateOnBlur: true,
     validateOnChange: true,
     validate(values) {
-      values.phone_number = values.phone_number.toString()
+      if (values.phone_number) values.phone_number = values.phone_number.toString()
     },
     onSubmit: async (values) => {
       if (
@@ -182,7 +182,7 @@ const GeneralInformationFormPage = () => {
             city_id: values?.city?.value,
             image_url: values.image_url,
             address: values.address,
-            phone_number: values.phone_number.toString(),
+            phone_number: values.phone_number.toString() || '',
             email: values.email,
             url_website: values.url_website,
             url_instagram: values.url_instagram,
@@ -195,7 +195,7 @@ const GeneralInformationFormPage = () => {
               if (data.response?.data) {
                 if (organizationFormValid) {
                   const bodyOrganization = {
-                    bank_account: organizationFormValue?.bank_account.toString(),
+                    bank_account: organizationFormValue?.bank_account.toString() || '',
                     organization_name: organizationFormValue?.organization_name?.label,
                     bank_name: organizationFormValue?.bank_name.value,
                   }
@@ -298,7 +298,7 @@ const GeneralInformationFormPage = () => {
             .then((data) => {
               if (organizationFormValid) {
                 const bodyOrganization = {
-                  bank_account: organizationFormValue?.bank_account.toString(),
+                  bank_account: organizationFormValue?.bank_account.toString() || '',
                   organization_name: organizationFormValue?.organization_name?.label,
                   bank_name: organizationFormValue?.bank_name.value,
                 }

@@ -1,49 +1,59 @@
-import {useMemo, useState} from 'react'
-import {useTable, ColumnInstance, Row} from 'react-table'
-import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
-import {CustomRow} from './columns/CustomRow'
-import {useQueryResponseData, useQueryResponseLoading} from '../core/QueryResponseProvider'
-import {usersColumns} from './columns/_columns'
-import {ITransactionHistoryDummyState, User} from '../core/_models'
-import {TransactionHistoryListLoading} from '../components/loading/TransactionHistoryListLoading'
-import {TransactionHistoryListPagination} from '../components/pagination/TransactionHistoryListPagination'
-import {KTCardBody} from '../../../../../_metronic/helpers'
+import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
+import { useMemo } from 'react'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
+import { KTCardBody } from '../../../../../_metronic/helpers'
+import { TransactionHistoryListPagination } from '../components/pagination/TransactionHistoryListPagination'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../core/QueryResponseProvider'
+import { Transfer } from '../core/_models'
+import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
+import { CustomRow } from './columns/CustomRow'
+import { transactionHistoryColumns } from './columns/_columns'
 
 const TransactionHistoryTable = () => {
-  const users = useQueryResponseData()
+  const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  // const data = useMemo(() => users, [users])
-  const data = useMemo(() => ITransactionHistoryDummyState, [ITransactionHistoryDummyState])
-  const columns = useMemo(() => usersColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {page, totalCount} = useQueryResponsePagination()
+  const data = useMemo(() => products, [products])
+  const columns = useMemo(() => transactionHistoryColumns, [])
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      initialState: {pageIndex: page - 1},
+      manualPagination: true,
+      pageCount: totalCount,
+    },
+    usePagination
+  )
 
   return (
-    <KTCardBody className='py-4'>
+    <KTCardBody className='py-4 shadow-wit-2'>
       <div className='table-responsive'>
         <table
-          id='kt_table_transaction_history'
+          id='kt_table_users'
           className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
           {...getTableProps()}
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<User>) => (
+              {headers.map((column: ColumnInstance<Transfer>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<User>, i) => {
+              rows.map((row: Row<Transfer>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
             ) : (
               <tr>
-                <td colSpan={12}>
+                <td colSpan={11}>
                   <div className='d-flex text-center w-100 align-content-center justify-content-center'>
                     No matching records found
                   </div>
@@ -54,9 +64,10 @@ const TransactionHistoryTable = () => {
         </table>
       </div>
       <TransactionHistoryListPagination />
-      {isLoading && <TransactionHistoryListLoading />}
+      {isLoading && <TableLoading />}
     </KTCardBody>
   )
 }
 
-export {TransactionHistoryTable}
+export { TransactionHistoryTable }
+
