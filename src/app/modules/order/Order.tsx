@@ -65,6 +65,7 @@ const OrderPage: FC = () => {
           </div>
         </div>
       </div>
+      <img src={toAbsoluteUrl('/media/illustrations/Ilustration_order.png')} className='w-200px img-fluid position-fixed end-0 bottom-0' />
     </>
   )
 }

@@ -4,6 +4,7 @@ import { FC, FocusEventHandler, ReactNode } from 'react'
 import SVG from 'react-inlinesvg'
 import Select, { GroupBase, Options, OptionsOrGroups, components } from 'react-select'
 import Creatable from 'react-select/creatable'
+import { CrossIcon } from 'react-select/dist/declarations/src/components/indicators'
 
 type Props = {
   options?: OptionsOrGroups<unknown, GroupBase<unknown>> | undefined
@@ -45,10 +46,13 @@ const DropdownIconSelect: FC<Props> = ({
   if (isCreatable) {
     return (
       <>
-        <div className='col-md-12 position-relative'>
-          <div className='position-absolute translate-middle-y top-50 start-0 me-3 ms-3'>
-            {icon && <SVG src={toAbsoluteUrl(icon)} />}
-          </div>
+        <div className='col-md-12 position-relative container-fluid'>
+          {icon && (
+            <SVG
+              src={toAbsoluteUrl(icon)}
+              className='position-absolute translate-middle-y top-50 start-0 me-3 ms-3'
+            />
+          )}
           <Creatable
             components={{
               IndicatorSeparator: null,
@@ -86,10 +90,13 @@ const DropdownIconSelect: FC<Props> = ({
 
   return (
     <>
-      <div className='col-md-12 position-relative'>
-        <div className='position-absolute translate-middle-y top-50 start-0 me-3 ms-3'>
-          {icon && <SVG src={toAbsoluteUrl(icon)} />}
-        </div>
+      <div className='col-md-12 position-relative custom-dropdown-control-no-border'>
+        {icon && (
+          <SVG
+            src={toAbsoluteUrl(icon)}
+            className='position-absolute translate-middle-y top-50 start-0 me-3 ms-3'
+          />
+        )}
         <Select
           components={{
             IndicatorSeparator: null,
