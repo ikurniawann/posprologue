@@ -15,6 +15,7 @@ import clsx from 'clsx'
 import {useFormik} from 'formik'
 import moment from 'moment'
 import {useCallback, useEffect, useState} from 'react'
+import {Spinner} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {useDropzone} from 'react-dropzone'
 import {useQuery} from 'react-query'
@@ -292,6 +293,8 @@ const EmployeeForm = () => {
     handleSubmit,
     setValues,
     setFieldValue,
+    isSubmitting,
+    setSubmitting,
     touched,
   } = useFormik({
     validationSchema: employeeScheme,
@@ -299,6 +302,7 @@ const EmployeeForm = () => {
     validateOnBlur: false,
     validateOnChange: false,
     onSubmit: async (values) => {
+      setSubmitting(true)
       if (selectedFile) {
         try {
           const preview = selectedFile.file
@@ -315,6 +319,9 @@ const EmployeeForm = () => {
             navigate('/human-resources/employee/list')
           })
           .catch((err) => console.error(err))
+          .finally(() => {
+            setSubmitting(false)
+          })
         return
       }
 
@@ -323,6 +330,9 @@ const EmployeeForm = () => {
           navigate('/human-resources/employee/list')
         })
         .catch((err) => console.error(err))
+        .finally(() => {
+          setSubmitting(false)
+        })
     },
   })
 
@@ -1072,8 +1082,12 @@ const EmployeeForm = () => {
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary' type='submit'>
-                  Save Changes
+                <button className='btn btn-primary' type='submit' disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <Spinner animation='border' color='white' size='sm' />
+                  ) : (
+                    'Save Changes'
+                  )}
                 </button>
               </div>
             )}
