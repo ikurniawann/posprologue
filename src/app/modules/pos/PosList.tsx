@@ -46,7 +46,9 @@ const PosList = () => {
     const cartProducts = cartParseds.map((cart) => (
       {
         product_guid: cart?.product_id || '',
+        product_category_id: cart?.product?.category?.id || '',
         product_name: cart?.product?.name || '',
+        product_category_name: cart?.product?.category?.name || '',
         product_thumbnail: cart?.product?.image_thumbnail_url || '',
         varian_guid: cart?.variant?.product_variant_id || '',
         varian_name: cart?.variant?.type + ' ' + cart?.variant?.variant,
@@ -70,6 +72,8 @@ const PosList = () => {
       reference_id: '',
       product: cartProducts
     }
+
+    return
 
     createTransaction(body)
       .then((data: any) => {

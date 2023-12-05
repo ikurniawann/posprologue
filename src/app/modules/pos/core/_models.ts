@@ -12,7 +12,9 @@ export interface TransactionRequest {
 
 export interface Product {
   product_guid?: string;
+  product_category_id?: string;
   product_name?: string;
+  product_category_name?: string;
   product_thumbnail?: string;
   varian_guid?: string;
   varian_name?: string;
