@@ -1,14 +1,12 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
-import { useQueryResponseLoading } from '../core/QueryResponsePaymentMethodProvider'
-import { IPaymentDummyState, PaymentChannel } from '../core/_model_payment_methods'
+import { IPaymentDummyState, PaymentChannel, initialFilterPaymentChannel } from '../core/_model_payment_methods'
 import { useCartContext } from '../../cart-list/core/CartProvider'
 import { FormattedNumber, IntlProvider } from 'react-intl'
-import { QueryRequestPaymentMethodProvider } from '../core/QueryRequestPaymentMethodProvider'
-import { QueryResponsePaymentMethodProvider } from '../core/QueryResponsePaymentMethodProvider'
 import { formatRupiah, removeDots } from '@/app/utils'
 import { usePaymentContext } from '../../core/PaymentProvider'
 import { PaymentNoteModal } from '../../payment-note/component/PaymentNoteModal'
+import { getPaymentChannels } from '../core/_request_payment_methods'
 
 type Props = {
   showNoteModal: () => void
@@ -17,16 +15,36 @@ type Props = {
 const PaymentForm: React.FC<Props> = ({ showNoteModal }) => {
   const { calculate } = useCartContext()
   const { payment, set_payment } = usePaymentContext()
-  const paymentChannels = IPaymentDummyState
-  // const paymentChannels = useQueryResponseData()
-  const isLoading = useQueryResponseLoading()
+  const [paymentChannels, setPaymentChannels] = useState<Array<PaymentChannel>>([])
   const data = useMemo(() => paymentChannels, [paymentChannels])
   const [value, setValue] = useState(payment)
-  // const [showPaymentNoteModal, setShowPaymentNoteModal] = useState<boolean>(false)
 
   const paymentMethodList = paymentChannels.map((item) => (
     item
   ));
+
+  const getPaymentMethodList = async (limit = 10) => {
+
+    try {
+      const res = await getPaymentChannels({
+        ...initialFilterPaymentChannel,
+        filter: { ...initialFilterPaymentChannel.filter },
+        limit,
+      })
+      const total = res?.response?.total_data || 10
+      if (total > limit) {
+        getPaymentMethodList(total)
+        return
+      }
+
+      setPaymentChannels(res.response?.data || [])
+    } catch (error) { }
+  }
+
+  useEffect(() => {
+    getPaymentMethodList()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const removeDuplicates = (data) => {
     const uniqueObjects = data.filter((object, index) => {
@@ -77,8 +95,6 @@ const PaymentForm: React.FC<Props> = ({ showNoteModal }) => {
 
   return (
     <>
-      <QueryRequestPaymentMethodProvider>
-        <QueryResponsePaymentMethodProvider>
           <div className='row'>
             {removeDuplicates(paymentMethodList).map((item: PaymentChannel, i: number) => {
               const inNum = parseInt(removeDots(value?.amount?.toString()))
@@ -158,9 +174,7 @@ const PaymentForm: React.FC<Props> = ({ showNoteModal }) => {
               </div>
             })}
           </div>
-          {isLoading && <TableLoading />}
-        </QueryResponsePaymentMethodProvider>
-      </QueryRequestPaymentMethodProvider>
+          {/* {isLoading && <TableLoading />} */}
     </>
   )
 }
