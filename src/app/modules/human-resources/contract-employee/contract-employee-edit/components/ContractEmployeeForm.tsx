@@ -2,7 +2,7 @@ import {isNotEmpty, KTIcon, QUERIES} from '@/_metronic/helpers'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {useFormik} from 'formik'
 import {useCallback, useEffect, useState} from 'react'
-import {useQuery} from 'react-query'
+import {QueryClient, useQuery} from 'react-query'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 import {
@@ -28,6 +28,7 @@ import {initialFilter} from '../../../employee/core/_models'
 import {formatRupiah} from '@/app/utils'
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import clsx from 'clsx'
+import {initialFilterExpiringTwoMonth} from '../../core/_models'
 
 const contractEmployeeScheme = Yup.object().shape({
   employee_guid: Yup.string().required('Employee tidak boleh kosong'),
@@ -185,6 +186,8 @@ const ContractEmployeeForm = () => {
     }
   }
 
+  const queryClient = new QueryClient()
+
   const {handleChange, handleBlur, values, errors, handleSubmit, setFieldValue, setValues} =
     useFormik({
       validationSchema: contractEmployeeScheme,
@@ -196,6 +199,11 @@ const ContractEmployeeForm = () => {
         if (!id) {
           createContractEmployee(values)
             .then((data) => {
+              queryClient.invalidateQueries([
+                `${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(
+                  initialFilterExpiringTwoMonth
+                )}`,
+              ])
               navigate('/human-resources/contract-employee/list')
             })
             .catch((err) => console.error(err))
@@ -204,6 +212,9 @@ const ContractEmployeeForm = () => {
 
         updateContractEmployee(id, values)
           .then((data) => {
+            queryClient.invalidateQueries([
+              `${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(initialFilterExpiringTwoMonth)}`,
+            ])
             navigate('/human-resources/contract-employee/list')
           })
           .catch((err) => console.error(err))

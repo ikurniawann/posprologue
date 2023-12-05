@@ -1,13 +1,13 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { FC, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import {FilterCity} from '@/app/core/commons/city/_models'
+import {getCity} from '@/app/core/commons/city/_requests'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -79,10 +79,10 @@ const FilterDropdownCity: FC<Props> = ({currentValue, onValueChange, key}) => {
       placeholder='Select City'
       loadOptions={loadOptions}
       value={currentValue}
+      isClearable
       onChange={(newValues) => onValueChange(newValues)}
     />
   )
 }
 
-export { FilterDropdownCity }
-
+export {FilterDropdownCity}

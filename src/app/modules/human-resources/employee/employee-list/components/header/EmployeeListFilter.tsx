@@ -1,15 +1,18 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
+import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../../_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../../_metronic/helpers'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
+import {getJobDropdown} from '@/app/core/master-data/job/_requests'
+import {initialFilterJob} from '@/app/core/master-data/job/_models'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
+import {FilterDropdownBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
+import {FilterDropdownSubBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownSubBrand'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -17,8 +20,11 @@ type DatePickerProps = {
 }
 
 const EmployeeListFilter = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [outlet, setOutlet] = useState<any>(null)
+  const [brand, setBrand] = useState<any>(null)
+  const [subBrand, setSubBrand] = useState<any>(null)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
     end: moment(),
@@ -26,10 +32,10 @@ const EmployeeListFilter = () => {
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({ start, end })
+    setState({start, end})
   }
 
-  const { start, end } = state
+  const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   useEffect(() => {
@@ -38,7 +44,9 @@ const EmployeeListFilter = () => {
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    setOutlet(null)
+    setBrand(null)
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
@@ -84,7 +92,7 @@ const EmployeeListFilter = () => {
       {/* end::Filter Button */}
       {/* begin::SubMenu */}
       <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-500px'
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px h-500px h-lg-auto w-lg-600px scroll '
         data-kt-menu='true'
       >
         {/* begin::Header */}
@@ -101,111 +109,140 @@ const EmployeeListFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
             {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Fullname:</label>
-              <input
-                type='text'
-                data-kt-user-table-filter='search'
-                className='form-control form-control-solid'
-                placeholder='Fullname'
-                value={filterValue?.fullname}
-                onChange={(e: any) => setFilterValue({ ...filterValue, fullname: e.target.value, set_fullname: e.target.value !== null })}
-              />
-            </div>
-            {/* end::Input group */}
-            {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Nickname:</label>
-              <input
-                type='text'
-                data-kt-user-table-filter='search'
-                className='form-control form-control-solid'
-                placeholder='Nickname'
-                value={filterValue?.nickname}
-                onChange={(e: any) => setFilterValue({ ...filterValue, nickname: e.target.value, set_nickname: e.target.value !== null })}
-              />
-            </div>
-            {/* end::Input group */}
-            {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Job Title:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadJobTitle}
-                value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Job Title'
-              />
-            </div>
-            {/* end::Input group */}
-            {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Phone Number:</label>
-              <input
-                type='number'
-                data-kt-user-table-filter='search'
-                className='form-control form-control-solid'
-                placeholder='Phone Number'
-                value={filterValue?.phone_number}
-                onChange={(e: any) => setFilterValue({ ...filterValue, phone_number: e.target.value, set_phone_number: e.target.value !== null })}
-              />
-            </div>
-            {/* end::Input group */}
-            {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Email:</label>
-              <input
-                type='text'
-                data-kt-user-table-filter='search'
-                className='form-control form-control-solid'
-                placeholder='Email'
-                value={filterValue?.email}
-                onChange={(e: any) => setFilterValue({ ...filterValue, email: e.target.value, set_email: e.target.value !== null })}
-              />
-            </div>
-            {/* end::Input group */}
-            {/* begin::Input group */}
-            {/* <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Join Date:</label>
-            <DateRangePicker
-              initialSettings={{
-                startDate: state.start.toDate(),
-                endDate: state.end.toDate(),
-                ranges: {
-                  Today: [moment().toDate(), moment().toDate()],
-                  Yesterday: [
-                    moment().subtract(1, 'days').toDate(),
-                    moment().subtract(1, 'days').toDate(),
-                  ],
-                  'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
-                  'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
-                  'This Month': [
-                    moment().startOf('month').toDate(),
-                    moment().endOf('month').toDate(),
-                  ],
-                  'Last Month': [
-                    moment().subtract(1, 'month').startOf('month').toDate(),
-                    moment().subtract(1, 'month').endOf('month').toDate(),
-                  ],
-                },
-              }}
-              onCallback={handleCallback}
-            >
-              <div
-                data-kt-daterangepicker='true'
-                data-kt-daterangepicker-opens='left'
-                className={clsx(
-                  'btn btn-sm fw-bold  d-flex align-items-center px-4',
-                  daterangepickerButtonClass
-                )}
-              >
-                <div className='text-gray-600 fw-bold'>{label}</div>
-                <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
+            <div className='row'>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Outlet:</label>
+                  <FilterDropdownOutlet
+                    currentValue={outlet}
+                    onValueChange={(newValue) => {
+                      setOutlet(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        outlet_id: newValue?.value,
+                        set_outlet_id: Boolean(newValue),
+                      })
+                    }}
+                  />
+                </div>
               </div>
-            </DateRangePicker>
-          </div> */}
-            {/* end::Input group */}
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Brand:</label>
+                  <FilterDropdownBrand
+                    currentValue={brand}
+                    onValueChange={(newValue) => {
+                      setBrand(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        brand_id: newValue?.value,
+                        set_brand_id: Boolean(newValue),
+                      })
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Fullname:</label>
+                  <input
+                    type='text'
+                    data-kt-user-table-filter='search'
+                    className='form-control form-control-solid'
+                    placeholder='Fullname'
+                    value={filterValue?.fullname}
+                    onChange={(e: any) =>
+                      setFilterValue({
+                        ...filterValue,
+                        fullname: e.target.value,
+                        set_fullname: e.target.value !== null,
+                      })
+                    }
+                  />
+                </div>
+              </div>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Nickname:</label>
+                  <input
+                    type='text'
+                    data-kt-user-table-filter='search'
+                    className='form-control form-control-solid'
+                    placeholder='Nickname'
+                    value={filterValue?.nickname}
+                    onChange={(e: any) =>
+                      setFilterValue({
+                        ...filterValue,
+                        nickname: e.target.value,
+                        set_nickname: e.target.value !== null,
+                      })
+                    }
+                  />
+                </div>
+              </div>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Job Title:</label>
+                  <DropdownAsyncSelect
+                    loadOptions={loadJobTitle}
+                    value={
+                      filterValue?.job_id
+                        ? {label: filterValue?.job_name, value: filterValue?.job_id}
+                        : null
+                    }
+                    onChange={(e: any) =>
+                      setFilterValue({
+                        ...filterValue,
+                        job_id: e.value,
+                        job_name: e.label,
+                        set_job_id: true,
+                      })
+                    }
+                    placeholder='Select Job Title'
+                  />
+                </div>
+              </div>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Phone Number:</label>
+                  <input
+                    type='number'
+                    data-kt-user-table-filter='search'
+                    className='form-control form-control-solid'
+                    placeholder='Phone Number'
+                    value={filterValue?.phone_number}
+                    onChange={(e: any) =>
+                      setFilterValue({
+                        ...filterValue,
+                        phone_number: e.target.value,
+                        set_phone_number: e.target.value !== null,
+                      })
+                    }
+                  />
+                </div>
+              </div>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Email:</label>
+                  <input
+                    type='text'
+                    data-kt-user-table-filter='search'
+                    className='form-control form-control-solid'
+                    placeholder='Email'
+                    value={filterValue?.email}
+                    onChange={(e: any) =>
+                      setFilterValue({
+                        ...filterValue,
+                        email: e.target.value,
+                        set_email: e.target.value !== null,
+                      })
+                    }
+                  />
+                </div>
+              </div>
+            </div>
           </PropagateWrapper>
-          {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
             <button
               type='button'
@@ -237,4 +274,4 @@ const EmployeeListFilter = () => {
   )
 }
 
-export { EmployeeListFilter }
+export {EmployeeListFilter}

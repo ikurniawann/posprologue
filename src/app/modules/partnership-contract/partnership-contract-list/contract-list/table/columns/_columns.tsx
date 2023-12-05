@@ -1,14 +1,17 @@
 // @ts-nocheck
-import { Column } from 'react-table'
-import { OutletContract } from '../../core/_models'
-import { ContractActionsCell } from './ContractActionsCell'
-import { ContractCustomHeader } from './ContractCustomHeader'
+import {Column} from 'react-table'
+import {OutletContract} from '../../core/_models'
+import {ContractActionsCell} from './ContractActionsCell'
+import {ContractCustomHeader} from './ContractCustomHeader'
+import moment from 'moment'
 
 const contractColumns: ReadonlyArray<Column<OutletContract>> = [
   {
-    Header: (props) => <ContractCustomHeader tableProps={props} title='No' className='min-w-50px' />,
+    Header: (props) => (
+      <ContractCustomHeader tableProps={props} title='No' className='min-w-50px' />
+    ),
     id: 'no',
-    Cell: (props) => <label>{props.row.index+1}</label>,
+    Cell: (props) => <label>{props.row.index + 1}</label>,
   },
   {
     Header: (props) => (
@@ -21,17 +24,23 @@ const contractColumns: ReadonlyArray<Column<OutletContract>> = [
     Header: (props) => (
       <ContractCustomHeader tableProps={props} title='Start Date' className='min-w-125px' />
     ),
-    accessor: 'start_date',
+    id: 'start_date',
+    Cell: (props) => (
+      <label>{moment(props.data[props.row.index].start_date).format('DD MMMM yyyy')}</label>
+    ),
   },
   {
     Header: (props) => (
       <ContractCustomHeader tableProps={props} title='End Date' className='min-w-125px' />
     ),
-    accessor: 'end_date',
+    id: 'end_date',
+    Cell: (props) => (
+      <label>{moment(props.data[props.row.index].end_date).format('DD MMMM yyyy')}</label>
+    ),
   },
   {
     Header: (props) => (
-      <ContractCustomHeader tableProps={props} title='Length' className='min-w-125px' />
+      <ContractCustomHeader tableProps={props} title='Duration' className='min-w-125px' />
     ),
     accessor: 'length',
   },
@@ -44,5 +53,4 @@ const contractColumns: ReadonlyArray<Column<OutletContract>> = [
   },
 ]
 
-export { contractColumns }
-
+export {contractColumns}

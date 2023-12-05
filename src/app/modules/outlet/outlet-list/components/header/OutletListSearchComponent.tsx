@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useState } from 'react'
-import { KTIcon, useDebounce } from '../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilterOutlet } from '../../../core/_models'
+import {useEffect, useState} from 'react'
+import {KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilterOutlet} from '../../../core/_models'
 
 const OutletListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -45,4 +45,4 @@ const OutletListSearchComponent = () => {
   )
 }
 
-export { OutletListSearchComponent }
+export {OutletListSearchComponent}

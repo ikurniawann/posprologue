@@ -15,6 +15,8 @@ import {createPartnershipContract, updatePartnershipContract} from '../../core/_
 import {useOutletContractForm} from '../core/OutletContractFormProvider'
 import {DropdownOutlet} from './DropdownOutlet'
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import clsx from 'clsx'
+import {DropdownAsyncSelectBody} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelectBody'
 
 const partnershipContractScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -53,8 +55,8 @@ const partnershipContractScheme = Yup.object().shape({
 type PartnershipContractInitialValue = {
   outlet: any
   partner_organization: any
-  start_date: string
-  end_date: string
+  start_date: any
+  end_date: any
   share_profit_outlet: string
   share_profit_partner: string
   service_charge_outlet: string
@@ -67,8 +69,8 @@ type PartnershipContractInitialValue = {
 const partnershipContractInitialValue: PartnershipContractInitialValue = {
   outlet: null,
   partner_organization: null,
-  start_date: '',
-  end_date: '',
+  start_date: moment().format('yyyy-MM-DD'),
+  end_date: moment().format('yyyy-MM-DD'),
   share_profit_outlet: '',
   share_profit_partner: '',
   service_charge_outlet: '',
@@ -173,8 +175,8 @@ const PartnershipContractFormPage = () => {
         const createRequestBody = {
           outlet_guid: values.outlet.value,
           partner_organization_guid: values.partner_organization.value,
-          start_date: values.start_date,
-          end_date: values.end_date,
+          start_date: moment(values.start_date).format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+          end_date: moment(values.end_date).format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
           share_profit_outlet: values.share_profit_outlet,
           share_profit_partner: values.share_profit_partner,
           service_charge_outlet: values.service_charge_outlet,
@@ -219,8 +221,6 @@ const PartnershipContractFormPage = () => {
       setFieldValue('partner_organization', value)
     }
   }
-
-  console.log({values})
 
   useEffect(() => {
     if (id && data) {
@@ -298,9 +298,7 @@ const PartnershipContractFormPage = () => {
         <div
           className='card-header border-0 cursor-pointer'
           role='button'
-          data-bs-toggle='collapse'
           data-bs-target='#kt_detail_information'
-          aria-expanded='true'
           aria-controls='kt_detail_information'
         >
           <div className='card-title m-0'>
@@ -325,7 +323,7 @@ const PartnershipContractFormPage = () => {
                 </div>
                 <div className='col-6'>
                   <label className='required form-label'>Partner Organization (Hotel)</label>
-                  <DropdownAsyncSelect
+                  <DropdownAsyncSelectBody
                     options={partnerOrganizationList}
                     value={values.partner_organization}
                     onChange={onChangeSelected('partner_organization')}
@@ -352,10 +350,31 @@ const PartnershipContractFormPage = () => {
                     pickerRef={startDateRef}
                     startDate={moment().format('MM/DD/yyyy')}
                     onCallback={(start_date) => {
-                      const outputDateString = moment(start_date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-                      if (!isReadOnly) setFieldValue('start_date', outputDateString)
+                      setFieldValue('start_date', moment(start_date).format('yyyy-MM-DD'))
                     }}
                     placeholder='Select start date'
+                    disabled={isReadOnly}
+                    customInput={
+                      <div className='position-relative w-100'>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            'bg-disabled': isReadOnly,
+                          })}
+                          style={{zIndex: 1}}
+                        >
+                          {values.start_date
+                            ? moment(values.start_date).format('DD MMMM yyyy')
+                            : moment().format('DD MMMM yyyy')}
+                        </span>
+                        <input
+                          type='text'
+                          disabled={isReadOnly}
+                          className='position-absolute form-control w-100 h-100 pe-10'
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          readOnly={true}
+                        />
+                      </div>
+                    }
                   />
                   {!Boolean(values.start_date) && touched?.start_date && (
                     <span className='text-danger mt-2'>{errors?.start_date?.toString()}</span>
@@ -366,11 +385,32 @@ const PartnershipContractFormPage = () => {
                   <SingleDatePicker
                     pickerRef={endDateRef}
                     startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(end_date) => {
-                      const outputDateString = moment(end_date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-                      if (!isReadOnly) setFieldValue('end_date', outputDateString)
+                    onCallback={(start_date) => {
+                      setFieldValue('end_date', moment(start_date).format('yyyy-MM-DD'))
                     }}
                     placeholder='Select end date'
+                    disabled={isReadOnly}
+                    customInput={
+                      <div className='position-relative w-100'>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            'bg-disabled': isReadOnly,
+                          })}
+                          style={{zIndex: 1}}
+                        >
+                          {values.end_date
+                            ? moment(values.end_date).format('DD MMMM yyyy')
+                            : moment().format('DD MMMM yyyy')}
+                        </span>
+                        <input
+                          type='text'
+                          disabled={isReadOnly}
+                          className='position-absolute form-control w-100 h-100 pe-10'
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          readOnly={true}
+                        />
+                      </div>
+                    }
                   />
                   {!Boolean(values.end_date) && touched?.end_date && (
                     <span className='text-danger mt-2'>{errors?.end_date?.toString()}</span>
@@ -392,7 +432,7 @@ const PartnershipContractFormPage = () => {
                     value={values.share_profit_outlet}
                     onChange={handleChange('share_profit_outlet')}
                     onBlur={handleBlur('share_profit_outlet')}
-                    readOnly={isReadOnly}
+                    disabled={isReadOnly}
                   />
                 </div>
                 <div className='col-6'>
@@ -409,7 +449,7 @@ const PartnershipContractFormPage = () => {
                     value={values.share_profit_partner}
                     onChange={handleChange('share_profit_partner')}
                     onBlur={handleBlur('share_profit_partner')}
-                    readOnly={isReadOnly}
+                    disabled={isReadOnly}
                   />
                 </div>
               </div>
@@ -428,7 +468,7 @@ const PartnershipContractFormPage = () => {
                     value={values.service_charge_outlet}
                     onChange={handleChange('service_charge_outlet')}
                     onBlur={handleBlur('service_charge_outlet')}
-                    readOnly={isReadOnly}
+                    disabled={isReadOnly}
                   />
                 </div>
                 <div className='col-6'>
@@ -445,7 +485,7 @@ const PartnershipContractFormPage = () => {
                     value={values.service_charge_partner}
                     onChange={handleChange('service_charge_partner')}
                     onBlur={handleBlur('service_charge_partner')}
-                    readOnly={isReadOnly}
+                    disabled={isReadOnly}
                   />
                 </div>
               </div>
@@ -457,35 +497,24 @@ const PartnershipContractFormPage = () => {
                     placeholder='Signed By'
                     value={values.signed_by}
                     onChange={handleChange('signed_by')}
-                    readOnly={isReadOnly}
+                    disabled={isReadOnly}
                     required={false}
                   />
                 </div>
                 <div className='col-6'>
                   <InputGroup
                     type='text'
-                    label='Position'
-                    placeholder='Position'
-                    value={values.position}
-                    onChange={handleChange('position')}
-                    readOnly={isReadOnly || Boolean(errors?.signed_by)}
+                    label='Remarks'
+                    placeholder='Remarks'
+                    isValid={!Boolean(errors?.remarks)}
+                    errorMessage={touched?.remarks ? errors?.remarks?.toString() : ''}
+                    value={values.remarks}
+                    onChange={handleChange('remarks')}
+                    onBlur={handleBlur('remarks')}
+                    disabled={isReadOnly}
                     required={false}
                   />
                 </div>
-              </div>
-              <div className='col-12 mb-10'>
-                <InputGroup
-                  type='text'
-                  label='Remarks'
-                  placeholder='Remarks'
-                  isValid={!Boolean(errors?.remarks)}
-                  errorMessage={touched?.remarks ? errors?.remarks?.toString() : ''}
-                  value={values.remarks}
-                  onChange={handleChange('remarks')}
-                  onBlur={handleBlur('remarks')}
-                  readOnly={isReadOnly}
-                  required={false}
-                />
               </div>
               <div className='col-12'>
                 <label className='form-label'>Upload CV</label>
@@ -556,7 +585,7 @@ const PartnershipContractFormPage = () => {
                     {isReadOnly ? 'Back' : 'Cancel'}
                   </a>
                 </Link>
-                <button type='submit' className='btn btn-primary' disabled={!isValid}>
+                <button type='submit' className='btn btn-primary'>
                   Save
                 </button>
               </div>

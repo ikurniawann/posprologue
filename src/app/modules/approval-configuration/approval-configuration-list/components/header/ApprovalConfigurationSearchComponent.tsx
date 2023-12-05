@@ -1,11 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
 
 const ApprovalConfigurationSearchComponent = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -16,10 +16,14 @@ const ApprovalConfigurationSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({
-        //   filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm) },
-        //   ...updateState,
-        // })
+        updateState({
+          filter: {
+            ...initialFilter.filter,
+            set_activity_type: Boolean(searchTerm),
+            activity_type: searchTerm,
+          },
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

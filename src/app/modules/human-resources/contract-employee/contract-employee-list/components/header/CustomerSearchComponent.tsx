@@ -1,11 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '../../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
 
 const CustomerSearchComponent = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -17,7 +17,11 @@ const CustomerSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: { ...initialFilter.filter, employee_name: searchTerm, set_employee_name: Boolean(searchTerm) },
+          filter: {
+            ...initialFilter.filter,
+            employee_name: searchTerm,
+            set_employee_name: Boolean(searchTerm),
+          },
           ...updateState,
         })
       }
@@ -35,7 +39,7 @@ const CustomerSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search'
+          placeholder='Search Employee Name'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />

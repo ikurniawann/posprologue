@@ -1,12 +1,16 @@
-import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { createPartnerOrganization, getPartnerOrganizationById, updatePartnerOrganization } from '../../../core/_requests'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {
+  createPartnerOrganization,
+  getPartnerOrganizationById,
+  updatePartnerOrganization,
+} from '../../../core/_requests'
 
 const partnerOrganizationScheme = Yup.object().shape({
   organization_name: Yup.string().required('Organization name tidak boleh kosong'),
@@ -23,27 +27,26 @@ const partnerOrganizationInitialValue = {
   address: '',
   phone_number: '',
   email: '',
-  brand_cluster: ''
+  brand_cluster: '',
 }
 
 const optionsBrandCluster = [
-  { value: '1', label: '1' },
-  { value: '2', label: '2' },
-  { value: '3', label: '3' },
-  { value: '4', label: '4' },
-  { value: '5', label: '5' },
+  {value: '1', label: '1'},
+  {value: '2', label: '2'},
+  {value: '3', label: '3'},
+  {value: '4', label: '4'},
+  {value: '5', label: '5'},
 ]
 
 const GeneralInformationForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-
-  const { data: response } = useQuery(
+  const {data: response} = useQuery(
     `${QUERIES.PARTNER_ORGANIZER_LIST}-partner-organizer-${id}`,
     () => {
       return getPartnerOrganizationById(id)
@@ -54,11 +57,13 @@ const GeneralInformationForm = () => {
     }
   )
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: partnerOrganizationScheme,
     initialValues: partnerOrganizationInitialValue,
+    validateOnBlur: false,
+    validateOnChange: false,
     onSubmit: (values) => {
-      console.log('dasda');
+      console.log('dasda')
       if (!id) {
         createPartnerOrganization(values)
           .then((data) => {
@@ -85,7 +90,7 @@ const GeneralInformationForm = () => {
         address: data?.address || '',
         phone_number: data?.phone_number || '',
         email: data?.email || '',
-        brand_cluster: data?.brand_cluster || ''
+        brand_cluster: data?.brand_cluster || '',
       })
     }
   }, [response])
@@ -115,7 +120,7 @@ const GeneralInformationForm = () => {
                   value={values.organization_name}
                   onChange={handleChange('organization_name')}
                   onBlur={handleBlur('organization_name')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -126,7 +131,7 @@ const GeneralInformationForm = () => {
                   value={values.name}
                   onChange={handleChange('name')}
                   onBlur={handleBlur('name')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -137,7 +142,7 @@ const GeneralInformationForm = () => {
                   value={values.address}
                   onChange={handleChange('address')}
                   onBlur={handleBlur('address')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -148,7 +153,7 @@ const GeneralInformationForm = () => {
                   value={values.phone_number}
                   onChange={handleChange('phone_number')}
                   onBlur={handleBlur('phone_number')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -159,7 +164,7 @@ const GeneralInformationForm = () => {
                   value={values.email}
                   onChange={handleChange('email')}
                   onBlur={handleBlur('email')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -170,8 +175,12 @@ const GeneralInformationForm = () => {
                   errorMessage={errors?.brand_cluster}
                   placeholder='Select Brand Cluster'
                   isDisabled={isReadOnly}
-                  value={values.brand_cluster ? { label: values.brand_cluster, value: values.brand_cluster } : null}
-                  onChange={(e: any) => setValues({ ...values, brand_cluster: e.label })}
+                  value={
+                    values.brand_cluster
+                      ? {label: values.brand_cluster, value: values.brand_cluster}
+                      : null
+                  }
+                  onChange={(e: any) => setValues({...values, brand_cluster: e.label})}
                 />
               </div>
             </div>
@@ -184,7 +193,9 @@ const GeneralInformationForm = () => {
                 Cancel
               </a>
             </Link>
-            <button type='button' className='btn btn-primary' onClick={() => handleSubmit()}>Save Changes</button>
+            <button type='button' className='btn btn-primary' onClick={() => handleSubmit()}>
+              Save Changes
+            </button>
           </div>
         )}
       </div>
@@ -192,4 +203,4 @@ const GeneralInformationForm = () => {
   )
 }
 
-export { GeneralInformationForm }
+export {GeneralInformationForm}

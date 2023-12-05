@@ -55,7 +55,6 @@ const ContractEmployeeListWrapper: FC = () => {
         <QueryRequestProvider>
           <QueryResponseProvider>
             <ListViewProvider>
-              <PageTitle breadcrumbs={[]}>Contract Employee</PageTitle>
               <ContractEmployeeListPage />
             </ListViewProvider>
           </QueryResponseProvider>

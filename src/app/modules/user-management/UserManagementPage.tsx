@@ -4,7 +4,7 @@ import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import EditUserManagementWrapper from './user-management-edit/UserManagementEdit'
 import {UserManagementListWrapper} from './user-management-list/UserManagementList'
 
-const editUserManagementBreadcrumbs: Array<PageLink> = [
+const userManagementBreadcrumbs: Array<PageLink> = [
   {
     title: 'User Management',
     path: '/user-management/user-management/list',
@@ -19,6 +19,27 @@ const editUserManagementBreadcrumbs: Array<PageLink> = [
   },
 ]
 
+const editUserManagementBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'User Management',
+    path: '/user-management/user-management/list',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+  {
+    title: 'User Management List',
+    path: '/user-management/user-management/list',
+    isSeparator: false,
+    isActive: false,
+  },
+]
+
 const UserManagementPage = () => {
   return (
     <Routes>
@@ -27,7 +48,7 @@ const UserManagementPage = () => {
           path='user-management/list'
           element={
             <>
-              <PageTitle breadcrumbs={[]}>User Management</PageTitle>
+              <PageTitle breadcrumbs={userManagementBreadcrumbs}>User Management List</PageTitle>
               <UserManagementListWrapper />
             </>
           }

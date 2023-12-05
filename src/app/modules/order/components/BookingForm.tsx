@@ -1,9 +1,11 @@
-import {FC, useState} from 'react'
-import GuestForm from './GuestForm'
+import { toAbsoluteUrl } from '@/_metronic/helpers'
 import clsx from 'clsx'
-import {ModalProvider} from '../core/_ModalProvider'
+import { FC, useState } from 'react'
+import SVG from 'react-inlinesvg'
+import GuestForm from './GuestForm'
 import WalkInForm from './WalkInForm'
 import {useParams} from 'react-router-dom'
+import {useBookOrder} from '../../book-order/core/BookOrderProvider'
 
 type Props = {
   outlet_id: string
@@ -11,10 +13,14 @@ type Props = {
 }
 const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
   const [bookingType, setBookingType] = useState('guest')
+  const {outlet} = useBookOrder()
 
   return (
     <>
-      <div className='row mt-10'>
+      <div className='row mt-2'>
+        <div className='col-12 mb-8'>
+          <h2>{outlet?.outlet_name}</h2>
+        </div>
         <div className='col-lg-6'>
           <div
             className='position-relative overflow-hidden cursor-pointer'
@@ -22,18 +28,25 @@ const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
           >
             <label
               className={clsx(
-                'btn btn-outline btn-outline-dashed btn-outline-default p-7 d-flex align-items-center mb-10',
+                'btn btn-outline btn-outline btn-outline-default p-4 d-flex align-items-center justify-content-center mb-10',
                 {
-                  'border-primary text-primary bi-primary': bookingType === 'walkin',
+                  'border-info text-info': bookingType === 'walkin',
                   bi: bookingType !== 'walkin',
                 }
               )}
               htmlFor='kt_create_account_form_account_type_personal'
             >
-              <i className='bi-person-fill fs-3x me-5'></i>
+              <SVG
+                className='fs-3x me-3'
+                src={toAbsoluteUrl(
+                  bookingType === 'walkin'
+                    ? '/media/svg/orders/ri_hotel_enable.svg'
+                    : '/media/svg/orders/ri_hotel_disable.svg'
+                )}
+              />
 
               <span className='d-block fw-bold text-start'>
-                <span className='fw-bolder d-block fs-4'>Walk In</span>
+                <span className='d-block fs-4'>Walk In</span>
               </span>
             </label>
           </div>
@@ -46,18 +59,25 @@ const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
           >
             <label
               className={clsx(
-                'btn btn-outline btn-outline-dashed btn-outline-default p-7 d-flex align-items-center mb-10',
+                'btn btn-outline btn-outline btn-outline-default p-4 d-flex align-items-center justify-content-center mb-10',
                 {
-                  'border-primary text-primary bi-primary': bookingType === 'guest',
+                  'border-info text-info': bookingType === 'guest',
                   bi: bookingType !== 'guest',
                 }
               )}
               htmlFor='kt_create_account_form_account_type_personal'
             >
-              <i className='bi-door-closed-fill fs-3x me-5'></i>
+              <SVG
+                className='fs-3x me-3'
+                src={toAbsoluteUrl(
+                  bookingType === 'guest'
+                    ? '/media/svg/orders/unlock_enable.svg'
+                    : '/media/svg/orders/unlock_disable.svg'
+                )}
+              />
 
               <span className='d-block fw-bold text-start'>
-                <span className='fw-bolder d-block fs-4'>Tamu Hotel</span>
+                <span className='d-block fs-4'>Tamu Hotel</span>
               </span>
             </label>
           </div>

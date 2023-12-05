@@ -1,19 +1,20 @@
+import { toAbsoluteUrl } from '@/_metronic/helpers'
+import { InputIconGroup } from '@/_metronic/partials/content/input-group/InputIconGroup'
+import { FormikValues, useFormik } from 'formik'
 import moment from 'moment'
-import {FC, useEffect, useRef, useState} from 'react'
-import {useSelectTreatmentModal} from '../core/_ModalProvider'
-import {SelectTreatmentModal} from './SelectTreatmentModal'
-import {FormattedNumber, IntlProvider} from 'react-intl'
+import { FC, useEffect, useRef, useState } from 'react'
+import { Spinner } from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
+import SVG from 'react-inlinesvg'
+import { FormattedNumber, IntlProvider } from 'react-intl'
 import * as Yup from 'yup'
-import {Formik, FormikValues, useFormik} from 'formik'
-import {BookingSuccessModal} from './BookingSuccessModal'
-import {ProductPrice} from '../core/_models'
+import { useBookingFormState } from '../core/FormStateProvider'
+import { useSelectTreatmentModal } from '../core/_ModalProvider'
+import { ProductPrice } from '../core/_models'
+import { BookingSuccessModal } from './BookingSuccessModal'
 import DropdownFacility from './DropdownFacility'
-import {validateSchema} from 'webpack'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {DropdownGender} from './DropdownGender'
-import {useBookingFormState} from '../core/FormStateProvider'
-import {Spinner} from 'react-bootstrap'
+import { DropdownGender } from './DropdownGender'
+import { SelectTreatmentModal } from './SelectTreatmentModal'
 
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().nullable(),
@@ -146,22 +147,18 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
               <label htmlFor='name' className='form-label'>
                 Nama <i className='text-muted'>(Optional)</i>
               </label>
-              <input
-                type='text'
-                id='name'
-                className='form-control form-control-solid'
-                placeholder='John'
+              <InputIconGroup
+                label=''
+                placeholder='John doe'
+                isValid={Boolean(values.name)}
+                errorMessage={
+                  !Boolean(values.name) && touched?.name ? errors?.name?.toString() : ''
+                }
                 value={values.name}
-                onChange={handleChange}
-                onBlur={handleBlur}
+                onChange={handleChange('name')}
+                onBlur={handleBlur('name')}
+                icon='/media/svg/orders/user.svg'
               />
-              {touched.name && errors.name && (
-                <div className='fv-plugins-message-container'>
-                  <div className='fv-help-block'>
-                    <span role='alert'>{errors.name}</span>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
           <div className='col-6'>
@@ -169,48 +166,41 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
               <label htmlFor='phone' className='form-label'>
                 No. HP <i className='text-muted'>(Optional)</i>
               </label>
-              <input
-                type='text'
-                id='phone'
-                className='form-control form-control-solid'
+              <InputIconGroup
+                label=''
                 placeholder='628000xxxxxx'
+                isValid={Boolean(values.phone_number)}
+                errorMessage={
+                  !Boolean(values.phone_number) && touched?.phone_number
+                    ? errors?.phone_number?.toString()
+                    : ''
+                }
                 value={values.phone_number}
-                onChange={(e) => setFieldValue('phone_number', e.target.value)}
-                onBlur={handleBlur}
+                onChange={handleChange('phone_number')}
+                onBlur={handleBlur('phone_number')}
+                icon='/media/svg/orders/phone.svg'
               />
-              {touched.phone_number && errors.phone_number && (
-                <div className='fv-plugins-message-container'>
-                  <div className='fv-help-block'>
-                    <span role='alert'>{errors.phone_number}</span>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
-          <div className='col-12'>
+          <div className='col-6'>
             <div className='mb-5'>
-              <label htmlFor='room_number' className='required form-label'>
-                Nomor Kamar Hotel
-              </label>
-              <input
-                type='text'
-                id='room_number'
-                className='form-control form-control-solid'
+              <InputIconGroup
+                label='Nomor Kamar Hotel'
                 placeholder='701'
+                isValid={Boolean(values.room_number)}
+                errorMessage={
+                  !Boolean(values.room_number) && touched?.room_number
+                    ? errors?.room_number?.toString()
+                    : ''
+                }
                 value={values.room_number}
-                onChange={handleChange}
-                onBlur={handleBlur}
+                onChange={handleChange('room_number')}
+                onBlur={handleBlur('room_number')}
+                icon='/media/svg/orders/receipt_square.svg'
               />
-              {touched.room_number && errors.room_number && (
-                <div className='fv-plugins-message-container'>
-                  <div className='fv-help-block'>
-                    <span role='alert'>{errors.room_number}</span>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
-          <div className='col-12'>
+          <div className='col-6'>
             <div className='mb-5'>
               <label htmlFor='room_type' className='required form-label'>
                 Jenis Kamar
@@ -287,15 +277,14 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   className='d-flex align-items-center position-relative w-100'
                   id='booking-order-date'
                 >
-                  <input
+                  <InputIconGroup
                     type='text'
                     id='book_date'
-                    className='form-control form-control-solid w-100 pe-10'
                     placeholder={moment().format('DD MMMM yyyy')}
                     value={values.booking_date}
                     readOnly
+                    icon='/media/svg/orders/calendar.svg'
                   />
-                  <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                 </div>
               </DateRangePicker>
               {touched.booking_date && errors.booking_date && (
@@ -314,16 +303,15 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
               </label>
 
               <div className='d-flex align-items-center position-relative w-100'>
-                <input
+                <InputIconGroup
                   type='time'
                   id='book_date'
-                  className='form-control form-control-solid w-100'
                   placeholder={moment().format('HH:mm')}
                   value={values.booking_time}
                   onChange={(e) => setFieldValue('booking_time', e.target.value)}
                   onBlur={handleBlur}
+                  icon='/media/svg/orders/clock.svg'
                 />
-                {/* <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i> */}
               </div>
               {touched.booking_time && errors.booking_time && (
                 <div className='fv-plugins-message-container'>
@@ -339,7 +327,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
               <div className='d-flex justify-content-between align-items-center mb-3'>
                 <label className='required form-label'>Treatment</label>
                 <button
-                  className='btn btn-icon bg-primary btn-sm text-white'
+                  className='btn btn-icon bg-info btn-sm text-white'
                   onClick={onClickShowTreatment}
                 >
                   <i className='bi-plus fs-3'></i>
@@ -347,16 +335,16 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
               </div>
 
               {treatments?.length === 0 && (
-                <div className='btn btn-outline btn-outline-dashed btn-outline-default p-7 border-primary d-flex flex-row justify-content-center'>
+                <div className='btn btn-outline btn-outline-dashed btn-outline-default p-7 border-info d-flex flex-row justify-content-center'>
                   <button
                     className='btn d-flex flex-row align-items-center gap-2'
                     onClick={onClickShowTreatment}
                     type='button'
                   >
-                    <div className='bg-primary text-white w-25px h-25px rounded'>
-                      <i className='bi-plus fs-3'></i>
+                    <div className='btn btn-outline btn-outline btn-outline-default p-3 border-muted d-flex flex-row justify-content-center'>
+                      <SVG className='fs-3' src={toAbsoluteUrl('/media/svg/orders/magicpen.svg')} />
                     </div>
-                    <span className='ms-3'>Pilih Treatment</span>
+                    <span className='ms-3 text-info'>Pilih Treatment</span>
                   </button>
                 </div>
               )}
@@ -457,7 +445,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
             </div>
           </div>
           <div className='col-12'>
-            <button className='btn btn-sm btn-primary w-100' disabled={isFormInvalid}>
+            <button className='btn btn-md btn-info w-100' disabled={isFormInvalid}>
               {isLoading ? <Spinner animation='border' color='white' size='sm' /> : 'Book'}
             </button>
           </div>

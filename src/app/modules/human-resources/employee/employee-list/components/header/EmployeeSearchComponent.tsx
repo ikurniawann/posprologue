@@ -1,11 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useState } from 'react'
-import { KTIcon, useDebounce } from '../../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
+import {useEffect, useState} from 'react'
+import {KTIcon, useDebounce} from '../../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
 
 const EmployeeSearchComponent = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -17,7 +17,11 @@ const EmployeeSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm) },
+          filter: {
+            ...initialFilter.filter,
+            fullname: searchTerm,
+            set_fullname: Boolean(searchTerm),
+          },
           // filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm), nickname: searchTerm, set_nickname: Boolean(searchTerm), email: searchTerm, set_email: Boolean(searchTerm), phone_number: searchTerm, set_phone_number: Boolean(searchTerm) },
           ...updateState,
         })
@@ -36,7 +40,7 @@ const EmployeeSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-400px ps-14'
-          placeholder='Search'
+          placeholder='Search Employee Name'
           // placeholder='Search Fullname/Nickname/Email/Phone Number'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -47,4 +51,4 @@ const EmployeeSearchComponent = () => {
   )
 }
 
-export { EmployeeSearchComponent }
+export {EmployeeSearchComponent}

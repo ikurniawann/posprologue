@@ -1,5 +1,5 @@
-import { PageLink, PageTitle } from '@/_metronic/layout/core'
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import {PageLink, PageTitle} from '@/_metronic/layout/core'
+import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import AssistanceTherapistListWrapper from './assistance-therapist-list/AssistanceTherapistList'
 
 const assistanceTherapistBreadcrumbs: Array<PageLink> = [
@@ -40,7 +40,9 @@ const OutletPage = () => {
           path='/list'
           element={
             <>
-              <PageTitle breadcrumbs={[]}>Perbantuan Therapist List</PageTitle>
+              <PageTitle breadcrumbs={assistanceTherapistBreadcrumbs}>
+                Perbantuan Therapist List
+              </PageTitle>
               <AssistanceTherapistListWrapper />
             </>
           }

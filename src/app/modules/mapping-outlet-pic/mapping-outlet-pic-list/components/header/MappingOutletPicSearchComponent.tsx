@@ -1,10 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
-import { initialFilter } from '../../../core/_models'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import {initialFilter} from '../../../core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
 
 const MappingOutletPicSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -19,7 +19,11 @@ const MappingOutletPicSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: { ...initialFilter.filter, employee_name: searchTerm, set_employee_name: Boolean(searchTerm) },
+          filter: {
+            ...initialFilter.filter,
+            employee_name: searchTerm,
+            set_employee_name: Boolean(searchTerm),
+          },
           ...updateState,
         })
       }
@@ -28,7 +32,6 @@ const MappingOutletPicSearchComponent = () => {
     // More details about useDebounce: https://usehooks.com/useDebounce/
   )
 
- 
   return (
     <div className='card-title'>
       {/* begin::Search */}
@@ -38,7 +41,7 @@ const MappingOutletPicSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search'
+          placeholder='Search Employee Name'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />

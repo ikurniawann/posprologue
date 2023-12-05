@@ -4,7 +4,7 @@ import CmsListWrapper from './cms-list/CmsList'
 import CmsEditWrapper from './cms-edit/CmsEdit'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Human Resource',
+    title: 'Content Management System',
     path: '/sales-marketing/cms/list',
     isSeparator: false,
     isActive: false,
@@ -19,7 +19,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Human Resource',
+    title: 'Content Management System',
     path: '/sales-marketing/cms/list',
     isSeparator: false,
     isActive: false,
@@ -41,7 +41,7 @@ const CmsPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>
-              Content Management System (CMS) List
+                Content Management System (CMS) List
               </PageTitle>
               <CmsListWrapper />
             </>
