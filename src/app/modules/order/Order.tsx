@@ -52,7 +52,7 @@ const OrderPage: FC = () => {
             <img src={toAbsoluteUrl('/media/logos/logo-alaya.png')} className='w-200px img-fluid' />
           </div>
           <div className='col-12 col-md-6'>
-            <div className='card py-4 px-5'>
+            <div className='card py-4 px-5 shadow-wit-2 bg-illustration-order'>
               <div className='text-center'>
                 <h1 className='fw-bolder mt-4'>Booking Reservation</h1>
                 <p className='text-gray-600'>
