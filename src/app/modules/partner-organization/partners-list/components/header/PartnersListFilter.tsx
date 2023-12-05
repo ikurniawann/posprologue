@@ -1,31 +1,31 @@
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const optionsBrandCluster = [
-  { value: '1', label: '1' },
-  { value: '2', label: '2' },
-  { value: '3', label: '3' },
-  { value: '4', label: '4' },
-  { value: '5', label: '5' },
+  {value: '1', label: '1'},
+  {value: '2', label: '2'},
+  {value: '3', label: '3'},
+  {value: '4', label: '4'},
+  {value: '5', label: '5'},
 ]
 
 const PartnersListFilter = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
 
   useEffect(() => {
     MenuComponent.reinitialization()
-    updateState.toString();
+    updateState.toString()
   }, [])
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
@@ -75,7 +75,13 @@ const PartnersListFilter = () => {
                 className='form-control form-control-solid'
                 placeholder='Name'
                 value={filterValue?.name}
-                onChange={(e: any) => setFilterValue({ ...filterValue, name: e.target.value, set_name: e.target.value !== null })}
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    name: e.target.value,
+                    set_name: e.target.value !== null,
+                  })
+                }
               />
             </div>
             {/* end::Input group */}
@@ -88,7 +94,13 @@ const PartnersListFilter = () => {
                 className='form-control form-control-solid'
                 placeholder='Organization'
                 value={filterValue?.organization_name}
-                onChange={(e: any) => setFilterValue({ ...filterValue, organization_name: e.target.value, set_organization_name: e.target.value !== null })}
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    organization_name: e.target.value,
+                    set_organization_name: e.target.value !== null,
+                  })
+                }
               />
             </div>
             {/* end::Input group */}
@@ -110,9 +122,15 @@ const PartnersListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Brand Cluster:</label>
               <DropdownSelect
                 options={optionsBrandCluster}
-                placeholder=''
-                value={filterValue?.brand_cluster ? { label: filterValue.brand_cluster, value: filterValue.brand_cluster } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, brand_cluster: e.label, set_brand_cluster: true })}
+                placeholder='Brand Cluster'
+                value={
+                  filterValue?.brand_cluster
+                    ? {label: filterValue.brand_cluster, value: filterValue.brand_cluster}
+                    : null
+                }
+                onChange={(e: any) =>
+                  setFilterValue({...filterValue, brand_cluster: e.label, set_brand_cluster: true})
+                }
               />
             </div>
           </PropagateWrapper>
@@ -148,4 +166,4 @@ const PartnersListFilter = () => {
   )
 }
 
-export { PartnersListFilter }
+export {PartnersListFilter}

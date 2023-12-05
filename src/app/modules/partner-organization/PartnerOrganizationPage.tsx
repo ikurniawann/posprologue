@@ -18,6 +18,33 @@ const usersBreadcrumbs: Array<PageLink> = [
   },
 ]
 
+const addUsersBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'Hotel',
+    path: '/apps/partner-organization/partner/list',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+  {
+    title: 'Hotel List',
+    path: '/apps/partner-organization/partner/list',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
+
 const PartnerOrganizationPage = () => {
   return (
     <Routes>
@@ -26,25 +53,25 @@ const PartnerOrganizationPage = () => {
           path='/partner/list'
           element={
             <>
-              <PageTitle>Hotel List</PageTitle>
+              <PageTitle breadcrumbs={usersBreadcrumbs}>Hotel List</PageTitle>
               <PartnerListWrapper />
             </>
           }
         />
         <Route
-          path='/partner/add' 
+          path='/partner/add'
           element={
             <>
-              <PageTitle breadcrumbs={usersBreadcrumbs}>Add Hotel</PageTitle>
+              <PageTitle breadcrumbs={addUsersBreadcrumbs}>Add Hotel</PageTitle>
               <PartnerEditWrapper />
             </>
           }
         />
-         <Route
+        <Route
           path='/partner/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={usersBreadcrumbs}>Edit Hotel</PageTitle>
+              <PageTitle breadcrumbs={addUsersBreadcrumbs}>Edit Hotel</PageTitle>
               <PartnerEditWrapper />
             </>
           }

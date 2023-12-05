@@ -1,14 +1,20 @@
-import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { createPartnerOrganizationPic, getPartnerOrganizationById, updatePartnerOrganization, updatePartnerOrganizationPic } from '../../../core/_requests'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {
+  createPartnerOrganizationPic,
+  getPartnerOrganizationById,
+  updatePartnerOrganization,
+  updatePartnerOrganizationPic,
+} from '../../../core/_requests'
+import {getJobDropdown} from '@/app/core/master-data/job/_requests'
+import {initialFilterJob} from '@/app/core/master-data/job/_models'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {forecaseTargetSalesColumns} from '@/app/modules/forecast-target-sales/forecast-target-sales-list/table/columns/_columns'
 
 const partnerOrganizationScheme = Yup.object().shape({
   surname: Yup.string().required('Name tidak boleh kosong'),
@@ -27,13 +33,12 @@ const partnerOrganizationInitialValue = {
 const PersoninChargeForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-
-  const { data: response } = useQuery(
+  const {data: response} = useQuery(
     `${QUERIES.PARTNER_ORGANIZER_LIST}-partner-organizer-${id}`,
     () => {
       return getPartnerOrganizationById(id)
@@ -46,10 +51,10 @@ const PersoninChargeForm = () => {
 
   const loadJobs = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterJob;
+      const requestBody = initialFilterJob
       requestBody!.filter!.set_job_title = inputValue !== ''
       requestBody!.filter!.job_title = inputValue
-      const data = await getJobDropdown(requestBody);
+      const data = await getJobDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
@@ -57,18 +62,20 @@ const PersoninChargeForm = () => {
         label: item.job_title,
         job_level: 'Job 1',
         // job_level: item?.level?.guid,
-      }));
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: partnerOrganizationScheme,
     initialValues: partnerOrganizationInitialValue,
+    validateOnChange: false,
+    validateOnBlur: false,
     onSubmit: (values) => {
       if (!values.guid) {
         createPartnerOrganizationPic(values)
@@ -126,7 +133,7 @@ const PersoninChargeForm = () => {
                       type='radio'
                       checked={values.surname === 'Mr.'}
                       disabled={isReadOnly}
-                      onChange={() => setValues({ ...values, surname: 'Mr.' })}
+                      onChange={() => setValues({...values, surname: 'Mr.'})}
                     />
                     <span className='fw-bold ps-2 fs-6'>Mr</span>
                   </label>
@@ -137,7 +144,7 @@ const PersoninChargeForm = () => {
                       type='radio'
                       checked={values.surname === 'Mrs.'}
                       disabled={isReadOnly}
-                      onChange={() => setValues({ ...values, surname: 'Mrs.' })}
+                      onChange={() => setValues({...values, surname: 'Mrs.'})}
                     />
                     <span className='fw-bold ps-2 fs-6'>Mrs</span>
                   </label>
@@ -151,7 +158,7 @@ const PersoninChargeForm = () => {
                   value={values.full_name}
                   onChange={handleChange('full_name')}
                   onBlur={handleBlur('full_name')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -162,8 +169,10 @@ const PersoninChargeForm = () => {
                   isValid={!Boolean(errors?.job_title)}
                   errorMessage={errors?.job_title}
                   isDisabled={isReadOnly}
-                  value={values.job_title ? { label: values.job_title, value: values.job_title } : null}
-                  onChange={(e: any) => setValues({ ...values, job_title: e.label })}
+                  value={
+                    values.job_title ? {label: values.job_title, value: values.job_title} : null
+                  }
+                  onChange={(e: any) => setValues({...values, job_title: e.label})}
                 />
               </div>
             </div>
@@ -176,7 +185,9 @@ const PersoninChargeForm = () => {
                 Cancel
               </a>
             </Link>
-            <button type='button' className='btn btn-primary' onClick={() => handleSubmit()}>Save Changes</button>
+            <button type='button' className='btn btn-primary' onClick={() => handleSubmit()}>
+              Save Changes
+            </button>
           </div>
         )}
       </div>
@@ -184,4 +195,4 @@ const PersoninChargeForm = () => {
   )
 }
 
-export { PersoninChargeForm }
+export {PersoninChargeForm}

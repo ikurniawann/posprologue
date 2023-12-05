@@ -1,4 +1,6 @@
-import { FC } from 'react'
+import {FC} from 'react'
+import {ExpiringContractQueryRequestProvider} from '../core/ExpiringContractQueryRequestProvider'
+import {ExpiringContractQueryResponseProvider} from '../core/ExpiringContractQueryResponseProvider'
 import ContractListWrapper from './contract-list/ContractList'
 import ExpiringContractListWrapper from './expiring-contract-list/ExpiringContractList'
 
@@ -19,7 +21,11 @@ const PartnershipContractListPage: FC = () => {
 
 const PartnershipContractListWrapper: FC = () => {
   return (
-    <PartnershipContractListPage />
+    <ExpiringContractQueryRequestProvider>
+      <ExpiringContractQueryResponseProvider>
+        <PartnershipContractListPage />
+      </ExpiringContractQueryResponseProvider>
+    </ExpiringContractQueryRequestProvider>
   )
 }
 

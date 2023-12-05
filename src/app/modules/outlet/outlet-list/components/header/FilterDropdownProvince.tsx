@@ -73,6 +73,7 @@ const FilterDropdownProvince: FC<Props> = ({currentValue, onValueChange}) => {
       placeholder='Select Region'
       loadOptions={loadOptions}
       value={currentValue}
+      isClearable
       onChange={(newValues) => onValueChange(newValues)}
     />
   )

@@ -46,7 +46,7 @@ const UserManagementTable = () => {
   }, [])
 
   return (
-    <KTCardBody className='py-4 shadow-wit-2'>
+    <KTCardBody className='py-4'>
       <div className='table-responsive'>
         <table
           id='kt_table_transaction_history'

@@ -1,11 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {FC, useContext, useState, useEffect, useMemo, createContext} from 'react'
 import {useQuery} from 'react-query'
-import {
-  QUERIES,
-  WithChildren,
-  WITPaginationState,
-} from '@/_metronic/helpers'
+import {QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
 import {useQueryRequest} from './QueryRequestProvider'
 import {Cms, FilterCms, initialFilter} from './_models'
 import {getCmss} from './_requests'
@@ -56,7 +52,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.CUSTOMER_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.CMS_LIST}-${JSON.stringify(request)}`,
     () => {
       return getCmss(request)
     },

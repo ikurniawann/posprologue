@@ -1,12 +1,13 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon, QUERIES } from '@/_metronic/helpers'
-import { useSwal } from '@/app/core/SwalProvider'
-import { deleteOutletContract } from '@/app/modules/partnership-contract/core/_requests'
-import { FC, useEffect } from 'react'
-import { useMutation, useQueryClient } from 'react-query'
-import { Link } from 'react-router-dom'
-import { useQueryResponse } from '../../../../core/ContractQueryResponseProvider'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon, QUERIES} from '@/_metronic/helpers'
+import {useSwal} from '@/app/core/SwalProvider'
+import {deleteOutletContract} from '@/app/modules/partnership-contract/core/_requests'
+import {FC, useEffect} from 'react'
+import {useMutation, useQueryClient} from 'react-query'
+import {Link} from 'react-router-dom'
+import {useQueryResponse} from '../../../../core/ContractQueryResponseProvider'
+import {useQueryResponse as useQueryExpiringResponse} from '../../../../core/ExpiringContractQueryResponseProvider'
 
 type Props = {
   id: string
@@ -15,6 +16,7 @@ type Props = {
 const ContractActionsCell: FC<Props> = ({id}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
+  const {request: expiringRequest} = useQueryExpiringResponse()
   const queryClient = useQueryClient()
 
   useEffect(() => {
@@ -28,6 +30,9 @@ const ContractActionsCell: FC<Props> = ({id}) => {
     onSuccess: () => {
       // ✅ update detail view directly
       queryClient.invalidateQueries([`${QUERIES.OUTLET_CONTRACT_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([
+        `${QUERIES.OUTLET_CONTRACT_LIST}-expiring-${JSON.stringify(expiringRequest)}`,
+      ])
     },
   })
 
@@ -36,7 +41,7 @@ const ContractActionsCell: FC<Props> = ({id}) => {
       <div className='d-flex justify-content-end flex-shrink-0'>
         <Link to={`/master-data/outlet/partnership-contract/detail/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-          <KTIcon iconName='eye' className='fs-3 text-info'/>
+            <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
         </Link>
         <Link to={`/master-data/outlet/partnership-contract/edit/${id}`} className='link-primary'>
@@ -85,5 +90,4 @@ const ContractActionsCell: FC<Props> = ({id}) => {
   )
 }
 
-export { ContractActionsCell }
-
+export {ContractActionsCell}

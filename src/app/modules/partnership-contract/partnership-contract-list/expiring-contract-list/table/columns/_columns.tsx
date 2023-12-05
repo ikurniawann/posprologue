@@ -2,6 +2,7 @@
 import {Column} from 'react-table'
 import {OutletContract} from '../../core/_models'
 import {ExpiringContractCustomHeader} from './ExpiringContractCustomHeader'
+import moment from 'moment'
 
 const expiringContractColumns: ReadonlyArray<Column<OutletContract>> = [
   {
@@ -9,20 +10,18 @@ const expiringContractColumns: ReadonlyArray<Column<OutletContract>> = [
       <ExpiringContractCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />
     ),
     id: 'name',
-    Cell: (props) => <label>{props.data[props.row.index].outlet_data.name}</label>,
-  },
-  {
-    Header: (props) => (
-      <ExpiringContractCustomHeader tableProps={props} title='Start Date' className='min-w-125px' />
+    Cell: (props) => (
+      <div className='d-flex flex-column'>
+        <label>{props.data[props.row.index].outlet_data.name}</label>
+
+        <label className='text-muted fst-italic'>
+          <span>{moment(props.data[props.row.index].start_date).format('DD MMMM yyyy')}</span> -{' '}
+          <span>{moment(props.data[props.row.index].end_date).format('DD MMMM yyyy')}</span>
+        </label>
+      </div>
     ),
-    accessor: 'start_date',
   },
-  {
-    Header: (props) => (
-      <ExpiringContractCustomHeader tableProps={props} title='End Date' className='min-w-125px' />
-    ),
-    accessor: 'end_date',
-  },
+
   {
     Header: (props) => (
       <ExpiringContractCustomHeader tableProps={props} title='Expire In' className='min-w-125px' />
@@ -33,9 +32,7 @@ const expiringContractColumns: ReadonlyArray<Column<OutletContract>> = [
       const endDate = new Date(props.data[props.row.index].end_date)
       const timeDiff = Math.abs(endDate.getTime() - startDate.getTime())
       const dayDifference = Math.ceil(timeDiff / (1000 * 3600 * 24))
-      console.log("dayDifference")
-      console.log(dayDifference)
-      return <label>{dayDifference} Hari</label>
+      return <label className='text-danger fw-bold'>{dayDifference} Hari</label>
     },
   },
 ]

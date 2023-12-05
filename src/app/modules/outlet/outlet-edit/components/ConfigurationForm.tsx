@@ -48,7 +48,7 @@ type ConfigurationInitialValue = {
   buffer_time: number
   expired_time: number
   guid_configuration: string
-  isUpdated: boolean,
+  isUpdated: boolean
   email: EmailConfiguration[]
 }
 
@@ -410,7 +410,7 @@ const ConfigurationFormPage = () => {
                   .then((data) => {})
                   .catch((err) => console.error(err))
               } else {
-                const updateRequestBody : UpdateConfigurationRequest = {
+                const updateRequestBody: UpdateConfigurationRequest = {
                   email: [],
                   tax_amount: '',
                   tax_order_number: 1,
@@ -499,7 +499,6 @@ const ConfigurationFormPage = () => {
         setFormDynamic([])
         if (configurationFormValue.email) {
           configurationFormValue.email.forEach((element) => {
-
             setFormDynamic((prevValue) => [
               ...prevValue,
               {
@@ -560,7 +559,7 @@ const ConfigurationFormPage = () => {
                   value={values.tax_amount}
                   onChange={handleChange('tax_amount')}
                   // onBlur={handleBlur('tax_amount')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                   required={false}
                 />
               </div>
@@ -574,7 +573,7 @@ const ConfigurationFormPage = () => {
                   value={values.service_amount}
                   onChange={handleChange('service_amount')}
                   // onBlur={handleBlur('service_amount')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                   required={false}
                 />
               </div>
@@ -588,7 +587,7 @@ const ConfigurationFormPage = () => {
                   value={values.tax_order_number}
                   onChange={handleChange('tax_order_number')}
                   // onBlur={handleBlur('tax_order_number')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                   required={false}
                 />
               </div>
@@ -602,7 +601,7 @@ const ConfigurationFormPage = () => {
                   value={values.buffer_time}
                   onChange={handleChange('buffer_time')}
                   // onBlur={handleBlur('tax_order_number')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                   required={false}
                 />
               </div>
@@ -616,7 +615,7 @@ const ConfigurationFormPage = () => {
                   value={values.expired_time}
                   onChange={handleChange('expired_time')}
                   // onBlur={handleBlur('tax_order_number')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                   required={false}
                 />
               </div>

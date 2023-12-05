@@ -10,9 +10,10 @@ const RatingByTherapistOutletCell: FC<Props> = ({order, name}) => {
   return (
     <div className='d-flex flex-column min-w-200px'>
       <span>{order.outlet?.name}</span>
-      <span className='text-muted'>Area: {order.outlet?.area}</span>
-      <span className='text-muted'>Region: {order.outlet?.region_name}</span>
-      <span className='text-muted'>City: {order.outlet?.city_name}</span>
+      <span className='text-muted'>{order.outlet?.city_name}</span>
+      <span className='text-muted'>
+        {order.outlet?.region_name}, {order.outlet?.area}
+      </span>
     </div>
   )
 }

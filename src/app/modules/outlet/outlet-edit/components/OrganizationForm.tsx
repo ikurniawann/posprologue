@@ -101,7 +101,7 @@ type OrganizationInitialValue = {
   organization_name: any
   bank_name: string
   guid_outlet_organization: string
-  isUpdated: boolean,
+  isUpdated: boolean
 }
 
 const organizationInitialValue: OrganizationInitialValue = {
@@ -402,7 +402,7 @@ const OrganizationFormPage = () => {
                   .then((data) => {})
                   .catch((err) => console.error(err))
               } else {
-                const updateRequestBody : UpdateConfigurationRequest = {
+                const updateRequestBody: UpdateConfigurationRequest = {
                   email: [],
                   tax_amount: '',
                   tax_order_number: 1,
@@ -567,7 +567,7 @@ const OrganizationFormPage = () => {
                   value={values.bank_account}
                   onChange={handleChange('bank_account')}
                   onBlur={handleBlur('bank_account')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                   required={false}
                 />
               </div>
