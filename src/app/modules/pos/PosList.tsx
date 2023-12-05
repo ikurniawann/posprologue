@@ -15,7 +15,7 @@ import { Treatment } from '../order/core/_Mocks'
 import { ModalProvider, useSelectTreatmentModal } from '../order/core/_ModalProvider'
 import { Customer } from './customer/_Mocks'
 import { PaymentModal } from './payment/component/PaymentModal'
-import { createTransaction } from './core/_requests'
+import { applyDiscount, createTransaction } from './core/_requests'
 import { useAuth } from '../auth'
 import { PaymentProvider, usePaymentContext } from './core/PaymentProvider'
 import { initialPayment } from './payment/core/_models'
@@ -23,7 +23,7 @@ import { PaymentNoteModal } from './payment-note/component/PaymentNoteModal'
 import moment from 'moment'
 
 const PosList = () => {
-  const { cart, set_carts, cart_data } = useCartContext()
+  const { cart, set_carts, cart_data, calculate } = useCartContext()
   const { set_payment } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
@@ -68,14 +68,33 @@ const PosList = () => {
       customer_guid: '',
       customer_name: 'Agus',
       transaction_type: 'Point of Sales',
-      remarks: 'testing pos',
+      remarks: '',
       reference_id: '',
       product: cartProducts
     }
 
     createTransaction(body)
       .then((data: any) => {
-        set_payment({ ...initialPayment, transaction_guid: data?.response?.data?.guid! })
+
+        const transaction_guid = data?.response?.data?.guid!
+        if (calculate.total_discount > 0) {
+
+          const discount_type = calculate.total_discount_perc > 0 ? 'percentage' : 'amount'
+          const discount_value = discount_type === 'percentage' ? calculate.total_discount / 100 : calculate.total_discount
+          const body = {
+            transaction_guid: transaction_guid!,
+            discount: {
+              guid: '',
+              discount_type: discount_type, // percentage, amount
+              discount_value: discount_value.toString()
+            },
+            remarks: ''
+          }
+
+          applyDiscount(body)
+
+        }
+        set_payment({ ...initialPayment, transaction_guid: transaction_guid })
         setShowPaymentModal(true)
       })
       .catch((err) => console.error(err))
@@ -142,7 +161,7 @@ const PosList = () => {
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Nama User</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                {currentUser?.detail_data?.fullname}
+                  {currentUser?.detail_data?.fullname}
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
@@ -238,7 +257,7 @@ const PosList = () => {
       <PaymentModal
         show={showPaymentModal}
         closeModal={() => setShowPaymentModal(false)}
-        showNoteModal={() => setShowPaymentNoteModal(true)}/>
+        showNoteModal={() => setShowPaymentNoteModal(true)} />
       <PaymentNoteModal
         show={showPaymentNoteModal}
         closeModal={() => setShowPaymentNoteModal(false)}
