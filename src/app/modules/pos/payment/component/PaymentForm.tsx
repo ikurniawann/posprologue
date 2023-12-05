@@ -1,65 +1,120 @@
-import { FC, useEffect, useMemo } from 'react'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
+import { useMemo, useState } from 'react'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
 import { useQueryResponseLoading } from '../core/QueryResponsePaymentMethodProvider'
-import { IPaymentDummyState, PaymentChannel, PaymentMethod } from '../core/_model_payment_methods'
+import { IPaymentDummyState, PaymentChannel } from '../core/_model_payment_methods'
 import { useCartContext } from '../../cart-list/core/CartProvider'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import { QueryRequestPaymentMethodProvider } from '../core/QueryRequestPaymentMethodProvider'
 import { QueryResponsePaymentMethodProvider } from '../core/QueryResponsePaymentMethodProvider'
+import { formatRupiah, removeDots } from '@/app/utils'
+import { usePaymentContext } from '../../core/PaymentProvider'
+import { PaymentNoteModal } from '../../payment-note/component/PaymentNoteModal'
 
-const PaymentForm: FC = () => {
+type Props = {
+  showNoteModal: () => void
+}
+
+const PaymentForm: React.FC<Props> = ({ showNoteModal }) => {
   const { calculate } = useCartContext()
+  const { payment, set_payment } = usePaymentContext()
   const paymentChannels = IPaymentDummyState
   // const paymentChannels = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => paymentChannels, [paymentChannels])
+  const [value, setValue] = useState(payment)
+  // const [showPaymentNoteModal, setShowPaymentNoteModal] = useState<boolean>(false)
 
   const paymentMethodList = paymentChannels.map((item) => (
-    item.payment_method
+    item
   ));
 
   const removeDuplicates = (data) => {
     const uniqueObjects = data.filter((object, index) => {
-      return data.findIndex((obj) => obj.guid === object.guid) === index;
+      return data.findIndex((obj) => obj.payment_method?.guid === object.payment_method?.guid) === index;
     });
     return uniqueObjects;
   };
 
-  useEffect(() => {
-    // console.log(data)
-  }, [])
+  const onChange = (e: any, payment_channel_guid: string, payment_channel_name: string, payment_method_guid: string, cash?: boolean) => {
+    let price = e?.target?.value?.replaceAll('.', '')
+    if (price?.length) {
+      try {
+        price = parseInt(price)?.toString()
+      } catch (error) {
+        price = '0'
+      }
+    } else {
+      price = e?.toString()
+    }
+
+    if (isNaN(price)) {
+      price = '0'
+    }
+
+    const newValue = {
+      ...value,
+      payment_channel_guid: payment_channel_guid,
+      payment_channel_name: payment_channel_name,
+      payment_method_guid: payment_method_guid,
+      amount: !cash ? 0 : parseInt(price),
+    }
+
+    set_payment(newValue)
+    setValue(
+      newValue
+    )
+
+    if (!cash) {
+      showNoteModal()
+    }
+
+  }
+
+  const getValuePrice = useMemo(() => {
+    const inNum = parseInt(removeDots(value?.amount?.toString()))
+    return isNaN(inNum) ? 0 : formatRupiah(inNum ?? 0)
+  }, [value?.amount])
 
   return (
-    <ModalProvider>
+    <>
       <QueryRequestPaymentMethodProvider>
         <QueryResponsePaymentMethodProvider>
           <div className='row'>
-            {removeDuplicates(paymentMethodList).map((item: PaymentMethod, i: number) => (
-              <div
+            {removeDuplicates(paymentMethodList).map((item: PaymentChannel, i: number) => {
+              const inNum = parseInt(removeDots(value?.amount?.toString()))
+              const styleSelected1 = inNum === calculate.grand_total && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
+              const styleSelected2 = inNum === 50000 && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
+              const styleSelected3 = inNum === 100000 && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
+
+              return <div
+                key={item.guid}
                 className={`col-12 
                 ${i === (paymentMethodList.length - 1) ? '' :
-                    'border-bottom w-100 py-3'}`}>
+                    'border-bottom w-100 py-3 mb-5'}`}>
                 <div className='mb-3'>
                   <label htmlFor='name' className='form-label'>
                     <span className='h3'>
-                      {item?.payment_method_name}
+                      {item?.payment_method?.payment_method_name}
                     </span>
                   </label>
                   {
-                    item.payment_method_name === 'Cash' && <input
+                    item?.payment_method?.payment_method_name === 'Cash' &&
+                    <input
                       type='text'
-                      id='note'
+                      id='cash'
                       className='form-control form-control-solid'
                       placeholder={`${calculate.grand_total || 0}`}
+                      value={getValuePrice}
+                      onChange={(e) => onChange(e, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}
                     />
                   }
                 </div>
                 {
-                  item.payment_method_name === 'Cash' &&
+                  item?.payment_method?.payment_method_name === 'Cash' &&
                   <div className='d-flex flex-row col-12 mb-5 gap-3'>
                     <button
-                      className='btn btn-outline btn-outline-primary btn-outline-default'>
+                      className={styleSelected1}
+                      onClick={() => onChange(calculate.grand_total, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
                       <IntlProvider locale='id'>
                         <FormattedNumber
                           value={
@@ -71,38 +126,42 @@ const PaymentForm: FC = () => {
                     {
                       calculate.grand_total < 50000 &&
                       <button
-                        className='btn btn-outline btn-outline-primary btn-outline-default'>
+                        className={styleSelected2}
+                        onClick={() => onChange(50000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
                         50.000
                       </button>}
                     {
                       calculate.grand_total < 100000 &&
                       <button
-                        className='btn btn-outline btn-outline-primary btn-outline-default'>
-                        10.0000
+                        className={styleSelected3}
+                        onClick={() => onChange(100000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
+                        100.000
                       </button>
                     }
                   </div>
                 }
                 {
-                  item?.payment_method_name !== 'Cash' &&
+                  item?.payment_method?.payment_method_name !== 'Cash' &&
                   <div className='d-flex flex-row col-12 mb-5 gap-3'>
-                    {data.filter((paymentChannel) => paymentChannel.payment_method?.guid === item.guid).map((paymentChannel) => (
-                      <div key={paymentChannel.guid}>
+                    {data.filter((paymentChannel) => paymentChannel.payment_method?.guid === item?.payment_method?.guid).map((paymentChannel) => {
+                      const styleSelected = paymentChannel?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
+                      return <div key={paymentChannel?.guid}>
                         <button
-                          className='btn btn-outline btn-outline-primary btn-outline-default'>
+                          className={styleSelected}
+                          onClick={() => onChange(calculate.grand_total, paymentChannel.guid!, paymentChannel.payment_channel_name!, paymentChannel?.payment_method?.guid!)}>
                           {paymentChannel.payment_channel_name}
                         </button>
                       </div>
-                    ))}
+                    })}
                   </div>
                 }
               </div>
-            ))}
+            })}
           </div>
           {isLoading && <TableLoading />}
         </QueryResponsePaymentMethodProvider>
       </QueryRequestPaymentMethodProvider>
-    </ModalProvider>
+    </>
   )
 }
 

@@ -77,6 +77,7 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
     errors,
     touched,
     isValid,
+    resetForm,
   } = useFormik({
     validationSchema: assistanceTherapistScheme,
     initialValues: assistanceTherapistFormValue || assistanceTherapistInitialValue,
@@ -86,14 +87,15 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
       if (Boolean(values)) {
         assistanceTherapistListValue.push(values)
         updateAssistanceTherapistListValue(assistanceTherapistListValue)
-        setValues({
-          outlet_from: null,
-          outlet_to: null,
-          employee: null,
-        })
+        // setValues()
+        handleReset()
       }
     },
   })
+
+  const handleReset = () => {
+    resetForm()
+  }
 
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'outlet_from') {
@@ -131,7 +133,7 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
     <>
       <form className='form' onSubmit={handleSubmit}>
         <div className='row'>
-          <div className='col-6 mb-10'>
+          <div className='col-4 mb-10'>
             <label className='required form-label'>From</label>
             <DropdownSelect
               options={optionOutlet}
@@ -146,7 +148,7 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
               <span className='text-danger mt-2'>{errors?.outlet_from?.toString()}</span>
             )}
           </div>
-          <div className='col-6'>
+          <div className='col-4'>
             {values.outlet_from && (
               <DropdownEmployee
                 key={JSON.stringify(values.outlet_from)}
@@ -164,25 +166,26 @@ const AssistanceTherapistForm: FC<Props> = ({closeModal, id, modal_page}) => {
               />
             )}
           </div>
+          {values.employee && (
+            <div className='col-4'>
+              <label className='required form-label'>To</label>
+              <DropdownSelect
+                key={JSON.stringify(values.employee)}
+                options={optionOutlet.filter((item) => item.value !== values.outlet_from.value)}
+                value={values.outlet_to}
+                onChange={onChangeSelected('outlet_to')}
+                placeholder='Select Outlet'
+                onBlur={handleBlur('outlet_to')}
+                isValid={Boolean(values.outlet_to)}
+                isDisabled={isReadOnly}
+              />
+              {!Boolean(values.outlet_to) && touched?.outlet_to && (
+                <span className='text-danger mt-2'>{errors?.outlet_to?.toString()}</span>
+              )}
+            </div>
+          )}
         </div>
-        {values.employee && (
-          <div className='col-12 mb-10'>
-            <label className='required form-label'>To</label>
-            <DropdownSelect
-              key={JSON.stringify(values.employee)}
-              options={optionOutlet.filter((item) => item.value !== values.outlet_from.value)}
-              value={values.outlet_to}
-              onChange={onChangeSelected('outlet_to')}
-              placeholder='Select Outlet'
-              onBlur={handleBlur('outlet_to')}
-              isValid={Boolean(values.outlet_to)}
-              isDisabled={isReadOnly}
-            />
-            {!Boolean(values.outlet_to) && touched?.outlet_to && (
-              <span className='text-danger mt-2'>{errors?.outlet_to?.toString()}</span>
-            )}
-          </div>
-        )}
+
         <div className='col-12 mb-10'>
           <button
             type='submit'

@@ -10,8 +10,8 @@ const ProfitLossBalanceCell: FC<Props> = ({ profitLoss }) => {
 
   return <div className='left-0 right-0 top-0 bottom-0 w-100 h-100'>
     <div className='d-flex flex-column align-items-center h-100'>
-      {profitLoss.transaction?.map((detail, i) => {
-        if (i < (profitLoss.transaction || []).length - 1) {
+      {profitLoss.accounts?.map((detail, i) => {
+        if (i < (profitLoss.accounts || []).length - 1) {
           return (
             <div
               key={detail.id}

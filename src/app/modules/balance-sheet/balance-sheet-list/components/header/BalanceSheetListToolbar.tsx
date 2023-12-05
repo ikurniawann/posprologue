@@ -93,7 +93,7 @@ const BalanceSheetListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <div className='min-w-200px me-5'>
+      {/* <div className='min-w-200px me-5'>
         <DropdownAsyncSelect
           loadOptions={loadOutlet}
           placeholder='Select Outlet'
@@ -110,7 +110,7 @@ const BalanceSheetListToolbar = () => {
           value={filterValue?.account_id ? { label: filterValue?.account_name, value: filterValue?.account_id } : null}
           onChange={(e: any) => setFilterValue({ ...filterValue, account_name: e?.label, account_id: e?.value, set_account_id: Boolean(e?.value) })}
         />
-      </div>
+      </div> */}
       <DateRangePicker
         initialSettings={{
           startDate: state.start.toDate(),

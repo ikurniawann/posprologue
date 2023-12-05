@@ -6,6 +6,7 @@ export interface PaymentRequest {
   payment_channel_guid?: string;
   amount?: number;
   remarks?: string;
+  payment_channel_name?: string;
 }
 
 export interface Payment {
@@ -104,5 +105,6 @@ export const initialPayment: PaymentRequest = {
   payment_method_guid: '',
   payment_channel_guid: '',
   amount: 0,
-  remarks: ''
+  remarks: '',
+  payment_channel_name: ''
 }

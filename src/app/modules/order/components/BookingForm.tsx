@@ -4,6 +4,8 @@ import { FC, useState } from 'react'
 import SVG from 'react-inlinesvg'
 import GuestForm from './GuestForm'
 import WalkInForm from './WalkInForm'
+import {useParams} from 'react-router-dom'
+import {useBookOrder} from '../../book-order/core/BookOrderProvider'
 
 type Props = {
   outlet_id: string
@@ -11,10 +13,14 @@ type Props = {
 }
 const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
   const [bookingType, setBookingType] = useState('guest')
+  const {outlet} = useBookOrder()
 
   return (
     <>
-      <div className='row mt-10'>
+      <div className='row mt-2'>
+        <div className='col-12 mb-8'>
+          <h2>{outlet?.outlet_name}</h2>
+        </div>
         <div className='col-lg-6'>
           <div
             className='position-relative overflow-hidden cursor-pointer'
@@ -77,8 +83,12 @@ const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
           </div>
         </div>
       </div>
-      {bookingType === 'guest' && <GuestForm outlet_id={outlet_id} handleSubmit={handleSubmit} />}
-      {bookingType === 'walkin' && <WalkInForm outlet_id={outlet_id} handleSubmit={handleSubmit} />}
+      {bookingType === 'guest' && (
+        <GuestForm key='guest' outlet_id={outlet_id} handleSubmit={handleSubmit} />
+      )}
+      {bookingType === 'walkin' && (
+        <WalkInForm key='walkin' outlet_id={outlet_id} handleSubmit={handleSubmit} />
+      )}
     </>
   )
 }

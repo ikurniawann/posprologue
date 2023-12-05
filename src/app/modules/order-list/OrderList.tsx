@@ -7,15 +7,27 @@ import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {OrderTable} from './table/OrderTable'
 import {QueryRequestProvider, useQueryRequest} from './core/QueryRequestProvider'
-import {QueryResponseProvider} from './core/QueryResponseProvider'
+import {QueryResponseProvider, useQueryResponse} from './core/QueryResponseProvider'
 import {ListViewProvider} from './core/ListViewProvider'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {initialFilter} from './core/_models'
+import {BookOrderProvider, useBookOrder} from '../book-order/core/BookOrderProvider'
+import {FormStateProvider} from '../order/core/FormStateProvider'
+import {OutletListModal} from '../book-order/components/OutletListModal'
+import {BookingFormModal} from '../book-order/components/BookingFormModal'
+import {OrderAssignProvider, useOrderAssign} from './core/OrderAssignProvider'
+import {AssignTherapistModal} from '../book-order/components/AssignTherapistModal'
 
 const OrderListPage: FC = () => {
   const [selectedDate, setSelectedDate] = useState(moment())
+  const [showNewReservation, setShowNewReservation] = useState<boolean>(false)
+  const [showSelectOutlet, setShowSelectOutlet] = useState<boolean>(false)
+
+  const {updateOutlet, outlet} = useBookOrder()
+  const {selectedOrder, showAssignTherapist, setShowAssignTherapist} = useOrderAssign()
 
   const {updateState, state} = useQueryRequest()
+  const {refetch} = useQueryResponse()
 
   // useEffect(() => {
   //   if (selectedDate) {
@@ -28,7 +40,11 @@ const OrderListPage: FC = () => {
       <ModalProvider>
         <KTCard className='py-4'>
           <div className='d-flex flex-row justify-content-between align-items-end mb-5 px-7'>
-            <button className='btn btn-primary btn-sm' style={{height: 'max-content'}}>
+            <button
+              className='btn btn-primary btn-sm'
+              style={{height: 'max-content'}}
+              onClick={() => setShowSelectOutlet(true)}
+            >
               Tambah Reservasi
             </button>
             <div className='d-flex flex-column gap-2'>
@@ -181,6 +197,41 @@ const OrderListPage: FC = () => {
             </table>
           </div> */}
         </KTCard>
+
+        <OutletListModal
+          show={showSelectOutlet}
+          closeModal={() => setShowSelectOutlet(false)}
+          onSelect={(data) => {
+            setShowSelectOutlet(false)
+            updateOutlet(data)
+            setShowNewReservation(true)
+            // setRequest({
+            //   ...request,
+            //   filter: {
+            //     ...request.filter,
+            //     set_outlet_guid: Boolean(data),
+            //     outlet_guid: data?.outlet_guid,
+            //   },
+            // })
+          }}
+        />
+
+        <BookingFormModal
+          show={showNewReservation}
+          closeModal={() => setShowNewReservation(false)}
+          outlet_id={outlet?.outlet_guid || ''}
+          onSuccess={() => {
+            setShowNewReservation(false)
+            refetch()
+            updateState({page: 1, ...updateState})
+          }}
+        />
+
+        <AssignTherapistModal
+          show={showAssignTherapist}
+          closeModal={() => setShowAssignTherapist(false)}
+          order={selectedOrder}
+        />
       </ModalProvider>
     </>
   )
@@ -188,16 +239,19 @@ const OrderListPage: FC = () => {
 
 const OrderListWrapper: FC = () => {
   return (
-    <QueryRequestProvider>
-      <QueryResponseProvider>
-        <ListViewProvider>
-          <>
-            <PageTitle breadcrumbs={[]}>Order List</PageTitle>
-            <OrderListPage />
-          </>
-        </ListViewProvider>
-      </QueryResponseProvider>
-    </QueryRequestProvider>
+    <BookOrderProvider>
+      <QueryRequestProvider>
+        <QueryResponseProvider>
+          <ListViewProvider>
+            <FormStateProvider>
+              <OrderAssignProvider>
+                <OrderListPage />
+              </OrderAssignProvider>
+            </FormStateProvider>
+          </ListViewProvider>
+        </QueryResponseProvider>
+      </QueryRequestProvider>
+    </BookOrderProvider>
   )
 }
 

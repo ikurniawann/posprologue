@@ -1,14 +1,14 @@
-import { FC, useLayoutEffect, useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { OutletListPagination } from '../components/pagination/OutletListPagination'
-import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
-import { CustomRow } from './columns/CustomRow'
-import { contractEmployeeColumns } from './columns/_columns'
-import { useQueryResponseData, useQueryResponseLoading } from '../../core/QueryResponseProvider'
-import { ContractEmployee } from '../../core/_models'
+import {FC, useLayoutEffect, useMemo} from 'react'
+import {ColumnInstance, Row, useTable} from 'react-table'
+import {OutletListPagination} from '../components/pagination/OutletListPagination'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
+import {contractEmployeeColumns} from './columns/_columns'
+import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
+import {ContractEmployee} from '../../core/_models'
+import {QueryClient} from 'react-query'
 
 const ContractEmployeeTable: FC = () => {
-
   const contractEmployees = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => contractEmployees, [contractEmployees])
@@ -63,7 +63,6 @@ const ContractEmployeeTable: FC = () => {
       {/* end::Body */}
     </div>
   )
-
 }
 
 export default ContractEmployeeTable

@@ -11,9 +11,11 @@ import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/Dropd
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import clsx from 'clsx'
 import {useFormik} from 'formik'
 import moment from 'moment'
 import {useCallback, useEffect, useState} from 'react'
+import {Spinner} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {useDropzone} from 'react-dropzone'
 import {useQuery} from 'react-query'
@@ -283,37 +285,56 @@ const EmployeeForm = () => {
     }
   }
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue} =
-    useFormik({
-      validationSchema: employeeScheme,
-      initialValues: employeeInitialValue,
-      onSubmit: async (values) => {
-        if (selectedFile) {
-          try {
-            const preview = selectedFile.file
-            const data = await mediaUpload(preview)
-            values.url_profile_picture = data.data.url!
-          } catch (error) {
-            console.log(error)
-          }
+  const {
+    handleChange,
+    handleBlur,
+    values,
+    errors,
+    handleSubmit,
+    setValues,
+    setFieldValue,
+    isSubmitting,
+    setSubmitting,
+    touched,
+  } = useFormik({
+    validationSchema: employeeScheme,
+    initialValues: employeeInitialValue,
+    validateOnBlur: false,
+    validateOnChange: false,
+    onSubmit: async (values) => {
+      setSubmitting(true)
+      if (selectedFile) {
+        try {
+          const preview = selectedFile.file
+          const data = await mediaUpload(preview)
+          values.url_profile_picture = data.data.url!
+        } catch (error) {
+          console.log(error)
         }
+      }
 
-        if (!id) {
-          createEmployee(values)
-            .then((data) => {
-              navigate('/human-resources/employee/list')
-            })
-            .catch((err) => console.error(err))
-          return
-        }
-
-        updateEmployee(id, values)
+      if (!id) {
+        createEmployee(values)
           .then((data) => {
             navigate('/human-resources/employee/list')
           })
           .catch((err) => console.error(err))
-      },
-    })
+          .finally(() => {
+            setSubmitting(false)
+          })
+        return
+      }
+
+      updateEmployee(id, values)
+        .then((data) => {
+          navigate('/human-resources/employee/list')
+        })
+        .catch((err) => console.error(err))
+        .finally(() => {
+          setSubmitting(false)
+        })
+    },
+  })
 
   useEffect(() => {
     if (response) {
@@ -407,7 +428,7 @@ const EmployeeForm = () => {
                       <img
                         src={selectedFile?.preview ?? values.url_profile_picture}
                         alt='Preview'
-                        className=' w-150px h-150px'
+                        className=' w-150px h-150px object-fit-cover'
                       />
                     </div>
                   )}
@@ -571,7 +592,7 @@ const EmployeeForm = () => {
                           <img
                             src={selectedFile?.preview ?? values.url_profile_picture}
                             alt='Preview'
-                            className=' w-150px h-150px'
+                            className=' w-150px h-150px object-fit-cover'
                           />
                         </div>
                       )}
@@ -657,7 +678,7 @@ const EmployeeForm = () => {
                       loadOptions={loadSubBrand}
                       placeholder='Select Sub Brand'
                       isValid={!Boolean(errors?.sub_brand_id)}
-                      errorMessage={errors?.sub_brand_id}
+                      errorMessage={!isReadOnly ? errors?.sub_brand_id : undefined}
                       isDisabled={isReadOnly}
                       value={
                         values.sub_brand_id
@@ -687,7 +708,7 @@ const EmployeeForm = () => {
                       }
                     />
                   </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-8 mb-10'>
                     <InputGroup
                       label='Full Name'
                       isValid={!Boolean(errors?.fullname)}
@@ -695,7 +716,7 @@ const EmployeeForm = () => {
                       value={values.fullname}
                       onChange={handleChange('fullname')}
                       onBlur={handleBlur('fullname')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                     />
                   </div>
                   <div className='col-4 mb-10'>
@@ -706,7 +727,7 @@ const EmployeeForm = () => {
                       value={values.nickname}
                       onChange={handleChange('nickname')}
                       onBlur={handleBlur('nickname')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                     />
                   </div>
                   <div className='col-4 mb-10'>
@@ -716,9 +737,31 @@ const EmployeeForm = () => {
                       <SingleDatePicker
                         startDate={moment().format('MM/dd/yyyy')}
                         onCallback={(start) => {
-                          setValues({...values, join_date: moment(start).format('yyyy-MM-DD')})
+                          setFieldValue('join_date', moment(start).format('yyyy-MM-DD'))
                         }}
                         placeholder='Select Join Date'
+                        disabled={isReadOnly}
+                        customInput={
+                          <div className='position-relative w-100'>
+                            <span
+                              className={clsx('form-control w-100 pe-10', {
+                                'bg-disabled': isReadOnly,
+                              })}
+                              style={{zIndex: 1}}
+                            >
+                              {values.join_date
+                                ? moment(values.join_date).format('DD MMMM yyyy')
+                                : moment().format('DD MMMM yyyy')}
+                            </span>
+                            <input
+                              type='text'
+                              disabled={isReadOnly}
+                              className='position-absolute form-control w-100 h-100 pe-10'
+                              style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                              readOnly={true}
+                            />
+                          </div>
+                        }
                       />
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
@@ -766,16 +809,38 @@ const EmployeeForm = () => {
                   <div className='col-4 mb-10'>
                     <label className='required form-label'>Date of Birth</label>
 
-                    <SingleDatePicker
-                      startDate={moment().format('MM/dd/yyyy')}
-                      onCallback={(date_of_birth) => {
-                        setValues({
-                          ...values,
-                          date_of_birth: moment(date_of_birth).format('yyyy-MM-DD'),
-                        })
-                      }}
-                      placeholder='Select Date of Birth'
-                    />
+                    <div className='d-flex align-items-center position-relative w-100'>
+                      <SingleDatePicker
+                        startDate={moment().format('MM/dd/yyyy')}
+                        onCallback={(date_of_birth) => {
+                          setFieldValue('date_of_birth', moment(date_of_birth).format('yyyy-MM-DD'))
+                        }}
+                        placeholder='Select Date of Birth'
+                        disabled={isReadOnly}
+                        customInput={
+                          <div className='position-relative w-100'>
+                            <span
+                              className={clsx('form-control w-100 pe-10', {
+                                'bg-disabled': isReadOnly,
+                              })}
+                              style={{zIndex: 1}}
+                            >
+                              {values.date_of_birth
+                                ? moment(values.date_of_birth).format('DD MMMM yyyy')
+                                : moment().format('DD MMMM yyyy')}
+                            </span>
+                            <input
+                              type='text'
+                              disabled={isReadOnly}
+                              className='position-absolute form-control w-100 h-100 pe-10'
+                              style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                              readOnly={true}
+                            />
+                          </div>
+                        }
+                      />
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                    </div>
                   </div>
                   <div className='col-4 mb-10'>
                     <label className='required form-label'>Marital Status</label>
@@ -801,7 +866,7 @@ const EmployeeForm = () => {
                       value={values.phone_number}
                       onChange={handleChange('phone_number')}
                       onBlur={handleBlur('phone_number')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                     />
                   </div>
                   <div className='col-6 mb-10'>
@@ -810,17 +875,18 @@ const EmployeeForm = () => {
                       value={values.email}
                       onChange={handleChange('email')}
                       onBlur={handleBlur('email')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                       required={false}
                     />
                   </div>
                   <div className='col-6 mb-10'>
-                    <InputGroup
+                    <InputTextAreaGroup
                       label='Address (ID Card)'
                       value={values.address_id_card}
                       onChange={handleChange('address_id_card')}
                       onBlur={handleBlur('address_id_card')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
+                      rows={4}
                       required={false}
                     />
                   </div>
@@ -830,7 +896,7 @@ const EmployeeForm = () => {
                       value={values.address_domicile}
                       onChange={handleChange('address_domicile')}
                       onBlur={handleBlur('address_domicile')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                       rows={4}
                       required={false}
                     />
@@ -854,7 +920,7 @@ const EmployeeForm = () => {
                       value={values.id_card}
                       onChange={handleChange('id_card')}
                       onBlur={handleBlur('id_card')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                       required={false}
                     />
                   </div>
@@ -866,7 +932,7 @@ const EmployeeForm = () => {
                       value={values.nik}
                       onChange={handleChange('nik')}
                       onBlur={handleBlur('nik')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                       required={false}
                     />
                   </div>
@@ -878,7 +944,7 @@ const EmployeeForm = () => {
                       value={values.npwp}
                       onChange={handleChange('npwp')}
                       onBlur={handleBlur('npwp')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                       required={false}
                     />
                   </div>
@@ -902,7 +968,7 @@ const EmployeeForm = () => {
                       value={values.bank_account}
                       onChange={handleChange('bank_account')}
                       onBlur={handleBlur('bank_account')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                       required={false}
                     />
                   </div>
@@ -914,7 +980,7 @@ const EmployeeForm = () => {
                       value={values.insurance_number}
                       onChange={handleChange('insurance_number')}
                       onBlur={handleBlur('insurance_number')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                       required={false}
                     />
                   </div>
@@ -926,7 +992,7 @@ const EmployeeForm = () => {
                       value={values.bpjs_ketenagakerjaan}
                       onChange={handleChange('bpjs_ketenagakerjaan')}
                       onBlur={handleBlur('bpjs_ketenagakerjaan')}
-                      readOnly={isReadOnly}
+                      disabled={isReadOnly}
                       required={false}
                     />
                   </div>
@@ -950,7 +1016,7 @@ const EmployeeForm = () => {
                   )}
                   <div className='col-6 mb-10'>
                     <label className='form-label'>CV</label>
-                    <div className='card-body pt-0'>
+                    <div className='pt-0'>
                       <div className='fv-row mb-2 position-relative'>
                         <input
                           {...getInputProps()}
@@ -1001,7 +1067,9 @@ const EmployeeForm = () => {
                           )}
                         </div>
                       </div>
-                      <div className='text-muted fs-7'>Set the product media gallery.</div>
+                      <div className='text-muted fs-7'>
+                        Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1009,13 +1077,17 @@ const EmployeeForm = () => {
             </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
-                <Link to='/master-data/product/category/list'>
+                <Link to='/human-resources/employee/list'>
                   <a href='#' className='btn btn-light me-5'>
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary' type='submit'>
-                  Save Changes
+                <button className='btn btn-primary' type='submit' disabled={isSubmitting}>
+                  {isSubmitting ? (
+                    <Spinner animation='border' color='white' size='sm' />
+                  ) : (
+                    'Save Changes'
+                  )}
                 </button>
               </div>
             )}

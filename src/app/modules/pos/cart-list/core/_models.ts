@@ -1,13 +1,15 @@
 import {ID, Response} from '../../../../../_metronic/helpers'
 export type Cart = {
   id?: ID
+  sku?: string
   product_id?: string
   qty?: number
   discount?: number
   product_price?: number
-  cart_product_name?: string,
-  product?: any,
-  variant?: any,
+  price_combination?: any
+  cart_product_name?: string
+  product?: any
+  variant?: any
 }
 
 export type CalculateCart = {
