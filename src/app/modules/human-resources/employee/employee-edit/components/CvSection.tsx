@@ -43,7 +43,6 @@ const CvSection: FC<Props> = ({cv_file_url}) => {
             title='Change avatar'
             type='button'
             onClick={() => {
-              // setFieldValue('cv_file_url', '')
               swal
                 ?.fire({
                   html: 'Apakah anda yakin ingin menghapus CV ini? Data yang sudah dihapus tidak bisa dikembalikan lagi.',

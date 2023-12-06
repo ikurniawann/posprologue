@@ -25,10 +25,13 @@ import {useAuth} from '@/app/modules/auth'
 import {getUserByToken} from '@/app/modules/auth/core/_requests'
 import {getEmployeeDropdown} from '@/app/core/employee/_requests'
 import {initialFilter} from '../../../employee/core/_models'
-import {formatRupiah} from '@/app/utils'
+import {formatRupiah, removeDots} from '@/app/utils'
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import clsx from 'clsx'
 import {initialFilterExpiringTwoMonth} from '../../core/_models'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {useSwal} from '@/app/core/SwalProvider'
 
 const contractEmployeeScheme = Yup.object().shape({
   employee_guid: Yup.string().required('Employee tidak boleh kosong'),
@@ -58,7 +61,7 @@ const contractEmployeeInitialValue = {
   end_of_contract: moment().format('yyyy-MM-DD'),
   contract_status: '',
   file_upload: [],
-  basic_salary: '0',
+  basic_salary: '',
   allowances: [],
   company: '',
 }
@@ -86,6 +89,7 @@ const ContractEmployeeForm = () => {
   const [contractsStatus] = useState(optionsContractStatus)
   const [files, setFiles] = useState([])
   const {currentUser, token} = useAuth()
+  const {swal} = useSwal()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -195,7 +199,7 @@ const ContractEmployeeForm = () => {
       validateOnBlur: false,
       validateOnChange: false,
       onSubmit: async (values) => {
-        values.basic_salary = `${values.basic_salary}`
+        values.basic_salary = removeDots(values.basic_salary)
         if (!id) {
           createContractEmployee(values)
             .then((data) => {
@@ -239,7 +243,7 @@ const ContractEmployeeForm = () => {
         end_of_contract: data?.end_of_contract || '',
         contract_status: data?.contract_status || '',
         file_upload: data?.file_upload || [],
-        basic_salary: data?.basic_salary! || 0,
+        basic_salary: formatRupiah(data?.basic_salary || 0),
         allowances: data?.allowances || [],
         company: data?.company || '',
       })
@@ -253,31 +257,31 @@ const ContractEmployeeForm = () => {
   }, [location])
 
   const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
+    if (acceptedFiles?.length) {
+      processFile(acceptedFiles)
+    }
   }, [])
 
   const {getInputProps} = useDropzone({onDrop})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
-
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
+      acceptedFiles.map(async (file) => {
+        try {
+          const res = await mediaUpload(file)
+          if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+            return res?.data?.url
           }
-          reader.readAsDataURL(file)
-        })
+
+          return ''
+        } catch (error) {
+          return ''
+        }
       })
     )
     setFiles(arrFiles)
+    setFieldValue('file_upload', arrFiles)
   }
-
-  console.log({values})
 
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
@@ -436,20 +440,22 @@ const ContractEmployeeForm = () => {
                   label='Basic Salary'
                   isValid={!Boolean(errors?.basic_salary)}
                   errorMessage={errors?.basic_salary}
-                  // value={formatRupiah(values.basic_salary ? parseInt(values.basic_salary) : 0)}
                   value={values.basic_salary}
-                  onChange={handleChange('basic_salary')}
-                  // onChange={(e) => {
-                  //   let salary: any = e.target.value?.replaceAll('.', '')
-                  //   if (salary?.length) {
-                  //     try {
-                  //       salary = parseInt(salary)?.toString()
-                  //     } catch (error) {
-                  //       salary = '0'
-                  //     }
-                  //   }
-                  //   setFieldValue('basic_salary', salary?.length ? formatRupiah(salary) : '')
-                  // }}
+                  // onChange={handleChange('basic_salary')}
+                  onChange={(e) => {
+                    let salary: any = e.target.value?.replaceAll('.', '')
+                    if (salary?.length) {
+                      try {
+                        salary = parseInt(salary)
+                        if (salary) {
+                          salary = salary?.toString()
+                        }
+                      } catch (error) {
+                        salary = '0'
+                      }
+                    }
+                    setFieldValue('basic_salary', salary?.length ? formatRupiah(salary) : '')
+                  }}
                   onBlur={handleBlur('basic_salary')}
                   disabled={isReadOnly}
                 />
@@ -542,7 +548,7 @@ const ContractEmployeeForm = () => {
                         readOnly={isReadOnly}
                       />
                       <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                        {files?.length === 0 && (
+                        {values?.file_upload?.length === 0 && (
                           <div className='dz-message needsclick'>
                             <i className='ki-duotone ki-file-up text-primary fs-3x'>
                               <span className='path1' />
@@ -558,31 +564,70 @@ const ContractEmployeeForm = () => {
                             </div>
                           </div>
                         )}
-                        {files?.length > 0 && (
-                          <div className='row'>
-                            {files?.map((file, index) => (
-                              <div className='col-2' key={`file-${index}`}>
-                                <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
-                                  <div className='ratio ratio-1x1 w-100'>
-                                    <img src={file} className='rounded object-fit-cover' />
+                        <div className='row'>
+                          {values?.file_upload?.length > 0 &&
+                            values?.file_upload?.map((file: string, index: number) => {
+                              const isImage = !file?.endsWith('.pdf')
+                              return (
+                                <div className='col-3' key={`file-${index}`}>
+                                  <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
+                                    <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
+                                      {isImage ? (
+                                        <img src={file} className='object-fit-cover' />
+                                      ) : (
+                                        <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
+                                          <i className='bi bi-file-earmark-pdf pb-0' />
+                                        </div>
+                                      )}
+                                    </div>
+                                    <button
+                                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                      data-kt-image-input-action='change'
+                                      data-bs-toggle='tooltip'
+                                      title='Change avatar'
+                                      type='button'
+                                      onClick={() => {
+                                        if (response?.response?.data) {
+                                          swal
+                                            ?.fire({
+                                              html: 'Apakah anda yakin ingin menghapus file ini? Data yang sudah dihapus tidak bisa dikembalikan lagi.',
+                                              icon: 'warning',
+                                              buttonsStyling: false,
+                                              confirmButtonText: 'Ya, hapus!',
+                                              cancelButtonText: 'Tidak, batal',
+                                              showCancelButton: true,
+                                              customClass: {
+                                                confirmButton: 'btn fw-bold btn-danger',
+                                                cancelButton:
+                                                  'btn fw-bold btn-active-light-primary',
+                                              },
+                                            })
+                                            .then(async (value) => {
+                                              if (value.isConfirmed) {
+                                                const copyFiles = [...values.file_upload]
+                                                setFieldValue(
+                                                  'file_upload',
+                                                  copyFiles.filter((_, i) => i !== index)
+                                                )
+
+                                                // if (response?.response?.data) {
+                                                //   setFieldValue(
+                                                //     'file_upload',
+                                                //     response?.response?.data?.file_upload
+                                                //   )
+                                                // }
+                                              }
+                                            })
+                                        }
+                                      }}
+                                    >
+                                      <KTIcon iconName='abstract-11' />
+                                    </button>
                                   </div>
-                                  <button
-                                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                                    data-kt-image-input-action='change'
-                                    data-bs-toggle='tooltip'
-                                    title='Change avatar'
-                                    onClick={() => {
-                                      const copyFiles = [...files]
-                                      setFiles(copyFiles.filter((_, i) => i !== index))
-                                    }}
-                                  >
-                                    <KTIcon iconName='abstract-11' />
-                                  </button>
                                 </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
+                              )
+                            })}
+                        </div>
                       </div>
                     </div>
                     <div className='text-muted fs-7'>Set the product media gallery.</div>

@@ -1083,7 +1083,7 @@ const EmployeeForm = () => {
                                     Drop files here or click to upload.
                                   </h3>
                                   <span className='fs-7 fw-semibold text-gray-400'>
-                                    Upload up to 10 files
+                                    Upload up to 1 file
                                   </span>
                                 </div>
                               </div>
