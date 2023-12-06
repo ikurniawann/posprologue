@@ -208,6 +208,7 @@ export const initialFilterProductByVariant: ProductTreatmentRequest = {
     category_id: '',
   },
   is_all_data: true,
+  is_active_price: true,
   limit: 10,
   page: 1,
   order: 'created_at',

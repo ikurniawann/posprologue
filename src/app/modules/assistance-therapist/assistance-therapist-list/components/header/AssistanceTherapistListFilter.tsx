@@ -1,3 +1,4 @@
+import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {KTIcon} from '@/_metronic/helpers'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
@@ -6,6 +7,8 @@ import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWr
 import {useEffect, useState} from 'react'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilterAssistanceTherapist} from '../../../core/_models'
+import {useDetailResponse} from '../../../core/DetailResponseProvider'
 
 const optionsStatus = [
   {value: 'perbantuan', label: 'Perbantuan'},
@@ -16,47 +19,34 @@ const AssistanceTherapistListFilter = () => {
   const {updateState, state} = useQueryRequest()
   const {isLoading} = useQueryResponse()
 
-  const [therapistName, setTherapistName] = useState<string>('')
-  const [selectedStatus, setSelectedStatus] = useState<any>([])
+  const [filterValue, setFilterValue] = useState<typeof initialFilterAssistanceTherapist.filter>(
+    initialFilterAssistanceTherapist.filter
+  )
+  const [outlet, setOutlet] = useState<any>()
+  const [status, setStatus] = useState<any[]>([])
+
+  const {data} = useDetailResponse()
+  const mappingOutlet = data?.map((x) => ({value: x.guid, label: x.name}))
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    setTherapistName('')
-    setSelectedStatus([])
+    setFilterValue(initialFilterAssistanceTherapist.filter)
+    setOutlet(null)
+    setStatus([])
     updateState({
-      filter: {
-        ...state.filter,
-        set_status_perbantuan: false,
-        status_perbantuan_value: [],
-      },
+      filter: initialFilterAssistanceTherapist.filter,
       ...updateState,
     })
   }
 
   const filterData = () => {
-    let statusList: string[] = []
-    if (selectedStatus) {
-      selectedStatus.forEach((element) => {
-        statusList.push(element.value)
-      })
-    }
     updateState({
-      filter: {
-        ...state.filter,
-        set_status_perbantuan: Boolean(statusList.length > 0),
-        status_perbantuan_value: statusList,
-      },
+      filter: filterValue,
       ...updateState,
     })
-  }
-
-  const onChangeSelected = (name: string) => (value) => {
-    if (name === 'status') {
-      setSelectedStatus(value)
-    }
   }
 
   return (
@@ -70,10 +60,7 @@ const AssistanceTherapistListFilter = () => {
         <KTIcon iconName='filter' className='fs-2' />
         Filter
       </button>
-      <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll'
-        data-kt-menu='true'
-      >
+      <div className='menu menu-sub menu-sub-dropdown w-300px w-md-325px' data-kt-menu='true'>
         <div className='px-7 py-5'>
           <div className='fs-5 text-dark fw-bolder'>Advanced Filter</div>
         </div>
@@ -82,21 +69,39 @@ const AssistanceTherapistListFilter = () => {
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
-            {/* <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Therapist Name:</label>
-              <InputGroup
-                placeholder='Therapist Name'
-                value={therapistName}
-                onChange={(e) => setTherapistName(e.target.value)}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Outlet:</label>
+              <DropdownSelect
+                options={mappingOutlet}
+                type='filled'
+                isMulti
+                value={outlet}
+                onChange={(newValue) => {
+                  setOutlet(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    set_outlet_guid_before: Boolean(newValue?.length),
+                    outlet_guid_before_value: newValue?.map((x) => x.value),
+                  })
+                }}
+                placeholder='Select Outlet'
               />
-            </div> */}
+            </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Status:</label>
               <DropdownSelect
                 options={optionsStatus}
                 isMulti
-                value={selectedStatus}
-                onChange={onChangeSelected('status')}
+                type='filled'
+                value={status}
+                onChange={(newValue) => {
+                  setStatus(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    set_status_perbantuan: Boolean(newValue?.length),
+                    status_perbantuan_value: newValue?.map((x) => x.value),
+                  })
+                }}
                 placeholder='Select Status'
               />
             </div>

@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {useDropzone} from 'react-dropzone'
 import {KTIcon} from '@/_metronic/helpers'
@@ -19,11 +19,14 @@ import {
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useProductForm} from '../core/ProductFormProvider'
 import {mediaUpload} from '@/app/core/media/_requests'
-import {divide} from 'lodash'
 import {ProductCollection} from './ProductCollection'
 import {useAuth} from '@/app/modules/auth'
 import {getCoaDropdown} from '@/app/core/accounting/coa/_requests'
 import {initialFilterCOA} from '@/app/core/accounting/coa/_model'
+import {isAxiosError} from 'axios'
+import {toast} from 'react-toastify'
+import {Spinner} from 'react-bootstrap'
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
 
 const productScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -70,7 +73,6 @@ const productInitialValue: ProductInitialValue = {
 
 const ProductGeneral = () => {
   const [selectedFile, setSelectedFile] = useState<any>()
-  const [files, setFiles] = useState<any>([])
   const [tags, setTags] = useState<OptionType[]>([])
   const [coa, setCoa] = useState<any>([])
 
@@ -143,10 +145,16 @@ const ProductGeneral = () => {
           .then((data) => {
             if (data?.response?.code === RESP.SUCCESS) {
               navigate('/master-data/product/list')
+              return
             }
+
+            toast.error(data?.response?.message_en || '')
           })
           .catch((err) => {
-            console.error(err)
+            if (isAxiosError(err)) {
+              console.error(err)
+              toast.error(err?.response?.data?.response?.message_en)
+            }
           })
         return
       }
@@ -176,10 +184,16 @@ const ProductGeneral = () => {
         .then((data) => {
           if (data?.response?.code === RESP.SUCCESS) {
             navigate('/master-data/product/list')
+            return
           }
+
+          toast.error(data?.response?.message_en || '')
         })
         .catch((err) => {
-          console.error(err)
+          if (isAxiosError(err)) {
+            console.error(err)
+            toast.error(err?.response?.data?.response?.message_en)
+          }
         })
     },
   })
@@ -225,7 +239,20 @@ const ProductGeneral = () => {
   }, [values, isValid])
 
   const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
+    if (acceptedFiles?.length) {
+      let isSizeValid = true
+      acceptedFiles?.forEach((file) => {
+        if (file.size > 1000000) {
+          isSizeValid = false
+        }
+      })
+      if (isSizeValid) {
+        processFile(acceptedFiles)
+        return
+      }
+
+      toast.error('Ukuran file yang diperbolehkan adalah 1 Mb')
+    }
   }, [])
 
   const handleFileChange = async (event) => {
@@ -235,6 +262,10 @@ const ProductGeneral = () => {
 
   const handleUploadFile = async (file: any) => {
     if (file) {
+      if (file.size > 1000000) {
+        toast.error('Ukuran file yang diperbolehkan adalah 1 Mb')
+        return
+      }
       try {
         setUploadLoading(true)
         const res = await mediaUpload(file)
@@ -256,24 +287,31 @@ const ProductGeneral = () => {
 
   const {getInputProps} = useDropzone({onDrop})
 
-  const processFile = async (acceptedFiles) => {
-    const arrFiles: any = await Promise.all(
-      acceptedFiles.map(async (file) => {
-        try {
-          const res = await mediaUpload(file)
-          if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
-            return res?.data?.url
-          }
+  const imageRef = useRef<any>([])
+  imageRef.current = values.images_url
 
-          return ''
-        } catch (error) {
-          return ''
-        }
-      })
-    )
-    setFiles(arrFiles)
-    setFieldValue('images_url', arrFiles)
-  }
+  const processFile = useCallback(
+    async (acceptedFiles) => {
+      setUploadLoading(true)
+      const arrFiles: any = await Promise.all(
+        acceptedFiles.map(async (file) => {
+          try {
+            const res = await mediaUpload(file)
+            if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+              return res?.data?.url
+            }
+
+            return ''
+          } catch (error) {
+            return ''
+          }
+        })
+      )
+      setFieldValue('images_url', [...imageRef.current, ...arrFiles])
+      setUploadLoading(false)
+    },
+    [values]
+  )
 
   const fetchCoaBrands = (limit = 1) => {
     const body: typeof initialFilterCOA = {
@@ -458,9 +496,8 @@ const ProductGeneral = () => {
               <div className='row'>
                 <div className='col-6 mb-10'>
                   <label className='form-label'>Tags</label>
-                  <DropdownSelect
+                  <CreatableDropdownSelect
                     options={tags}
-                    isCreatable
                     isMulti
                     onCreateOption={(inputValue) => {
                       setTags((prevs) => [...prevs, {label: inputValue, value: inputValue}])
@@ -543,10 +580,12 @@ const ProductGeneral = () => {
                     <div className='row'>
                       {values?.images_url?.map((file, index) => (
                         <div className='col-2' key={`file-${index}`}>
-                          <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
-                            <div className='ratio ratio-1x1 w-100'>
-                              <img src={file} className='rounded object-fit-cover' />
-                            </div>
+                          <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
+                            <a href={file} target='_blank'>
+                              <div className='ratio ratio-1x1 w-100'>
+                                <img src={file} className='rounded object-fit-cover' />
+                              </div>
+                            </a>
                             {!isReadOnly && (
                               <button
                                 className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
@@ -568,6 +607,15 @@ const ProductGeneral = () => {
                           </div>
                         </div>
                       ))}
+                      {uploadLoading && (
+                        <div className='col-2'>
+                          <div className='ratio ratio-1x1 w-100'>
+                            <div className='d-flex flex-row justify-content-center align-items-center'>
+                              <Spinner size='sm' color='dark' animation='border' />
+                            </div>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

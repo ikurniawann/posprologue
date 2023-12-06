@@ -1,33 +1,30 @@
 'use client'
 
-import {FC, useEffect, useMemo, useState} from 'react'
-import {Calendar as BigCalendar, Views, momentLocalizer} from 'react-big-calendar'
-import withDragDrop from 'react-big-calendar/lib/addons/dragAndDrop'
-import {EventItem, ORDER, Order, OutletWithStatus} from './core/_models'
+import {capitalizeEachWord} from '@/app/utils'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
 import moment from 'moment'
-import {KTIcon, QUERIES} from '@/_metronic/helpers'
+import {FC, useEffect, useMemo, useState} from 'react'
+import {Calendar as BigCalendar, momentLocalizer, Views} from 'react-big-calendar'
+import withDragDrop from 'react-big-calendar/lib/addons/dragAndDrop'
+import {Spinner} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
+import {useAuth} from '../auth'
+import {
+  Employee,
+  initialFilter as initialFilterEmployee,
+} from '../human-resources/employee/core/_models'
+import {getEmployees} from '../human-resources/employee/core/_requests'
+import {BookingOrder, initialFilter} from '../order-list/core/_models'
+import {FormStateProvider} from '../order/core/FormStateProvider'
+import {ModalProvider} from '../order/core/_ModalProvider'
 import {AssignTherapistModal} from './components/AssignTherapistModal'
 import {BookingFormModal} from './components/BookingFormModal'
-import {ModalProvider} from '../order/core/_ModalProvider'
 import {OutletListModal} from './components/OutletListModal'
-import {useQuery} from 'react-query'
-import {BookingOrder, initialFilter} from '../order-list/core/_models'
-import {getBookingOrders} from '../order-list/core/_requests'
-import {getOutlets} from '../outlet/core/_requests'
-import {Outlet} from '../outlet/core/_models'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {Employee} from '../human-resources/employee/core/_models'
-import {getEmployees} from '../human-resources/employee/core/_requests'
-import {initialFilter as initialFilterEmployee} from '../human-resources/employee/core/_models'
 import UnAssignedOrder from './components/UnAssignedOrder'
+import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvider'
 import {BookOrderProvider, useBookOrder} from './core/BookOrderProvider'
 import {UnAssignedOrderProvider, useUnassignedOrder} from './core/UnAssignedOrderProvider'
-import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvider'
-import {Spinner} from 'react-bootstrap'
-import {useAuth} from '../auth'
-import {capitalizeEachWord} from '@/app/utils'
-import {FormStateProvider} from '../order/core/FormStateProvider'
+import {EventItem} from './core/_models'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
@@ -74,15 +71,9 @@ const BookOrderPage: FC = () => {
   const [showAssignTherapist, setShowAssignTherapist] = useState<boolean>(false)
   const [selectedOrder, setSelectedOrder] = useState<BookingOrder | undefined>(undefined)
   const [showSelectOutlet, setShowSelectOutlet] = useState(false)
-  // const [selectedOutlet, setSelectedOutlet] = useState<OutletWithStatus | undefined>({
-  //   outlet_guid: '35ca55ad-fb5c-4557-b31b-24fe78a38e18',
-  //   outlet_name: 'Ra Premiere Simatupang',
-  // })
   const [request, setRequest] = useState(initialFilter)
   const [therapist, setTherapist] = useState<Array<Employee>>([])
   const {updateOutlet, setDate, outlet} = useBookOrder()
-
-  // console.log({events})
 
   useEffect(() => {
     if (selectedOrder) {
@@ -101,12 +92,6 @@ const BookOrderPage: FC = () => {
       setDate(currentDate.format('yyyy-MM-DD'))
     }
   }, [currentDate])
-
-  // useEffect(() => {
-  //   if (selectedOutlet) {
-  //     refetch()
-  //   }
-  // }, [selectedOutlet])
 
   const {data, refetch} = useUnassignedOrder()
   const {data: assignedOrders, refetch: refetchAssigned} = useAssignedOrder()

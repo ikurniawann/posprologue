@@ -13,6 +13,7 @@ import {mediaUpload} from '@/app/core/media/_requests'
 import {initialFilterMasterData} from '@/app/core/master-data/_models'
 import {createMasterData, getMasterDataDropdown} from '@/app/core/master-data/_requests'
 import ReactQuill from 'react-quill'
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
 
 const cmsScheme = Yup.object().shape({
   // tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
@@ -496,9 +497,8 @@ const CmsForm = () => {
                   </div>
                   <div className='col-4'>
                     <label className='form-label'>Tags</label>
-                    <DropdownSelect
+                    <CreatableDropdownSelect
                       options={tags}
-                      isCreatable
                       isMulti
                       onCreateOption={(inputValue) => {
                         const body = {

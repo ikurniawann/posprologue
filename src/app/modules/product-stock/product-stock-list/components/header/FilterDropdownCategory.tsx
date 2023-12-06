@@ -13,6 +13,7 @@ import {getProductCategories} from '@/app/modules/product-category/core/_request
 type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
   onValueChange?: any
+  isClearable?: boolean
 }
 
 const FilterDropdownCategory: FC<Props> = ({currentValue, onValueChange}) => {

@@ -115,6 +115,7 @@ export type FilterProductPrice = {
 
 export type ProductTreatmentRequest = {
   filter?: FilterProductTreatment
+  is_active_price?: boolean
   is_all_data?: boolean
   limit?: number
   page?: number

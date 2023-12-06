@@ -271,6 +271,14 @@ $prefix: bs- !default;
   z-index: 10;
 }
 
+.z-9 {
+  z-index: 9;
+}
+
+.backdrop-order {
+  right: -200px;
+}
+
 .bg-disabled {
   background-color: #f2f2f2;
 }
@@ -288,4 +296,9 @@ $prefix: bs- !default;
   i {
     font-size: 2.5rem;
   }
+}
+
+// Hide timepicker icon
+input[type='time']::-webkit-calendar-picker-indicator {
+  background: none;
 }

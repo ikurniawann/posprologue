@@ -106,9 +106,10 @@ const MappingOutletPicListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Role:</label>
               <DropdownSelect
                 options={optionsRole}
-                placeholder='Select role'
+                placeholder='Select Role'
+                type='filled'
                 value={
-                  filterValue?.role
+                  filterValue?.role?.length
                     ? {label: filterValue.role, filterValue: filterValue.role}
                     : null
                 }

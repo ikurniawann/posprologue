@@ -5,6 +5,7 @@ import {
 } from '@/app/modules/product-category/core/_requests'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {
   DropdownSelectAsyncPaginate,
@@ -116,11 +117,10 @@ const ProductCategory: FC<Props> = ({
       <label htmlFor='category-select' className='required form-label'>
         Category
       </label>
-      <DropdownSelect
+      <CreatableDropdownSelect
         className='form-control-solid'
         key={'product-category'}
         placeholder='Select Category'
-        isCreatable
         onCreateOption={(inputValue) => {
           handleCreateCategory(inputValue)
         }}
