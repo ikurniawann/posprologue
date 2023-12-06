@@ -63,7 +63,7 @@ const OrderPage: FC = () => {
               {Boolean(id) && <BookingForm outlet_id={id || ''} handleSubmit={handleCreateOrder} />}
               <img
                 src={toAbsoluteUrl('/media/illustrations/Ilustration_order.png')}
-                className='w-200px img-fluid position-fixed backdrop-order bottom-0 z-9'
+                className='w-200px img-fluid position-absolute backdrop-order bottom-0 z-9'
               />
             </div>
           </div>
