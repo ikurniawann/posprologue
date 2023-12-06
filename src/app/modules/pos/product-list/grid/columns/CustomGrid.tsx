@@ -10,7 +10,6 @@ type Props = {
 
 const CustomGrid: FC<Props> = ({row, index}) => {
   const {set_cart} = useCartContext()
-  
   const addCart = () => {
     const cart = {
       product_id: row.id,

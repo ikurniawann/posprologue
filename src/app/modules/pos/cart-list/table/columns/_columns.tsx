@@ -21,7 +21,7 @@ const cartColumns: ReadonlyArray<Column<Cart>> = [
   {
     Header: (props) => <th className='w-60px' />,
     id: 'cart_price',
-    Cell: ({ ...props }) => <CartPriceCell cart={props.data[props.row.index]} cart_price={(props.data[props.row.index].product_price! - (props.data[props.row.index].discount! ?? 0)) * props.data[props.row.index].qty!} cart_price_discount={props.data[props.row.index].discount! > 0? props.data[props.row.index].product_price! * props.data[props.row.index].qty! : 0} />,
+    Cell: ({ ...props }) => <CartPriceCell cart={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <th className='w-20px' />,
