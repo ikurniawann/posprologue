@@ -27,6 +27,8 @@ const EmployeeFormSocmed: React.FC<Props> = ({readOnly, currents, onChange}) => 
     items: [initialForm],
   })
 
+  console.log({initialForm, currents})
+
   const handleInputChange = (index: string | number, value: any, name: string) => {
     const updatedItems = [...formData.items]
     const current = updatedItems[index]
