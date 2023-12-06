@@ -1,16 +1,17 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { initialFilterOutlet } from '../../../core/_models'
-import { FilterDropdownBrand } from './FilterDropdownBrand'
-import { FilterDropdownCity } from './FilterDropdownCity'
-import { FilterDropdownProvince } from './FilterDropdownProvince'
-import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilterOutlet} from '../../../core/_models'
+import {FilterDropdownBrand} from './FilterDropdownBrand'
+import {FilterDropdownCity} from './FilterDropdownCity'
+import {FilterDropdownProvince} from './FilterDropdownProvince'
+import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -163,9 +164,8 @@ const OutletListFilter = () => {
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Area:</label>
-              <DropdownSelect
+              <CreatableDropdownSelect
                 options={optionsArea}
-                isCreatable
                 value={selectedArea}
                 onChange={onChangeSelected('area')}
                 placeholder='Select Area'
@@ -236,5 +236,4 @@ const OutletListFilter = () => {
   )
 }
 
-export { OutletListFilter }
-
+export {OutletListFilter}

@@ -8,6 +8,7 @@ import {useQueryClient, useMutation} from 'react-query'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useQueryResponse as useExprQueryResponse} from '../../../expiring_contract-list/core/QueryResponseProvider'
 import {deleteContractEmployee} from '../../../core/_requests'
+import {toast} from 'react-toastify'
 
 type Props = {
   id: string
@@ -34,6 +35,14 @@ const ContractEmployeeActionCell: FC<Props> = ({id}) => {
       queryClient.invalidateQueries([
         `${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(exprRequest)}`,
       ])
+
+      toast.update('deleteContract', {
+        type: toast.TYPE.SUCCESS,
+        isLoading: false,
+        render: 'Contract berhasil dihapus',
+        hideProgressBar: false,
+        autoClose: 3000,
+      })
     },
   })
 
@@ -69,16 +78,17 @@ const ContractEmployeeActionCell: FC<Props> = ({id}) => {
               })
               .then(async (value) => {
                 if (value.isConfirmed) {
+                  toast.loading('Deleting...', {toastId: 'deleteContract'})
                   await deleteItem.mutateAsync()
-                  swal.fire({
-                    title: 'Data berhasil dihapus',
-                    icon: 'success',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ok, mengerti!',
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
-                    },
-                  })
+                  // swal.fire({
+                  //   title: 'Data berhasil dihapus',
+                  //   icon: 'success',
+                  //   buttonsStyling: false,
+                  //   confirmButtonText: 'Ok, mengerti!',
+                  //   customClass: {
+                  //     confirmButton: 'btn fw-bold btn-primary',
+                  //   },
+                  // })
                 }
               })
           }}

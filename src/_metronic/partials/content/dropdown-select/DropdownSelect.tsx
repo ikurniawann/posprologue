@@ -8,7 +8,6 @@ type Props = {
   onChange?: any
   placeholder?: ReactNode
   isMulti?: any
-  isCreatable?: boolean
   onCreateOption?: (inputValue: string) => void | undefined
   value?: any
   isOptionDisabled?: (option: any, selectValue: Options<any>) => boolean
@@ -19,6 +18,7 @@ type Props = {
   errorMessage?: string
   defaultValue?: any
   className?: string | undefined
+  type?: 'filled' | 'default'
 }
 
 const DropdownSelect: FC<Props> = ({
@@ -26,7 +26,6 @@ const DropdownSelect: FC<Props> = ({
   onChange,
   placeholder,
   isMulti,
-  isCreatable = false,
   onCreateOption,
   value,
   isOptionDisabled,
@@ -37,37 +36,62 @@ const DropdownSelect: FC<Props> = ({
   errorMessage,
   defaultValue,
   className,
+  type = 'default',
 }) => {
-  if (isCreatable) {
+  if (type === 'filled') {
     return (
-      <Creatable
-        components={{
-          IndicatorSeparator: null,
-          Control: (props) => (
-            <components.Control
-              {...props}
-              className={clsx(props.className, 'custom-dropdown-control')}
-            />
-          ),
-          Input: (props) => (
-            <components.Input
-              {...props}
-              className={clsx(props.className, 'custom-dropdown-input')}
-            />
-          ),
-        }}
-        // onBlur={onBlur}
-        isMulti={isMulti}
-        options={options}
-        onChange={onChange}
-        onCreateOption={onCreateOption}
-        placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
-        value={value}
-        isOptionDisabled={isOptionDisabled}
-        isClearable={isClearable}
-        isDisabled={isDisabled}
-        className={className}
-      />
+      <>
+        <Select
+          styles={{
+            control: (provided) => ({
+              ...provided,
+              border: 'none',
+              borderRadius: 6,
+            }),
+            option: (provided) => ({
+              ...provided,
+              fontSize: 13,
+            }),
+            menuPortal: (provided) => ({
+              ...provided,
+              zIndex: 3,
+            }),
+          }}
+          components={{
+            IndicatorSeparator: null,
+            Control: (props) => (
+              <components.Control
+                {...props}
+                className={clsx(
+                  props.className,
+                  'form-select form-select-solid py-2 px-1 border-0'
+                )}
+              />
+            ),
+            // ClearIndicator: undefined,
+            SelectContainer: (props) => (
+              <components.SelectContainer
+                {...props}
+                className={clsx(props.className, 'border-0')}
+              />
+            ),
+            Input: (props) => <components.Input {...props} className='py-0' />,
+          }}
+          className={className}
+          isMulti={isMulti}
+          defaultValue={defaultValue}
+          options={options}
+          onChange={onChange}
+          onBlur={onBlur}
+          placeholder={
+            <span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>
+          }
+          value={value}
+          isClearable={isClearable}
+          isDisabled={isDisabled}
+        />
+        {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
+      </>
     )
   }
 

@@ -296,7 +296,7 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
                               <th className='min-w-150px columnheader'>Region</th>
                               <th className='min-w-125px columnheader'>City</th>
                               <th className='min-w-150px columnheader'>Address</th>
-                              <th className='min-w-40px columnheader'>Action</th>
+                              {!isReadOnly && <th className='min-w-40px columnheader'>Action</th>}
                             </tr>
                           </thead>
                           {/* end::Table head */}
@@ -319,17 +319,19 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
                                 <td>
                                   <label>{item.address}</label>
                                 </td>
-                                <td>
-                                  <button
-                                    type='button'
-                                    data-repeater-delete=''
-                                    onClick={() => handleRemoveItem(index)}
-                                    className='btn btn-sm btn-light-danger'
-                                  >
-                                    <KTIcon iconName='cross' className='fs-1' />
-                                    {/* Delete */}
-                                  </button>
-                                </td>
+                                {!isReadOnly && (
+                                  <td>
+                                    <button
+                                      type='button'
+                                      data-repeater-delete=''
+                                      onClick={() => handleRemoveItem(index)}
+                                      className='btn btn-sm btn-bg-light'
+                                    >
+                                      <KTIcon iconName='trash' className='fs-3 text-danger' />
+                                      {/* Delete */}
+                                    </button>
+                                  </td>
+                                )}
                               </tr>
                             ))}
                           </tbody>
@@ -352,10 +354,10 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
               className='btn btn-light me-3'
               data-kt-users-modal-action='cancel'
             >
-              Discard
+              Cancel
             </button>
             <button type='submit' className='btn btn-primary'>
-              Submit
+              Save
             </button>
           </div>
         )}

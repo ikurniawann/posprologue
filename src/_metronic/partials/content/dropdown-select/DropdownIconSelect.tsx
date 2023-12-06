@@ -1,10 +1,10 @@
-import { toAbsoluteUrl } from '@/_metronic/helpers'
+import {toAbsoluteUrl} from '@/_metronic/helpers'
 import clsx from 'clsx'
-import { FC, FocusEventHandler, ReactNode } from 'react'
+import {FC, FocusEventHandler, ReactNode} from 'react'
 import SVG from 'react-inlinesvg'
-import Select, { GroupBase, Options, OptionsOrGroups, components } from 'react-select'
+import Select, {GroupBase, Options, OptionsOrGroups, components} from 'react-select'
 import Creatable from 'react-select/creatable'
-import { CrossIcon } from 'react-select/dist/declarations/src/components/indicators'
+import {CrossIcon} from 'react-select/dist/declarations/src/components/indicators'
 
 type Props = {
   options?: OptionsOrGroups<unknown, GroupBase<unknown>> | undefined
@@ -91,13 +91,19 @@ const DropdownIconSelect: FC<Props> = ({
   return (
     <>
       <div className='col-md-12 position-relative custom-dropdown-control-no-border'>
-        {icon && (
+        {/* {icon && (
           <SVG
             src={toAbsoluteUrl(icon)}
             className='position-absolute translate-middle-y top-50 start-0 me-3 ms-3'
           />
-        )}
+        )} */}
         <Select
+          styles={{
+            valueContainer: (provided) => ({
+              ...provided,
+              paddingLeft: 36,
+            }),
+          }}
           components={{
             IndicatorSeparator: null,
             Control: (props) => (
@@ -110,6 +116,22 @@ const DropdownIconSelect: FC<Props> = ({
               <components.Input
                 {...props}
                 className={clsx(props.className, 'custom-dropdown-input')}
+              />
+            ),
+            ValueContainer: (props) => (
+              <components.ValueContainer
+                {...props}
+                children={
+                  <>
+                    {props.children && (
+                      <SVG
+                        src={toAbsoluteUrl(icon || '')}
+                        className='position-absolute translate-middle-y top-50 start-0 me-3 ms-3'
+                      />
+                    )}{' '}
+                    {props.children}
+                  </>
+                }
               />
             ),
           }}
@@ -132,5 +154,4 @@ const DropdownIconSelect: FC<Props> = ({
   )
 }
 
-export { DropdownIconSelect }
-
+export {DropdownIconSelect}

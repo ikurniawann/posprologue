@@ -1,3 +1,4 @@
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
 import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
@@ -543,9 +544,8 @@ const OrganizationFormPage = () => {
               </div>
               <div className='col-12 mb-10'>
                 <label className='form-label'>Bank</label>
-                <DropdownSelect
+                <CreatableDropdownSelect
                   options={optionsBank}
-                  isCreatable
                   value={values.bank_name}
                   onChange={onChangeSelected('bank_name')}
                   onCreateOption={(inputValue) => {

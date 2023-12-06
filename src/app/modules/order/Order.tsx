@@ -1,14 +1,14 @@
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { FC, useEffect, useState } from 'react'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {FC, useEffect, useState} from 'react'
 import SVG from 'react-inlinesvg'
-import { useParams } from 'react-router-dom'
-import { toAbsoluteUrl } from '../../../_metronic/helpers'
-import { Outlet } from '../outlet/core/_models'
-import { getOutletById } from '../outlet/core/_requests'
+import {useParams} from 'react-router-dom'
+import {toAbsoluteUrl} from '../../../_metronic/helpers'
+import {Outlet} from '../outlet/core/_models'
+import {getOutletById} from '../outlet/core/_requests'
 import BookingForm from './components/BookingForm'
-import { FormStateProvider, useBookingFormState } from './core/FormStateProvider'
-import { ModalProvider, useSelectTreatmentModal } from './core/_ModalProvider'
-import { createOrder } from './core/_requests'
+import {FormStateProvider, useBookingFormState} from './core/FormStateProvider'
+import {ModalProvider, useSelectTreatmentModal} from './core/_ModalProvider'
+import {createOrder} from './core/_requests'
 
 const OrderPage: FC = () => {
   const {id} = useParams()
@@ -46,12 +46,12 @@ const OrderPage: FC = () => {
 
   return (
     <>
-      <div className='container'>
+      <div className='container z-10'>
         <div className='row justify-content-center my-5 gap-5'>
           <div className='col-12 d-flex justify-content-center'>
             <img src={toAbsoluteUrl('/media/logos/logo-alaya.png')} className='w-200px img-fluid' />
           </div>
-          <div className='col-12 col-md-6'>
+          <div className='col-12 col-md-8 col-lg-6'>
             <div className='card py-4 px-5 shadow-wit-2 bg-illustration-order'>
               <div className='text-center'>
                 <h1 className='fw-bolder mt-4'>Booking Reservation</h1>
@@ -61,11 +61,14 @@ const OrderPage: FC = () => {
                 </p>
               </div>
               {Boolean(id) && <BookingForm outlet_id={id || ''} handleSubmit={handleCreateOrder} />}
+              <img
+                src={toAbsoluteUrl('/media/illustrations/Ilustration_order.png')}
+                className='w-200px img-fluid position-fixed backdrop-order bottom-0 z-9'
+              />
             </div>
           </div>
         </div>
       </div>
-      <img src={toAbsoluteUrl('/media/illustrations/Ilustration_order.png')} className='w-200px img-fluid position-fixed end-0 bottom-0' />
     </>
   )
 }
