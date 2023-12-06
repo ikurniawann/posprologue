@@ -3,9 +3,11 @@ import { ModalProvider } from '../../../../order/core/_ModalProvider'
 import { useCartContext } from '../../core/CartProvider'
 
 const CartEditForm: FC = () => {
-  const [discountType, setDiscountType] = useState('money')
-  const [varianSelected, setVariantSelected] = useState<any>()
   const { method_cart_data, set_cart, cart } = useCartContext()
+  const [discountType, setDiscountType] = useState('percent')
+  const [discount, setDiscount] = useState(0)
+  const [varianSelected, setVariantSelected] = useState<any>()
+  const [note, setNote] = useState<string>('')
 
   const [qty, setQty] = useState<number>(1)
 
@@ -33,11 +35,13 @@ const CartEditForm: FC = () => {
       sku: cart?.sku,
       product_id: cart?.product_id,
       qty: qty,
-      discount: cart?.discount ?? 0,
+      discount: discount ?? 0,
+      discount_type: discountType,
       product_price: varianSelected?.price,
       product: cart?.product,
       cart_product_name: cart?.cart_product_name,
-      variant: varianSelected
+      variant: varianSelected,
+      remarks: note
     }
     method_cart_data(cart_data)
     set_cart(undefined!)
@@ -47,6 +51,9 @@ const CartEditForm: FC = () => {
     if(cart){
       setVariantSelected(cart?.variant)
       setQty(cart?.qty ?? 1)
+      setNote(cart?.remarks!)
+      setDiscountType(cart.discount_type ?? 'percent')
+      setDiscount(cart.discount ?? 0)
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -72,6 +79,8 @@ const CartEditForm: FC = () => {
                         item.price = !itemCombination?.price || itemCombination?.price?.length === 0? 0 : itemCombination.price![0]?.price
                         item.price_combination = !itemCombination?.price || itemCombination?.price?.length === 0? null : itemCombination.price![0]
                         setVariantSelected(item)
+                        setDiscountType(item?.price_combination?.discount_type ?? 'percent')
+                        setDiscount(parseFloat(item?.price_combination?.discount ?? 0))
                       }}>
                       {item.type.charAt(0).toUpperCase() + item.type.slice(1)}{' : '}{item.variant}
                     </button>
@@ -138,18 +147,20 @@ const CartEditForm: FC = () => {
                 <i className='ki-solid ki-percentage fs-3x'></i>
               </div>
               <div
-                className={`col-1 btn ${discountType === 'money' ? 'btn-icon-primary' : 'btn-icon-gray-400'
+                className={`col-1 btn ${discountType === 'decimal' ? 'btn-icon-primary' : 'btn-icon-gray-400'
                   } col-1 cursor-pointer me-3`}
-                onClick={() => setDiscountType('money')}
+                onClick={() => setDiscountType('decimal')}
               >
                 <i className='ki-solid ki-dollar fs-3x'></i>
               </div>
               <div className='col-9 mx-3'>
                 <input
                   type='number'
-                  id='open_price'
+                  id='discount'
                   className='form-control form-control-solid'
                   placeholder='0'
+                  value={discount}
+                  onChange={(e) => setDiscount(parseFloat(e?.target?.value ?? 0))}
                 />
               </div>
             </div>
@@ -165,6 +176,8 @@ const CartEditForm: FC = () => {
               id='note'
               className='form-control form-control-solid'
               placeholder='-'
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
             />
           </div>
         </div>

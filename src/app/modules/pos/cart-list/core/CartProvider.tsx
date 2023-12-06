@@ -69,7 +69,7 @@ export function CartProvider({ children }: CartProviderProps) {
     }
 
     const calculate_data = (updatedItemsCart: Cart[]) => {
-        if(updatedItemsCart.length === 0){
+        if (updatedItemsCart.length === 0) {
             localStorage.setItem('discount_total', null!)
             setCalculate({
                 ...calculate, total_discount_perc: 0
@@ -77,9 +77,15 @@ export function CartProvider({ children }: CartProviderProps) {
         }
         const discount_total = JSON.parse(localStorage?.getItem('discount_total')!)
         const total_qty = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + currentValue.qty!, 0);
-        const subtotal = updatedItemsCart.reduce((accumulator, currentValue) => accumulator + ((currentValue.product_price! - (currentValue.discount ?? 0))* currentValue.qty!)!, 0);
-        const total_discount = discount_total? discount_total?.discount_type === 'percentage'? (subtotal * discount_total?.discount) / 100 : discount_total?.discount : 0;
-        const total_discount_perc = discount_total? discount_total?.discount_type === 'percentage'? discount_total?.discount : 0 : 0;
+        const subtotal = updatedItemsCart.reduce((accumulator, currentValue) => {
+            const discountAmount = ((currentValue?.product_price! * currentValue.qty!) * currentValue?.discount!) / 100;
+            const discountedPercentPrice = discountAmount ?? 0;
+            const price_discount = currentValue?.discount! > 0 ? currentValue.discount_type === 'percent' ? discountedPercentPrice : currentValue.discount! : 0
+
+            return accumulator + ((currentValue.product_price! - price_discount) * currentValue.qty!)!
+        }, 0);
+        const total_discount = discount_total ? discount_total?.discount_type === 'percentage' ? (subtotal * discount_total?.discount) / 100 : discount_total?.discount : 0;
+        const total_discount_perc = discount_total ? discount_total?.discount_type === 'percentage' ? discount_total?.discount : 0 : 0;
         const discountedPrice = subtotal - total_discount;
         const grand_total = discountedPrice;
         setCalculate({
@@ -90,7 +96,7 @@ export function CartProvider({ children }: CartProviderProps) {
     }
 
     const set_discount_total = (discount: number, discount_type: string) => {
-        
+
         setCalculate({
             ...calculate, total_discount: discount
         })
@@ -122,7 +128,7 @@ export function CartProvider({ children }: CartProviderProps) {
 
 
     return (
-        <CartContext.Provider 
+        <CartContext.Provider
             value={{ cart_data, method_cart_data, cart, set_cart, set_carts, calculate, remove_data, set_discount_total, set_customer, customer }}>
             {children}
         </CartContext.Provider>

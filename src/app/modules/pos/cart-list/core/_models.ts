@@ -5,11 +5,13 @@ export type Cart = {
   product_id?: string
   qty?: number
   discount?: number
+  discount_type?: string
   product_price?: number
   price_combination?: any
   cart_product_name?: string
   product?: any
   variant?: any
+  remarks?: any
 }
 
 export type CalculateCart = {

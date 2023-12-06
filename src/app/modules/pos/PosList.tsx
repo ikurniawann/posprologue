@@ -57,9 +57,9 @@ const PosList = () => {
         qty: cart.qty,
         hpp: cart?.variant?.price_combination?.hpp ?? 0,
         price: cart?.product_price,
-        discount: cart?.variant?.price_combination?.discount ?? 0,
-        discount_type: cart?.variant?.price_combination?.discount_type ?? 'percent',
-        remarks: ''
+        discount: cart?.discount ?? 0,
+        discount_type: cart?.discount_type,
+        remarks: cart?.remarks ?? ''
       }
     ))
 
@@ -72,8 +72,6 @@ const PosList = () => {
       reference_id: '',
       product: cartProducts
     }
-
-    return
 
     createTransaction(body)
       .then((data: any) => {
