@@ -30,18 +30,6 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
     isSeparator: true,
     isActive: false,
   },
-  {
-    title: ' Sales Invoice',
-    path: '/invoice/sales-invoice/list',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
 ]
 
 const SalesInvoicePage = () => {

@@ -1,28 +1,36 @@
-import { FC, useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { KTCard, KTIcon, KTSVG, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { PageLink, PageTitle } from '../../../../../_metronic/layout/core'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import Select from 'react-select'
+import { FC, useCallback, useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import moment from 'moment'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { SalesInvoiceFormAddtionalData } from './SalesInvoiceFormAddtionalData'
 import { SalesInvoiceFormDiscount } from './SalesInvoiceFormDiscount'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { initialFilterOutlet, initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { useDropzone } from 'react-dropzone'
+import { Transaction, initialFilterTransaction } from '@/app/modules/pos/core/_models'
+import { getTransactions } from '@/app/modules/pos/core/_requests'
+import { useAuth } from '@/app/modules/auth'
+import { FormattedNumber, IntlProvider } from 'react-intl'
+import * as Yup from 'yup'
+import { FormikProvider, useFormik } from 'formik'
+import { createSalesInvoice, getSalesInvoiceById, updateSalesInvoice } from '../../core/_requests'
+import { useQuery } from 'react-query'
+import { getPartnerOrganizations } from '@/app/modules/partner-organization/core/_requests'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { toast } from 'react-toastify'
+import { Spinner } from 'react-bootstrap'
 
 const optionsStatusInvoice = [
-  { value: 'Draft', label: 'Draft' },
-  { value: 'Active', label: 'Active' },
-  { value: 'Partial', label: 'Partial' },
-  { value: 'Payment Completed', label: 'Payment Completed' },
-  { value: 'Canceled', label: 'Canceled' },
-  { value: 'Deleted', label: 'Deleted' },
+  { value: 'draft', label: 'Draft' },
+  { value: 'active', label: 'Active' },
+  { value: 'partial', label: 'Partial' },
+  { value: 'payment completed', label: 'Payment Completed' },
+  { value: 'canceled', label: 'Canceled' },
+  { value: 'deleted', label: 'Deleted' },
 ]
 
 const optionsTermofPayment = [
@@ -33,14 +41,81 @@ const optionsTermofPayment = [
   { value: '5', label: 'Custom' },
 ]
 
+const salesInvoiceScheme = Yup.object().shape({
+  outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
+  partner_id: Yup.string().required('Invoice to tidak boleh kosong'),
+  invoice_date: Yup.string().required('Invoice date tidak boleh kosong'),
+  invoice_due_date: Yup.string().required('Invoice due date tidak boleh kosong'),
+  transaction_start_date: Yup.string().required('Transaction start date tidak boleh kosong'),
+  transaction_end_date: Yup.string().required('Transaction end date tidak boleh kosong'),
+})
+
+interface SalesInvoiceRequest {
+  outlet_id?: string;
+  outlet_name?: string;
+  partner_id?: string;
+  partner_name?: string;
+  invoice_date?: string;
+  invoice_due_date?: string;
+  transaction_start_date?: string;
+  transaction_end_date?: string;
+  tax?: number;
+  service_fee?: number;
+  revenue?: number;
+  revenue_excluded_tax_service?: number;
+  revenue_share_outlet?: number;
+  revenue_share_partner?: number;
+  service_share_outlet?: number;
+  service_share_partner?: number;
+  total_additional?: number;
+  total_discount?: number;
+  grand_total?: number;
+  total_payment?: number;
+  outstanding?: number;
+  invoice_additional?: any;
+  invoice_discount?: any;
+  invoice_detail?: any;
+  remarks?: string;
+  status?: string;
+}
+
+const salesInvoiceInitialValue: SalesInvoiceRequest = {
+  outlet_id: '',
+  outlet_name: '',
+  partner_id: '',
+  partner_name: '',
+  invoice_date: '0001-01-01T00:00:00Z',
+  invoice_due_date: '0001-01-01T00:00:00Z',
+  transaction_start_date: '0001-01-01T00:00:00Z',
+  transaction_end_date: '0001-01-01T00:00:00Z',
+  tax: 0, // FE sum total tax dari list trx
+  service_fee: 0, // FE sum total service fee dari trx
+  revenue: 0, // FE sum dari list trx
+  revenue_excluded_tax_service: 0, // Dari data trx (sum) // FE
+  revenue_share_outlet: 0, // calculate from BE (function)
+  revenue_share_partner: 0, // calculate from BE (function)
+  service_share_outlet: 0, // calculate from BE (function) 
+  service_share_partner: 0, // calculate from BE (function)
+  total_additional: 0,
+  total_discount: 0,
+  grand_total: 0,
+  total_payment: 0, // DEFAULT 0
+  outstanding: 0, // DEFAULT == grand_total
+  invoice_additional: [], // data list additional
+  invoice_discount: [], // data list dicount
+  invoice_detail: [], // data list trx
+  remarks: '',
+  status: '' // awaiting for payment, draft
+}
+
 
 const loadOutlet = async (inputValue: any) => {
   try {
-    const requestBody = initialFilterOutlet;
+    const requestBody = initialFilterOutlet
     requestBody!.filter!.set_name = inputValue !== ''
     requestBody!.filter!.name = inputValue
-    requestBody!.limit = 50;
-    const data = await getOutletDropdown(requestBody);
+    requestBody!.limit = 50
+    const data = await getOutletDropdown(requestBody)
 
     // Transform data to options format expected by react-select
     const options = data.response?.data?.map((item) => ({
@@ -48,22 +123,242 @@ const loadOutlet = async (inputValue: any) => {
       label: item.name,
     }));
 
-    return options;
+    return options
   } catch (error) {
-    console.error(error);
-    return [];
+    console.error(error)
+    return []
   }
 };
 
+const loadPartnerOrganization = async (inputValue: any) => {
+  try {
+    const requestBody = initialFilterPartnerOrganization
+    requestBody!.filter!.set_name = inputValue !== ''
+    requestBody!.filter!.name = inputValue
+    requestBody!.limit = 50;
+    const data = await getPartnerOrganizations(requestBody)
+
+    // Transform data to options format expected by react-select
+    const options = data.response?.data?.map((item) => ({
+      value: item.guid,
+      label: item.name,
+    }))
+
+    return options
+  } catch (error) {
+    console.error(error)
+    return []
+  }
+}
+
 const SalesInvoiceForm: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
-  const date = new Date()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { id } = useParams()
+  const enabledQuery: boolean = isNotEmpty(id)
+  const { currentUser } = useAuth()
   const [files, setFiles] = useState([])
+  const [filterTransaction, setFilterTransaction] = useState(initialFilterTransaction)
+  const [transactions, setTransactions] = useState<Array<Transaction>>([])
+  const [additionals, setAdditionals] = useState<any>([])
+  const [discounts, setDiscounts] = useState<any>([])
+
+  const additionalRef = useRef(null);
+
+  const sumRevenue = transactions?.reduce((accumulator, currentValue) => accumulator + currentValue?.grandtotal!, 0)
+  const sumTax = transactions?.reduce((accumulator, currentValue) => accumulator + currentValue?.additional_amount_tax!, 0)
+  const sumService = transactions?.reduce((accumulator, currentValue) => accumulator + currentValue?.additional_amount_service!, 0)
+  const sumRevenueExcludeTaxService = transactions?.reduce((accumulator, currentValue) => accumulator + currentValue?.revenue_exlcude_tax_service!, 0)
+  const revenueSharedOutlet = 0
+  const serviceChargeOutlet = 0
+  const serviceChargePartner = 0
+
+  const isBrowser = () => typeof window !== 'undefined'; //The approach recommended by Next.js
+
+  function scrollToTop() {
+    if (!isBrowser()) return;
+    window.scrollTo({ top: 20, behavior: 'smooth' });
+  }
+
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+
+  const { data: response } = useQuery(
+    `${QUERIES.SALES_INVOICE_LIST}-invoice-${id}`,
+    () => {
+      return getSalesInvoiceById(id)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+    }
+  )
+
+  const formik = useFormik({
+    validationSchema: salesInvoiceScheme,
+    initialValues: salesInvoiceInitialValue,
+    onSubmit: async (values) => {
+      setSubmitting(true)
+      values.tax = sumTax
+      values.service_fee = sumService
+      values.revenue = sumRevenue
+      values.grand_total = sumRevenue
+      values.revenue_excluded_tax_service = sumRevenueExcludeTaxService
+      values.outstanding = sumRevenue
+      values.invoice_detail = transactions
+      values.total_additional = sumAdditional
+      values.total_discount = sumDiscount
+
+      values.invoice_additional = values.invoice_additional.filter((detail) => detail.item)
+      values.invoice_discount = values.invoice_discount.filter((detail) => detail.item)
+
+      if (!id) {
+        createSalesInvoice(values)
+          .then((data) => {
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/invoice/sales-invoice/list')
+              return
+            }
+            toast.error(data?.response?.message_en)
+          })
+          .catch((err) => {
+            console.error(err)
+          }).finally(() => {
+            setSubmitting(false)
+          })
+        return
+      }
+
+      updateSalesInvoice(id, values)
+        .then((data) => {
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/invoice/sales-invoice/list')
+            return
+          }
+          toast.error(data?.response?.message_en)
+        })
+        .catch((err) => {
+          console.error(err)
+        }).finally(() => {
+          setSubmitting(false)
+        })
+
+    },
+  })
+
+  const {
+    values,
+    errors,
+    handleSubmit,
+    setValues,
+    isSubmitting,
+    setSubmitting,
+  } = formik
+
+  const sumAdditional = values.invoice_additional?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
+  const sumDiscount = values.invoice_discount?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
 
   useEffect(() => {
-    console.log(isView)
-    console.log(date)
+    const formattedStartDate = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    const formattedEndDate = moment().add(7, 'days').format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    setFilterTransaction(
+      {
+        ...filterTransaction,
+        filter:
+        {
+          ...filterTransaction.filter,
+          param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id,
+          set_outlet_guid: true,
+          param_start_transaction_date: formattedStartDate,
+          set_start_transaction_date: true,
+          param_end_transaction_date: formattedEndDate,
+          set_end_transaction_date: true,
+        }
+      }
+    )
+
+    setValues(
+      {
+        ...values,
+        transaction_start_date: formattedStartDate,
+        transaction_end_date: formattedEndDate,
+        invoice_date: formattedStartDate,
+        invoice_due_date: formattedEndDate
+      }
+    )
+
   }, [])
+
+  useEffect(() => {
+    if (response) {
+      const data = response?.response?.data
+      setValues({
+        outlet_id: data?.outlet?.id || '',
+        outlet_name: data?.outlet?.name || '',
+        partner_id: data?.partner?.id || '',
+        partner_name: data?.partner?.name || '',
+        invoice_date: (data?.invoice_date || '') + 'Z',
+        invoice_due_date: (data?.invoice_due_date || '') + 'Z',
+        transaction_start_date: (data?.transaction_start_date || '') + 'Z',
+        transaction_end_date: (data?.transaction_end_date || '') + 'Z',
+        tax: data?.tax || 0, // FE sum total tax dari list trx
+        service_fee: data?.service_fee || 0, // FE sum total service fee dari trx
+        revenue: data?.revenue || 0, // FE sum dari list trx
+        revenue_excluded_tax_service: data?.revenue_excluded_tax_service || 0, // Dari data trx (sum) // FE
+        revenue_share_outlet: data?.revenue_share_outlet || 0, // calculate from BE (function)
+        revenue_share_partner: data?.revenue_share_partner || 0, // calculate from BE (function)
+        service_share_outlet: data?.service_share_outlet || 0, // calculate from BE (function) 
+        service_share_partner: data?.service_share_partner || 0, // calculate from BE (function)
+        total_additional: data?.total_additional || 0,
+        total_discount: data?.total_discount || 0,
+        grand_total: data?.grand_total || 0,
+        total_payment: data?.total_payment || 0, // DEFAULT 0
+        outstanding: data?.outstanding || 0, // DEFAULT == grand_total
+        invoice_additional: data?.additional || [], // data list additional
+        invoice_discount: data?.discount || [], // data list dicount
+        invoice_detail: data?.detail || [], // data list trx
+        remarks: data?.remarks || '',
+        status: data?.status || '' // awaiting for payment, draft
+      })
+
+      setAdditionals(data?.additional)
+      setDiscounts(data?.discount)
+      const transactionsData = data?.detail!.map((item) => (
+        item.transaction_data!
+      ))
+
+      setTransactions(transactionsData!)
+    }
+  }, [response])
+
+  useEffect(() => {
+    if (location?.pathname?.includes('/detail')) {
+      setIsReadOnly(true)
+    }
+  }, [location])
+
+  const getTransactionList = async (limit = 10) => {
+
+    try {
+      setSubmitting(true)
+      const res = await getTransactions({
+        ...filterTransaction,
+        filter: { ...filterTransaction.filter },
+        limit,
+      })
+      setSubmitting(false)
+      const total = res?.response?.total_data || 10
+      if (total > limit) {
+        getTransactionList(total)
+        return
+      } else {
+        if (additionalRef.current) {
+          (additionalRef.current! as any).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      setTransactions(res.response?.data || [])
+    } catch (error) { }
+  }
 
   const onDrop = useCallback((acceptedFiles) => {
     processFile(acceptedFiles)
@@ -91,328 +386,409 @@ const SalesInvoiceForm: FC = () => {
   }
 
   return (
-    <form className='form d-flex flex-column flex-lg-row'>
-      <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-        <div className='card card-flush py-4'>
-          <div className='card-header'>
-            <div className='card-title'>
-              <h2>General Information</h2>
-            </div>
-          </div>
-          <div className='card-body pt-0'>
-            <div className='row'>
-              <div className='col-6 mb-10'>
-                <label className='required form-label'>Outlet</label>
-                <DropdownAsyncSelect
-                  loadOptions={loadOutlet}
-                  placeholder='Select Outlet'
-                // isDisabled={isView}
-                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <label className='required form-label'>Invoice To</label>
-                <DropdownAsyncSelect
-                  loadOptions={loadOutlet}
-                  placeholder='Select Invoice To'
-                // isDisabled={isView}
-                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
-                />
-              </div>
-              <div className='col-4 mb-10'>
-                <label className='required form-label'>Invoice Date</label>
-                <DateRangePicker
-                  initialSettings={{
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
-                  }}
-                  onCallback={(start) => {
-                    // setForm({...form, booking_date: start})
-                  }}
-                >
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='text'
-                      id='book_date'
-                      className='form-control w-100 pe-10'
-                      placeholder={'Select Invoice Date'}
-                      // value={form.booking_date?.format('DD MMMM yyyy')}
-                      readOnly
-                    />
-                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                  </div>
-                </DateRangePicker>
-              </div>
-              <div className='col-4 mb-10'>
-                <label className='required form-label'>Due Date</label>
-                <DateRangePicker
-                  initialSettings={{
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
-                  }}
-                  onCallback={(start) => {
-                    // setForm({...form, booking_date: start})
-                  }}
-                >
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='text'
-                      id='book_date'
-                      className='form-control w-100 pe-10'
-                      placeholder={'Select Due Date'}
-                      // value={form.booking_date?.format('DD MMMM yyyy')}
-                      readOnly
-                    />
-                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                  </div>
-                </DateRangePicker>
-              </div>
-              <div className='col-4 mb-10'>
-                <label className='required form-label'>Term of Payment</label>
-                <DropdownSelect
-                  options={optionsTermofPayment}
-                  placeholder='Select Term of Payment'
-                // isDisabled={isView}
-                // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
-                />
-              </div>
-              <div className='col-6 mb-10'>
-                <label className='required form-label'>Transaction Start Date</label>
-                <DateRangePicker
-                  initialSettings={{
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
-                  }}
-                  onCallback={(start) => {
-                    // setForm({...form, booking_date: start})
-                  }}
-                >
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='text'
-                      id='book_date'
-                      className='form-control w-100 pe-10'
-                      placeholder={'Select Transaction Start Date'}
-                      // value={form.booking_date?.format('DD MMMM yyyy')}
-                      readOnly
-                    />
-                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                  </div>
-                </DateRangePicker>
-              </div>
-              <div className='col-6 mb-10'>
-                <label className='required form-label'>Transaction End Date</label>
-                <DateRangePicker
-                  initialSettings={{
-                    singleDatePicker: true,
-                    showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
-                  }}
-                  onCallback={(start) => {
-                    // setForm({...form, booking_date: start})
-                  }}
-                >
-                  <div className='d-flex align-items-center position-relative w-100'>
-                    <input
-                      type='text'
-                      id='book_date'
-                      className='form-control w-100 pe-10'
-                      placeholder={'Select Transaction End Date'}
-                      // value={form.booking_date?.format('DD MMMM yyyy')}
-                      readOnly
-                    />
-                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                  </div>
-                </DateRangePicker>
+    <FormikProvider value={formik}>
+      <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
+        <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
+          <div className='card card-flush py-4'>
+            <div className='card-header'>
+              <div className='card-title'>
+                <h2>General Information</h2>
               </div>
             </div>
-          </div>
-        </div>
-        <SalesInvoiceFormAddtionalData />
-        <SalesInvoiceFormDiscount />
-        <div className='card card-flush py-4'>
-          <div className='card-header'>
-            <div className='card-title'>
-              <h2>Summary Invoice</h2>
-            </div>
-          </div>
-          <div className='card-body pt-0'>
-            <div className='row'>
-              <div className='col-8'>
-              <div className='row col-6'>
-                <div className='col-12 mb-10'>
-                  <label className='form-label required'>Status Invoice</label>
+            <div className='card-body pt-0'>
+              <div className='row'>
+                <div className='col-6 mb-10'>
+                  <label className='required form-label'>Outlet</label>
+                  <DropdownAsyncSelect
+                    loadOptions={loadOutlet}
+                    placeholder='Select Outlet'
+                    isValid={!Boolean(errors?.outlet_id)}
+                    errorMessage={errors?.outlet_id}
+                    isDisabled={isReadOnly}
+                    value={values.outlet_id ? { label: values.outlet_name, value: values.outlet_id } : null}
+                    onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_id: e.value })}
+                  />
+                </div>
+                <div className='col-6 mb-10'>
+                  <label className='required form-label'>Invoice To</label>
+                  <DropdownAsyncSelect
+                    loadOptions={loadPartnerOrganization}
+                    placeholder='Select Invoice To'
+                    isValid={!Boolean(errors?.partner_id)}
+                    errorMessage={errors?.partner_id}
+                    isDisabled={isReadOnly}
+                    value={values.partner_id ? { label: values.partner_name, value: values.partner_id } : null}
+                    onChange={(e: any) => setValues({ ...values, partner_name: e.label, partner_id: e.value })}
+                  />
+                </div>
+                <div className='col-4 mb-10'>
+                  <label className='required form-label'>Invoice Date</label>
+                  <DateRangePicker
+                    initialSettings={{
+                      singleDatePicker: true,
+                      showDropdowns: true,
+                      startDate: moment().format('MM/dd/yyyy'),
+                    }}
+                    onCallback={(start) => {
+                      setValues({ ...values, invoice_date: start.format('YYYY-MM-DD') + 'T00:00:00.000Z' })
+                    }}
+                  >
+                    <div className='d-flex align-items-center position-relative w-100'>
+                      <input
+                        type='text'
+                        id='start_date'
+                        className='form-control w-100 pe-10'
+                        placeholder={'Select Invoice Date'}
+                        value={moment(values?.invoice_date!)?.format('DD MMMM yyyy')}
+                        readOnly
+                      />
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                    </div>
+                  </DateRangePicker>
+                </div>
+                <div className='col-4 mb-10'>
+                  <label className='required form-label'>Due Date</label>
+                  <DateRangePicker
+                    initialSettings={{
+                      singleDatePicker: true,
+                      showDropdowns: true,
+                      startDate: moment().format('MM/dd/yyyy'),
+                    }}
+                    onCallback={(due_date) => {
+                      setValues({ ...values, invoice_due_date: due_date.format('YYYY-MM-DD') + 'T00:00:00.000Z' })
+                    }}
+                  >
+                    <div className='d-flex align-items-center position-relative w-100'>
+                      <input
+                        type='text'
+                        id='due_date'
+                        className='form-control w-100 pe-10'
+                        placeholder={'Select Due Date'}
+                        value={moment(values?.invoice_due_date!)?.format('DD MMMM yyyy')}
+                        readOnly
+                      />
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                    </div>
+                  </DateRangePicker>
+                </div>
+                <div className='col-4 mb-10'>
+                  <label className='required form-label'>Term of Payment</label>
                   <DropdownSelect
-                    options={optionsStatusInvoice}
-                    placeholder='Select Status Invoice'
+                    options={optionsTermofPayment}
+                    placeholder='Select Term of Payment'
                   // isDisabled={isView}
                   // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
                   // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
                   />
                 </div>
-                <div className='col-12'>
-                  <label className='form-label'>Media</label>
-                  <div className='card-body pt-0'>
-                    <div className='fv-row mb-2 position-relative'>
+                <div className='col-6 mb-10'>
+                  <label className='required form-label'>Transaction Start Date</label>
+                  <DateRangePicker
+                    initialSettings={{
+                      singleDatePicker: true,
+                      showDropdowns: true,
+                      startDate: moment().format('MM/dd/yyyy'),
+                    }}
+                    onCallback={(start) => {
+                      setFilterTransaction(
+                        {
+                          ...filterTransaction,
+                          filter:
+                          {
+                            ...filterTransaction.filter,
+                            param_start_transaction_date: start.format('YYYY-MM-DD') + 'T00:00:00.000Z',
+                            set_start_transaction_date: true,
+                          }
+                        }
+                      )
+                      setValues(
+                        {
+                          ...values,
+                          transaction_start_date: start.format('YYYY-MM-DD') + 'T00:00:00.000Z',
+                        }
+                      )
+                    }}
+                  >
+                    <div className='d-flex align-items-center position-relative w-100'>
                       <input
-                        {...getInputProps()}
-                        className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                        style={{ display: 'block' }}
+                        type='text'
+                        id='book_date'
+                        className='form-control w-100 pe-10'
+                        placeholder={'Select Transaction Start Date'}
+                        value={moment(filterTransaction.filter?.param_start_transaction_date!).format('DD MMMM yyyy')}
+                        readOnly
                       />
-                      <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                        {files?.length === 0 && (
-                          <div className='dz-message needsclick'>
-                            <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                              <span className='path1' />
-                              <span className='path2' />
-                            </i>
-                            <div className='ms-4'>
-                              <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                                Drop files here or click to upload.
-                              </h3>
-                              <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
-                            </div>
-                          </div>
-                        )}
-                        {files?.length > 0 && (
-                          <div className='row'>
-                            {files?.map((file, index) => (
-                              <div className='col-2' key={`file-${index}`}>
-                                <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
-                                  <div className='ratio ratio-1x1 w-100'>
-                                    <img src={file} className='rounded object-fit-cover' />
-                                  </div>
-                                  <button
-                                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                                    data-kt-image-input-action='change'
-                                    data-bs-toggle='tooltip'
-                                    title='Change avatar'
-                                    onClick={() => {
-                                      const copyFiles = [...files]
-                                      setFiles(copyFiles.filter((_, i) => i !== index))
-                                    }}
-                                  >
-                                    <KTIcon iconName='abstract-11' />
-                                  </button>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
-                    <div className='text-muted fs-7'>Set the product media gallery.</div>
+                  </DateRangePicker>
+                </div>
+                <div className='col-6 mb-10'>
+                  <label className='required form-label'>Transaction End Date</label>
+                  <DateRangePicker
+                    initialSettings={{
+                      singleDatePicker: true,
+                      showDropdowns: true,
+                      startDate: moment().format('MM/dd/yyyy'),
+                    }}
+                    onCallback={(end) => {
+                      setFilterTransaction(
+                        {
+                          ...filterTransaction,
+                          filter:
+                          {
+                            ...filterTransaction.filter,
+                            param_end_transaction_date: end.format('YYYY-MM-DD') + 'T00:00:00.000Z',
+                            set_end_transaction_date: true,
+                          }
+                        }
+                      )
+                      setValues(
+                        {
+                          ...values,
+                          transaction_end_date: end.format('YYYY-MM-DD') + 'T00:00:00.000Z',
+                        }
+                      )
+                    }}
+                  >
+                    <div className='d-flex align-items-center position-relative w-100'>
+                      <input
+                        type='text'
+                        id='book_date'
+                        className='form-control w-100 pe-10'
+                        placeholder={'Select Transaction End Date'}
+                        value={moment(filterTransaction.filter?.param_end_transaction_date!).format('DD MMMM yyyy')}
+                        readOnly
+                      />
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                    </div>
+                  </DateRangePicker>
+                </div>
+                {!isReadOnly && <div className='d-flex justify-content-end'>
+                <button
+                className='btn btn-primary'
+                type='button'
+                disabled={isSubmitting}
+                onClick={() => getTransactionList()}>
+                {isSubmitting ? (
+                  <Spinner animation='border' color='white' size='sm' />
+                ) : (
+                  'Generate'
+                )}
+              </button>
+                </div>}
+              </div>
+            </div>
+          </div>
+          <div
+            ref={additionalRef}>
+            <SalesInvoiceFormAddtionalData
+              currents={additionals}
+              readOnly={isReadOnly}
+              onChange={
+                (value: any) => {
+                  setValues({ ...values, invoice_additional: value })
+                }} />
+          </div>
+          <SalesInvoiceFormDiscount
+            currents={discounts}
+            readOnly={isReadOnly}
+            onChange={
+              (value: any) => {
+                setValues({ ...values, invoice_discount: value })
+              }} />
+          <div className='card card-flush py-4'>
+            <div className='card-header'>
+              <div className='card-title'>
+                <h2>Summary Invoice</h2>
+              </div>
+            </div>
+            <div className='card-body pt-0'>
+              <div className='row'>
+                <div className='col-8'>
+                  <div className='row col-6'>
+                    <div className='col-12 mb-10'>
+                      <label className='form-label required'>Status Invoice</label>
+                      <DropdownSelect
+                        options={optionsStatusInvoice}
+                        placeholder='Select Status Invoice'
+                        isValid={!Boolean(errors?.status)}
+                        errorMessage={errors?.status}
+                        isDisabled={isReadOnly}
+                        value={values.status ? { label: values?.status?.charAt(0)?.toUpperCase() + values?.status?.slice(1), value: values.status } : null}
+                        onChange={(e: any) => setValues({ ...values, status: e.value })}
+                      />
+                    </div>
+                    {/* <div className='col-12'>
+                    <label className='form-label'>Media</label>
+                    <div className='card-body pt-0'>
+                      <div className='fv-row mb-2 position-relative'>
+                        <input
+                          {...getInputProps()}
+                          className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                          style={{ display: 'block' }}
+                        />
+                        <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                          {files?.length === 0 && (
+                            <div className='dz-message needsclick'>
+                              <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                                <span className='path1' />
+                                <span className='path2' />
+                              </i>
+                              <div className='ms-4'>
+                                <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                  Drop files here or click to upload.
+                                </h3>
+                                <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
+                              </div>
+                            </div>
+                          )}
+                          {files?.length > 0 && (
+                            <div className='row'>
+                              {files?.map((file, index) => (
+                                <div className='col-2' key={`file-${index}`}>
+                                  <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
+                                    <div className='ratio ratio-1x1 w-100'>
+                                      <img src={file} className='rounded object-fit-cover' />
+                                    </div>
+                                    <button
+                                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                      data-kt-image-input-action='change'
+                                      data-bs-toggle='tooltip'
+                                      title='Change avatar'
+                                      onClick={() => {
+                                        const copyFiles = [...files]
+                                        setFiles(copyFiles.filter((_, i) => i !== index))
+                                      }}
+                                    >
+                                      <KTIcon iconName='abstract-11' />
+                                    </button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div className='text-muted fs-7'>Set the product media gallery.</div>
+                    </div>
+                  </div> */}
+                    <div className='col-12 mb-10'>
+                      <InputTextAreaGroup
+                        label='Description'
+                        required={false}
+                        disabled={isReadOnly}
+                        value={values.remarks}
+                        onChange={(e: any) => setValues({ ...values, remarks: e.target.value })}
+                      />
+                    </div>
                   </div>
                 </div>
-                <div className='col-12 mb-10'>
-                  <InputTextAreaGroup
-                    label='Description'
-                    required={false}
-                  // value={item.item}
-                  // onChange={(value) => handleInputChange(index, value, 'item')}
-                  />
-                </div>
-              </div>
-              </div>
-              <div className='col-4'>
-                <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten'>
-                  {/*begin::Title*/}
-                  <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>SUMMARY</h6>
-                  {/*end::Title*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Accountnumber*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue</div>
-                    {/*end::Accountnumber*/}
-                    {/*begin::Number*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 18.200.000</div>
-                    {/*end::Number*/}
+                <div className='col-4'>
+                  <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten'>
+                    {/*begin::Title*/}
+                    <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>SUMMARY</h6>
+                    {/*end::Title*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Accountnumber*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue</div>
+                      {/*end::Accountnumber*/}
+                      {/*begin::Number*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              sumRevenue || 0
+                            }
+                          />
+                        </IntlProvider>
+                      </div>
+                      {/*end::Number*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Code*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
+                      {/*end::Code*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              sumTax || 0
+                            }
+                          />
+                        </IntlProvider>
+                      </div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Code*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
+                      {/*end::Code*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              sumService || 0
+                            }
+                          />
+                        </IntlProvider>
+                      </div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Code*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue exclude Tax Service</div>
+                      {/*end::Code*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              sumRevenueExcludeTaxService || 0
+                            }
+                          />
+                        </IntlProvider></div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
                   </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 2.002.000</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue exclude Tax Service</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue Share Outlet</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service Charge Outlet</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 910.000</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service Charge Partner</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-danger'>Rp. 910.000</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
                 </div>
               </div>
             </div>
           </div>
+          {!isReadOnly && (
+            <div className='d-flex justify-content-end'>
+              <Link to='/invoice/sales-invoice/list'>
+                <a href='#' className='btn btn-light me-5'>
+                  Cancel
+                </a>
+              </Link>
+              <button
+                className='btn btn-primary'
+                type='submit'
+                disabled={transactions.length === 0 || isSubmitting}>
+                {isSubmitting ? (
+                  <Spinner animation='border' color='white' size='sm' />
+                ) : (
+                  'Save Changes'
+                )}
+              </button>
+            </div>
+          )}
         </div>
-        {isView !== 'true' && (
-          <div className='d-flex justify-content-end'>
-            <Link to='/master-data/product/category/list'>
-              <a href='#' className='btn btn-light me-5'>
-                Cancel
-              </a>
-            </Link>
-            <button className='btn btn-primary'>Save Changes</button>
-          </div>
-        )}
-      </div>
-    </form>
+      </form>
+    </FormikProvider>
   )
 }
 
 export { SalesInvoiceForm }
+
+

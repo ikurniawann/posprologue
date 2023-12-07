@@ -1,14 +1,14 @@
 import clsx from 'clsx'
 import {FC, PropsWithChildren, useMemo} from 'react'
 import {HeaderProps} from 'react-table'
-import {IOutlet} from '../../core/_models'
 import { initialQueryState } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '@/app/modules/apps/user-management/users-list/core/QueryRequestProvider'
+import { SalesInvoice } from '../../../core/_models'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<IOutlet>>
+  tableProps: PropsWithChildren<HeaderProps<SalesInvoice>>
 }
 const SalesInvoiceCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
