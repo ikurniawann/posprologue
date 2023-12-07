@@ -17,6 +17,9 @@ import {DropdownOutlet} from './DropdownOutlet'
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import clsx from 'clsx'
 import {DropdownAsyncSelectBody} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelectBody'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {Spinner} from 'react-bootstrap'
 
 const partnershipContractScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -50,6 +53,7 @@ const partnershipContractScheme = Yup.object().shape({
   signed_by: Yup.string().nullable().default(''),
   position: Yup.string().nullable().default(''),
   remarks: Yup.string().nullable().default(''),
+  file_upload: Yup.array().of(Yup.string()).nullable().default([]),
 })
 
 type PartnershipContractInitialValue = {
@@ -64,6 +68,7 @@ type PartnershipContractInitialValue = {
   signed_by: string
   position: string
   remarks: string
+  file_upload?: string[]
 }
 
 const partnershipContractInitialValue: PartnershipContractInitialValue = {
@@ -78,6 +83,7 @@ const partnershipContractInitialValue: PartnershipContractInitialValue = {
   signed_by: '',
   position: '',
   remarks: '',
+  file_upload: [],
 }
 
 const PartnershipContractFormPage = () => {
@@ -88,7 +94,7 @@ const PartnershipContractFormPage = () => {
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [partnerOrganizationList, setPartnerOrganizationList] = useState<any>([])
-  const [files, setFiles] = useState([])
+  const [uploadLoading, setUploadLoading] = useState<boolean>(false)
   const {
     updatePartnershipContractFormValid,
     updatePartnershipContractFormValue,
@@ -99,30 +105,34 @@ const PartnershipContractFormPage = () => {
 
   const startDateRef = useRef<any>()
   const endDateRef = useRef<any>()
+  const fileRef = useRef<any>([])
 
   const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
+    if (acceptedFiles?.length) {
+      processFile(acceptedFiles)
+    }
   }, [])
 
   const {getInputProps} = useDropzone({onDrop})
 
   const processFile = async (acceptedFiles) => {
+    setUploadLoading(true)
     const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
-
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
+      acceptedFiles.map(async (file) => {
+        try {
+          const res = await mediaUpload(file)
+          if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+            return res?.data?.url
           }
-          reader.readAsDataURL(file)
-        })
+
+          return ''
+        } catch (error) {
+          return ''
+        }
       })
     )
-    setFiles(arrFiles)
+    setUploadLoading(false)
+    setFieldValue('file_upload', [...fileRef.current, ...arrFiles])
   }
 
   const loadPartnerOrganization = async () => {
@@ -183,7 +193,7 @@ const PartnershipContractFormPage = () => {
           service_charge_partner: values.service_charge_partner,
           signed_by: values.signed_by,
           remarks: values.remarks,
-          file_upload: null,
+          file_upload: values?.file_upload,
           additional: null,
         }
 
@@ -204,7 +214,7 @@ const PartnershipContractFormPage = () => {
         service_charge_partner: values.service_charge_partner,
         signed_by: values.signed_by,
         remarks: values.remarks,
-        file_upload: null,
+        file_upload: values?.file_upload,
         additional: null,
       }
 
@@ -215,6 +225,8 @@ const PartnershipContractFormPage = () => {
         .catch((err) => console.error(err))
     },
   })
+
+  fileRef.current = values?.file_upload || []
 
   const onChangeSelected = (name: string) => (value) => {
     if (name === 'partner_organization') {
@@ -256,6 +268,7 @@ const PartnershipContractFormPage = () => {
         signed_by: data.signed_by || '',
         position: '',
         remarks: data.remarks || '',
+        file_upload: data?.file_upload || [],
       })
     }
   }, [id, data])
@@ -527,7 +540,7 @@ const PartnershipContractFormPage = () => {
                     />
                   )}
                   <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                    {files?.length === 0 && (
+                    {(!Boolean(values?.file_upload) || values?.file_upload?.length === 0) && (
                       <div className='dz-message needsclick'>
                         <i className='ki-duotone ki-file-up text-primary fs-3x'>
                           <span className='path1' />
@@ -541,31 +554,54 @@ const PartnershipContractFormPage = () => {
                         </div>
                       </div>
                     )}
-                    {files?.length === 1 && (
-                      <div className='row'>
-                        {files?.map((file, index) => (
+                    <div className='row'>
+                      {values?.file_upload?.map((file, index) => {
+                        const isImage = !file?.endsWith('.pdf')
+                        return (
                           <div className='col-2' key={`file-${index}`}>
                             <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100 mb-3'>
-                              <div className='ratio ratio-1x1 w-100'>
-                                <img src={file} className='rounded object-fit-cover' />
-                              </div>
-                              <button
-                                className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                                data-kt-image-input-action='change'
-                                data-bs-toggle='tooltip'
-                                title='Remove'
-                                onClick={() => {
-                                  const copyFiles = [...files]
-                                  setFiles(copyFiles.filter((_, i) => i !== index))
-                                }}
-                              >
-                                <KTIcon iconName='abstract-11' />
-                              </button>
+                              <a href={file} target='_blank'>
+                                <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
+                                  {isImage ? (
+                                    <img src={file} className='object-fit-cover' />
+                                  ) : (
+                                    <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
+                                      <i className='bi bi-file-earmark-pdf pb-0' />
+                                    </div>
+                                  )}
+                                </div>
+                              </a>
+                              {!isReadOnly && (
+                                <button
+                                  className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                  data-kt-image-input-action='change'
+                                  data-bs-toggle='tooltip'
+                                  title='Remove'
+                                  onClick={() => {
+                                    const copyFiles = [...fileRef.current]
+                                    setFieldValue(
+                                      'file_upload',
+                                      copyFiles.filter((_, i) => i !== index)
+                                    )
+                                  }}
+                                >
+                                  <KTIcon iconName='abstract-11' />
+                                </button>
+                              )}
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    )}
+                        )
+                      })}
+                      {uploadLoading && (
+                        <div className='col-2'>
+                          <div className='ratio ratio-1x1 w-100'>
+                            <div className='d-flex flex-row justify-content-center align-items-center'>
+                              <Spinner size='sm' color='dark' animation='border' />
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -585,7 +621,7 @@ const PartnershipContractFormPage = () => {
                     {isReadOnly ? 'Back' : 'Cancel'}
                   </a>
                 </Link>
-                <button type='submit' className='btn btn-primary'>
+                <button type='submit' className='btn btn-primary' disabled={uploadLoading}>
                   Save
                 </button>
               </div>
