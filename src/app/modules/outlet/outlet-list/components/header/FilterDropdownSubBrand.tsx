@@ -1,13 +1,13 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { FC, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import {FilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -84,9 +84,9 @@ const FilterDropdownSubBrand: FC<Props> = ({currentValue, onValueChange, key}) =
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
       isClearable
+      type='filled'
     />
   )
 }
 
-export { FilterDropdownSubBrand }
-
+export {FilterDropdownSubBrand}
