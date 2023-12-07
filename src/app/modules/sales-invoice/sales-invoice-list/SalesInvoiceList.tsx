@@ -1,27 +1,17 @@
-import {FC, useLayoutEffect, useMemo} from 'react'
-import {Link} from 'react-router-dom'
-import {ColumnInstance, Row, useTable} from 'react-table'
-import {KTCard, KTCardBody, KTIcon} from '../../../../_metronic/helpers'
-import {PageTitle, useLayout} from '../../../../_metronic/layout/core'
-import {ModalProvider} from '../../order/core/_ModalProvider'
-import {ChartOfAccountListFilter} from './components/header/SalesInvoiceListFilter'
-import {SalesInvoiceSearchComponent} from './components/header/SalesInvoiceSearchComponent'
-import {SalesInvoiceListPagination} from './components/pagination/SalesInvoiceListPagination'
-import {IOutlet, IOutletDummyState} from './core/_models'
-import {CustomHeaderColumn} from './table/columns/CustomHeaderColumn'
-import {CustomRow} from './table/columns/CustomRow'
-import {outletColumns} from './table/columns/_columns'
+import { FC} from 'react'
+import { Link } from 'react-router-dom'
+import { KTCard, KTIcon } from '../../../../_metronic/helpers'
+import { PageTitle } from '../../../../_metronic/layout/core'
+import { ModalProvider } from '../../order/core/_ModalProvider'
+import { ChartOfAccountListFilter } from './components/header/SalesInvoiceListFilter'
+import { SalesInvoiceSearchComponent } from './components/header/SalesInvoiceSearchComponent'
+import { ListViewProvider } from '../core/ListViewProvider'
+import { QueryRequestProvider } from '../core/QueryRequestProvider'
+import { QueryResponseProvider } from '../core/QueryResponseProvider'
+import { SalesInvoiceTable } from './table/SalesInvoiceTable'
 import { Summary } from './components/summary/Summary'
-import { optionsBrand, optionsSubBrand, optionsOutlet, optionsMonth, optionsYear } from '@/app/utils'
-import Select from 'react-select'
 
 const SalesInvoiceListPage: FC = () => {
-  const columns = useMemo(() => outletColumns, [])
-  const {getTableBodyProps, getTableProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data: IOutletDummyState,
-  })
-
   return (
     <>
       <ModalProvider>
@@ -86,40 +76,7 @@ const SalesInvoiceListPage: FC = () => {
             </div>
             {/* end::Card toolbar */}
           </div>
-          <KTCardBody className='py-4'>
-            <div className='table-responsive'>
-              <table
-                id='kt_table_transaction_history'
-                className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
-                {...getTableProps()}
-              >
-                <thead>
-                  <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                    {headers.map((column: ColumnInstance<IOutlet>) => (
-                      <CustomHeaderColumn key={column.id} column={column} />
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
-                  {rows.length > 0 ? (
-                    rows.map((row: Row<IOutlet>, i) => {
-                      prepareRow(row)
-                      return <CustomRow row={row} key={`row-${i}-${row.id}`} />
-                    })
-                  ) : (
-                    <tr>
-                      <td colSpan={8}>
-                        <div className='d-flex text-center w-100 align-content-center justify-content-center'>
-                          No matching records found
-                        </div>
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-            <SalesInvoiceListPagination />
-          </KTCardBody>
+          <SalesInvoiceTable/>
         </KTCard>
       </ModalProvider>
     </>
@@ -128,10 +85,16 @@ const SalesInvoiceListPage: FC = () => {
 
 const SalesInvoiceListWrapper: FC = () => {
   return (
-    <>
-      <PageTitle breadcrumbs={[]}>Sales Invoice</PageTitle>
-      <SalesInvoiceListPage />
-    </>
+    <QueryRequestProvider>
+      <QueryResponseProvider>
+        <ListViewProvider>
+          <>
+            <PageTitle breadcrumbs={[]}>Sales Invoice</PageTitle>
+            <SalesInvoiceListPage />
+          </>
+        </ListViewProvider>
+      </QueryResponseProvider>
+    </QueryRequestProvider>
   )
 }
 

@@ -1,35 +1,22 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
 import clsx from 'clsx'
-import {useState} from 'react'
-import {IOutletDummyState} from '../../core/_models'
-
-// const mappedLabel = (label: string): string => {
-//   if (label === '&laquo; Previous') {
-//     return 'Previous'
-//   }
-
-//   if (label === 'Next &raquo;') {
-//     return 'Next'
-//   }
-
-//   return label
-// }
+import {
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../../core/QueryResponseProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
 
 const SalesInvoiceListPagination = () => {
-  /**
-   * Dummy Pagination State
-   */
-  const [page, setPage] = useState<number | undefined | null>(1)
-  // const pagination = useQueryResponsePagination()
-  // const isLoading = useQueryResponseLoading()
-  // const {updateState} = useQueryRequest()
+  const pagination = useQueryResponsePagination()
+  const isLoading = useQueryResponseLoading()
+  const {updateState} = useQueryRequest()
   const updatePage = (page: number | undefined | null) => {
-    setPage(page)
-    // if (!page || isLoading || pagination.page === page) {
-    //   return
-    // }
-    // updateState({page, items_per_page: pagination.items_per_page || 10})
+    if (!page || isLoading || pagination.page === page) {
+      return
+    }
+
+    updateState({page})
   }
 
   return (
@@ -38,9 +25,9 @@ const SalesInvoiceListPagination = () => {
       <div className='col-sm-12 col-md-7 d-flex align-items-center justify-content-center justify-content-md-end'>
         <div id='kt_table_users_paginate'>
           <CustomPagination
-            totalCount={IOutletDummyState.length}
-            pageSize={10}
-            currentPage={1}
+            totalCount={pagination.totalCount}
+            pageSize={pagination.pageSize}
+            currentPage={pagination.page}
             onPageChange={updatePage}
           />
         </div>

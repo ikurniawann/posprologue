@@ -2,10 +2,10 @@
 import clsx from 'clsx'
 import { FC } from 'react'
 import { Row } from 'react-table'
-import { IOutlet } from '../../core/_models'
+import { SalesInvoice } from '../../core/_models'
 
 type Props = {
-  row: Row<IOutlet>
+  row: Row<SalesInvoice>
 }
 
 const CustomRow: FC<Props> = ({row}) => (

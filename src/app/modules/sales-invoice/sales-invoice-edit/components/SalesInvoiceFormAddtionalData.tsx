@@ -3,6 +3,12 @@ import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { KTIcon } from '@/_metronic/helpers'
 
+type Props = {
+    readOnly?: boolean,
+    currents?: any,
+    onChange?: any,
+}
+
 const initialForm = {
     totalCostsPartner: 0,
     item: '',
@@ -12,7 +18,7 @@ const initialForm = {
     description: '',
 }
 
-const SalesInvoiceFormAddtionalData: FC = () => {
+const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, onChange }) => {
 
     const [formData, setFormData] = useState({
         // Initialize formData with an empty list
@@ -24,15 +30,20 @@ const SalesInvoiceFormAddtionalData: FC = () => {
         const updatedItems = [...formData.items];
         const current = updatedItems[index];
 
-        updatedItems[index] = { ...current, [name]: value.target.value }; // Update the value at the specified index
+        let vat = name === 'tax' ? parseInt(value?.target?.value ?? 0) + parseInt(current.amount.toString()) : parseInt(value?.target?.value ?? 0) + parseInt(current.tax.toString());
+        if (isNaN(vat)) {
+            vat = 0
+        }
+        updatedItems[index] = { ...current, [name]: value.target.value, vat: vat }; // Update the value at the specified index
         setFormData({
             ...formData,
             items: updatedItems,
         });
+        onChange(updatedItems)
     };
 
     const handleRemoveItem = (index) => {
-        if (formData.items.length == 1) {
+        if (formData.items.length === 1) {
             setFormData({
                 items: [initialForm],
             });
@@ -44,11 +55,19 @@ const SalesInvoiceFormAddtionalData: FC = () => {
             ...formData,
             items: updatedItems,
         });
+        onChange(updatedItems)
     };
 
 
     useEffect(() => {
-    }, [])
+        console.log(currents)
+        if (currents && currents.length > 0) {
+            setFormData({ items: currents })
+        } else {
+            setFormData({ items: [initialForm] })
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [currents])
 
     return (
         <>
@@ -69,14 +88,16 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                                             label={index === 0 ? 'Item' : null!}
                                             value={item.item}
                                             required={false}
+                                            readOnly={readOnly}
                                             onChange={(value) => handleInputChange(index, value, 'item')}
                                         />
                                     </div>
                                     <div className='col-2 mb-2'>
                                         <InputGroup
                                             type='number'
-                                            label={index === 0 ? 'Amount' : null!}
+                                            label={index === 0 ? 'Item Amount' : null!}
                                             value={item.amount}
+                                            readOnly={readOnly}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'amount')}
                                         />
@@ -86,6 +107,7 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                                             type='number'
                                             label={index === 0 ? 'Tax' : null!}
                                             value={item.tax}
+                                            readOnly={readOnly}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'tax')}
                                         />
@@ -93,9 +115,10 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                                     <div className='col-2 mb-2'>
                                         <InputGroup
                                             type='number'
-                                            label={index === 0 ? 'VAT' : null!}
-                                            value={item.vat}
+                                            label={index === 0 ? 'Subtotal' : null!}
+                                            value={parseInt((item?.amount ?? 0).toString()) + parseInt((item?.tax ?? 0).toString())}
                                             required={false}
+                                            readOnly
                                             onChange={(value) => handleInputChange(index, value, 'vat')}
                                         />
                                     </div>
@@ -103,13 +126,14 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                                         <InputTextAreaGroup
                                             label={index === 0 ? 'Description' : null!}
                                             value={item.description}
+                                            readOnly={readOnly}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'description')}
                                         />
                                     </div>
                                 </div>
                             </div>
-                            {index > 0 && <div className='col-2 d-flex justify-content-center align-items-center'>
+                            {!readOnly && index > 0 && <div className='col-2 d-flex justify-content-center align-items-center'>
                                 <button
                                     type='button'
                                     data-repeater-delete=''
@@ -122,7 +146,7 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                             </div>}
                         </div>
                     ))}
-                    <button
+                    {!readOnly && <button
                         type='button'
                         data-repeater-create=''
                         className='btn btn-sm btn-light-primary'
@@ -134,7 +158,7 @@ const SalesInvoiceFormAddtionalData: FC = () => {
                         }}
                     >
                         <i className='ki-duotone ki-plus fs-2'></i>Add More
-                    </button>
+                    </button>}
                 </div>
             </div>
         </>

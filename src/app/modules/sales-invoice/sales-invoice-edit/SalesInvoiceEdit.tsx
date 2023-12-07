@@ -1,3 +1,4 @@
+import { DetailResponseProvider } from "../core/DetailResponseProvider"
 import { SalesInvoiceForm } from "./components/SalesInvoiceForm"
 
 const SalesInvoiceEdit = () => {
@@ -10,9 +11,9 @@ const SalesInvoiceEdit = () => {
   
   const SalesInvoiceEditWrapper = () => {
     return (
-    //   <DetailResponseProvider>
+      <DetailResponseProvider>
         <SalesInvoiceEdit />
-    //  </DetailResponseProvider> 
+      </DetailResponseProvider> 
     )
   }
   
