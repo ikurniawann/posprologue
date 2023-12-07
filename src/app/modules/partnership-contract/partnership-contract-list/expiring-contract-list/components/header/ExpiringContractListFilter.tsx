@@ -1,19 +1,20 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../../core/ContractQueryRequestProvider'
-import { useQueryResponse } from '../../../../core/ContractQueryResponseProvider'
-import { initialFilterOutletContract } from '../../../../core/_models'
+import {initialFilterCity} from '@/app/core/commons/city/_models'
+import {getCity} from '@/app/core/commons/city/_requests'
+import {initialFilterProvince} from '@/app/core/commons/province/_models'
+import {getProvince} from '@/app/core/commons/province/_requests'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../../../core/ContractQueryRequestProvider'
+import {useQueryResponse} from '../../../../core/ContractQueryResponseProvider'
+import {initialFilterOutletContract} from '../../../../core/_models'
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -144,7 +145,7 @@ const ExpiringContractListFilter = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.city_id,
         label: item.name,
-      })) 
+      }))
 
       return options
     } catch (error) {
@@ -274,9 +275,8 @@ const ExpiringContractListFilter = () => {
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Area:</label>
-              <DropdownSelect
+              <CreatableDropdownSelect
                 options={optionsArea}
-                isCreatable
                 value={selectedArea}
                 onChange={onChangeSelected('area')}
                 placeholder='Select Area'
@@ -330,5 +330,4 @@ const ExpiringContractListFilter = () => {
   )
 }
 
-export { ExpiringContractListFilter }
-
+export {ExpiringContractListFilter}

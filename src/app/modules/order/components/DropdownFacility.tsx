@@ -1,6 +1,6 @@
-import { DropdownIconSelect } from '@/_metronic/partials/content/dropdown-select/DropdownIconSelect'
-import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FC, FocusEventHandler } from 'react'
+import {DropdownIconSelect} from '@/_metronic/partials/content/dropdown-select/DropdownIconSelect'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {FC, FocusEventHandler} from 'react'
 
 type Props = {
   value: any
@@ -42,7 +42,6 @@ const DropdownFacility: FC<Props> = ({value, onChange, onBlur, isDisabled = fals
       placeholder='Tipe fasilitas'
       options={options}
       onBlur={onBlur}
-      className='ps-12'
       icon='/media/svg/orders/house.svg'
     />
   )

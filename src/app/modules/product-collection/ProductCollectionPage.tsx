@@ -5,7 +5,7 @@ import {ProductCollectionListWrapper} from './product-category-list/ProductCateg
 
 const productCollectionsBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Product',
+    title: 'Product Collection',
     path: '/master-data/product/list',
     isSeparator: false,
     isActive: false,
@@ -20,7 +20,7 @@ const productCollectionsBreadcrumbs: Array<PageLink> = [
 
 const addProductCollectionsBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Product',
+    title: 'Product Collection',
     path: '/master-data/product/list',
     isSeparator: false,
     isActive: false,

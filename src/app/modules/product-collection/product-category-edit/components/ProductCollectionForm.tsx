@@ -218,7 +218,7 @@ const ProductCollectionForm = () => {
                   value={values.name}
                   onChange={handleChange('name')}
                   onBlur={handleBlur('name')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
               <div className='col-12 col-lg-6 mb-10'>
@@ -229,7 +229,7 @@ const ProductCollectionForm = () => {
                   value={values.code_collection}
                   onChange={handleChange('code_collection')}
                   onBlur={handleBlur('code_collection')}
-                  readOnly={isReadOnly}
+                  disabled={isReadOnly}
                 />
               </div>
             </div>
@@ -252,7 +252,11 @@ const ProductCollectionForm = () => {
               {isReadOnly ? 'Back' : 'Cancel'}
             </a>
           </Link>
-          {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
+          {!isReadOnly && (
+            <button className='btn btn-primary' disabled={uploadLoading}>
+              Save Changes
+            </button>
+          )}
         </div>
       </div>
     </form>

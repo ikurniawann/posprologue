@@ -18,6 +18,7 @@ import {useProductForm} from '../core/ProductFormProvider'
 import {Link, useNavigate, useParams} from 'react-router-dom'
 import {useSwal} from '@/app/core/SwalProvider'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
 
 interface VariantOptionType extends OptionType {
   sku_code?: string
@@ -348,6 +349,7 @@ const ProductVariant = () => {
       description: generalFormValue?.description,
       product_variant: [],
       collections: collections?.map((x) => x.value),
+      coa_id: generalFormValue?.coa?.value,
     }
 
     if (id) {
@@ -562,7 +564,7 @@ const ProductVariant = () => {
           </div>
         </div>
         <div className='card-body pt-0'>
-          <label className='form-label'>Add Product Variations</label>
+          <label className='form-label'>Add Variant Product</label>
           <div className='d-flex flex-column gap-3'>
             {formVariant.map((form, ix) => (
               <div
@@ -582,9 +584,8 @@ const ProductVariant = () => {
                   />
                 </div>
                 <div style={{flex: '1'}}>
-                  <DropdownSelect
+                  <CreatableDropdownSelect
                     key={`variants-${JSON.stringify(form)}`}
-                    isCreatable
                     placeholder='Variant'
                     value={form?.variants}
                     isMulti

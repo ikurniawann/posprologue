@@ -1,16 +1,17 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroupFilled} from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { initialFilterOutlet } from '../../../core/_models'
-import { FilterDropdownBrand } from './FilterDropdownBrand'
-import { FilterDropdownCity } from './FilterDropdownCity'
-import { FilterDropdownProvince } from './FilterDropdownProvince'
-import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilterOutlet} from '../../../core/_models'
+import {FilterDropdownBrand} from './FilterDropdownBrand'
+import {FilterDropdownCity} from './FilterDropdownCity'
+import {FilterDropdownProvince} from './FilterDropdownProvince'
+import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -105,7 +106,7 @@ const OutletListFilter = () => {
         Filter
       </button>
       <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-500px'
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px w-lg-900px'
         data-kt-menu='true'
       >
         <div className='px-7 py-5'>
@@ -116,97 +117,113 @@ const OutletListFilter = () => {
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Outlet Name:</label>
-              <InputGroup
-                placeholder='Outlet Name'
-                value={outletName}
-                onChange={(e) => setOutletName(e.target.value)}
-              />
-            </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Brand:</label>
-              <FilterDropdownBrand
-                currentValue={selectedBrand || null}
-                onValueChange={(newValue) => {
-                  if (newValue) {
-                    setSelectedBrand(newValue)
-                    setSelectedSubBrand(null)
-                    updateStateBrand({
-                      value: newValue.value,
-                      ...updateStateBrand,
-                    })
-                  } else {
-                    setSelectedBrand(null)
-                    setSelectedSubBrand(null)
-                    updateStateBrand({
-                      value: '',
-                      ...updateStateBrand,
-                    })
-                  }
-                }}
-              />
-            </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-              <FilterDropdownSubBrand
-                key={JSON.stringify(selectedBrand)}
-                currentValue={selectedSubBrand || null}
-                onValueChange={(newValue) => {
-                  if (newValue) {
-                    setSelectedSubBrand(newValue)
-                  } else {
-                    setSelectedSubBrand(null)
-                  }
-                }}
-              />
-            </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Area:</label>
-              <DropdownSelect
-                options={optionsArea}
-                isCreatable
-                value={selectedArea}
-                onChange={onChangeSelected('area')}
-                placeholder='Select Area'
-              />
-            </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Region:</label>
-              <FilterDropdownProvince
-                currentValue={selectedRegion || null}
-                onValueChange={(newValue) => {
-                  if (newValue) {
-                    setSelectedRegion(newValue)
-                    setSelectedCity(null)
-                    updateStateProvince({
-                      value: newValue.value,
-                      ...updateStateProvince,
-                    })
-                  } else {
-                    setSelectedRegion(null)
-                    setSelectedCity(null)
-                    updateStateProvince({
-                      value: '',
-                      ...updateStateProvince,
-                    })
-                  }
-                }}
-              />
-            </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>City:</label>
-              <FilterDropdownCity
-                key={JSON.stringify(selectedRegion)}
-                currentValue={selectedCity || null}
-                onValueChange={(newValue) => {
-                  if (newValue) {
-                    setSelectedCity(newValue)
-                  } else {
-                    setSelectedCity(null)
-                  }
-                }}
-              />
+            <div className='row'>
+              <div className='col-12 col-lg-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Outlet Name:</label>
+                  <InputGroupFilled
+                    placeholder='Outlet Name'
+                    value={outletName}
+                    type='filled'
+                    onChange={(e) => setOutletName(e.target.value)}
+                  />
+                </div>
+              </div>
+              <div className='col-12 col-lg-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Brand:</label>
+                  <FilterDropdownBrand
+                    currentValue={selectedBrand || null}
+                    onValueChange={(newValue) => {
+                      if (newValue) {
+                        setSelectedBrand(newValue)
+                        setSelectedSubBrand(null)
+                        updateStateBrand({
+                          value: newValue.value,
+                          ...updateStateBrand,
+                        })
+                      } else {
+                        setSelectedBrand(null)
+                        setSelectedSubBrand(null)
+                        updateStateBrand({
+                          value: '',
+                          ...updateStateBrand,
+                        })
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+              <div className='col-12 col-lg-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
+                  <FilterDropdownSubBrand
+                    key={JSON.stringify(selectedBrand)}
+                    currentValue={selectedSubBrand || null}
+                    onValueChange={(newValue) => {
+                      if (newValue) {
+                        setSelectedSubBrand(newValue)
+                      } else {
+                        setSelectedSubBrand(null)
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+              <div className='col-12 col-lg-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Area:</label>
+                  <DropdownSelect
+                    options={optionsArea}
+                    value={selectedArea}
+                    onChange={onChangeSelected('area')}
+                    isClearable
+                    placeholder='Select Area'
+                    type='filled'
+                  />
+                </div>
+              </div>
+              <div className='col-12 col-lg-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Region:</label>
+                  <FilterDropdownProvince
+                    currentValue={selectedRegion || null}
+                    onValueChange={(newValue) => {
+                      if (newValue) {
+                        setSelectedRegion(newValue)
+                        setSelectedCity(null)
+                        updateStateProvince({
+                          value: newValue.value,
+                          ...updateStateProvince,
+                        })
+                      } else {
+                        setSelectedRegion(null)
+                        setSelectedCity(null)
+                        updateStateProvince({
+                          value: '',
+                          ...updateStateProvince,
+                        })
+                      }
+                    }}
+                  />
+                </div>
+              </div>
+              <div className='col-12 col-lg-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>City:</label>
+                  <FilterDropdownCity
+                    key={JSON.stringify(selectedRegion)}
+                    currentValue={selectedCity || null}
+                    onValueChange={(newValue) => {
+                      if (newValue) {
+                        setSelectedCity(newValue)
+                      } else {
+                        setSelectedCity(null)
+                      }
+                    }}
+                  />
+                </div>
+              </div>
             </div>
           </PropagateWrapper>
           <div className='d-flex justify-content-end'>
@@ -236,5 +253,4 @@ const OutletListFilter = () => {
   )
 }
 
-export { OutletListFilter }
-
+export {OutletListFilter}

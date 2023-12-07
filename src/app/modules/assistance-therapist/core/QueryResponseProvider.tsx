@@ -65,16 +65,16 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.ASSISTANCE_THERAPIST_LIST}-${JSON.stringify({
       ...request,
-      filter: {},
+      // filter: {},
     })}`,
     () => {
       return getAssistanceTherapist({
         ...request,
-        filter: {
-          ...request.filter,
-          outlet_guid_before_value: mappingOutlet?.map((x) => x.value || ''),
-          set_outlet_guid_before: true,
-        },
+        // filter: {
+        // ...request.filter,
+        // outlet_guid_before_value: mappingOutlet?.map((x) => x.value || ''),
+        // set_outlet_guid_before: true,
+        // },
       })
     },
     {

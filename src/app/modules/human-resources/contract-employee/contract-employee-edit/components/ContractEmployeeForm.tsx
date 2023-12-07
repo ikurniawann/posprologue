@@ -571,58 +571,62 @@ const ContractEmployeeForm = () => {
                               return (
                                 <div className='col-3' key={`file-${index}`}>
                                   <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
-                                    <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
-                                      {isImage ? (
-                                        <img src={file} className='object-fit-cover' />
-                                      ) : (
-                                        <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
-                                          <i className='bi bi-file-earmark-pdf pb-0' />
-                                        </div>
-                                      )}
-                                    </div>
-                                    <button
-                                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                                      data-kt-image-input-action='change'
-                                      data-bs-toggle='tooltip'
-                                      title='Change avatar'
-                                      type='button'
-                                      onClick={() => {
-                                        if (response?.response?.data) {
-                                          swal
-                                            ?.fire({
-                                              html: 'Apakah anda yakin ingin menghapus file ini? Data yang sudah dihapus tidak bisa dikembalikan lagi.',
-                                              icon: 'warning',
-                                              buttonsStyling: false,
-                                              confirmButtonText: 'Ya, hapus!',
-                                              cancelButtonText: 'Tidak, batal',
-                                              showCancelButton: true,
-                                              customClass: {
-                                                confirmButton: 'btn fw-bold btn-danger',
-                                                cancelButton:
-                                                  'btn fw-bold btn-active-light-primary',
-                                              },
-                                            })
-                                            .then(async (value) => {
-                                              if (value.isConfirmed) {
-                                                const copyFiles = [...values.file_upload]
-                                                setFieldValue(
-                                                  'file_upload',
-                                                  copyFiles.filter((_, i) => i !== index)
-                                                )
+                                    <a href={file} target='_blank'>
+                                      <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
+                                        {isImage ? (
+                                          <img src={file} className='object-fit-cover' />
+                                        ) : (
+                                          <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
+                                            <i className='bi bi-file-earmark-pdf pb-0' />
+                                          </div>
+                                        )}
+                                      </div>
+                                    </a>
+                                    {!isReadOnly && (
+                                      <button
+                                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                        data-kt-image-input-action='change'
+                                        data-bs-toggle='tooltip'
+                                        title='Change avatar'
+                                        type='button'
+                                        onClick={() => {
+                                          if (response?.response?.data) {
+                                            swal
+                                              ?.fire({
+                                                html: 'Apakah anda yakin ingin menghapus file ini? Data yang sudah dihapus tidak bisa dikembalikan lagi.',
+                                                icon: 'warning',
+                                                buttonsStyling: false,
+                                                confirmButtonText: 'Ya, hapus!',
+                                                cancelButtonText: 'Tidak, batal',
+                                                showCancelButton: true,
+                                                customClass: {
+                                                  confirmButton: 'btn fw-bold btn-danger',
+                                                  cancelButton:
+                                                    'btn fw-bold btn-active-light-primary',
+                                                },
+                                              })
+                                              .then(async (value) => {
+                                                if (value.isConfirmed) {
+                                                  const copyFiles = [...values.file_upload]
+                                                  setFieldValue(
+                                                    'file_upload',
+                                                    copyFiles.filter((_, i) => i !== index)
+                                                  )
 
-                                                // if (response?.response?.data) {
-                                                //   setFieldValue(
-                                                //     'file_upload',
-                                                //     response?.response?.data?.file_upload
-                                                //   )
-                                                // }
-                                              }
-                                            })
-                                        }
-                                      }}
-                                    >
-                                      <KTIcon iconName='abstract-11' />
-                                    </button>
+                                                  // if (response?.response?.data) {
+                                                  //   setFieldValue(
+                                                  //     'file_upload',
+                                                  //     response?.response?.data?.file_upload
+                                                  //   )
+                                                  // }
+                                                }
+                                              })
+                                          }
+                                        }}
+                                      >
+                                        <KTIcon iconName='abstract-11' />
+                                      </button>
+                                    )}
                                   </div>
                                 </div>
                               )

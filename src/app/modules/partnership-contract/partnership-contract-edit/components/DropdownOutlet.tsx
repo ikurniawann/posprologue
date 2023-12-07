@@ -7,6 +7,7 @@ import {FilterOutlet} from '@/app/modules/outlet/core/_models'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {FC, FocusEventHandler, useEffect, useState} from 'react'
 import {MultiValue} from 'react-select'
+import {DropdownSelectAsyncPaginateBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -80,7 +81,7 @@ const DropdownOutlet: FC<Props> = ({
       <label htmlFor='category-select' className='required form-label'>
         Outlet Name
       </label>
-      <DropdownSelectAsyncPaginate
+      <DropdownSelectAsyncPaginateBody
         key={'outlet'}
         placeholder='Select Outlet'
         loadOptions={loadOptions}
