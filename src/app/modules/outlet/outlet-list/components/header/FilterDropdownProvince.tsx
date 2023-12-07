@@ -75,6 +75,7 @@ const FilterDropdownProvince: FC<Props> = ({currentValue, onValueChange}) => {
       value={currentValue}
       isClearable
       onChange={(newValues) => onValueChange(newValues)}
+      type='filled'
     />
   )
 }

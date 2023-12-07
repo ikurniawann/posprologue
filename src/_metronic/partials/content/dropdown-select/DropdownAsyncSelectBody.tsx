@@ -47,6 +47,16 @@ const DropdownAsyncSelectBody: FC<Props> = ({
   if (isCreatable) {
     return (
       <Creatable
+        styles={{
+          menu: (provided) => ({
+            ...provided,
+            zIndex: 3,
+          }),
+          menuPortal: (provided) => ({
+            ...provided,
+            zIndex: 3,
+          }),
+        }}
         components={{
           IndicatorSeparator: null,
           Control: (props) => (
@@ -92,6 +102,16 @@ const DropdownAsyncSelectBody: FC<Props> = ({
   return (
     <>
       <AsyncSelect
+        styles={{
+          menu: (provided) => ({
+            ...provided,
+            zIndex: 3,
+          }),
+          menuPortal: (provided) => ({
+            ...provided,
+            zIndex: 3,
+          }),
+        }}
         components={{
           IndicatorSeparator: null,
           Control: (props) => (

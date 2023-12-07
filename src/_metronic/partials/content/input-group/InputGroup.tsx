@@ -48,4 +48,37 @@ const InputGroup: FC<Props> = ({
   )
 }
 
-export {InputGroup}
+const InputGroupFilled: FC<Props> = ({
+  label,
+  value,
+  onChange,
+  placeholder,
+  name,
+  type,
+  onBlur,
+  isValid,
+  errorMessage,
+  readOnly,
+  required = true,
+  disabled,
+}) => {
+  return (
+    <>
+      {label && <label className={`${required ? 'required' : ''} form-label`}>{label}</label>}
+      <input
+        type={type}
+        name={name}
+        className='form-control form-control-solid'
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+        onBlur={onBlur}
+        readOnly={readOnly}
+        disabled={disabled}
+      />
+      {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
+    </>
+  )
+}
+
+export {InputGroup, InputGroupFilled}
