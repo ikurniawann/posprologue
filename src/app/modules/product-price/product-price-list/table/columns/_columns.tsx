@@ -22,23 +22,23 @@ import {ProductMinimalStockCell} from './ProductMinimalStockCell'
 const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   {
     Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
-    id: 'no',
-    Cell: (props) => {
-      return <label>{props.row.index + 1}</label>
-    },
+    accessor: 'num',
+    enableRowSpan: true,
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Product' className='min-w-125px pb-3' />
     ),
-    id: 'name',
+    accessor: 'name',
+    enableRowSpan: true,
     Cell: (props) => <ProductNameCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
     ),
-    id: 'category',
+    accessor: 'category',
+    enableRowSpan: true,
     Cell: ({...props}) => <ProductCategoryCell product={props.data[props.row.index]} />,
   },
   {
