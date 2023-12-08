@@ -1,5 +1,5 @@
 import { FC, useEffect } from 'react'
-import CartEditForm from '../calculate/CartEditForm'
+import CartEditForm from '../form/CartEditForm'
 import { CartEditModalHeader } from './CartEditModalHeader'
 
 

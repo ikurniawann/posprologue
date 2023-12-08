@@ -22,7 +22,7 @@ const CustomRow: FC<Props> = ({ row, index }) => {
             onClick={() => {
                 updateState({
                     filter: {...initialFilter.filter, 
-                        set_category_id: true, 
+                        set_category_id: Boolean(row.id), 
                         category_id: row.id, 
                         outlet_id: currentUser?.detail_data?.outlet?.outlet_id, 
                         set_outlet_id: true},

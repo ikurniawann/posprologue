@@ -1,6 +1,7 @@
-import { FC, useEffect, useState } from 'react'
+import { FC, useEffect, useMemo, useState } from 'react'
 import { ModalProvider } from '../../../../order/core/_ModalProvider'
 import { useCartContext } from '../../core/CartProvider'
+import { formatRupiah, removeDots } from '@/app/utils'
 
 const CartEditForm: FC = () => {
   const { method_cart_data, set_cart, cart } = useCartContext()
@@ -10,6 +11,12 @@ const CartEditForm: FC = () => {
   const [note, setNote] = useState<string>('')
 
   const [qty, setQty] = useState<number>(1)
+
+  const product_price = (varianSelected?.price! ?? 0)
+  const discountAmount = ((product_price! * qty!) * discount!) / 100;
+  const discountedPercentPrice = discountAmount ?? 0;
+  const price_discount = discount! > 0 ? discountType === 'percent' ? discountedPercentPrice : discount! : 0
+  const sellPrice = (product_price - price_discount) * qty
 
   const plusQty = () => {
     setQty(qty + 1)
@@ -22,7 +29,52 @@ const CartEditForm: FC = () => {
     setQty(qty - 1)
   }
 
-  const handleSave = () => { 
+  const getValue = useMemo(() => {
+    const inNum = parseInt(removeDots(discount?.toString() || '0'))
+    return discountType === 'decimal' ? formatRupiah(inNum ?? 0) : discount
+  }, [discount, discountType])
+
+
+  const handleDiscount = (e) => {
+    let value = parseFloat(e.target.value?.replaceAll('.', ''))
+    let price = value
+    if (price) {
+      try {
+        const product_price = (varianSelected?.price! ?? 0)
+        if (price > product_price) {
+          price = product_price
+        }
+      } catch (error) {
+        price = 0
+      }
+    } else {
+      price = 0
+    }
+
+    const percent = value > 100 ? 100 : value
+
+    setDiscount(discountType === 'percent' ? percent : price)
+  }
+
+  const handleDiscountType = (type: string) => {
+
+    setDiscountType(type)
+
+    if (type === 'percent') {
+
+      if (discount > 100) {
+        setDiscount(0)
+      }
+
+    } else {
+
+      setDiscount(0)
+
+    }
+
+  }
+
+  const handleSave = () => {
 
     let randomNumber = Math.floor(Math.random() * 100) + 1
 
@@ -48,14 +100,14 @@ const CartEditForm: FC = () => {
   }
 
   useEffect(() => {
-    if(cart){
+    if (cart) {
       setVariantSelected(cart?.variant)
       setQty(cart?.qty ?? 1)
       setNote(cart?.remarks!)
       setDiscountType(cart.discount_type ?? 'percent')
       setDiscount(cart.discount ?? 0)
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
@@ -70,14 +122,14 @@ const CartEditForm: FC = () => {
               {cart?.product?.combination?.map((itemCombination) => (
                 itemCombination.variant.map((item) => (
                   <div className='col-3'>
-                    <button 
-                      type='button' 
-                      className={`btn ${(varianSelected?.product_variant_id ?? '')! === item.product_variant_id?
-                           'btn-primary' : 'btn-outline btn-outline-primary'}`}
+                    <button
+                      type='button'
+                      className={`btn ${(varianSelected?.product_variant_id ?? '')! === item.product_variant_id ?
+                        'btn-primary' : 'btn-outline btn-outline-primary'}`}
                       onClick={() => {
                         item.sku = itemCombination.sku
-                        item.price = !itemCombination?.price || itemCombination?.price?.length === 0? 0 : itemCombination.price![0]?.price
-                        item.price_combination = !itemCombination?.price || itemCombination?.price?.length === 0? null : itemCombination.price![0]
+                        item.price = !itemCombination?.price || itemCombination?.price?.length === 0 ? 0 : itemCombination.price![0]?.price
+                        item.price_combination = !itemCombination?.price || itemCombination?.price?.length === 0 ? null : itemCombination.price![0]
                         setVariantSelected(item)
                         setDiscountType(item?.price_combination?.discount_type ?? 'percent')
                         setDiscount(parseFloat(item?.price_combination?.discount ?? 0))
@@ -142,14 +194,14 @@ const CartEditForm: FC = () => {
               <div
                 className={`col-1 btn ${discountType === 'percent' ? 'btn-icon-primary' : 'btn-icon-gray-400'
                   } col-1 cursor-pointer me-3`}
-                onClick={() => setDiscountType('percent')}
+                onClick={() => handleDiscountType('percent')}
               >
                 <i className='ki-solid ki-percentage fs-3x'></i>
               </div>
               <div
                 className={`col-1 btn ${discountType === 'decimal' ? 'btn-icon-primary' : 'btn-icon-gray-400'
                   } col-1 cursor-pointer me-3`}
-                onClick={() => setDiscountType('decimal')}
+                onClick={() => handleDiscountType('decimal')}
               >
                 <i className='ki-solid ki-dollar fs-3x'></i>
               </div>
@@ -159,27 +211,38 @@ const CartEditForm: FC = () => {
                   id='discount'
                   className='form-control form-control-solid'
                   placeholder='0'
-                  value={discount}
-                  onChange={(e) => setDiscount(parseFloat(e?.target?.value ?? 0))}
+                  value={getValue}
+                  onChange={handleDiscount}
                 />
               </div>
             </div>
           </div>
         </div>
-        <div className='col-12'>
-          <div className='mb-5'>
-            <label htmlFor='name' className='form-label'>
-              Note
-            </label>
-            <input
-              type='text'
-              id='note'
-              className='form-control form-control-solid'
-              placeholder='-'
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            />
-          </div>
+        <div className='col-12 mb-5'>
+          <label htmlFor='sell-price' className='form-label'>
+            Sell Price
+          </label>
+          <input
+            type='text'
+            id='sell-price'
+            className='form-control form-control-solid'
+            placeholder='-'
+            value={formatRupiah(sellPrice)}
+            readOnly
+          />
+        </div>
+        <div className='col-12 mb-5'>
+          <label htmlFor='note' className='form-label'>
+            Note
+          </label>
+          <input
+            type='text'
+            id='note'
+            className='form-control form-control-solid'
+            placeholder='-'
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
         </div>
         <div className='col-12'>
           <div className='row'>

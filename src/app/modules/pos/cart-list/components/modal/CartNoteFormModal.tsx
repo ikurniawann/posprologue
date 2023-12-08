@@ -1,6 +1,6 @@
 import { FC } from 'react'
 import { Modal } from 'react-bootstrap'
-import CartNoteForm from '../calculate/CartNoteForm'
+import CartNoteForm from '../form/CartNoteForm'
 
 type Props = {
   show: boolean

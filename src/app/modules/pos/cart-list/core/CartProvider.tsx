@@ -9,6 +9,7 @@ type CartContextType = {
     set_carts: (cart: Cart[]) => void;
     set_discount_total: (discount: number, discount_type: string) => void;
     set_customer: (customer: Customer) => void;
+    clear_transaction: () => void;
     cart?: Cart;
     cart_data: Cart[];
     calculate: CalculateCart;
@@ -125,11 +126,16 @@ export function CartProvider({ children }: CartProviderProps) {
         const dataCustomer = JSON.stringify(customer)
         localStorage.setItem('customer', dataCustomer!)
     }
+    
+    const clear_transaction = () => {
+        set_carts([])
+        set_customer(initialCustomer)
+    }
 
 
     return (
         <CartContext.Provider
-            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, calculate, remove_data, set_discount_total, set_customer, customer }}>
+            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, clear_transaction,calculate, remove_data, set_discount_total, set_customer, customer }}>
             {children}
         </CartContext.Provider>
     );
