@@ -7,9 +7,11 @@ import {TabProduct} from '../../tab/TabProduct'
 import {useMemo} from 'react'
 import {useQueryResponseData} from '../../category-list/core/CategoryProductQueryResponseProvider'
 import {useQueryRequest} from '../core/QueryRequestProvider'
+import { allCategory } from '../../category-list/core/_models'
 
 const ProductGrid = () => {
-  const productCategories = useQueryResponseData()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const productCategories = [allCategory, ...useQueryResponseData()]
   const {state} = useQueryRequest()
   const data = useMemo(() => productCategories, [productCategories])
   

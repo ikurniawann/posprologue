@@ -20,9 +20,13 @@ import { PaymentNoteModal } from './payment-note/component/PaymentNoteModal'
 import moment from 'moment'
 import { Customer, initialCustomer } from '../sales-marketing/customer/core/_models'
 import { ModalProvider, useSelectCustomerModal } from './customer/core/_ModalProvider'
+import { toast } from 'react-toastify'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { Spinner } from 'react-bootstrap'
+import { useSwal } from '@/app/core/SwalProvider'
 
 const PosList = () => {
-  const { cart, set_carts, cart_data, calculate, customer, set_customer } = useCartContext()
+  const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction } = useCartContext()
   const { set_payment } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
@@ -30,16 +34,25 @@ const PosList = () => {
   const [showDiscountTotalModal, setShowDiscountTotalModal] = useState<boolean>(false)
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false)
   const [showPaymentNoteModal, setShowPaymentNoteModal] = useState<boolean>(false)
+  const [isLoadingOrder, setLoadingOrder] = useState<boolean>(false)
+  const [isLoadingPayment, setLoadingPayment] = useState<boolean>(false)
   const { showModal, closeModal } = useSelectCustomerModal()
 
   const [config, setConfig] = useState<ILayout>(getLayout())
+
+  const {swal} = useSwal()
 
   const updateData = (fieldsToUpdate: Partial<ILayout>) => {
     const updatedData = { ...config, ...fieldsToUpdate }
     setConfig(updatedData)
   }
 
-  const handleTransaction = () => {
+  const handleTransaction = (order?: boolean) => {
+    if (order) {
+      setLoadingOrder(true)
+    } else {
+      setLoadingPayment(true)
+    }
 
     const localCart = localStorage.getItem('cart')
     const cartParseds = JSON.parse(localCart!);
@@ -76,28 +89,55 @@ const PosList = () => {
     createTransaction(body)
       .then((data: any) => {
 
-        const transaction_guid = data?.response?.data?.guid!
-        if (calculate.total_discount > 0) {
+        if (data?.response?.code === RESP.SUCCESS) {
 
-          const discount_type = calculate.total_discount_perc > 0 ? 'percentage' : 'amount'
-          const discount_value = discount_type === 'percentage' ? calculate.total_discount / 100 : calculate.total_discount
-          const body = {
-            transaction_guid: transaction_guid!,
-            discount: {
-              guid: '',
-              discount_type: discount_type, // percentage, amount
-              discount_value: discount_value.toString()
-            },
-            remarks: ''
+          const transaction_guid = data?.response?.data?.guid!
+          if (calculate.total_discount > 0) {
+
+            const discount_type = calculate.total_discount_perc > 0 ? 'percentage' : 'amount'
+            const discount_value = discount_type === 'percentage' ? calculate.total_discount / 100 : calculate.total_discount
+            const body = {
+              transaction_guid: transaction_guid!,
+              discount: {
+                guid: '',
+                discount_type: discount_type, // percentage, amount
+                discount_value: discount_value.toString()
+              },
+              remarks: ''
+            }
+
+            applyDiscount(body)
+
           }
 
-          applyDiscount(body)
-
+          if (order) {
+            clear_transaction()
+            swal!.fire({
+                    title: 'Order success',
+                    icon: 'success',
+                    buttonsStyling: false,
+                    confirmButtonText: 'Ok',
+                    customClass: {
+                      confirmButton: 'btn fw-bold btn-primary',
+                    },
+                  })
+          } else {
+            set_payment({ ...initialPayment, transaction_guid: transaction_guid })
+            setShowPaymentModal(true)
+          }
+          return
         }
-        set_payment({ ...initialPayment, transaction_guid: transaction_guid })
-        setShowPaymentModal(true)
+
+        toast.error(data?.response?.message_en)
       })
       .catch((err) => console.error(err))
+      .finally(() => {
+        if (order) {
+          setLoadingOrder(false)
+        } else {
+          setLoadingPayment(false)
+        }
+      })
   }
 
   const clearCustomer = () => {
@@ -231,7 +271,7 @@ const PosList = () => {
             <CartListHeader />
             <div className='card-body pt-0'>
               <CartListWrapper />
-              <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
+              {cart_data.length > 0 && <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
                 <div className='card-header'>
                   <h1
                     className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'
@@ -246,7 +286,7 @@ const PosList = () => {
                     Note
                   </h1>
                 </div>
-              </div>
+              </div>}
               {/* <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
                 <div className='card-header'>
                   <h1 className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'>Shipping</h1>
@@ -256,15 +296,24 @@ const PosList = () => {
               <div className='m-0'>
                 <div className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-12'>
                   <button
-                    disabled={cart_data.length === 0}
-                    className='btn btn-warning fs-2 w-50 py-4'>
-                    Order
+                    className='btn btn-warning fs-2 w-50 py-4'
+                    disabled={cart_data.length === 0 || isLoadingOrder}
+                    onClick={() => handleTransaction(true)}>
+                    {isLoadingOrder ? (
+                      <Spinner animation='border' color='white' size='sm' />
+                    ) : (
+                      'Order'
+                    )}
                   </button>
                   <button
-                    disabled={cart_data.length === 0}
+                    disabled={cart_data.length === 0 || isLoadingPayment}
                     className='btn btn-primary fs-2 w-50 py-4'
-                    onClick={handleTransaction}>
-                    Payment
+                    onClick={() => handleTransaction()}>
+                    {isLoadingPayment ? (
+                      <Spinner animation='border' color='white' size='sm' />
+                    ) : (
+                      'Payment'
+                    )}
                   </button>
                 </div>
               </div>

@@ -50,3 +50,12 @@ export const initialFilter: BaseRequest<FilterProductCategory> = {
   order: 'created_at',
   sort: 'DESC',
 }
+
+export const allCategory: ProductCategory = {
+  id: '',
+  name: 'All',
+  description: 'all',
+  order_number: 1,
+  code_category: '',
+  image_thumbnail_url: 'https://cdn-icons-png.flaticon.com/512/5110/5110754.png'
+}

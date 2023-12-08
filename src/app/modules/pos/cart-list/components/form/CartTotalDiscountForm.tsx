@@ -1,7 +1,8 @@
-import {FC, useState} from 'react'
+import {FC, useMemo, useState} from 'react'
 import {ModalProvider} from '../../../../order/core/_ModalProvider'
 import clsx from 'clsx'
 import { useCartContext } from '../../core/CartProvider'
+import { formatRupiah, removeDots } from '@/app/utils'
 
 type Props = {
   closeModal: () => void
@@ -12,20 +13,54 @@ const CartTotalDiscountForm: FC<Props> = ({ closeModal }) => {
   const [discountTotal, setDiscountTotal] = useState(0)
   const { calculate, set_discount_total } = useCartContext()
 
+  const getValue = useMemo(() => {
+    const inNum = parseInt(removeDots(discountTotal?.toString() || '0'))
+    return discountType === 'amount' ? formatRupiah(inNum ?? 0) : discountTotal
+  }, [discountTotal, discountType])
+
   const handleDiscount = (event) => {
-    let discount = parseFloat(event.target.value);
-    if(isNaN(discount)) {
-      discount = 0
+    let value = parseFloat(event.target.value?.replaceAll('.', ''))
+     if(isNaN(value)) {
+      value = 0
+    }
+    let price = value
+    if (price) {
+      try {
+        const product_price = (calculate.grand_total)
+        if (price > product_price) {
+          price = product_price
+        }
+      } catch (error) {
+        price = 0
+      }
+    } else {
+      price = 0
     }
 
-    if(discount>100 && discountType === 'percentage'){
-      discount = 100
-    }else if(discount>calculate.grand_total && discountType === 'amount'){
-      discount = calculate.grand_total
+    const percent = value > 100 ? 100 : value
+
+    set_discount_total(discountType === 'percentage' ? percent : price, discountType)
+    setDiscountTotal(discountType === 'percentage' ? percent : price)
+  }
+
+  const handleDiscountType = (type: string) => {
+
+    setDiscountType(type)
+
+    if (type === 'percentage') {
+
+      if (discountTotal > 100) {
+        setDiscountTotal(0)
+        set_discount_total(0, discountType)
+      }
+
+    } else {
+
+      setDiscountTotal(0)
+      set_discount_total(0, discountType)
+
     }
 
-    set_discount_total(discount, discountType)
-    setDiscountTotal(discount)
   }
 
   return (
@@ -39,7 +74,7 @@ const CartTotalDiscountForm: FC<Props> = ({ closeModal }) => {
             <div className='col-lg-2'>
               <div
                 className='position-relative overflow-hidden cursor-pointer'
-                onClick={() => setDiscountType('percentage')}
+                onClick={() => handleDiscountType('percentage')}
               >
                 <label
                   className={clsx(
@@ -59,7 +94,7 @@ const CartTotalDiscountForm: FC<Props> = ({ closeModal }) => {
             <div className='col-lg-2'>
               <div
                 className='position-relative overflow-hidden cursor-pointer'
-                onClick={() => setDiscountType('amount')}
+                onClick={() => handleDiscountType('amount')}
               >
                 <label
                   className={clsx(
@@ -85,7 +120,7 @@ const CartTotalDiscountForm: FC<Props> = ({ closeModal }) => {
               id='discount_total'
               className='form-control form-control-solid'
               placeholder='0'
-              value={discountTotal}
+              value={getValue}
               onChange={handleDiscount}
             />
           </div>
