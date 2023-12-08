@@ -42,6 +42,7 @@ const ProductPriceListSearchComponent = () => {
         <div className='card-title min-w-125px'>
           <FilterDropdownOutlet
             currentValue={selectedOutlet}
+            isClearable={false}
             onValueChange={(newValue) => {
               if (selectedOutlet?.value !== newValue?.value) {
                 swal

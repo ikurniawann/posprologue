@@ -16,9 +16,10 @@ type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
   onValueChange?: any
   className?: string
+  isClearable?: boolean
 }
 
-const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
+const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isClearable = true}) => {
   const {selectedOutlet, setSelectedOutlet} = useProductPrice()
   const {updateState} = useQueryRequest()
   const {currentUser} = useAuth()
@@ -115,7 +116,7 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange}) => {
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
       className='min-w-300px'
-      isClearable
+      isClearable={isClearable}
       isDisabled={filterDisabled}
       type='filled'
     />

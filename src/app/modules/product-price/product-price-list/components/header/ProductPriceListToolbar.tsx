@@ -8,11 +8,13 @@ import {toast} from 'react-toastify'
 import {useListView} from '../../../core/ListViewProvider'
 import {useProductPrice} from '../../../core/PriceProvider'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponseLoading} from '../../../core/QueryResponseProvider'
 import {createProductPrice, updateProductPrice} from '../../../core/_requests'
 import {ProductPriceListFilter} from './ProductPriceListFilter'
 
 const ProductPriceListToolbar = () => {
   const queryClient = new QueryClient()
+  const isLoading = useQueryResponseLoading()
   const {isFormValid, form, setForm, selectedOutlet} = useProductPrice()
   const {state, updateState} = useQueryRequest()
   const {setItemIdForUpdate} = useListView()
@@ -183,7 +185,7 @@ const ProductPriceListToolbar = () => {
       </button> */}
       <button
         className='btn btn-primary btn-sm ms-3'
-        disabled={!isFormValid}
+        disabled={!isFormValid || isLoading}
         type='button'
         onClick={handleCreateUpdatePrice}
       >
