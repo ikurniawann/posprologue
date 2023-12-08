@@ -28,7 +28,7 @@
     height: inherit;
     min-height: inherit;
 
-    &:first-child {
+    &:first-child &:not(.spanned) {
       padding-left: 0;
     }
 

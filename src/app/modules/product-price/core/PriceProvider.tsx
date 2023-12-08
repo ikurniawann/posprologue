@@ -42,12 +42,12 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
           const obj: any = {
             product_variant_sku: v.sku,
             price_guid: undefined,
-            price: 0,
-            sell_price: 0,
-            hpp: 0,
-            discount: 0,
+            price: '',
+            sell_price: '',
+            hpp: '',
+            discount: '',
             discount_type: {value: 'decimal', label: 'Decimal'},
-            minimal_stock: 0,
+            minimal_stock: '',
           }
 
           if (v.price?.length) {
@@ -76,23 +76,32 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
     let isValid = true
     let isAllEmpty = true
     form.forEach((x) => {
-      console.log({x})
       /**
        * jika sudah ada yang diisi, tapi yang lain tidak diisi, maka form tidak valid
        */
-      if (x.price || x.sell_price || x.hpp || x.discount || x.minimal_stock) {
-        isAllEmpty = false
+      if (x.price || x.hpp || x.discount || x.minimal_stock) {
+        console.log({x})
+        if (
+          !x.hpp?.toString().length ||
+          !x.discount?.toString().length ||
+          !x.minimal_stock?.toString().length
+        ) {
+          isValid = false
+        } else {
+          isAllEmpty = false
+        }
       }
-      if (!x.price) {
-        isValid = false
-      }
+      // if (x.price || x.sell_price || x.hpp || x.discount || x.minimal_stock) {
+      //   isAllEmpty = false
+      // }
+      // if (!x.price) {
+      //   isValid = false
+      // }
 
       /**
        * jika form masih kosong, tidak create/update apapun, button submit didisable
        */
     })
-
-    console.log({isValid})
 
     return !isAllEmpty && isValid
   }, [form])

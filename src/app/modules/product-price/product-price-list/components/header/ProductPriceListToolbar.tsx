@@ -1,7 +1,10 @@
 import {useSwal} from '@/app/core/SwalProvider'
 import {removeDots} from '@/app/utils'
+import {QUERIES} from '@/_metronic/helpers'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {useState} from 'react'
+import {useMemo, useState} from 'react'
+import {QueryClient} from 'react-query'
+import {toast} from 'react-toastify'
 import {useListView} from '../../../core/ListViewProvider'
 import {useProductPrice} from '../../../core/PriceProvider'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
@@ -9,6 +12,7 @@ import {createProductPrice, updateProductPrice} from '../../../core/_requests'
 import {ProductPriceListFilter} from './ProductPriceListFilter'
 
 const ProductPriceListToolbar = () => {
+  const queryClient = new QueryClient()
   const {isFormValid, form, setForm, selectedOutlet} = useProductPrice()
   const {state, updateState} = useQueryRequest()
   const {setItemIdForUpdate} = useListView()
@@ -17,6 +21,8 @@ const ProductPriceListToolbar = () => {
   }
 
   const {swal} = useSwal()
+
+  const updatedQuery = useMemo(() => state, [state])
 
   const getPriceSell = (price, discount, discount_type) => {
     let priceSell = 0
@@ -43,7 +49,7 @@ const ProductPriceListToolbar = () => {
       const createPrice: any[] = [],
         updatePrice: any[] = []
       form.forEach((x) => {
-        if (!x.price_guid) {
+        if (!x.price_guid && x.price && x.price?.toString().length) {
           createPrice.push(x)
         } else {
           updatePrice.push(x)
@@ -64,12 +70,12 @@ const ProductPriceListToolbar = () => {
               price: [
                 {
                   outlet_id: selectedOutlet?.value,
-                  hpp: parseInt(removeDots(x.hpp?.toString())),
+                  hpp: parseInt(removeDots(x.hpp?.toString() || 0)),
                   price: parseInt(removeDots(x.price?.toString())),
-                  discount: parseInt(removeDots(x.discount?.toString())),
+                  discount: parseInt(removeDots(x.discount?.toString() || 0)),
                   discount_type: x.discount_type?.value,
-                  sell_price: getPriceSell(x.price, x.discount, x.discount_type),
-                  minimal_stock: parseInt(x.minimal_stock),
+                  sell_price: getPriceSell(x.price || 0, x.discount || 0, x.discount_type),
+                  minimal_stock: parseInt(x.minimal_stock || 0),
                 },
               ],
             }
@@ -105,15 +111,25 @@ const ProductPriceListToolbar = () => {
       }
 
       if (isUpdateSuccess && isCreateSuccess) {
-        swal?.fire({
-          html: 'Data Price berhasil diubah',
-          icon: 'success',
-          buttonsStyling: false,
-          confirmButtonText: 'Tutup',
-          customClass: {
-            confirmButton: 'btn fw-bold btn-danger',
-          },
-        })
+        // swal?.fire({
+        //   html: 'Data Price berhasil diubah',
+        //   icon: 'success',
+        //   buttonsStyling: false,
+        //   confirmButtonText: 'Tutup',
+        //   customClass: {
+        //     confirmButton: 'btn fw-bold btn-danger',
+        //   },
+        // })
+        toast.success('Data Price berhasil diubah')
+        queryClient.invalidateQueries([
+          `${QUERIES.PRODUCT_PRICE_LIST}-${JSON.stringify({
+            ...updatedQuery,
+            filter: {
+              ...updatedQuery.filter,
+              set_outlet_id: Boolean(updatedQuery.filter?.outlet_id),
+            },
+          })}`,
+        ])
       }
     } catch (error) {
       console.error(error)
