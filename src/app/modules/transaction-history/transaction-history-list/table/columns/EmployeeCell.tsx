@@ -1,12 +1,13 @@
 import { FC } from 'react'
-import { Transfer } from '../../core/_models'
+import { TransactionHistory } from '../../core/_models'
 
 type Props = {
-  data: Transfer
+  data: TransactionHistory
 }
 
 const EmployeeCell: FC<Props> = ({data}) => {
-  return <div className='d-flex align-data-center'>{data?.pic_request_name || '-'}</div>
+  // return <div className='d-flex align-data-center'>{data?.employee_name || '-'}</div>
+  return <div className='d-flex align-data-center'>-</div>
 }
 
 export { EmployeeCell }

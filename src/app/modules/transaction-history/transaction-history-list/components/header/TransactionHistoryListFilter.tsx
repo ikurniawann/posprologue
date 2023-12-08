@@ -11,15 +11,11 @@ import { KTIcon } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../core/QueryResponseProvider'
 import { initialFilter } from '../../core/_models'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const optionsStatus = [
-  {value: 'Draft Request', label: 'Draft Request'},
-  // {value: 'Draft Transfer', label: 'Draft Transfer'},
-  {value: 'Request', label: 'Request'},
-  {value: 'Rejected', label: 'Rejected'},
-  {value: 'In Process', label: 'In Process'},
-  {value: 'Finished', label: 'Finished'},
+  {value: 'Awaiting Payment', label: 'Awaiting Payment'},
+  {value: 'Completed', label: 'Completed'},
+  {value: 'Partialy Paid', label: 'Partialy Paid'},
 ]
 
 const TransactionHistoryListFilter = () => {
@@ -44,20 +40,18 @@ const TransactionHistoryListFilter = () => {
     ) {
       setFilterValue({
         ...initialFilter.filter,
-        outlet_request_guid: currentUser?.detail_data?.outlet?.outlet_id
+        param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
           ? currentUser?.detail_data?.outlet?.outlet_id
           : '',
-        set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
       })
       updateState({
         filter: {
           ...initialFilter.filter,
-          outlet_request_guid: currentUser?.detail_data?.outlet?.outlet_id
+          param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
             ? currentUser?.detail_data?.outlet?.outlet_id
             : '',
-          set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-          set_status_transfer: true,
-          status_transfer: ['Draft Request', 'Request', 'Rejected', 'In Process', 'Finished'],
+          set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
         },
         ...updateState,
       })
@@ -86,21 +80,19 @@ const TransactionHistoryListFilter = () => {
 
     setFilterValue({
       ...initialFilter.filter,
-      outlet_request_guid: currentUser?.detail_data?.outlet?.outlet_id
+      param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
         ? currentUser?.detail_data?.outlet?.outlet_id
         : '',
-      set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
     })
 
     updateState({
       filter: {
         ...initialFilter.filter,
-        outlet_request_guid: currentUser?.detail_data?.outlet?.outlet_id
+        param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
           ? currentUser?.detail_data?.outlet?.outlet_id
           : '',
-        set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-        set_status_transfer: true,
-        status_transfer: ['Draft Request', 'Request', 'Rejected', 'In Process', 'Finished'],
+        set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
       },
       ...updateState,
     })
@@ -126,33 +118,33 @@ const TransactionHistoryListFilter = () => {
 
       setFilterValue({
         ...filterValue,
-        set_status_transfer: Boolean(statusList.length > 0),
-        status_transfer: statusList,
+        set_status: Boolean(statusList.length > 0),
+        param_status: statusList,
       })
     }
   }
 
-  const handleCallbackRequest = (start: moment.Moment, end: moment.Moment) => {
+  const handleCallbackTransaction = (start: moment.Moment, end: moment.Moment) => {
     setStartDateRequest(start)
     setEndDateRequest(end)
     setFilterValue({
       ...filterValue,
-      set_request_start_date: Boolean(start),
-      set_request_end_date: Boolean(end),
-      request_start_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      request_end_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      set_start_transaction_date: Boolean(start),
+      set_end_transaction_date: Boolean(end),
+      param_start_transaction_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      param_end_transaction_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
     })
   }
 
-  const handleCallbackTransfer = (start: moment.Moment, end: moment.Moment) => {
+  const handleCallbackPayment = (start: moment.Moment, end: moment.Moment) => {
     setStartDateTransfer(start)
     setEndDateTransfer(end)
     setFilterValue({
       ...filterValue,
-      set_transfer_start_date: Boolean(start),
-      set_transfer_end_date: Boolean(end),
-      transfer_start_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      transfer_end_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      set_start_payment_date: Boolean(start),
+      set_end_payment_date: Boolean(end),
+      param_start_payment_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      param_end_payment_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
     })
   }
 
@@ -185,13 +177,13 @@ const TransactionHistoryListFilter = () => {
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Transfer Number:</label>
                   <InputGroup
-                    placeholder='Transfer Number'
-                    value={filterValue?.transfer_number}
+                    placeholder='ID Transaction'
+                    value={filterValue?.param_transaction_number}
                     onChange={(e) =>
                       setFilterValue({
                         ...filterValue,
-                        transfer_number: e.target.value,
-                        set_transfer_number: Boolean(e.target.value),
+                        param_transaction_number: e.target.value,
+                        set_transaction_number: Boolean(e.target.value),
                       })
                     }
                   />
@@ -211,7 +203,7 @@ const TransactionHistoryListFilter = () => {
                 </div>
               </div>
 
-              <div className='col-6'>
+              {/* <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Outlet Request:</label>
                   <FilterDropdownOutlet
@@ -231,11 +223,11 @@ const TransactionHistoryListFilter = () => {
                     )}
                   />
                 </div>
-              </div>
+              </div> */}
 
               <div className='col-6'>
                 <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Request Date:</label>
+                  <label className='form-label fs-6 fw-bold'>Transaction Date:</label>
                   <div className='d-flex align-items-center position-relative w-100'>
                     <DateRangePicker
                       initialSettings={{
@@ -266,7 +258,7 @@ const TransactionHistoryListFilter = () => {
                           ],
                         },
                       }}
-                      onCallback={handleCallbackRequest}
+                      onCallback={handleCallbackTransaction}
                     >
                       <div className={clsx('position-relative w-100')}>
                         <span className='form-control form-control-solid w-100'>{`${startDateRequest.format(
@@ -288,7 +280,7 @@ const TransactionHistoryListFilter = () => {
                 </div>
               </div>
 
-              <div className='col-6'>
+              {/* <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Outlet Source:</label>
                   <FilterDropdownOutlet
@@ -305,11 +297,11 @@ const TransactionHistoryListFilter = () => {
                     isDisabled={false}
                   />
                 </div>
-              </div>
+              </div> */}
 
               <div className='col-6'>
                 <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Transfer Date:</label>
+                  <label className='form-label fs-6 fw-bold'>Payment Date:</label>
                   <DateRangePicker
                     initialSettings={{
                       startDate: startDateTransfer
@@ -336,7 +328,7 @@ const TransactionHistoryListFilter = () => {
                         ],
                       },
                     }}
-                    onCallback={handleCallbackTransfer}
+                    onCallback={handleCallbackPayment}
                   >
                     <div className={clsx('position-relative w-100')}>
                       <span className='form-control form-control-solid w-100'>{`${startDateTransfer.format(
