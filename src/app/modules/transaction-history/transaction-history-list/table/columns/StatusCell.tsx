@@ -1,39 +1,30 @@
 import { capitalizeEachWord } from '@/app/utils'
 import { FC } from 'react'
-import { Transfer } from '../../core/_models'
+import { TransactionHistory } from '../../core/_models'
 
 type Props = {
-  data: Transfer
+  data: TransactionHistory
 }
 
 const StatusCell: FC<Props> = ({data}) => {
   const renderStatus = () => {
-    let className = 'badge badge-secondary'
+    let className = 'badge badge-info'
 
-    switch (data?.status_transfer?.toLowerCase()) {
-      case 'request':
-        className = 'badge badge-dark'
+    switch (data?.status_transaction?.toLowerCase()) {
+      case 'awaiting payment':
+        className = 'badge badge-info'
         break
-      case 'rejected':
-        className = 'badge badge-danger'
-        break
-      case 'draft request':
-        className = 'badge badge-secondary'
-        break
-      case 'draft transfer':
-        className = 'badge badge-secondary'
-        break
-      case 'in process':
+      case 'partialy paid':
         className = 'badge badge-primary'
         break
-      case 'finished':
+      case 'completed':
         className = 'badge badge-success'
         break
       default:
         break
     }
 
-    return <span className={className}>{capitalizeEachWord(data?.status_transfer || '')}</span>
+    return <span className={className}>{capitalizeEachWord(data?.status_transaction || '')}</span>
   }
   return <div className='d-flex align-items-center text-nowrap'>{renderStatus()}</div>
 }

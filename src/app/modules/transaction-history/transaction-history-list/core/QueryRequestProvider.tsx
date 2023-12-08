@@ -1,11 +1,11 @@
-import {WithChildren} from '@/_metronic/helpers'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {createContext, FC, useContext, useState} from 'react'
-import {FilterTransfer, initialFilter} from './_models'
+import { WithChildren } from '@/_metronic/helpers'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { createContext, FC, useContext, useState } from 'react'
+import { FilterTransactionHistory, initialFilter } from './_models'
 
 type ProductQueryRequestContextProps = {
-  state: BaseRequest<FilterTransfer>
-  updateState: (updates: Partial<BaseRequest<FilterTransfer>>) => void
+  state: BaseRequest<FilterTransactionHistory>
+  updateState: (updates: Partial<BaseRequest<FilterTransactionHistory>>) => void
 }
 
 const initialQueryRequest = {
@@ -16,10 +16,12 @@ const initialQueryRequest = {
 const QueryRequestContext = createContext<ProductQueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const [state, setState] = useState<BaseRequest<FilterTransfer>>(initialQueryRequest.state)
+  const [state, setState] = useState<BaseRequest<FilterTransactionHistory>>(
+    initialQueryRequest.state
+  )
 
-  const updateState = (updates: Partial<BaseRequest<FilterTransfer>>) => {
-    const updatedState = {...state, ...updates} as BaseRequest<FilterTransfer>
+  const updateState = (updates: Partial<BaseRequest<FilterTransactionHistory>>) => {
+    const updatedState = {...state, ...updates} as BaseRequest<FilterTransactionHistory>
     setState(updatedState)
   }
 
@@ -31,4 +33,5 @@ const QueryRequestProvider: FC<WithChildren> = ({children}) => {
 }
 
 const useQueryRequest = () => useContext(QueryRequestContext)
-export {QueryRequestProvider, useQueryRequest}
+export { QueryRequestProvider, useQueryRequest }
+

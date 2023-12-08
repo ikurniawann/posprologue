@@ -13,6 +13,7 @@ import {Logout, AuthPage, useAuth} from '../modules/auth'
 import {App} from '../App'
 import OrderWrapper from '../modules/order/Order'
 import RatingWrapper from '../modules/rating/Rating'
+import ForgotPasswordWrapper from '../modules/auth/forgot-password/ForgotPasswordPage'
 
 /**
  * Base URL of the website.
@@ -29,6 +30,7 @@ const AppRoutes: FC = () => {
         <Route element={<App />}>
           <Route path='error/*' element={<ErrorsPage />} />
           <Route path='logout' element={<Logout />} />
+          <Route path='auth/form-forgot-password' element={<ForgotPasswordWrapper />} />
           {currentUser && token ? (
             <>
               <Route path='/*' element={<PrivateRoutes />} />

@@ -18,8 +18,8 @@ const TransactionHistoryListSearchComponent = () => {
         updateState({
           filter: {
             ...state.filter,
-            transfer_number: searchTerm,
-            set_transfer_number: Boolean(searchTerm),
+            param_transaction_number: searchTerm,
+            set_transaction_number: Boolean(searchTerm),
           },
           ...updateState,
         })
@@ -38,7 +38,7 @@ const TransactionHistoryListSearchComponent = () => {
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14 me-5'
           placeholder='Search ID Transaction'
-          value={state.filter?.transfer_number}
+          value={state.filter?.param_transaction_number}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>

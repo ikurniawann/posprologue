@@ -1,18 +1,17 @@
-import {FC, lazy, Suspense} from 'react'
-import {Navigate, Route, Routes} from 'react-router-dom'
+import { FC, lazy, Suspense } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import TopBarProgress from 'react-topbar-progress-indicator'
-import {getCSSVariableValue} from '../../_metronic/assets/ts/_utils'
-import {WithChildren} from '../../_metronic/helpers'
-import {MasterLayout} from '../../_metronic/layout/MasterLayout'
-import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
-import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
-// import EmployeePage from '../modules/human-resources/employee/EmployeePage'
+import { getCSSVariableValue } from '../../_metronic/assets/ts/_utils'
+import { WithChildren } from '../../_metronic/helpers'
+import { MasterLayout } from '../../_metronic/layout/MasterLayout'
+import { DashboardWrapper } from '../modules/apps/dashboard/DashboardWrapper'
+import { DashboardForecastWrapper } from '../modules/dashboard-forecast/DashboardForecastWrapper'
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
-import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
-import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
+import { RushHourWrapper } from '../modules/report-rush-hour/RushHourWrapper'
+import { TrendAnalysisWrapper } from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
-import {MenuTestPage} from '../pages/MenuTestPage'
+import { MenuTestPage } from '../pages/MenuTestPage'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
@@ -373,4 +372,5 @@ const SuspensedView: FC<WithChildren> = ({children}) => {
   return <Suspense fallback={<TopBarProgress />}>{children}</Suspense>
 }
 
-export {PrivateRoutes}
+export { PrivateRoutes }
+

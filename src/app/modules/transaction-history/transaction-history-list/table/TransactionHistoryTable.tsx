@@ -8,7 +8,7 @@ import {
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../core/QueryResponseProvider'
-import { Transfer } from '../core/_models'
+import { TransactionHistory } from '../core/_models'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { transactionHistoryColumns } from './columns/_columns'
@@ -40,14 +40,14 @@ const TransactionHistoryTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<Transfer>) => (
+              {headers.map((column: ColumnInstance<TransactionHistory>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<Transfer>, i) => {
+              rows.map((row: Row<TransactionHistory>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })

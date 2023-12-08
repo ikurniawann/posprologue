@@ -2,12 +2,12 @@ import clsx from 'clsx'
 import { FC, PropsWithChildren, useMemo } from 'react'
 import { HeaderProps } from 'react-table'
 import { useQueryRequest } from '../../core/QueryRequestProvider'
-import { Transfer, initialFilter } from '../../core/_models'
+import { TransactionHistory, initialFilter } from '../../core/_models'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<Transfer>>
+  tableProps: PropsWithChildren<HeaderProps<TransactionHistory>>
 }
 const UserCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
