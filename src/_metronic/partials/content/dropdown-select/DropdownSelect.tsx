@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {FC, FocusEventHandler, ReactNode} from 'react'
+import {FC, FocusEventHandler, Key, ReactNode} from 'react'
 import Select, {ActionMeta, GroupBase, OptionsOrGroups, components, Options} from 'react-select'
 import Creatable from 'react-select/creatable'
 
@@ -19,6 +19,8 @@ type Props = {
   defaultValue?: any
   className?: string | undefined
   type?: 'filled' | 'default'
+  isLoading?: boolean
+  selectKey?: string
 }
 
 const DropdownSelect: FC<Props> = ({
@@ -37,11 +39,14 @@ const DropdownSelect: FC<Props> = ({
   defaultValue,
   className,
   type = 'default',
+  isLoading,
+  selectKey,
 }) => {
   if (type === 'filled') {
     return (
       <>
         <Select
+          key={selectKey}
           styles={{
             control: (provided) => ({
               ...provided,
@@ -83,6 +88,7 @@ const DropdownSelect: FC<Props> = ({
           options={options}
           onChange={onChange}
           onBlur={onBlur}
+          isLoading={isLoading}
           placeholder={
             <span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>
           }
@@ -98,6 +104,7 @@ const DropdownSelect: FC<Props> = ({
   return (
     <>
       <Select
+        key={selectKey ?? ''}
         components={{
           IndicatorSeparator: null,
           Control: (props) => (
@@ -121,6 +128,7 @@ const DropdownSelect: FC<Props> = ({
         onBlur={onBlur}
         placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
         value={value}
+        isLoading={isLoading}
         isClearable={isClearable}
         isDisabled={isDisabled}
       />

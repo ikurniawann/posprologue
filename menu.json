@@ -20,8 +20,8 @@
             "icon": "dollar"
           },
           {
-            "name": "Sales vs Forecast",
-            "to": "/report/sales/sales-forecast",
+            "name": "Sales vs Budget",
+            "to": "/report/sales/sales-Budget",
             "icon": "dollar"
           },
           {
