@@ -7,6 +7,7 @@ import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response
 const ACCOUNTING_API_URL = '/accounting-services'
 const GET_INVOICE = '/invoice/list'
 const GET_INVOICE_BY_ID_URL = '/invoice'
+const GET_INVOICE_PAYMENT_BY_ID_URL = '/invoice-payment'
 
 const getSalesInvoices = (
   body: BaseRequest<FilterSalesInvoice>
@@ -40,4 +41,10 @@ const deleteSalesInvoice = (id: string): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-export {getSalesInvoices, createSalesInvoice, getSalesInvoiceById, updateSalesInvoice, deleteSalesInvoice}
+const createSalesInvoicePayment = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .post(`${ACCOUNTING_API_URL}${GET_INVOICE_PAYMENT_BY_ID_URL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+export {getSalesInvoices, createSalesInvoice, getSalesInvoiceById, updateSalesInvoice, deleteSalesInvoice, createSalesInvoicePayment}

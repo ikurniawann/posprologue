@@ -34,11 +34,11 @@ const optionsMailType = [
 ]
 
 const configurationScheme = Yup.object().shape({
-  tax_amount: Yup.string().nullable().default('0'),
-  service_amount: Yup.string().nullable().default('0'),
-  tax_order_number: Yup.number().nullable().default(1),
-  buffer_time: Yup.number().nullable().default(15),
-  expired_time: Yup.number().nullable().default(15),
+  // tax_amount: Yup.string().nullable().default('0'),
+  // service_amount: Yup.string().nullable().default('0'),
+  // tax_order_number: Yup.number().nullable().default(1),
+  // buffer_time: Yup.number().nullable().default(15),
+  // expired_time: Yup.number().nullable().default(15),
 })
 
 type ConfigurationInitialValue = {
@@ -191,7 +191,7 @@ const ConfigurationFormPage = () => {
           city_id: generalInformationFormValue?.city?.value,
           image_url: generalInformationFormValue.image_url,
           address: generalInformationFormValue.address,
-          phone_number: generalInformationFormValue.phone_number.toString(),
+          phone_number: generalInformationFormValue.phone_number?.toString(),
           email: generalInformationFormValue.email,
           url_website: generalInformationFormValue.url_website,
           url_instagram: generalInformationFormValue.url_instagram,
@@ -204,7 +204,7 @@ const ConfigurationFormPage = () => {
             if (data.response?.data) {
               if (organizationFormValid) {
                 const bodyOrganization = {
-                  bank_account: organizationFormValue?.bank_account.toString(),
+                  bank_account: organizationFormValue?.bank_account?.toString(),
                   organization_name: organizationFormValue?.organization_name?.label,
                   bank_name: organizationFormValue?.bank_name.value,
                 }
@@ -245,8 +245,8 @@ const ConfigurationFormPage = () => {
 
               createRequestBody.outlet_guid = data.response?.data?.guid
               createRequestBody.tax_order_number = values.tax_order_number
-              createRequestBody.service_amount = values.service_amount
-              createRequestBody.tax_amount = values.tax_amount
+              createRequestBody.service_amount = (Number.parseFloat(values.service_amount) / 100)?.toFixed(2) ?? '0'
+              createRequestBody.tax_amount = (Number.parseFloat(values.tax_amount) / 100)?.toFixed(2) ?? '0'
               createRequestBody.buffer_time = values.buffer_time
               createRequestBody.expired_time = values.expired_time
 
@@ -284,7 +284,7 @@ const ConfigurationFormPage = () => {
           city_id: generalInformationFormValue?.city?.value,
           image_url: generalInformationFormValue.image_url,
           address: generalInformationFormValue.address,
-          phone_number: generalInformationFormValue.phone_number.toString(),
+          phone_number: generalInformationFormValue?.phone_number?.toString(),
           email: generalInformationFormValue.email,
           url_website: generalInformationFormValue.url_website,
           url_instagram: generalInformationFormValue.url_instagram,
@@ -294,7 +294,7 @@ const ConfigurationFormPage = () => {
           .then((data) => {
             if (organizationFormValid) {
               const bodyOrganization = {
-                bank_account: organizationFormValue?.bank_account.toString(),
+                bank_account: organizationFormValue?.bank_account?.toString(),
                 organization_name: organizationFormValue?.organization_name?.label,
                 bank_name: organizationFormValue?.bank_name.value,
               }
@@ -390,8 +390,8 @@ const ConfigurationFormPage = () => {
 
                 createRequestBody.outlet_guid = data.response?.data?.guid
                 createRequestBody.tax_order_number = configurationFormValue.tax_order_number
-                createRequestBody.service_amount = configurationFormValue.service_amount
-                createRequestBody.tax_amount = configurationFormValue.tax_amount
+                createRequestBody.service_amount = (Number.parseFloat(values?.service_amount ?? 0) / 100)?.toFixed(2) ?? '0'
+                createRequestBody.tax_amount = (Number.parseFloat(values?.tax_amount ?? 0) / 100)?.toFixed(2) ?? '0'
                 createRequestBody.buffer_time = configurationFormValue.buffer_time
                 createRequestBody.expired_time = configurationFormValue.expired_time
 
@@ -420,8 +420,8 @@ const ConfigurationFormPage = () => {
                 }
 
                 updateRequestBody.tax_order_number = values.tax_order_number
-                updateRequestBody.service_amount = values.service_amount
-                updateRequestBody.tax_amount = values.tax_amount
+                updateRequestBody.service_amount = (Number.parseFloat(values?.service_amount ?? 0) / 100)?.toFixed(2) ?? '0'
+                updateRequestBody.tax_amount = (Number.parseFloat(values?.tax_amount ?? 0) / 100)?.toFixed(2) ?? '0'
                 updateRequestBody.buffer_time = values.buffer_time
                 updateRequestBody.expired_time = values.expired_time
 
@@ -458,8 +458,8 @@ const ConfigurationFormPage = () => {
     if (id && data) {
       if (!configurationFormValue) {
         setValues({
-          tax_amount: data?.outlet_configuration?.tax_amount?.toString() || '0',
-          service_amount: data?.outlet_configuration?.service_amount?.toString() || '0',
+          tax_amount: ((data?.outlet_configuration?.tax_amount ?? 0) * 100)?.toString() || '0',
+          service_amount: ((data?.outlet_configuration?.service_amount ?? 0) * 100)?.toString() || '0',
           tax_order_number: data?.outlet_configuration?.tax_order_number || 1,
           buffer_time: data?.outlet_configuration?.buffer_time || 15,
           expired_time: data?.outlet_configuration?.expired_time || 15,

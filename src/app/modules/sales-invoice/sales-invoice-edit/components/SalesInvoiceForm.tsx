@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react'
+import { FC, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
@@ -17,12 +17,14 @@ import { useAuth } from '@/app/modules/auth'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import * as Yup from 'yup'
 import { FormikProvider, useFormik } from 'formik'
-import { createSalesInvoice, getSalesInvoiceById, updateSalesInvoice } from '../../core/_requests'
+import { createSalesInvoice, getSalesInvoiceById, updateSalesInvoice, createSalesInvoicePayment } from '../../core/_requests'
 import { useQuery } from 'react-query'
 import { getPartnerOrganizations } from '@/app/modules/partner-organization/core/_requests'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
 import { Spinner } from 'react-bootstrap'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { formatRupiah, removeDots } from '@/app/utils'
 
 const optionsStatusInvoice = [
   { value: 'draft', label: 'Draft' },
@@ -108,6 +110,12 @@ const salesInvoiceInitialValue: SalesInvoiceRequest = {
   status: '' // awaiting for payment, draft
 }
 
+const paymentInvoiceInitialValue = {
+  invoice_id: '',
+  Amount: 0,
+  Memo: ''
+}
+
 
 const loadOutlet = async (inputValue: any) => {
   try {
@@ -162,6 +170,7 @@ const SalesInvoiceForm: FC = () => {
   const [transactions, setTransactions] = useState<Array<Transaction>>([])
   const [additionals, setAdditionals] = useState<any>([])
   const [discounts, setDiscounts] = useState<any>([])
+  const [valuePayment, setValuePayment] = useState(paymentInvoiceInitialValue)
 
   const additionalRef = useRef(null);
 
@@ -181,6 +190,7 @@ const SalesInvoiceForm: FC = () => {
   }
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [isPayment, setIsPayment] = useState<boolean>(false)
 
   const { data: response } = useQuery(
     `${QUERIES.SALES_INVOICE_LIST}-invoice-${id}`,
@@ -198,6 +208,26 @@ const SalesInvoiceForm: FC = () => {
     initialValues: salesInvoiceInitialValue,
     onSubmit: async (values) => {
       setSubmitting(true)
+
+      if(isPayment){
+        valuePayment.invoice_id = id!
+        createSalesInvoicePayment(valuePayment)
+        .then((data) => {
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/invoice/sales-invoice/list')
+            return
+          }
+
+          toast.error(data?.response?.message_en)
+        })
+        .catch((err) => console.error(err))
+        .finally(() => {
+          setSubmitting(false)
+        })
+
+        return
+      }
+
       values.tax = sumTax
       values.service_fee = sumService
       values.revenue = sumRevenue
@@ -253,6 +283,25 @@ const SalesInvoiceForm: FC = () => {
     isSubmitting,
     setSubmitting,
   } = formik
+
+
+  const getValue = useMemo(() => {
+    const inNum = parseInt(removeDots(valuePayment.Amount?.toString() || '0'))
+    return formatRupiah(inNum ?? 0)
+  }, [valuePayment.Amount])
+
+  const handleAmount = (event) => {
+    let value = parseFloat(event.target.value?.replaceAll('.', ''))
+    if (isNaN(value)) {
+      value = 0
+    }
+    let price = value
+    if (!price) {
+      price = 0
+    }
+
+    setValuePayment({ ...valuePayment, Amount: price })
+  }
 
   const sumAdditional = values.invoice_additional?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
   const sumDiscount = values.invoice_discount?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
@@ -327,11 +376,14 @@ const SalesInvoiceForm: FC = () => {
       ))
 
       setTransactions(transactionsData!)
+      if (location?.pathname?.includes('/payment')) {
+        setIsPayment(true)
+      }
     }
   }, [response])
 
   useEffect(() => {
-    if (location?.pathname?.includes('/detail')) {
+    if (location?.pathname?.includes('/detail') || location?.pathname?.includes('/payment')) {
       setIsReadOnly(true)
     }
   }, [location])
@@ -425,11 +477,14 @@ const SalesInvoiceForm: FC = () => {
                   <label className='required form-label'>Invoice Date</label>
                   <DateRangePicker
                     initialSettings={{
-                      singleDatePicker: true,
-                      showDropdowns: true,
+                      singleDatePicker: !isReadOnly,
+                      showDropdowns: !isReadOnly,
                       startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(start) => {
+                      if(isReadOnly){
+                        return
+                      }
                       setValues({ ...values, invoice_date: start.format('YYYY-MM-DD') + 'T00:00:00.000Z' })
                     }}
                   >
@@ -441,6 +496,7 @@ const SalesInvoiceForm: FC = () => {
                         placeholder={'Select Invoice Date'}
                         value={moment(values?.invoice_date!)?.format('DD MMMM yyyy')}
                         readOnly
+                        disabled={isReadOnly}
                       />
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
@@ -450,11 +506,14 @@ const SalesInvoiceForm: FC = () => {
                   <label className='required form-label'>Due Date</label>
                   <DateRangePicker
                     initialSettings={{
-                      singleDatePicker: true,
-                      showDropdowns: true,
+                      singleDatePicker: !isReadOnly,
+                      showDropdowns: !isReadOnly,
                       startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(due_date) => {
+                      if(isReadOnly){
+                        return
+                      }
                       setValues({ ...values, invoice_due_date: due_date.format('YYYY-MM-DD') + 'T00:00:00.000Z' })
                     }}
                   >
@@ -466,6 +525,7 @@ const SalesInvoiceForm: FC = () => {
                         placeholder={'Select Due Date'}
                         value={moment(values?.invoice_due_date!)?.format('DD MMMM yyyy')}
                         readOnly
+                        disabled={isReadOnly}
                       />
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
@@ -476,7 +536,7 @@ const SalesInvoiceForm: FC = () => {
                   <DropdownSelect
                     options={optionsTermofPayment}
                     placeholder='Select Term of Payment'
-                  // isDisabled={isView}
+                    isDisabled={isReadOnly}
                   // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
                   // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
                   />
@@ -485,11 +545,15 @@ const SalesInvoiceForm: FC = () => {
                   <label className='required form-label'>Transaction Start Date</label>
                   <DateRangePicker
                     initialSettings={{
-                      singleDatePicker: true,
-                      showDropdowns: true,
+                      singleDatePicker: !isReadOnly,
+                      showDropdowns: !isReadOnly,
                       startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(start) => {
+                      if(isReadOnly){
+                        return
+                      }
+
                       setFilterTransaction(
                         {
                           ...filterTransaction,
@@ -517,6 +581,7 @@ const SalesInvoiceForm: FC = () => {
                         placeholder={'Select Transaction Start Date'}
                         value={moment(filterTransaction.filter?.param_start_transaction_date!).format('DD MMMM yyyy')}
                         readOnly
+                        disabled={isReadOnly}
                       />
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
@@ -526,11 +591,14 @@ const SalesInvoiceForm: FC = () => {
                   <label className='required form-label'>Transaction End Date</label>
                   <DateRangePicker
                     initialSettings={{
-                      singleDatePicker: true,
-                      showDropdowns: true,
+                      singleDatePicker: !isReadOnly,
+                      showDropdowns: !isReadOnly,
                       startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(end) => {
+                      if(isReadOnly){
+                        return
+                      }
                       setFilterTransaction(
                         {
                           ...filterTransaction,
@@ -558,23 +626,24 @@ const SalesInvoiceForm: FC = () => {
                         placeholder={'Select Transaction End Date'}
                         value={moment(filterTransaction.filter?.param_end_transaction_date!).format('DD MMMM yyyy')}
                         readOnly
+                        disabled={isReadOnly}
                       />
                       <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                     </div>
                   </DateRangePicker>
                 </div>
                 {!isReadOnly && <div className='d-flex justify-content-end'>
-                <button
-                className='btn btn-primary'
-                type='button'
-                disabled={isSubmitting}
-                onClick={() => getTransactionList()}>
-                {isSubmitting ? (
-                  <Spinner animation='border' color='white' size='sm' />
-                ) : (
-                  'Generate'
-                )}
-              </button>
+                  <button
+                    className='btn btn-primary'
+                    type='button'
+                    disabled={isSubmitting}
+                    onClick={() => getTransactionList()}>
+                    {isSubmitting ? (
+                      <Spinner animation='border' color='white' size='sm' />
+                    ) : (
+                      'Generate'
+                    )}
+                  </button>
                 </div>}
               </div>
             </div>
@@ -764,7 +833,37 @@ const SalesInvoiceForm: FC = () => {
               </div>
             </div>
           </div>
-          {!isReadOnly && (
+          {isPayment && <div className='card card-flush py-4'>
+            <div className='card-header'>
+              <div className='card-title'>
+                <h2>Payment Invoice</h2>
+              </div>
+            </div>
+            <div className='card-body pt-0'>
+              <div className='row'>
+                <div className='col-8'>
+                  <div className='row col-6'>
+                    <div className='col-12 mb-5'>
+                      <InputGroup
+                        label='Amount'
+                        value={getValue}
+                        onChange={handleAmount}
+                      />
+                    </div>
+                    <div className='col-12 mb-5'>
+                      <InputGroup
+                        label='Memo'
+                        value={valuePayment.Memo}
+                        onChange={(e) => setValuePayment({ ...valuePayment, Memo: e.target.value })}
+                        required={false}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>}
+          {(!isReadOnly || isPayment) && (
             <div className='d-flex justify-content-end'>
               <Link to='/invoice/sales-invoice/list'>
                 <a href='#' className='btn btn-light me-5'>
@@ -778,7 +877,7 @@ const SalesInvoiceForm: FC = () => {
                 {isSubmitting ? (
                   <Spinner animation='border' color='white' size='sm' />
                 ) : (
-                  'Save Changes'
+                  isPayment? 'Payment' :'Save Changes'
                 )}
               </button>
             </div>

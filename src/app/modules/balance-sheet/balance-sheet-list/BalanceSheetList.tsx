@@ -71,13 +71,13 @@ const BalanceSheetListPage: FC = () => {
 
                       return <>
                         <td className='fw-bold'>
-                        <span className='col-12'>{`${balanceSheet.assets_liability}`}</span>
+                        <span className='col-12'>{`${balanceSheet.assets_liability ?? ''}`}</span>
                         </td>
                         <CustomRow row={row} key={`row-${i}-${row.id}`} />
                         {last &&
                           <tr>
                             <td style={{ paddingLeft: '0.75rem' }}>
-                              <span className='h5'>Total {balanceSheet.assets_liability}
+                              <span className='h5'>Total {balanceSheet.assets_liability ?? ''}
                               </span>
                             </td>
                             <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
