@@ -1,16 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { QUERIES, WITPaginationState, WithChildren } from '@/_metronic/helpers'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import {
-  AttendanceReport,
-  FilterAttendanceReport,
-  initialFilterAttendanceReportMonthly,
-} from '@/app/modules/human-resources/attendance/core/_models'
-import { getAttendanceReportMonthly } from '@/app/modules/human-resources/attendance/core/_requests'
-import { FC, createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { useQuery } from 'react-query'
-import { useQueryRequest } from './QueryRequestProvider'
+import {QUERIES, WITPaginationState, WithChildren} from '@/_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {getAttendanceReportMonthly} from '@/app/modules/human-resources/attendance/core/_requests'
+import {FC, createContext, useContext, useEffect, useMemo, useState} from 'react'
+import {useQuery} from 'react-query'
+import {useQueryRequest} from './QueryRequestProvider'
+import {getIamAccesses} from './_requests'
+import {IamAccess, IamAccessFilter, initialFilterIam} from './_models'
 
 /**
  * Begin: Initial Values
@@ -18,7 +15,7 @@ import { useQueryRequest } from './QueryRequestProvider'
 export const initialQueryResponse = {
   refetch: () => {},
   isLoading: false,
-  request: initialFilterAttendanceReportMonthly,
+  request: initialFilterIam,
 }
 
 /**
@@ -28,29 +25,29 @@ export const initialQueryResponse = {
  * called everywhere, as long as it wrapped inside the context
  */
 type QueryResponseContextProps = {
-  response?: BaseResponse<Array<AttendanceReport>> | undefined
+  response?: BaseResponse<Array<IamAccess>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterAttendanceReport>
+  request: BaseRequest<IamAccessFilter>
 }
 
 function createResponseContext<T>(initialState: QueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<AttendanceReport>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<IamAccess>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterAttendanceReport>>(state)
+  const [request, setRequest] = useState<BaseRequest<IamAccessFilter>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
     if (request !== updatedQuery) {
-      if (request.filter?.brand_name) setRequest(updatedQuery)
+      setRequest(updatedQuery)
     }
   }, [updatedQuery])
 
@@ -59,10 +56,9 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.ATTENDANCE_REPORT_MONTHLY}-${JSON.stringify(request)}`,
+    `${QUERIES.IAM_LIST}-${JSON.stringify(request)}`,
     () => {
-      if (request.filter?.brand_name && request.filter?.brand_name?.length > 0)
-        return getAttendanceReportMonthly(request)
+      return getIamAccesses(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
@@ -114,6 +110,5 @@ export {
   useQueryResponse,
   useQueryResponseData,
   useQueryResponseLoading,
-  useQueryResponsePagination
+  useQueryResponsePagination,
 }
-

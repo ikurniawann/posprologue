@@ -34,6 +34,7 @@ const QUERIES = {
   RAW_MATERIAL_STOCK_OPNAME_LIST: 'raw-material-stock-opname',
   SALES_INVOICE_LIST: 'sales-invoice',
   SIDEBAR_LIST: 'sidebar-list',
+  IAM_LIST: 'iam-list',
 }
 
 export {QUERIES}

@@ -110,14 +110,13 @@ const BookOrderPage: FC = () => {
   useEffect(() => {
     if (assignedOrderData?.response?.data?.length) {
       const orders = assignedOrderData?.response?.data?.map((order: any) => {
-        console.log({order})
         const startTime = moment(order.booking_date, 'yyyy-MM-DD HH:mm:ss')
         // const totalDuration = order.treatment.reduce(
         //   (partialSum, a) => partialSum + (a.duration || 0),
         //   0
         // )
         const endTime = moment(order.booking_date, 'yyyy-MM-DD HH:mm:ss')
-        endTime.add(60, 'minutes')
+        endTime.add(+order?.duration, 'minutes')
         return {
           start: startTime.toDate(),
           end: endTime.toDate(),

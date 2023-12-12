@@ -2,6 +2,7 @@ import {Column} from 'react-table'
 import {Sidebar} from '../../../core/_models'
 import {SidebarActionsCell} from './SidebarActionsCell'
 import {SidebarCustomHeader} from './SidebarCustomHeader'
+import {SidebarIconCell} from './SidebarIconCell'
 import {SidebarNameCell} from './SidebarNameCell'
 import {SidebarUrlPathCell} from './SidebarUrlPathCell'
 
@@ -19,6 +20,13 @@ const sidebarColumns: ReadonlyArray<Column<Sidebar>> = [
     id: 'text',
     Cell: (props) => {
       return <SidebarNameCell sidebar={props.data[props.row.index]} />
+    },
+  },
+  {
+    Header: (props) => <SidebarCustomHeader tableProps={props} title='Icon' />,
+    id: 'icon',
+    Cell: (props) => {
+      return <SidebarIconCell sidebar={props.data[props.row.index]} />
     },
   },
   {

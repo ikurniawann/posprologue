@@ -1,11 +1,13 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon, QUERIES } from '@/_metronic/helpers'
-import { useSwal } from '@/app/core/SwalProvider'
-import { FC, useEffect, useState } from 'react'
-import { useMutation, useQueryClient } from 'react-query'
-import { Link } from 'react-router-dom'
-import { useQueryResponse } from '../../core/QueryResponseProvider'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon, QUERIES} from '@/_metronic/helpers'
+import {useSwal} from '@/app/core/SwalProvider'
+import {FC, useEffect, useState} from 'react'
+import {useMutation, useQueryClient} from 'react-query'
+import {Link} from 'react-router-dom'
+import {useQueryResponse} from '../../core/QueryResponseProvider'
+import {toast} from 'react-toastify'
+import {deleteIamAccess} from '../../core/_requests'
 
 type Props = {
   id: string
@@ -25,17 +27,17 @@ const UserManagementActionsCell: FC<Props> = ({id}) => {
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteItem(id), {
+  const deleteItem = useMutation(() => deleteIamAccess(id), {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.OUTLET_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.IAM_LIST}-${JSON.stringify(request)}`])
     },
   })
 
   return (
     <>
-        <div className='d-flex justify-content-end flex-shrink-0'>
+      <div className='d-flex justify-content-end flex-shrink-0'>
         {/* <Link to={`/master-data/outlet/detail/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
           <KTIcon iconName='eye' className='fs-3 text-info'/>
@@ -46,7 +48,7 @@ const UserManagementActionsCell: FC<Props> = ({id}) => {
             <KTIcon iconName='pencil' className='fs-3 text-primary' />
           </a>
         </Link>
-        {/* <button
+        <button
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
           type='button'
           onClick={() => {
@@ -66,25 +68,25 @@ const UserManagementActionsCell: FC<Props> = ({id}) => {
               .then(async (value) => {
                 if (value.isConfirmed) {
                   await deleteItem.mutateAsync()
-                  swal.fire({
-                    title: 'Data berhasil dihapus',
-                    icon: 'success',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ok, mengerti!',
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
-                    },
-                  })
+                  toast.success('Data berhasil dihapus')
+                  // swal.fire({
+                  //   title: 'Data berhasil dihapus',
+                  //   icon: 'success',
+                  //   buttonsStyling: false,
+                  //   confirmButtonText: 'Ok, mengerti!',
+                  //   customClass: {
+                  //     confirmButton: 'btn fw-bold btn-primary',
+                  //   },
+                  // })
                 }
               })
           }}
         >
           <KTIcon iconName='trash' className='fs-3 text-danger' />
-        </button> */}
+        </button>
       </div>
     </>
   )
 }
 
-export { UserManagementActionsCell }
-
+export {UserManagementActionsCell}

@@ -11,7 +11,7 @@ import {KTCard, isNotEmpty} from '../../../../../_metronic/helpers'
 import {useDetailResponse} from '../core/DetailResponseProvider'
 import {useUserManagementForm} from '../core/UserManagementFormProvider'
 import {MenuAccess} from '../core/_model'
-import {createAccess, getAccessList} from '../core/_requests'
+import {createAccess, getAccessList, updateAccess} from '../core/_requests'
 import {DropdownBrand} from './DropdownBrand'
 import {DropdownJob} from './DropdownJob'
 import {MenuAccessItem} from './MenuAccessItem'
@@ -49,6 +49,9 @@ const UserManagementFormPage = () => {
   const {id} = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
 
+  const {data: detail} = useDetailResponse()
+  console.log({detail})
+
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {
     updateUserManagementFormValid,
@@ -76,21 +79,9 @@ const UserManagementFormPage = () => {
     validateOnMount: false,
     validateOnBlur: false,
     onSubmit: (values) => {
-      if (!id) {
-        let arrs: any[] = []
-        const populateAccesses = (obj): any => {
-          if (!obj?.sub_menu) {
-            arrs.push({
-              id: obj?.id,
-              is_create: obj?.has_access?.is_create,
-              is_update: obj?.has_access?.is_update,
-              is_delete: obj?.has_access?.is_delete,
-              is_read: obj?.has_access?.is_read,
-              is_change_project: obj?.has_access?.is_change_project,
-            })
-            return
-          }
-
+      let arrs: any[] = []
+      const populateAccesses = (obj): any => {
+        if (!obj?.sub_menu) {
           arrs.push({
             id: obj?.id,
             is_create: obj?.has_access?.is_create,
@@ -99,23 +90,35 @@ const UserManagementFormPage = () => {
             is_read: obj?.has_access?.is_read,
             is_change_project: obj?.has_access?.is_change_project,
           })
-          obj?.sub_menu?.forEach((x) => populateAccesses(x))
-        }
-        accesses.forEach((x) => {
-          populateAccesses(x)
-        })
-        const newAccesses = arrs
-        const createRequestBody = {
-          guid: '',
-          job_id: values?.job_title?.value,
-          brand_id: values?.brand?.value,
-          department_id: '',
-          outlet_id: '',
-          sub_brand_id: '',
-          group_id: '',
-          menu_access: newAccesses,
+          return
         }
 
+        arrs.push({
+          id: obj?.id,
+          is_create: obj?.has_access?.is_create,
+          is_update: obj?.has_access?.is_update,
+          is_delete: obj?.has_access?.is_delete,
+          is_read: obj?.has_access?.is_read,
+          is_change_project: obj?.has_access?.is_change_project,
+        })
+        obj?.sub_menu?.forEach((x) => populateAccesses(x))
+      }
+      accesses.forEach((x) => {
+        populateAccesses(x)
+      })
+      const newAccesses = arrs
+      const createRequestBody = {
+        // guid: '',
+        job_id: values?.job_title?.value,
+        brand_id: values?.brand?.value,
+        department_id: '',
+        outlet_id: '',
+        sub_brand_id: '',
+        group_id: '',
+        menu_access: newAccesses,
+      }
+
+      if (!id) {
         createAccess(createRequestBody)
           .then((d) => {
             if (d.response?.code === RESP.SUCCESS) {
@@ -136,47 +139,33 @@ const UserManagementFormPage = () => {
         return
       }
 
-      const updateRequestBody = {
-        start_date: values.start_date,
-        end_date: values.end_date,
-        share_profit_outlet: values.share_profit_outlet,
-        share_profit_partner: values.share_profit_partner,
-        service_charge_outlet: values.service_charge_outlet,
-        service_charge_partner: values.service_charge_partner,
-        signed_by: values.signed_by,
-        remarks: values.remarks,
-        file_upload: null,
-        additional: null,
-      }
-
-      // updatePartnershipContract(id, updateRequestBody)
-      //   .then((data) => {
-      //     navigate('/master-data/outlet/partnership-contract/list')
-      //   })
-      //   .catch((err) => console.error(err))
+      updateAccess(id, createRequestBody)
+        .then((d) => {
+          if (d?.response?.code === RESP.SUCCESS) {
+            toast.success('Access berhasil diperbarui')
+            navigate('/user-management/user-management/list')
+            return
+          }
+          toast.error(d?.response?.message_id)
+        })
+        .catch((err) => {
+          console.error(err)
+          if (isAxiosError(err)) {
+            toast.error(err?.response?.data?.response?.message_id || '')
+          }
+        })
     },
   })
 
-  // useEffect(() => {
-  //   if (id && data) {
-  //     setValues({
-  //       brand: {
-  //         value: data?.outlet_data?.guid,
-  //         label: data?.outlet_data?.name,
-  //       },
-  //       job_title: {
-  //         value: data?.partner_organization_data?.guid,
-  //         label: data?.partner_organization_data?.organization_name,
-  //       },
-  //     })
-  //   }
-  // }, [id, data])
-
   useEffect(() => {
-    if (id) {
-      refetch()
+    if (detail) {
+      setValues({
+        brand: {label: detail?.brand_id?.name, value: detail?.brand_id?.id},
+        job_title: {label: detail?.job_id?.name, value: detail?.job_id?.id},
+      })
+      updateAccesses(detail?.menu_access || [])
     }
-  }, [id])
+  }, [detail])
 
   useEffect(() => {
     if (location?.pathname?.includes('/detail')) {
@@ -265,9 +254,6 @@ const UserManagementFormPage = () => {
 
         {accesses.length > 0 &&
           accesses.map((x: MenuAccess) => {
-            if (x?.text?.toLowerCase() === 'product') {
-              console.log(x)
-            }
             return (
               <>
                 <MenuAccessItem menu={x} />

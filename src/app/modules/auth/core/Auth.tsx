@@ -11,9 +11,11 @@ import {
 import {LayoutSplashScreen} from '@/_metronic/layout/core'
 import {AuthModel, GenerateTokenRequest, ProfileModel, UserModel} from './_models'
 import * as authHelper from './AuthHelpers'
-import {doLogout, generateToken, getUserByToken} from './_requests'
-import {WithChildren} from '@/_metronic/helpers'
+import {doLogout, generateToken, getIamUserAccess, getUserByToken} from './_requests'
+import {groupMenusByLevelAndOrder, WithChildren} from '@/_metronic/helpers'
 import {useLocation} from 'react-router-dom'
+import {uniqBy} from 'lodash'
+import {MenuAccess} from '../../user-management/user-management-edit/core/_model'
 
 type AuthContextProps = {
   auth: AuthModel | undefined
@@ -21,6 +23,8 @@ type AuthContextProps = {
   saveAuth: (auth: AuthModel | undefined) => void
   currentUser: ProfileModel | undefined
   setCurrentUser: Dispatch<SetStateAction<ProfileModel | undefined>>
+  menuAccess: Array<MenuAccess>
+  saveMenuAccess: (accesses: Array<MenuAccess>) => void
   logout: () => void
 }
 
@@ -31,6 +35,8 @@ const initAuthContextPropsState = {
   currentUser: undefined,
   setCurrentUser: () => {},
   logout: () => {},
+  menuAccess: [],
+  saveMenuAccess: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -43,6 +49,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [auth, setAuth] = useState<AuthModel | undefined>(authHelper.getAuth())
   const [token, setToken] = useState<string | null>(authHelper.getToken())
   const [currentUser, setCurrentUser] = useState<ProfileModel | undefined>()
+  const [menuAccess, setMenuAccess] = useState<Array<MenuAccess>>([])
   const saveAuth = (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
@@ -71,25 +78,66 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   }
 
   return (
-    <AuthContext.Provider value={{auth, token, saveAuth, currentUser, setCurrentUser, logout}}>
+    <AuthContext.Provider
+      value={{
+        auth,
+        token,
+        saveAuth,
+        currentUser,
+        setCurrentUser,
+        logout,
+        menuAccess,
+        saveMenuAccess: setMenuAccess,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   )
 }
 
 const AuthInit: FC<WithChildren> = ({children}) => {
-  const {token, logout, setCurrentUser} = useAuth()
+  const {token, logout, setCurrentUser, saveMenuAccess} = useAuth()
   const didRequest = useRef(false)
   const [showSplashScreen, setShowSplashScreen] = useState(true)
   const location = useLocation()
+
   // We should request user by authToken (IN OUR EXAMPLE IT'S API_TOKEN) before rendering the application
   useEffect(() => {
+    const requestIam = async () => {
+      let hasAccessToThisPage = false
+      try {
+        const {data} = await getIamUserAccess()
+        const menuAccess = groupMenusByLevelAndOrder(data?.response?.data?.menu_access)
+        saveMenuAccess(menuAccess)
+        // const accessThisPage = menuAccess?.find((x) => x.url_path.includes(location.pathname))
+        // if (accessThisPage) {
+        //   const hasAccess = accessThisPage?.has_access
+        //   if (hasAccess?.is_create || hasAccess?.is_update || hasAccess?.is_delete) {
+        //     hasAccessToThisPage = true
+        //   }
+        // }
+
+        // if (!hasAccessToThisPage) {
+        //   window.location.href = '/404'
+        // }
+      } catch (error) {
+        console.error(error)
+      }
+    }
+
     const requestUser = async (apiToken: string) => {
       try {
         if (!didRequest.current) {
           const {data} = await getUserByToken(apiToken)
           if (data) {
             setCurrentUser(data?.response?.data)
+            if (
+              !location?.pathname?.startsWith('/order/') &&
+              !location?.pathname?.startsWith('/rating/') &&
+              location.pathname !== '/error/404'
+            ) {
+              requestIam()
+            }
           }
         }
       } catch (error) {
