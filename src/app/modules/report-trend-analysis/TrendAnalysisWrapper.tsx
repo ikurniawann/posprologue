@@ -3,6 +3,7 @@ import { KTCard } from '@/_metronic/helpers/components/KTCard'
 import { FC } from 'react'
 import { PageLink, PageTitle } from '../../../_metronic/layout/core'
 import TrendAnalysisOverview from './TrendAnalysisOverview'
+import { ReportTrendAnalysisListHeader } from './components/ReportTrendAnalysisListHeader'
 import { QueryRequestProvider } from './core/QueryRequestProvider'
 import { QueryResponseProvider } from './core/QueryResponseProvider'
 
@@ -38,9 +39,7 @@ const TrendAnalysisPage: FC = () => {
     <>
       <PageTitle breadcrumbs={usersBreadcrumbs}>Trend Analysis</PageTitle>
       <KTCard className='py-4 shadow-wit-2'>
-        <div className='card-header border-0'>
-          <div className='card-toolbar'>{/* <ReportTrendAnalysisListFilter /> */}</div>
-        </div>
+        <ReportTrendAnalysisListHeader />
       </KTCard>
       <TrendAnalysisOverview />
     </>
@@ -52,8 +51,8 @@ const TrendAnalysisWrapper: FC = () => {
     <>
       <QueryRequestProvider>
         <QueryResponseProvider>
-            <PageTitle breadcrumbs={[]}>Trend Analysis</PageTitle>
-            <TrendAnalysisPage />
+          <PageTitle breadcrumbs={[]}>Trend Analysis</PageTitle>
+          <TrendAnalysisPage />
         </QueryResponseProvider>
       </QueryRequestProvider>
     </>

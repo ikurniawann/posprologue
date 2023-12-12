@@ -18,12 +18,19 @@ export interface FilterReportTrendAnalysis {
 }
 
 export interface ReportTrendAnalysis {
+  summary_trend?: SummaryTrendClass;
   trend_product?: TrendProduct[]
   trend_transaction?: TrendTransaction[]
   trend_category?: TrendCategory[]
   trend_treatment?: TrendTreatment[]
   top_five_product?: TopFiveProduct[]
   top_five_therapist?: TopFiveTherapist[]
+}
+
+export interface SummaryTrendClass {
+  product?:     number;
+  transaction?: number;
+  sales?:       number;
 }
 
 export interface TrendTreatment {
@@ -58,12 +65,12 @@ export interface TrendCategory {
 }
 
 export interface TrendProduct {
-  date?: string
+  month?: string
   total_qty?: number
 }
 
 export interface TrendTransaction {
-  date?: string
+  month?: string
   total_sales?: number
   total_transaction?: number
 }
@@ -84,5 +91,5 @@ export const initialFilter: FilterReportTrendAnalysis = {
   set_outlet_id: false,
   outlet_id: [],
   start_date: '2023-01-01',
-  end_date: '2023-12-10',
+  end_date: '2023-12-31',
 }
