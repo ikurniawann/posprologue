@@ -1,172 +1,136 @@
-import {FC, useMemo, useState} from 'react'
-import clsx from 'clsx'
+import { FC, useMemo } from 'react'
 import { formatRupiah, removeDots } from '@/app/utils'
 import { ModalProvider } from '../../core/_ModalProvider'
+import * as Yup from 'yup'
+import { FormikProvider, useFormik } from 'formik'
+import { createSalesInvoicePayment } from '../../core/_requests'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { useNavigate } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { Spinner } from 'react-bootstrap'
 
 type Props = {
+  id: string
   closeModal: () => void
 }
 
-const salesInvoiceInitialValue = {
-  outlet_id: '',
-  outlet_name: '',
-  partner_id: '',
-  partner_name: '',
-  invoice_date: '0001-01-01T00:00:00Z',
-  invoice_due_date: '0001-01-01T00:00:00Z',
-  transaction_start_date: '0001-01-01T00:00:00Z',
-  transaction_end_date: '0001-01-01T00:00:00Z',
-  tax: 0, // FE sum total tax dari list trx
-  service_fee: 0, // FE sum total service fee dari trx
-  revenue: 0, // FE sum dari list trx
-  revenue_excluded_tax_service: 0, // Dari data trx (sum) // FE
-  revenue_share_outlet: 0, // calculate from BE (function)
-  revenue_share_partner: 0, // calculate from BE (function)
-  service_share_outlet: 0, // calculate from BE (function) 
-  service_share_partner: 0, // calculate from BE (function)
-  total_additional: 0,
-  total_discount: 0,
-  grand_total: 0,
-  total_payment: 0, // DEFAULT 0
-  outstanding: 0, // DEFAULT == grand_total
-  invoice_additional: [], // data list additional
-  invoice_discount: [], // data list dicount
-  invoice_detail: [], // data list trx
-  remarks: '',
-  status: '' // awaiting for payment, draft
+
+const paymentInvoiceScheme = Yup.object().shape({
+  Amount: Yup.string().required('Amount tidak boleh kosong'),
+})
+
+const paymentInvoiceInitialValue = {
+  invoice_id: '',
+  Amount: 0,
+  Memo: ''
 }
 
-const PaidForm: FC<Props> = ({ closeModal }) => {
-  const [discountType, setDiscountType] = useState('percentage')
-  const [discountTotal, setDiscountTotal] = useState(0)
-  // const { calculate, set_discount_total } = useCartContext()
+const PaidForm: FC<Props> = ({ id, closeModal }) => {
+  const navigate = useNavigate()
 
-  // const getValue = useMemo(() => {
-  //   const inNum = parseInt(removeDots(discountTotal?.toString() || '0'))
-  //   return discountType === 'amount' ? formatRupiah(inNum ?? 0) : discountTotal
-  // }, [discountTotal, discountType])
+  const formik = useFormik({
+    validationSchema: paymentInvoiceScheme,
+    initialValues: paymentInvoiceInitialValue,
+    validateOnBlur: false,
+    validateOnChange: false,
+    onSubmit: async (values) => {
+      setSubmitting(true)
+      values.invoice_id = id
+     
+      createSalesInvoicePayment(values)
+        .then((data) => {
+          if (data?.response?.code === RESP.SUCCESS) {
+            closeModal()
+            navigate('/invoice/sales-invoice/list')
+            return
+          }
 
-  // const handleDiscount = (event) => {
-  //   let value = parseFloat(event.target.value?.replaceAll('.', ''))
-  //    if(isNaN(value)) {
-  //     value = 0
-  //   }
-  //   let price = value
-  //   if (price) {
-  //     try {
-  //       const product_price = (calculate.grand_total)
-  //       if (price > product_price) {
-  //         price = product_price
-  //       }
-  //     } catch (error) {
-  //       price = 0
-  //     }
-  //   } else {
-  //     price = 0
-  //   }
+          toast.error(data?.response?.message_en)
+        })
+        .catch((err) => console.error(err))
+        .finally(() => {
+          setSubmitting(false)
+        })
+    },
+  })
 
-  //   const percent = value > 100 ? 100 : value
+  const {
+    handleChange,
+    handleBlur,
+    values,
+    errors,
+    handleSubmit,
+    setValues,
+    isSubmitting,
+    setSubmitting,
+  } = formik
 
-  //   set_discount_total(discountType === 'percentage' ? percent : price, discountType)
-  //   setDiscountTotal(discountType === 'percentage' ? percent : price)
-  // }
+  const getValue = useMemo(() => {
+    const inNum = parseInt(removeDots(values.Amount?.toString() || '0'))
+    return formatRupiah(inNum ?? 0)
+  }, [values.Amount])
 
-  // const handleDiscountType = (type: string) => {
+  const handleAmount = (event) => {
+    let value = parseFloat(event.target.value?.replaceAll('.', ''))
+    if (isNaN(value)) {
+      value = 0
+    }
+    let price = value
+    if (!price) {
+      price = 0
+    }
 
-  //   setDiscountType(type)
-
-  //   if (type === 'percentage') {
-
-  //     if (discountTotal > 100) {
-  //       setDiscountTotal(0)
-  //       set_discount_total(0, discountType)
-  //     }
-
-  //   } else {
-
-  //     setDiscountTotal(0)
-  //     set_discount_total(0, discountType)
-
-  //   }
-
-  // }
+    setValues({ ...values, Amount: price })
+  }
 
   return (
     <ModalProvider>
-      {/* <div className='row'>
-        <div className='col-12'>
-          <label htmlFor='name' className='form-label'>
-            Discount Type
-          </label>
-          <div className='row mt-2'>
-            <div className='col-lg-2'>
-              <div
-                className='position-relative overflow-hidden cursor-pointer'
-                onClick={() => handleDiscountType('percentage')}
-              >
-                <label
-                  className={clsx(
-                    'btn btn-outline btn-outline-dashed btn-outline-default p-2 d-flex align-items-center mb-10',
-                    {
-                      'border-primary text-primary bi-primary': discountType === 'percentage',
-                      bi: discountType !== 'percentage',
-                    }
-                  )}
-                  htmlFor='kt_create_account_form_account_type_personal'
-                >
-                  <i className='ki-solid ki-percentage fs-3x me-5'></i>
-                </label>
-              </div>
+      <FormikProvider value={formik}>
+        <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
+          <div className='row'>
+            <div className='col-12 mb-5'>
+              <InputGroup
+                label='Amount'
+                isValid={!Boolean(errors?.Amount)}
+                errorMessage={errors?.Amount}
+                value={getValue}
+                onChange={handleAmount}
+                onBlur={handleBlur('amount')}
+              />
             </div>
-
-            <div className='col-lg-2'>
-              <div
-                className='position-relative overflow-hidden cursor-pointer'
-                onClick={() => handleDiscountType('amount')}
-              >
-                <label
-                  className={clsx(
-                    'btn btn-outline btn-outline-dashed btn-outline-default p-2 d-flex align-items-center mb-10',
-                    {
-                      'border-primary text-primary bi-primary': discountType === 'amount',
-                      bi: discountType !== 'amount',
-                    }
-                  )}
-                  htmlFor='kt_create_account_form_account_type_personal'
-                >
-                  <i className='ki-solid ki-dollar fs-3x me-5'></i>
-                </label>
-              </div>
+            <div className='col-12 mb-5'>
+              <InputGroup
+                label='Memo'
+                isValid={!Boolean(errors?.Memo)}
+                errorMessage={errors?.Memo}
+                value={values.Memo}
+                onChange={handleChange('Memo')}
+                onBlur={handleBlur('Memo')}
+                required={false}
+              />
             </div>
-          </div>
-          <div className='mb-5'>
-            <label htmlFor='name' className='form-label'>
-              Discount Total
-            </label>
-            <input
-              type='number'
-              id='discount_total'
-              className='form-control form-control-solid'
-              placeholder='0'
-              value={getValue}
-              onChange={handleDiscount}
-            />
-          </div>
-        </div>
-        <div className='col-12'>
-            <div className='row'>
-              <div className='col-6'/>
-              <div className='col-6'>
-                <div className='d-flex justify-content-end gap-3'>
-                  <button className='btn btn-primary' onClick={closeModal}>Save</button>
-                  <button className='btn btn-secondary' onClick={closeModal}>
-                    Cancel
-                  </button>
+            <div className='col-12'>
+              <div className='row'>
+                <div className='col-6' />
+                <div className='col-6'>
+                  <div className='d-flex justify-content-end gap-3'>
+                    <button className='btn btn-primary' type='submit' disabled={isSubmitting}>
+                      {isSubmitting ? (
+                        <Spinner animation='border' color='white' size='sm' />
+                      ) : (
+                        'Payment'
+                      )}</button>
+                    <button className='btn btn-secondary' type='button' onClick={closeModal}>
+                      Cancel
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-      </div> */}
+        </form>
+      </FormikProvider>
     </ModalProvider>
   )
 }

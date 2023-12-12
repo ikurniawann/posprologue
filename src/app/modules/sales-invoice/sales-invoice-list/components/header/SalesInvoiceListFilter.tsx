@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import {useEffect} from 'react'
+import { useEffect } from 'react'
 import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../_metronic/helpers'
 
@@ -59,8 +59,8 @@ const ChartOfAccountListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Full Name'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+            // value={searchTerm}
+            // onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -72,8 +72,8 @@ const ChartOfAccountListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Phone Number'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+            // value={searchTerm}
+            // onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -85,8 +85,8 @@ const ChartOfAccountListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Phone Number'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+            // value={searchTerm}
+            // onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -98,8 +98,8 @@ const ChartOfAccountListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Email'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+            // value={searchTerm}
+            // onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -111,8 +111,8 @@ const ChartOfAccountListFilter = () => {
               data-kt-user-table-filter='search'
               className='form-control form-control-solid'
               placeholder='Email'
-              // value={searchTerm}
-              // onChange={(e) => setSearchTerm(e.target.value)}
+            // value={searchTerm}
+            // onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           {/* end::Input group */}
@@ -148,4 +148,4 @@ const ChartOfAccountListFilter = () => {
   )
 }
 
-export {ChartOfAccountListFilter}
+export { ChartOfAccountListFilter }

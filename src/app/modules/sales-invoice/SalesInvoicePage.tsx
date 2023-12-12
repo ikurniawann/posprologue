@@ -74,6 +74,15 @@ const SalesInvoicePage = () => {
             </>
           }
         />
+        <Route
+          path='/sales-invoice/payment/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Payment Sales Invoice</PageTitle>
+              <SalesInvoiceEditWrapper />
+            </>
+          }
+        />
         <Route index element={<Navigate to='/invoice/sales-invoice/list' />} />
       </Route>
     </Routes>

@@ -86,6 +86,7 @@ const SalesInvoiceFormDiscount: React.FC<Props> = ({ readOnly, currents, onChang
                                             label={index === 0 ? 'Item' : null!}
                                             value={item.item}
                                             readOnly={readOnly}
+                                            disabled={readOnly}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'item')}
                                         />
@@ -96,6 +97,7 @@ const SalesInvoiceFormDiscount: React.FC<Props> = ({ readOnly, currents, onChang
                                             label={index === 0 ? 'Item Amount' : null!}
                                             value={item.amount}
                                             readOnly={readOnly}
+                                            disabled={readOnly}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'amount')}
                                         />
@@ -106,6 +108,7 @@ const SalesInvoiceFormDiscount: React.FC<Props> = ({ readOnly, currents, onChang
                                             label={index === 0 ? 'Tax' : null!}
                                             value={item.tax}
                                             readOnly={readOnly}
+                                            disabled={readOnly}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'tax')}
                                         />
@@ -117,6 +120,7 @@ const SalesInvoiceFormDiscount: React.FC<Props> = ({ readOnly, currents, onChang
                                             value={parseInt((item?.amount ?? 0).toString()) + parseInt((item?.tax ?? 0).toString())}
                                             required={false}
                                             readOnly
+                                            disabled={readOnly}
                                             onChange={(value) => handleInputChange(index, value, 'vat')}
                                         />
                                     </div>
@@ -125,6 +129,7 @@ const SalesInvoiceFormDiscount: React.FC<Props> = ({ readOnly, currents, onChang
                                             label={index === 0 ? 'Description' : null!}
                                             value={item.description}
                                             readOnly={readOnly}
+                                            disabled={readOnly}
                                             required={false}
                                             onChange={(value) => handleInputChange(index, value, 'description')}
                                         />
