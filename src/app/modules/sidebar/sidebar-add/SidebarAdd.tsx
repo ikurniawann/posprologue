@@ -21,7 +21,7 @@ import {IconDropdown} from './components/IconDropdown'
 
 const sidebarScheme = Yup.object().shape({
   text: Yup.string().required('Nama tidak boleh kosong'),
-  url_path: Yup.string().required('URL Path tidak boleh kosong'),
+  url_path: Yup.string().nullable(),
   code: Yup.string().required('Code tidak boleh kosong'),
   icon: Yup.object()
     .shape({
@@ -108,7 +108,7 @@ const SidebarAdd = () => {
         url_path: values.url_path,
         level: values.level?.value,
         status: 'active',
-        order_number: values.order_number,
+        order_number: parseInt(values.order_number?.toString()),
         parent_menu_id: (values.parent_menu_id as any)?.value,
       }
 
@@ -198,7 +198,7 @@ const SidebarAdd = () => {
   const iconsOpts = useMemo(() => {
     return [
       ...metronicIcons.map((x) => ({icon: x, type: 'metronic'})),
-      ...bootstrapIcons.map((x) => ({icon: x, type: 'bootstrap'})),
+      // ...bootstrapIcons.map((x) => ({icon: x, type: 'bootstrap'})),
     ].map((x) => ({
       label: x.icon,
       value: x.icon,

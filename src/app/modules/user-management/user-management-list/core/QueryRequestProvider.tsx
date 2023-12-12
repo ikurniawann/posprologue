@@ -1,30 +1,25 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import {
-  FilterAttendanceReport,
-  initialFilterAttendanceReportMonthly,
-} from '@/app/modules/human-resources/attendance/core/_models'
-import { FC, createContext, useContext, useState } from 'react'
-import {
-  WithChildren,
-} from '../../../../../_metronic/helpers'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {FC, createContext, useContext, useState} from 'react'
+import {WithChildren} from '../../../../../_metronic/helpers'
+import {IamAccessFilter, initialFilterIam} from './_models'
 
 type QueryRequestContextProps = {
-  state: BaseRequest<FilterAttendanceReport>
-  updateState: (updates: Partial<BaseRequest<FilterAttendanceReport>>) => void
+  state: BaseRequest<IamAccessFilter>
+  updateState: (updates: Partial<BaseRequest<IamAccessFilter>>) => void
 }
 
 const initialQueryRequest = {
-  state: initialFilterAttendanceReportMonthly,
+  state: initialFilterIam,
   updateState: () => {},
 }
 
 const QueryRequestContext = createContext<QueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const [state, setState] = useState<BaseRequest<FilterAttendanceReport>>(initialQueryRequest.state)
+  const [state, setState] = useState<BaseRequest<IamAccessFilter>>(initialQueryRequest.state)
 
-  const updateState = (updates: Partial<BaseRequest<FilterAttendanceReport>>) => {
-    const updatedState = {...state, ...updates} as BaseRequest<FilterAttendanceReport>
+  const updateState = (updates: Partial<BaseRequest<IamAccessFilter>>) => {
+    const updatedState = {...state, ...updates} as BaseRequest<IamAccessFilter>
 
     setState(updatedState)
   }
@@ -37,5 +32,4 @@ const QueryRequestProvider: FC<WithChildren> = ({children}) => {
 }
 
 const useQueryRequest = () => useContext(QueryRequestContext)
-export { QueryRequestProvider, useQueryRequest }
-
+export {QueryRequestProvider, useQueryRequest}

@@ -1,9 +1,10 @@
 // @ts-nocheck
-import { Column } from 'react-table'
-import { UserManagementActionsCell } from './UserManagementActionsCell'
-import { UserManagementCustomHeader } from './UserManagementCustomHeader'
+import {Column} from 'react-table'
+import {IamAccess} from '../../core/_models'
+import {UserManagementActionsCell} from './UserManagementActionsCell'
+import {UserManagementCustomHeader} from './UserManagementCustomHeader'
 
-const usersColumns: ReadonlyArray<Column<any>> = [
+const usersColumns: ReadonlyArray<Column<IamAccess>> = [
   {
     Header: (props) => (
       <UserManagementCustomHeader tableProps={props} title='No' className='min-w-50px' />
@@ -16,13 +17,14 @@ const usersColumns: ReadonlyArray<Column<any>> = [
       <UserManagementCustomHeader tableProps={props} title='Brand' className='min-w-125px' />
     ),
     id: 'brand_name',
-    Cell: ({...props}) => <label>{props.data[props.row.index].brand_name}</label>,
+    Cell: ({...props}) => <label>{props.data[props.row.index].brand_id?.name}</label>,
   },
   {
     Header: (props) => (
       <UserManagementCustomHeader tableProps={props} title='Job Title' className='min-w-125px' />
     ),
-    accessor: 'job_title',
+    id: 'job_title',
+    Cell: ({...props}) => <label>{props.data[props.row.index].job_id?.name}</label>,
   },
   {
     Header: (props) => (
@@ -33,9 +35,8 @@ const usersColumns: ReadonlyArray<Column<any>> = [
       />
     ),
     id: 'actions',
-    Cell: ({...props}) => <UserManagementActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({...props}) => <UserManagementActionsCell id={props.data[props.row.index].guid} />,
   },
 ]
 
-export { usersColumns }
-
+export {usersColumns}

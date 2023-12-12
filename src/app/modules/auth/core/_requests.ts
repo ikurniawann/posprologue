@@ -19,6 +19,7 @@ export const GENERATE_TOKEN = `${AUTH_URL}/token/auth`
 export const LOGIN_URL = `${AUTH_URL}/authentication/login`
 export const LOGOUT_URL = `${AUTH_URL}/authentication/logout`
 export const PROFILE_URL = `${AUTH_URL}/authentication/profile`
+export const IAM_USER_URL = `${AUTH_URL}/authentication/iam-access`
 
 export function generateToken(body: GenerateTokenRequest) {
   return customAxios.post<BaseResponse<GenerateTokenModel>>(GENERATE_TOKEN, body)
@@ -66,4 +67,8 @@ export function getUserByToken(token: string) {
       token,
     },
   })
+}
+
+export function getIamUserAccess() {
+  return customAxios.get(IAM_USER_URL)
 }

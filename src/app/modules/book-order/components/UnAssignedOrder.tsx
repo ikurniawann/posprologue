@@ -27,9 +27,11 @@ const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
     <div className='card shadow-wit-2 h-100 p-4'>
       <div className='d-flex flex-row gap-3'>
         <h4>Unassigned Order</h4>
-        <span className='badge badge-circle badge-danger'>
-          {data?.pages?.[0]?.response?.total_data || ''}
-        </span>
+        {Boolean(data?.pages?.[0]?.response?.total_data) && (
+          <span className='badge badge-circle badge-danger'>
+            {data?.pages?.[0]?.response?.total_data || ''}
+          </span>
+        )}
       </div>
       <div className='d-flex flex-row align-items-center border mt-3 rounded'>
         <div className='d-flex align-items-center position-relative w-100'>

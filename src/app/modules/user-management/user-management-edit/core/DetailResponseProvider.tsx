@@ -1,12 +1,14 @@
-import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
-import { OutletContractDetail } from '@/app/modules/partnership-contract/core/_models'
-import { getOutletContractById } from '@/app/modules/partnership-contract/core/_requests'
-import { createContext, FC, useContext } from 'react'
-import { useQuery } from 'react-query'
-import { useParams } from 'react-router-dom'
+import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
+import {OutletContractDetail} from '@/app/modules/partnership-contract/core/_models'
+import {getOutletContractById} from '@/app/modules/partnership-contract/core/_requests'
+import {createContext, FC, useContext} from 'react'
+import {useQuery} from 'react-query'
+import {useParams} from 'react-router-dom'
+import {getIamAccess} from '../../user-management-list/core/_requests'
+import {IamAccess} from '../../user-management-list/core/_models'
 
 type DetailResponseContextProps = {
-  data?: OutletContractDetail
+  data?: IamAccess
   isFetching: boolean
   refetch: () => void
 }
@@ -26,9 +28,9 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.OUTLET_CONTRACT_LIST}-outlet-${id}`,
+    `${QUERIES.IAM_LIST}-outlet-${id}`,
     () => {
-      return getOutletContractById(id)
+      return getIamAccess(id || '')
     },
     {
       cacheTime: 0,
@@ -48,5 +50,4 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
 
 const useDetailResponse = () => useContext(DetailResponseContext)
 
-export { DetailResponseProvider, useDetailResponse }
-
+export {DetailResponseProvider, useDetailResponse}
