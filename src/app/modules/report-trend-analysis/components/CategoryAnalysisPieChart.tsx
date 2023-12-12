@@ -1,14 +1,16 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
-import React, {useEffect, useRef} from 'react'
-import ApexCharts, {ApexOptions} from 'apexcharts'
-import { getCSS, getCSSVariableValue } from '../../../../_metronic/assets/ts/_utils'
+
+import ApexCharts, { ApexOptions } from 'apexcharts'
+import React, { useEffect, useRef } from 'react'
+import { getCSS } from '../../../../_metronic/assets/ts/_utils'
 import { useThemeMode } from '../../../../_metronic/partials'
+import { TrendCategory } from '../core/_models'
 
 type Props = {
   className: string
+  data: TrendCategory[] | undefined
 }
 
-const CategoryAnalysisPieChart: React.FC<Props> = ({className}) => {
+const CategoryAnalysisPieChart: React.FC<Props> = ({className, data}) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
   const refreshMode = () => {
@@ -18,7 +20,7 @@ const CategoryAnalysisPieChart: React.FC<Props> = ({className}) => {
 
     const height = parseInt(getCSS(chartRef.current, 'height'))
 
-    const chart = new ApexCharts(chartRef.current, getChartOptions(height))
+    const chart = new ApexCharts(chartRef.current, getChartOptions(height, data))
     if (chart) {
       chart.render()
     }
@@ -44,7 +46,7 @@ const CategoryAnalysisPieChart: React.FC<Props> = ({className}) => {
           <span className='card-label fw-bold fs-3'>Category</span>
         </h3>
       </div>
-      {/* end::Header */}  
+      {/* end::Header */}
 
       {/* begin::Body */}
       <div className='card-body'>
@@ -57,30 +59,54 @@ const CategoryAnalysisPieChart: React.FC<Props> = ({className}) => {
   )
 }
 
-export {CategoryAnalysisPieChart}
+export { CategoryAnalysisPieChart }
 
-function getChartOptions(height: number): ApexOptions {
+function getChartOptions(height: number, data: TrendCategory[] | undefined): ApexOptions {
+  let arrayOfSeries: any = []
+  let arrayOfLabels: any = []
+  if (data !== undefined) {
+    arrayOfSeries = data?.map((obj) => (obj.total_sales !== null ? obj.total_sales : 0))
+    arrayOfLabels = data?.map((obj) =>
+      obj.category_name !== null ? obj.category_name : 'undefined'
+    )
+  }
+
+  function numberWithCommas(x) {
+    return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, '.')
+  }
 
   return {
-    series: [44, 55, 13, 43],
+    series: arrayOfSeries,
     chart: {
-    width: 380,
-    type: 'pie',
-  },
-  labels: ['Category A', 'Category B', 'Category C', 'Category D'],
-  legend: {
-    position: 'top'
-  },
-  responsive: [{
-    breakpoint: 480,
-    options: {
-      chart: {
-        width: 200,
+      // width: 380,
+      type: 'pie',
+    },
+    labels: arrayOfLabels,
+    legend: {
+      position: 'top',
+    },
+    tooltip: {
+      style: {
+        fontSize: '12px',
       },
-      legend: {
-        position: 'bottom'
-      }
-    }
-  }]
+      y: {
+        formatter: function (val) {
+          return 'Rp. ' + numberWithCommas(val)
+        },
+      },
+    },
+    responsive: [
+      {
+        breakpoint: 480,
+        options: {
+          // chart: {
+          //   width: 200,
+          // },
+          legend: {
+            position: 'bottom',
+          },
+        },
+      },
+    ],
   }
 }

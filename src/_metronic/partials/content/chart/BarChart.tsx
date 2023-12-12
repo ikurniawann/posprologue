@@ -12,7 +12,9 @@ type Props = {
   series?: any
   categories?: any
   height?: string
+  width?: string
   total?: number
+  isCurrency?: boolean
 }
 
 function numberWithCommas(x) {
@@ -28,6 +30,7 @@ const BarChart: React.FC<Props> = ({
   series = [],
   categories = [],
   total = 0,
+  isCurrency = true,
 }) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
@@ -51,7 +54,7 @@ const BarChart: React.FC<Props> = ({
 
     const chart = new ApexCharts(
       chartRef.current,
-      getChartOptions(height, color, series, categories)
+      getChartOptions(height, color, series, categories, isCurrency)
     )
     if (chart) {
       chart.render()
@@ -70,7 +73,7 @@ const BarChart: React.FC<Props> = ({
         </h3>
         <div className='card-toolbar'>
           <span className={`card-title fw-bold fs-1 text-${color}`}>
-            Rp. <FormattedNumber value={total} />
+            {isCurrency ? 'Rp. ' : ''} <FormattedNumber value={total} />
           </span>
         </div>
       </div>
@@ -83,7 +86,13 @@ const BarChart: React.FC<Props> = ({
 
 export { BarChart }
 
-function getChartOptions(height: number, color: string, series: any, categories): ApexOptions {
+function getChartOptions(
+  height: number,
+  color: string,
+  series: any,
+  categories,
+  isCurrency: boolean
+): ApexOptions {
   const labelColor = getCSSVariableValue('--bs-gray-500')
   const borderColor = getCSSVariableValue('--bs-gray-200')
   const baseColor = getCSSVariableValue(`--bs-${color}`)
@@ -95,6 +104,7 @@ function getChartOptions(height: number, color: string, series: any, categories)
       fontFamily: 'inherit',
       type: 'bar',
       height: height,
+      // width: series?.length * 1000,
       toolbar: {
         show: false,
       },
@@ -139,7 +149,7 @@ function getChartOptions(height: number, color: string, series: any, categories)
           fontSize: '12px',
         },
         formatter: function (val) {
-          return 'Rp. ' + numberWithCommas(val)
+          return isCurrency ? 'Rp. ' + numberWithCommas(val) : '' + numberWithCommas(val)
         },
       },
     },
@@ -173,7 +183,7 @@ function getChartOptions(height: number, color: string, series: any, categories)
       },
       y: {
         formatter: function (val) {
-          return 'Rp. ' + numberWithCommas(val)
+          return isCurrency ? 'Rp. ' + numberWithCommas(val) : '' + numberWithCommas(val)
         },
       },
     },
