@@ -1,6 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React from 'react'
-import { toAbsoluteUrl } from '../../../../_metronic/helpers'
+import React, { useState } from 'react'
+import { Modal } from 'react-bootstrap'
+import { TopFiveTherapist } from '../core/_models'
 
 const topTherapist = [
   {
@@ -32,9 +33,12 @@ const topTherapist = [
 
 type Props = {
   className: string
+  data: TopFiveTherapist[] | undefined
 }
 
-const TopEmployees: React.FC<Props> = ({className}) => {
+const TopEmployees: React.FC<Props> = ({className, data}) => {
+  const [showProfile, setShowProfile] = useState<boolean>(false)
+
   return (
     <div className={`card ${className}`}>
       {/* begin::Header */}
@@ -42,7 +46,7 @@ const TopEmployees: React.FC<Props> = ({className}) => {
         <h3 className='card-title align-items-start flex-column'>
           <span className='card-label fw-bold fs-3'>Top 5 Therapist</span>
         </h3>
-        <div className='card-toolbar' data-kt-buttons='true'>
+        {/* <div className='card-toolbar' data-kt-buttons='true'>
           <a
             className='btn btn-sm btn-color-muted btn-active btn-active-primary active px-4 me-1'
             id='kt_charts_widget_2_year_btn'
@@ -56,9 +60,9 @@ const TopEmployees: React.FC<Props> = ({className}) => {
           >
             Sales
           </a>
-        </div>
+        </div> */}
       </div>
-      {/* end::Header */}  
+      {/* end::Header */}
 
       {/* begin::Body */}
       <div className='card-body'>
@@ -70,44 +74,101 @@ const TopEmployees: React.FC<Props> = ({className}) => {
             <thead>
               <tr className='fw-bold text-muted'>
                 <th className='min-w-120px'>No</th>
+                <th className='min-w-150px'>Profile Picture</th>
                 <th className='min-w-150px'>Name</th>
                 <th className='min-w-140px'>Outlet</th>
+                <th className='min-w-120px'>Quantity</th>
                 <th className='min-w-120px'>Sales</th>
               </tr>
             </thead>
             {/* end::Table head */}
             {/* begin::Table body */}
             <tbody>
-              {topTherapist.map((therapist, index) => (
-                <tr key={index}>
-                  <td>
-                    <a href='#' className='text-dark fw-bold text-hover-primary d-block fs-6'>
-                      {index + 1}
-                    </a>
-                  </td>
-                  <td>
-                    <div className='d-flex align-items-center'>
-                      <div className='d-flex justify-content-start flex-column'>
-                        <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
-                          {therapist.name}
-                        </a>
+              {data !== undefined ? (
+                data?.map((therapist, index) => (
+                  <tr key={index}>
+                    <td>
+                      <a href='#' className='text-dark fw-bold text-hover-primary d-block fs-6'>
+                        {index + 1}
+                      </a>
+                    </td>
+                    <td>
+                      <div className='d-flex align-items-center'>
+                        <div className='symbol symbol-circle symbol-50px overflow-hidden me-3'>
+                          {therapist.employee_picture ? (
+                            <div className='symbol-label'>
+                              <img
+                                src={therapist.employee_picture}
+                                alt={'No Photo'}
+                                className='w-100 cursor-pointer '
+                                onClick={() => setShowProfile(true)}
+                              />
+                            </div>
+                          ) : (
+                            <></>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </td>
-                  <td>
-                    <a href='#' className='text-dark fw-bold text-hover-primary d-block fs-6'>
-                      {therapist.outlet}
-                    </a>
-                  </td>
-                  <td className='text-end'>
-                    <div className='d-flex flex-column w-100 me-2'>
-                      <div className='d-flex flex-stack mb-2'>
-                        <span className='text-dark me-2 fs-7 fw-semibold'>{therapist.sales}</span>
+                      <Modal
+                        show={showProfile}
+                        dialogClassName='modal-sm modal-dialog-centered'
+                        onHide={() => setShowProfile(false)}
+                      >
+                        <div className='modal-content'>
+                          <div className='modal-body'>
+                            <img
+                              src={therapist.employee_picture}
+                              alt='no picture'
+                              width='100%'
+                              height='100%'
+                            />
+                          </div>
+                        </div>
+                      </Modal>
+                    </td>
+                    <td>
+                      <div className='d-flex align-items-center'>
+                        <div className='d-flex justify-content-start flex-column'>
+                          <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
+                            {therapist.employee_name}
+                          </a>
+                        </div>
                       </div>
+                    </td>
+                    <td>
+                      <a href='#' className='text-dark fw-bold text-hover-primary d-block fs-6'>
+                        {therapist.outlet_name}
+                      </a>
+                    </td>
+                    <td className='text-end'>
+                      <div className='d-flex flex-column w-100 me-2'>
+                        <div className='d-flex flex-stack mb-2'>
+                          <span className='text-dark me-2 fs-7 fw-semibold'>
+                            {therapist.total_qtys}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                    <td className='text-end'>
+                      <div className='d-flex flex-column w-100 me-2'>
+                        <div className='d-flex flex-stack mb-2'>
+                          <span className='text-dark me-2 fs-7 fw-semibold'>
+                            {therapist.total_sales}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={6}>
+                    <div className='d-flex text-center w-100 align-content-center justify-content-center'>
+                      No matching records found
                     </div>
                   </td>
                 </tr>
-              ))}
+              )}
             </tbody>
             {/* end::Table body */}
           </table>
@@ -120,4 +181,5 @@ const TopEmployees: React.FC<Props> = ({className}) => {
   )
 }
 
-export {TopEmployees}
+export { TopEmployees }
+
