@@ -1,13 +1,20 @@
+import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
+import {isAxiosError} from 'axios'
 import {useFormik} from 'formik'
+import {snakeCase} from 'lodash'
 import {useEffect, useState} from 'react'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import {toast} from 'react-toastify'
 import * as Yup from 'yup'
 import {KTCard, isNotEmpty} from '../../../../../_metronic/helpers'
 import {useDetailResponse} from '../core/DetailResponseProvider'
 import {useUserManagementForm} from '../core/UserManagementFormProvider'
+import {MenuAccess} from '../core/_model'
+import {createAccess, getAccessList} from '../core/_requests'
 import {DropdownBrand} from './DropdownBrand'
 import {DropdownJob} from './DropdownJob'
+import {MenuAccessItem} from './MenuAccessItem'
 
 const userManagementScheme = Yup.object().shape({
   brand: Yup.object()
@@ -51,6 +58,8 @@ const UserManagementFormPage = () => {
   } = useUserManagementForm()
   const {data, refetch} = useDetailResponse()
 
+  const {accesses, updateAccesses} = useUserManagementForm()
+
   const {
     handleChange,
     handleBlur,
@@ -68,26 +77,62 @@ const UserManagementFormPage = () => {
     validateOnBlur: false,
     onSubmit: (values) => {
       if (!id) {
+        let arrs: any[] = []
+        const populateAccesses = (obj): any => {
+          if (!obj?.sub_menu) {
+            arrs.push({
+              id: obj?.id,
+              is_create: obj?.has_access?.is_create,
+              is_update: obj?.has_access?.is_update,
+              is_delete: obj?.has_access?.is_delete,
+              is_read: obj?.has_access?.is_read,
+              is_change_project: obj?.has_access?.is_change_project,
+            })
+            return
+          }
+
+          arrs.push({
+            id: obj?.id,
+            is_create: obj?.has_access?.is_create,
+            is_update: obj?.has_access?.is_update,
+            is_delete: obj?.has_access?.is_delete,
+            is_read: obj?.has_access?.is_read,
+            is_change_project: obj?.has_access?.is_change_project,
+          })
+          obj?.sub_menu?.forEach((x) => populateAccesses(x))
+        }
+        accesses.forEach((x) => {
+          populateAccesses(x)
+        })
+        const newAccesses = arrs
         const createRequestBody = {
-          outlet_guid: values.outlet.value,
-          partner_organization_guid: values.partner_organization.value,
-          start_date: values.start_date,
-          end_date: values.end_date,
-          share_profit_outlet: values.share_profit_outlet,
-          share_profit_partner: values.share_profit_partner,
-          service_charge_outlet: values.service_charge_outlet,
-          service_charge_partner: values.service_charge_partner,
-          signed_by: values.signed_by,
-          remarks: values.remarks,
-          file_upload: null,
-          additional: null,
+          guid: '',
+          job_id: values?.job_title?.value,
+          brand_id: values?.brand?.value,
+          department_id: '',
+          outlet_id: '',
+          sub_brand_id: '',
+          group_id: '',
+          menu_access: newAccesses,
         }
 
-        // createPartnershipContract(createRequestBody)
-        //   .then((data) => {
-        //     navigate('/master-data/outlet/partnership-contract/list')
-        //   })
-        //   .catch((err) => console.error(err))
+        createAccess(createRequestBody)
+          .then((d) => {
+            if (d.response?.code === RESP.SUCCESS) {
+              toast.success('Access berhasil dibuat')
+              navigate('/user-management/user-management/list')
+              return
+            }
+
+            toast.error(d?.response?.message_id)
+          })
+          .catch((err) => {
+            console.error(err)
+            if (isAxiosError(err)) {
+              toast.error(err?.response?.data?.response?.message_id || '')
+            }
+          })
+
         return
       }
 
@@ -112,20 +157,20 @@ const UserManagementFormPage = () => {
     },
   })
 
-  useEffect(() => {
-    if (id && data) {
-      setValues({
-        brand: {
-          value: data?.outlet_data?.guid,
-          label: data?.outlet_data?.name,
-        },
-        job_titel: {
-          value: data?.partner_organization_data?.guid,
-          label: data?.partner_organization_data?.organization_name,
-        },
-      })
-    }
-  }, [id, data])
+  // useEffect(() => {
+  //   if (id && data) {
+  //     setValues({
+  //       brand: {
+  //         value: data?.outlet_data?.guid,
+  //         label: data?.outlet_data?.name,
+  //       },
+  //       job_title: {
+  //         value: data?.partner_organization_data?.guid,
+  //         label: data?.partner_organization_data?.organization_name,
+  //       },
+  //     })
+  //   }
+  // }, [id, data])
 
   useEffect(() => {
     if (id) {
@@ -143,6 +188,14 @@ const UserManagementFormPage = () => {
     updateUserManagementFormValid(isValid)
     updateUserManagementFormValue(values)
   }, [values, isValid])
+
+  useEffect(() => {
+    getAccessList().then((d) => {
+      if (d.response?.code === RESP.SUCCESS) {
+        updateAccesses(d.response?.data || [])
+      }
+    })
+  }, [])
 
   return (
     <>
@@ -210,172 +263,17 @@ const UserManagementFormPage = () => {
           </div>
         </KTCard>
 
-        <KTCard className='py-4 shadow-wit-2 mt-10'>
-          <div className='card-header border-0'>
-            <div className='card-title m-0'>
-              <h3 className='fw-bolder m-0'>Human Resources</h3>
-            </div>
-          </div>
-          <div id='kt_detail_information'>
-            <div className='card-body border-top p-9'>
-              <div className='d-flex flex-wrap align-items-center gap-5 w-100'>
-                <div style={{flex: '1'}}>
-                  <label className='form-label'>Employee</label>
-                </div>
-                <div className='row'>
-                  <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_employee' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Create' id='create_employee' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Update' id='update_employee' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_employee' />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className='card-body border-top p-9'>
-              <div className='d-flex flex-wrap align-items-center gap-5 w-100'>
-                <div style={{flex: '1'}}>
-                  <label className='form-label'>Contract Employee</label>
-                </div>
-                <div className='row'>
-                  <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_contract_employee' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Create' id='create_contract_employee' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Update' id='update_contract_employee' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_contract_employee' />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className='card-body border-top p-9'>
-              <div className='d-flex flex-wrap align-items-center gap-5 w-100'>
-                <div style={{flex: '1'}}>
-                  <label className='form-label'>Attendance</label>
-                </div>
-                <div className='row'>
-                  <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_attendance' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Create' id='create_attendance' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Update' id='update_attendance' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_attendance' />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className='card-body border-top p-9'>
-              <div className='d-flex flex-wrap align-items-center gap-5 w-100'>
-                <div style={{flex: '1'}}>
-                  <label className='form-label'>Perbantuan Therapist</label>
-                </div>
-                <div className='row'>
-                  <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_perbantuan_therapist' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Create' id='create_perbantuan_therapist' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Update' id='update_perbantuan_therapist' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_perbantuan_therapist' />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className='card-body border-top p-9'>
-              <div className='d-flex flex-wrap align-items-center gap-5 w-100'>
-                <div style={{flex: '1'}}>
-                  <label className='form-label'>Mapping Outlet PIC</label>
-                </div>
-                <div className='row'>
-                  <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_mapping_outlet_pic' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Create' id='create_mapping_outlet_pic' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Update' id='update_mapping_outlet_pic' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_mapping_outlet_pic' />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </KTCard>
-
-        <KTCard className='py-4 shadow-wit-2 mt-10'>
-          <div className='card-header border-0'>
-            <div className='card-title m-0'>
-              <h3 className='fw-bolder m-0'>User Management</h3>
-            </div>
-          </div>
-          <div id='kt_detail_information'>
-            <div className='card-body border-top p-9'>
-              <div className='d-flex flex-wrap align-items-center gap-5 w-100'>
-                <div style={{flex: '1'}}>
-                  <label className='form-label'>User Management</label>
-                </div>
-                <div className='row'>
-                  <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_user_management' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Create' id='create_user_management' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Update' id='update_user_management' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_user_management' />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className='card-body border-top p-9'>
-              <div className='d-flex flex-wrap align-items-center gap-5 w-100'>
-                <div style={{flex: '1'}}>
-                  <label className='form-label'>Approval Configuration</label>
-                </div>
-                <div className='row'>
-                  <div className='col-auto'>
-                    <Toggle name='Has Access' id='has_access_approval_configuration' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Create' id='create_approval_configuration' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Update' id='update_approval_configuration' />
-                  </div>
-                  <div className='col-auto'>
-                    <Toggle name='Delete' id='delete_approval_configuration' />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </KTCard>
+        {accesses.length > 0 &&
+          accesses.map((x: MenuAccess) => {
+            if (x?.text?.toLowerCase() === 'product') {
+              console.log(x)
+            }
+            return (
+              <>
+                <MenuAccessItem menu={x} />
+              </>
+            )
+          })}
 
         {isReadOnly ? (
           <div className='d-flex justify-content-end py-6'>

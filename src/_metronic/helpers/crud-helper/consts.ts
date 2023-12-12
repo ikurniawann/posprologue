@@ -31,7 +31,8 @@ const QUERIES = {
   CHART_OF_ACCOUNT_LIST: 'payment-channel-list',
   RATING_LIST: 'rating-list',
   RAW_MATERIAL_STOCK_OPNAME_LIST: 'raw-material-stock-opname',
-  SALES_INVOICE_LIST: 'sales-invoice'
+  SALES_INVOICE_LIST: 'sales-invoice',
+  SIDEBAR_LIST: 'sidebar-list',
 }
 
 export {QUERIES}
