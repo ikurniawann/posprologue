@@ -14,30 +14,34 @@ const TrendAnalysisOverview = () => {
   // Transaction
   let arrayOfSeriesTransaction: any = []
   let arrayOfLabelsTransaction: any = []
-  if (data?.trend_transaction !== undefined) {
+  if (data && data?.trend_transaction !== undefined) {
     // Sales
     arrayOfSeriesSales = data?.trend_transaction?.map((obj) =>
-      obj.total_sales !== null ? obj.total_sales : 0
+      obj.total_sales !== undefined ? obj.total_sales : 0
     )
-    arrayOfLabelsSales = data?.trend_transaction?.map((obj) => (obj.date !== null ? obj.date : ''))
+    arrayOfLabelsSales = data?.trend_transaction?.map((obj) =>
+      obj.month !== undefined ? obj.month : ''
+    )
 
     // Transaction
     arrayOfSeriesTransaction = data?.trend_transaction?.map((obj) =>
-      obj.total_transaction !== null ? obj.total_transaction : 0
+      obj.total_transaction !== undefined ? obj.total_transaction : 0
     )
     arrayOfLabelsTransaction = data?.trend_transaction?.map((obj) =>
-      obj.date !== null ? obj.date : ''
+      obj.month !== undefined ? obj.month : ''
     )
   }
 
   // Treatment
   let arrayOfSeriesTreatment: any = []
   let arrayOfLabelsTreatment: any = []
-  if (data?.trend_product !== undefined) {
+  if (data && data?.trend_product) {
     arrayOfSeriesTreatment = data?.trend_product?.map((obj) =>
-      obj.total_qty !== null ? obj.total_qty : 0
+      obj.total_qty !== undefined ? obj.total_qty : 0
     )
-    arrayOfLabelsTreatment = data?.trend_product?.map((obj) => (obj.date !== null ? obj.date : ''))
+    arrayOfLabelsTreatment = data?.trend_product?.map((obj) =>
+      obj.month !== undefined ? obj.month : ''
+    )
   }
 
   return (
@@ -58,7 +62,7 @@ const TrendAnalysisOverview = () => {
                 },
               ]}
               categories={arrayOfLabelsSales}
-              total={0}
+              total={data.summary_trend?.sales}
             />
           )}
         </div>
@@ -77,7 +81,7 @@ const TrendAnalysisOverview = () => {
                 },
               ]}
               categories={arrayOfLabelsTransaction}
-              total={0}
+              total={data.summary_trend?.transaction}
               isCurrency={false}
             />
           )}
@@ -97,7 +101,7 @@ const TrendAnalysisOverview = () => {
                 },
               ]}
               categories={arrayOfLabelsTreatment}
-              total={0}
+              total={data.summary_trend?.product}
               isCurrency={false}
             />
           )}
