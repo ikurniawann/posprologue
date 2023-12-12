@@ -73,12 +73,12 @@ const ProfitLossListPage: FC = () => {
 
                       return <>
                         <td className='fw-bold'>
-                        <span className='col-12'>{`${profitLoss.category?.category_name?.en}`}</span>
+                        <span className='col-12'>{`${profitLoss.category?.category_name?.en  ?? ''}`}</span>
                         </td>
                         <CustomRow row={row} key={`row-${i}-${row.id}`} />
                         <tr>
                           <td style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>{`Total ${profitLoss.category?.category_name?.en}`}
+                            <span className='h5'>{`Total ${profitLoss.category?.category_name?.en ?? ''}`}
                             </span>
                           </td>
                           <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>

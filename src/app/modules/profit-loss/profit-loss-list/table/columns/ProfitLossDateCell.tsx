@@ -18,13 +18,24 @@ const ProfitLossDateCell: FC<Props> = ({ profitLoss }) => {
               className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
               style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}
             >
-              {detail?.account_code!}
+              <div className='me-8'>
+                {detail?.account_code!}
+              </div>
+              <div className='text-primary'>
+                {detail?.account_name?.en!}
+              </div>
             </div>
           )
         }
         return (
           <div key={detail.id} className='w-100 py-3 d-flex align-items-center' style={{ flex: 1 }}>
-            {detail?.account_code!}
+            <div className='me-8'>
+              {detail?.account_code!}
+            </div>
+            <div className='text-primary'>
+              {detail?.account_name?.en!}
+            </div>
+
           </div>
         )
       })}
