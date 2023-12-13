@@ -13,8 +13,8 @@ export interface FilterReportTrendAnalysis {
   city_id?: string[]
   set_outlet_id?: boolean
   outlet_id?: string[]
-  start_date?: string
-  end_date?: string
+  month?: string[]
+  year?: string | null
 }
 
 export interface ReportTrendAnalysis {
@@ -77,6 +77,7 @@ export interface TrendTransaction {
 
 export type ReportTrendAnalysisQueryResponse = BaseResponse<ReportTrendAnalysis>
 
+const currentDate = new Date()
 export const initialFilter: FilterReportTrendAnalysis = {
   set_sub_brand_id: false,
   sub_brand_id: [],
@@ -90,6 +91,6 @@ export const initialFilter: FilterReportTrendAnalysis = {
   city_id: [],
   set_outlet_id: false,
   outlet_id: [],
-  start_date: '2023-01-01',
-  end_date: '2023-12-31',
+  year: currentDate.getFullYear().toString(),
+  month: [],
 }

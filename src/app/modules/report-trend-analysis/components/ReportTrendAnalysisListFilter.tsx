@@ -14,23 +14,55 @@ const optionsArea = [
   {value: 'WIT', label: 'WIT'},
 ]
 
+const optionsMonth = [
+  {value: '1', label: 'January'},
+  {value: '2', label: 'February'},
+  {value: '3', label: 'March'},
+  {value: '4', label: 'April'},
+  {value: '5', label: 'May'},
+  {value: '6', label: 'June'},
+  {value: '7', label: 'July'},
+  {value: '8', label: 'August'},
+  {value: '9', label: 'September'},
+  {value: '10', label: 'October'},
+  {value: '11', label: 'November'},
+  {value: '12', label: 'December'},
+]
+
 const ReportTrendAnalysisListFilter = () => {
   const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter)
   const {isLoading} = useQueryResponse()
   const [selectedArea, setSelectedArea] = useState<any>([])
+  const [selectedMonth, setSelectedMonth] = useState<any>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const [optionsYear, setOptionsYear] = useState<any>(null)
+  const [selectedYear, setSelectedYear] = useState<any>(null)
+  const currentDate = new Date()
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
+  useEffect(() => {
+    const currentYear = new Date().getFullYear()
+    const years = Array.from({length: 5}, (_, index) => currentYear - 4 + index)
+    setOptionsYear(years?.map((x) => ({label: x, value: x})))
+    setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
+    setFilterValue({
+      ...filterValue,
+      year: currentDate.getFullYear().toString(),
+    })
+  }, [])
+
   const resetData = () => {
     setSelectedOutlet(null)
+    setSelectedYear(null)
     setSelectedArea([])
   }
 
   const filterData = () => {
+    console.log(filterValue)
     updateState(filterValue)
   }
 
@@ -48,6 +80,32 @@ const ReportTrendAnalysisListFilter = () => {
       setFilterValue({
         ...filterValue,
         area: statusList,
+      })
+    } else if (name === 'month') {
+      setSelectedMonth(value)
+
+      let monthList: string[] = []
+      if (value) {
+        value.forEach((element) => {
+          monthList.push(element.value)
+        })
+      }
+
+      setFilterValue({
+        ...filterValue,
+        month: monthList,
+      })
+    } else if (name === 'year') {
+      if (value) {
+        setSelectedYear(value)
+      } else {
+        setSelectedYear(
+          optionsYear.find((item) => item.value === currentDate.getFullYear().toString())
+        )
+      }
+      setFilterValue({
+        ...filterValue,
+        year: selectedYear.value.toString(),
       })
     }
   }
@@ -85,7 +143,7 @@ const ReportTrendAnalysisListFilter = () => {
                     isMulti
                     value={selectedArea}
                     onChange={onChangeSelected('area')}
-                    placeholder='Select Area'
+                    placeholder='All Area'
                   />
                 </div>
               </div>
@@ -94,7 +152,7 @@ const ReportTrendAnalysisListFilter = () => {
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Outlet:</label>
                   <FilterDropdownOutlet
-                    placeholder='Select Outlet'
+                    placeholder='All Outlet'
                     currentValue={selectedOutlet || null}
                     onValueChange={(newValue) => {
                       setSelectedOutlet(newValue)
@@ -105,6 +163,29 @@ const ReportTrendAnalysisListFilter = () => {
                       })
                     }}
                     isDisabled={false}
+                  />
+                </div>
+              </div>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Month:</label>
+                  <DropdownSelect
+                    options={optionsMonth}
+                    isMulti
+                    value={selectedMonth}
+                    onChange={onChangeSelected('month')}
+                    placeholder='All Month'
+                  />
+                </div>
+              </div>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Year:</label>
+                  <DropdownSelect
+                    options={optionsYear}
+                    placeholder='Select Year'
+                    value={selectedYear}
+                    onChange={onChangeSelected('year')}
                   />
                 </div>
               </div>
