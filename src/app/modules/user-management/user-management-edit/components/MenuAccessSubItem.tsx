@@ -10,6 +10,9 @@ type Props = {
 }
 
 const MenuAccessSubItem: FC<Props> = ({sub}) => {
+  if (sub?.text?.toLowerCase().includes('book order')) {
+    console.log(sub)
+  }
   const {accesses, updateAccesses} = useUserManagementForm()
   const searchAndUpdate = ({obj, id, value}) => {
     if (obj?.id === id) {

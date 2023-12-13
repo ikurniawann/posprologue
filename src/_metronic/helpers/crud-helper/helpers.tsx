@@ -128,6 +128,36 @@ function useDebounce(value: string | undefined, delay: number) {
   return debouncedValue
 }
 
+function groupMenusByLevelAndOrder(menus: any[]) {
+  function groupByLevel(menuList: any = [], currentLevel = 1, parentId = '') {
+    const groupedMenus: any[] = []
+    for (const menu of menuList) {
+      if (menu.level === currentLevel && menu.parent_menu_id === parentId) {
+        const subMenu = groupByLevel(menuList, currentLevel + 1, menu.id)
+        if (subMenu.length > 0) {
+          menu.sub_menu = subMenu
+        } else {
+          const hasAccess = menu?.has_access
+          if (!hasAccess.is_create && !hasAccess.is_update && !hasAccess.is_delete) {
+            continue
+          }
+        }
+        groupedMenus.push(menu)
+      }
+    }
+    return groupedMenus
+  }
+
+  const sortedMenus = menus?.sort((a: any, b: any) => {
+    if (a.level === b.level) {
+      return a.order_number - b.order_number
+    }
+    return a.level - b.level
+  })
+
+  return groupByLevel(sortedMenus)
+}
+
 export {
   createResponseContext,
   stringifyRequestQuery,
@@ -139,4 +169,5 @@ export {
   groupingOnSelectAllV2,
   useDebounce,
   isNotEmpty,
+  groupMenusByLevelAndOrder,
 }

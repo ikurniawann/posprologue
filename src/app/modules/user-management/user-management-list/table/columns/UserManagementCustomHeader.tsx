@@ -3,9 +3,9 @@ import {
   initialFilterAttendanceReportMonthly,
 } from '@/app/modules/human-resources/attendance/core/_models'
 import clsx from 'clsx'
-import { FC, PropsWithChildren, useMemo } from 'react'
-import { HeaderProps } from 'react-table'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
+import {FC, PropsWithChildren, useMemo} from 'react'
+import {HeaderProps} from 'react-table'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
 
 type Props = {
   className?: string
@@ -29,19 +29,19 @@ const UserManagementCustomHeader: FC<Props> = ({className, title, tableProps}) =
 
     if (!isSelectedForSorting) {
       // enable sort asc
-      updateState({order: id, sort: 'ASC', ...initialFilterAttendanceReportMonthly})
+      // updateState({order: id, sort: 'ASC', ...initialFilterAttendanceReportMonthly})
       return
     }
 
     if (isSelectedForSorting && sort !== undefined) {
       if (sort === 'ASC') {
         // enable sort desc
-        updateState({order: id, sort: 'DESC', ...initialFilterAttendanceReportMonthly})
+        // updateState({order: id, sort: 'DESC', ...initialFilterAttendanceReportMonthly})
         return
       }
 
       // disable sort
-      updateState({sort: undefined, order: undefined, ...initialFilterAttendanceReportMonthly})
+      // updateState({sort: undefined, order: undefined, ...initialFilterAttendanceReportMonthly})
     }
   }
 
@@ -60,5 +60,4 @@ const UserManagementCustomHeader: FC<Props> = ({className, title, tableProps}) =
   )
 }
 
-export { UserManagementCustomHeader }
-
+export {UserManagementCustomHeader}

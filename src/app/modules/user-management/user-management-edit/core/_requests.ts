@@ -14,4 +14,12 @@ const createAccess = (body: any): Promise<IamResponse> => {
   return axios.post(IAM_URL, body).then((d: AxiosResponse<IamResponse>) => d.data)
 }
 
-export {getAccessList, createAccess}
+const updateAccess = (id: string, body: any): Promise<IamResponse> => {
+  return axios.put(`${IAM_URL}/${id}`, body).then((d: AxiosResponse<IamResponse>) => d.data)
+}
+
+const deleteAccess = (id: string): Promise<IamResponse> => {
+  return axios.delete(`${IAM_URL}/${id}`).then((d: AxiosResponse<IamResponse>) => d.data)
+}
+
+export {getAccessList, createAccess, updateAccess, deleteAccess}

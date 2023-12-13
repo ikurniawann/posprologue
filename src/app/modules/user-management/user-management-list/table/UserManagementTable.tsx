@@ -1,5 +1,4 @@
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
-import {AttendanceReport} from '@/app/modules/human-resources/attendance/core/_models'
 import {useEffect, useMemo} from 'react'
 import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
 import {KTCardBody} from '../../../../../_metronic/helpers'
@@ -10,6 +9,7 @@ import {
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../core/QueryResponseProvider'
+import {IamAccess, IamAccessFilter} from '../core/_models'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {CustomRow} from './columns/CustomRow'
 import {usersColumns} from './columns/_columns'
@@ -37,9 +37,9 @@ const UserManagementTable = () => {
     updateState({
       filter: {
         ...state.filter,
-        months: [Number(currentDate.getMonth() + 1)],
-        years: [Number(currentDate.getFullYear())],
-        brand_name: ['Alaya'],
+        // months: [Number(currentDate.getMonth() + 1)],
+        // years: [Number(currentDate.getFullYear())],
+        // brand_name: ['Alaya'],
       },
       ...updateState,
     })
@@ -55,14 +55,14 @@ const UserManagementTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<AttendanceReport>) => (
+              {headers.map((column: ColumnInstance<IamAccess>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<AttendanceReport>, i) => {
+              rows.map((row: Row<IamAccess>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
