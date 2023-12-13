@@ -135,13 +135,13 @@ const ForecastOverview = () => {
             }
             actual={
               data && data.treatment_achievement && data?.treatment_achievement?.actual_treatment
-                ? 'Rp. ' + numberWithCommas(data?.treatment_achievement?.actual_treatment)
-                : 'Rp. 0'
+                ? numberWithCommas(data?.treatment_achievement?.actual_treatment)
+                : '0'
             }
             target={
               data && data.treatment_achievement && data?.treatment_achievement?.treatment_target
-                ? 'Rp. ' + numberWithCommas(data?.treatment_achievement?.treatment_target)
-                : 'Rp. 0'
+                ? numberWithCommas(data?.treatment_achievement?.treatment_target)
+                : '0'
             }
           />
         </div>
@@ -166,7 +166,6 @@ const ForecastOverview = () => {
           ]}
           categories={arrayOfLabelsRecentStatistics}
           total={0}
-          isCurrency={false}
           isTotal={false}
         />
       </div>
