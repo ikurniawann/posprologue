@@ -1,7 +1,6 @@
-import {useListView} from '../../core/ListViewProvider'
-import {UsersListToolbar} from './UserListToolbar'
-import {UsersListGrouping} from './UsersListGrouping'
-import {UsersListSearchComponent} from './UsersListSearchComponent'
+import { useListView } from '../../core/ListViewProvider'
+import { UsersListToolbar } from './UserListToolbar'
+import { UsersListGrouping } from './UsersListGrouping'
 
 const UsersListHeader = () => {
   const {selected} = useListView()
@@ -19,4 +18,5 @@ const UsersListHeader = () => {
   )
 }
 
-export {UsersListHeader}
+export { UsersListHeader }
+

@@ -1,6 +1,5 @@
-import {KTIcon} from '../../../../../../_metronic/helpers'
-import {useListView} from '../../core/ListViewProvider'
-import {UsersListFilter} from './UsersListFilter'
+import { KTIcon } from '../../../../../../_metronic/helpers'
+import { useListView } from '../../core/ListViewProvider'
 
 const UsersListToolbar = () => {
   const {setItemIdForUpdate} = useListView()
@@ -22,4 +21,5 @@ const UsersListToolbar = () => {
   )
 }
 
-export {UsersListToolbar}
+export { UsersListToolbar }
+

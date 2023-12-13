@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useQueryResponseLoading, useQueryResponsePagination} from '../../core/QueryResponseProvider'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
+import { useQueryResponseLoading, useQueryResponsePagination } from '../../core/QueryResponseProvider'
 
 const UsersListPagination = () => {
   const pagination = useQueryResponsePagination()
@@ -32,4 +32,5 @@ const UsersListPagination = () => {
   )
 }
 
-export {UsersListPagination}
+export { UsersListPagination }
+

@@ -44,11 +44,11 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
   const {isLoading} = useQueryResponse()
   const [selectedArea, setSelectedArea] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
-  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
-  const [selectedRegion, setSelectedRegion] = useState<any>(null)
-  const [selectedCity, setSelectedCity] = useState<any>(null)
-  const [selectedBrand, setSelectedBrand] = useState<any>(null)
-  const [selectedSubBrand, setSelectedSubBrand] = useState<any>(null)
+  const [selectedOutlet, setSelectedOutlet] = useState<any>([])
+  const [selectedRegion, setSelectedRegion] = useState<any>([])
+  const [selectedCity, setSelectedCity] = useState<any>([])
+  const [selectedBrand, setSelectedBrand] = useState<any>([])
+  const [selectedSubBrand, setSelectedSubBrand] = useState<any>([])
   const [optionsYear, setOptionsYear] = useState<any>(null)
   const [selectedYear, setSelectedYear] = useState<any>(null)
   const currentDate = new Date()
@@ -109,13 +109,13 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
   }, [])
 
   const resetData = () => {
-    setSelectedOutlet(null)
+    setSelectedOutlet([])
     setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
-    setSelectedArea(null)
-    setSelectedBrand(null)
-    setSelectedSubBrand(null)
-    setSelectedRegion(null)
-    setSelectedCity(null)
+    setSelectedArea([])
+    setSelectedBrand([])
+    setSelectedSubBrand([])
+    setSelectedRegion([])
+    setSelectedCity([])
     setSelectedMonth([])
     setFilterValue({
       ...filterValue,
@@ -200,16 +200,18 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
                 <label className='form-label fs-6 fw-bold'>Brand:</label>
                 <FilterDropdownBrand
                   currentValue={selectedBrand || null}
-                  onValueChange={(newValue) => {
-                    if (newValue) {
-                      setSelectedBrand(newValue)
-                    } else {
-                      setSelectedBrand(null)
+                  onValueChange={(value) => {
+                    setSelectedBrand(value)
+                    let brandList: string[] = []
+                    if (value) {
+                      value.forEach((element) => {
+                        brandList.push(element.value)
+                      })
                     }
                     setFilterValue({
                       ...filterValue,
                       set_brand_id: Boolean(selectedBrand),
-                      brand_id: selectedBrand && [selectedBrand.value],
+                      brand_id: brandList,
                     })
                     updateFilterReportTrendAnalysisFormValue({
                       ...filterReportTrendAnalysisFormValue,
@@ -224,16 +226,18 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
                 <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
                 <FilterDropdownBrand
                   currentValue={selectedSubBrand || null}
-                  onValueChange={(newValue) => {
-                    if (newValue) {
-                      setSelectedSubBrand(newValue)
-                    } else {
-                      setSelectedSubBrand(null)
+                  onValueChange={(value) => {
+                    setSelectedSubBrand(value)
+                    let subBrandList: string[] = []
+                    if (value) {
+                      value.forEach((element) => {
+                        subBrandList.push(element.value)
+                      })
                     }
                     setFilterValue({
                       ...filterValue,
                       set_sub_brand_id: Boolean(selectedSubBrand),
-                      sub_brand_id: selectedSubBrand && [selectedSubBrand.value],
+                      sub_brand_id: subBrandList,
                     })
                     updateFilterReportTrendAnalysisFormValue({
                       ...filterReportTrendAnalysisFormValue,
@@ -248,12 +252,19 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
                 <label className='form-label fs-6 fw-bold'>Region:</label>
                 <FilterDropdownRegion
                   currentValue={selectedRegion || null}
-                  onValueChange={(newValue) => {
-                    if (newValue) {
-                      setSelectedRegion(newValue)
-                    } else {
-                      setSelectedRegion(null)
+                  onValueChange={(value) => {
+                    setSelectedRegion(value)
+                    let regionList: string[] = []
+                    if (value) {
+                      value.forEach((element) => {
+                        regionList.push(element.value)
+                      })
                     }
+                    setFilterValue({
+                      ...filterValue,
+                      set_region_id: Boolean(selectedRegion),
+                      region_id: regionList,
+                    })
                     setFilterValue({
                       ...filterValue,
                       set_region_id: Boolean(selectedRegion),
@@ -272,16 +283,18 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
                 <label className='form-label fs-6 fw-bold'>City:</label>
                 <FilterDropdownCity
                   currentValue={selectedCity || null}
-                  onValueChange={(newValue) => {
-                    if (newValue) {
-                      setSelectedCity(newValue)
-                    } else {
-                      setSelectedCity(null)
+                  onValueChange={(value) => {
+                    setSelectedCity(value)
+                    let cityList: string[] = []
+                    if (value) {
+                      value.forEach((element) => {
+                        cityList.push(element.value)
+                      })
                     }
                     setFilterValue({
                       ...filterValue,
                       set_city_id: Boolean(selectedCity),
-                      city_id: selectedCity && [selectedCity.value],
+                      city_id: cityList,
                     })
                     updateFilterReportTrendAnalysisFormValue({
                       ...filterReportTrendAnalysisFormValue,
@@ -311,12 +324,18 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
                 <FilterDropdownOutlet
                   placeholder='All Outlet'
                   currentValue={selectedOutlet || null}
-                  onValueChange={(newValue) => {
-                    setSelectedOutlet(newValue)
+                  onValueChange={(value) => {
+                    setSelectedOutlet(value)
+                    let outletList: string[] = []
+                    if (value) {
+                      value.forEach((element) => {
+                        outletList.push(element.value)
+                      })
+                    }
                     setFilterValue({
                       ...filterValue,
                       set_outlet_id: Boolean(selectedOutlet),
-                      outlet_id: selectedOutlet && [selectedOutlet.value],
+                      outlet_id: outletList,
                     })
                     updateFilterReportTrendAnalysisFormValue({
                       ...filterReportTrendAnalysisFormValue,

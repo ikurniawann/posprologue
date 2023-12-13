@@ -39,21 +39,18 @@ const RushHourOverview = () => {
             <BarChart
               className='shadow-wit'
               color='primary'
-              title='Sales'
+              title='Transaction'
               subtitle=''
               height='260px'
               series={[
                 {
-                  name: 'Net Profit',
-                  data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
-                },
-                {
-                  name: 'Revenue',
-                  data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+                  name: 'Quantity',
+                  data: [200, 300, 100, 240, 540],
                 },
               ]}
-              categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
-              total={80500000}
+              categories={['Top 1', 'Top 2', 'Top 3', 'Top 4', 'Top 5']}
+              total={1380}
+              isCurrency={false}
             />
           </div>
         </div>
