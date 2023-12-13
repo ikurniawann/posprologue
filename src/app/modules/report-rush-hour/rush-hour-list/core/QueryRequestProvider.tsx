@@ -1,9 +1,9 @@
-import {FC, useState, createContext, useContext} from 'react'
+import { FC, createContext, useContext, useState } from 'react'
 import {
-  QueryState,
   QueryRequestContextProps,
-  initialQueryRequest,
+  QueryState,
   WithChildren,
+  initialQueryRequest,
 } from '../../../../../_metronic/helpers'
 
 const QueryRequestContext = createContext<QueryRequestContextProps>(initialQueryRequest)
@@ -24,4 +24,5 @@ const QueryRequestProvider: FC<WithChildren> = ({children}) => {
 }
 
 const useQueryRequest = () => useContext(QueryRequestContext)
-export {QueryRequestProvider, useQueryRequest}
+export { QueryRequestProvider, useQueryRequest }
+

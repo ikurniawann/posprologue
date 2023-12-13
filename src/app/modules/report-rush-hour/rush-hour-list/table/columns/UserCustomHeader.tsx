@@ -1,9 +1,9 @@
 import clsx from 'clsx'
-import {FC, PropsWithChildren, useMemo} from 'react'
-import {HeaderProps} from 'react-table'
-import {initialQueryState} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
-import {IRevenueList} from '../../core/_models'
+import { FC, PropsWithChildren, useMemo } from 'react'
+import { HeaderProps } from 'react-table'
+import { initialQueryState } from '../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
+import { IRevenueList } from '../../core/_models'
 
 type Props = {
   className?: string
@@ -58,4 +58,5 @@ const UserCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   )
 }
 
-export {UserCustomHeader}
+export { UserCustomHeader }
+

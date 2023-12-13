@@ -83,6 +83,7 @@ const FilterDropdownSubBrand: FC<Props> = ({currentValue, onValueChange, key}) =
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
       isClearable
+      isMulti
     />
   )
 }

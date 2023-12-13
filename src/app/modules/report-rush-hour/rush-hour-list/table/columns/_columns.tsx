@@ -1,8 +1,8 @@
 // @ts-nocheck
-import {Column} from 'react-table'
-import {UserCustomHeader} from './UserCustomHeader'
-import {SalesCell} from './SalesCell'
-import {User} from '../../core/_models'
+import { Column } from 'react-table'
+import { User } from '../../core/_models'
+import { SalesCell } from './SalesCell'
+import { UserCustomHeader } from './UserCustomHeader'
 
 const usersColumns: ReadonlyArray<Column<User>> = [
   {
@@ -51,4 +51,5 @@ const usersColumns: ReadonlyArray<Column<User>> = [
   },
 ]
 
-export {usersColumns}
+export { usersColumns }
+

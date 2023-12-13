@@ -1,8 +1,8 @@
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {initialQueryState, KTIcon} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../core/QueryResponseProvider'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
+import { KTIcon, initialQueryState } from '../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../core/QueryResponseProvider'
 
 const UsersListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -130,4 +130,5 @@ const UsersListFilter = () => {
   )
 }
 
-export {UsersListFilter}
+export { UsersListFilter }
+
