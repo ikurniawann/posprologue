@@ -134,6 +134,7 @@ const AuthInit: FC<WithChildren> = ({children}) => {
             if (
               !location?.pathname?.startsWith('/order/') &&
               !location?.pathname?.startsWith('/rating/') &&
+              !location?.pathname?.startsWith('/forgot-password/') &&
               location.pathname !== '/error/404'
             ) {
               requestIam()
@@ -152,7 +153,11 @@ const AuthInit: FC<WithChildren> = ({children}) => {
       return () => (didRequest.current = true)
     }
 
-    if (!location?.pathname?.startsWith('/order/') && !location?.pathname?.startsWith('/rating/')) {
+    if (
+      !location?.pathname?.startsWith('/order/') &&
+      !location?.pathname?.startsWith('/rating/') &&
+      !location?.pathname?.startsWith('/forgot-password/')
+    ) {
       if (token) {
         requestUser(token)
       } else {
