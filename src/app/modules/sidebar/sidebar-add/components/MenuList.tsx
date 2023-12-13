@@ -16,7 +16,6 @@ const MenuList = ({options, children, getValue}) => {
 
   return Array.isArray(children) ? (
     <List
-      width={40}
       height={children.length >= ROWS ? OPTION_HEIGHT * ROWS : children.length * OPTION_HEIGHT}
       itemCount={children.length}
       itemSize={OPTION_HEIGHT}
