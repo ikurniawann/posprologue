@@ -4,6 +4,7 @@ import { FC } from 'react'
 import { PageLink, PageTitle } from '../../../_metronic/layout/core'
 import { TrendAnalysisOverview } from './TrendAnalysisOverview'
 import { ReportTrendAnalysisListHeader } from './components/filter/ReportTrendAnalysisListHeader'
+import { FilterReportTrendAnalysisProvider } from './core/FilterReportTrendAnalysisProvider'
 import { QueryRequestProvider } from './core/QueryRequestProvider'
 import { QueryResponseProvider } from './core/QueryResponseProvider'
 
@@ -51,8 +52,10 @@ const TrendAnalysisWrapper: FC = () => {
     <>
       <QueryRequestProvider>
         <QueryResponseProvider>
-          <PageTitle breadcrumbs={[]}>Trend Analysis</PageTitle>
-          <TrendAnalysisPage />
+          <FilterReportTrendAnalysisProvider>
+            <PageTitle breadcrumbs={[]}>Trend Analysis</PageTitle>
+            <TrendAnalysisPage />
+          </FilterReportTrendAnalysisProvider>
         </QueryResponseProvider>
       </QueryRequestProvider>
     </>
