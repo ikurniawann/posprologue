@@ -59,7 +59,7 @@ const PosList = () => {
     const cartParseds = JSON.parse(localCart!);
     const cartProducts = cartParseds.map((cart) => {
 
-      const sell_price = cart?.variant?.price_combination?.sell_price ?? 0
+      const sell_price = cart?.product_price
       const discount = cart?.discount ?? 0
 
       const discountAmount = ((sell_price! * cart.qty!) * discount!) / 100;
