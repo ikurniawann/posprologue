@@ -302,11 +302,6 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
                       set_region_id: Boolean(selectedRegion),
                       region_id: regionList,
                     })
-                    setFilterValue({
-                      ...filterValue,
-                      set_region_id: Boolean(selectedRegion),
-                      region_id: selectedRegion && [selectedRegion.value],
-                    })
                     updateFilterReportTrendAnalysisFormValue({
                       ...filterReportTrendAnalysisFormValue,
                       region: selectedRegion,

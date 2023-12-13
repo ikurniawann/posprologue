@@ -15,6 +15,7 @@ type Props = {
   width?: string
   total?: number
   isCurrency?: boolean
+  isTotal?: boolean
 }
 
 function numberWithCommas(x) {
@@ -31,6 +32,7 @@ const BarChart: React.FC<Props> = ({
   categories = [],
   total = 0,
   isCurrency = true,
+  isTotal = true,
 }) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
@@ -71,11 +73,13 @@ const BarChart: React.FC<Props> = ({
 
           {subtitle && <span className='text-muted fw-semibold fs-7'>{subtitle}</span>}
         </h3>
-        <div className='card-toolbar'>
-          <span className={`card-title fw-bold fs-1 text-${color}`}>
-            {isCurrency ? 'Rp. ' : ''} <FormattedNumber value={total} />
-          </span>
-        </div>
+        {isTotal && (
+          <div className='card-toolbar'>
+            <span className={`card-title fw-bold fs-1 text-${color}`}>
+              {isCurrency ? 'Rp. ' : ''} <FormattedNumber value={total} />
+            </span>
+          </div>
+        )}
       </div>
       <div className='card-body'>
         <div ref={chartRef} id='kt_charts_widget_1_chart' style={{height: height}} />

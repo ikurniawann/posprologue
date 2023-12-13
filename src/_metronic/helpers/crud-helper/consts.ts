@@ -3,6 +3,7 @@ const QUERIES = {
   PRODUCT_LIST: 'products-list',
   SUPPLIER_LIST: 'supplier-list',
   REPORT_TREND_ANALYSIS: 'report-trend-analysis-list',
+  REPORT_SALES_VS_BUDGET: 'report-sales-vs-budget-list',
   REPORT_RUSH_HOUR: 'report-rush-hour-list',
   TRANSFER_LIST: 'transfer-list',
   TRANSACTION_HISTORY_LIST: 'transaction-history-list',

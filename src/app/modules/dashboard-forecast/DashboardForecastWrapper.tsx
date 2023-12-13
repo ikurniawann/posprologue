@@ -1,9 +1,16 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC, useState} from 'react'
-import {PageLink, PageTitle} from '../../../_metronic/layout/core'
-import { optionsBrand, optionsMonth, optionsOutlet, optionsSubBrand, optionsYear } from '../../utils'
-import Select from 'react-select'
+import { KTCard } from '@/_metronic/helpers/components/KTCard'
+import { FC, useState } from 'react'
+import { PageLink, PageTitle } from '../../../_metronic/layout/core'
 import ForecastOverview from './ForecastOverview'
+import { FilterReportSalesBudgetModal } from './components/filter/FilterReportSalesBudgetModal'
+import { ReportSalesBudgetListHeader } from './components/filter/ReportSalesBudgetListHeader'
+import {
+  FilterReportSalesBudgetProvider,
+  useFilterReportSalesBudget,
+} from './core/FilterReportSalesBudgetProvider'
+import { QueryRequestProvider } from './core/QueryRequestProvider'
+import { QueryResponseProvider } from './core/QueryResponseProvider'
 import { ForecastListWrapper } from './forecast-list/ForecastList'
 
 const usersBreadcrumbs: Array<PageLink> = [
@@ -34,12 +41,13 @@ const usersBreadcrumbs: Array<PageLink> = [
 ]
 
 const DashboardForecastPage: FC = () => {
-  const [activeTab, setActiveTab] = useState<string>("overview")
+  const [activeTab, setActiveTab] = useState<string>('overview')
+  const {closeModal, showFilterReportSalesBudgetModal} = useFilterReportSalesBudget()
 
   return (
     <>
-      <PageTitle breadcrumbs={usersBreadcrumbs}>Dashboard Sales vs Forecast</PageTitle>
-      <div className="bg-white px-8">
+      <PageTitle breadcrumbs={[]}>Dashboard Sales vs Forecast</PageTitle>
+      {/* <div className="bg-white px-8">
         <ul className="nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bold">
           <li className="nav-item mt-2">
             <a onClick={() => setActiveTab("overview")} className={`cursor-pointer nav-link text-active-primary ms-0 me-10 py-5 ${activeTab === 'overview' ? "active" : ""}`}>
@@ -52,46 +60,17 @@ const DashboardForecastPage: FC = () => {
             </a>
           </li>
         </ul>
-      </div>
+      </div> */}
 
-      <div className="bg-white p-8 border border-secondary rounded-4 mt-8 mb-8">
-        <div className="d-flex align-items-center">
-          <div>
-            <div className='me-4 text-primary fs-3'>
-              <span
-                className='bi fs-3 bi-chevron-left'
-              />
-              Back
-            </div>
-          </div>
-          <div className="me-4">
-            <Select options={optionsBrand} placeholder="All Brand" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsSubBrand} placeholder="All Sub Brand" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsOutlet} placeholder="All Outlet" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsMonth} placeholder="Select Month" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsYear} placeholder="Select Year" />
-          </div>
-          <div className="me-4">
-            <button className='border border-primary py-1 px-6 bg-primary rounded-1 text-white'>Search</button>
-          </div>
-        </div>
-      </div>
+      <KTCard className='py-4 shadow-wit-2 mb-10'>
+        <ReportSalesBudgetListHeader />
+      </KTCard>
 
-      {
-        activeTab === "overview" ? (
-          <ForecastOverview />
-        ) : (
-          <ForecastListWrapper />
-        )
-      }
+      {activeTab === 'overview' ? <ForecastOverview /> : <ForecastListWrapper />}
+      <FilterReportSalesBudgetModal
+        show={showFilterReportSalesBudgetModal}
+        closeModal={() => closeModal()}
+      />
     </>
   )
 }
@@ -99,10 +78,16 @@ const DashboardForecastPage: FC = () => {
 const DashboardForecastWrapper: FC = () => {
   return (
     <>
-      <PageTitle breadcrumbs={[]}>Sales vs Forecast</PageTitle>
-      <DashboardForecastPage />
+      <QueryRequestProvider>
+        <QueryResponseProvider>
+          <FilterReportSalesBudgetProvider>
+            <DashboardForecastPage />
+          </FilterReportSalesBudgetProvider>
+        </QueryResponseProvider>
+      </QueryRequestProvider>
     </>
   )
 }
 
-export {DashboardForecastWrapper}
+export { DashboardForecastWrapper }
+

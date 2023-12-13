@@ -12,7 +12,7 @@ type Props = {
   subTitle: string
   chartColor: string
   chartHeight: string
-  bar: number
+  bar: number | null | undefined
   actual: string
   target: string
 }
@@ -25,7 +25,7 @@ const AchievementProgress: React.FC<Props> = ({
   chartHeight,
   bar,
   actual,
-  target
+  target,
 }) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
@@ -51,7 +51,7 @@ const AchievementProgress: React.FC<Props> = ({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chartRef, mode])
+  }, [chartRef, mode, bar])
 
   return (
     <div className={`card ${className}`}>
@@ -74,7 +74,6 @@ const AchievementProgress: React.FC<Props> = ({
           </button>
           <Dropdown1 />
         </div> */}
-
       </div>
       {/* end::Header */}
 
@@ -103,13 +102,17 @@ const AchievementProgress: React.FC<Props> = ({
   )
 }
 
-const chartOptions = (chartColor: string, chartHeight: string, bar: number): ApexOptions => {
+const chartOptions = (
+  chartColor: string,
+  chartHeight: string,
+  bar: number | null | undefined
+): ApexOptions => {
   const baseColor = getCSSVariableValue('--bs-' + chartColor)
   const lightColor = getCSSVariableValue('--bs-' + chartColor + '-light')
   const labelColor = getCSSVariableValue('--bs-gray-700')
 
   return {
-    series: [bar],
+    series: [bar ? bar : 0],
     chart: {
       fontFamily: 'inherit',
       height: chartHeight,
