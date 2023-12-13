@@ -1,14 +1,14 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, {useEffect, useRef} from 'react'
-import ApexCharts, {ApexOptions} from 'apexcharts'
-import { getCSS, getCSSVariableValue } from '../../../../_metronic/assets/ts/_utils'
-import { useThemeMode } from '../../../../_metronic/partials'
+import ApexCharts, { ApexOptions } from 'apexcharts'
+import React, { useEffect, useRef } from 'react'
+import { getCSS, getCSSVariableValue } from '../../../../../_metronic/assets/ts/_utils'
+import { useThemeMode } from '../../../../../_metronic/partials'
 
 type Props = {
   className: string
 }
 
-const ProductAnalysisChart: React.FC<Props> = ({className}) => {
+const SalesAnalysisChart: React.FC<Props> = ({className}) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
   const refreshMode = () => {
@@ -41,7 +41,7 @@ const ProductAnalysisChart: React.FC<Props> = ({className}) => {
       {/* begin::Header */}
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3'>Product</span>
+          <span className='card-label fw-bold fs-3'>Sales</span>
         </h3>
       </div>
       {/* end::Header */}  
@@ -62,7 +62,7 @@ const ProductAnalysisChart: React.FC<Props> = ({className}) => {
   )
 }
 
-export {ProductAnalysisChart}
+export { SalesAnalysisChart }
 
 function getChartOptions(height: number): ApexOptions {
   const labelColor = getCSSVariableValue('--bs-gray-500')

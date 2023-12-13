@@ -1,9 +1,9 @@
 import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
 import { useEffect, useState } from 'react'
-import { CategoryAnalysisPieChart } from './components/CategoryAnalysisPieChart'
 import { TopEmployees } from './components/TopEmployee'
 import { TopTreatment } from './components/TopTreatment'
-import { TreatmentAnalysisPieChart } from './components/TreatmentAnalysisPieChart'
+import { CategoryAnalysisPieChart } from './components/chart/CategoryAnalysisPieChart'
+import { TreatmentAnalysisPieChart } from './components/chart/TreatmentAnalysisPieChart'
 import { useQueryResponseData } from './core/QueryResponseProvider'
 
 const TrendAnalysisOverview = () => {
@@ -16,13 +16,6 @@ const TrendAnalysisOverview = () => {
   const [arrayOfLabelsTreatment, setArrayOfLabelsTreatment] = useState<string[]>([])
 
   useEffect(() => {
-    setArrayOfSeriesSales([])
-    setArrayOfLabelsSales([])
-    setArrayOfSeriesTransaction([])
-    setArrayOfLabelsTransaction([])
-    setArrayOfSeriesTreatment([])
-    setArrayOfLabelsSales([])
-    console.log("data",data)
     if (data) {
       if (data?.trend_transaction !== undefined) {
         // Sales
@@ -30,6 +23,7 @@ const TrendAnalysisOverview = () => {
           obj.total_sales !== undefined ? obj.total_sales : 0
         )
         setArrayOfSeriesSales(arrayOfSeriesSalesString)
+
         const arrayOfLabelsSalesString = data?.trend_transaction?.map((obj) =>
           obj.month !== undefined ? obj.month : ''
         )
@@ -40,6 +34,7 @@ const TrendAnalysisOverview = () => {
           obj.total_transaction !== undefined ? obj.total_transaction : 0
         )
         setArrayOfSeriesTransaction(arrayOfSeriesTransactionString)
+
         const arrayOfLabelsTransactionString = data?.trend_transaction?.map((obj) =>
           obj.month !== undefined ? obj.month : ''
         )
@@ -52,6 +47,7 @@ const TrendAnalysisOverview = () => {
           obj.total_qty !== undefined ? obj.total_qty : 0
         )
         setArrayOfSeriesTreatment(arrayOfSeriesTreatmentString)
+        
         const arrayOfLabelsTreatmentString = data?.trend_product?.map((obj) =>
           obj.month !== undefined ? obj.month : ''
         )
@@ -64,8 +60,6 @@ const TrendAnalysisOverview = () => {
     <>
       <div className='mt-8 mb-7'>
         <div className='col-md-12 mb-12'>
-          {/* {JSON.stringify(arrayOfSeriesSales)}
-          {JSON.stringify(arrayOfLabelsSales)} */}
           {arrayOfSeriesSales.length > 0 && arrayOfLabelsSales.length > 0 && (
             <BarChart
               className='shadow-wit'
@@ -85,8 +79,6 @@ const TrendAnalysisOverview = () => {
           )}
         </div>
         <div className='col-md-12 mb-12'>
-          {/* {JSON.stringify(arrayOfSeriesTransaction)}
-          {JSON.stringify(arrayOfLabelsTransaction)} */}
           {arrayOfSeriesTransaction.length > 0 && arrayOfLabelsTransaction.length > 0 && (
             <BarChart
               className='shadow-wit'
@@ -107,8 +99,6 @@ const TrendAnalysisOverview = () => {
           )}
         </div>
         <div className='col-md-12 mb-12'>
-          {/* {JSON.stringify(arrayOfSeriesTreatment)}
-          {JSON.stringify(arrayOfLabelsTreatment)} */}
           {arrayOfSeriesTreatment.length > 0 && arrayOfLabelsTreatment.length > 0 && (
             <BarChart
               className='shadow-wit'
