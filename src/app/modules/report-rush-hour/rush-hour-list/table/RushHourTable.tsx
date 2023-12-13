@@ -1,22 +1,20 @@
 import { useMemo } from 'react'
-import { ColumnInstance, Row, useTable } from 'react-table'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
 import { KTCardBody } from '../../../../../_metronic/helpers'
-import { UsersListLoading } from '../components/loading/UsersListLoading'
-import { useQueryResponseData, useQueryResponseLoading } from '../core/QueryResponseProvider'
-import { IRevenueList, IRevenueListDummyState } from '../core/_models'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
-import { usersColumns } from './columns/_columns'
+import { rushHourColumns } from './columns/_columns'
 
-const UsersTable = () => {
-  const users = useQueryResponseData()
-  const isLoading = useQueryResponseLoading()
-  const data = useMemo(() => users, [users])
-  const columns = useMemo(() => usersColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data: IRevenueListDummyState,
-  })
+const RushHourTable = ({datas}) => {
+  const data = useMemo(() => datas, [datas])
+  const columns = useMemo(() => rushHourColumns, [])
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+    },
+    usePagination
+  )
 
   return (
     <KTCardBody className='py-4'>
@@ -28,14 +26,14 @@ const UsersTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<IRevenueList>) => (
+              {headers.map((column: ColumnInstance<any>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<IRevenueList>, i) => {
+              rows.map((row: Row<any>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
@@ -51,11 +49,9 @@ const UsersTable = () => {
           </tbody>
         </table>
       </div>
-      {/* <UsersListPagination /> */}
-      {isLoading && <UsersListLoading />}
     </KTCardBody>
   )
 }
 
-export { UsersTable }
+export { RushHourTable }
 

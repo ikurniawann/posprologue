@@ -1,8 +1,8 @@
 import { RushHourListWrapper } from "./rush-hour-list/RushHourList"
 
-const RushHourDetail = () => {
+const RushHourDetail = ({data}) => {
   return (
-    <RushHourListWrapper />
+    <RushHourListWrapper data={data}  />
   )
 }
 

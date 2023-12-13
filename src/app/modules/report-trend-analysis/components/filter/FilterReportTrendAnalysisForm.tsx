@@ -40,7 +40,7 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
   const {updateFilterReportTrendAnalysisFormValue, filterReportTrendAnalysisFormValue} =
     useFilterReportTrendAnalysis()
   const {updateState} = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(filterReportTrendAnalysisFormValue)
+  const [filterValue, setFilterValue] = useState(initialFilter)
   const {isLoading} = useQueryResponse()
   const [selectedArea, setSelectedArea] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
@@ -81,29 +81,67 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
       setSelectedRegion(filterReportTrendAnalysisFormValue.region)
       setSelectedCity(filterReportTrendAnalysisFormValue.city)
 
+      let monthList: string[] = []
+      if (filterReportTrendAnalysisFormValue.month) {
+        filterReportTrendAnalysisFormValue.month.forEach((element) => {
+          monthList.push(element.value)
+        })
+      }
+      let areaList: string[] = []
+      if (filterReportTrendAnalysisFormValue.area) {
+        filterReportTrendAnalysisFormValue.area.forEach((element) => {
+          areaList.push(element.value)
+        })
+      }
+      let outletList: string[] = []
+      if (filterReportTrendAnalysisFormValue.outlet) {
+        filterReportTrendAnalysisFormValue.outlet.forEach((element) => {
+          outletList.push(element.value)
+        })
+      }
+      let brandList: string[] = []
+      if (filterReportTrendAnalysisFormValue.brand) {
+        filterReportTrendAnalysisFormValue.brand.forEach((element) => {
+          brandList.push(element.value)
+        })
+      }
+      let subBrandList: string[] = []
+      if (filterReportTrendAnalysisFormValue.sub_brand) {
+        filterReportTrendAnalysisFormValue.sub_brand.forEach((element) => {
+          subBrandList.push(element.value)
+        })
+      }
+      let regionList: string[] = []
+      if (filterReportTrendAnalysisFormValue.region) {
+        filterReportTrendAnalysisFormValue.region.forEach((element) => {
+          regionList.push(element.value)
+        })
+      }
+      let cityList: string[] = []
+      if (filterReportTrendAnalysisFormValue.city) {
+        filterReportTrendAnalysisFormValue.city.forEach((element) => {
+          cityList.push(element.value)
+        })
+      }
+
       setFilterValue({
         ...filterValue,
-        year: currentDate.getFullYear().toString(),
-        area:
-          filterReportTrendAnalysisFormValue.area && filterReportTrendAnalysisFormValue.area.value,
-        month:
-          filterReportTrendAnalysisFormValue.month &&
-          filterReportTrendAnalysisFormValue.month.value,
-        outlet: filterReportTrendAnalysisFormValue.outlet && [
-          filterReportTrendAnalysisFormValue.outlet.value,
-        ],
-        brand: filterReportTrendAnalysisFormValue.brand && [
-          filterReportTrendAnalysisFormValue.brand.value,
-        ],
-        sub_brand: filterReportTrendAnalysisFormValue.sub_brand && [
-          filterReportTrendAnalysisFormValue.sub_brand.value,
-        ],
-        region: filterReportTrendAnalysisFormValue.region && [
-          filterReportTrendAnalysisFormValue.region.value,
-        ],
-        city: filterReportTrendAnalysisFormValue.city && [
-          filterReportTrendAnalysisFormValue.city.value,
-        ],
+        set_area: Boolean(filterReportTrendAnalysisFormValue.area),
+        area: areaList,
+        set_outlet_id: Boolean(filterReportTrendAnalysisFormValue.outlet),
+        outlet_id: outletList,
+        set_brand_id: Boolean(filterReportTrendAnalysisFormValue.brand),
+        brand_id: brandList,
+        set_sub_brand_id: Boolean(filterReportTrendAnalysisFormValue.sub_brand),
+        sub_brand_id: subBrandList,
+        set_region_id: Boolean(filterReportTrendAnalysisFormValue.region),
+        region_id: regionList,
+        set_city_id: Boolean(filterReportTrendAnalysisFormValue.city),
+        city_id: cityList,
+        month: monthList,
+        year: filterReportTrendAnalysisFormValue.year
+          ? filterReportTrendAnalysisFormValue.year.value.toString()
+          : currentDate.getFullYear().toString(),
       })
     }
   }, [])
@@ -172,20 +210,19 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
         month: value,
       })
     } else if (name === 'year') {
+      console.log(value)
       if (value) {
         setSelectedYear(value)
       } else {
-        setSelectedYear(
-          optionsYear.find((item) => item.value === currentDate.getFullYear().toString())
-        )
+        setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
       }
       setFilterValue({
         ...filterValue,
-        year: selectedYear && selectedYear.value.toString(),
+        year: value && value.value.toString(),
       })
       updateFilterReportTrendAnalysisFormValue({
         ...filterReportTrendAnalysisFormValue,
-        year: value,
+        year: value ? value : {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
       })
     }
   }

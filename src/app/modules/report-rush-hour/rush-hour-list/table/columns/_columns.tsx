@@ -1,55 +1,60 @@
 // @ts-nocheck
-import { Column } from 'react-table'
-import { User } from '../../core/_models'
-import { SalesCell } from './SalesCell'
-import { UserCustomHeader } from './UserCustomHeader'
+import {Column} from 'react-table'
+import {RushHourCustomHeader} from './RushHourCustomHeader'
+import {SalesCell} from './SalesCell'
 
-const usersColumns: ReadonlyArray<Column<User>> = [
+const rushHourColumns: ReadonlyArray<Column<any>> = [
   {
-    Header: (props) => <UserCustomHeader tableProps={props} title='Time' className='min-w-125px' />,
+    Header: (props) => (
+      <RushHourCustomHeader tableProps={props} title='Time' className='min-w-125px' />
+    ),
     id: 'time',
-    accessor: 'time',
+    Cell: ({...props}) => <SalesCell total={props.data[props.row.index].times} />,
   },
   {
     Header: (props) => (
-      <UserCustomHeader tableProps={props} title='Quantity' className='min-w-125px' />
+      <RushHourCustomHeader tableProps={props} title='Quantity' className='min-w-125px' />
     ),
     id: 'qty',
-    accessor: 'qty',
+    Cell: ({...props}) => <SalesCell total={props.data[props.row.index].total_qtys} />,
   },
   {
     Header: (props) => (
-      <UserCustomHeader tableProps={props} title='Quantity %' className='min-w-125px' />
+      <RushHourCustomHeader tableProps={props} title='Quantity %' className='min-w-125px' />
     ),
     id: 'qty_perc',
-    accessor: 'qty_perc',
+    Cell: ({...props}) => <SalesCell total={props.data[props.row.index].percentage_total_qtys} />,
   },
   {
     Header: (props) => (
-      <UserCustomHeader tableProps={props} title='Transaction' className='min-w-125px' />
+      <RushHourCustomHeader tableProps={props} title='Transaction' className='min-w-125px' />
     ),
-    accessor: 'transaction',
+    id: 'transaction',
+    Cell: ({...props}) => <SalesCell total={props.data[props.row.index].total_transaction} />,
   },
   {
     Header: (props) => (
-      <UserCustomHeader tableProps={props} title='Transaction %' className='min-w-125px' />
+      <RushHourCustomHeader tableProps={props} title='Transaction %' className='min-w-125px' />
     ),
-    accessor: 'transaction_perc',
+    id: 'transaction_perc',
+    Cell: ({...props}) => (
+      <SalesCell total={props.data[props.row.index].percentage_total_transactions} />
+    ),
   },
   {
     Header: (props) => (
-      <UserCustomHeader tableProps={props} title='Sales' className='min-w-125px' />
+      <RushHourCustomHeader tableProps={props} title='Sales' className='min-w-125px' />
     ),
     id: 'sales',
-    Cell: ({ ...props }) => <SalesCell total={props.data[props.row.index].sales} />,
+    Cell: ({...props}) => <SalesCell total={props.data[props.row.index].total_sales} />,
   },
   {
     Header: (props) => (
-      <UserCustomHeader tableProps={props} title='Sales %' className='min-w-125px' />
+      <RushHourCustomHeader tableProps={props} title='Sales %' className='min-w-125px' />
     ),
-    accessor: 'sales_perc',
+    id: 'sales_perc',
+    Cell: ({...props}) => <SalesCell total={props.data[props.row.index].percentage_total_sales} />,
   },
 ]
 
-export { usersColumns }
-
+export {rushHourColumns}
