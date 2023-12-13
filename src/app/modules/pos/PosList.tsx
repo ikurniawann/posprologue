@@ -40,7 +40,7 @@ const PosList = () => {
 
   const [config, setConfig] = useState<ILayout>(getLayout())
 
-  const {swal} = useSwal()
+  const { swal } = useSwal()
 
   const updateData = (fieldsToUpdate: Partial<ILayout>) => {
     const updatedData = { ...config, ...fieldsToUpdate }
@@ -57,8 +57,16 @@ const PosList = () => {
 
     const localCart = localStorage.getItem('cart')
     const cartParseds = JSON.parse(localCart!);
-    const cartProducts = cartParseds.map((cart) => (
-      {
+    const cartProducts = cartParseds.map((cart) => {
+
+      const sell_price = cart?.variant?.price_combination?.sell_price ?? 0
+      const discount = cart?.discount ?? 0
+
+      const discountAmount = ((sell_price! * cart.qty!) * discount!) / 100;
+      const discountedPercentPrice = discountAmount ?? 0;
+      const price_discount = discount! > 0 ? cart?.discount_type === 'percent' ? discountedPercentPrice : discount! : 0
+
+      return {
         product_guid: cart?.product_id || '',
         product_category_id: cart?.product?.category?.id || '',
         product_name: cart?.product?.name || '',
@@ -67,7 +75,7 @@ const PosList = () => {
         varian_guid: cart?.variant?.product_variant_id || '',
         varian_name: cart?.variant?.type + ' ' + cart?.variant?.variant,
         varian_sku: cart?.variant?.sku || '',
-        sell_price: cart?.variant?.price_combination?.sell_price ?? 0,
+        sell_price: sell_price - price_discount,
         qty: cart.qty,
         hpp: cart?.variant?.price_combination?.hpp ?? 0,
         price: cart?.product_price,
@@ -75,8 +83,8 @@ const PosList = () => {
         discount_type: cart?.discount_type,
         remarks: cart?.remarks ?? ''
       }
-    ))
-
+    })
+    
     const body = {
       outlet_guid: currentUser?.detail_data?.outlet?.outlet_id,
       customer_guid: customer.guid,
@@ -89,7 +97,7 @@ const PosList = () => {
 
     set_transaction(body)
 
-    if(!order){
+    if (!order) {
       setShowPaymentModal(true)
       return
     }
@@ -121,14 +129,14 @@ const PosList = () => {
           if (order) {
             clear_transaction()
             swal!.fire({
-                    title: 'Order success',
-                    icon: 'success',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ok',
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
-                    },
-                  })
+              title: 'Order success',
+              icon: 'success',
+              buttonsStyling: false,
+              confirmButtonText: 'Ok',
+              customClass: {
+                confirmButton: 'btn fw-bold btn-primary',
+              },
+            })
           } else {
             set_payment({ ...initialPayment, transaction_guid: transaction_guid })
             setShowPaymentModal(true)
@@ -332,7 +340,7 @@ const PosList = () => {
       <PaymentModal
         show={showPaymentModal}
         closeModal={() => setShowPaymentModal(false)}
-        showNoteModal={() => setShowPaymentNoteModal(true)}/>
+        showNoteModal={() => setShowPaymentNoteModal(true)} />
       <PaymentNoteModal
         show={showPaymentNoteModal}
         closeModal={() => setShowPaymentNoteModal(false)}
