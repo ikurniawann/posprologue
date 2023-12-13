@@ -1,4 +1,5 @@
 import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
+import { useEffect, useState } from 'react'
 import { CategoryAnalysisPieChart } from './components/CategoryAnalysisPieChart'
 import { TopEmployees } from './components/TopEmployee'
 import { TopTreatment } from './components/TopTreatment'
@@ -7,48 +8,65 @@ import { useQueryResponseData } from './core/QueryResponseProvider'
 
 const TrendAnalysisOverview = () => {
   const data = useQueryResponseData()
+  const [arrayOfSeriesSales, setArrayOfSeriesSales] = useState<number[]>([])
+  const [arrayOfLabelsSales, setArrayOfLabelsSales] = useState<string[]>([])
+  const [arrayOfSeriesTransaction, setArrayOfSeriesTransaction] = useState<number[]>([])
+  const [arrayOfLabelsTransaction, setArrayOfLabelsTransaction] = useState<string[]>([])
+  const [arrayOfSeriesTreatment, setArrayOfSeriesTreatment] = useState<number[]>([])
+  const [arrayOfLabelsTreatment, setArrayOfLabelsTreatment] = useState<string[]>([])
 
-  // Sales
-  let arrayOfSeriesSales: any = []
-  let arrayOfLabelsSales: any = []
-  // Transaction
-  let arrayOfSeriesTransaction: any = []
-  let arrayOfLabelsTransaction: any = []
-  if (data && data?.trend_transaction !== undefined) {
-    // Sales
-    arrayOfSeriesSales = data?.trend_transaction?.map((obj) =>
-      obj.total_sales !== undefined ? obj.total_sales : 0
-    )
-    arrayOfLabelsSales = data?.trend_transaction?.map((obj) =>
-      obj.month !== undefined ? obj.month : ''
-    )
+  useEffect(() => {
+    setArrayOfSeriesSales([])
+    setArrayOfLabelsSales([])
+    setArrayOfSeriesTransaction([])
+    setArrayOfLabelsTransaction([])
+    setArrayOfSeriesTreatment([])
+    setArrayOfLabelsSales([])
+    console.log("data",data)
+    if (data) {
+      if (data?.trend_transaction !== undefined) {
+        // Sales
+        const arrayOfSeriesSalesString = data?.trend_transaction?.map((obj) =>
+          obj.total_sales !== undefined ? obj.total_sales : 0
+        )
+        setArrayOfSeriesSales(arrayOfSeriesSalesString)
+        const arrayOfLabelsSalesString = data?.trend_transaction?.map((obj) =>
+          obj.month !== undefined ? obj.month : ''
+        )
+        setArrayOfLabelsSales(arrayOfLabelsSalesString)
 
-    // Transaction
-    arrayOfSeriesTransaction = data?.trend_transaction?.map((obj) =>
-      obj.total_transaction !== undefined ? obj.total_transaction : 0
-    )
-    arrayOfLabelsTransaction = data?.trend_transaction?.map((obj) =>
-      obj.month !== undefined ? obj.month : ''
-    )
-  }
+        // Transaction
+        const arrayOfSeriesTransactionString = data?.trend_transaction?.map((obj) =>
+          obj.total_transaction !== undefined ? obj.total_transaction : 0
+        )
+        setArrayOfSeriesTransaction(arrayOfSeriesTransactionString)
+        const arrayOfLabelsTransactionString = data?.trend_transaction?.map((obj) =>
+          obj.month !== undefined ? obj.month : ''
+        )
+        setArrayOfLabelsTransaction(arrayOfLabelsTransactionString)
+      }
 
-  // Treatment
-  let arrayOfSeriesTreatment: any = []
-  let arrayOfLabelsTreatment: any = []
-  if (data && data?.trend_product) {
-    arrayOfSeriesTreatment = data?.trend_product?.map((obj) =>
-      obj.total_qty !== undefined ? obj.total_qty : 0
-    )
-    arrayOfLabelsTreatment = data?.trend_product?.map((obj) =>
-      obj.month !== undefined ? obj.month : ''
-    )
-  }
+      // Treatment
+      if (data && data?.trend_product) {
+        const arrayOfSeriesTreatmentString = data?.trend_product?.map((obj) =>
+          obj.total_qty !== undefined ? obj.total_qty : 0
+        )
+        setArrayOfSeriesTreatment(arrayOfSeriesTreatmentString)
+        const arrayOfLabelsTreatmentString = data?.trend_product?.map((obj) =>
+          obj.month !== undefined ? obj.month : ''
+        )
+        setArrayOfLabelsTreatment(arrayOfLabelsTreatmentString)
+      }
+    }
+  }, [data])
 
   return (
     <>
       <div className='mt-8 mb-7'>
         <div className='col-md-12 mb-12'>
-          {data?.trend_transaction && (
+          {/* {JSON.stringify(arrayOfSeriesSales)}
+          {JSON.stringify(arrayOfLabelsSales)} */}
+          {arrayOfSeriesSales.length > 0 && arrayOfLabelsSales.length > 0 && (
             <BarChart
               className='shadow-wit'
               color='info'
@@ -62,12 +80,14 @@ const TrendAnalysisOverview = () => {
                 },
               ]}
               categories={arrayOfLabelsSales}
-              total={data.summary_trend?.sales}
+              total={data && data.summary_trend?.sales ? data.summary_trend?.sales : 0}
             />
           )}
         </div>
         <div className='col-md-12 mb-12'>
-          {data?.trend_transaction && (
+          {/* {JSON.stringify(arrayOfSeriesTransaction)}
+          {JSON.stringify(arrayOfLabelsTransaction)} */}
+          {arrayOfSeriesTransaction.length > 0 && arrayOfLabelsTransaction.length > 0 && (
             <BarChart
               className='shadow-wit'
               color='success'
@@ -81,13 +101,15 @@ const TrendAnalysisOverview = () => {
                 },
               ]}
               categories={arrayOfLabelsTransaction}
-              total={data.summary_trend?.transaction}
+              total={data && data.summary_trend?.transaction ? data.summary_trend?.transaction : 0}
               isCurrency={false}
             />
           )}
         </div>
         <div className='col-md-12 mb-12'>
-          {data?.trend_product && (
+          {/* {JSON.stringify(arrayOfSeriesTreatment)}
+          {JSON.stringify(arrayOfLabelsTreatment)} */}
+          {arrayOfSeriesTreatment.length > 0 && arrayOfLabelsTreatment.length > 0 && (
             <BarChart
               className='shadow-wit'
               color='primary'
@@ -101,7 +123,7 @@ const TrendAnalysisOverview = () => {
                 },
               ]}
               categories={arrayOfLabelsTreatment}
-              total={data.summary_trend?.product}
+              total={data && data.summary_trend?.product ? data.summary_trend?.product : 0}
               isCurrency={false}
             />
           )}
@@ -141,4 +163,5 @@ const TrendAnalysisOverview = () => {
   )
 }
 
-export default TrendAnalysisOverview
+export { TrendAnalysisOverview }
+

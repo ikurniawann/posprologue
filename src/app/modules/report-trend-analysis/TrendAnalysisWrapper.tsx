@@ -2,7 +2,7 @@
 import { KTCard } from '@/_metronic/helpers/components/KTCard'
 import { FC } from 'react'
 import { PageLink, PageTitle } from '../../../_metronic/layout/core'
-import TrendAnalysisOverview from './TrendAnalysisOverview'
+import { TrendAnalysisOverview } from './TrendAnalysisOverview'
 import { ReportTrendAnalysisListHeader } from './components/ReportTrendAnalysisListHeader'
 import { QueryRequestProvider } from './core/QueryRequestProvider'
 import { QueryResponseProvider } from './core/QueryResponseProvider'
