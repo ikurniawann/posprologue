@@ -43,7 +43,7 @@ const BarChart: React.FC<Props> = ({
         chart.destroy()
       }
     }
-  }, [chartRef, mode])
+  }, [chartRef, mode, series])
 
   const refreshChart = () => {
     if (!chartRef.current) {

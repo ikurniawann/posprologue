@@ -3,9 +3,9 @@ import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../core/QueryRequestProvider'
-import { useQueryResponse } from '../core/QueryResponseProvider'
-import { initialFilter } from '../core/_models'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../core/QueryResponseProvider'
+import { initialFilter } from '../../core/_models'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const optionsArea = [

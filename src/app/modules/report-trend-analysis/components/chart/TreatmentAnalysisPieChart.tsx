@@ -1,16 +1,15 @@
-
 import ApexCharts, { ApexOptions } from 'apexcharts'
 import React, { useEffect, useRef } from 'react'
-import { getCSS } from '../../../../_metronic/assets/ts/_utils'
-import { useThemeMode } from '../../../../_metronic/partials'
-import { TrendCategory } from '../core/_models'
+import { getCSS } from '../../../../../_metronic/assets/ts/_utils'
+import { useThemeMode } from '../../../../../_metronic/partials'
+import { TrendTreatment } from '../../core/_models'
 
 type Props = {
   className: string
-  data: TrendCategory[] | undefined
+  data: TrendTreatment[] | undefined
 }
 
-const CategoryAnalysisPieChart: React.FC<Props> = ({className, data}) => {
+const TreatmentAnalysisPieChart: React.FC<Props> = ({className, data}) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
   const refreshMode = () => {
@@ -36,14 +35,14 @@ const CategoryAnalysisPieChart: React.FC<Props> = ({className, data}) => {
         chart.destroy()
       }
     }
-  }, [chartRef, mode])
+  }, [chartRef, mode, data])
 
   return (
     <div className={`card ${className}`}>
       {/* begin::Header */}
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3'>Category</span>
+          <span className='card-label fw-bold fs-3'>Treatment</span>
         </h3>
       </div>
       {/* end::Header */}
@@ -51,7 +50,7 @@ const CategoryAnalysisPieChart: React.FC<Props> = ({className, data}) => {
       {/* begin::Body */}
       <div className='card-body'>
         {/* begin::Chart */}
-        <div ref={chartRef} id='kt_charts_widget_3_chart' style={{height: '320px'}}></div>
+        <div ref={chartRef} id='kt_charts_widget_3_chart' style={{height: '290px'}}></div>
         {/* end::Chart */}
       </div>
       {/* end::Body */}
@@ -59,16 +58,14 @@ const CategoryAnalysisPieChart: React.FC<Props> = ({className, data}) => {
   )
 }
 
-export { CategoryAnalysisPieChart }
+export { TreatmentAnalysisPieChart }
 
-function getChartOptions(height: number, data: TrendCategory[] | undefined): ApexOptions {
+function getChartOptions(height: number, data: TrendTreatment[] | undefined): ApexOptions {
   let arrayOfSeries: any = []
   let arrayOfLabels: any = []
   if (data !== undefined) {
     arrayOfSeries = data?.map((obj) => (obj.total_sales !== null ? obj.total_sales : 0))
-    arrayOfLabels = data?.map((obj) =>
-      obj.category_name !== null ? obj.category_name : 'undefined'
-    )
+    arrayOfLabels = data?.map((obj) => (obj.product_name !== null ? obj.product_name : 'undefined'))
   }
 
   function numberWithCommas(x) {
