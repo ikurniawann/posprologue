@@ -20,6 +20,7 @@ export const LOGIN_URL = `${AUTH_URL}/authentication/login`
 export const LOGOUT_URL = `${AUTH_URL}/authentication/logout`
 export const PROFILE_URL = `${AUTH_URL}/authentication/profile`
 export const IAM_USER_URL = `${AUTH_URL}/authentication/iam-access`
+export const RESET_PASSWORD_URL = `${AUTH_URL}/authentication/forgot-password-submit`
 
 export function generateToken(body: GenerateTokenRequest) {
   return customAxios.post<BaseResponse<GenerateTokenModel>>(GENERATE_TOKEN, body)
@@ -71,4 +72,8 @@ export function getUserByToken(token: string) {
 
 export function getIamUserAccess() {
   return customAxios.get(IAM_USER_URL)
+}
+
+export function resetPasswordSubmit(token, body) {
+  return customAxios.post(`${RESET_PASSWORD_URL}/${token}`, body)
 }
