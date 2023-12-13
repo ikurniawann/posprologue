@@ -37,6 +37,8 @@ const QUERIES = {
   SALES_INVOICE_LIST: 'sales-invoice',
   SIDEBAR_LIST: 'sidebar-list',
   IAM_LIST: 'iam-list',
+  REPORT_BY_PRODUCT_LIST: 'report-by-product',
+  REPORT_BY_PAYMENT_CHANNEL: 'report-by-payment-channel'
 }
 
 export {QUERIES}

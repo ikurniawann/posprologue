@@ -1,3 +1,92 @@
+import { BaseResponse } from "@/_metronic/helpers/crud-helper/base-list-response"
+import { BaseRequest } from "@/_metronic/helpers/crud-helper/base-request"
+
+export type ReportByProduct = {
+  summary?: SummaryReportByProduct
+  list?: ListReportByProduct[] | []
+}
+
+export type ListReportByProduct = {
+  summary?: ReportByProductSummary
+  view_by?: ReportByProductViewBy
+  sku_product_name?: string
+  sku_variant_name?: string
+  transaction_date?: string
+  transaction_type?: string
+  sku_product_category_name?: string
+}
+
+export type SummaryReportByProduct = {
+  total_qty?: number
+  total_gross_sales?: number
+  total_discount?: number
+  total_subtotal?: number
+  total_total_cogs?: number
+  total_gross_profit?: number
+}
+
+export type ReportByProductSummary = {
+  total_qty: number
+  total_cogs: number
+  total_discount: number
+  total_subtotal: number
+  total_gross_sales: number
+  total_gross_profit: number
+}
+
+export type ReportByProductViewBy = {
+  city_id: string
+  city_name: string
+  outlet_area: string
+  outlet_guid: string
+  outlet_name: string
+  region_id: string
+  region_name: string
+  brand_name: string
+  brand_guid: string
+  sub_brand_guid: string
+  sub_brand_name: string
+  area: string
+}
+
+export type FilterReportByProduct = {
+  set_sub_brand_id?: boolean
+  sub_brand_id?: any[]
+  set_brand_id?: boolean
+  brand_id?: any[]
+  set_area?: boolean
+  area?: any[]
+  set_region_id?: boolean
+  region_id?: any[]
+  set_city_id?: boolean
+  city_id?: any[]
+  set_outlet_id?: boolean
+  outlet_id?: any[]
+  start_date?: string
+  end_date?: string
+  view_by?: string
+}
+
+export const initialFilterReportByProduct: FilterReportByProduct = {
+  set_sub_brand_id: false,
+  sub_brand_id: [],
+  set_brand_id: false,
+  brand_id: [],
+  set_area: false,
+  area: [],
+  set_region_id: false,
+  region_id: [],
+  set_city_id: false,
+  city_id: [],
+  set_outlet_id: false,
+  outlet_id: [],
+  start_date: '2023-11-20',
+  end_date: '2023-11-30',
+  view_by: 'outlet' // outlet, brand, subbrand, area, region, city
+}
+
+export type ReportByProductQueryResponse = BaseResponse<ReportByProduct>
+
 export interface IOutlet {
   id?: number
   outlet?: string

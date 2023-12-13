@@ -1,12 +1,11 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { useQueryRequest } from '@/app/modules/partner-organization/core/QueryRequestProvider'
+import { KTIcon, KTSVG } from '@/_metronic/helpers'
 import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
@@ -18,6 +17,11 @@ import { getProvince } from '@/app/core/commons/province/_requests'
 import { initialFilterProvince } from '@/app/core/commons/province/_models'
 import { initialFilterProductVariant } from '@/app/core/product/product-variant/_models'
 import { getProductVariantDropdown } from '@/app/core/product/product-variant/_requests'
+import Select, { components } from 'react-select'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { FilterReportByProduct, ReportByProduct, initialFilterReportByProduct } from '@/app/modules/sales-by-product/sales-by-product-list/core/_models'
+import { useQueryRequest } from '@/app/modules/sales-by-product/sales-by-product-list/core/QueryRequestProvider'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -31,8 +35,10 @@ const optionsArea = [
 ]
 
 const SalesByProductListFilter = () => {
+  const closeModalRef = useRef<HTMLDivElement>(null)
   const { updateState } = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [filterValue, setFilterValue] = useState(initialFilterReportByProduct)
+  const [viewBy, setViewBy] = useState<string>('outlet')
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
     end: moment(),
@@ -41,6 +47,11 @@ const SalesByProductListFilter = () => {
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
     setState({ start, end })
+    setFilterValue((prevState) => ({
+      ...prevState,
+      start_date: start.format("YYYY-MM-DD"),
+      end_date: end.format("YYYY-MM-DD")
+    }))
   }
 
   const { start, end } = state
@@ -51,15 +62,26 @@ const SalesByProductListFilter = () => {
   }, [])
 
   const resetData = () => {
-    setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    setFilterValue(initialFilterReportByProduct)
+    updateState(initialFilterReportByProduct)
   }
 
   const filterData = () => {
-    updateState({
-      filter: filterValue,
-      ...updateState,
-    })
+    updateState(({
+      ...filterValue,
+      brand_id: filterValue.brand_id?.map((item) => item.value),
+      sub_brand_id: filterValue.sub_brand_id?.map((item) => item.value),
+      area: filterValue.area?.map((item) => item.value),
+      region_id: filterValue.region_id?.map((item) => item.value),
+      city_id: filterValue.city_id?.map((item) => item.value),
+      outlet_id: filterValue.outlet_id?.map((item) => item.value),
+      view_by: viewBy
+    }))
+
+    if (closeModalRef.current) {
+      closeModalRef.current.click()
+    }
+    
   }
 
   const loadOutlet = async (inputValue: any) => {
@@ -83,26 +105,49 @@ const SalesByProductListFilter = () => {
     }
   }
 
-  const loadEmployee = async (inputValue: any) => {
+  const loadBrand = async (inputValue: any) => {
     try {
-      const requestBody = initialFilter
-      requestBody!.filter!.set_fullname = inputValue !== ''
-      requestBody!.filter!.fullname = inputValue
-      requestBody!.limit = 50
-      const data = await getEmployeeDropdown(requestBody)
+      const requestBody = initialFilterMasterData;
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Brand'
+      const data = await getMasterDataDropdown(requestBody);
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
-        label: item.fullname,
-      }))
+        label: item.value,
+      }));
 
-      return options
+      return options;
     } catch (error) {
-      console.error(error)
-      return []
+      console.error(error);
+      return [];
     }
-  }
+  };
+
+  const loadSubBrand = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterMasterData;
+      requestBody!.filter!.set_value = inputValue !== ''
+      requestBody!.filter!.value = inputValue
+      requestBody!.filter!.set_category = true
+      requestBody!.filter!.category = 'Sub Brand'
+      const data = await getMasterDataDropdown(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.value,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
 
   const loadRegion = async (inputValue: any) => {
     try {
@@ -146,27 +191,12 @@ const SalesByProductListFilter = () => {
     }
   }
 
-  const loadProductVariant = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterProductVariant
-      requestBody!.filter!.set_variant = inputValue !== ''
-      requestBody!.filter!.variant = inputValue
-      requestBody!.limit = 50
-      const data = await getProductVariantDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.sku,
-        label: item?.combination?.map((item) => (
-          item.type + ':' + item.variant +'\n'
-        )),
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
+  const handleChangeFilter = (field: string) => (e: any) => {
+    setFilterValue((prevState) => ({
+      ...prevState,
+      [`set_${field}`]: e.length > 0 ? true : false,
+      [field]: e
+    }))
   }
 
   return (
@@ -176,150 +206,248 @@ const SalesByProductListFilter = () => {
         // disabled={isLoading}
         type='button'
         className='btn btn-light-primary'
-        data-kt-menu-trigger='click'
-        data-kt-menu-placement='bottom-end'
+        data-bs-toggle="modal"
+        data-bs-target="#kt_modal_1"
       >
         <KTIcon iconName='filter' className='fs-2' />
         Filter
       </button>
       {/* end::Filter Button */}
       {/* begin::SubMenu */}
-      <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-500px'
-        data-kt-menu='true'
-      >
-        {/* begin::Header */}
-        <div className='px-7 py-5'>
-          <div className='fs-5 text-dark fw-bolder'>Advanced Filter</div>
-        </div>
-        {/* end::Header */}
-
-        {/* begin::Separator */}
-        <div className='separator border-gray-200'></div>
-        {/* end::Separator */}
-
-        {/* begin::Content */}
-        <div className='px-7 py-5' data-kt-user-table-filter='form'>
-          <PropagateWrapper>
-            {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Outlet:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadOutlet}
-                isMulti
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Outlet'
-              />
-            </div>
-            {/* end::Input group */}
-            {/* begin::Input group */}
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Date Period:</label>
-              <DateRangePicker
-                initialSettings={{
-                  startDate: state.start.toDate(),
-                  endDate: state.end.toDate(),
-                  ranges: {
-                    Today: [moment().toDate(), moment().toDate()],
-                    Yesterday: [
-                      moment().subtract(1, 'days').toDate(),
-                      moment().subtract(1, 'days').toDate(),
-                    ],
-                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
-                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
-                    'This Month': [
-                      moment().startOf('month').toDate(),
-                      moment().endOf('month').toDate(),
-                    ],
-                    'Last Month': [
-                      moment().subtract(1, 'month').startOf('month').toDate(),
-                      moment().subtract(1, 'month').endOf('month').toDate(),
-                    ],
-                  },
-                }}
-                onCallback={handleCallback}
-              >
-                <div
-                  data-kt-daterangepicker='true'
-                  data-kt-daterangepicker-opens='left'
-                  className={clsx(
-                    'btn btn-sm fw-bold  d-flex align-items-center px-4',
-                    daterangepickerButtonClass
-                  )}
+      <div className="modal fade" tabIndex={-1} id="kt_modal_1">
+        <div className="modal-dialog min-w-800px">
+          <div className="modal-content">
+            <div className="modal-header">
+              <div className='col-2'>
+                <h5 className="modal-title">View By</h5>
+              </div>
+              <div className='col-9'>
+                <button
+                  onClick={() => setViewBy("brand")}
+                  className={`btn border border-primary me-2 ${viewBy === 'brand' ? 'bg-primary text-white' : ''}`}
                 >
-                  <div className='text-gray-600 fw-bold'>{label}</div>
-                  <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
+                  Brand
+                </button>
+                <button
+                  onClick={() => setViewBy("subbrand")}
+                  className={`btn border border-primary me-2 ${viewBy === 'subbrand' ? 'bg-primary text-white' : ''}`}
+                >
+                  Sub-Brand
+                </button>
+                <button
+                  onClick={() => setViewBy("area")}
+                  className={`btn border border-primary me-2 ${viewBy === 'area' ? 'bg-primary text-white' : ''}`}
+                >
+                  Area
+                </button>
+                <button
+                  onClick={() => setViewBy("region")}
+                  className={`btn border border-primary me-2 ${viewBy === 'region' ? 'bg-primary text-white' : ''}`}
+                >
+                  Region
+                </button>
+                <button
+                  onClick={() => setViewBy("city")}
+                  className={`btn border border-primary me-2 ${viewBy === 'city' ? 'bg-primary text-white' : ''}`}
+                >
+                  City
+                </button>
+                <button
+                  onClick={() => setViewBy("outlet")}
+                  className={`btn border border-primary me-2 ${viewBy === 'outlet' ? 'bg-primary text-white' : ''}`}
+                >
+                  Outlet
+                </button>
+              </div>
+              <div className='col-1'>
+                <div
+                  className="btn btn-icon btn-sm btn-active-light-primary ms-4"
+                  data-bs-dismiss="modal"
+                  id='closeModal'
+                  ref={closeModalRef}
+                  aria-label="Close"
+                >
+                  <KTSVG
+                    path="/media/icons/duotune/arrows/arr061.svg"
+                    className="svg-icon svg-icon-2x"
+                  />
                 </div>
-              </DateRangePicker>
+              </div>
             </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Area:</label>
-              <DropdownSelect
-                options={optionsArea}
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Area'
-              />
+            <div className="modal-body">
+              <div className='d-flex align-items-center mb-2'>
+                <div className='col-2'>
+                  <h5 className="modal-title">Brand</h5>
+                </div>
+                <div className='col-10'>
+                  <DropdownAsyncSelect
+                    loadOptions={loadBrand}
+                    value={filterValue.brand_id}
+                    onChange={handleChangeFilter("brand_id")}
+                    placeholder='All Brand'
+                    isMulti
+                  />
+                </div>
+              </div>
+              <div className='d-flex align-items-center mb-2'>
+                <div className='col-2'>
+                  <h5 className="modal-title">Sub-Brand</h5>
+                </div>
+                <div className='col-10'>
+                  <DropdownAsyncSelect
+                    loadOptions={loadSubBrand}
+                    value={filterValue.sub_brand_id}
+                    onChange={handleChangeFilter("sub_brand_id")}
+                    placeholder='All Sub Brand'
+                    isMulti
+                  />
+                </div>
+              </div>
+              <div className='d-flex align-items-center mb-2'>
+                <div className='col-2'>
+                  <h5 className="modal-title">Area</h5>
+                </div>
+                <div className='col-10'>
+                  <Select
+                    styles={{
+                      control: (provided) => ({
+                        ...provided,
+                        border: 'none',
+                      }),
+                    }}
+                    components={{
+                      IndicatorSeparator: null,
+                      DropdownIndicator: null,
+                      Control: (props) => (
+                        <components.Control
+                          {...props}
+                          className={clsx(props.className, 'form-select form-select-solid py-1 px-1 border-0')}
+                        />
+                      ),
+                      Placeholder: (props) => (
+                        <components.Placeholder {...props} className={clsx(props.className)} />
+                      ),
+                      SelectContainer: (props) => (
+                        <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
+                      ),
+                      Input: (props) => <components.Input {...props} />,
+                    }}
+                    isMulti
+                    className='min-w-200px me-5'
+                    placeholder='All Area'
+                    value={filterValue.area}
+                    onChange={handleChangeFilter('area')}
+                  // isDisabled={isDisabled}
+                  // placeholder='Tipe fasilitas'
+                    options={optionsArea}
+                  // onBlur={onBlur}
+                  />
+                </div>
+              </div>
+              <div className='d-flex align-items-center mb-2'>
+                <div className='col-2'>
+                  <h5 className="modal-title">Region</h5>
+                </div>
+                <div className='col-10'>
+                  <DropdownAsyncSelect
+                    loadOptions={loadRegion}
+                    value={filterValue.region_id}
+                    onChange={handleChangeFilter("region_id")}
+                    placeholder='All Region'
+                    isMulti
+                  />
+                </div>
+              </div>
+              <div className='d-flex align-items-center mb-2'>
+                <div className='col-2'>
+                  <h5 className="modal-title">City</h5>
+                </div>
+                <div className='col-10'>
+                  <DropdownAsyncSelect
+                    loadOptions={loadCity}
+                    value={filterValue.city_id}
+                    onChange={handleChangeFilter("city_id")}
+                    placeholder='All City'
+                    isMulti
+                  />
+                </div>
+              </div>
+              <div className='d-flex align-items-center mb-2'>
+                <div className='col-2'>
+                  <h5 className="modal-title">Outlet</h5>
+                </div>
+                <div className='col-10'>
+                  <DropdownAsyncSelect
+                    loadOptions={loadOutlet}
+                    value={filterValue.outlet_id}
+                    onChange={handleChangeFilter("outlet_id")}
+                    placeholder='All Outlet'
+                    isMulti
+                  />
+                </div>
+              </div>
+              <div className='d-flex align-items-center'>
+                <div className='col-2'>
+                  <h5 className="modal-title">Date</h5>
+                </div>
+                <div className='col-10'>
+                  <DateRangePicker
+                    initialSettings={{
+                      startDate: state.start.toDate(),
+                      endDate: state.end.toDate(),
+                      ranges: {
+                        Today: [moment().toDate(), moment().toDate()],
+                        Yesterday: [
+                          moment().subtract(1, 'days').toDate(),
+                          moment().subtract(1, 'days').toDate(),
+                        ],
+                        'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                        'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                        'This Month': [
+                          moment().startOf('month').toDate(),
+                          moment().endOf('month').toDate(),
+                        ],
+                        'Last Month': [
+                          moment().subtract(1, 'month').startOf('month').toDate(),
+                          moment().subtract(1, 'month').endOf('month').toDate(),
+                        ],
+                      },
+                    }}
+                    onCallback={handleCallback}
+                  >
+                    <div
+                      data-kt-daterangepicker='true'
+                      data-kt-daterangepicker-opens='left'
+                      className={clsx(
+                        'btn btn-sm fw-bold  d-flex align-items-center px-4',
+                        daterangepickerButtonClass
+                      )}
+                    >
+                      <div className='text-gray-600 fw-bold'>{label}</div>
+                      <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
+                    </div>
+                  </DateRangePicker>
+                </div>
+              </div>
             </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Region:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadRegion}
-                isMulti
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Region'
-              />
+            
+            <div className="modal-footer">
+              <button
+                type="button"
+                className="btn btn-light"
+                data-bs-dismiss="modal"
+                onClick={() => resetData()}
+              >
+                Cancel
+              </button>
+              <button type="button" className="btn btn-info" onClick={() => filterData()}>
+                <KTIcon iconName='filter' className='fs-2' />
+                Filter
+              </button>
             </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>City:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadCity}
-                isMulti
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select City'
-              />
-            </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Product Variant:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadProductVariant}
-                isMulti
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
-                placeholder='Select Product Variant'
-              />
-            </div>
-          </PropagateWrapper>
-          {/* begin::Actions */}
-          <div className='d-flex justify-content-end'>
-            <button
-              type='button'
-              // disabled={isLoading}
-              onClick={resetData}
-              className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
-              data-kt-menu-dismiss='true'
-              data-kt-user-table-filter='reset'
-            >
-              Reset
-            </button>
-            <button
-              // disabled={isLoading}
-              type='button'
-              onClick={filterData}
-              className='btn btn-primary fw-bold px-6'
-              data-kt-menu-dismiss='true'
-              data-kt-user-table-filter='filter'
-            >
-              Apply
-            </button>
           </div>
-          {/* end::Actions */}
         </div>
-        {/* end::Content */}
-      </div>
+        </div>
       {/* end::SubMenu */}
     </>
   )
