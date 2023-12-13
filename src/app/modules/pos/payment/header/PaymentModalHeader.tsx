@@ -9,6 +9,7 @@ import { initialCustomer } from '@/app/modules/sales-marketing/customer/core/_mo
 import { Spinner } from 'react-bootstrap'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
+import { applyDiscount, createTransaction } from '../../core/_requests'
 
 type Props = {
   closeModal: () => void
@@ -16,38 +17,75 @@ type Props = {
 
 const PaymentModalHeader: FC<Props> = ({ closeModal }) => {
 
-  const { set_carts, calculate, set_customer } = useCartContext()
+  const { calculate, clear_transaction } = useCartContext()
   const [isLoading, setLoading] = useState<boolean>(false)
-  const { payment } = usePaymentContext()
+  const { set_payment, payment, transaction } = usePaymentContext()
   const { swal } = useSwal()
 
   const onPayment = () => {
     setLoading(true)
-    createPayment(payment)
+
+    createTransaction(transaction)
       .then((data: any) => {
+
         if (data?.response?.code === RESP.SUCCESS) {
-          const change = payment.amount! - calculate.grand_total;
-          set_carts([])
-          set_customer(initialCustomer)
-          closeModal()
-          swal?.fire({
-            title: 'Payment Success!',
-            html: `Thank you for your payment, your purchases will be procesed. <br/><br/> With ${payment.payment_channel_name} <b>${formatRupiah(payment.amount!)}</b> ${change > 0 ? `<br/><br/> Change of <b>${formatRupiah(change)}</b>` : ''}`,
-            icon: 'success',
-            buttonsStyling: false,
-            confirmButtonText: 'Done',
-            customClass: {
-              confirmButton: 'w-100 btn fw-bold btn-primary',
-            },
-          })
+
+          const transaction_guid = data?.response?.data?.guid!
+          if (calculate.total_discount > 0) {
+
+            const discount_type = calculate.total_discount_perc > 0 ? 'percentage' : 'amount'
+            const discount_value = discount_type === 'percentage' ? calculate.total_discount / 100 : calculate.total_discount
+            const body = {
+              transaction_guid: transaction_guid!,
+              discount: {
+                guid: '',
+                discount_type: discount_type, // percentage, amount
+                discount_value: discount_value.toString()
+              },
+              remarks: ''
+            }
+
+            applyDiscount(body)
+
+          }
+
+          set_payment({ ...payment, transaction_guid: transaction_guid })
+          payment.transaction_guid = transaction_guid
+          createPayment(payment)
+            .then((data: any) => {
+              if (data?.response?.code === RESP.SUCCESS) {
+                const change = payment.amount! - calculate.grand_total;
+                clear_transaction()
+                closeModal()
+                swal?.fire({
+                  title: 'Payment Success!',
+                  html: `Thank you for your payment, your purchases will be procesed. <br/><br/> With ${payment.payment_channel_name} <b>${formatRupiah(payment.amount!)}</b> ${change > 0 ? `<br/><br/> Change of <b>${formatRupiah(change)}</b>` : ''}`,
+                  icon: 'success',
+                  buttonsStyling: false,
+                  confirmButtonText: 'Done',
+                  customClass: {
+                    confirmButton: 'w-100 btn fw-bold btn-primary',
+                  },
+                })
+                return
+              }
+              toast.error(data?.response?.message_en)
+            })
+            .catch((err) => console.error(err))
+            .finally(() => {
+              setLoading(false)
+            })
+
           return
         }
+
         toast.error(data?.response?.message_en)
       })
-      .catch((err) => console.error(err))
-      .finally(() => {
+      .catch((err) => {
+        console.error(err)
         setLoading(false)
       })
+
   }
 
   return (

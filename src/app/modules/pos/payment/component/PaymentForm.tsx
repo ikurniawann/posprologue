@@ -42,8 +42,9 @@ const PaymentForm: React.FC<Props> = ({ showNoteModal }) => {
   }
 
   useEffect(() => {
+    setValue({ ...value, amount: 0 })
     getPaymentMethodList()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const removeDuplicates = (data) => {
@@ -95,86 +96,86 @@ const PaymentForm: React.FC<Props> = ({ showNoteModal }) => {
 
   return (
     <>
-          <div className='row'>
-            {removeDuplicates(paymentMethodList).map((item: PaymentChannel, i: number) => {
-              const inNum = parseInt(removeDots(value?.amount?.toString()))
-              const styleSelected1 = inNum === calculate.grand_total && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
-              const styleSelected2 = inNum === 50000 && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
-              const styleSelected3 = inNum === 100000 && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
+      <div className='row'>
+        {removeDuplicates(paymentMethodList).map((item: PaymentChannel, i: number) => {
+          const inNum = parseInt(removeDots(value?.amount?.toString()))
+          const styleSelected1 = inNum === calculate.grand_total && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
+          const styleSelected2 = inNum === 50000 && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
+          const styleSelected3 = inNum === 100000 && item?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
 
-              return <div
-                key={item.guid}
-                className={`col-12 
+          return <div
+            key={item.guid}
+            className={`col-12 
                 ${i === (paymentMethodList.length - 1) ? '' :
-                    'border-bottom w-100 py-3 mb-5'}`}>
-                <div className='mb-3'>
-                  <label htmlFor='name' className='form-label'>
-                    <span className='h3'>
-                      {item?.payment_method?.payment_method_name}
-                    </span>
-                  </label>
-                  {
-                    item?.payment_method?.payment_method_name === 'Cash' &&
-                    <input
-                      type='text'
-                      id='cash'
-                      className='form-control form-control-solid'
-                      placeholder={`${calculate.grand_total || 0}`}
-                      value={getValuePrice}
-                      onChange={(e) => onChange(e, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}
+                'border-bottom w-100 py-3 mb-5'}`}>
+            <div className='mb-3'>
+              <label htmlFor='name' className='form-label'>
+                <span className='h3'>
+                  {item?.payment_method?.payment_method_name}
+                </span>
+              </label>
+              {
+                item?.payment_method?.payment_method_name === 'Cash' &&
+                <input
+                  type='text'
+                  id='cash'
+                  className='form-control form-control-solid'
+                  placeholder={`${calculate.grand_total || 0}`}
+                  value={getValuePrice}
+                  onChange={(e) => onChange(e, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}
+                />
+              }
+            </div>
+            {
+              item?.payment_method?.payment_method_name === 'Cash' &&
+              <div className='d-flex flex-row col-12 mb-5 gap-3'>
+                <button
+                  className={styleSelected1}
+                  onClick={() => onChange(calculate.grand_total, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
+                  <IntlProvider locale='id'>
+                    <FormattedNumber
+                      value={
+                        calculate.grand_total || 0
+                      }
                     />
-                  }
-                </div>
+                  </IntlProvider>
+                </button>
                 {
-                  item?.payment_method?.payment_method_name === 'Cash' &&
-                  <div className='d-flex flex-row col-12 mb-5 gap-3'>
-                    <button
-                      className={styleSelected1}
-                      onClick={() => onChange(calculate.grand_total, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
-                      <IntlProvider locale='id'>
-                        <FormattedNumber
-                          value={
-                            calculate.grand_total || 0
-                          }
-                        />
-                      </IntlProvider>
-                    </button>
-                    {
-                      calculate.grand_total < 50000 &&
-                      <button
-                        className={styleSelected2}
-                        onClick={() => onChange(50000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
-                        50.000
-                      </button>}
-                    {
-                      calculate.grand_total < 100000 &&
-                      <button
-                        className={styleSelected3}
-                        onClick={() => onChange(100000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
-                        100.000
-                      </button>
-                    }
-                  </div>
-                }
+                  calculate.grand_total < 50000 &&
+                  <button
+                    className={styleSelected2}
+                    onClick={() => onChange(50000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
+                    50.000
+                  </button>}
                 {
-                  item?.payment_method?.payment_method_name !== 'Cash' &&
-                  <div className='d-flex flex-row col-12 mb-5 gap-3'>
-                    {data.filter((paymentChannel) => paymentChannel.payment_method?.guid === item?.payment_method?.guid).map((paymentChannel) => {
-                      const styleSelected = paymentChannel?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
-                      return <div key={paymentChannel?.guid}>
-                        <button
-                          className={styleSelected}
-                          onClick={() => onChange(calculate.grand_total, paymentChannel.guid!, paymentChannel.payment_channel_name!, paymentChannel?.payment_method?.guid!)}>
-                          {paymentChannel.payment_channel_name}
-                        </button>
-                      </div>
-                    })}
-                  </div>
+                  calculate.grand_total < 100000 &&
+                  <button
+                    className={styleSelected3}
+                    onClick={() => onChange(100000, item.guid!, item.payment_channel_name!, item.payment_method?.guid!, true)}>
+                    100.000
+                  </button>
                 }
               </div>
-            })}
+            }
+            {
+              item?.payment_method?.payment_method_name !== 'Cash' &&
+              <div className='d-flex flex-row col-12 mb-5 gap-3'>
+                {data.filter((paymentChannel) => paymentChannel.payment_method?.guid === item?.payment_method?.guid).map((paymentChannel) => {
+                  const styleSelected = paymentChannel?.guid === value.payment_channel_guid ? 'btn btn-primary ' : 'btn btn-outline btn-outline-primary btn-outline-default'
+                  return <div key={paymentChannel?.guid}>
+                    <button
+                      className={styleSelected}
+                      onClick={() => onChange(calculate.grand_total, paymentChannel.guid!, paymentChannel.payment_channel_name!, paymentChannel?.payment_method?.guid!)}>
+                      {paymentChannel.payment_channel_name}
+                    </button>
+                  </div>
+                })}
+              </div>
+            }
           </div>
-          {/* {isLoading && <TableLoading />} */}
+        })}
+      </div>
+      {/* {isLoading && <TableLoading />} */}
     </>
   )
 }

@@ -27,7 +27,7 @@ import { useSwal } from '@/app/core/SwalProvider'
 
 const PosList = () => {
   const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction } = useCartContext()
-  const { set_payment } = usePaymentContext()
+  const { set_payment, set_transaction } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
@@ -48,10 +48,11 @@ const PosList = () => {
   }
 
   const handleTransaction = (order?: boolean) => {
+
     if (order) {
       setLoadingOrder(true)
     } else {
-      setLoadingPayment(true)
+      // setLoadingPayment(true)
     }
 
     const localCart = localStorage.getItem('cart')
@@ -84,6 +85,13 @@ const PosList = () => {
       remarks: '',
       reference_id: '',
       product: cartProducts
+    }
+
+    set_transaction(body)
+
+    if(!order){
+      setShowPaymentModal(true)
+      return
     }
 
     createTransaction(body)
@@ -324,7 +332,7 @@ const PosList = () => {
       <PaymentModal
         show={showPaymentModal}
         closeModal={() => setShowPaymentModal(false)}
-        showNoteModal={() => setShowPaymentNoteModal(true)} />
+        showNoteModal={() => setShowPaymentNoteModal(true)}/>
       <PaymentNoteModal
         show={showPaymentNoteModal}
         closeModal={() => setShowPaymentNoteModal(false)}
