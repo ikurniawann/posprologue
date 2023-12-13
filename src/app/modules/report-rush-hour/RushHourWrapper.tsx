@@ -1,10 +1,18 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC, useState} from 'react'
+import {KTCard} from '@/_metronic/helpers/components/KTCard'
+import {FC} from 'react'
 import {PageLink, PageTitle} from '../../../_metronic/layout/core'
-import { optionsBrand, optionsMonth, optionsOutlet, optionsSubBrand, optionsYear } from '../../utils'
-import Select from 'react-select'
-import RushHourOverview from './RushHourOverview'
 import RushHourDetail from './RushHourDetail'
+import RushHourOverview from './RushHourOverview'
+import {FilterReportRushHourModal} from './components/filter/FilterReportRushHourModal'
+import {ReportRushHourListHeader} from './components/filter/ReportRushHourListHeader'
+import {
+  FilterReportRushHourProvider,
+  useFilterReportRushHour,
+} from './core/FilterReportRushHourProvider'
+import {QueryRequestProvider} from './core/QueryRequestProvider'
+import {QueryResponseProvider, useQueryResponseData} from './core/QueryResponseProvider'
+import {RushHourTable} from './rush-hour-list/RushHourTable'
 
 const usersBreadcrumbs: Array<PageLink> = [
   {
@@ -34,42 +42,21 @@ const usersBreadcrumbs: Array<PageLink> = [
 ]
 
 const RushHourPage: FC = () => {
+  const data = useQueryResponseData()
+  const {closeModal, showFilterReportRushHourModal} = useFilterReportRushHour()
 
   return (
     <>
       <PageTitle breadcrumbs={usersBreadcrumbs}>Report Rush Hour</PageTitle>
-      <div className="bg-white p-8 border border-secondary rounded-4 mb-8">
-        <div className="d-flex align-items-center">
-          <div>
-            <div className='me-4 text-primary fs-3'>
-              <span
-                className='bi fs-3 bi-chevron-left'
-              />
-              Back
-            </div>
-          </div>
-          <div className="me-4">
-            <Select options={optionsBrand} placeholder="All Brand" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsSubBrand} placeholder="All Sub Brand" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsOutlet} placeholder="All Outlet" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsMonth} placeholder="Select Month" />
-          </div>
-          <div className="me-4">
-            <Select options={optionsYear} placeholder="Select Year" />
-          </div>
-          <div className="me-4">
-            <button className='border border-primary py-1 px-6 bg-primary rounded-1 text-white'>Search</button>
-          </div>
-        </div>
-      </div>
-      <RushHourOverview />
-      <RushHourDetail/>
+      <KTCard className='py-4 shadow-wit-2'>
+        <ReportRushHourListHeader />
+      </KTCard>
+      <RushHourOverview data={data} />
+      <RushHourTable className='shadow-wit-2 mb-10' data={data?.rush_hour_summary} />
+      <FilterReportRushHourModal
+        show={showFilterReportRushHourModal}
+        closeModal={() => closeModal()}
+      />
     </>
   )
 }
@@ -77,8 +64,13 @@ const RushHourPage: FC = () => {
 const RushHourWrapper: FC = () => {
   return (
     <>
-      <PageTitle breadcrumbs={[]}>Rush Hour</PageTitle>
-      <RushHourPage />
+      <QueryRequestProvider>
+        <QueryResponseProvider>
+          <FilterReportRushHourProvider>
+            <RushHourPage />
+          </FilterReportRushHourProvider>
+        </QueryResponseProvider>
+      </QueryRequestProvider>
     </>
   )
 }

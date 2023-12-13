@@ -4,7 +4,7 @@ import { useFilterReportTrendAnalysis } from '../../core/FilterReportTrendAnalys
 const ReportTrendAnalysisListToolbar = () => {
   const {handleShowModal} = useFilterReportTrendAnalysis()
   return (
-    <div className='d-flex justify-content-end py-3 me-3'>
+    <div className='d-flex justify-content-end py-3 me-8'>
       <button
         type='button'
         className='btn btn-light-primary'
