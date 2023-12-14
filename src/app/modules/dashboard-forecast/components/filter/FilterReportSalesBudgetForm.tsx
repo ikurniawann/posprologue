@@ -64,6 +64,7 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
     setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
     setFilterValue({
       ...filterValue,
+      set_year: true,
       year: currentDate.getFullYear().toString(),
     })
     updateFilterReportSalesBudgetFormValue({
@@ -140,6 +141,7 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
         city_id: cityList,
         set_month: Boolean(filterReportSalesBudgetFormValue.month),
         month: monthList,
+        set_year: Boolean(filterReportSalesBudgetFormValue.year),
         year: filterReportSalesBudgetFormValue.year
           ? filterReportSalesBudgetFormValue.year.value.toString()
           : currentDate.getFullYear().toString(),
@@ -158,6 +160,7 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
     setSelectedMonth([])
     setFilterValue({
       ...filterValue,
+      set_year: true,
       year: currentDate.getFullYear().toString(),
     })
     updateFilterReportSalesBudgetFormValue(null)
@@ -219,6 +222,7 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
       }
       setFilterValue({
         ...filterValue,
+        set_year: true,
         year: value && value.value.toString(),
       })
       updateFilterReportSalesBudgetFormValue({
