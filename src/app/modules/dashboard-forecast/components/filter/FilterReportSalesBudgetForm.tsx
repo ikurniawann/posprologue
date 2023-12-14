@@ -169,6 +169,13 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
   }
 
   const filterData = () => {
+    filterValue.set_brand_id = filterValue.brand_id && filterValue.brand_id.length > 0 
+    filterValue.set_brand_id = filterValue.sub_brand_id && filterValue.sub_brand_id.length > 0 
+    filterValue.set_region_id = filterValue.region_id && filterValue.region_id.length > 0 
+    filterValue.set_city_id = filterValue.city_id && filterValue.city_id.length > 0 
+    filterValue.set_area = filterValue.area && filterValue.area.length > 0 
+    filterValue.set_outlet_id = filterValue.outlet_id && filterValue.outlet_id.length > 0 
+    filterValue.set_month = filterValue.month && filterValue.month.length > 0 
     updateState(filterValue)
     closeModal()
   }
