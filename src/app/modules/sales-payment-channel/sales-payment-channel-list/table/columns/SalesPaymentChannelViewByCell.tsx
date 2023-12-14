@@ -44,7 +44,7 @@ const SalesPaymentChannelViewByCell: FC<Props> = ({tableProps}) => {
     <>
       <div>{tableProps.row.index + 1}</div>
       <div className='w-200px'>{content}</div>
-
+      <div className='w-150px ps-8'>{tableProps.data[tableProps.row.index].date}</div>
     </>
   )
 }
