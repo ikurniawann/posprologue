@@ -33,6 +33,7 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     {
       cacheTime: 0,
       enabled: enabledQuery,
+      refetchOnWindowFocus: false,
       onError: (err) => {
         console.error(err)
       },
