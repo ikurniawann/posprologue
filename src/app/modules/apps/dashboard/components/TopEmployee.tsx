@@ -1,6 +1,9 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React from 'react'
+import React, { useEffect } from 'react'
 import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { useQueryRequest } from '@/app/modules/rating-by-therapist/core/QueryRequestProvider'
+import { useQueryResponseData } from '@/app/modules/rating-by-therapist/core/QueryResponseProvider'
+import { formatRupiah } from '@/app/utils'
 
 const topTherapist = [
   {
@@ -40,6 +43,17 @@ type Props = {
 }
 
 const TopEmployees: React.FC<Props> = ({ className }) => {
+  const {updateState} = useQueryRequest()
+  const data = useQueryResponseData()
+
+  useEffect(() => {
+    updateState({
+      limit: 5,
+      order: "avg_limit",
+      sort: "DESC"
+    })
+  }, [])
+
   return (
     <div className={`card ${className}`}>
       {/* begin::Header */}
@@ -67,7 +81,7 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
               <tr className='fw-bold text-muted'>
                 <th className='min-w-150px'>Name</th>
                 <th className='min-w-100px'>Outlet</th>
-                <th className='min-w-100px'>Jumlah Order</th>
+                <th className='min-w-100px'>Total Treatment</th>
                 <th className='min-w-100px'>Sales</th>
                 <th className='min-w-100px text-end'>Rating</th>
               </tr>
@@ -75,7 +89,7 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
             {/* end::Table head */}
             {/* begin::Table body */}
             <tbody className='text-dark mb-1 fs-6'>
-              {topTherapist.map((therapist, index) => (
+              {data.map((therapist, index) => (
                 <tr key={index}>
                   <td>
                     <div className='d-flex align-items-center'>
@@ -84,50 +98,50 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
                       </div>
                       <div className='d-flex justify-content-start flex-column'>
                         <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
-                          {therapist.name}
+                          {therapist.employee?.name}
                         </a>
                       </div>
                     </div>
                   </td>
                   <td>
                     <a href='#' className='text-dark fw-bold text-hover-primary d-block fs-6'>
-                      {therapist.outlet}
+                      {therapist.outlet?.name}
                     </a>
                   </td>
                   <td className='text-end'>
                     <div className='d-flex flex-column w-100 me-2'>
                       <div className='d-flex flex-stack mb-2'>
-                        <span className='text-dark me-2 fs-7 fw-semibold'>{therapist.sales}</span>
+                        <span className='text-dark me-2 fs-7 fw-semibold'>{therapist.total_qty}</span>
                       </div>
                     </div>
                   </td>
                   <td>
                     <label className='text-dark fw-bold text-hover-primary d-block fs-6'>
-                      {therapist.jumlahOrder}
+                      Rp. {formatRupiah(therapist.total_grandtotal as number)}
                     </label>
                   </td>
                   <td>
                     <td className='float-end text-end border-0'>
                       <div className='rating'>
-                        <div className='rating-label checked'>
+                        <div className={`rating-label ${therapist.avg_rating as number >= 1 ? 'checked' : ''}`}>
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
-                        <div className='rating-label checked'>
+                        <div className={`rating-label ${therapist.avg_rating as number >= 2 ? 'checked' : ''}`}>
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
-                        <div className='rating-label checked'>
+                        <div className={`rating-label ${therapist.avg_rating as number >= 3 ? 'checked' : ''}`}>
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
-                        <div className='rating-label checked'>
+                        <div className={`rating-label ${therapist.avg_rating as number >= 4 ? 'checked' : ''}`}>
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
-                        <div className='rating-label checked'>
+                        <div className={`rating-label ${therapist.avg_rating as number >= 5 ? 'checked' : ''}`}>
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
                       </div>
 
                       <span className='text-gray-400 fw-semibold d-block fs-7 mt-1'>
-                        Rating: 5.0
+                        Rating: {therapist.avg_rating}
                       </span>
                     </td>
                   </td>
