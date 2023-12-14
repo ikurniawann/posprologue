@@ -35,7 +35,7 @@ const PaymentNoteModalHeader: FC<Props> = ({ closeModal, closeModalPayment }) =>
           if (calculate.total_discount > 0) {
 
             const discount_type = calculate.total_discount_perc > 0 ? 'percentage' : 'amount'
-            const discount_value = discount_type === 'percentage' ? calculate.total_discount / 100 : calculate.total_discount
+            const discount_value = discount_type === 'percentage' ? calculate.total_discount_perc / 100 : calculate.total_discount
             const body = {
               transaction_guid: transaction_guid!,
               discount: {
@@ -59,6 +59,10 @@ const PaymentNoteModalHeader: FC<Props> = ({ closeModal, closeModalPayment }) =>
                 clear_transaction()
                 closeModal()
                 closeModalPayment()
+                payment.remarks = ''
+                payment.payment_channel_guid = ''
+                payment.payment_method_guid = ''
+                set_payment(payment)
                 swal?.fire({
                   title: 'Payment Success!',
                   html: `Thank you for your payment, your purchases will be procesed. <br/><br/> With ${payment.payment_channel_name} <b>${formatRupiah(payment.amount!)}</b> ${change > 0 ? `<br/><br/> Change of <b>${formatRupiah(change)}</b>` : ''}`,

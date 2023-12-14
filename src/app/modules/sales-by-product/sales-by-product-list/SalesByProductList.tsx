@@ -31,7 +31,7 @@ const SalesByProductListPage: FC = () => {
     <>
       <ModalProvider>
         <KTCard className='py-4 shadow-wit-2'>
-          <div className='card-header border-0'>
+          <div className='card-header border-0 justify-content-end'>
             {/* begin::Card toolbar */}
             <div className='card-toolbar'>
               {<SalesByProductListFilter />}
