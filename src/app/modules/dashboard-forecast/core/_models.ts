@@ -68,6 +68,7 @@ export const initialFilter: FilterReportSalesBudget = {
   city_id: [],
   set_outlet_id: false,
   outlet_id: [],
+  set_year: true,
   year: currentDate.getFullYear().toString(),
   set_month: false,
   month: [],

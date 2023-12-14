@@ -9,9 +9,9 @@ import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardF
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
 import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
 import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
-import RevenueSharingWrapper from '../modules/revenue-sharing/RevenueSharingWrapper'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {MenuTestPage} from '../pages/MenuTestPage'
+import { RevenueSharingWrapper } from '../modules/revenue-sharing/RevenueSharingWrapper'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
