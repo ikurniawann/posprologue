@@ -25,6 +25,7 @@ type PaymentProviderProps = {
 export function PaymentProvider({ children }: PaymentProviderProps) {
     const [payment, setPaymentEdit] = useState<PaymentRequest>(initialPayment);
     const [transaction, setTransactionEdit] = useState<any>();
+    
 
     const set_payment = (request: PaymentRequest) => {
       setPaymentEdit(request);
@@ -33,6 +34,8 @@ export function PaymentProvider({ children }: PaymentProviderProps) {
     const set_transaction = (request: any) => {
         setTransactionEdit(request);
     }
+
+    
 
     return (
         <PaymentContext.Provider 

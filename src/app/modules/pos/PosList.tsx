@@ -26,7 +26,7 @@ import { Spinner } from 'react-bootstrap'
 import { useSwal } from '@/app/core/SwalProvider'
 
 const PosList = () => {
-  const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction } = useCartContext()
+  const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction, remarks, set_remarks } = useCartContext()
   const { set_payment, set_transaction } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
@@ -90,7 +90,7 @@ const PosList = () => {
       customer_guid: customer.guid,
       customer_name: customer.full_name,
       transaction_type: 'Point of Sales',
-      remarks: '',
+      remarks: remarks,
       reference_id: '',
       product: cartProducts
     }
@@ -197,6 +197,7 @@ const PosList = () => {
   useEffect(() => {
     const localCart = localStorage.getItem('cart')
     const localCustomer = localStorage.getItem('customer')
+    const localRemarks = localStorage.getItem('remarks')
     if (localCart) {
       const cartParseds = JSON.parse(localCart);
       set_carts(cartParseds)
@@ -204,6 +205,10 @@ const PosList = () => {
     if (localCustomer) {
       const customerParseds = JSON.parse(localCustomer);
       set_customer(customerParseds)
+    }
+    
+    if (localRemarks) {
+      set_remarks(localRemarks)
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

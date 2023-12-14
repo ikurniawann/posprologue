@@ -12,20 +12,7 @@ const CartNoteFormModal: FC<Props> = ({ show, closeModal }) => {
     <Modal show={show} onHide={closeModal}>
       <div className='modal-content'>
         <div className='modal-body'>
-          <CartNoteForm />
-          <div className='col-12'>
-            <div className='row'>
-              <div className='col-6'></div>
-              <div className='col-6'>
-                <div className='d-flex justify-content-end gap-3'>
-                  <button className='btn btn-primary' onClick={closeModal}>Save</button>
-                  <button className='btn btn-secondary' onClick={closeModal}>
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <CartNoteForm closeModal={closeModal}/>
         </div>
       </div>
     </Modal>

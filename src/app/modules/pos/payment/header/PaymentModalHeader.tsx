@@ -57,6 +57,10 @@ const PaymentModalHeader: FC<Props> = ({ closeModal }) => {
                 const change = payment.amount! - calculate.grand_total;
                 clear_transaction()
                 closeModal()
+                payment.remarks = ''
+                payment.payment_channel_guid = ''
+                payment.payment_method_guid = ''
+                set_payment(payment)
                 swal?.fire({
                   title: 'Payment Success!',
                   html: `Thank you for your payment, your purchases will be procesed. <br/><br/> With ${payment.payment_channel_name} <b>${formatRupiah(payment.amount!)}</b> ${change > 0 ? `<br/><br/> Change of <b>${formatRupiah(change)}</b>` : ''}`,
