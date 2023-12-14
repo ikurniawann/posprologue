@@ -321,19 +321,19 @@ const SalesPaymentChannelListFilter = () => {
                       Control: (props) => (
                         <components.Control
                           {...props}
-                          className={clsx(props.className, 'form-select form-select-solid py-1 px-1 border-0')}
+                          className={clsx(props.className, 'form-select form-select-solid py-1 px-1 border-0 bg-white')}
                         />
                       ),
                       Placeholder: (props) => (
                         <components.Placeholder {...props} className={clsx(props.className)} />
                       ),
                       SelectContainer: (props) => (
-                        <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
+                        <components.SelectContainer {...props} className={clsx(props.className, 'border border-gray-300 rounded')} />
                       ),
                       Input: (props) => <components.Input {...props} />,
                     }}
                     isMulti
-                    className='min-w-200px me-5'
+                    className='min-w-200px'
                     placeholder='All Area'
                     value={filterValue.area}
                     onChange={handleChangeFilter('area')}

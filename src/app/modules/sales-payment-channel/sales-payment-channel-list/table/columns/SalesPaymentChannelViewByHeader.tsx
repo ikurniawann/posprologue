@@ -32,7 +32,7 @@ const SalesPaymentChannelViewByHeader: FC<Props> = ({className, title, tableProp
     >
       <div>No</div>
       <div className='min-w-200px'>Outlet</div>
-      {/* {capitalizeEachWord(state.view_by as string)} */}
+      <div className='min-w-150px'>Date</div>
     </th>
   )
 }
