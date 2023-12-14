@@ -188,7 +188,7 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
       }
       setFilterValue({
         ...filterValue,
-        set_area: Boolean(areaList),
+        set_area: Boolean(areaList.length > 0),
         area: areaList,
       })
       updateFilterReportRevenueSharingFormValue({
@@ -207,7 +207,7 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
 
       setFilterValue({
         ...filterValue,
-        set_month: Boolean(monthList),
+        set_month: Boolean(monthList.length > 0),
         month: monthList,
       })
       updateFilterReportRevenueSharingFormValue({
@@ -252,7 +252,7 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
                     }
                     setFilterValue({
                       ...filterValue,
-                      set_brand_id: Boolean(brandList),
+                      set_brand_id: Boolean(brandList.length > 0),
                       brand_id: brandList,
                     })
                     updateFilterReportRevenueSharingFormValue({
@@ -278,7 +278,7 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
                     }
                     setFilterValue({
                       ...filterValue,
-                      set_sub_brand_id: Boolean(subBrandList),
+                      set_sub_brand_id: Boolean(subBrandList.length > 0),
                       sub_brand_id: subBrandList,
                     })
                     updateFilterReportRevenueSharingFormValue({
@@ -304,7 +304,7 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
                     }
                     setFilterValue({
                       ...filterValue,
-                      set_region_id: Boolean(regionList),
+                      set_region_id: Boolean(regionList.length > 0),
                       region_id: regionList,
                     })
                     updateFilterReportRevenueSharingFormValue({
@@ -330,7 +330,7 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
                     }
                     setFilterValue({
                       ...filterValue,
-                      set_city_id: Boolean(cityList),
+                      set_city_id: Boolean(cityList.length > 0),
                       city_id: cityList,
                     })
                     updateFilterReportRevenueSharingFormValue({
@@ -371,7 +371,7 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
                     }
                     setFilterValue({
                       ...filterValue,
-                      set_outlet_id: Boolean(outletList),
+                      set_outlet_id: Boolean(outletList.length > 0),
                       outlet_id: outletList,
                     })
                     updateFilterReportRevenueSharingFormValue({
@@ -404,7 +404,6 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
                   placeholder='Select Year'
                   value={selectedYear}
                   onChange={onChangeSelected('year')}
-                  isClearable
                 />
               </div>
             </div>
