@@ -4,6 +4,9 @@ const QUERIES = {
   SUPPLIER_LIST: 'supplier-list',
   REPORT_TREND_ANALYSIS: 'report-trend-analysis-list',
   REPORT_SALES_VS_BUDGET: 'report-sales-vs-budget-list',
+  REVENUE_STREAM_OUTLET: 'revenue-stream-outlet-list',
+  REVENUE_STREAM_CITY: 'revenue-stream-city-list',
+  REVENUE_STREAM_AREA: 'revenue-stream-area-list',
   REPORT_RUSH_HOUR: 'report-rush-hour-list',
   TRANSFER_LIST: 'transfer-list',
   TRANSACTION_HISTORY_LIST: 'transaction-history-list',
@@ -41,4 +44,4 @@ const QUERIES = {
   REPORT_BY_PAYMENT_CHANNEL: 'report-by-payment-channel'
 }
 
-export {QUERIES}
+export { QUERIES }

@@ -3,34 +3,6 @@ import React from 'react'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import { TopFiveProduct } from '../core/_models'
 
-const topTreatment = [
-  {
-    product: 'Product Dummy',
-    qty: 27,
-    sales: 5000000,
-  },
-  {
-    product: 'Product Dummy',
-    qty: 39,
-    sales: 1000000,
-  },
-  {
-    product: 'Product Dummy',
-    qty: 11,
-    sales: 2300000,
-  },
-  {
-    product: 'Product Dummy',
-    qty: 18,
-    sales: 2000000,
-  },
-  {
-    product: 'Product Dummy',
-    qty: 20,
-    sales: 1500000,
-  },
-]
-
 type Props = {
   className: string
   data: TopFiveProduct[] | undefined
@@ -71,10 +43,10 @@ const TopTreatment: React.FC<Props> = ({className, data}) => {
               {/* begin::Table head */}
               <thead>
                 <tr className='fw-bold text-muted'>
-                  <th className='min-w-120px'>No</th>
-                  <th className='min-w-150px'>Product</th>
-                  <th className='min-w-140px'>Quantity</th>
-                  <th className='min-w-120px'>Sales</th>
+                  <th className='min-w-30px'>No</th>
+                  <th className='min-w-200px'>Product</th>
+                  <th className='min-w-100px'>Quantity</th>
+                  <th className='min-w-150px'>Sales</th>
                 </tr>
               </thead>
               {/* end::Table head */}
