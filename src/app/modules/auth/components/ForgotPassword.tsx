@@ -1,12 +1,17 @@
 import {useState} from 'react'
 import * as Yup from 'yup'
 import clsx from 'clsx'
-import {Link} from 'react-router-dom'
+import {Link, useNavigate} from 'react-router-dom'
 import {useFormik} from 'formik'
 import {requestPassword} from '../core/_requests'
+import {requestResetPassword} from '../forgot-password/core/_requests'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {toast} from 'react-toastify'
+import {isAxiosError} from 'axios'
+import {Spinner} from 'react-bootstrap'
 
 const initialValues = {
-  email: 'admin@demo.com',
+  email: '',
 }
 
 const forgotPasswordSchema = Yup.object().shape({
@@ -18,6 +23,7 @@ const forgotPasswordSchema = Yup.object().shape({
 })
 
 export function ForgotPassword() {
+  const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   const [hasErrors, setHasErrors] = useState<boolean | undefined>(undefined)
   const formik = useFormik({
@@ -25,20 +31,45 @@ export function ForgotPassword() {
     validationSchema: forgotPasswordSchema,
     onSubmit: (values, {setStatus, setSubmitting}) => {
       setLoading(true)
+      setSubmitting(true)
       setHasErrors(undefined)
-      setTimeout(() => {
-        requestPassword(values.email)
-          .then(({data: {result}}) => {
-            setHasErrors(false)
-            setLoading(false)
-          })
-          .catch(() => {
-            setHasErrors(true)
-            setLoading(false)
-            setSubmitting(false)
-            setStatus('The login detail is incorrect')
-          })
-      }, 1000)
+      // setTimeout(() => {
+      //   requestPassword(values.email)
+      //     .then(({data: {result}}) => {
+      //       setHasErrors(false)
+      //       setLoading(false)
+      //     })
+      //     .catch(() => {
+      //       setHasErrors(true)
+      //       setLoading(false)
+      //       setSubmitting(false)
+      //       setStatus('The login detail is incorrect')
+      //     })
+      // }, 1000)
+
+      requestResetPassword(values)
+        .then((d) => {
+          if (d.response?.code === RESP.SUCCESS) {
+            toast.success(
+              'Request password berhasil dikirim. Cek email masuk untuk me-reset password Anda.'
+            )
+            navigate('/auth')
+            return
+          }
+
+          toast.error(d.response?.message_id)
+        })
+        .catch((err) => {
+          if (isAxiosError(err)) {
+            toast.error(err?.response?.data?.response?.message_id)
+            return
+          }
+
+          toast.error('Server error. Please try again later')
+        })
+        .finally(() => {
+          setSubmitting(false)
+        })
     },
   })
 
@@ -105,13 +136,16 @@ export function ForgotPassword() {
 
       {/* begin::Form group */}
       <div className='d-flex flex-wrap justify-content-center pb-lg-0'>
-        <button type='submit' id='kt_password_reset_submit' className='btn btn-primary me-4'>
-          <span className='indicator-label'>Submit</span>
-          {loading && (
-            <span className='indicator-progress'>
-              Please wait...
-              <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
-            </span>
+        <button
+          type='submit'
+          id='kt_password_reset_submit'
+          className='btn btn-primary me-4 min-w-100px'
+          disabled={formik.isSubmitting}
+        >
+          {formik.isSubmitting ? (
+            <Spinner color='white' animation='border' size='sm' />
+          ) : (
+            <span className='indicator-label'>Submit</span>
           )}
         </button>
         <Link to='/auth/login'>
