@@ -81,7 +81,6 @@ const SalesByProductListFilter = () => {
     if (closeModalRef.current) {
       closeModalRef.current.click()
     }
-    
   }
 
   const loadOutlet = async (inputValue: any) => {

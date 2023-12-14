@@ -12,6 +12,7 @@ import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalys
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {MenuTestPage} from '../pages/MenuTestPage'
 import { RevenueSharingWrapper } from '../modules/revenue-sharing/RevenueSharingWrapper'
+import KpiEmployeePage from '@/app/modules/kpi-home/KpiHomePage'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
@@ -25,7 +26,7 @@ const PrivateRoutes = () => {
   )
   const BookOrderPage = lazy(() => import('../modules/book-order/BookOrder'))
   const KpiDashboard = lazy(() => import('../../app/modules/kpi-home/KpiDashboard'))
-  const KpiDetailTherapist = lazy(() => import('../modules/kpi-home/KpiDetailTherapist'))
+  const KpiEmployeePage = lazy(() => import('../modules/kpi-home/KpiHomePage'))
   const KpiDetailManager = lazy(() => import('../modules/kpi-home/KpiDetailManager'))
   const KpiEmployeeDetail = lazy(() => import('../modules/kpi-home/KpiEmployeeDetail'))
   const ProductPage = lazy(() => import('../modules/product/ProductPage'))
@@ -331,10 +332,10 @@ const PrivateRoutes = () => {
           }
         />
         <Route
-          path='apps/KPI/home'
+          path='apps/KPI/*'
           element={
             <SuspensedView>
-              <KpiDashboard />
+              <KpiEmployeePage />
             </SuspensedView>
           }
         />
@@ -342,7 +343,7 @@ const PrivateRoutes = () => {
           path='apps/KPI/therapist'
           element={
             <SuspensedView>
-              <KpiDetailTherapist />
+              <KpiEmployeePage />
             </SuspensedView>
           }
         />

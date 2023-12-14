@@ -41,7 +41,9 @@ const QUERIES = {
   SIDEBAR_LIST: 'sidebar-list',
   IAM_LIST: 'iam-list',
   REPORT_BY_PRODUCT_LIST: 'report-by-product',
-  REPORT_BY_PAYMENT_CHANNEL: 'report-by-payment-channel'
+  REPORT_BY_PAYMENT_CHANNEL: 'report-by-payment-channel',
+  REPORT_KPI_EMPLOYEE: 'report-kpi-employee',
+  KPI_REVENUE_STREAM: 'kpi-revenue-stream'
 }
 
 export { QUERIES }
