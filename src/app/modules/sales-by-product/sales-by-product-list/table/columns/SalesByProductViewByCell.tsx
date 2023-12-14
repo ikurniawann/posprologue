@@ -12,7 +12,7 @@ type Props = {
 
 const SalesByProductViewByCell: FC<Props> = ({viewBy}) => {
   const {state} = useQueryRequest()
-  console.log(viewBy)
+  // console.log(viewBy)
   let content: any
   switch(state.view_by) {
     case "outlet":

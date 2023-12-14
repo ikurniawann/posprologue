@@ -20,7 +20,7 @@ import { formatRupiah } from '@/app/utils'
 const SalesByProductListPage: FC = () => {
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  const data = useMemo(() => products?.list, [products?.list])
+  const data = useMemo(() => products?.list ?? [], [products?.list])
   const columns = useMemo(() => reportProductColumn, [])
   const { getTableBodyProps, getTableProps, headers, rows, prepareRow } = useTable({
     columns,
