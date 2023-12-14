@@ -1,5 +1,5 @@
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { FilterSalesInvoice, SalesInvoiceQueryResponse, SalesInvoice } from './_models'
+import { FilterSalesInvoice, SalesInvoiceQueryResponse, SalesInvoice, UGridInvoiceQueryResponse } from './_models'
 import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
@@ -8,6 +8,7 @@ const ACCOUNTING_API_URL = '/accounting-services'
 const GET_INVOICE = '/invoice/list'
 const GET_INVOICE_BY_ID_URL = '/invoice'
 const GET_INVOICE_PAYMENT_BY_ID_URL = '/invoice-payment'
+const GET_INVOICE_U_GRID_BY_ID_URL = '/u-grid'
 
 const getSalesInvoices = (
   body: BaseRequest<FilterSalesInvoice>
@@ -47,4 +48,12 @@ const createSalesInvoicePayment = (body: any): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-export {getSalesInvoices, createSalesInvoice, getSalesInvoiceById, updateSalesInvoice, deleteSalesInvoice, createSalesInvoicePayment}
+const getUGridInvoices = (
+  body: FilterSalesInvoice
+): Promise<UGridInvoiceQueryResponse> => {
+  return axios
+    .post(`${ACCOUNTING_API_URL}${GET_INVOICE_BY_ID_URL}${GET_INVOICE_U_GRID_BY_ID_URL}`, body)
+    .then((d: AxiosResponse<UGridInvoiceQueryResponse>) => d.data)
+}
+
+export {getSalesInvoices, createSalesInvoice, getSalesInvoiceById, updateSalesInvoice, deleteSalesInvoice, createSalesInvoicePayment, getUGridInvoices}

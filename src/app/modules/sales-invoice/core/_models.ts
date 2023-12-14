@@ -113,6 +113,18 @@ export interface PartnerClass {
   name?: string;
 }
 
+export interface UGrid {
+  unpaid_invoices?: Invoices;
+  overdue_invoices?: Invoices;
+  paid_invoices?: Invoices;
+  total_invoices?: Invoices;
+}
+
+export interface Invoices {
+  total_amount?: number;
+  qty?: number;
+}
+
 export interface FilterSalesInvoice {
   set_invoice_number?: boolean;
   invoice_number?: string;
@@ -137,30 +149,33 @@ export interface FilterSalesInvoice {
 }
 
 export type SalesInvoiceQueryResponse = BaseResponse<Array<SalesInvoice>>
+export type UGridInvoiceQueryResponse = BaseResponse<UGrid>
+
+export const initialFilterSalesInvoice: FilterSalesInvoice = {
+  set_invoice_number: false,
+  invoice_number: '',
+  set_outlet_id: false,
+  outlet_id: '',
+  set_partner_id: false,
+  partner_id: '',
+  set_status: false,
+  status: '',
+  set_invoice_date_range: false,
+  invoice_date_range_from: '0001-01-01T00:00:00Z',
+  invoice_date_range_to: '0001-01-01T00:00:00Z',
+  set_invoice_due_date_range: false,
+  invoice_due_date_range_from: '0001-01-01T00:00:00Z',
+  invoice_due_date_range_to: '0001-01-01T00:00:00Z',
+  set_transaction_start_date_range: false,
+  transaction_start_date_from: '0001-01-01T00:00:00Z',
+  transaction_start_date_to: '0001-01-01T00:00:00Z',
+  set_transaction_end_date_range: false,
+  transaction_end_date_from: '0001-01-01T00:00:00Z',
+  transaction_end_date_to: '0001-01-01T00:00:00Z'
+}
 
 export const initialFilter: BaseRequest<FilterSalesInvoice> = {
-  filter: {
-    set_invoice_number: false,
-    invoice_number: '',
-    set_outlet_id: false,
-    outlet_id: '',
-    set_partner_id: false,
-    partner_id: '',
-    set_status: false,
-    status: '',
-    set_invoice_date_range: false,
-    invoice_date_range_from: '0001-01-01T00:00:00Z',
-    invoice_date_range_to: '0001-01-01T00:00:00Z',
-    set_invoice_due_date_range: false,
-    invoice_due_date_range_from: '0001-01-01T00:00:00Z',
-    invoice_due_date_range_to: '0001-01-01T00:00:00Z',
-    set_transaction_start_date_range: false,
-    transaction_start_date_from: '0001-01-01T00:00:00Z',
-    transaction_start_date_to: '0001-01-01T00:00:00Z',
-    set_transaction_end_date_range: false,
-    transaction_end_date_from: '0001-01-01T00:00:00Z',
-    transaction_end_date_to: '0001-01-01T00:00:00Z'
-  },
+  filter: initialFilterSalesInvoice,
   limit: 10,
   page: 1,
   order: 'created_at',

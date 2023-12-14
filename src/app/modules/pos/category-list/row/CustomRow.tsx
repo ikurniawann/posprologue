@@ -12,6 +12,13 @@ const CustomRow: FC<Props> = ({ row, index }) => {
 
     const { updateState } = useQueryRequest()
     const {currentUser} = useAuth()
+
+    const limitStringTo30Words = (str: string) => {
+        const words = str.split(' ');
+        const limitedWords = words.slice(0, 2);
+        const limitedString = limitedWords.join(' ');
+        return limitedString;
+    };
     
     return <li className='nav-item mb-3 me-0'>
         <a
@@ -38,7 +45,7 @@ const CustomRow: FC<Props> = ({ row, index }) => {
                 />
             </div>
             <div className=''>
-                <span className='text-gray-800 fw-bold fs-4 d-block'>{row.name}</span>
+                <span className='text-gray-800 fw-bold fs-4 d-block'>{limitStringTo30Words(row.name)}</span>
             </div>
         </a>
     </li>
