@@ -34,7 +34,7 @@ const PaymentModalHeader: FC<Props> = ({ closeModal }) => {
           if (calculate.total_discount > 0) {
 
             const discount_type = calculate.total_discount_perc > 0 ? 'percentage' : 'amount'
-            const discount_value = discount_type === 'percentage' ? calculate.total_discount / 100 : calculate.total_discount
+            const discount_value = discount_type === 'percentage' ? calculate.total_discount_perc / 100 : calculate.total_discount
             const body = {
               transaction_guid: transaction_guid!,
               discount: {
