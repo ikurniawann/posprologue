@@ -1,40 +1,40 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, { useEffect } from 'react'
-import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
 import { useQueryRequest } from '@/app/modules/rating-by-therapist/core/QueryRequestProvider'
 import { useQueryResponseData } from '@/app/modules/rating-by-therapist/core/QueryResponseProvider'
 import { formatRupiah } from '@/app/utils'
+import React, { useEffect } from 'react'
+import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
 
 const topTherapist = [
   {
     name: 'Vera Indriyani',
     outlet: 'RA Premiere Simatupang',
     sales: 50,
-    jumlahOrder: 'Rp. 24.400.000'
+    jumlahOrder: 'Rp. 24.400.000',
   },
   {
     name: 'Fitri Harjati',
     outlet: 'Aston Simatupang',
     sales: 48,
-    jumlahOrder: 'Rp. 20.760.000'
+    jumlahOrder: 'Rp. 20.760.000',
   },
   {
     name: 'Virna Ria Zalda',
     outlet: 'Ra Suite Simatupang',
     sales: 23,
-    jumlahOrder: 'Rp. 11.900.000'
+    jumlahOrder: 'Rp. 11.900.000',
   },
   {
     name: 'Lisdawati',
     outlet: 'Mercure Jakarta Simatupang',
     sales: 20,
-    jumlahOrder: 'Rp. 10.220.000'
+    jumlahOrder: 'Rp. 10.220.000',
   },
   {
     name: 'Lina',
     outlet: 'Aston Simatupang',
     sales: 15,
-    jumlahOrder: 'Rp. 7.630.000'
+    jumlahOrder: 'Rp. 7.630.000',
   },
 ]
 
@@ -42,15 +42,15 @@ type Props = {
   className: string
 }
 
-const TopEmployees: React.FC<Props> = ({ className }) => {
+const TopEmployees: React.FC<Props> = ({className}) => {
   const {updateState} = useQueryRequest()
   const data = useQueryResponseData()
 
   useEffect(() => {
     updateState({
       limit: 5,
-      order: "avg_limit",
-      sort: "DESC"
+      order: 'avg_limit',
+      sort: 'DESC',
     })
   }, [])
 
@@ -79,6 +79,7 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
             {/* begin::Table head */}
             <thead>
               <tr className='fw-bold text-muted'>
+                <th className='min-w-30px'>No</th>
                 <th className='min-w-150px'>Name</th>
                 <th className='min-w-100px'>Outlet</th>
                 <th className='min-w-100px'>Total Treatment</th>
@@ -91,6 +92,11 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
             <tbody className='text-dark mb-1 fs-6'>
               {data.map((therapist, index) => (
                 <tr key={index}>
+                  <td>
+                    <a href='#' className='text-dark fw-semibold d-block fs-6'>
+                      {index + 1}
+                    </a>
+                  </td>
                   <td>
                     <div className='d-flex align-items-center'>
                       <div className='symbol symbol-45px me-5'>
@@ -111,7 +117,9 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
                   <td className='text-end'>
                     <div className='d-flex flex-column w-100 me-2'>
                       <div className='d-flex flex-stack mb-2'>
-                        <span className='text-dark me-2 fs-7 fw-semibold'>{therapist.total_qty}</span>
+                        <span className='text-dark me-2 fs-7 fw-semibold'>
+                          {therapist.total_qty}
+                        </span>
                       </div>
                     </div>
                   </td>
@@ -123,19 +131,39 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
                   <td>
                     <td className='float-end text-end border-0'>
                       <div className='rating'>
-                        <div className={`rating-label ${therapist.avg_rating as number >= 1 ? 'checked' : ''}`}>
+                        <div
+                          className={`rating-label ${
+                            (therapist.avg_rating as number) >= 1 ? 'checked' : ''
+                          }`}
+                        >
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
-                        <div className={`rating-label ${therapist.avg_rating as number >= 2 ? 'checked' : ''}`}>
+                        <div
+                          className={`rating-label ${
+                            (therapist.avg_rating as number) >= 2 ? 'checked' : ''
+                          }`}
+                        >
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
-                        <div className={`rating-label ${therapist.avg_rating as number >= 3 ? 'checked' : ''}`}>
+                        <div
+                          className={`rating-label ${
+                            (therapist.avg_rating as number) >= 3 ? 'checked' : ''
+                          }`}
+                        >
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
-                        <div className={`rating-label ${therapist.avg_rating as number >= 4 ? 'checked' : ''}`}>
+                        <div
+                          className={`rating-label ${
+                            (therapist.avg_rating as number) >= 4 ? 'checked' : ''
+                          }`}
+                        >
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
-                        <div className={`rating-label ${therapist.avg_rating as number >= 5 ? 'checked' : ''}`}>
+                        <div
+                          className={`rating-label ${
+                            (therapist.avg_rating as number) >= 5 ? 'checked' : ''
+                          }`}
+                        >
                           <i className='ki-duotone ki-star fs-6'></i>{' '}
                         </div>
                       </div>
@@ -160,3 +188,4 @@ const TopEmployees: React.FC<Props> = ({ className }) => {
 }
 
 export { TopEmployees }
+

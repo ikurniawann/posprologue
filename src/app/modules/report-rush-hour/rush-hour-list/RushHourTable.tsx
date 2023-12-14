@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { RushHourSummary } from '../core/_models'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {RushHourSummary} from '../core/_models'
 
 type Props = {
   className: string
@@ -17,14 +17,14 @@ const RushHourTable: React.FC<Props> = ({className, data}) => {
           <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
             <thead>
               <tr className='fw-bold text-muted'>
-                <th className='min-w-120px'>No</th>
-                <th className='min-w-150px'>Time</th>
-                <th className='min-w-140px'>Quantity</th>
-                <th className='min-w-120px'>Quantity %</th>
-                <th className='min-w-120px'>Transaction</th>
-                <th className='min-w-120px'>Transaction %</th>
-                <th className='min-w-120px'>Sales</th>
-                <th className='min-w-120px'>Sales %</th>
+                <th className='min-w-30px'>No</th>
+                <th className='min-w-100px'>Time</th>
+                <th className='min-w-150px'>Quantity</th>
+                <th className='min-w-150px'>Quantity %</th>
+                <th className='min-w-150px'>Transaction</th>
+                <th className='min-w-150px'>Transaction %</th>
+                <th className='min-w-150px'>Sales</th>
+                <th className='min-w-150px'>Sales %</th>
               </tr>
             </thead>
             <tbody>
@@ -77,7 +77,10 @@ const RushHourTable: React.FC<Props> = ({className, data}) => {
                     </td>
                     <td>
                       <a href='#' className='text-dark fw-bold text-hover-primary d-block fs-6'>
-                        {item.total_sales || 0}
+                        Rp.{' '}
+                        <IntlProvider locale='id'>
+                          <FormattedNumber value={item.total_sales || 0} />
+                        </IntlProvider>{' '}
                       </a>
                     </td>
                     <td className='text-end'>
@@ -109,5 +112,4 @@ const RushHourTable: React.FC<Props> = ({className, data}) => {
   )
 }
 
-export { RushHourTable }
-
+export {RushHourTable}

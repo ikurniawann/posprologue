@@ -1,35 +1,9 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React, { useState } from 'react'
 import { Modal } from 'react-bootstrap'
+import { FormattedNumber } from 'react-intl'
+import IntlProvider from 'react-intl/src/components/provider'
 import { TopFiveTherapist } from '../core/_models'
-
-const topTherapist = [
-  {
-    name: 'Anna Simon',
-    outlet: 'Jakarta',
-    sales: 50,
-  },
-  {
-    name: 'Anna Simon',
-    outlet: 'Jakarta',
-    sales: 48,
-  },
-  {
-    name: 'Anna Simon',
-    outlet: 'Jakarta',
-    sales: 23,
-  },
-  {
-    name: 'Anna Simon',
-    outlet: 'Jakarta',
-    sales: 20,
-  },
-  {
-    name: 'Anna Simon',
-    outlet: 'Jakarta',
-    sales: 15,
-  },
-]
 
 type Props = {
   className: string
@@ -73,12 +47,12 @@ const TopEmployees: React.FC<Props> = ({className, data}) => {
             {/* begin::Table head */}
             <thead>
               <tr className='fw-bold text-muted'>
-                <th className='min-w-120px'>No</th>
+                <th className='min-w-30px'>No</th>
                 <th className='min-w-150px'>Profile Picture</th>
                 <th className='min-w-150px'>Name</th>
-                <th className='min-w-140px'>Outlet</th>
-                <th className='min-w-120px'>Quantity</th>
-                <th className='min-w-120px'>Sales</th>
+                <th className='min-w-150px'>Outlet</th>
+                <th className='min-w-100px'>Quantity</th>
+                <th className='min-w-150px'>Sales</th>
               </tr>
             </thead>
             {/* end::Table head */}
@@ -153,7 +127,10 @@ const TopEmployees: React.FC<Props> = ({className, data}) => {
                       <div className='d-flex flex-column w-100 me-2'>
                         <div className='d-flex flex-stack mb-2'>
                           <span className='text-dark me-2 fs-7 fw-semibold'>
-                            {therapist.total_sales}
+                            Rp.{' '}
+                            <IntlProvider locale='id'>
+                              <FormattedNumber value={therapist.total_sales || 0} />
+                            </IntlProvider>{' '}
                           </span>
                         </div>
                       </div>
