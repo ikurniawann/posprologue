@@ -1,6 +1,7 @@
 import { ReactNode, createContext, useContext, useState } from 'react';
 import { CalculateCart, Cart, initialCalculateCart } from './_models';
 import { Customer, initialCustomer } from '@/app/modules/sales-marketing/customer/core/_models';
+import { usePaymentContext } from '../../core/PaymentProvider';
 
 type CartContextType = {
     method_cart_data: (cart: Cart) => void;
@@ -14,6 +15,8 @@ type CartContextType = {
     cart_data: Cart[];
     calculate: CalculateCart;
     customer: Customer;
+    set_remarks: (remarks: string) => void;
+    remarks: any;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -30,11 +33,12 @@ type CartProviderProps = {
     children: ReactNode;
 };
 
-export function CartProvider({ children }: CartProviderProps) {
+export function CartProvider({ children }: CartProviderProps) {    
     const [cart_data, setCartData] = useState<Cart[]>([]);
     const [cart, setCartEdit] = useState<Cart>();
     const [calculate, setCalculate] = useState<CalculateCart>(initialCalculateCart);
     const [customer, setCustomerData] = useState<Customer>(initialCustomer);
+    const [remarks, setRemarksEdit] = useState<any>();
 
     const method_cart_data = (cart: Cart) => {
         const index = cart_data.findIndex((item) => item.id === cart.id);
@@ -127,15 +131,21 @@ export function CartProvider({ children }: CartProviderProps) {
         localStorage.setItem('customer', dataCustomer!)
     }
     
+    const set_remarks = (request: string) => {
+        setRemarksEdit(request);
+        localStorage.setItem('remarks', request!)
+    }
+    
     const clear_transaction = () => {
         set_carts([])
         set_customer(initialCustomer)
+        set_remarks('')
     }
-
+    
 
     return (
         <CartContext.Provider
-            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, clear_transaction,calculate, remove_data, set_discount_total, set_customer, customer }}>
+            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, clear_transaction,calculate, remove_data, set_discount_total, set_customer, customer, remarks, set_remarks }}>
             {children}
         </CartContext.Provider>
     );
