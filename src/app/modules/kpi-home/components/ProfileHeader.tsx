@@ -189,7 +189,7 @@ const ProfileHeader: React.FC<Props> = ({jabatan, nama, targetPersen, foto, bran
                                     <div className="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
 
                                         <div className="d-flex align-items-center">
-                                            <i className="ki-duotone ki-arrow-down fs-3 text-danger me-2"><span className="path1"></span><span className="path2"></span></i>
+                                            {/* <i className="ki-duotone ki-arrow-down fs-3 text-danger me-2"><span className="path1"></span><span className="path2"></span></i> */}
                                             <div className="fs-2 fw-bold counted" data-kt-countup="true" data-kt-countup-value="4500" data-kt-countup-prefix="Rp" data-kt-initialized="1">Rp. {formatRupiah(actual_sales as number)}</div>
                                         </div>
 
@@ -204,7 +204,7 @@ const ProfileHeader: React.FC<Props> = ({jabatan, nama, targetPersen, foto, bran
                                     <div className="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3">
 
                                         <div className="d-flex align-items-center">
-                                            <i className="ki-duotone ki-arrow-down fs-3 text-danger me-2"><span className="path1"></span><span className="path2"></span></i>
+                                            {/* <i className="ki-duotone ki-arrow-down fs-3 text-danger me-2"><span className="path1"></span><span className="path2"></span></i> */}
                                             <div className="fs-2 fw-bold counted" data-kt-countup="true" data-kt-countup-value="60" data-kt-countup-prefix="%" data-kt-initialized="1">{targetPersen}</div>
                                         </div>
 
@@ -253,10 +253,10 @@ const ProfileHeader: React.FC<Props> = ({jabatan, nama, targetPersen, foto, bran
                     </li>
 
 
-                    <li className="nav-item mt-2">
+                    {/* <li className="nav-item mt-2">
                         <a className="nav-link text-active-primary ms-0 me-10 py-5 " href="/apps/KPI/manager/detail">
                             Detail                    </a>
-                    </li>
+                    </li> */}
 
                 </ul>
 
