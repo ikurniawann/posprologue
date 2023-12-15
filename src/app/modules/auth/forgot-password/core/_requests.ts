@@ -1,7 +1,7 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { axios } from '@/_metronic/helpers/network/Axios'
-import { AxiosResponse } from 'axios'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {axios} from '@/_metronic/helpers/network/Axios'
+import {AxiosResponse} from 'axios'
 import {
   FilterProductPrice,
   FilterVariantMobile,
@@ -16,6 +16,8 @@ const PRODUCT_PRICE_VARIANT_URL = `${PRODUCT_URL}/product/variant/mobile/list`
 const ORDER_URL = '/booking-services'
 const ORDER_BOOKING_URL = `${ORDER_URL}/booking/`
 const PRODUCT_VARIANT_MOBILE_URL = `${PRODUCT_URL}/product/variant/mobile/list`
+const AUTH_URL = '/authorization'
+const REQUEST_FORGOT_URL = `${AUTH_URL}/authentication/forgot-password-request`
 
 export const getProductPrice = (
   body: BaseRequest<FilterProductPrice>
@@ -45,4 +47,8 @@ export const getProductVariantMobile = (
   return axios
     .post<ProductVariantMobileResponse>(PRODUCT_VARIANT_MOBILE_URL, body)
     .then((d: AxiosResponse<ProductVariantMobileResponse>) => d.data)
+}
+
+export const requestResetPassword = (body: any): Promise<BaseResponse<any>> => {
+  return axios.post(REQUEST_FORGOT_URL, body).then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }

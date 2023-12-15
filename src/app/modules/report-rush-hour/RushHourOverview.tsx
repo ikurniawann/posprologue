@@ -1,7 +1,38 @@
-import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
-import { AverageCard } from './components/AverageCard'
+import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import {useEffect, useState} from 'react'
+import {AverageCard} from './components/AverageCard'
 
-const RushHourOverview = () => {
+const RushHourOverview = ({data}) => {
+  const [arrayOfSeriesTransaction, setArrayOfSeriesTransaction] = useState<number[]>([])
+  const [arrayOfLabelsTransaction, setArrayOfLabelsTransaction] = useState<string[]>([])
+
+  function numberWithCommas(x) {
+    return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, '.')
+  }
+
+  useEffect(() => {
+    if (data) {
+      setArrayOfSeriesTransaction([])
+      setArrayOfLabelsTransaction([])
+      if (data?.bar_summary) {
+        // Transaction
+        const arrayOfSeriesTransactionString = data?.bar_summary?.map((obj) =>
+          obj.total_transaction ? obj.total_transaction : 0
+        )
+        setArrayOfSeriesTransaction(arrayOfSeriesTransactionString)
+
+        // const arrayOfLabelsTransactionString = data?.bar_summary?.map((obj, index) =>
+        //   obj.times ? 'Top ' + index+1 + ' ' + obj.times : ''
+        // )
+        const arrayOfLabelsTransactionString = data?.bar_summary?.map((obj, index) => {
+          const formattedIndex = (index + 1)
+          return obj.times ? 'Top ' + formattedIndex + ' (' + obj.times + ')' : ''
+        });
+        setArrayOfLabelsTransaction(arrayOfLabelsTransactionString)
+      }
+    }
+  }, [data])
+
   return (
     <>
       <div className='mt-8 mb-7'>
@@ -12,7 +43,11 @@ const RushHourOverview = () => {
                 className='card-xl mb-xl-5 shadow-wit'
                 color='white'
                 title='Quantity'
-                description='100'
+                description={
+                  data && data?.summary && data?.summary?.total_qtys
+                    ? numberWithCommas(data?.summary?.total_qtys)
+                    : numberWithCommas(0)
+                }
                 descriptionColor='info'
               />
             </div>
@@ -21,7 +56,11 @@ const RushHourOverview = () => {
                 className='card-xl mb-xl-5 mt-10 shadow-wit'
                 color='white'
                 title='Transaction'
-                description='200'
+                description={
+                  data && data?.summary && data?.summary?.total_transaction
+                    ? numberWithCommas(data?.summary?.total_transaction)
+                    : numberWithCommas(0)
+                }
                 descriptionColor='warning'
               />
             </div>
@@ -30,7 +69,11 @@ const RushHourOverview = () => {
                 className='card-xl mb-xl-5 mt-10 shadow-wit'
                 color='white'
                 title='Sales'
-                description='Rp. 1.526.050'
+                description={
+                  data && data?.summary && data?.summary?.total_sales
+                    ? 'Rp. ' + numberWithCommas(data?.summary?.total_sales)
+                    : 'Rp. ' + numberWithCommas(0)
+                }
                 descriptionColor='primary'
               />
             </div>
@@ -39,21 +82,22 @@ const RushHourOverview = () => {
             <BarChart
               className='shadow-wit'
               color='primary'
-              title='Sales'
+              title='Transaction'
               subtitle=''
               height='260px'
               series={[
                 {
-                  name: 'Net Profit',
-                  data: [8500000, 17000000, 7000000, 12000000, 14000000, 22000000],
-                },
-                {
-                  name: 'Revenue',
-                  data: [10000000, 20000000, 10000000, 15000000, 17000000, 25000000],
+                  name: 'Transaction',
+                  data: arrayOfSeriesTransaction,
                 },
               ]}
-              categories={['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
-              total={80500000}
+              categories={arrayOfLabelsTransaction}
+              total={
+                data && data?.summary && data?.summary?.total_transaction
+                  ? data?.summary?.total_transaction
+                  : 0
+              }
+              isCurrency={false}
             />
           </div>
         </div>

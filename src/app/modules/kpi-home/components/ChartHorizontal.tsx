@@ -3,13 +3,20 @@ import React, {useEffect, useRef} from 'react'
 import ApexCharts, {ApexOptions} from 'apexcharts'
 import { getCSS, getCSSVariableValue } from '../../../../_metronic/assets/ts/_utils'
 import { useThemeMode } from '../../../../_metronic/partials'
+import { KpiRevenueStream } from '@/app/modules/kpi-home/core/_models'
 
 type Props = {
   className: string
   category: string
+  data?: KpiRevenueStream[]
+  isCurrency?: boolean
 }
 
-const ChartHorizontal: React.FC<Props> = ({className, category}) => {
+function numberWithCommas(x) {
+  return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, '.')
+}
+
+const ChartHorizontal: React.FC<Props> = ({className, category, data, isCurrency = true}) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
   const refreshChart = () => {
@@ -19,7 +26,7 @@ const ChartHorizontal: React.FC<Props> = ({className, category}) => {
 
     const height = parseInt(getCSS(chartRef.current, 'height'))
 
-    const chart = new ApexCharts(chartRef.current, getChartOptions(height))
+    const chart = new ApexCharts(chartRef.current, getChartOptions(height, data, isCurrency, category))
     if (chart) {
       chart.render()
     }
@@ -35,7 +42,7 @@ const ChartHorizontal: React.FC<Props> = ({className, category}) => {
         chart.destroy()
       }
     }
-  }, [chartRef, mode])
+  }, [chartRef, mode, data])
 
   return (
     <div className={`card ${className}`}>
@@ -80,7 +87,7 @@ const ChartHorizontal: React.FC<Props> = ({className, category}) => {
 
 export {ChartHorizontal}
 
-function getChartOptions(height: number): ApexOptions {
+function getChartOptions(height: number, data?: KpiRevenueStream[], isCurrency?: boolean, category?: string): ApexOptions {
   const labelColor = getCSSVariableValue('--bs-gray-500')
   const borderColor = getCSSVariableValue('--bs-gray-200')
   const darkColor = getCSSVariableValue('--bs-black-500')
@@ -90,10 +97,26 @@ function getChartOptions(height: number): ApexOptions {
   const baseLightColor = getCSSVariableValue('--bs-primary-light')
   const secondaryColor = getCSSVariableValue('--bs-info')
 
+  let listName
+  switch (category) {
+    case "Outlet":
+      listName = data?.map((item) => item.outlet_name) as string[]
+      break;
+    case "City":
+      listName = data?.map((item) => item.city_name) as string[]
+      break;
+    case "Area":
+      listName = data?.map((item) => item.outlet_name) as string[]
+      break;
+    default:
+      listName = data?.map((item) => item.outlet_name) as string[]
+      break;
+  }
+
   return {
     series: [{
         name: "Sales",
-        data: [15000, 12000, 10000, 8000, 7000]
+        data: data?.map((item) => item.total_transaction_value) as number[]
     }],
     chart: {
       fontFamily: 'inherit',
@@ -125,7 +148,10 @@ function getChartOptions(height: number): ApexOptions {
             style: {
             fontSize: "14px",
             fontWeight: "600",
-        }
+        },
+        formatter: function(e) {
+          return isCurrency ? 'Rp. ' + numberWithCommas(e) : '' + numberWithCommas(e)
+        },
     },
     stroke: {
       curve: 'smooth',
@@ -134,10 +160,10 @@ function getChartOptions(height: number): ApexOptions {
       colors: ['transparent'],
     },
     xaxis: {
-        categories: ["Ra Premiere Simatupang - 90%", "Aston Simatupang - 82%", "Ra Suite Simatupang - 75%", "Mercure Jakarta Simatupang - 60%", "JW Marriot Jakarta - 50%"],
+        categories: listName,
         labels: {
             formatter: function(e) {
-                return e + ""
+              return isCurrency ? 'Rp. ' + numberWithCommas(e) : '' + numberWithCommas(e)
             },
             style: {
                 colors: darkColor,
@@ -190,7 +216,7 @@ function getChartOptions(height: number): ApexOptions {
       },
       y: {
         formatter: function (val) {
-          return 'Rp.' + val + ' .00'
+          return isCurrency ? 'Rp. ' + numberWithCommas(val) : '' + numberWithCommas(val)
         },
       },
     },

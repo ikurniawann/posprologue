@@ -3,6 +3,11 @@ const QUERIES = {
   PRODUCT_LIST: 'products-list',
   SUPPLIER_LIST: 'supplier-list',
   REPORT_TREND_ANALYSIS: 'report-trend-analysis-list',
+  REPORT_SALES_VS_BUDGET: 'report-sales-vs-budget-list',
+  REVENUE_STREAM_OUTLET: 'revenue-stream-outlet-list',
+  REVENUE_STREAM_CITY: 'revenue-stream-city-list',
+  REVENUE_STREAM_AREA: 'revenue-stream-area-list',
+  REPORT_RUSH_HOUR: 'report-rush-hour-list',
   TRANSFER_LIST: 'transfer-list',
   TRANSACTION_HISTORY_LIST: 'transaction-history-list',
   PRODUCT_CATEGORY_LIST: 'product-categories-list',
@@ -35,6 +40,10 @@ const QUERIES = {
   SALES_INVOICE_LIST: 'sales-invoice',
   SIDEBAR_LIST: 'sidebar-list',
   IAM_LIST: 'iam-list',
+  REPORT_BY_PRODUCT_LIST: 'report-by-product',
+  REPORT_BY_PAYMENT_CHANNEL: 'report-by-payment-channel',
+  REPORT_KPI_EMPLOYEE: 'report-kpi-employee',
+  KPI_REVENUE_STREAM: 'kpi-revenue-stream'
 }
 
-export {QUERIES}
+export { QUERIES }

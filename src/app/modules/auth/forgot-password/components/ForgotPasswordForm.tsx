@@ -1,12 +1,16 @@
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { FormikValues, useFormik } from 'formik'
-import { FC, useEffect } from 'react'
-import { Spinner } from 'react-bootstrap'
-import { useNavigate } from 'react-router-dom'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {isAxiosError} from 'axios'
+import {FormikValues, useFormik} from 'formik'
+import {FC, useEffect} from 'react'
+import {Spinner} from 'react-bootstrap'
+import {useNavigate, useParams} from 'react-router-dom'
+import {toast} from 'react-toastify'
 import * as Yup from 'yup'
-import { useBookingFormState } from '../core/FormStateProvider'
-import { useSelectTreatmentModal } from '../core/_ModalProvider'
-import { ForgotPasswordSuccessModal } from './ForgotPasswordSuccessModal'
+import {resetPasswordSubmit} from '../../core/_requests'
+import {useBookingFormState} from '../core/FormStateProvider'
+import {useSelectTreatmentModal} from '../core/_ModalProvider'
+import {ForgotPasswordSuccessModal} from './ForgotPasswordSuccessModal'
 
 const forgotPasswordFormSchemes = Yup.object().shape({
   new_password: Yup.string().required('Kata sandi tidak boleh kosong'),
@@ -27,25 +31,43 @@ const ForgotPasswordForm: FC<Props> = ({handleSubmit}) => {
     useSelectTreatmentModal()
   const {isLoading, setIsLoading} = useBookingFormState()
   const navigate = useNavigate()
+  const {id} = useParams()
+
+  const onSubmit = async (values: FormikValues) => {
+    const body = {
+      password: values.new_password,
+      password_confirmation: values.confirm_new_password,
+    }
+    setIsLoading(true)
+    try {
+      const res = await resetPasswordSubmit(id, body)
+      if (res?.data?.response?.code === RESP.SUCCESS) {
+        showSuccessModal()
+        return
+      }
+
+      toast.error(res?.data?.response?.message_id)
+    } catch (error) {
+      if (isAxiosError(error)) {
+        toast.error(error?.response?.data?.response?.message_id)
+        return
+      }
+
+      toast.error('Server error. Please try again later')
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
   const onClickShowTreatment = () => {
     showModal()
   }
 
   useEffect(() => {
-    if (!showSuccess) {
+    if (showSuccess) {
       handleReset(forgotPasswordFormInitialValues)
     }
   }, [showSuccess])
-
-  const onSubmit = (values: FormikValues) => {
-    const body = {
-      new_password: values.new_password,
-      confirm_new_password: values.confirm_new_password,
-    }
-    setIsLoading(true)
-    // handleSubmit(body)
-  }
 
   const onClickShowSuccess = () => {
     showSuccessModal()
@@ -64,8 +86,6 @@ const ForgotPasswordForm: FC<Props> = ({handleSubmit}) => {
     touched,
     errors,
     handleReset,
-    setFieldValue,
-    setFieldTouched,
     handleSubmit: handleFormSubmit,
     isValid,
   } = useFormik({
@@ -76,7 +96,6 @@ const ForgotPasswordForm: FC<Props> = ({handleSubmit}) => {
     validateOnBlur: true,
     validateOnMount: true,
   })
-  console.log(errors)
 
   return (
     <>
@@ -123,7 +142,7 @@ const ForgotPasswordForm: FC<Props> = ({handleSubmit}) => {
           <button
             className='btn btn-md btn-info w-100'
             disabled={!isValid || isLoading}
-            onClick={onClickShowSuccess}
+            // onClick={onClickShowSuccess}
           >
             {isLoading ? <Spinner color='white' size='sm' animation='border' /> : 'Simpan'}
           </button>

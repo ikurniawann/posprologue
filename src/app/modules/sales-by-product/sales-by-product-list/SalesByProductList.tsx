@@ -7,43 +7,34 @@ import { ModalProvider } from '../../order/core/_ModalProvider'
 import { SalesByProductListFilter } from './components/header/SalesByProductListFilter'
 import { SalesByProductSearchComponent } from './components/header/SalesByProductSearchComponent'
 import { SalesByProductListPagination } from './components/pagination/SalesByProductListPagination'
-import { IOutlet, IOutletDummyState } from './core/_models'
+import { IOutlet, IOutletDummyState, ListReportByProduct, ReportByProduct } from './core/_models'
 import { CustomHeaderColumn } from './table/columns/CustomHeaderColumn'
 import { CustomRow } from './table/columns/CustomRow'
-import { outletColumns } from './table/columns/_columns'
+import { reportProductColumn } from './table/columns/_columns'
 import { SalesByProductListToolbar } from './components/header/SalesByProductListToolbar'
+import { QueryRequestProvider } from '@/app/modules/sales-by-product/sales-by-product-list/core/QueryRequestProvider'
+import { QueryResponseProvider, useQueryResponseData, useQueryResponseLoading } from '@/app/modules/sales-by-product/sales-by-product-list/core/QueryResponseProvider'
+import { ListViewProvider } from '@/app/modules/sales-by-product/sales-by-product-list/core/ListViewProvider'
+import { formatRupiah } from '@/app/utils'
 
 const SalesByProductListPage: FC = () => {
-  const columns = useMemo(() => outletColumns, [])
+  const products = useQueryResponseData()
+  const isLoading = useQueryResponseLoading()
+  const data = useMemo(() => products?.list ?? [], [products?.list])
+  const columns = useMemo(() => reportProductColumn, [])
   const { getTableBodyProps, getTableProps, headers, rows, prepareRow } = useTable({
     columns,
-    data: IOutletDummyState,
+    data: data as ListReportByProduct[],
   })
 
   return (
     <>
       <ModalProvider>
         <KTCard className='py-4 shadow-wit-2'>
-          <div className='card-header border-0'>
-            <SalesByProductSearchComponent />
+          <div className='card-header border-0 justify-content-end'>
             {/* begin::Card toolbar */}
             <div className='card-toolbar'>
-              {/* begin::Group actions */}
-              {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
-              {<SalesByProductListToolbar />}
               {<SalesByProductListFilter />}
-              <button
-                // disabled={isLoading}
-                type='button'
-                className='btn btn-info me-5 ms-5'
-                data-kt-menu-trigger='click'
-                data-kt-menu-placement='bottom-end'
-              >
-                Download
-              </button>
-              {/* end::Group actions */}
-              {/* begin::Add user */}
-              {/* end::Add user */}
             </div>
             {/* end::Card toolbar */}
           </div>
@@ -56,7 +47,7 @@ const SalesByProductListPage: FC = () => {
               >
                 <thead>
                   <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                    {headers.map((column: ColumnInstance<IOutlet>) => (
+                    {headers.map((column: ColumnInstance<ReportByProduct>) => (
                       <CustomHeaderColumn key={column.id} column={column} />
                     ))}
                   </tr>
@@ -71,14 +62,14 @@ const SalesByProductListPage: FC = () => {
                         <td></td>
                         <td></td>
                         <td className='fw-bold'></td>
-                        <td className='fw-bold'>800.000.000</td>
-                        <td className='fw-bold'>290.000.000</td>
-                        <td className='fw-bold'>8.000.000</td>
-                        <td className='fw-bold'>422.000.000</td>
-                        <td className='fw-bold'>132.000.000</td>
-                        <td className='fw-bold'>310.000.000</td>
+                        <td className='fw-bold'>{products.summary?.total_qty}</td>
+                        <td className='fw-bold'>Rp. {formatRupiah(products.summary?.total_gross_sales as number)}</td>
+                        <td className='fw-bold'>Rp. {formatRupiah(products.summary?.total_discount as number)}</td>
+                        <td className='fw-bold'>Rp. {formatRupiah(products.summary?.total_subtotal as number)}</td>
+                        <td className='fw-bold'>Rp. {formatRupiah(products.summary?.total_total_cogs as number)}</td>
+                        <td className='fw-bold'>Rp. {formatRupiah(products.summary?.total_gross_profit as number)}</td>
                       </tr>
-                      {rows.map((row: Row<IOutlet>, i) => {
+                      {rows.map((row: Row<ReportByProduct>, i) => {
                         prepareRow(row)
                         return <CustomRow row={row} key={`row-${i}-${row.id}`} />
                       })}
@@ -95,7 +86,7 @@ const SalesByProductListPage: FC = () => {
                 </tbody>
               </table>
             </div>
-            <SalesByProductListPagination />
+            {/* <SalesByProductListPagination /> */}
           </KTCardBody>
         </KTCard>
       </ModalProvider>
@@ -106,8 +97,14 @@ const SalesByProductListPage: FC = () => {
 const SalesByProductListWrapper: FC = () => {
   return (
     <>
-      <PageTitle breadcrumbs={[]}>Sales By Product</PageTitle>
-      <SalesByProductListPage />
+    <QueryRequestProvider>
+      <QueryResponseProvider>
+        <ListViewProvider>
+          <PageTitle breadcrumbs={[]}>Sales By Product</PageTitle>
+          <SalesByProductListPage />
+        </ListViewProvider>
+      </QueryResponseProvider>
+    </QueryRequestProvider>
     </>
   )
 }

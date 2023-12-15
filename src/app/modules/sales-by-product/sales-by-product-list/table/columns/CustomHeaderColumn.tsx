@@ -1,10 +1,10 @@
 // @ts-nocheck
 import { FC } from 'react'
 import { ColumnInstance } from 'react-table'
-import { IOutlet } from '../../core/_models'
+import { ReportByProduct } from '../../core/_models'
 
 type Props = {
-  column: ColumnInstance<IOutlet>
+  column: ColumnInstance<ReportByProduct>
 }
 
 const CustomHeaderColumn: FC<Props> = ({column}) => (

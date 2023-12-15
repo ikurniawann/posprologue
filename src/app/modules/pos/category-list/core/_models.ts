@@ -53,7 +53,7 @@ export const initialFilter: BaseRequest<FilterProductCategory> = {
 
 export const allCategory: ProductCategory = {
   id: '',
-  name: 'All',
+  name: 'All Category',
   description: 'all',
   order_number: 1,
   code_category: '',

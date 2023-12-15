@@ -85,7 +85,7 @@ const MenuAccessItem: FC<Props> = ({menu}) => {
         <div className='card-header border-0'>
           <div className='card-title m-0 w-100'>
             <div className='d-flex flex-row justify-content-between align-items-center w-100'>
-              <h3 className='fw-bolder m-0'>{menu?.text}</h3>
+              <h3 className='fw-bolder m-0'>{menu?.text?.replaceAll('&amp;', '&')}</h3>
               <Toggle
                 id={`has_access_${snakeCase(menu?.text)}`}
                 checked={checkedAll(menu)}

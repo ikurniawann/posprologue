@@ -26,8 +26,8 @@ import { Spinner } from 'react-bootstrap'
 import { useSwal } from '@/app/core/SwalProvider'
 
 const PosList = () => {
-  const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction } = useCartContext()
-  const { set_payment } = usePaymentContext()
+  const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction, remarks, set_remarks } = useCartContext()
+  const { set_payment, set_transaction } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
@@ -40,7 +40,7 @@ const PosList = () => {
 
   const [config, setConfig] = useState<ILayout>(getLayout())
 
-  const {swal} = useSwal()
+  const { swal } = useSwal()
 
   const updateData = (fieldsToUpdate: Partial<ILayout>) => {
     const updatedData = { ...config, ...fieldsToUpdate }
@@ -48,16 +48,25 @@ const PosList = () => {
   }
 
   const handleTransaction = (order?: boolean) => {
+
     if (order) {
       setLoadingOrder(true)
     } else {
-      setLoadingPayment(true)
+      // setLoadingPayment(true)
     }
 
     const localCart = localStorage.getItem('cart')
     const cartParseds = JSON.parse(localCart!);
-    const cartProducts = cartParseds.map((cart) => (
-      {
+    const cartProducts = cartParseds.map((cart) => {
+
+      const sell_price = cart?.product_price
+      const discount = cart?.discount ?? 0
+
+      const discountAmount = ((sell_price! * cart.qty!) * discount!) / 100;
+      const discountedPercentPrice = discountAmount ?? 0;
+      const price_discount = discount! > 0 ? cart?.discount_type === 'percent' ? discountedPercentPrice : discount! : 0
+
+      return {
         product_guid: cart?.product_id || '',
         product_category_id: cart?.product?.category?.id || '',
         product_name: cart?.product?.name || '',
@@ -66,7 +75,7 @@ const PosList = () => {
         varian_guid: cart?.variant?.product_variant_id || '',
         varian_name: cart?.variant?.type + ' ' + cart?.variant?.variant,
         varian_sku: cart?.variant?.sku || '',
-        sell_price: cart?.variant?.price_combination?.sell_price ?? 0,
+        sell_price: sell_price - price_discount,
         qty: cart.qty,
         hpp: cart?.variant?.price_combination?.hpp ?? 0,
         price: cart?.product_price,
@@ -74,16 +83,23 @@ const PosList = () => {
         discount_type: cart?.discount_type,
         remarks: cart?.remarks ?? ''
       }
-    ))
-
+    })
+    
     const body = {
       outlet_guid: currentUser?.detail_data?.outlet?.outlet_id,
       customer_guid: customer.guid,
       customer_name: customer.full_name,
       transaction_type: 'Point of Sales',
-      remarks: '',
+      remarks: remarks,
       reference_id: '',
       product: cartProducts
+    }
+
+    set_transaction(body)
+
+    if (!order) {
+      setShowPaymentModal(true)
+      return
     }
 
     createTransaction(body)
@@ -113,14 +129,14 @@ const PosList = () => {
           if (order) {
             clear_transaction()
             swal!.fire({
-                    title: 'Order success',
-                    icon: 'success',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ok',
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
-                    },
-                  })
+              title: 'Order success',
+              icon: 'success',
+              buttonsStyling: false,
+              confirmButtonText: 'Ok',
+              customClass: {
+                confirmButton: 'btn fw-bold btn-primary',
+              },
+            })
           } else {
             set_payment({ ...initialPayment, transaction_guid: transaction_guid })
             setShowPaymentModal(true)
@@ -181,6 +197,7 @@ const PosList = () => {
   useEffect(() => {
     const localCart = localStorage.getItem('cart')
     const localCustomer = localStorage.getItem('customer')
+    const localRemarks = localStorage.getItem('remarks')
     if (localCart) {
       const cartParseds = JSON.parse(localCart);
       set_carts(cartParseds)
@@ -188,6 +205,10 @@ const PosList = () => {
     if (localCustomer) {
       const customerParseds = JSON.parse(localCustomer);
       set_customer(customerParseds)
+    }
+    
+    if (localRemarks) {
+      set_remarks(localRemarks)
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

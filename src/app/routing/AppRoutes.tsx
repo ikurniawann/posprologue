@@ -30,7 +30,7 @@ const AppRoutes: FC = () => {
         <Route element={<App />}>
           <Route path='error/*' element={<ErrorsPage />} />
           <Route path='logout' element={<Logout />} />
-          <Route path='auth/form-forgot-password' element={<ForgotPasswordWrapper />} />
+          <Route path='forgot-password/:id' element={<ForgotPasswordWrapper />} />
           {currentUser && token ? (
             <>
               <Route path='/*' element={<PrivateRoutes />} />

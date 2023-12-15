@@ -32,9 +32,9 @@ const InventoryAsset: React.FC<Props> = ({
 
         <div className={`fw-semibold text-${descriptionColor}`}>
           {description}
-          <span className='ms-4 badge badge-light-success fs-base'>
+          {/* <span className='ms-4 badge badge-light-success fs-base'>
             <i className='ki-duotone ki-black-up fs-7 text-success ms-n1'></i> 4.5%
-          </span>
+          </span> */}
         </div>
       </div>
     </a>

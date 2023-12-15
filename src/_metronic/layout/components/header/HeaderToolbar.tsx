@@ -37,13 +37,11 @@ const HeaderToolbar = () => {
             {/* begin::Actions */}
             <div className='d-flex gap-3'>
               {/* begin::Notifications */}
-              <div className='d-flex align-items-center'>
-                {/* begin::Menu- wrapper */}
+              {/* <div className='d-flex align-items-center'>
                 <a href='#' className='btn btn-sm btn-icon btn-icon-muted btn-active-icon-primary'>
                   <KTIcon iconName='add-files' className='fs-1' />
                 </a>
-                {/* end::Menu wrapper */}
-              </div>
+              </div> */}
               {/* end::Notifications */}
 
               {/* begin::Theme mode */}
