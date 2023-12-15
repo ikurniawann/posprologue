@@ -46,7 +46,7 @@ const DashboardForecastPage: FC = () => {
 
   return (
     <>
-      <PageTitle breadcrumbs={[]}>Dashboard Sales vs Forecast</PageTitle>
+      <PageTitle breadcrumbs={[]}>Dashboard Sales vs Budget</PageTitle>
       {/* <div className="bg-white px-8">
         <ul className="nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bold">
           <li className="nav-item mt-2">

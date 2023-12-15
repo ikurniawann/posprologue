@@ -810,7 +810,7 @@ const KpiDetailManager = () => {
           </div>
         </div>
 
-        <div className='row g-5 g-xl-8'>
+        {/* <div className='row g-5 g-xl-8'>
           <div className='col-xl-12'>
             <ChartHorizontal className='card-flush' category='City' />
           </div>
@@ -819,7 +819,7 @@ const KpiDetailManager = () => {
           <div className='col-xl-12'>
             <ChartHorizontal className='card-flush' category='Outlet' />
           </div>
-        </div>
+        </div> */}
       </div>
     </>
   )

@@ -7,6 +7,7 @@ import { useThemeMode } from '../../../../_metronic/partials/layout/theme-mode/T
 type Props = {
   className: string
   color: string
+  secondColor?: string
   title?: string
   subtitle?: string
   series?: any
@@ -100,7 +101,7 @@ function getChartOptions(
   const labelColor = getCSSVariableValue('--bs-gray-500')
   const borderColor = getCSSVariableValue('--bs-gray-200')
   const baseColor = getCSSVariableValue(`--bs-${color}`)
-  const secondaryColor = getCSSVariableValue('--bs-gray-300')
+  const secondaryColor = getCSSVariableValue(`--bs-gray-300`)
 
   return {
     series: series,
