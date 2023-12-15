@@ -299,6 +299,20 @@ const SalesPaymentChannelListFilter = () => {
               </div>
             </span>
           })}
+          {state.start && <span className="badge badge-pill badge-light me-5 mb-3">
+              Date : {moment(state.start).format('DD MMMM yyyy')} - {moment(state.end).format('DD MMMM yyyy')}
+              <div
+                className='cursor-pointer'
+                onClick={() => {
+                  // const updatedItems = filterValue?.outlet_id?.slice(0, index).concat(filterValue?.outlet_id.slice(index + 1));
+                  // filterValue.outlet_id = updatedItems
+                  // filterValue.set_outlet_id = (updatedItems ?? []).length > 0
+                  // setFilterValue({ ...filterValue, outlet_id: filterValue.outlet_id, set_outlet_id: filterValue.set_outlet_id })
+                  // filterData()
+                }}>
+                {/* <span className="ki-solid ki-cross fs-2x" /> */}
+              </div>
+            </span>}
         </div>
         {((filterValue.brand_id! ?? []).length > 0 ||
           (filterValue.sub_brand_id! ?? []).length > 0 ||
