@@ -1,21 +1,23 @@
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {TransactionHistoryListWrapper} from './transaction-history-list/TransactionHistoryList'
-import { PageTitle } from '@/_metronic/layout/core'
+import { PageLink, PageTitle } from '@/_metronic/layout/core'
+import TransactionHistoryDetail from './transaction-history-detail/TransactionHistoryDetail'
+import TransactionHistoryDetailWrapper from './TransactionDetail'
 
-// const usersBreadcrumbs: Array<PageLink> = [
-//   {
-//     title: 'Transaction History',
-//     path: '/apps/transaction-history',
-//     isSeparator: false,
-//     isActive: false,
-//   },
-//   {
-//     title: '',
-//     path: '',
-//     isSeparator: true,
-//     isActive: false,
-//   },
-// ]
+const transactionHistoryBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'Transaction History',
+    path: '/apps/transaction-history',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
 
 const TransactionHistoryPage = () => {
   return (
@@ -27,6 +29,15 @@ const TransactionHistoryPage = () => {
             <>
               <PageTitle breadcrumbs={[]}>Transaction History</PageTitle>
               <TransactionHistoryListWrapper />
+            </>
+          }
+        />
+        <Route
+          path='transaction-history/detail/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={transactionHistoryBreadcrumbs}>Transaction Detail</PageTitle>
+              <TransactionHistoryDetailWrapper />
             </>
           }
         />
