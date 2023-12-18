@@ -92,6 +92,119 @@ export interface Outlet {
   sub_brand_name?: string
 }
 
+export interface TransactionDetail {
+  guid?: string;
+  transaction_number?: string;
+  outlet?: Outlet;
+  customer?: Customer;
+  transaction_type?: string;
+  total_qty?: number;
+  total_gross_sales?: number;
+  total_cogs?: number;
+  total_gross_profit?: number;
+  total_product_discount?: number;
+  total_subtotal?: number;
+  total_discount?: number;
+  revenue_exlcude_tax_service?: number;
+  additional_amount_tax?: number;
+  additional_amount_service?: number;
+  rounding?: number;
+  grandtotal?: number;
+  total_service_fee?: number;
+  total_amount?: number;
+  outstanding?: number;
+  status_transaction?: string;
+  remarks?: string;
+  reference_id?: string;
+  custom_field?: CustomField;
+  booking_order?: BookingOrder;
+  transaction_item?: TransactionItem[];
+  transaction_discount?: null;
+  transaction_payment?: TransactionPayment[];
+  created_at?: string;
+  created_by?: CreatedBy;
+  updated_at?: null;
+  updated_by?: null;
+}
+
+export interface BookingOrder {
+  booking_guid?: string;
+  booking_order_number?: string;
+  therapist_guid?: string;
+  therapist_name?: string;
+  type_order?: string;
+  type_facility?: string;
+  room_number?: number;
+  booking_date?: Date;
+  start_time?: Date;
+  end_time?: Date;
+  duration?: number;
+  notes?: string;
+}
+
+export interface CreatedBy {
+  guid?: string;
+  name?: string;
+}
+
+export interface CustomField {
+  payment_method_id?: string;
+  payment_channel_id?: string;
+}
+
+export interface Customer {
+  customer_guid?: string;
+  customer_name?: string;
+  customer_phone?: string;
+  customer_gender?: string;
+}
+
+export interface Outlet {
+  outlet_guid?: string;
+  outlet_name?: string;
+  outlet_address?: null;
+  outlet_area?: string;
+  sub_brand_guid?: string;
+  sub_brand_name?: string;
+  brand_guid?: string;
+  brand_name?: string;
+  group_guid?: null;
+  group_name?: null;
+}
+
+export interface TransactionItem {
+  guid?: string;
+  product_guid?: string;
+  product_name?: string;
+  product_thumbnail?: string;
+  varian_guid?: string;
+  varian_sku?: string;
+  varian_name?: string;
+  qty?: number;
+  hpp?: number;
+  price?: number;
+  gross_sales?: number;
+  discount?: number;
+  sell_price?: number;
+  subtotal?: number;
+  total_discount?: number;
+  total_cogs?: number;
+  gross_profit?: number;
+  remarks?: string;
+}
+
+export interface TransactionPayment {
+  guid?: string;
+  payment_method_guid?: string;
+  payment_method_name?: string;
+  payment_channel_guid?: string;
+  payment_channel_name?: string;
+  service_fee?: number;
+  amount?: number;
+  remarks?: string;
+  payment_at?: Date;
+}
+
 export type TransactionHistoryQueryResponse = BaseResponse<Array<TransactionHistory>>
 
 export const initialFilter: BaseRequest<FilterTransactionHistory> = {

@@ -3,12 +3,14 @@ import { axios } from '@/_metronic/helpers/network/Axios'
 import { AxiosResponse } from 'axios'
 import {
   FilterTransactionHistory,
+  TransactionDetail,
   TransactionHistoryQueryResponse
 } from './_models'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 
 const TRANSACTION_API_URL = '/transaction-services'
 const GET_TRANSACTION_HISTORY_LIST = '/transaction/list'
-const GET_TRANSACTION_HISTORY_BY_ID_URL = '/transaction/list'
+const GET_TRANSACTION_HISTORY_BY_ID_URL = '/transaction'
 
 const getTransactionHistory = (body: BaseRequest<FilterTransactionHistory>): Promise<TransactionHistoryQueryResponse> => {
   return axios
@@ -16,11 +18,11 @@ const getTransactionHistory = (body: BaseRequest<FilterTransactionHistory>): Pro
     .then((d: AxiosResponse<TransactionHistoryQueryResponse>) => d.data)
 }
 
-// const getTransferById = (id: string | undefined): Promise<BaseResponse<TransferDetail>> => {
-//   return axios
-//     .get(`${TRANSACTION_API_URL}${GET_TRANSACTION_HISTORY_BY_ID_URL}/detail/${id}`)
-//     .then((d: AxiosResponse<BaseResponse<TransferDetail>>) => d.data)
-// }
+const getTransactionById = (id: string | undefined): Promise<BaseResponse<TransactionDetail>> => {
+  return axios
+    .get(`${TRANSACTION_API_URL}${GET_TRANSACTION_HISTORY_BY_ID_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<TransactionDetail>>) => d.data)
+}
 
 // const updateTransfer = (body: any): Promise<BaseResponse<any>> => {
 //   return axios
@@ -29,6 +31,7 @@ const getTransactionHistory = (body: BaseRequest<FilterTransactionHistory>): Pro
 // }
 
 export {
-  getTransactionHistory
+  getTransactionHistory,
+  getTransactionById
 }
 
