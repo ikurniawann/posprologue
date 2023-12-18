@@ -298,7 +298,7 @@ const SalesPaymentChannelListFilter = () => {
                 <span className="ki-solid ki-cross fs-2x" />
               </div>
             </span>
-          })}
+          })} 
           {state.start && <span className="badge badge-pill badge-light me-5 mb-3">
               Date : {moment(state.start).format('DD MMMM yyyy')} - {moment(state.end).format('DD MMMM yyyy')}
               <div
