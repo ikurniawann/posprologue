@@ -361,7 +361,6 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
                 />
               </div>
             </div>
-
             <div className='col-6'>
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>Outlet:</label>
