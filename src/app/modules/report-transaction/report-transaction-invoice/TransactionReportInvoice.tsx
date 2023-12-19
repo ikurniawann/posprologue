@@ -50,7 +50,7 @@ const TransactionReportInvoice = () => {
                   {/*end::Row*/}
 
                   {/*begin::Label*/}
-                  <div className='fw-bold fs-3 text-gray-800'>Transaction</div>
+                  <div className='fw-bold fs-3 text-gray-800'>Treatment</div>
                   {/*end::Label*/}
 
                   {/*begin::Content*/}
@@ -60,39 +60,150 @@ const TransactionReportInvoice = () => {
                       <table className='table mb-3'>
                         <thead>
                           <tr className='border-bottom fs-6 fw-bold text-muted'>
-                            <th className='min-w-175px pb-2'>Description</th>
+                            <th className='min-w-175px pb-2'>Therapist Name / Variant</th>
                             <th className='min-w-70px text-end pb-2'></th>
                             <th className='min-w-80px text-end pb-2'>Quantity</th>
-                            <th className='min-w-100px text-end pb-2'>Amount</th>
+                            <th className='min-w-100px text-end pb-2'>Subtotal</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <tr className='fw-bold text-gray-700 fs-5 text-end'>
-                            <td className='d-flex align-items-center pt-6'>
+                          <tr className='fs-5 text-end'>
+                            <td className='d-flex align-items-center pt-6 text-gray-600'>
                               <i className='fa fa-genderless text-primary fs-2 me-2' />
-                              Treatment 1
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'>
+                                  Vani
+                                </div>
+                                <div className='ms-5'>Thm 90</div>
+                                <div className='ms-5'>Thm 60</div>
+                              </div>
                             </td>
                             <td className='pt-6'></td>
-                            <td className='pt-6'>45</td>
-                            <td className='pt-6 text-dark fw-bolder'>Rp. 12.200.000</td>
-                          </tr>
-                          <tr className='fw-bold text-gray-700 fs-5 text-end'>
-                            <td className='d-flex align-items-center'>
-                              <i className='fa fa-genderless text-primary fs-2 me-2' />
-                              Treatment 2
+                            <td className='pt-6'>
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'
+                                  style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}>
+                                  Empty
+                                </div>
+                                <div className='ms-5'>25</div>
+                                <div className='ms-5'>25</div>
+                              </div>
                             </td>
-                            <td></td>
-                            <td>5</td>
-                            <td className='fs-5 text-dark fw-bolder'>Rp. 1.000.000</td>
-                          </tr>
-                          <tr className='fw-bold text-gray-700 fs-5 text-end'>
-                            <td className='d-flex align-items-center'>
-                              <i className='fa fa-genderless text-primary fs-2 me-2' />
-                              Treatment 3
+                            <td className='pt-6 text-dark fw-bolder'>
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'
+                                  style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}>
+                                  Empty
+                                </div>
+                                <div className='ms-5'>Rp 12.000.000</div>
+                                <div className='ms-5'>Rp 12.000.000</div>
+                              </div>
                             </td>
-                            <td></td>
-                            <td>20</td>
-                            <td className='fs-5 text-dark fw-bolder'>Rp. 5.000.000</td>
+                          </tr>
+                          <tr className='fs-5 text-end'>
+                            <td className='d-flex align-items-center pt-6 text-gray-600'>
+                              <i className='fa fa-genderless text-primary fs-2 me-2' />
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'>
+                                  Diana
+                                </div>
+                                <div className='ms-5'>Thm 90</div>
+                                <div className='ms-5'>Thm 60</div>
+                              </div>
+                            </td>
+                            <td className='pt-6'></td>
+                            <td className='pt-6'>
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'
+                                  style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}>
+                                  Empty
+                                </div>
+                                <div className='ms-5'>25</div>
+                                <div className='ms-5'>25</div>
+                              </div>
+                            </td>
+                            <td className='pt-6 text-dark fw-bolder'>
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'
+                                  style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}>
+                                  Empty
+                                </div>
+                                <div className='ms-5'>Rp 12.000.000</div>
+                                <div className='ms-5'>Rp 12.000.000</div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr className='fs-5 text-end'>
+                            <td className='d-flex align-items-center pt-6 text-gray-600'>
+                              <i className='fa fa-genderless text-primary fs-2 me-2' />
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'>
+                                  Indah
+                                </div>
+                                <div className='ms-5'>Thm 90</div>
+                              </div>
+                            </td>
+                            <td className='pt-6'></td>
+                            <td className='pt-6'>
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'
+                                  style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}>
+                                  Empty
+                                </div>
+                                <div className='ms-5'>25</div>
+                              </div>
+                            </td>
+                            <td className='pt-6 text-dark fw-bolder'>
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'
+                                  style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}>
+                                  Empty
+                                </div>
+                                <div className='ms-5'>Rp 12.000.000</div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr className='fs-5 text-end'>
+                            <td className='d-flex align-items-center pt-6 text-gray-600'>
+                              <i className='fa fa-genderless text-primary fs-2 me-2' />
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'>
+                                  Dea
+                                </div>
+                                <div className='ms-5'>Thm 90</div>
+                              </div>
+                            </td>
+                            <td className='pt-6'></td>
+                            <td className='pt-6'>
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'
+                                  style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}>
+                                  Empty
+                                </div>
+                                <div className='ms-5'>25</div>
+                              </div>
+                            </td>
+                            <td className='pt-6 text-dark fw-bolder'>
+                              <div className='d-flex flex-column'>
+                                <div
+                                  className='d-flex justify-content-start align-items-start fw-bold text-gray-700 mb-1'
+                                  style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}>
+                                  Empty
+                                </div>
+                                <div className='ms-5'>Rp 12.000.000</div>
+                              </div>
+                            </td>
                           </tr>
                         </tbody>
                       </table>
@@ -249,6 +360,36 @@ const TransactionReportInvoice = () => {
                 {/*begin::Title*/}
                 <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>TOTAL</h6>
                 {/*end::Title*/}
+                {/*begin::Item*/}
+                <div className='d-flex flex-stack mb-3'>
+                  {/*begin::Accountname*/}
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Walk In</div>
+                  {/*end::Accountname*/}
+                  {/*begin::Label*/}
+                  <div className='text-end fw-bold fs-6 text-gray-800'>70</div>
+                  {/*end::Label*/}
+                </div>
+                {/*end::Item*/}
+                {/*begin::Item*/}
+                <div className='d-flex flex-stack mb-3'>
+                  {/*begin::Accountname*/}
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Cabin</div>
+                  {/*end::Accountname*/}
+                  {/*begin::Label*/}
+                  <div className='text-end fw-bold fs-6 text-gray-800'>70</div>
+                  {/*end::Label*/}
+                </div>
+                {/*end::Item*/}
+                {/*begin::Item*/}
+                <div className='d-flex flex-stack mb-3'>
+                  {/*begin::Accountname*/}
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>In Room</div>
+                  {/*end::Accountname*/}
+                  {/*begin::Label*/}
+                  <div className='text-end fw-bold fs-6 text-gray-800'>70</div>
+                  {/*end::Label*/}
+                </div>
+                {/*end::Item*/}
                 {/*begin::Item*/}
                 <div className='d-flex flex-stack mb-3'>
                   {/*begin::Accountname*/}
