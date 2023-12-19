@@ -131,7 +131,7 @@ const ReportTrendAnalysisListToolbar = () => {
         <div>
           {state?.brand_id?.map((brand_id, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Brand :{' '}
                 {
                   filterReportTrendAnalysisFormValue?.brand?.find((item) => item.value === brand_id)
@@ -160,7 +160,7 @@ const ReportTrendAnalysisListToolbar = () => {
           })}
           {state?.sub_brand_id?.map((sub_brand, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Sub Brand :{' '}
                 {
                   filterReportTrendAnalysisFormValue?.sub_brand?.find(
@@ -190,7 +190,7 @@ const ReportTrendAnalysisListToolbar = () => {
           })}
           {state?.area?.map((area, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Area :{' '}
                 {
                   filterReportTrendAnalysisFormValue?.area?.find((item) => item.value === area)
@@ -215,7 +215,7 @@ const ReportTrendAnalysisListToolbar = () => {
           })}
           {state?.region_id?.map((region, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Region :{' '}
                 {
                   filterReportTrendAnalysisFormValue?.region?.find((item) => item.value === region)
@@ -244,7 +244,7 @@ const ReportTrendAnalysisListToolbar = () => {
           })}
           {state?.city_id?.map((city, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 City :{' '}
                 {
                   filterReportTrendAnalysisFormValue?.city?.find((item) => item.value === city)
@@ -273,7 +273,7 @@ const ReportTrendAnalysisListToolbar = () => {
           })}
           {state?.outlet_id?.map((outlet, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Outlet :{' '}
                 {
                   filterReportTrendAnalysisFormValue?.outlet?.find((item) => item.value === outlet)
@@ -300,15 +300,15 @@ const ReportTrendAnalysisListToolbar = () => {
               </span>
             )
           })}
-            {state?.month?.map((month, index) => {
+          {state?.month?.map((month, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Month :{' '}
                 {
                   filterReportTrendAnalysisFormValue?.month?.find((item) => item.value === month)
                     ?.label
                 }
-               <div
+                <div
                   className='cursor-pointer'
                   onClick={() => {
                     const updatedItems = state?.month
@@ -325,7 +325,7 @@ const ReportTrendAnalysisListToolbar = () => {
             )
           })}
           {state?.year && (
-            <span className='badge badge-pill badge-light mx-3 mb-3'>Year : {state?.year}</span>
+            <span className='badge badge-pill badge-light mx-3 my-2 py-4'>Year : {state?.year}</span>
           )}
         </div>
         {((state.brand_id! ?? []).length > 0 ||
