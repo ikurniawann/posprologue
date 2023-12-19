@@ -4,16 +4,11 @@ import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWr
 import { useEffect, useState } from 'react'
 import { useFilterReportSalesBudget } from '../../core/FilterReportSalesBudgetProvider'
 import { useQueryRequest } from '../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../core/QueryResponseProvider'
 import { initialFilter } from '../../core/_models'
 import { FilterDropdownBrand } from './FilterDropdownBrand'
 import { FilterDropdownCity } from './FilterDropdownCity'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { FilterDropdownRegion } from './FilterDropdownRegion'
-
-type Props = {
-  closeModal: () => void
-}
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -41,7 +36,6 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
     useFilterReportSalesBudget()
   const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter)
-  const {isLoading} = useQueryResponse()
   const [selectedArea, setSelectedArea] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>([])
@@ -172,13 +166,13 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
   }
 
   const filterData = () => {
-    filterValue.set_brand_id = filterValue.brand_id && filterValue.brand_id.length > 0 
-    filterValue.set_sub_brand_id = filterValue.sub_brand_id && filterValue.sub_brand_id.length > 0 
-    filterValue.set_region_id = filterValue.region_id && filterValue.region_id.length > 0 
-    filterValue.set_city_id = filterValue.city_id && filterValue.city_id.length > 0 
-    filterValue.set_area = filterValue.area && filterValue.area.length > 0 
-    filterValue.set_outlet_id = filterValue.outlet_id && filterValue.outlet_id.length > 0 
-    filterValue.set_month = filterValue.month && filterValue.month.length > 0 
+    filterValue.set_brand_id = filterValue.brand_id && filterValue.brand_id.length > 0
+    filterValue.set_sub_brand_id = filterValue.sub_brand_id && filterValue.sub_brand_id.length > 0
+    filterValue.set_region_id = filterValue.region_id && filterValue.region_id.length > 0
+    filterValue.set_city_id = filterValue.city_id && filterValue.city_id.length > 0
+    filterValue.set_area = filterValue.area && filterValue.area.length > 0
+    filterValue.set_outlet_id = filterValue.outlet_id && filterValue.outlet_id.length > 0
+    filterValue.set_month = filterValue.month && filterValue.month.length > 0
     updateState(filterValue)
     closeModal()
   }

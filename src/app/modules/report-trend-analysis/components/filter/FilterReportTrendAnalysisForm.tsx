@@ -1,15 +1,15 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useEffect, useState } from 'react'
-import { useFilterReportTrendAnalysis } from '../../core/FilterReportTrendAnalysisProvider'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../core/QueryResponseProvider'
-import { initialFilter } from '../../core/_models'
-import { FilterDropdownBrand } from './FilterDropdownBrand'
-import { FilterDropdownCity } from './FilterDropdownCity'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { FilterDropdownRegion } from './FilterDropdownRegion'
+import {useEffect, useState} from 'react'
+import {useFilterReportTrendAnalysis} from '../../core/FilterReportTrendAnalysisProvider'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../core/QueryResponseProvider'
+import {initialFilter} from '../../core/_models'
+import {FilterDropdownBrand} from './FilterDropdownBrand'
+import {FilterDropdownCity} from './FilterDropdownCity'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {FilterDropdownRegion} from './FilterDropdownRegion'
 
 type Props = {
   closeModal: () => void
@@ -61,15 +61,6 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
     const currentYear = new Date().getFullYear()
     const years = Array.from({length: 5}, (_, index) => currentYear - 4 + index)
     setOptionsYear(years?.map((x) => ({label: x, value: x})))
-    setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
-    setFilterValue({
-      ...filterValue,
-      year: currentDate.getFullYear().toString(),
-    })
-    updateFilterReportTrendAnalysisFormValue({
-      ...filterReportTrendAnalysisFormValue,
-      year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
-    })
 
     if (filterReportTrendAnalysisFormValue) {
       setSelectedArea(filterReportTrendAnalysisFormValue.area)
@@ -143,6 +134,19 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
           ? filterReportTrendAnalysisFormValue.year.value.toString()
           : currentDate.getFullYear().toString(),
       })
+    } else {
+      setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
+      setSelectedMonth(optionsMonth)
+      setFilterValue({
+        ...filterValue,
+        year: currentDate.getFullYear().toString(),
+        month: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+      })
+      updateFilterReportTrendAnalysisFormValue({
+        ...filterReportTrendAnalysisFormValue,
+        year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
+        month: optionsMonth,
+      })
     }
   }, [])
 
@@ -154,26 +158,29 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
     setSelectedSubBrand([])
     setSelectedRegion([])
     setSelectedCity([])
-    setSelectedMonth([])
+    setSelectedMonth(optionsMonth)
     setFilterValue({
       ...filterValue,
       year: currentDate.getFullYear().toString(),
+      month: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
     })
     updateFilterReportTrendAnalysisFormValue(null)
     updateFilterReportTrendAnalysisFormValue({
+      ...filterReportTrendAnalysisFormValue,
       year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
+      month: optionsMonth,
     })
     updateState(initialFilter)
     closeModal()
   }
 
   const filterData = () => {
-    filterValue.set_brand_id = filterValue.brand_id && filterValue.brand_id.length > 0 
-    filterValue.set_sub_brand_id = filterValue.sub_brand_id && filterValue.sub_brand_id.length > 0 
-    filterValue.set_region_id = filterValue.region_id && filterValue.region_id.length > 0 
-    filterValue.set_city_id = filterValue.city_id && filterValue.city_id.length > 0 
-    filterValue.set_area = filterValue.area && filterValue.area.length > 0 
-    filterValue.set_outlet_id = filterValue.outlet_id && filterValue.outlet_id.length > 0 
+    filterValue.set_brand_id = filterValue.brand_id && filterValue.brand_id.length > 0
+    filterValue.set_sub_brand_id = filterValue.sub_brand_id && filterValue.sub_brand_id.length > 0
+    filterValue.set_region_id = filterValue.region_id && filterValue.region_id.length > 0
+    filterValue.set_city_id = filterValue.city_id && filterValue.city_id.length > 0
+    filterValue.set_area = filterValue.area && filterValue.area.length > 0
+    filterValue.set_outlet_id = filterValue.outlet_id && filterValue.outlet_id.length > 0
     updateState(filterValue)
     closeModal()
   }
@@ -438,5 +445,4 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
   )
 }
 
-export { FilterReportTrendAnalysisForm }
-
+export {FilterReportTrendAnalysisForm}
