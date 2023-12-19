@@ -1,11 +1,20 @@
 import { KTIcon } from '@/_metronic/helpers'
-import { FC } from 'react'
+import { FC, useState } from 'react'
+import { useFilterReportSalesBudget } from '../../core/FilterReportSalesBudgetProvider'
 
 type Props = {
   closeModal: () => void
 }
 
 const FilterReportSalesBudgetModalHeader: FC<Props> = ({closeModal}) => {
+  const {updateFilterReportSalesBudgetFormValue, filterReportSalesBudgetFormValue} =
+    useFilterReportSalesBudget()
+  const [filterValueTemp, setFilterValueTemp] = useState(filterReportSalesBudgetFormValue)
+
+  const cancelModal = () => {
+    updateFilterReportSalesBudgetFormValue(filterValueTemp)
+    closeModal()
+  }
 
   return (
     <div className='modal-header'>
@@ -14,7 +23,7 @@ const FilterReportSalesBudgetModalHeader: FC<Props> = ({closeModal}) => {
       <div
         className='btn btn-icon btn-sm btn-active-icon-primary'
         data-kt-users-modal-action='close'
-        onClick={closeModal}
+        onClick={cancelModal}
         style={{cursor: 'pointer'}}
       >
         <KTIcon iconName='cross' className='fs-1' />

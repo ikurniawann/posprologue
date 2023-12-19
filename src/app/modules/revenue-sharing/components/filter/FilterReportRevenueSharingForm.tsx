@@ -1,19 +1,14 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useEffect, useState } from 'react'
-import { useFilterReportRevenueSharing } from '../../core/FilterReportRevenueSharingProvider'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../core/QueryResponseProvider'
-import { initialFilter } from '../../core/_models'
-import { FilterDropdownBrand } from './FilterDropdownBrand'
-import { FilterDropdownCity } from './FilterDropdownCity'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { FilterDropdownRegion } from './FilterDropdownRegion'
-
-type Props = {
-  closeModal: () => void
-}
+import {useEffect, useState} from 'react'
+import {useFilterReportRevenueSharing} from '../../core/FilterReportRevenueSharingProvider'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
+import {initialFilter} from '../../core/_models'
+import {FilterDropdownBrand} from './FilterDropdownBrand'
+import {FilterDropdownCity} from './FilterDropdownCity'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {FilterDropdownRegion} from './FilterDropdownRegion'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -41,7 +36,6 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
     useFilterReportRevenueSharing()
   const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter)
-  const {isLoading} = useQueryResponse()
   const [selectedArea, setSelectedArea] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>([])
@@ -60,17 +54,6 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
   useEffect(() => {
     const currentYear = new Date().getFullYear()
     const years = Array.from({length: 5}, (_, index) => currentYear - 4 + index)
-    setOptionsYear(years?.map((x) => ({label: x, value: x})))
-    setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
-    setFilterValue({
-      ...filterValue,
-      set_year: true,
-      year: currentDate.getFullYear().toString(),
-    })
-    updateFilterReportRevenueSharingFormValue({
-      ...filterReportRevenueSharingFormValue,
-      year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
-    })
 
     if (filterReportRevenueSharingFormValue) {
       setSelectedArea(filterReportRevenueSharingFormValue.area)
@@ -145,6 +128,18 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
         year: filterReportRevenueSharingFormValue.year
           ? filterReportRevenueSharingFormValue.year.value.toString()
           : currentDate.getFullYear().toString(),
+      })
+    } else {
+      setOptionsYear(years?.map((x) => ({label: x, value: x})))
+      setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
+      setFilterValue({
+        ...filterValue,
+        set_year: true,
+        year: currentDate.getFullYear().toString(),
+      })
+      updateFilterReportRevenueSharingFormValue({
+        ...filterReportRevenueSharingFormValue,
+        year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
       })
     }
   }, [])
@@ -436,5 +431,4 @@ const FilterReportRevenueSharingForm = ({closeModal}) => {
   )
 }
 
-export { FilterReportRevenueSharingForm }
-
+export {FilterReportRevenueSharingForm}
