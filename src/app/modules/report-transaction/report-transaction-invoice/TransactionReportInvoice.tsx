@@ -1,7 +1,9 @@
-import {KTCardBody, toAbsoluteUrl} from '../../../../_metronic/helpers'
+import { useState } from 'react'
+import { KTCardBody, toAbsoluteUrl } from '../../../../_metronic/helpers'
 
 const TransactionReportInvoice = () => {
-  return (
+
+  return <>
     <KTCardBody className='py-4'>
       <div className='card'>
         {/*begin::Body*/}
@@ -308,9 +310,49 @@ const TransactionReportInvoice = () => {
                 </div>
                 {/*end::Item*/}
                 {/*begin::Item*/}
-                <div className='d-flex flex-stack'>
+                <div className='d-flex flex-stack  mb-3'>
                   {/*begin::Code*/}
                   <div className='fw-semibold pe-10 text-gray-600 fs-4'>Grand Total</div>
+                  {/*end::Code*/}
+                  {/*begin::Label*/}
+                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  {/*end::Label*/}
+                </div>
+                <div className='d-flex flex-stack mb-3'>
+                  {/*begin::Code*/}
+                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Revenue exclude tax and service</div>
+                  {/*end::Code*/}
+                  {/*begin::Label*/}
+                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  {/*end::Label*/}
+                </div>
+                <div className='d-flex flex-stack mb-3'>
+                  {/*begin::Code*/}
+                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Revenue share to Outlet</div>
+                  {/*end::Code*/}
+                  {/*begin::Label*/}
+                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  {/*end::Label*/}
+                </div>
+                <div className='d-flex flex-stack mb-3'>
+                  {/*begin::Code*/}
+                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Revenue share to Hotel</div>
+                  {/*end::Code*/}
+                  {/*begin::Label*/}
+                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  {/*end::Label*/}
+                </div>
+                <div className='d-flex flex-stack mb-3'>
+                  {/*begin::Code*/}
+                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Service share to Outlet</div>
+                  {/*end::Code*/}
+                  {/*begin::Label*/}
+                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  {/*end::Label*/}
+                </div>
+                <div className='d-flex flex-stack'>
+                  {/*begin::Code*/}
+                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Service share to Hotel</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
                   <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
@@ -327,7 +369,7 @@ const TransactionReportInvoice = () => {
         {/*end::Body*/}
       </div>
     </KTCardBody>
-  )
+  </>
 }
 
-export {TransactionReportInvoice}
+export { TransactionReportInvoice }
