@@ -8,6 +8,7 @@ type Props = {
   pickerRef?: React.LegacyRef<DateRangePicker> | undefined
   disabled?: boolean
   readOnly?: boolean
+  timePicker?: boolean
   customInput?: ReactNode
 }
 
@@ -18,6 +19,7 @@ const SingleDatePicker: FC<Props> = ({
   pickerRef,
   disabled,
   readOnly,
+  timePicker,
   customInput,
 }) => {
   return (
@@ -27,6 +29,7 @@ const SingleDatePicker: FC<Props> = ({
         singleDatePicker: true,
         showDropdowns: true,
         startDate,
+        timePicker: timePicker ?? false
       }}
       onCallback={onCallback}
     >

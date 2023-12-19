@@ -1,45 +1,107 @@
+import { SingleDatePicker } from "@/_metronic/partials/content/single-datepicker/SingleDatePicker"
+import clsx from "clsx"
+import moment from "moment"
+import { useState } from "react"
+import { CloseModal } from "../../../close/CloseModal"
+
 const TransactionReportHeader = () => {
-  return (
+
+  const [fromDate, setFromDate] = useState('')
+  const [toDate, setToDate] = useState('')
+  
+  const [showCloseModal, setShowCloseModal] = useState<boolean>(false)
+
+  return <>
     <div className='card-header border-0 pt-6'>
       <div className='row'>
         <div className='d-flex align-items-center position-relative my-1 col-lg-6'>
-        <div className='card-toolbar'>
-          <ul className='nav'>
-            <li className='nav-item'>
-              <a
-                className='nav-link btn btn-lg btn-color-muted btn-active btn-active-light-primary active fw-bold px-4 me-5'
-                data-bs-toggle='tab'
-                href='#kt_table_widget_5_tab_1'
-              >
-                Today
-              </a>
-            </li>
-            <li className='nav-item'>
-              <a
-                className='nav-link btn btn-lg btn-color-muted btn-active btn-active-light-primary fw-bold px-4 me-5'
-                data-bs-toggle='tab'
-                href='#kt_table_widget_5_tab_2'
-              >
-                Yesterday
-              </a>
-            </li>
-          </ul>
-        </div>
-          <select
-            className='form-select fw-bolder px-6 w-200px'
-            data-kt-select2='true'
-            data-placeholder='Select option'
-            data-allow-clear='true'
-            data-hide-search='true'
-            // onChange={(e) => setStatus(e.target.value)}
-            // value={status}
-          >
-            <option value='Shift'>Shift</option>
-            <option value='End of Day'>End of Day</option>
-          </select>
+          <div className='col-6 me-4'>
+            <div className='d-flex align-items-center position-relative w-100'>
+              <SingleDatePicker
+                startDate={moment().format('MM/dd/yyyy')}
+                placeholder='Select Date From'
+                timePicker
+                onCallback={(start) => {
+                  // setFieldValue('start_of_contract', moment(start).format('yyyy-MM-DD'))
+                }}
+                customInput={
+                  <div className='position-relative w-100'>
+                    <span
+                      className={clsx('form-control w-100 pe-10')}
+                      style={{ zIndex: 1 }}
+                    >
+                      {fromDate
+                        ? moment(fromDate).format('DD MMMM yyyy')
+                        : 'Select Date From'}
+                    </span>
+                    <input
+                      type='text'
+                      className='position-absolute form-control w-100 h-100 pe-10'
+                      style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                      readOnly={true}
+                    />
+                  </div>
+                }
+              />
+              <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+            </div>
+            {/* {Boolean(errors.start_of_contract) && (
+                  <span className='text-danger mt-2'>{errors.start_of_contract}</span>
+                )} */}
+          </div>
+          <div className='col-6 me-4'>
+            <div className='d-flex align-items-center position-relative w-100'>
+              <SingleDatePicker
+                startDate={moment().format('MM/dd/yyyy')}
+                placeholder='Select Date To'
+                timePicker
+                onCallback={(start) => {
+                  // setFieldValue('start_of_contract', moment(start).format('yyyy-MM-DD'))
+                }}
+                customInput={
+                  <div className='position-relative w-100'>
+                    <span
+                      className={clsx('form-control w-100 pe-10')}
+                      style={{ zIndex: 1 }}
+                    >
+                      {toDate
+                        ? moment(toDate).format('DD MMMM yyyy')
+                        : 'Select Date To'}
+                    </span>
+                    <input
+                      type='text'
+                      className='position-absolute form-control w-100 h-100 pe-10'
+                      style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                      readOnly={true}
+                    />
+                  </div>
+                }
+              />
+              <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+            </div>
+            {/* {Boolean(errors.start_of_contract) && (
+                  <span className='text-danger mt-2'>{errors.start_of_contract}</span>
+                )} */}
+          </div>
+          <button
+            className='btn btn-primary btn-sm me-5'
+            type='button'
+            onClick={() => { }}>
+            Search
+          </button>
         </div>
         <div className='card-toolbar col-lg-6'>
           <div className='d-flex justify-content-end'>
+            <button
+              type='button'
+              //   disabled={isLoading}
+                onClick={()=> setShowCloseModal(true)}
+              className='btn btn-danger fw-bold px-6 me-3'
+              data-kt-menu-dismiss='true'
+              data-kt-user-table-filter='filter'
+            >
+              Close
+            </button>
             <button
               type='button'
               //   disabled={isLoading}
@@ -54,7 +116,13 @@ const TransactionReportHeader = () => {
         </div>
       </div>
     </div>
-  )
+
+    <CloseModal
+      id={''}
+      show={showCloseModal}
+      closeModal={() => setShowCloseModal(false)}
+    />
+  </>
 }
 
-export {TransactionReportHeader}
+export { TransactionReportHeader }
