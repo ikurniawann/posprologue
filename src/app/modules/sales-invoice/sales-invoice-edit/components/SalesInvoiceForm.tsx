@@ -25,6 +25,8 @@ import { toast } from 'react-toastify'
 import { Spinner } from 'react-bootstrap'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { formatRupiah, removeDots } from '@/app/utils'
+import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
+import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 
 const optionsStatusInvoice = [
   { value: 'draft', label: 'Draft' },
@@ -57,6 +59,8 @@ interface SalesInvoiceRequest {
   outlet_name?: string;
   partner_id?: string;
   partner_name?: string;
+  account_id?: string;
+  account_name?: string;
   invoice_date?: string;
   invoice_due_date?: string;
   transaction_start_date?: string;
@@ -86,6 +90,8 @@ const salesInvoiceInitialValue: SalesInvoiceRequest = {
   outlet_name: '',
   partner_id: '',
   partner_name: '',
+  account_id: '',
+  account_name: '',
   invoice_date: '0001-01-01T00:00:00Z',
   invoice_due_date: '0001-01-01T00:00:00Z',
   transaction_start_date: '0001-01-01T00:00:00Z',
@@ -159,6 +165,31 @@ const loadPartnerOrganization = async (inputValue: any) => {
   }
 }
 
+const loadCoa = async (inputValue: any) => {
+  try {
+    const requestBody = initialFilterCOA;
+    requestBody!.filter!.set_account_name = inputValue !== ''
+    requestBody!.filter!.account_name = inputValue
+    requestBody!.filter!.set_account_code = inputValue !== ''
+    requestBody!.filter!.account_code = inputValue
+    requestBody!.filter!.set_account_category_id = true
+    requestBody!.filter!.account_category_id = '28633e48-11f2-4879-993b-3c9c40a31cbc'!
+    requestBody!.limit = 50;
+    const data = await getCoaDropdown(requestBody);
+
+    // Transform data to options format expected by react-select
+    const options = data.response?.data?.map((item) => ({
+      value: item.id,
+      label: '(' + item?.account_code + ') ' + item?.account_name?.en,
+    }));
+
+    return options;
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+};
+
 const SalesInvoiceForm: FC = () => {
   const location = useLocation()
   const navigate = useNavigate()
@@ -209,21 +240,21 @@ const SalesInvoiceForm: FC = () => {
     onSubmit: async (values) => {
       setSubmitting(true)
 
-      if(isPayment){
+      if (isPayment) {
         valuePayment.invoice_id = id!
         createSalesInvoicePayment(valuePayment)
-        .then((data) => {
-          if (data?.response?.code === RESP.SUCCESS) {
-            navigate('/invoice/sales-invoice/list')
-            return
-          }
+          .then((data) => {
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/invoice/sales-invoice/list')
+              return
+            }
 
-          toast.error(data?.response?.message_en)
-        })
-        .catch((err) => console.error(err))
-        .finally(() => {
-          setSubmitting(false)
-        })
+            toast.error(data?.response?.message_en)
+          })
+          .catch((err) => console.error(err))
+          .finally(() => {
+            setSubmitting(false)
+          })
 
         return
       }
@@ -482,7 +513,7 @@ const SalesInvoiceForm: FC = () => {
                       startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(start) => {
-                      if(isReadOnly){
+                      if (isReadOnly) {
                         return
                       }
                       setValues({ ...values, invoice_date: start.format('YYYY-MM-DD') + 'T00:00:00.000Z' })
@@ -511,7 +542,7 @@ const SalesInvoiceForm: FC = () => {
                       startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(due_date) => {
-                      if(isReadOnly){
+                      if (isReadOnly) {
                         return
                       }
                       setValues({ ...values, invoice_due_date: due_date.format('YYYY-MM-DD') + 'T00:00:00.000Z' })
@@ -550,7 +581,7 @@ const SalesInvoiceForm: FC = () => {
                       startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(start) => {
-                      if(isReadOnly){
+                      if (isReadOnly) {
                         return
                       }
 
@@ -596,7 +627,7 @@ const SalesInvoiceForm: FC = () => {
                       startDate: moment().format('MM/dd/yyyy'),
                     }}
                     onCallback={(end) => {
-                      if(isReadOnly){
+                      if (isReadOnly) {
                         return
                       }
                       setFilterTransaction(
@@ -842,13 +873,25 @@ const SalesInvoiceForm: FC = () => {
             <div className='card-body pt-0'>
               <div className='row'>
                 <div className='col-8'>
-                  <div className='row col-6'>
-                    <div className='col-12 mb-5'>
-                      <InputGroup
-                        label='Amount'
-                        value={getValue}
-                        onChange={handleAmount}
-                      />
+                  <div className='row col-8'>
+                    <div className='row col-12 mb-5'>
+                      <div className='col-6'>
+                        <InputGroup
+                          label='Amount'
+                          value={getValue}
+                          onChange={handleAmount}
+                        />
+                      </div>
+                      <div className='col-6 mb-10'>
+                        <label className='required form-label'>Chart of Account</label>
+                        <DropdownAsyncSelect
+                          loadOptions={loadCoa}
+                          placeholder='Select Chart of Account'
+                          isClearable
+                          value={values?.account_id ? { label: values?.account_name, value: values?.account_id } : null}
+                          onChange={(e: any) => setValues({ ...values, account_name: e?.label, account_id: e?.value })}
+                        />
+                      </div>
                     </div>
                     <div className='col-12 mb-5'>
                       <InputGroup
@@ -877,7 +920,7 @@ const SalesInvoiceForm: FC = () => {
                 {isSubmitting ? (
                   <Spinner animation='border' color='white' size='sm' />
                 ) : (
-                  isPayment? 'Payment' :'Save Changes'
+                  isPayment ? 'Payment' : 'Save Changes'
                 )}
               </button>
             </div>
