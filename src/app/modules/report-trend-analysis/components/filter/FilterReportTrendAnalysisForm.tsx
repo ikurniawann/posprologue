@@ -136,16 +136,13 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
       })
     } else {
       setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
-      setSelectedMonth(optionsMonth)
       setFilterValue({
         ...filterValue,
         year: currentDate.getFullYear().toString(),
-        month: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
       })
       updateFilterReportTrendAnalysisFormValue({
         ...filterReportTrendAnalysisFormValue,
         year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
-        month: optionsMonth,
       })
     }
   }, [])
@@ -162,13 +159,11 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
     setFilterValue({
       ...filterValue,
       year: currentDate.getFullYear().toString(),
-      month: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
     })
     updateFilterReportTrendAnalysisFormValue(null)
     updateFilterReportTrendAnalysisFormValue({
       ...filterReportTrendAnalysisFormValue,
       year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
-      month: optionsMonth,
     })
     updateState(initialFilter)
     closeModal()

@@ -4,21 +4,6 @@ import { useFilterReportTrendAnalysis } from '../../core/FilterReportTrendAnalys
 import { useQueryRequest } from '../../core/QueryRequestProvider'
 import { initialFilter } from '../../core/_models'
 
-const optionsMonth = [
-  {value: '1', label: 'January'},
-  {value: '2', label: 'February'},
-  {value: '3', label: 'March'},
-  {value: '4', label: 'April'},
-  {value: '5', label: 'May'},
-  {value: '6', label: 'June'},
-  {value: '7', label: 'July'},
-  {value: '8', label: 'August'},
-  {value: '9', label: 'September'},
-  {value: '10', label: 'October'},
-  {value: '11', label: 'November'},
-  {value: '12', label: 'December'},
-]
-
 const ReportTrendAnalysisListToolbar = () => {
   const {handleShowModal} = useFilterReportTrendAnalysis()
   const {updateFilterReportTrendAnalysisFormValue, filterReportTrendAnalysisFormValue} =
@@ -66,12 +51,10 @@ const ReportTrendAnalysisListToolbar = () => {
     setFilterValue({
       ...filterValue,
       year: currentDate.getFullYear().toString(),
-      month: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
     })
     updateFilterReportTrendAnalysisFormValue(null)
     updateFilterReportTrendAnalysisFormValue({
       year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
-      month: optionsMonth,
     })
     updateState(initialFilter)
   }
@@ -317,14 +300,15 @@ const ReportTrendAnalysisListToolbar = () => {
               </span>
             )
           })}
-          {state?.month?.map((month, index) => {
+            {state?.month?.map((month, index) => {
             return (
               <span className='badge badge-pill badge-light mx-3 mb-3'>
                 Month :{' '}
                 {
-                  month
+                  filterReportTrendAnalysisFormValue?.month?.find((item) => item.value === month)
+                    ?.label
                 }
-                <div
+               <div
                   className='cursor-pointer'
                   onClick={() => {
                     const updatedItems = state?.month
@@ -349,6 +333,7 @@ const ReportTrendAnalysisListToolbar = () => {
           (state.area! ?? []).length > 0 ||
           (state.region_id! ?? []).length > 0 ||
           (state.city_id! ?? []).length > 0 ||
+          (state.month! ?? []).length > 0 ||
           (state.outlet_id! ?? []).length > 0) && (
           <div
             className='col-auto me-5 d-flex align-items-center h6 text-muted cursor-pointer'
