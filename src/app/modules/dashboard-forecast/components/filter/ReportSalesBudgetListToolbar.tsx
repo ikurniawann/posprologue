@@ -327,6 +327,7 @@ const ReportSalesBudgetListToolbar = () => {
           (state.area! ?? []).length > 0 ||
           (state.region_id! ?? []).length > 0 ||
           (state.city_id! ?? []).length > 0 ||
+          (state.month! ?? []).length > 0 ||
           (state.outlet_id! ?? []).length > 0) && (
           <div
             className='col-auto me-5 d-flex align-items-center h6 text-muted cursor-pointer'
