@@ -123,7 +123,7 @@ const ReportRushHourListToolbar = () => {
         <div>
           {state?.brand_id?.map((brand_id, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Brand :{' '}
                 {
                   filterReportRushHourFormValue?.brand?.find((item) => item.value === brand_id)
@@ -152,7 +152,7 @@ const ReportRushHourListToolbar = () => {
           })}
           {state?.sub_brand_id?.map((sub_brand, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Sub Brand :{' '}
                 {
                   filterReportRushHourFormValue?.sub_brand?.find((item) => item.value === sub_brand)
@@ -181,7 +181,7 @@ const ReportRushHourListToolbar = () => {
           })}
           {state?.area?.map((area, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Area :{' '}
                 {filterReportRushHourFormValue?.area?.find((item) => item.value === area)?.label}
                 <div
@@ -207,7 +207,7 @@ const ReportRushHourListToolbar = () => {
           })}
           {state?.region_id?.map((region, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Region :{' '}
                 {
                   filterReportRushHourFormValue?.region?.find((item) => item.value === region)
@@ -236,7 +236,7 @@ const ReportRushHourListToolbar = () => {
           })}
           {state?.city_id?.map((city, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 City :{' '}
                 {filterReportRushHourFormValue?.city?.find((item) => item.value === city)?.label}
                 <div
@@ -262,7 +262,7 @@ const ReportRushHourListToolbar = () => {
           })}
           {state?.outlet_id?.map((outlet, index) => {
             return (
-              <span className='badge badge-pill badge-light mx-3 mb-3'>
+              <span className='badge badge-pill badge-light mx-3 my-2'>
                 Outlet :{' '}
                 {
                   filterReportRushHourFormValue?.outlet?.find((item) => item.value === outlet)
@@ -290,7 +290,7 @@ const ReportRushHourListToolbar = () => {
             )
           })}
           {state?.start_date && (
-            <span className='badge badge-pill badge-light mx-3 mb-3'>
+            <span className='badge badge-pill badge-light mx-3 my-2 py-4'>
               Date : {moment(state.start_date).format('DD MMMM yyyy')} -{' '}
               {moment(state.end_date).format('DD MMMM yyyy')}
             </span>
