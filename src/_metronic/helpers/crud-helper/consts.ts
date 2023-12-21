@@ -29,6 +29,7 @@ const QUERIES = {
   APPROVAL_CONFIGURATION_LIST: 'mapping-outlet-list',
   RAW_MATERIAL_STOCK_LIST: 'raw-material-stock-list',
   PURCHASE_ORDER_LIST: 'purchase-order-list',
+  STORE_REQUEST_LIST: 'purchase-order-list',
   PRODUCT_PRICE_LIST: 'product-price-list',
   PRODUCT_STOCK_LIST: 'product-stock-list',
   PURCHASE_ORDER_APPROVAL_LIST: 'purchase-order-approval-list',

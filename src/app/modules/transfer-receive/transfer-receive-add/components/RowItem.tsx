@@ -82,7 +82,12 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
       <tr key={x.id}>
         <td>{i + 1}</td>
         <td className='min-w-150px'>{x.raw_material?.label}</td>
-        <td className='min-w-200px'>{`${x.category} ${x?.category}`}</td>
+        <td className='min-w-200px'>
+          {x &&
+            x?.raw_material &&
+            x?.raw_material?.category &&
+            `${x?.raw_material?.category?.name}`}
+        </td>
         <td className='min-w-150px w-300px'>
           <>
             <div className='row'>

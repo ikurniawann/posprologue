@@ -5,15 +5,15 @@
  * components (e.g: `src/app/modules/Auth/pages/AuthPage`, `src/app/BasePage`).
  */
 
-import {FC} from 'react'
-import {Routes, Route, BrowserRouter, Navigate} from 'react-router-dom'
-import {PrivateRoutes} from './PrivateRoutes'
-import {ErrorsPage} from '../modules/errors/ErrorsPage'
-import {Logout, AuthPage, useAuth} from '../modules/auth'
-import {App} from '../App'
+import { FC } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { App } from '../App'
+import { AuthPage, Logout, useAuth } from '../modules/auth'
+import ForgotPasswordWrapper from '../modules/auth/forgot-password/ForgotPasswordPage'
+import { ErrorsPage } from '../modules/errors/ErrorsPage'
 import OrderWrapper from '../modules/order/Order'
 import RatingWrapper from '../modules/rating/Rating'
-import ForgotPasswordWrapper from '../modules/auth/forgot-password/ForgotPasswordPage'
+import { PrivateRoutes } from './PrivateRoutes'
 
 /**
  * Base URL of the website.
@@ -31,19 +31,17 @@ const AppRoutes: FC = () => {
           <Route path='error/*' element={<ErrorsPage />} />
           <Route path='logout' element={<Logout />} />
           <Route path='forgot-password/:id' element={<ForgotPasswordWrapper />} />
+          <Route path='order/:id' element={<OrderWrapper />} />
+          <Route path='rating/:id' element={<RatingWrapper />} />
           {currentUser && token ? (
             <>
               <Route path='/*' element={<PrivateRoutes />} />
               <Route index element={<Navigate to='/dashboard' />} />
-              <Route path='order/:id' element={<OrderWrapper />} />
-              <Route path='rating/:id' element={<RatingWrapper />} />
             </>
           ) : (
             <>
               <Route path='auth/*' element={<AuthPage />} />
               <Route path='*' element={<Navigate to='/auth' />} />
-              <Route path='order/:id' element={<OrderWrapper />} />
-              <Route path='rating/:id' element={<RatingWrapper />} />
             </>
           )}
         </Route>
@@ -52,4 +50,5 @@ const AppRoutes: FC = () => {
   )
 }
 
-export {AppRoutes}
+export { AppRoutes }
+

@@ -1,13 +1,13 @@
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelectBody } from '@/_metronic/partials/content/dropdown-select/DropdownSelectBody'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useSwal } from '@/app/core/SwalProvider'
-import { FieldArrayRenderProps, useFormikContext } from 'formik'
-import { uniqueId } from 'lodash'
-import { FC, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
-import { DropdownRawMaterialPriceHasMapping } from './DropdownRawMaterialPriceHasMapping'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownSelectBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectBody'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useSwal} from '@/app/core/SwalProvider'
+import {FieldArrayRenderProps, useFormikContext} from 'formik'
+import {uniqueId} from 'lodash'
+import {FC, useMemo, useState} from 'react'
+import {useParams} from 'react-router-dom'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {DropdownRawMaterialPriceHasMapping} from './DropdownRawMaterialPriceHasMapping'
 
 type Props = {
   isReadOnly?: boolean
@@ -137,16 +137,10 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
           )}
         </td>
         <td className='min-w-200px'>
-          {isReadOnly ? (
-            `${x.category} ${x?.category}`
-          ) : (
-            <InputGroup
-              placeholder='Category'
-              value={values.details[i].category || ''}
-              onChange={handleChange(`details.[${i}].category`)}
-              readOnly={!Boolean(x.raw_material)}
-            />
-          )}
+          {x &&
+            x?.raw_material &&
+            x?.raw_material?.category &&
+            `${x?.raw_material?.category?.name}`}
         </td>
         <td className='min-w-150px w-300px'>
           <>
@@ -194,5 +188,4 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
   )
 }
 
-export { RowItem }
-
+export {RowItem}

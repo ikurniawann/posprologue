@@ -106,6 +106,8 @@ const PrivateRoutes = () => {
     () => import('../modules/raw-material-price/RawMaterialPricePage')
   )
   const PurchaseOrderPage = lazy(() => import('../modules/purchase-order/PurchaseOrderPage'))
+  const StoreRequestPage = lazy(() => import('../modules/store-request/StoreRequestPage'))
+  const StoreRequestApprovalPage = lazy(() => import('../modules/store-request-approval/StoreRequestApprovalPage'))
   const PurchaseOrderApprovalPage = lazy(
     () => import('../modules/purchase-order-approval/PurchaseOrderApprovalPage')
   )
@@ -214,6 +216,8 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <RawMaterialStockPage />
               <RawMaterialStockOpnamePage />
+              <StoreRequestPage />
+              <StoreRequestApprovalPage />
               <PurchaseOrderPage />
               <PurchaseOrderApprovalPage />
               <PurchaseOrderReceivePage />
