@@ -1,4 +1,5 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import moment from 'moment';
 
 export interface BalanceSheet {
   assets_liability_number?: number;
@@ -55,8 +56,8 @@ export interface FilterBalanceSheet {
   set_outlet?: boolean;
   outlet_id_array?: any[];
   set_journal_date_range?: boolean;
-  journal_date_from?: string;
-  journal_date_to?: string;
+  journal_date_from?: Date;
+  journal_date_to?: Date;
 }
 
 export type BalanceSheetQueryResponse = BaseResponse<Array<BalanceSheet>>
@@ -75,6 +76,6 @@ export const initialFilter: FilterBalanceSheet = {
   set_outlet: false,
   outlet_id_array: [],
   set_journal_date_range: false,
-  journal_date_from: '0001-01-01T00:00:00Z',
-  journal_date_to: '0001-01-01T00:00:00Z'
+  journal_date_from: moment().toDate(),
+  journal_date_to: moment().toDate()
 }
