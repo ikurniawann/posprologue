@@ -46,6 +46,7 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueCha
           options: data?.map((x) => ({
             label: x.name,
             value: x.guid,
+            category: x.category_data,
             large_unit_id: x.large_unit_id,
             large_unit_name: x.large_unit_name,
             small_unit_id: x.small_unit_id,
