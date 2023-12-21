@@ -69,7 +69,7 @@ const storeRequestApprovalSchemes = Yup.object().shape({
 })
 
 const StoreRequestApprovalAdd = () => {
-  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(true)
   const [isApproved, setIsApproved] = useState<boolean>(false)
 
   const {id} = useParams()
@@ -244,11 +244,11 @@ const StoreRequestApprovalAdd = () => {
     }
   }, [hasOutlet, isReadOnly])
 
-  useEffect(() => {
-    if (window?.location?.pathname?.includes('/detail')) {
-      setIsReadOnly(true)
-    }
-  }, [window?.location])
+  // useEffect(() => {
+  //   if (window?.location?.pathname?.includes('/detail')) {
+  //     setIsReadOnly(true)
+  //   }
+  // }, [window?.location])
 
   const sumQuantity = useMemo(() => {
     let quantity = 0
@@ -464,12 +464,7 @@ const StoreRequestApprovalAdd = () => {
                   onBlur={handleBlur('outlet_request')}
                   errorMessage={touched?.outlet_request ? errors?.outlet_request?.toString() : ''}
                   isValid={!Boolean(errors.outlet_request)}
-                  isDisabled={
-                    Boolean(
-                      currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
-                    ) || isReadOnly
-                  }
+                  isDisabled={isReadOnly}
                 />
               </div>
               <div className='col-md-4'>
@@ -602,7 +597,7 @@ const StoreRequestApprovalAdd = () => {
           />
         </div>
         <div className='d-flex justify-content-end gap-3 mt-5'>
-          <Link to='/raw-material/store-request/request/list'>
+          <Link to='/raw-material/store-request/approval/list'>
             <a href='#' className='btn btn-light me-5'>
               {isReadOnly ? 'Back' : 'Cancel'}
             </a>
