@@ -11,11 +11,50 @@ const TransactionReportHeader = () => {
   
   const [showCloseModal, setShowCloseModal] = useState<boolean>(false)
 
+  // const contentRef = useRef(null);
+
+  // const generatePdf = async () => {
+	// 	const content = contentRef.current;
+
+	// 	const canvas = await html2canvas(content!, { useCORS: true });
+	// 	const imgData = canvas.toDataURL('image/png');
+
+	// 	const pdf = new jsPDF();
+	// 	const imgProps = pdf.getImageProperties(imgData);
+	// 	const pdfWidth = pdf.internal.pageSize.getWidth();
+	// 	const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+	// 	pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+	// 	pdf.save('page.pdf');
+	// };
+
+	// const handleDownload = (
+	// 	employeeName: string,
+	// 	property: string,
+	// 	trainingName: string,
+	// 	trainerName: string,
+	// 	tbd: string,
+	// ) => {
+	// 	renderImage(employeeName, property, trainingName, trainerName, tbd);
+
+	// 	setTimeout(() => {
+	// 		const canvas = canvasRef.current as any;
+	// 		const dataUrl = canvas
+	// 			?.toDataURL('image/png')
+	// 			.replace('image/png', 'image/octet-stream');
+	// 		const link = document.createElement('a');
+	// 		link.href = dataUrl;
+	// 		link.download = employeeName + ' - ' + trainingName + '.png';
+	// 		link.click();
+	// 	}, 1000);
+	// };
+
   return <>
     <div className='card-header border-0 pt-6'>
       <div className='row'>
         <div className='d-flex align-items-center position-relative my-1 col-lg-6'>
-          <div className='col-6 me-4'>
+          <div className='col-4 me-4'>
+            <label className='required form-label'>From</label>
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
                 startDate={moment().format('MM/dd/yyyy')}
@@ -49,7 +88,8 @@ const TransactionReportHeader = () => {
                   <span className='text-danger mt-2'>{errors.start_of_contract}</span>
                 )} */}
           </div>
-          <div className='col-6 me-4'>
+          <div className='col-4 me-6'>
+          <label className='required form-label'>To</label>
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
                 startDate={moment().format('MM/dd/yyyy')}
@@ -83,12 +123,14 @@ const TransactionReportHeader = () => {
                   <span className='text-danger mt-2'>{errors.start_of_contract}</span>
                 )} */}
           </div>
+          <div className='d-flex align-items-end'>
           <button
             className='btn btn-primary btn-sm me-5'
             type='button'
             onClick={() => { }}>
             Search
           </button>
+          </div>
         </div>
         <div className='card-toolbar col-lg-6'>
           <div className='d-flex justify-content-end'>

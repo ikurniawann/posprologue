@@ -358,7 +358,7 @@ const TransactionReportInvoice = () => {
               {/*begin::Section*/}
               <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten mt-8'>
                 {/*begin::Title*/}
-                <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>TOTAL</h6>
+                <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>Summary</h6>
                 {/*end::Title*/}
                 {/*begin::Item*/}
                 <div className='d-flex flex-stack mb-3'>
@@ -453,50 +453,50 @@ const TransactionReportInvoice = () => {
                 {/*begin::Item*/}
                 <div className='d-flex flex-stack  mb-3'>
                   {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Grand Total</div>
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Grand Total</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 21.112.000</div>
                   {/*end::Label*/}
                 </div>
                 <div className='d-flex flex-stack mb-3'>
                   {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Revenue exclude tax and service</div>
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue exclude tax and service</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 21.112.000</div>
                   {/*end::Label*/}
                 </div>
                 <div className='d-flex flex-stack mb-3'>
                   {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Revenue share to Outlet</div>
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue share to Outlet</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 21.112.000</div>
                   {/*end::Label*/}
                 </div>
                 <div className='d-flex flex-stack mb-3'>
                   {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Revenue share to Hotel</div>
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue share to Hotel</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 21.112.000</div>
                   {/*end::Label*/}
                 </div>
                 <div className='d-flex flex-stack mb-3'>
                   {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Service share to Outlet</div>
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service share to Outlet</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 21.112.000</div>
                   {/*end::Label*/}
                 </div>
                 <div className='d-flex flex-stack'>
                   {/*begin::Code*/}
-                  <div className='fw-semibold pe-10 text-gray-600 fs-4'>Service share to Hotel</div>
+                  <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service share to Hotel</div>
                   {/*end::Code*/}
                   {/*begin::Label*/}
-                  <div className='text-end fw-bold fs-3 text-gray-800'>Rp. 21.112.000</div>
+                  <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 21.112.000</div>
                   {/*end::Label*/}
                 </div>
                 {/*end::Item*/}
