@@ -69,7 +69,7 @@ const DropdownPic: FC<Props> = ({
           brand_id: '',
           set_status: false,
           status: '',
-          set_outlet_id: true,
+          set_outlet_id: Boolean(values?.outlet_request && values?.outlet_request?.value),
           outlet_id: values?.outlet_request?.value,
         },
         limit: 10,

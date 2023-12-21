@@ -9,7 +9,9 @@ type Props = {
 const StoreRequestApprovalTransferDateCell: FC<Props> = ({po}) => {
   return (
     <div className='d-flex align-items-center text-nowrap'>
-      {moment(po.request_value_data?.due_date_receive).format('DD MMMM yyyy')}
+      {po.request_value_data?.due_date_receive
+        ? moment(po.request_value_data?.due_date_receive).format('DD MMMM yyyy')
+        : '-'}
     </div>
   )
 }

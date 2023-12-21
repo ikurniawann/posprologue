@@ -1,18 +1,17 @@
-import {FC, lazy, Suspense} from 'react'
-import {Navigate, Route, Routes} from 'react-router-dom'
+import { FC, lazy, Suspense } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import TopBarProgress from 'react-topbar-progress-indicator'
-import {getCSSVariableValue} from '../../_metronic/assets/ts/_utils'
-import {WithChildren} from '../../_metronic/helpers'
-import {MasterLayout} from '../../_metronic/layout/MasterLayout'
-import {DashboardWrapper} from '../modules/apps/dashboard/DashboardWrapper'
-import {DashboardForecastWrapper} from '../modules/dashboard-forecast/DashboardForecastWrapper'
+import { getCSSVariableValue } from '../../_metronic/assets/ts/_utils'
+import { WithChildren } from '../../_metronic/helpers'
+import { MasterLayout } from '../../_metronic/layout/MasterLayout'
+import { DashboardWrapper } from '../modules/apps/dashboard/DashboardWrapper'
+import { DashboardForecastWrapper } from '../modules/dashboard-forecast/DashboardForecastWrapper'
 import PartnerOrganizationPage from '../modules/partner-organization/PartnerOrganizationPage'
-import {RushHourWrapper} from '../modules/report-rush-hour/RushHourWrapper'
-import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalysisWrapper'
-import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
-import {MenuTestPage} from '../pages/MenuTestPage'
+import { RushHourWrapper } from '../modules/report-rush-hour/RushHourWrapper'
+import { TrendAnalysisWrapper } from '../modules/report-trend-analysis/TrendAnalysisWrapper'
 import { RevenueSharingWrapper } from '../modules/revenue-sharing/RevenueSharingWrapper'
-import KpiEmployeePage from '@/app/modules/kpi-home/KpiHomePage'
+import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
+import { MenuTestPage } from '../pages/MenuTestPage'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
@@ -107,7 +106,15 @@ const PrivateRoutes = () => {
   )
   const PurchaseOrderPage = lazy(() => import('../modules/purchase-order/PurchaseOrderPage'))
   const StoreRequestPage = lazy(() => import('../modules/store-request/StoreRequestPage'))
-  const StoreRequestApprovalPage = lazy(() => import('../modules/store-request-approval/StoreRequestApprovalPage'))
+  const StoreRequestApprovalPage = lazy(
+    () => import('../modules/store-request-approval/StoreRequestApprovalPage')
+  )
+  const StoreRequestTransferPage = lazy(
+    () => import('../modules/store-request-transfer/StoreRequestTransferPage')
+  )
+  const StoreRequestReceivePage = lazy(
+    () => import('../modules/store-request-receive/StoreRequestReceivePage')
+  )
   const PurchaseOrderApprovalPage = lazy(
     () => import('../modules/purchase-order-approval/PurchaseOrderApprovalPage')
   )
@@ -218,6 +225,8 @@ const PrivateRoutes = () => {
               <RawMaterialStockOpnamePage />
               <StoreRequestPage />
               <StoreRequestApprovalPage />
+              <StoreRequestTransferPage />
+              <StoreRequestReceivePage />
               <PurchaseOrderPage />
               <PurchaseOrderApprovalPage />
               <PurchaseOrderReceivePage />
@@ -389,4 +398,5 @@ const SuspensedView: FC<WithChildren> = ({children}) => {
   return <Suspense fallback={<TopBarProgress />}>{children}</Suspense>
 }
 
-export {PrivateRoutes}
+export { PrivateRoutes }
+

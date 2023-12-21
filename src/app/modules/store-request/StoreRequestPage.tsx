@@ -5,7 +5,7 @@ import { StoreRequestListWrapper } from './store-request-list/StoreRequestList'
 
 const storeRequestBreadcrumbs = [
   {
-    title: 'Store Request Raw Material',
+    title: 'Raw Material',
     path: '#',
     isSeparator: false,
     isActive: false,
