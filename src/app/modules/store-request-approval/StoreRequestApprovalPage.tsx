@@ -5,7 +5,7 @@ import { StoreRequestApprovalListWrapper } from './store-request-approval-list/S
 
 const storeRequestApprovalBreadcrumbs = [
   {
-    title: 'Approval Store Request Raw Material',
+    title: 'Raw Material',
     path: '#',
     isSeparator: false,
     isActive: false,

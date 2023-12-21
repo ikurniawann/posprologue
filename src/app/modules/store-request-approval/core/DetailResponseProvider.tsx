@@ -26,7 +26,7 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.STORE_REQUEST_LIST}-store-request-${id}`,
+    `${QUERIES.STORE_REQUEST_APPROVAL_LIST}-store-request-approval-${id}`,
     () => {
       return getApprovalStoreRequestById(id)
     },

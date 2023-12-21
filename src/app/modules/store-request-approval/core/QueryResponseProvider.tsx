@@ -50,7 +50,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.STORE_REQUEST_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.STORE_REQUEST_APPROVAL_LIST}-${JSON.stringify(request)}`,
     () => {
       // if (request.filter?.set_outlet_request_guid)
       return getApprovalStoreRequests(request)

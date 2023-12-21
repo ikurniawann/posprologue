@@ -1,23 +1,23 @@
-import { isNotEmpty } from '@/_metronic/helpers'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { useSwal } from '@/app/core/SwalProvider'
-import { removeDots } from '@/app/utils'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { uniqueId } from 'lodash'
+import {isNotEmpty} from '@/_metronic/helpers'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {useSwal} from '@/app/core/SwalProvider'
+import {removeDots} from '@/app/utils'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {uniqueId} from 'lodash'
 import moment from 'moment'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useTransferReceiveForm } from '../../core/TransferReceiveFormProvider'
-import { updateTransfer } from '../../core/_requests'
-import { DropdownEmployeeDestination } from './DropdownEmployeeDestination'
-import { DropdownEmployeeRequest } from './DropdownEmployeeRequest'
-import { DropdownEmployeeSource } from './DropdownEmployeeSource'
-import { DropdownOutlet } from './DropdownOutlet'
-import { RowDetails } from './RowDetails'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {useTransferReceiveForm} from '../../core/TransferReceiveFormProvider'
+import {updateTransfer} from '../../core/_requests'
+import {DropdownEmployeeDestination} from './DropdownEmployeeDestination'
+import {DropdownEmployeeRequest} from './DropdownEmployeeRequest'
+import {DropdownEmployeeSource} from './DropdownEmployeeSource'
+import {DropdownOutlet} from './DropdownOutlet'
+import {RowDetails} from './RowDetails'
 
 const receiveScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -32,20 +32,20 @@ const receiveScheme = Yup.object().shape({
       value: Yup.string(),
     })
     .required('Outlet destination tidak boleh kosong'),
-  outlet_request: Yup.object()
-    .shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    })
-    .required('Outlet request tidak boleh kosong')
-    .default(undefined),
-  pic_request: Yup.object()
-    .shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    })
-    .required('PIC request tidak boleh kosong')
-    .default(undefined),
+  // outlet_request: Yup.object()
+  //   .shape({
+  //     label: Yup.string(),
+  //     value: Yup.string(),
+  //   })
+  //   .notRequired()
+  //   .default(undefined),
+  // pic_request: Yup.object()
+  //   .shape({
+  //     label: Yup.string(),
+  //     value: Yup.string(),
+  //   })
+  //   .notRequired()
+  //   .default(undefined),
   pic_source: Yup.object()
     .shape({
       label: Yup.string(),
@@ -60,9 +60,7 @@ const receiveScheme = Yup.object().shape({
     })
     .required('PIC destination tidak boleh kosong')
     .default(undefined),
-  request_date: Yup.string()
-    .required('Request Date tidak boleh kosong')
-    .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
+  request_date: Yup.string().notRequired().default(''),
   transfer_date: Yup.string()
     .required('Request Date tidak boleh kosong')
     .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
@@ -191,6 +189,8 @@ const TransferReceiveForm = () => {
     touched,
     setValues,
   } = formik
+
+  console.log(errors)
 
   useEffect(() => {
     if (data) {
@@ -348,54 +348,58 @@ const TransferReceiveForm = () => {
               </div>
             </div>
             <div className='card-body pt-0'>
-              <div className='row'>
-                <div className='col-4'>
-                  <DropdownOutlet
-                    label='Outlet Request'
-                    currentValue={values.outlet_request || null}
-                    onValueChange={(newValue) => {
-                      setFieldValue('outlet_request', newValue)
-                      updateTransferDropdownRequestFormValue(newValue)
-                    }}
-                    onBlur={handleBlur('outlet_request')}
-                    errorMessage={touched?.outlet_request ? errors?.outlet_request?.toString() : ''}
-                    isValid={!Boolean(errors.outlet_request)}
-                    isDisabled={true}
-                  />
+              {values.outlet_request &&  values.outlet_request.label && (
+                <div className='row'>
+                  <div className='col-4'>
+                    <DropdownOutlet
+                      label='Outlet Request'
+                      currentValue={values.outlet_request || null}
+                      onValueChange={(newValue) => {
+                        setFieldValue('outlet_request', newValue)
+                        updateTransferDropdownRequestFormValue(newValue)
+                      }}
+                      onBlur={handleBlur('outlet_request')}
+                      errorMessage={
+                        touched?.outlet_request ? errors?.outlet_request?.toString() : ''
+                      }
+                      isValid={!Boolean(errors.outlet_request)}
+                      isDisabled={true}
+                    />
+                  </div>
+                  <div className='col-4'>
+                    <DropdownEmployeeRequest
+                      key={JSON.stringify(values.outlet_request)}
+                      label='PIC Request'
+                      currentValue={values.pic_request || null}
+                      onValueChange={(newValue) => {
+                        setFieldValue('pic_request', newValue)
+                      }}
+                      onBlur={handleBlur('pic_request')}
+                      errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
+                      isValid={Boolean(values.pic_request)}
+                      isDisabled={true}
+                    />
+                  </div>
+                  <div className='col-4'>
+                    <label className='required form-label'>Request Date</label>
+                    <SingleDatePicker
+                      pickerRef={requestDateRef}
+                      startDate={moment().format('MM/DD/yyyy')}
+                      onCallback={(request_date) => {
+                        const outputDateString = moment(request_date).format(
+                          'yyyy-MM-DD[T]HH:mm:ss[Z]'
+                        )
+                        if (!isReadOnly) setFieldValue('request_date', outputDateString)
+                      }}
+                      disabled={true}
+                      placeholder='Select request date'
+                    />
+                    {!Boolean(values.request_date) && touched?.request_date && (
+                      <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
+                    )}
+                  </div>
                 </div>
-                <div className='col-4'>
-                  <DropdownEmployeeRequest
-                    key={JSON.stringify(values.outlet_request)}
-                    label='PIC Request'
-                    currentValue={values.pic_request || null}
-                    onValueChange={(newValue) => {
-                      setFieldValue('pic_request', newValue)
-                    }}
-                    onBlur={handleBlur('pic_request')}
-                    errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
-                    isValid={Boolean(values.pic_request)}
-                    isDisabled={true}
-                  />
-                </div>
-                <div className='col-4'>
-                  <label className='required form-label'>Request Date</label>
-                  <SingleDatePicker
-                    pickerRef={requestDateRef}
-                    startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(request_date) => {
-                      const outputDateString = moment(request_date).format(
-                        'yyyy-MM-DD[T]HH:mm:ss[Z]'
-                      )
-                      if (!isReadOnly) setFieldValue('request_date', outputDateString)
-                    }}
-                    disabled={true}
-                    placeholder='Select request date'
-                  />
-                  {!Boolean(values.request_date) && touched?.request_date && (
-                    <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
-                  )}
-                </div>
-              </div>
+              )}
               <div className='row'>
                 <div className='col-4'>
                   <DropdownOutlet
@@ -664,7 +668,7 @@ const TransferReceiveForm = () => {
                     handleSubmit()
                   }}
                 >
-                  Process Transfer
+                  Receive
                 </button>
               </>
             )}
@@ -675,5 +679,4 @@ const TransferReceiveForm = () => {
   )
 }
 
-export { TransferReceiveForm }
-
+export {TransferReceiveForm}
