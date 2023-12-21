@@ -1,15 +1,15 @@
 import moment from 'moment'
 import {FC} from 'react'
-import {StoreRequest} from '../../../core/_models'
+import {StoreRequestApproval} from '../../../core/_models'
 
 type Props = {
-  po: StoreRequest
+  po: StoreRequestApproval
 }
 
 const StoreRequestApprovalRequestDateCell: FC<Props> = ({po}) => {
   return (
     <div className='d-flex align-items-center text-nowrap'>
-      {moment(po.request_date).format('DD MMMM yyyy')}
+      {moment(po.request_value_data?.po_date).format('DD MMMM yyyy')}
     </div>
   )
 }

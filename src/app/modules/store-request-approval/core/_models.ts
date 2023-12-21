@@ -1,116 +1,93 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
-export type FilterStoreRequest = {
-  set_guid?: boolean
-  guid?: string
-  set_transfer_number?: boolean
-  transfer_number?: string
-  set_outlet_request_guid?: boolean
-  outlet_request_guid?: string
-  set_pic_request_guid?: boolean
-  pic_request_guid?: string
-  set_outlet_source_guid?: boolean
-  outlet_source_guid?: string
-  set_pic_source_guid?: boolean
-  pic_source_guid?: string
-  set_outlet_destination_guid?: boolean
-  outlet_destination_guid?: string
-  set_pic_destination_guid?: boolean
-  pic_destination_guid?: string
-  set_request_start_date?: boolean
-  request_start_date?: string | null
-  set_request_end_date?: boolean
-  request_end_date?: string | null
-  set_transfer_start_date?: boolean
-  transfer_start_date?: string | null
-  set_transfer_end_date?: boolean
-  transfer_end_date?: string | null
-  set_receive_start_date?: boolean
-  receive_start_date?: string | null
-  set_receive_end_date?: boolean
-  receive_end_date?: string | null
-  set_status_transfer?: boolean
-  status_transfer?: string[]
-  set_remark?: boolean
-  remark?: string
+export type FilterStoreRequestApproval = {
+  set_outlet_id?: boolean
+  outlet_id?: string
+  set_activity_type?: boolean
+  activity_type?: string
+  set_user_requester_name?: boolean
+  requester_name?: string
+  set_status?: boolean
+  status?: string
+  set_created_at_range?: boolean
+  created_at_from?: string
+  created_at_to?: string
+  set_reference_document?: boolean
+  reference_document?: string
 }
 
-export type StoreRequest = {
+// PO Request Approval
+export type StoreRequestApproval = {
+  id?: string
+  user?: User
+  outlet?: Outlet
+  status?: string
+  remarks?: string
+  created_at?: Date
+  activity_type?: string
+  user_requester?: Outlet
+  reference_document?: string
+  request_value_data?: StoreRequestData
+}
+
+export type Outlet = {
+  id?: string
+  name?: string
+}
+
+export type StoreRequestData = {
   guid?: string
-  remark?: string
+  pic_id?: string
+  po_date?: Date
+  remarks?: string
+  pic_name?: string
   subtotal?: number
+  outlet_id?: string
+  po_number?: string
+  po_status?: string
+  total_tax?: number
   created_at?: Date
   created_by?: string
-  updated_at?: Date
-  updated_by?: string
-  request_date?: Date
-  pic_source_id?: string
-  received_date?: Date
-  transfer_date?: Date
-  pic_request_id?: string
-  pic_source_name?: string
-  status_transfer?: string
-  transfer_number?: string
-  outlet_source_id?: string
-  pic_request_name?: string
-  outlet_request_id?: string
-  outlet_source_name?: string
-  pic_destination_id?: string
-  outlet_request_name?: string
-  pic_destination_name?: string
-  outlet_destination_id?: string
-  outlet_destination_name?: string
+  po_details?: Array<StoreRequestDetail>
+  updated_at?: null
+  updated_by?: null
+  grand_total?: number
+  outlet_name?: string
+  supplier_id?: string
+  down_payment?: number
+  supplier_name?: string
+  total_quantity?: number
+  due_date_receive?: Date
+  total_outstanding_quantity?: number
 }
 
 export type StoreRequestDetail = {
   guid?: string
-  transfer_number?: string
-  outlet_request_id?: string
-  outlet_request_name?: string
-  pic_request_id?: string
-  pic_request_name?: string
-  outlet_source_id?: string
-  outlet_source_name?: string
-  pic_source_id?: string
-  pic_source_name?: string
-  outlet_destination_id?: string
-  outlet_destination_name?: string
-  pic_destination_id?: string
-  pic_destination_name?: string
-  request_date?: Date
-  transfer_date?: Date
-  received_date?: null
-  subtotal?: number
-  status_transfer?: string
-  remark?: string
-  detail?: Detail[]
-  created_at?: Date
-  created_by?: string
-  updated_at?: Date
-  updated_by?: string
-}
-
-export type Detail = {
-  transfer_detail_guid?: string
-  transfer_id?: string
+  purchase_order_id?: string
   raw_material_id?: string
   raw_material_name?: string
-  unit_id?: string
-  unit_name?: string
+  unit_large_id?: string
+  unit_large_name?: string
   unit_type?: string
   conversion?: number
+  quantity?: number
   price?: number
-  request?: number
-  subtotal_request?: number
-  transfer?: number
-  subtotal_transfer?: number
-  receive?: number
-  subtotal_receive?: number
+  tax?: number
+  total_tax?: number
+  subtotal?: number
+  grand_total?: number
+  outstanding_quantity?: number
   created_at?: Date
   created_by?: string
-  updated_at?: Date
-  updated_by?: string
+  updated_at?: Date | null
+  updated_by?: null | string
+}
+
+export type User = {
+  id?: string
+  name?: string
+  job_title?: string
 }
 
 export type FilterRawMaterialPriceHasMapping = {
@@ -155,61 +132,33 @@ export type CategoryData = {
   updated_by?: string
 }
 
-export type StoreRequestQueryResponse = BaseResponse<Array<StoreRequest>>
+export type ListStoreRequestApprovalResponse = BaseResponse<Array<StoreRequestApproval>>
+export type StoreRequestApprovalResponse = BaseResponse<StoreRequestApproval>
+export type ApproveOrderResponse = BaseResponse<any>
 export type RawMaterialPriceHasMappingQueryResponse = BaseResponse<
   Array<RawMaterialPriceHasMapping>
 >
 
-export const initialFilterRawMaterialPriceHasMapping: BaseRequest<FilterRawMaterialPriceHasMapping> =
-  {
-    filter: {
-      outlet_id: '',
-      set_has_price: false,
-      has_price: false,
-    },
-    limit: 10,
-    page: 1,
-    order: 'created_at',
-    sort: 'DESC',
-  }
-
-export const initialFilter: BaseRequest<FilterStoreRequest> = {
+const initialFilter: BaseRequest<FilterStoreRequestApproval> = {
   filter: {
-    set_guid: false,
-    guid: '',
-    set_transfer_number: false,
-    transfer_number: '',
-    set_outlet_request_guid: false,
-    outlet_request_guid: '',
-    set_pic_request_guid: false,
-    pic_request_guid: '',
-    set_outlet_source_guid: false,
-    outlet_source_guid: '',
-    set_pic_source_guid: false,
-    pic_source_guid: '',
-    set_outlet_destination_guid: false,
-    outlet_destination_guid: '',
-    set_pic_destination_guid: false,
-    pic_destination_guid: '',
-    set_request_start_date: false,
-    request_start_date: null,
-    set_request_end_date: false,
-    request_end_date: null,
-    set_transfer_start_date: false,
-    transfer_start_date: null,
-    set_transfer_end_date: false,
-    transfer_end_date: null,
-    set_receive_start_date: false,
-    receive_start_date: null,
-    set_receive_end_date: false,
-    receive_end_date: null,
-    set_status_transfer: false,
-    status_transfer: [],
-    set_remark: false,
-    remark: '',
+    set_outlet_id: false,
+    outlet_id: '',
+    set_activity_type: true,
+    activity_type: 'Raw Material - Store Request',
+    set_user_requester_name: false,
+    requester_name: '',
+    set_status: false,
+    status: '',
+    set_created_at_range: false,
+    created_at_from: '0001-01-01T00:00:00Z',
+    created_at_to: '0001-01-01T00:00:00Z',
+    set_reference_document: false,
+    reference_document: '',
   },
   limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'DESC',
 }
+
+export {initialFilter}

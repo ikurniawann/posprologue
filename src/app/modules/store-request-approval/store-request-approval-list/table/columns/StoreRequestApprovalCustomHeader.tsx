@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { FC, PropsWithChildren } from 'react'
 import { HeaderProps } from 'react-table'
-import { StoreRequest } from '../../../core/_models'
+import { StoreRequestApproval } from '../../../core/_models'
 // import {initialQueryState} from '../../../../../../_metronic/helpers'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {initialFilter, Product} from '../../../core/_models'
@@ -9,7 +9,7 @@ import { StoreRequest } from '../../../core/_models'
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<StoreRequest>>
+  tableProps: PropsWithChildren<HeaderProps<StoreRequestApproval>>
 }
 const StoreRequestApprovalCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id

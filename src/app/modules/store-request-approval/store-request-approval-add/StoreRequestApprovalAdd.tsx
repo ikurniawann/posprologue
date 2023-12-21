@@ -12,7 +12,7 @@ import * as Yup from 'yup'
 import { useAuth } from '../../auth'
 import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
 import { RawMaterialFormProvider, useRawMaterialForm } from '../core/RawMaterialFormProvider'
-import { updateStoreRequest } from '../core/_requests'
+import { approveStoreRequest, rejectStoreRequest } from '../core/_requests'
 import { DropdownOutlet } from './components/DropdownOutlet'
 import { DropdownPic } from './components/DropdownPic'
 import { RowDetails } from './components/RowDetails'
@@ -83,10 +83,7 @@ const StoreRequestApprovalAdd = () => {
   const statusRef = useRef<string>('draft')
 
   const onlyView = useMemo(() => {
-    return (
-      data?.status_transfer?.toLowerCase() === 'approved' ||
-      data?.status_transfer?.toLowerCase() === 'rejected'
-    )
+    return data?.status?.toLowerCase() === 'approved' || data?.status?.toLowerCase() === 'rejected'
   }, [data])
 
   const formik = useFormik({
@@ -262,14 +259,14 @@ const StoreRequestApprovalAdd = () => {
   useEffect(() => {
     if (data) {
       let outputRequestDateString = ''
-      if (data.request_date) {
-        const momentEnd = moment(data.request_date)
+      if (data.request_value_data?.po_date) {
+        const momentEnd = moment(data.request_value_data?.po_date)
         const inputEndDate = new Date(momentEnd.toLocaleString())
         requestDateRef.current.setStartDate(inputEndDate)
         outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
       if (
-        data?.status_transfer === 'waiting for approval' &&
+        data?.status === 'waiting for approval' &&
         !window?.location?.pathname?.includes('/detail')
       ) {
         // navigate(`/raw-material/purchase-order/detail/${id}`, {replace: true})
@@ -277,33 +274,36 @@ const StoreRequestApprovalAdd = () => {
         return
       }
       const detailData: any = {
-        outlet_request: {label: data?.outlet_request_name, value: data?.outlet_request_id},
-        pic: {label: data?.pic_request_name, value: data?.pic_request_id},
+        outlet_request: {
+          label: data?.request_value_data?.outlet_name,
+          value: data?.request_value_data?.outlet_id,
+        },
+        pic: {label: data?.request_value_data?.pic_name, value: data?.request_value_data?.pic_id},
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-        remarks: data?.remark,
-        details: data?.detail?.map((x) => ({
-          id: x.transfer_detail_guid,
+        remarks: data?.remarks,
+        details: data?.request_value_data?.po_details?.map((x) => ({
+          id: x.guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
-            large_unit_id: x.unit_type === 'large' ? x.unit_id : '',
-            large_unit_name: x.unit_type === 'large' ? x.unit_name : '',
-            small_unit_id: x.unit_type === 'small' ? x.unit_id : '',
-            small_unit_name: x.unit_type === 'small' ? x.unit_name : '',
+            large_unit_id: x.unit_type === 'large' ? x.unit_large_id : '',
+            large_unit_name: x.unit_type === 'large' ? x.unit_large_name : '',
+            small_unit_id: x.unit_type === 'small' ? x.unit_large_id : '',
+            small_unit_name: x.unit_type === 'small' ? x.unit_large_name : '',
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
           },
           category: '',
-          quantity: Math.round(x.request || 0),
+          quantity: Math.round(x.quantity || 0),
           unit: {
-            label: x.unit_name,
-            value: x.unit_id,
+            label: x.unit_large_name,
+            value: x.unit_large_id,
             other: x.unit_type,
           },
         })),
       }
 
-      if (data?.status_transfer === 'approved') {
+      if (data?.status === 'approved') {
         setIsReadOnly(true)
         setIsApproved(true)
       }
@@ -370,7 +370,7 @@ const StoreRequestApprovalAdd = () => {
       })
       .then(async (value) => {
         if (value.isConfirmed) {
-          const res = await updateStoreRequest(id || '')
+          const res = await approveStoreRequest(id || '')
           if (res?.response?.code === RESP.SUCCESS) {
             // swal.fire({
             //   title: 'Data berhasil di-approve',
@@ -414,7 +414,7 @@ const StoreRequestApprovalAdd = () => {
       })
       .then(async (value) => {
         if (value.isConfirmed) {
-          const res = await updateStoreRequest(id || '')
+          const res = await rejectStoreRequest(id || '')
           if (res?.response?.code === RESP.SUCCESS) {
             // swal.fire({
             //   title: 'Data berhasil di-approve',

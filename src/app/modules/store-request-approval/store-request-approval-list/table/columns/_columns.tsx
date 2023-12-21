@@ -1,5 +1,5 @@
 import { Column } from 'react-table'
-import { StoreRequest } from '../../../core/_models'
+import { StoreRequestApproval } from '../../../core/_models'
 import { StoreRequestApprovalActionsCell } from './StoreRequestApprovalActionsCell'
 import { StoreRequestApprovalCustomHeader } from './StoreRequestApprovalCustomHeader'
 import { StoreRequestApprovalNumberCell } from './StoreRequestApprovalNumberCell'
@@ -8,7 +8,7 @@ import { StoreRequestApprovalRequestDateCell } from './StoreRequestApprovalReque
 import { StoreRequestApprovalStatusCell } from './StoreRequestApprovalStatusCell'
 import { StoreRequestApprovalTransferDateCell } from './StoreRequestApprovalTransferDateCell'
 
-const storeRequestApprovalColumns: ReadonlyArray<Column<StoreRequest>> = [
+const storeRequestApprovalColumns: ReadonlyArray<Column<StoreRequestApproval>> = [
   {
     Header: (props) => <StoreRequestApprovalCustomHeader tableProps={props} title='No' />,
     id: 'no',

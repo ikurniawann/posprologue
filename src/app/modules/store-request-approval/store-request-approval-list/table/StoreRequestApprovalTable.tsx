@@ -1,16 +1,13 @@
-import { useMemo } from 'react'
-import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
-// import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
-// import {RawMaterialListPagination} from '../components/pagination/RawMaterialListPagination'
-// import {rawMaterialColumns} from './columns/_columns'
 import { KTCardBody } from '@/_metronic/helpers'
 import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
+import { useMemo } from 'react'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
 import {
   useQueryResponseData,
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
-import { StoreRequest } from '../../core/_models'
+import { StoreRequestApproval } from '../../core/_models'
 import { StoreRequestApprovalListPagination } from '../components/pagination/StoreRequestApprovalListPagination'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
@@ -43,14 +40,14 @@ const StoreRequestApprovalTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<StoreRequest>) => (
+              {headers.map((column: ColumnInstance<StoreRequestApproval>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<StoreRequest>, i) => {
+              rows.map((row: Row<StoreRequestApproval>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })

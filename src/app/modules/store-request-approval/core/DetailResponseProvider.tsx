@@ -2,11 +2,11 @@ import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
 import { createContext, FC, useContext } from 'react'
 import { useQuery } from 'react-query'
 import { useParams } from 'react-router-dom'
-import { StoreRequestDetail } from './_models'
-import { getStoreRequestById } from './_requests'
+import { StoreRequestApproval } from './_models'
+import { getApprovalStoreRequestById } from './_requests'
 
 type DetailResponseContextProps = {
-  data?: StoreRequestDetail
+  data?: StoreRequestApproval
   isFetching: boolean
   refetch: () => void
 }
@@ -28,7 +28,7 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.STORE_REQUEST_LIST}-store-request-${id}`,
     () => {
-      return getStoreRequestById(id)
+      return getApprovalStoreRequestById(id)
     },
     {
       cacheTime: 0,

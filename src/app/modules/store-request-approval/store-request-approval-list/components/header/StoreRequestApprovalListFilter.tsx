@@ -37,7 +37,11 @@ const StoreRequestApprovalListFilter = () => {
     if (hasOutlet) {
       setOutlet({label: userOutlet?.outlet_name, value: userOutlet?.outlet_id})
       updateState({
-        filter: {...filterValue, outlet_request_guid: userOutlet?.outlet_id, set_outlet_request_guid: true},
+        filter: {
+          ...filterValue,
+          outlet_id: userOutlet?.outlet_id,
+          set_outlet_id: Boolean(userOutlet?.outlet_id),
+        },
         ...updateState,
       })
     }
@@ -54,7 +58,11 @@ const StoreRequestApprovalListFilter = () => {
     setEndDate(moment())
     setStatus(null)
     updateState({
-      filter: {...filterValue, outlet_request_guid: userOutlet?.outlet_id, set_outlet_request_guid: true},
+      filter: {
+        ...filterValue,
+        outlet_id: userOutlet?.outlet_id,
+        set_outlet_id: Boolean(userOutlet?.outlet_id),
+      },
       ...updateState,
     })
   }
@@ -71,10 +79,9 @@ const StoreRequestApprovalListFilter = () => {
     setEndDate(end)
     setFilterValue({
       ...filterValue,
-      set_request_start_date: Boolean(start),
-      set_request_end_date: Boolean(end),
-      request_start_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      request_end_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      set_created_at_range: Boolean(start && end),
+      created_at_from: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      created_at_to: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
     })
   }
 
@@ -112,12 +119,12 @@ const StoreRequestApprovalListFilter = () => {
                     id='po_number'
                     className='form-control form-control-solid'
                     placeholder='Store Request Number'
-                    value={filterValue?.transfer_number}
+                    value={filterValue?.reference_document}
                     onChange={(e) =>
                       setFilterValue({
                         ...filterValue,
-                        transfer_number: e.target.value,
-                        set_transfer_number: Boolean(e.target.value),
+                        reference_document: e.target.value,
+                        set_reference_document: Boolean(e.target.value),
                       })
                     }
                   />
@@ -132,8 +139,8 @@ const StoreRequestApprovalListFilter = () => {
                       setOutlet(newValue)
                       setFilterValue({
                         ...filterValue,
-                        outlet_request_guid: newValue?.value,
-                        set_outlet_request_guid: Boolean(newValue?.value),
+                        outlet_id: newValue?.value,
+                        set_outlet_id: Boolean(newValue?.value),
                       })
                     }}
                     currentValue={outlet}
@@ -206,8 +213,8 @@ const StoreRequestApprovalListFilter = () => {
                       setStatus(newValue)
                       setFilterValue({
                         ...filterValue,
-                        status_transfer: newValue?.map((x) => x.value),
-                        set_status_transfer: Boolean(newValue?.value),
+                        status: newValue?.map((x) => x.value),
+                        set_status: Boolean(newValue?.value),
                       })
                     }}
                   />
