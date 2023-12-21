@@ -1,16 +1,16 @@
 import {capitalizeEachWord} from '@/app/utils'
 import {FC} from 'react'
-import {StoreRequest} from '../../../core/_models'
+import {StoreRequestApproval} from '../../../core/_models'
 
 type Props = {
-  po: StoreRequest
+  po: StoreRequestApproval
 }
 
 const StoreRequestApprovalStatusCell: FC<Props> = ({po}) => {
   const renderStatus = () => {
     let className = 'badge badge-secondary'
 
-    switch (po.status_transfer?.toLowerCase()) {
+    switch (po.status?.toLowerCase()) {
       case 'waiting for approval':
         className = 'badge badge-dark'
         break
@@ -30,7 +30,7 @@ const StoreRequestApprovalStatusCell: FC<Props> = ({po}) => {
         break
     }
 
-    return <span className={className}>{capitalizeEachWord(po.status_transfer || '')}</span>
+    return <span className={className}>{capitalizeEachWord(po.status || '')}</span>
   }
   return <div className='d-flex align-items-center text-nowrap'>{renderStatus()}</div>
 }

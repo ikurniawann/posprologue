@@ -3,8 +3,8 @@ import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
 import { useQuery } from 'react-query'
-import { FilterStoreRequest, initialFilter, StoreRequest } from './_models'
-import { getStoreRequests } from './_requests'
+import { FilterStoreRequestApproval, initialFilter, StoreRequestApproval } from './_models'
+import { getApprovalStoreRequests } from './_requests'
 import { useQueryRequest } from './QueryRequestProvider'
 
 /**
@@ -19,24 +19,24 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * called everywhere, as long as it wrapped inside the context
  */
 type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<StoreRequest>> | undefined
+  response?: BaseResponse<Array<StoreRequestApproval>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterStoreRequest>
+  request: BaseRequest<FilterStoreRequestApproval>
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<StoreRequest>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<StoreRequestApproval>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterStoreRequest>>(state)
+  const [request, setRequest] = useState<BaseRequest<FilterStoreRequestApproval>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     `${QUERIES.STORE_REQUEST_LIST}-${JSON.stringify(request)}`,
     () => {
       // if (request.filter?.set_outlet_request_guid)
-      return getStoreRequests(request)
+      return getApprovalStoreRequests(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

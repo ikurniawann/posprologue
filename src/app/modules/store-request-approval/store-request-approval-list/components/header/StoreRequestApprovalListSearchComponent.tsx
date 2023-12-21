@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {initialFilter} from '../../../core/_models'
 
@@ -21,8 +21,8 @@ const StoreRequestApprovalListSearchComponent = () => {
         updateState({
           filter: {
             ...initialFilter.filter,
-            set_transfer_number: Boolean(searchTerm),
-            transfer_number: searchTerm,
+            set_reference_document: Boolean(searchTerm),
+            reference_document: searchTerm,
           },
           ...updateState,
         })
@@ -51,4 +51,5 @@ const StoreRequestApprovalListSearchComponent = () => {
   )
 }
 
-export {StoreRequestApprovalListSearchComponent}
+export { StoreRequestApprovalListSearchComponent }
+
