@@ -4,13 +4,9 @@ import { KTIcon, QUERIES } from '@/_metronic/helpers'
 import { FC, useEffect } from 'react'
 import { useMutation, useQueryClient } from 'react-query'
 import { Link } from 'react-router-dom'
-// import {useListView} from '../../../core/ListViewProvider'
-// import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import { useSwal } from '@/app/core/SwalProvider'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
 import { deleteStoreRequest } from '../../../core/_requests'
-// import {deleteProduct} from '../../../core/_requests'
-// import {deleteUser} from '../../core/_requests'
 
 type Props = {
   id: string

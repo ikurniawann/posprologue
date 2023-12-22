@@ -11,14 +11,14 @@ import { StoreRequestTransfer } from '../../core/_models'
 import { StoreRequestTransferListPagination } from '../components/pagination/StoreRequestTransferListPagination'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
-import { transferColumns } from './columns/_columns'
+import { storeRequestTransferColumns } from './columns/_columns'
 
 const StoreRequestTransferTable = () => {
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const {page, totalCount} = useQueryResponsePagination()
   const data = useMemo(() => products, [products])
-  const columns = useMemo(() => transferColumns, [])
+  const columns = useMemo(() => storeRequestTransferColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {
       columns,

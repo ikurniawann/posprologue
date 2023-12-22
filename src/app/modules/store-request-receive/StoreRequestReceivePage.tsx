@@ -1,9 +1,9 @@
 import { PageLink, PageTitle } from '@/_metronic/layout/core'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
-import TransferReceiveAddWrapper from './store-request-receive-add/TransferReceiveAdd'
-import { TransferReceiveListWrapper } from './store-request-receive-list/TransferReceiveList'
+import StoreRequestReceiveAddWrapper from './store-request-receive-add/StoreRequestReceiveAdd'
+import { StoreRequestReceiveListWrapper } from './store-request-receive-list/StoreRequestReceiveList'
 
-const transferBreadcrumbs = [
+const storeRequestReceiveBreadcrumbs = [
   {
     title: 'Raw Material',
     path: '#',
@@ -18,9 +18,9 @@ const transferBreadcrumbs = [
   },
 ]
 
-const addTransferReceiveBreadcrumbs: Array<PageLink> = [
+const addStoreRequestReceiveBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Raw Material Transfer Receive',
+    title: 'Raw Material Store Request Receive',
     path: '#',
     isSeparator: false,
     isActive: false,
@@ -32,7 +32,7 @@ const addTransferReceiveBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: 'Raw Material Transfer Receive List',
+    title: 'Raw Material Store Request Receive List',
     path: '#',
     isSeparator: false,
     isActive: false,
@@ -50,47 +50,51 @@ const StoreRequestReceivePage = () => {
     <Routes>
       <Route element={<Outlet />}>
         <Route
-          path='transfer/receive/list'
+          path='store-request/receive/list'
           element={
             <>
-              <PageTitle breadcrumbs={transferBreadcrumbs}>
-                Raw Material Transfer Receive List
+              <PageTitle breadcrumbs={storeRequestReceiveBreadcrumbs}>
+                Raw Material Store Request Receive List
               </PageTitle>
-              <TransferReceiveListWrapper />
+              <StoreRequestReceiveListWrapper />
             </>
           }
         />
       </Route>
       <Route
-        path='transfer/receive/add'
+        path='store-request/receive/add'
         element={
           <>
-            <PageTitle breadcrumbs={addTransferReceiveBreadcrumbs}>Add Transfer Receive</PageTitle>
-            <TransferReceiveAddWrapper />
-          </>
-        }
-      />
-      <Route
-        path='transfer/receive/edit/:id'
-        element={
-          <>
-            <PageTitle breadcrumbs={addTransferReceiveBreadcrumbs}>Edit Transfer Receive</PageTitle>
-            <TransferReceiveAddWrapper />
-          </>
-        }
-      />
-      <Route
-        path='transfer/receive/detail/:id'
-        element={
-          <>
-            <PageTitle breadcrumbs={addTransferReceiveBreadcrumbs}>
-              Transfer Receive Detail
+            <PageTitle breadcrumbs={addStoreRequestReceiveBreadcrumbs}>
+              Add Store Request Receive
             </PageTitle>
-            <TransferReceiveAddWrapper />
+            <StoreRequestReceiveAddWrapper />
           </>
         }
       />
-      <Route index element={<Navigate to='/raw-material/transfer/receive/list' />} />
+      <Route
+        path='store-request/receive/edit/:id'
+        element={
+          <>
+            <PageTitle breadcrumbs={addStoreRequestReceiveBreadcrumbs}>
+              Edit Store Request Receive
+            </PageTitle>
+            <StoreRequestReceiveAddWrapper />
+          </>
+        }
+      />
+      <Route
+        path='store-request/receive/detail/:id'
+        element={
+          <>
+            <PageTitle breadcrumbs={addStoreRequestReceiveBreadcrumbs}>
+              Store Request Receive Detail
+            </PageTitle>
+            <StoreRequestReceiveAddWrapper />
+          </>
+        }
+      />
+      <Route index element={<Navigate to='/raw-material/store-request/receive/list' />} />
     </Routes>
   )
 }

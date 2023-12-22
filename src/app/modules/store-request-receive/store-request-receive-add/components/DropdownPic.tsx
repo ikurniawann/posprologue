@@ -1,13 +1,11 @@
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import {
-  DropdownSelectAsyncPaginate,
-  OptionType,
-} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterEmployee } from '@/app/core/employee/_model'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { DropdownSelectAsyncPaginateBody } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
+import { FilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
+import { getEmployees } from '@/app/modules/human-resources/employee/core/_requests'
+import { useFormikContext } from 'formik'
 import { FC, FocusEventHandler, useEffect, useState } from 'react'
 import { MultiValue } from 'react-select'
-import { useTransferReceiveForm } from '../../core/TransferReceiveFormProvider'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -21,7 +19,7 @@ type Props = {
   key?: any
 }
 
-const DropdownEmployeeRequest: FC<Props> = ({
+const DropdownPic: FC<Props> = ({
   currentValue,
   onValueChange,
   onBlur,
@@ -33,10 +31,9 @@ const DropdownEmployeeRequest: FC<Props> = ({
   isDisabled = false,
 }) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
+  const {values} = useFormikContext<any>()
 
-  const {transferDropdownRequestFormValue} = useTransferReceiveForm()
-
-  const loadOptionsEmployees = async (search: string, page: number) => {
+  const loadOptionsPic = async (search: string, page: number) => {
     try {
       const body = {
         filter: {
@@ -72,19 +69,18 @@ const DropdownEmployeeRequest: FC<Props> = ({
           brand_id: '',
           set_status: false,
           status: '',
-          set_outlet_id: Boolean(transferDropdownRequestFormValue.value),
-          outlet_id: transferDropdownRequestFormValue.value,
+          set_outlet_id: Boolean(values?.outlet_request && values?.outlet_request?.value),
+          outlet_id: values?.outlet_request?.value,
         },
-        page: page,
         limit: 10,
-        sort: 'DESC',
+        page,
         order: 'created_at',
+        sort: 'DESC',
       } as BaseRequest<FilterEmployee>
 
-      const resp = await getEmployeeDropdown(body)
+      const resp = await getEmployees(body)
       if (resp?.response?.data) {
         const {data} = resp.response
-
         return {
           options: data?.map((x) => ({label: x.fullname, value: x.guid})),
           hasMore: page < (resp?.response?.total_page || 0),
@@ -102,7 +98,7 @@ const DropdownEmployeeRequest: FC<Props> = ({
 
   const loadOptions: any = async (q, _, additional) => {
     const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadOptionsEmployees(q, page)
+    const {options: responseOptions, hasMore} = await loadOptionsPic(q, page)
 
     return {
       options: responseOptions,
@@ -119,10 +115,10 @@ const DropdownEmployeeRequest: FC<Props> = ({
 
   return (
     <div className='col-12 mb-10'>
-      <label htmlFor='employee-select' className='required form-label'>
+      <label htmlFor='employee-select' className='form-label'>
         {label}
       </label>
-      <DropdownSelectAsyncPaginate
+      <DropdownSelectAsyncPaginateBody
         key={key}
         placeholder={`Select ${label}`}
         loadOptions={loadOptions}
@@ -130,11 +126,12 @@ const DropdownEmployeeRequest: FC<Props> = ({
         onBlur={onBlur}
         onChange={(newValues) => onValueChange(newValues)}
         isDisabled={isDisabled}
+        cacheUniqs={[values?.outlet_request || 'po-receive-pic']}
       />
       {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
     </div>
   )
 }
 
-export { DropdownEmployeeRequest }
+export { DropdownPic }
 

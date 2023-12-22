@@ -18,8 +18,10 @@ const StoreRequestApprovalListFilter = () => {
   const [outlet, setOutlet] = useState<any>(undefined)
   const [supplier, setSupplier] = useState<any>(undefined)
   const [pic, setPic] = useState<any>(undefined)
-  const [startDate, setStartDate] = useState<moment.Moment>(moment())
-  const [endDate, setEndDate] = useState<moment.Moment>(moment())
+  const [startDateRequest, setStartDateRequest] = useState<moment.Moment>(moment())
+  const [startDateTransfer, setStartDateTransfer] = useState<moment.Moment>(moment())
+  const [endDateRequest, setEndDateRequest] = useState<moment.Moment>(moment())
+  const [endDateTransfer, setEndDateTransfer] = useState<moment.Moment>(moment())
   const [status, setStatus] = useState<any>(null)
   const {isLoading} = useQueryResponse()
 
@@ -54,8 +56,10 @@ const StoreRequestApprovalListFilter = () => {
     }
     setSupplier(null)
     setPic(null)
-    setStartDate(moment())
-    setEndDate(moment())
+    setStartDateRequest(moment())
+    setEndDateRequest(moment())
+    setStartDateTransfer(moment())
+    setEndDateTransfer(moment())
     setStatus(null)
     updateState({
       filter: {
@@ -74,15 +78,26 @@ const StoreRequestApprovalListFilter = () => {
     })
   }
 
-  const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setStartDate(start)
-    setEndDate(end)
+  const handleCallbackRequest = (start: moment.Moment, end: moment.Moment) => {
+    setStartDateRequest(start)
+    setEndDateRequest(end)
     setFilterValue({
       ...filterValue,
       set_created_at_range: Boolean(start && end),
       created_at_from: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
       created_at_to: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
     })
+  }
+
+  const handleCallbackTransfer = (start: moment.Moment, end: moment.Moment) => {
+    setStartDateTransfer(start)
+    setEndDateTransfer(end)
+    // setFilterValue({
+    //   ...filterValue,
+    //   set_created_at_range: Boolean(start && end),
+    //   created_at_from: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+    //   created_at_to: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+    // })
   }
 
   return (
@@ -151,15 +166,15 @@ const StoreRequestApprovalListFilter = () => {
 
               <div className='col-6'>
                 <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Date:</label>
+                  <label className='form-label fs-6 fw-bold'>Request Date:</label>
                   <div className='d-flex align-items-center position-relative w-100'>
                     <DateRangePicker
                       initialSettings={{
-                        startDate: startDate
-                          ? startDate.format('MM/DD/yyyy')
+                        startDate: startDateRequest
+                          ? startDateRequest.format('MM/DD/yyyy')
                           : moment().format('MM/DD/yyyy'),
-                        endDate: endDate
-                          ? endDate.format('MM/DD/yyyy')
+                        endDate: endDateRequest
+                          ? endDateRequest.format('MM/DD/yyyy')
                           : moment().format('MM/DD/yyyy'),
                         ranges: {
                           Today: [moment().toDate(), moment().toDate()],
@@ -182,12 +197,67 @@ const StoreRequestApprovalListFilter = () => {
                           ],
                         },
                       }}
-                      onCallback={handleCallback}
+                      onCallback={handleCallbackRequest}
                     >
                       <div className={clsx('position-relative w-100')}>
-                        <span className='form-control form-control-solid w-100'>{`${startDate.format(
+                        <span className='form-control form-control-solid w-100'>{`${startDateRequest.format(
                           'DD/MM/yyyy'
-                        )} - ${endDate.format('DD/MM/yyyy')}`}</span>
+                        )} - ${endDateRequest.format('DD/MM/yyyy')}`}</span>
+                        <input
+                          type='text'
+                          className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          readOnly={true}
+                        />
+                        <i
+                          className='bi bi-calendar fs-3 position-absolute me-5 end-0'
+                          style={{top: 12}}
+                        ></i>
+                      </div>
+                    </DateRangePicker>
+                  </div>
+                </div>
+              </div>
+
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Transfer Date:</label>
+                  <div className='d-flex align-items-center position-relative w-100'>
+                    <DateRangePicker
+                      initialSettings={{
+                        startDate: startDateTransfer
+                          ? startDateTransfer.format('MM/DD/yyyy')
+                          : moment().format('MM/DD/yyyy'),
+                        endDate: endDateTransfer
+                          ? endDateTransfer.format('MM/DD/yyyy')
+                          : moment().format('MM/DD/yyyy'),
+                        ranges: {
+                          Today: [moment().toDate(), moment().toDate()],
+                          Yesterday: [
+                            moment().subtract(1, 'days').toDate(),
+                            moment().subtract(1, 'days').toDate(),
+                          ],
+                          'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                          'Last 30 Days': [
+                            moment().subtract(29, 'days').toDate(),
+                            moment().toDate(),
+                          ],
+                          'This Month': [
+                            moment().startOf('month').toDate(),
+                            moment().endOf('month').toDate(),
+                          ],
+                          'Last Month': [
+                            moment().subtract(1, 'month').startOf('month').toDate(),
+                            moment().subtract(1, 'month').endOf('month').toDate(),
+                          ],
+                        },
+                      }}
+                      onCallback={handleCallbackTransfer}
+                    >
+                      <div className={clsx('position-relative w-100')}>
+                        <span className='form-control form-control-solid w-100'>{`${startDateTransfer.format(
+                          'DD/MM/yyyy'
+                        )} - ${endDateTransfer.format('DD/MM/yyyy')}`}</span>
                         <input
                           type='text'
                           className='position-absolute form-control form-control-solid w-100 h-100 pe-10'

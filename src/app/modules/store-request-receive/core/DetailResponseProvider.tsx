@@ -2,11 +2,11 @@ import { isNotEmpty, QUERIES, WithChildren } from '@/_metronic/helpers'
 import { createContext, FC, useContext } from 'react'
 import { useQuery } from 'react-query'
 import { useParams } from 'react-router-dom'
-import { TransferDetail } from './_models'
-import { getTransferById } from './_requests'
+import { StoreRequestReceiveDetail } from './_models'
+import { getStoreRequestReceiveById } from './_requests'
 
 type DetailResponseContextProps = {
-  data?: TransferDetail
+  data?: StoreRequestReceiveDetail
   isFetching: boolean
   refetch: () => void
 }
@@ -26,9 +26,9 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.TRANSFER_LIST}-transfer-${id}`,
+    `${QUERIES.STORE_REQUEST_RECEIVE_LIST}-store-request-${id}`,
     () => {
-      return getTransferById(id)
+      return getStoreRequestReceiveById(id)
     },
     {
       cacheTime: 0,

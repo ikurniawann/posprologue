@@ -1,34 +1,51 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {useAuth} from '@/app/modules/auth'
+import {FilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { FC, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
 
 type Props = {
-  currentValue: OptionType | MultiValue<OptionType> | null
-  onValueChange: any
-  placeholder: string
-  isDisabled: boolean
+  currentValue?: OptionType | MultiValue<OptionType> | null
+  onValueChange?: any
+  className?: string
+  isDisabled?: boolean
 }
 
-const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, placeholder, isDisabled}) => {
+const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
-  const loadOptionsOutlets = async (search: string, page: number) => {
+  const {currentUser} = useAuth()
+
+  const loadOptionsOutlet = async (search: string, page: number) => {
     try {
       const body = {
         filter: {
+          set_name: Boolean(search),
           name: search,
-          set_name: search?.length > 0,
+          set_phone_number: false,
+          phone_number: '',
+          set_email: false,
+          email: '',
+          set_brand_id: false,
+          brand_id: '',
+          set_group_id: false,
+          group_id: '',
+          set_region_id: false,
+          region_id: '',
+          set_city_id: false,
+          city_id: '',
+          set_outlet_code: false,
+          outlet_code: '',
         },
-        page: page,
         limit: 10,
+        page,
+        order: 'created_at',
         sort: 'ASC',
-        order: 'name',
       } as BaseRequest<FilterOutlet>
 
       const resp = await getOutlets(body)
@@ -51,7 +68,7 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, placehold
 
   const loadOptions: any = async (q, _, additional) => {
     const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadOptionsOutlets(q, page)
+    const {options: responseOptions, hasMore} = await loadOptionsOutlet(q, page)
 
     return {
       options: responseOptions,
@@ -69,15 +86,16 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, placehold
   return (
     <DropdownSelectAsyncPaginate
       key={'outlet'}
-      placeholder={placeholder}
+      placeholder='Select Outlet'
       loadOptions={loadOptions}
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
-      isClearable
       isDisabled={isDisabled}
+      // className='min-w-300px'
+      isClearable
+      type='filled'
     />
   )
 }
 
-export { FilterDropdownOutlet }
-
+export {FilterDropdownOutlet}

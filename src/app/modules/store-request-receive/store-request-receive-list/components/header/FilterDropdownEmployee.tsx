@@ -1,42 +1,23 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {FilterEmployee} from '@/app/core/employee/_model'
+import {getEmployees} from '@/app/modules/human-resources/employee/core/_requests'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterEmployee } from '@/app/core/employee/_model'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { FC, FocusEventHandler, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
-import { useTransferReceiveForm } from '../../core/TransferReceiveFormProvider'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
 
 type Props = {
-  currentValue: OptionType | MultiValue<OptionType> | null
-  onValueChange: any
-  onBlur: FocusEventHandler<HTMLInputElement>
-  isValid?: boolean
-  isDisabled?: boolean
-  errorMessage?: string
-  label?: string
-  placeholder?: string
-  key?: any
+  currentValue?: OptionType | MultiValue<OptionType> | null
+  onValueChange?: any
+  outlet?: any
 }
 
-const DropdownEmployeeSource: FC<Props> = ({
-  currentValue,
-  onValueChange,
-  onBlur,
-  isValid = true,
-  errorMessage,
-  label,
-  placeholder,
-  key,
-  isDisabled = false,
-}) => {
+const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange, outlet}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
-  const {transferDropdownSourceFormValue} = useTransferReceiveForm()
-
-  const loadOptionsEmployees = async (search: string, page: number) => {
+  const loadOptionsEmployee = async (search: string, page: number) => {
     try {
       const body = {
         filter: {
@@ -72,19 +53,18 @@ const DropdownEmployeeSource: FC<Props> = ({
           brand_id: '',
           set_status: false,
           status: '',
-          set_outlet_id: Boolean(transferDropdownSourceFormValue.value),
-          outlet_id: transferDropdownSourceFormValue.value,
+          set_outlet_id: true,
+          outlet_id: outlet?.value ?? '',
         },
-        page: page,
         limit: 10,
-        sort: 'DESC',
+        page,
         order: 'created_at',
+        sort: 'DESC',
       } as BaseRequest<FilterEmployee>
 
-      const resp = await getEmployeeDropdown(body)
+      const resp = await getEmployees(body)
       if (resp?.response?.data) {
         const {data} = resp.response
-
         return {
           options: data?.map((x) => ({label: x.fullname, value: x.guid})),
           hasMore: page < (resp?.response?.total_page || 0),
@@ -102,7 +82,7 @@ const DropdownEmployeeSource: FC<Props> = ({
 
   const loadOptions: any = async (q, _, additional) => {
     const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadOptionsEmployees(q, page)
+    const {options: responseOptions, hasMore} = await loadOptionsEmployee(q, page)
 
     return {
       options: responseOptions,
@@ -118,23 +98,18 @@ const DropdownEmployeeSource: FC<Props> = ({
   }, [currentValue])
 
   return (
-    <div className='col-12 mb-10'>
-      <label htmlFor='employee-select' className='required form-label'>
-        {label}
-      </label>
-      <DropdownSelectAsyncPaginate
-        key={key}
-        placeholder={`Select ${label}`}
-        loadOptions={loadOptions}
-        value={currentValue}
-        onBlur={onBlur}
-        onChange={(newValues) => onValueChange(newValues)}
-        isDisabled={isDisabled}
-      />
-      {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
-    </div>
+    <DropdownSelectAsyncPaginate
+      key={'employee'}
+      placeholder='Select PIC'
+      loadOptions={loadOptions}
+      onChange={(newValues) => onValueChange(newValues)}
+      value={currentValue}
+      isClearable
+      type='filled'
+      cacheUniqs={[outlet?.value]}
+      noOptionsMessage={() => <span>Select outlet to show the PICs</span>}
+    />
   )
 }
 
-export { DropdownEmployeeSource }
-
+export {FilterDropdownEmployee}
