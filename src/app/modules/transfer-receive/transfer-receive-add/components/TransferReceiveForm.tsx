@@ -198,7 +198,8 @@ const TransferReceiveForm = () => {
       if (data.request_date) {
         const momentEnd = moment(data.request_date)
         const inputEndDate = new Date(momentEnd.toLocaleString())
-        requestDateRef.current.setStartDate(inputEndDate)
+        if (values.outlet_request && values.outlet_request.label)
+          requestDateRef.current.setStartDate(inputEndDate)
         outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
       let outputTransferDateString = ''
@@ -348,7 +349,7 @@ const TransferReceiveForm = () => {
               </div>
             </div>
             <div className='card-body pt-0'>
-              {values.outlet_request &&  values.outlet_request.label && (
+              {values.outlet_request && values.outlet_request.label && (
                 <div className='row'>
                   <div className='col-4'>
                     <DropdownOutlet

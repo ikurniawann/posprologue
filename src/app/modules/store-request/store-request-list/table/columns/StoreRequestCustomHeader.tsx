@@ -2,9 +2,6 @@ import clsx from 'clsx'
 import {FC, PropsWithChildren} from 'react'
 import {HeaderProps} from 'react-table'
 import {StoreRequest} from '../../../core/_models'
-// import {initialQueryState} from '../../../../../../_metronic/helpers'
-// import {useQueryRequest} from '../../../core/QueryRequestProvider'
-// import {initialFilter, Product} from '../../../core/_models'
 
 type Props = {
   className?: string

@@ -3,8 +3,8 @@ import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
 import { useQuery } from 'react-query'
-import { FilterTransfer, initialFilter, Transfer } from './_models'
-import { getTransfers } from './_requests'
+import { FilterStoreRequestReceive, initialFilter, StoreRequestReceive } from './_models'
+import { getStoreRequestReceives } from './_requests'
 import { useQueryRequest } from './QueryRequestProvider'
 
 /**
@@ -19,24 +19,24 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * called everywhere, as long as it wrapped inside the context
  */
 type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<Transfer>> | undefined
+  response?: BaseResponse<Array<StoreRequestReceive>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterTransfer>
+  request: BaseRequest<FilterStoreRequestReceive>
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<Transfer>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<StoreRequestReceive>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterTransfer>>(state)
+  const [request, setRequest] = useState<BaseRequest<FilterStoreRequestReceive>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -50,10 +50,10 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.TRANSFER_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.STORE_REQUEST_LIST}-${JSON.stringify(request)}`,
     () => {
       // if (request.filter?.set_outlet_request_guid)
-      return getTransfers(request)
+      return getStoreRequestReceives(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

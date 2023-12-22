@@ -18,7 +18,7 @@ const mappedLabel = (label: string): string => {
   return label
 }
 
-const TransferListPagination = () => {
+const StoreRequestReceiveListPagination = () => {
   const pagination = useQueryResponsePagination()
   const isLoading = useQueryResponseLoading()
   const {updateState} = useQueryRequest()
@@ -47,5 +47,5 @@ const TransferListPagination = () => {
   )
 }
 
-export { TransferListPagination }
+export { StoreRequestReceiveListPagination }
 

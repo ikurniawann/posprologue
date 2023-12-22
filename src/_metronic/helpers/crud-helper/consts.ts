@@ -11,6 +11,7 @@ const QUERIES = {
   TRANSFER_LIST: 'transfer-list',
   STORE_REQUEST_TRANSFER_LIST: 'store-request-transfer-list',
   STORE_REQUEST_LIST: 'store-request-list',
+  STORE_REQUEST_RECEIVE_LIST: 'store-request-receive-list',
   STORE_REQUEST_APPROVAL_LIST: 'store-request-approval-list',
   TRANSACTION_HISTORY_LIST: 'transaction-history-list',
   PRODUCT_CATEGORY_LIST: 'product-categories-list',

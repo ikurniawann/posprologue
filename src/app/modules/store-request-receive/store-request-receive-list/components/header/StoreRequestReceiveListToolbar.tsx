@@ -1,9 +1,9 @@
 import {KTIcon} from '@/_metronic/helpers'
 import {Link} from 'react-router-dom'
 // import {useListView} from '../../../core/ListViewProvider'
-import {TransferListFilter} from './TransferListFilter'
+import {StoreRequestReceiveListFilter} from './StoreRequestReceiveListFilter'
 
-const TransferListToolbar = () => {
+const StoreRequestReceiveListToolbar = () => {
   //   const {setItemIdForUpdate} = useListView()
   const openAddUserModal = () => {
     // setItemIdForUpdate(null)
@@ -11,9 +11,9 @@ const TransferListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <TransferListFilter />
+      <StoreRequestReceiveListFilter />
     </div>
   )
 }
 
-export {TransferListToolbar}
+export {StoreRequestReceiveListToolbar}

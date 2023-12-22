@@ -1,7 +1,7 @@
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
-export type FilterTransfer = {
+export type FilterStoreRequestReceive = {
   set_guid?: boolean
   guid?: string
   set_transfer_number?: boolean
@@ -36,7 +36,7 @@ export type FilterTransfer = {
   remark?: string
 }
 
-export type Transfer = {
+export type StoreRequestReceive = {
   guid?: string
   remark?: string
   subtotal?: number
@@ -63,7 +63,7 @@ export type Transfer = {
   outlet_destination_name?: string
 }
 
-export type TransferDetail = {
+export type StoreRequestReceiveDetail = {
   guid?: string
   transfer_number?: string
   outlet_request_id?: string
@@ -155,7 +155,7 @@ export type CategoryData = {
   updated_by?: string
 }
 
-export type TransferQueryResponse = BaseResponse<Array<Transfer>>
+export type StoreRequestReceiveQueryResponse = BaseResponse<Array<StoreRequestReceive>>
 export type RawMaterialPriceHasMappingQueryResponse = BaseResponse<
   Array<RawMaterialPriceHasMapping>
 >
@@ -173,7 +173,7 @@ export const initialFilterRawMaterialPriceHasMapping: BaseRequest<FilterRawMater
     sort: 'DESC',
   }
 
-export const initialFilter: BaseRequest<FilterTransfer> = {
+export const initialFilter: BaseRequest<FilterStoreRequestReceive> = {
   filter: {
     set_guid: false,
     guid: '',
