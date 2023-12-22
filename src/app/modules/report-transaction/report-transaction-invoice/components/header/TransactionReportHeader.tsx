@@ -1,53 +1,40 @@
 import { SingleDatePicker } from "@/_metronic/partials/content/single-datepicker/SingleDatePicker"
 import clsx from "clsx"
-import moment from "moment"
-import { useState } from "react"
+import { Moment } from 'moment'
+import { FC, useState } from "react"
 import { CloseModal } from "../../../close/CloseModal"
+import { Dropdown, DropdownButton } from 'react-bootstrap'
+import { useReportTransaction } from "../../../core/RequestProvider"
+import moment from "moment"
+import html2canvas from "html2canvas"
+// eslint-disable-next-line import/no-extraneous-dependencies
+import jsPDF from "jspdf"
 
 const TransactionReportHeader = () => {
 
-  const [fromDate, setFromDate] = useState('')
-  const [toDate, setToDate] = useState('')
-  
+  const { contentRef, start, end, setStart, setEnd, setDetail } = useReportTransaction()
+  const [fromDate, setFromDate] = useState<Moment>()
+  const [toDate, setToDate] = useState<Moment>()
+
   const [showCloseModal, setShowCloseModal] = useState<boolean>(false)
 
-  // const contentRef = useRef(null);
+  const generatePdf = async (isDetail: boolean) => {
+    setDetail(isDetail)
+    setTimeout(async () => {
+      const content = contentRef?.current!;
+  	const canvas = await html2canvas(content!, { useCORS: true });
+  	const imgData = canvas.toDataURL('image/png');
+    setDetail(true)
 
-  // const generatePdf = async () => {
-	// 	const content = contentRef.current;
+  	const pdf = new jsPDF();
+  	const imgProps = pdf.getImageProperties(imgData);
+  	const pdfWidth = pdf.internal.pageSize.getWidth();
+  	const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
 
-	// 	const canvas = await html2canvas(content!, { useCORS: true });
-	// 	const imgData = canvas.toDataURL('image/png');
-
-	// 	const pdf = new jsPDF();
-	// 	const imgProps = pdf.getImageProperties(imgData);
-	// 	const pdfWidth = pdf.internal.pageSize.getWidth();
-	// 	const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
-
-	// 	pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-	// 	pdf.save('page.pdf');
-	// };
-
-	// const handleDownload = (
-	// 	employeeName: string,
-	// 	property: string,
-	// 	trainingName: string,
-	// 	trainerName: string,
-	// 	tbd: string,
-	// ) => {
-	// 	renderImage(employeeName, property, trainingName, trainerName, tbd);
-
-	// 	setTimeout(() => {
-	// 		const canvas = canvasRef.current as any;
-	// 		const dataUrl = canvas
-	// 			?.toDataURL('image/png')
-	// 			.replace('image/png', 'image/octet-stream');
-	// 		const link = document.createElement('a');
-	// 		link.href = dataUrl;
-	// 		link.download = employeeName + ' - ' + trainingName + '.png';
-	// 		link.click();
-	// 	}, 1000);
-	// };
+  	pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+  	pdf.save('page.pdf');
+    }, 1000);
+  };
 
   return <>
     <div className='card-header border-0 pt-6'>
@@ -57,11 +44,11 @@ const TransactionReportHeader = () => {
             <label className='required form-label'>From</label>
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
-                startDate={moment().format('MM/dd/yyyy')}
+                startDate={moment().format('MM/dd/yyyy HH:mm')}
                 placeholder='Select Date From'
                 timePicker
                 onCallback={(start) => {
-                  // setFieldValue('start_of_contract', moment(start).format('yyyy-MM-DD'))
+                  setFromDate(start)
                 }}
                 customInput={
                   <div className='position-relative w-100'>
@@ -70,7 +57,7 @@ const TransactionReportHeader = () => {
                       style={{ zIndex: 1 }}
                     >
                       {fromDate
-                        ? moment(fromDate).format('DD MMMM yyyy')
+                        ? fromDate.format('DD MMMM yyyy HH:mm')
                         : 'Select Date From'}
                     </span>
                     <input
@@ -89,14 +76,14 @@ const TransactionReportHeader = () => {
                 )} */}
           </div>
           <div className='col-4 me-6'>
-          <label className='required form-label'>To</label>
+            <label className='required form-label'>To</label>
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
-                startDate={moment().format('MM/dd/yyyy')}
+                startDate={moment().format('MM/dd/yyyy HH:mm')}
                 placeholder='Select Date To'
                 timePicker
-                onCallback={(start) => {
-                  // setFieldValue('start_of_contract', moment(start).format('yyyy-MM-DD'))
+                onCallback={(to) => {
+                  setToDate(to)
                 }}
                 customInput={
                   <div className='position-relative w-100'>
@@ -105,7 +92,7 @@ const TransactionReportHeader = () => {
                       style={{ zIndex: 1 }}
                     >
                       {toDate
-                        ? moment(toDate).format('DD MMMM yyyy')
+                        ? toDate.format('DD MMMM yyyy HH:mm')
                         : 'Select Date To'}
                     </span>
                     <input
@@ -124,36 +111,50 @@ const TransactionReportHeader = () => {
                 )} */}
           </div>
           <div className='d-flex align-items-end'>
-          <button
-            className='btn btn-primary btn-sm me-5'
-            type='button'
-            onClick={() => { }}>
-            Search
-          </button>
+            <button
+              className='btn btn-primary btn-sm me-5'
+              type='button'
+              disabled={!fromDate! || !toDate!}
+              onClick={() => {
+                setStart(fromDate!)
+                setEnd(toDate!)
+              }}>
+              Search
+            </button>
           </div>
         </div>
         <div className='card-toolbar col-lg-6'>
           <div className='d-flex justify-content-end'>
             <button
               type='button'
-              //   disabled={isLoading}
-                onClick={()=> setShowCloseModal(true)}
+              disabled={!start! || !end!}
+              onClick={() => setShowCloseModal(true)}
               className='btn btn-danger fw-bold px-6 me-3'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'
             >
               Close
             </button>
-            <button
-              type='button'
-              //   disabled={isLoading}
-              //   onClick={resetData}
-              className='btn btn-success fw-bold px-6'
-              data-kt-menu-dismiss='true'
-              data-kt-user-table-filter='filter'
-            >
-              Print
-            </button>
+            <Dropdown>
+              <DropdownButton
+                disabled={!start! || !end!}
+                variant="success"
+                id="dropdown-basic-button"
+                title="Print">
+                <Dropdown.Item>
+                  <div
+                    onClick={()=>generatePdf(false)}>
+                    General
+                  </div>
+                </Dropdown.Item>
+                <Dropdown.Item>
+                  <div
+                    onClick={()=>generatePdf(true)}>
+                    Detail
+                  </div>
+                </Dropdown.Item>
+              </DropdownButton>
+            </Dropdown>
           </div>
         </div>
       </div>
