@@ -5,6 +5,7 @@ import { StoreRequestReceiveCustomHeader } from './StoreRequestReceiveCustomHead
 import { StoreRequestReceiveDateCell } from './StoreRequestReceiveDateCell'
 import { StoreRequestReceiveNumberCell } from './StoreRequestReceiveNumberCell'
 import { StoreRequestReceiveOutletCell } from './StoreRequestReceiveOutletCell'
+import { StoreRequestReceiveReceiveDateCell } from './StoreRequestReceiveReceiveDateCell'
 import { StoreRequestReceiveStatusCell } from './StoreRequestReceiveStatusCell'
 import { StoreRequestReceiveTransferDateCell } from './StoreRequestReceiveTransferDateCell'
 
@@ -46,6 +47,13 @@ const storeRequestReceiveColumns: ReadonlyArray<Column<StoreRequestReceive>> = [
     id: 'transfer_date',
     Cell: (props) => {
       return <StoreRequestReceiveTransferDateCell po={props.data[props.row.index]} />
+    },
+  },
+  {
+    Header: (props) => <StoreRequestReceiveCustomHeader tableProps={props} title='Receive Date' />,
+    id: 'receive_date',
+    Cell: (props) => {
+      return <StoreRequestReceiveReceiveDateCell po={props.data[props.row.index]} />
     },
   },
   {

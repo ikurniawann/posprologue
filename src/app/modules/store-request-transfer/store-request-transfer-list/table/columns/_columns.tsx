@@ -1,5 +1,6 @@
 import { Column } from 'react-table'
 import { StoreRequestTransfer } from '../../../core/_models'
+import { StoreRequestReceiveDateCell } from './StoreRequestReceiveDateCell'
 import { StoreRequestTransferActionsCell } from './StoreRequestTransferActionCell'
 import { StoreRequestTransferCustomHeader } from './StoreRequestTransferCustomHeader'
 import { StoreRequestTransferDateCell } from './StoreRequestTransferDateCell'
@@ -47,6 +48,13 @@ const storeRequestTransferColumns: ReadonlyArray<Column<StoreRequestTransfer>> =
     id: 'transfer_date',
     Cell: (props) => {
       return <StoreRequestTransferDateCell data={props.data[props.row.index]} />
+    },
+  },
+  {
+    Header: (props) => <StoreRequestTransferCustomHeader tableProps={props} title='Receive Date' />,
+    id: 'receive_date',
+    Cell: (props) => {
+      return <StoreRequestReceiveDateCell data={props.data[props.row.index]} />
     },
   },
   {
