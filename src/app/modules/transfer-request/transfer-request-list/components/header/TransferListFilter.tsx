@@ -37,10 +37,9 @@ const TransferListFilter = () => {
 
   useEffect(() => {
     MenuComponent.reinitialization()
-
     if (
-      currentUser?.detail_data?.outlet?.outlet_id &&
-      currentUser?.detail_data?.outlet?.outlet_name
+        currentUser?.detail_data?.outlet?.outlet_id &&
+        currentUser?.detail_data?.outlet?.outlet_name
     ) {
       setFilterValue({
         ...initialFilter.filter,

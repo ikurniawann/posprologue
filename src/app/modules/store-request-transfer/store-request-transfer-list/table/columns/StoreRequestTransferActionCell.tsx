@@ -12,7 +12,7 @@ type Props = {
   status: string
 }
 
-const actionEditDeleteStatus = ['Request', 'Draft Transfer']
+const actionEditDeleteStatus = ['approved']
 
 const StoreRequestTransferActionsCell: FC<Props> = ({id, status}) => {
   // const {setItemIdForUpdate} = useListView()
