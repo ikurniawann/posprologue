@@ -17,8 +17,8 @@ import { DropdownPic } from './components/DropdownPic'
 import { RowDetails } from './components/RowDetails'
 
 const storeRequestInitialValues = {
-  outlet_request: null,
-  pic: null,
+  outlet: null,
+  pic_request: null,
   request_date: moment().format('MM/DD/yyyy'),
   remarks: '',
   details: [
@@ -34,10 +34,10 @@ const storeRequestInitialValues = {
 }
 
 const storeRequestSchemes = Yup.object().shape({
-  outlet_request: Yup.object()
+  outlet: Yup.object()
     .shape({value: Yup.string(), label: Yup.string()})
     .required('Outlet tidak boleh kosong'),
-  pic: Yup.object()
+  pic_request: Yup.object()
     .shape({value: Yup.string(), label: Yup.string()})
     .required('PIC tidak boleh kosong'),
   request_date: Yup.string().required('Tanggal permintaan tidak boleh kosong'),
@@ -68,66 +68,52 @@ const storeRequestSchemes = Yup.object().shape({
 })
 
 const StoreRequestAdd = () => {
-    const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-    const [isApproved, setIsApproved] = useState<boolean>(false)
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const [isApproved, setIsApproved] = useState<boolean>(false)
 
-    const {id} = useParams()
-    const {data} = useDetailResponse()
-    const {toDelete} = useRawMaterialForm()
-    const {currentUser} = useAuth()
+  const {id} = useParams()
+  const {data} = useDetailResponse()
+  const {toDelete} = useRawMaterialForm()
+  const {currentUser} = useAuth()
 
-    const navigate = useNavigate()
-    const requestDateRef = useRef<any>()
-    const statusRef = useRef<string>('draft')
+  const navigate = useNavigate()
+  const requestDateRef = useRef<any>()
+  const statusRef = useRef<string>('draft')
 
-    const formik = useFormik({
-      validationSchema: storeRequestSchemes,
-      initialValues: storeRequestInitialValues,
-      validateOnMount: true,
-      validateOnChange: true,
-      onSubmit: async (values: any) => {
-        try {
-          const body = {
-            outlet_id: values?.outlet?.value,
-            outlet_name: values?.outlet?.label,
-            pic_id: values?.pic?.value,
-            pic_name: values?.pic?.label,
-            request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-            remarks: values?.remarks,
-            details: values?.details?.map((x) => ({
-              raw_material_id: x.raw_material?.value,
-              unit_large_id: x.raw_material?.unit_large_id,
-              unit_large_name: x.raw_material?.unit_large_name,
-              unit_type: 'large',
-              conversion: x.raw_material?.conversion,
-              quantity: parseInt(removeDots(x.quantity?.toString())),
-              price: parseInt(removeDots(x.price?.toString())),
-              tax: parseInt(removeDots(x.tax?.toString())),
-            })),
-            status: statusRef.current,
-          }
+  const formik = useFormik({
+    validationSchema: storeRequestSchemes,
+    initialValues: storeRequestInitialValues,
+    validateOnMount: true,
+    validateOnChange: true,
+    onSubmit: async (values: any) => {
+      try {
+        const body = {
+          outlet_id: values?.outlet?.value,
+          outlet_name: values?.outlet?.label,
+          pic_id: values?.pic?.value,
+          pic_name: values?.pic?.label,
+          request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+          remarks: values?.remarks,
+          details: values?.details?.map((x) => ({
+            raw_material_id: x.raw_material?.value,
+            unit_large_id: x.raw_material?.unit_large_id,
+            unit_large_name: x.raw_material?.unit_large_name,
+            unit_type: 'large',
+            conversion: x.raw_material?.conversion,
+            quantity: parseInt(removeDots(x.quantity?.toString())),
+            price: parseInt(removeDots(x.price?.toString())),
+            tax: parseInt(removeDots(x.tax?.toString())),
+          })),
+          status: statusRef.current,
+        }
 
-          if (id) {
-            // filter details, create or update
-            const toCreate: any[] = [],
-              toUpdate: any[] = []
-            values?.details?.forEach((x) => {
-              if (x.id?.startsWith('detail-po-')) {
-                toCreate.push({
-                  raw_material_id: x.raw_material?.value,
-                  unit_large_id: x.raw_material?.unit_large_id,
-                  unit_large_name: x.raw_material?.unit_large_name,
-                  unit_type: 'large',
-                  conversion: x.raw_material?.conversion,
-                  quantity: parseInt(removeDots(x.quantity?.toString())),
-                  price: parseInt(removeDots(x.price?.toString())),
-                  tax: parseInt(removeDots(x.tax?.toString())),
-                })
-                return
-              }
-
-              toUpdate.push({
-                po_detail_guid: x.id,
+        if (id) {
+          // filter details, create or update
+          const toCreate: any[] = [],
+            toUpdate: any[] = []
+          values?.details?.forEach((x) => {
+            if (x.id?.startsWith('detail-po-')) {
+              toCreate.push({
                 raw_material_id: x.raw_material?.value,
                 unit_large_id: x.raw_material?.unit_large_id,
                 unit_large_name: x.raw_material?.unit_large_name,
@@ -136,347 +122,361 @@ const StoreRequestAdd = () => {
                 quantity: parseInt(removeDots(x.quantity?.toString())),
                 price: parseInt(removeDots(x.price?.toString())),
                 tax: parseInt(removeDots(x.tax?.toString())),
-                outstanding_quantity: x.outstanding_quantity,
               })
+              return
+            }
+
+            toUpdate.push({
+              po_detail_guid: x.id,
+              raw_material_id: x.raw_material?.value,
+              unit_large_id: x.raw_material?.unit_large_id,
+              unit_large_name: x.raw_material?.unit_large_name,
+              unit_type: 'large',
+              conversion: x.raw_material?.conversion,
+              quantity: parseInt(removeDots(x.quantity?.toString())),
+              price: parseInt(removeDots(x.price?.toString())),
+              tax: parseInt(removeDots(x.tax?.toString())),
+              outstanding_quantity: x.outstanding_quantity,
             })
+          })
 
-            if (toCreate?.length) {
-              const toCreateBody = {
-                purchase_order_id: id,
-                details: toCreate,
-              }
-
-              // await createStoreRequestDetail(toCreateBody)
+          if (toCreate?.length) {
+            const toCreateBody = {
+              purchase_order_id: id,
+              details: toCreate,
             }
 
-            if (toDelete?.length || toUpdate?.length) {
-              const toUpdateDeleteBody = {
-                update: toUpdate,
-                delete: toDelete,
-              }
-
-              // await updateDeleteStoreRequestDetail(toUpdateDeleteBody)
-            }
-
-            // create new details
-
-            delete body.details
-
-            // const res = await updateStoreRequest(id, body)
-            // if (res?.response?.code === RESP.SUCCESS) {
-            //   if (statusRef.current === 'waiting for approval') {
-            //     const createApprovalLogBody = {
-            //       outlet_id: body.outlet_id,
-            //       workflow_id: WORKFLOW.APPROVAL,
-            //       request_value_id: id,
-            //       request_value_data: res?.response?.data,
-            //       reference_document: res?.response?.data?.po_number,
-            //       remarks: body.remarks,
-            //       status: 'waiting for approval',
-            //     }
-
-            //     // await createApprovalLog(createApprovalLogBody)
-            //   }
-            //   navigate('/raw-material/store-request/request/list')
-            // }
-            return
+            // await createStoreRequestDetail(toCreateBody)
           }
 
-          const res = await createStoreRequest(body)
-          if (res?.response?.code === RESP.SUCCESS) {
-            if (statusRef.current === 'waiting for approval') {
-              console.log(statusRef.current)
-              const createApprovalLogBody = {
-                outlet_id: body.outlet_id,
-                workflow_id: WORKFLOW.APPROVAL,
-                request_value_id: res?.response?.data?.guid,
-                request_value_data: res?.response?.data,
-                reference_document: res?.response?.data?.po_number,
-                remarks: body.remarks,
-                status: 'waiting for approval',
-              }
-
-              // await createApprovalLog(createApprovalLogBody)
+          if (toDelete?.length || toUpdate?.length) {
+            const toUpdateDeleteBody = {
+              update: toUpdate,
+              delete: toDelete,
             }
-            navigate('/raw-material/store-request/request/list')
+
+            // await updateDeleteStoreRequestDetail(toUpdateDeleteBody)
           }
-        } catch (error) {
-          console.error(error)
-        }
-      },
-    })
-    const {
-      values,
-      handleChange,
-      errors,
-      setFieldValue,
-      isValid,
-      handleSubmit,
-      touched,
-      setValues,
-      handleBlur,
-    } = formik
 
-    const hasOutlet = useMemo(
-      () =>
-        Boolean(
-          currentUser?.detail_data?.outlet?.outlet_id && currentUser?.detail_data?.outlet?.outlet_name
-        ),
-      [currentUser]
-    )
+          // create new details
 
-    useEffect(() => {
-      if (!isReadOnly && hasOutlet) {
-        const outlet = currentUser?.detail_data?.outlet
-        setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
-        // setOutletReadOnly(true)
-      }
-    }, [hasOutlet, isReadOnly])
+          delete body.details
 
-    useEffect(() => {
-      if (window?.location?.pathname?.includes('/detail')) {
-        setIsReadOnly(true)
-      }
-    }, [window?.location])
+          // const res = await updateStoreRequest(id, body)
+          // if (res?.response?.code === RESP.SUCCESS) {
+          //   if (statusRef.current === 'waiting for approval') {
+          //     const createApprovalLogBody = {
+          //       outlet_id: body.outlet_id,
+          //       workflow_id: WORKFLOW.APPROVAL,
+          //       request_value_id: id,
+          //       request_value_data: res?.response?.data,
+          //       reference_document: res?.response?.data?.po_number,
+          //       remarks: body.remarks,
+          //       status: 'waiting for approval',
+          //     }
 
-    const sumQuantity = useMemo(() => {
-      let quantity = 0
-      values?.details?.forEach((x) => {
-        quantity += parseInt(removeDots(x?.quantity?.toString()) || '0')
-      })
-
-      return quantity
-    }, [values?.details])
-
-    useEffect(() => {
-      if (data) {
-        let outputRequestDateString = ''
-        if (data.request_date) {
-          const momentEnd = moment(data.request_date)
-          const inputEndDate = new Date(momentEnd.toLocaleString())
-          requestDateRef.current.setStartDate(inputEndDate)
-          outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-        }
-        if (
-          data?.status_transfer === 'waiting for approval' &&
-          !window?.location?.pathname?.includes('/detail')
-        ) {
-          // navigate(`/raw-material/purchase-order/detail/${id}`, {replace: true})
-          window.location.href = `/raw-material/store-request/approval/detail/${id}`
+          //     // await createApprovalLog(createApprovalLogBody)
+          //   }
+          //   navigate('/raw-material/store-request/request/list')
+          // }
           return
         }
-        const detailData: any = {
-          outlet_request: {label: data?.outlet_request_name, value: data?.outlet_request_id},
-          pic: {label: data?.pic_request_name, value: data?.pic_request_id},
-          request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-          remarks: data?.remark,
-          details: data?.detail?.map((x) => ({
-            id: x.transfer_detail_guid,
-            raw_material: {
-              label: x.raw_material_name,
-              value: x.raw_material_id,
-              large_unit_id: x.unit_type === 'large' ? x.unit_id : '',
-              large_unit_name: x.unit_type === 'large' ? x.unit_name : '',
-              small_unit_id: x.unit_type === 'small' ? x.unit_id : '',
-              small_unit_name: x.unit_type === 'small' ? x.unit_name : '',
-              conversion: Math.round(x.conversion || 0),
-              type: x.unit_type,
-            },
-            category: '',
-            quantity: Math.round(x.request || 0),
-            unit: {
-              label: x.unit_name,
-              value: x.unit_id,
-              other: x.unit_type,
-            },
-          })),
-        }
 
-        if (data?.status_transfer === 'approved') {
-          setIsReadOnly(true)
-          setIsApproved(true)
-        }
+        const res = await createStoreRequest(body)
+        if (res?.response?.code === RESP.SUCCESS) {
+          if (statusRef.current === 'waiting for approval') {
+            console.log(statusRef.current)
+            const createApprovalLogBody = {
+              outlet_id: body.outlet_id,
+              workflow_id: WORKFLOW.APPROVAL,
+              request_value_id: res?.response?.data?.guid,
+              request_value_data: res?.response?.data,
+              reference_document: res?.response?.data?.po_number,
+              remarks: body.remarks,
+              status: 'waiting for approval',
+            }
 
-        setValues(detailData)
-      } else {
-        if (
-          currentUser?.detail_data?.outlet?.outlet_id &&
-          currentUser?.detail_data?.outlet?.outlet_name
-        ) {
-          const selected = {
-            label: currentUser?.detail_data?.outlet?.outlet_name,
-            value: currentUser?.detail_data?.outlet?.outlet_id,
+            // await createApprovalLog(createApprovalLogBody)
           }
-          setFieldValue('outlet_request', selected)
-          setFieldValue('pic', {
-            label: currentUser?.detail_data?.fullname,
-            value: currentUser?.detail_data?.guid,
-          })
+          navigate('/raw-material/store-request/request/list')
         }
+      } catch (error) {
+        console.error(error)
       }
-    }, [data])
+    },
+  })
+  const {
+    values,
+    handleChange,
+    errors,
+    setFieldValue,
+    isValid,
+    handleSubmit,
+    touched,
+    setValues,
+    handleBlur,
+  } = formik
 
-    const handleProcessOrder = () => {
-      const copyValues: any = Object.assign({}, values)
-      const body = {
-        outlet_id: copyValues?.outlet?.value,
-        outlet_name: copyValues?.outlet?.label,
-        supplier_id: copyValues?.supplier?.value,
-        supplier_name: copyValues?.supplier?.label,
-        pic_id: copyValues?.pic?.value,
-        pic_name: copyValues?.pic?.label,
-        po_date: moment(copyValues?.po_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-        due_date_receive: moment(copyValues?.due_date_receive)
-          .local()
-          .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-        down_payment: copyValues?.down_payment?.toString(),
-        remarks: copyValues?.remarks,
-        status: 'in process',
+  const hasOutlet = useMemo(
+    () =>
+      Boolean(
+        currentUser?.detail_data?.outlet?.outlet_id && currentUser?.detail_data?.outlet?.outlet_name
+      ),
+    [currentUser]
+  )
+
+  useEffect(() => {
+    if (!isReadOnly && hasOutlet) {
+      const outlet = currentUser?.detail_data?.outlet
+      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      // setOutletReadOnly(true)
+    }
+  }, [hasOutlet, isReadOnly])
+
+  useEffect(() => {
+    if (window?.location?.pathname?.includes('/detail')) {
+      setIsReadOnly(true)
+    }
+  }, [window?.location])
+
+  const sumQuantity = useMemo(() => {
+    let quantity = 0
+    values?.details?.forEach((x) => {
+      quantity += parseInt(removeDots(x?.quantity?.toString()) || '0')
+    })
+
+    return quantity
+  }, [values?.details])
+
+  useEffect(() => {
+    if (data) {
+      let outputRequestDateString = ''
+      if (data.request_date) {
+        const momentEnd = moment(data.request_date)
+        const inputEndDate = new Date(momentEnd.toLocaleString())
+        requestDateRef.current.setStartDate(inputEndDate)
+        outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+      }
+      if (
+        data?.status_transfer === 'waiting for approval' &&
+        !window?.location?.pathname?.includes('/detail')
+      ) {
+        // navigate(`/raw-material/purchase-order/detail/${id}`, {replace: true})
+        window.location.href = `/raw-material/store-request/approval/detail/${id}`
+        return
+      }
+      const detailData: any = {
+        outlet_request: {label: data?.outlet_request_name, value: data?.outlet_request_id},
+        pic: {label: data?.pic_request_name, value: data?.pic_request_id},
+        request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        remarks: data?.remark,
+        details: data?.detail?.map((x) => ({
+          id: x.transfer_detail_guid,
+          raw_material: {
+            label: x.raw_material_name,
+            value: x.raw_material_id,
+            large_unit_id: x.unit_type === 'large' ? x.unit_id : '',
+            large_unit_name: x.unit_type === 'large' ? x.unit_name : '',
+            small_unit_id: x.unit_type === 'small' ? x.unit_id : '',
+            small_unit_name: x.unit_type === 'small' ? x.unit_name : '',
+            conversion: Math.round(x.conversion || 0),
+            type: x.unit_type,
+          },
+          category: '',
+          quantity: Math.round(x.request || 0),
+          unit: {
+            label: x.unit_name,
+            value: x.unit_id,
+            other: x.unit_type,
+          },
+        })),
       }
 
-      // updateStoreRequest(id || '', body)
-      //   .then((d) => {
-      //     if (d?.response?.code === RESP.SUCCESS) {
-      //       navigate('/raw-material/purchase-order/list')
-      //     }
-      //   })
-      //   .catch((err) => console.error(err))
+      if (data?.status_transfer === 'approved') {
+        setIsReadOnly(true)
+        setIsApproved(true)
+      }
+
+      setValues(detailData)
+    } else {
+      if (
+        currentUser?.detail_data?.outlet?.outlet_id &&
+        currentUser?.detail_data?.outlet?.outlet_name
+      ) {
+        const selected = {
+          label: currentUser?.detail_data?.outlet?.outlet_name,
+          value: currentUser?.detail_data?.outlet?.outlet_id,
+        }
+        setFieldValue('outlet_request', selected)
+        setFieldValue('pic', {
+          label: currentUser?.detail_data?.fullname,
+          value: currentUser?.detail_data?.guid,
+        })
+      }
+    }
+  }, [data])
+
+  const handleProcessOrder = () => {
+    const copyValues: any = Object.assign({}, values)
+    const body = {
+      outlet_id: copyValues?.outlet?.value,
+      outlet_name: copyValues?.outlet?.label,
+      supplier_id: copyValues?.supplier?.value,
+      supplier_name: copyValues?.supplier?.label,
+      pic_id: copyValues?.pic?.value,
+      pic_name: copyValues?.pic?.label,
+      po_date: moment(copyValues?.po_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      due_date_receive: moment(copyValues?.due_date_receive)
+        .local()
+        .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      down_payment: copyValues?.down_payment?.toString(),
+      remarks: copyValues?.remarks,
+      status: 'in process',
     }
 
-    return (
-      <>
-        <FormikProvider value={formik}>
-          <div className='card card-flush'>
-            <div className='card-header'>
-              <div className='card-title'>
-                <h2>General</h2>
-              </div>
+    // updateStoreRequest(id || '', body)
+    //   .then((d) => {
+    //     if (d?.response?.code === RESP.SUCCESS) {
+    //       navigate('/raw-material/purchase-order/list')
+    //     }
+    //   })
+    //   .catch((err) => console.error(err))
+  }
+
+  return (
+    <>
+      <FormikProvider value={formik}>
+        <div className='card card-flush'>
+          <div className='card-header'>
+            <div className='card-title'>
+              <h2>General</h2>
             </div>
-            <div className='card-body pt-0'>
-              <div className='row'>
-                <div className='col-md-4'>
-                  <DropdownOutlet
-                    label='Outlet Request'
-                    currentValue={values.outlet_request || null}
-                    onValueChange={(newValue) => {
-                      setFieldValue('outlet_request', newValue)
-                      setFieldValue('pic', null)
-                    }}
-                    onBlur={handleBlur('outlet_request')}
-                    errorMessage={touched?.outlet_request ? errors?.outlet_request?.toString() : ''}
-                    isValid={!Boolean(errors.outlet_request)}
-                    isDisabled={
-                      Boolean(
-                        currentUser?.detail_data?.outlet?.outlet_id &&
-                          currentUser?.detail_data?.outlet?.outlet_name
-                      ) || isReadOnly
-                    }
-                  />
-                </div>
-                <div className='col-md-4'>
-                  <DropdownPic
-                    key={JSON.stringify(values.outlet_request)}
-                    label='PIC'
-                    currentValue={values.pic || null}
-                    onValueChange={(newValue) => {
-                      setFieldValue('pic', newValue)
-                    }}
-                    onBlur={handleBlur('pic')}
-                    errorMessage={touched?.pic ? errors?.pic?.toString() : ''}
-                    isValid={Boolean(values.pic)}
-                    isDisabled={isReadOnly}
-                  />
-                </div>
-                <div className='col-md-4'>
-                  <label className='form-label'>Request Date</label>
-                  <SingleDatePicker
-                    pickerRef={requestDateRef}
-                    startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(request_date) => {
-                      const outputDateString = moment(request_date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-                      if (!isReadOnly) setFieldValue('request_date', outputDateString)
-                    }}
-                    disabled={isReadOnly}
-                    placeholder='Select request date'
-                  />
-                  {!Boolean(values.request_date) && touched?.request_date && (
-                    <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
-                  )}
-                </div>
+          </div>
+          <div className='card-body pt-0'>
+            <div className='row'>
+              <div className='col-md-4'>
+                <DropdownOutlet
+                  label='Outlet'
+                  currentValue={values.outlet || null}
+                  onValueChange={(newValue) => {
+                    setFieldValue('outlet_routletequest', newValue)
+                    setFieldValue('pic', null)
+                  }}
+                  onBlur={handleBlur('outlet')}
+                  errorMessage={touched?.outlet ? errors?.outlet?.toString() : ''}
+                  isValid={!Boolean(errors.outlet)}
+                  isDisabled={
+                    Boolean(
+                      currentUser?.detail_data?.outlet?.outlet_id &&
+                        currentUser?.detail_data?.outlet?.outlet_name
+                    ) || isReadOnly
+                  }
+                />
+              </div>
+              <div className='col-md-4'>
+                <DropdownPic
+                  key={JSON.stringify(values.outlet)}
+                  label='PIC Request'
+                  currentValue={values.pic_request || null}
+                  onValueChange={(newValue) => {
+                    setFieldValue('pic_request', newValue)
+                  }}
+                  onBlur={handleBlur('pic_request')}
+                  errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
+                  isValid={Boolean(values.pic_request)}
+                  isDisabled={isReadOnly}
+                />
+              </div>
+              <div className='col-md-4'>
+                <label className='form-label'>Request Date</label>
+                <SingleDatePicker
+                  pickerRef={requestDateRef}
+                  startDate={moment().format('MM/DD/yyyy')}
+                  onCallback={(request_date) => {
+                    const outputDateString = moment(request_date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+                    if (!isReadOnly) setFieldValue('request_date', outputDateString)
+                  }}
+                  disabled={isReadOnly}
+                  placeholder='Select request date'
+                />
+                {!Boolean(values.request_date) && touched?.request_date && (
+                  <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
+                )}
               </div>
             </div>
           </div>
-          <div className='card card-flush mt-5'>
-            <div className='card-header'>
-              <div className='card-title'>
-                <h2>Detail</h2>
-              </div>
+        </div>
+        <div className='card card-flush mt-5'>
+          <div className='card-header'>
+            <div className='card-title'>
+              <h2>Detail</h2>
             </div>
-            <FieldArray
-              name='details'
-              render={(arrayHelpers) => (
-                <div className='card-body pt-0'>
-                  <div className='table-responsive'>
-                    <table
-                      id='kt_table_users'
-                      className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
-                    >
-                      <thead>
-                        <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                          <th>No</th>
-                          <th>Raw Material</th>
-                          <th>Category</th>
-                          <th>Request</th>
-                          {!isReadOnly && <th></th>}
-                        </tr>
-                      </thead>
-                      <tbody className='text-dark mb-1 fs-6'>
-                        <>
-                          <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
-                        </>
-                      </tbody>
-                    </table>
-                  </div>
-                  {!isReadOnly && (
-                    <button
-                      className='btn btn-primary mt-3'
-                      type='button'
-                      onClick={() => {
-                        arrayHelpers.push({
-                          id: uniqueId('detail-po-'),
-                          raw_material: null,
-                          qty: 0,
-                          price: 0,
-                          tax: 0,
-                          subtotal: 0,
-                        })
-                      }}
-                    >
-                      Add Raw Material
-                    </button>
-                  )}
+          </div>
+          <FieldArray
+            name='details'
+            render={(arrayHelpers) => (
+              <div className='card-body pt-0'>
+                <div className='table-responsive'>
+                  <table
+                    id='kt_table_users'
+                    className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+                  >
+                    <thead>
+                      <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+                        <th>No</th>
+                        <th>Raw Material</th>
+                        <th>Category</th>
+                        <th>Request</th>
+                        {!isReadOnly && <th></th>}
+                      </tr>
+                    </thead>
+                    <tbody className='text-dark mb-1 fs-6'>
+                      <>
+                        <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
+                      </>
+                    </tbody>
+                  </table>
+                </div>
+                {!isReadOnly && (
+                  <button
+                    className='btn btn-primary mt-3'
+                    type='button'
+                    onClick={() => {
+                      arrayHelpers.push({
+                        id: uniqueId('detail-po-'),
+                        raw_material: null,
+                        qty: 0,
+                        price: 0,
+                        tax: 0,
+                        subtotal: 0,
+                      })
+                    }}
+                  >
+                    Add Raw Material
+                  </button>
+                )}
 
-                  <div className='row mt-10'>
-                    <div className='col-6'>
-                      <label>Description</label>
-                      <textarea
-                        className='form-control'
-                        value={values.remarks}
-                        onChange={handleChange('remarks')}
-                        disabled={isReadOnly}
-                      />
-                    </div>
-                    <div className='col-1'></div>
-                    <div className='col-5'>
-                      <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
-                        <IntlProvider locale='id'>
-                          <div className='d-flex flex-row justify-content-between mb-3'>
-                            <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
-                            <span className='fw-bold fs-6 text-gray-800'>
-                              <FormattedNumber value={values?.details?.length || 0} />
-                            </span>
-                          </div>
-                          {/* <div className='d-flex flex-row justify-content-between mb-3'>
+                <div className='row mt-10'>
+                  <div className='col-6'>
+                    <label>Description</label>
+                    <textarea
+                      className='form-control'
+                      value={values.remarks}
+                      onChange={handleChange('remarks')}
+                      disabled={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-1'></div>
+                  <div className='col-5'>
+                    <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
+                      <IntlProvider locale='id'>
+                        <div className='d-flex flex-row justify-content-between mb-3'>
+                          <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
+                          <span className='fw-bold fs-6 text-gray-800'>
+                            <FormattedNumber value={values?.details?.length || 0} />
+                          </span>
+                        </div>
+                        {/* <div className='d-flex flex-row justify-content-between mb-3'>
                           <span className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</span>
                           <span className='fw-bold fs-6 text-gray-800'>
                             Rp. <FormattedNumber value={sumSubtotal} />
@@ -488,67 +488,67 @@ const StoreRequestAdd = () => {
                             Rp. <FormattedNumber value={sumTax} />
                           </span>
                         </div> */}
-                          <div className='d-flex flex-row justify-content-between'>
-                            <span className='text-muted fs-3 fw-bold'>Total Quantity</span>
-                            <span className='fs-3 fw-bold'>
-                              <FormattedNumber value={sumQuantity} />
-                            </span>
-                          </div>
-                        </IntlProvider>
-                      </div>
+                        <div className='d-flex flex-row justify-content-between'>
+                          <span className='text-muted fs-3 fw-bold'>Total Quantity</span>
+                          <span className='fs-3 fw-bold'>
+                            <FormattedNumber value={sumQuantity} />
+                          </span>
+                        </div>
+                      </IntlProvider>
                     </div>
                   </div>
                 </div>
-              )}
-            />
-          </div>
-          <div className='d-flex justify-content-end gap-3 mt-5'>
-            <Link to='/raw-material/store-request/request/list'>
-              <a href='#' className='btn btn-light me-5'>
-                {isReadOnly ? 'Back' : 'Cancel'}
-              </a>
-            </Link>
-            {isApproved && (
+              </div>
+            )}
+          />
+        </div>
+        <div className='d-flex justify-content-end gap-3 mt-5'>
+          <Link to='/raw-material/store-request/request/list'>
+            <a href='#' className='btn btn-light me-5'>
+              {isReadOnly ? 'Back' : 'Cancel'}
+            </a>
+          </Link>
+          {isApproved && (
+            <button
+              className='btn btn-primary'
+              disabled={!isValid}
+              onClick={() => {
+                // statusRef.current = 'waiting for approval'
+                // handleSubmit()
+                handleProcessOrder()
+              }}
+            >
+              Process Order
+            </button>
+          )}
+          {!isReadOnly && (
+            <>
+              <button
+                className='btn btn-light-primary border border-primary'
+                disabled={!isValid}
+                onClick={() => {
+                  statusRef.current = 'draft'
+                  handleSubmit()
+                }}
+              >
+                Save as Draft
+              </button>
               <button
                 className='btn btn-primary'
                 disabled={!isValid}
                 onClick={() => {
-                  // statusRef.current = 'waiting for approval'
-                  // handleSubmit()
-                  handleProcessOrder()
+                  statusRef.current = 'waiting for approval'
+                  handleSubmit()
                 }}
               >
-                Process Order
+                Submit for Approval
               </button>
-            )}
-            {!isReadOnly && (
-              <>
-                <button
-                  className='btn btn-light-primary border border-primary'
-                  disabled={!isValid}
-                  onClick={() => {
-                    statusRef.current = 'draft'
-                    handleSubmit()
-                  }}
-                >
-                  Save as Draft
-                </button>
-                <button
-                  className='btn btn-primary'
-                  disabled={!isValid}
-                  onClick={() => {
-                    statusRef.current = 'waiting for approval'
-                    handleSubmit()
-                  }}
-                >
-                  Submit for Approval
-                </button>
-              </>
-            )}
-          </div>
-        </FormikProvider>
-      </>
-    )
+            </>
+          )}
+        </div>
+      </FormikProvider>
+    </>
+  )
 }
 
 const StoreRequestAddWrapper = () => {

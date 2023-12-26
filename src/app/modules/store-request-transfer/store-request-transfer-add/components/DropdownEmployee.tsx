@@ -118,7 +118,7 @@ const DropdownEmployee: FC<Props> = ({
 
   return (
     <div className='col-12 mb-10'>
-      <label htmlFor='employee-select' className='required form-label'>
+      <label htmlFor='employee-select' className='form-label'>
         {label}
       </label>
       <DropdownSelectAsyncPaginate
