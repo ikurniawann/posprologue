@@ -17,29 +17,32 @@ import { DropdownEmployee } from './DropdownEmployee'
 import { DropdownOutlet } from './DropdownOutlet'
 import { RowDetails } from './RowDetails'
 
-const requestScheme = Yup.object().shape({
-  outlet_source: Yup.object()
+const storeTransferScheme = Yup.object().shape({
+  outlet: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('Outlet source tidak boleh kosong'),
-  pic: Yup.object()
+    .required('Outlet tidak boleh kosong'),
+  pic_request: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('PIC tidak boleh kosong')
+    .required('PIC Request tidak boleh kosong')
     .default(undefined),
-  outlet_destination: Yup.object()
+  pic_transfer: Yup.object()
     .shape({
       label: Yup.string(),
       value: Yup.string(),
     })
-    .required('Outlet destination tidak boleh kosong')
+    .required('PIC Transfer tidak boleh kosong')
     .default(undefined),
-  transfer_date: Yup.string()
+  request_date: Yup.string()
     .required('Request Date tidak boleh kosong')
+    .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
+  transfer_date: Yup.string()
+    .required('Transfer Date tidak boleh kosong')
     .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
   remark: Yup.string().default(''),
   details: Yup.array()
@@ -69,10 +72,11 @@ const requestScheme = Yup.object().shape({
     .required(),
 })
 
-const requestInitialValue: any = {
-  outlet_source: undefined,
-  pic: undefined,
-  outlet_destination: undefined,
+const storeTransferInitialValue: any = {
+  outlet: undefined,
+  pic_request: undefined,
+  pic_transfer: undefined,
+  request_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
   transfer_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
   remark: '',
   details: [
@@ -89,6 +93,8 @@ const requestInitialValue: any = {
   ],
 }
 
+const approved_by_dummy = ['Sischa', 'Yohana Gewang']
+
 const StoreRequestTransferForm = () => {
   const {swal} = useSwal()
   const location = useLocation()
@@ -100,12 +106,13 @@ const StoreRequestTransferForm = () => {
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {data, refetch} = useDetailResponse()
+  const requestDateRef = useRef<any>()
   const transferDateRef = useRef<any>()
   const statusRef = useRef<string>('draft')
 
   const formik = useFormik({
-    validationSchema: requestScheme,
-    initialValues: requestInitialValue,
+    validationSchema: storeTransferScheme,
+    initialValues: storeTransferInitialValue,
     validateOnMount: true,
     validateOnChange: true,
     onSubmit: async (values: any) => {
@@ -401,16 +408,16 @@ const StoreRequestTransferForm = () => {
             </div>
             <div className='card-body pt-0'>
               <div className='row'>
-                <div className='col-6'>
+                <div className='col-md-4'>
                   <DropdownOutlet
-                    label='Outlet Source'
-                    currentValue={values.outlet_source || null}
+                    label='Outlet'
+                    currentValue={values.outlet || null}
                     onValueChange={(newValue) => {
-                      setFieldValue('outlet_source', newValue)
+                      setFieldValue('outlet', newValue)
                     }}
-                    onBlur={handleBlur('outlet_source')}
-                    errorMessage={touched?.outlet_source ? errors?.outlet_source?.toString() : ''}
-                    isValid={!Boolean(errors.outlet_source)}
+                    onBlur={handleBlur('outlet')}
+                    errorMessage={touched?.outlet ? errors?.outlet?.toString() : ''}
+                    isValid={!Boolean(errors.outlet)}
                     isDisabled={
                       Boolean(
                         currentUser?.detail_data?.outlet?.outlet_id &&
@@ -419,90 +426,78 @@ const StoreRequestTransferForm = () => {
                     }
                   />
                 </div>
-                <div className='col-6'>
+                <div className='col-md-4'>
                   <DropdownEmployee
-                    key={JSON.stringify(values.outlet_source)}
-                    label='PIC'
-                    currentValue={values.pic || null}
+                    key={JSON.stringify(values.outlet)}
+                    label='PIC Request'
+                    currentValue={values.pic_request || null}
                     onValueChange={(newValue) => {
-                      setFieldValue('pic', newValue)
+                      setFieldValue('pic_request', newValue)
                     }}
-                    onBlur={handleBlur('pic')}
-                    errorMessage={touched?.pic ? errors?.pic?.toString() : ''}
-                    isValid={Boolean(values.pic)}
+                    onBlur={handleBlur('pic_request')}
+                    errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
+                    isValid={Boolean(values.pic_request)}
                     isDisabled={isReadOnly}
                   />
                 </div>
-              </div>
-              <div className='row'>
-                <div className='col-6'>
-                  <DropdownOutlet
-                    label='Outlet Destination'
-                    currentValue={values.outlet_destination || null}
-                    onValueChange={(newValue) => {
-                      if (
-                        values?.outlet_destination &&
-                        newValue.value !== values?.outlet_destination?.value
-                      ) {
-                        swal
-                          ?.fire({
-                            html: 'Apakah anda yakin ingin menghapus semua data Raw Material?',
-                            icon: 'warning',
-                            buttonsStyling: false,
-                            confirmButtonText: 'Ya, hapus!',
-                            cancelButtonText: 'Tidak, batal',
-                            showCancelButton: true,
-                            customClass: {
-                              confirmButton: 'btn fw-bold btn-danger',
-                              cancelButton: 'btn fw-bold btn-active-light-primary',
-                            },
-                          })
-                          .then(async (value) => {
-                            if (value.isConfirmed) {
-                              setFieldValue('outlet_destination', newValue)
-                              setFieldValue('details', [
-                                {
-                                  id: uniqueId('detail-transfer-'),
-                                  raw_material: undefined,
-                                  category: '',
-                                  quantity: '0',
-                                  unit: undefined,
-                                  type: '',
-                                },
-                              ])
-                            }
-                          })
-                      } else {
-                        setFieldValue('outlet_destination', newValue)
-                      }
-                    }}
-                    onBlur={handleBlur('outlet_destination')}
-                    errorMessage={
-                      touched?.outlet_destination ? errors?.outlet_destination?.toString() : ''
-                    }
-                    isValid={!Boolean(errors.outlet_destination)}
-                    isDisabled={Boolean(data?.status_transfer === 'Request') || isReadOnly}
-                  />
-                </div>
-                <div className='col-6'>
-                  <label className='required form-label'>Transfer Date</label>
+                <div className='col-md-4'>
+                  <label className='form-label'>Request Date</label>
                   <SingleDatePicker
-                    pickerRef={transferDateRef}
+                    pickerRef={requestDateRef}
                     startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(transfer_date) => {
-                      const outputDateString = moment(transfer_date).format(
-                        'yyyy-MM-DD[T]HH:mm:ss[Z]'
-                      )
-                      if (!isReadOnly) setFieldValue('transfer_date', outputDateString)
+                    onCallback={(date) => {
+                      const outputDateString = moment(date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+                      if (!isReadOnly) setFieldValue('request_date', outputDateString)
                     }}
                     disabled={isReadOnly}
                     placeholder='Select request date'
+                  />
+                  {!Boolean(values.request_date) && touched?.request_date && (
+                    <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
+                  )}
+                </div>
+              </div>
+              <div className='row'>
+                <div className='col-md-6'>
+                  <DropdownEmployee
+                    label='PIC Transfer'
+                    currentValue={values.pic_transfer || null}
+                    onValueChange={(newValue) => {
+                      setFieldValue('pic_transfer', newValue)
+                    }}
+                    onBlur={handleBlur('pic_transfer')}
+                    errorMessage={touched?.pic_transfer ? errors?.pic_transfer?.toString() : ''}
+                    isValid={Boolean(values.pic_transfer)}
+                    isDisabled={isReadOnly}
+                  />
+                </div>
+                <div className='col-md-6'>
+                  <label className='form-label'>Transfer Date</label>
+                  <SingleDatePicker
+                    pickerRef={transferDateRef}
+                    startDate={moment().format('MM/DD/yyyy')}
+                    onCallback={(date) => {
+                      const outputDateString = moment(date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+                      if (!isReadOnly) setFieldValue('transfer_date', outputDateString)
+                    }}
+                    disabled={isReadOnly}
+                    placeholder='Select transfer date'
                   />
                   {!Boolean(values.transfer_date) && touched?.transfer_date && (
                     <span className='text-danger mt-2'>{errors?.transfer_date?.toString()}</span>
                   )}
                 </div>
               </div>
+              <div className='col-md-12'>
+                <label className='form-label'>Approved by</label>
+              </div>
+              {approved_by_dummy.map((data: any) => (
+                <tr>
+                  <td>
+                    <span className='fs-5 fw-bold'>- {data}</span>
+                  </td>
+                </tr>
+              ))}
             </div>
           </div>
           <div className='card card-flush mt-5 shadow-wit-2'>
@@ -613,7 +608,7 @@ const StoreRequestTransferForm = () => {
             </div>
           </div>
           <div className='d-flex justify-content-end gap-3 mt-5'>
-            <Link to='/raw-material/transfer/list'>
+            <Link to='/raw-material/store-request/transfer/list'>
               <a href='#' className='btn btn-light me-5'>
                 {isReadOnly ? 'Back' : 'Cancel'}
               </a>

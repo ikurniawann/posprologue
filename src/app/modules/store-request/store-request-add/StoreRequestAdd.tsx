@@ -17,8 +17,8 @@ import { DropdownPic } from './components/DropdownPic'
 import { RowDetails } from './components/RowDetails'
 
 const storeRequestInitialValues = {
-  outlet_request: null,
-  pic: null,
+  outlet: null,
+  pic_request: null,
   request_date: moment().format('MM/DD/yyyy'),
   remarks: '',
   details: [
@@ -34,10 +34,10 @@ const storeRequestInitialValues = {
 }
 
 const storeRequestSchemes = Yup.object().shape({
-  outlet_request: Yup.object()
+  outlet: Yup.object()
     .shape({value: Yup.string(), label: Yup.string()})
     .required('Outlet tidak boleh kosong'),
-  pic: Yup.object()
+  pic_request: Yup.object()
     .shape({value: Yup.string(), label: Yup.string()})
     .required('PIC tidak boleh kosong'),
   request_date: Yup.string().required('Tanggal permintaan tidak boleh kosong'),
@@ -356,15 +356,15 @@ const StoreRequestAdd = () => {
             <div className='row'>
               <div className='col-md-4'>
                 <DropdownOutlet
-                  label='Outlet Request'
-                  currentValue={values.outlet_request || null}
+                  label='Outlet'
+                  currentValue={values.outlet || null}
                   onValueChange={(newValue) => {
-                    setFieldValue('outlet_request', newValue)
+                    setFieldValue('outlet_routletequest', newValue)
                     setFieldValue('pic', null)
                   }}
-                  onBlur={handleBlur('outlet_request')}
-                  errorMessage={touched?.outlet_request ? errors?.outlet_request?.toString() : ''}
-                  isValid={!Boolean(errors.outlet_request)}
+                  onBlur={handleBlur('outlet')}
+                  errorMessage={touched?.outlet ? errors?.outlet?.toString() : ''}
+                  isValid={!Boolean(errors.outlet)}
                   isDisabled={
                     Boolean(
                       currentUser?.detail_data?.outlet?.outlet_id &&
@@ -375,15 +375,15 @@ const StoreRequestAdd = () => {
               </div>
               <div className='col-md-4'>
                 <DropdownPic
-                  key={JSON.stringify(values.outlet_request)}
-                  label='PIC'
-                  currentValue={values.pic || null}
+                  key={JSON.stringify(values.outlet)}
+                  label='PIC Request'
+                  currentValue={values.pic_request || null}
                   onValueChange={(newValue) => {
-                    setFieldValue('pic', newValue)
+                    setFieldValue('pic_request', newValue)
                   }}
-                  onBlur={handleBlur('pic')}
-                  errorMessage={touched?.pic ? errors?.pic?.toString() : ''}
-                  isValid={Boolean(values.pic)}
+                  onBlur={handleBlur('pic_request')}
+                  errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
+                  isValid={Boolean(values.pic_request)}
                   isDisabled={isReadOnly}
                 />
               </div>
