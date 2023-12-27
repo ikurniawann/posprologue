@@ -1,14 +1,13 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC, useEffect} from 'react'
-import {useMutation, useQueryClient} from 'react-query'
-import {Link} from 'react-router-dom'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {ID, KTIcon, QUERIES} from '@/_metronic/helpers'
+import {KTIcon} from '@/_metronic/helpers'
+import {FC, useEffect} from 'react'
+import {useQueryClient} from 'react-query'
 // import {useListView} from '../../../core/ListViewProvider'
 // import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useSwal} from '@/app/core/SwalProvider'
-import {Rating, RatingByOrder} from '../../../core/_models'
 import {useModalRating} from '../../../core/ModalRatingProvider'
+import {Rating} from '../../../core/_models'
 // import {deleteProduct} from '../../../core/_requests'
 // import {deleteUser} from '../../core/_requests'
 

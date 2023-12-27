@@ -1,6 +1,6 @@
 import {FC} from 'react'
 import {FormattedNumber} from 'react-intl'
-import {Rating, RatingByOrder} from '../../../core/_models'
+import {Rating} from '../../../core/_models'
 
 type Props = {
   order: Rating
