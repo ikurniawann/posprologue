@@ -49,6 +49,13 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
               </a>
             </Link>
           </Dropdown.Item>
+          <Dropdown.Item>
+            <Link to={`/invoice/sales-invoice/print/${id}`} className='link-primary'>
+              <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
+                Print
+              </a>
+            </Link>
+          </Dropdown.Item>
           {salesInvoice.status !== 'deleted' && <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/edit/${id}`} className='link-primary'>
               <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
@@ -106,60 +113,6 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
           </Dropdown.Item>}
         </DropdownButton>
       </Dropdown>
-      {/* <div className='d-flex justify-content-end flex-shrink-0'>
-        {(salesInvoice.status === 'paid' || salesInvoice.status?.toLowerCase() === 'waiting for payment' || salesInvoice.status === 'partial') &&
-          <Link to={`/invoice/sales-invoice/payment/${id}`} className='link-primary'>
-            <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-              <KTIcon iconName='dollar' className='fs-3 text-success' />
-            </a>
-          </Link>
-        }
-        <Link to={`/invoice/sales-invoice/detail/${id}`} className='link-primary'>
-          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-            <KTIcon iconName='eye' className='fs-3 text-info' />
-          </a>
-        </Link>
-        {salesInvoice.status !== 'deleted' && <Link to={`/invoice/sales-invoice/edit/${id}`} className='link-primary'>
-          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-            <KTIcon iconName='pencil' className='fs-3 text-primary' />
-          </a>
-        </Link>}
-        {salesInvoice.status !== 'deleted' && <button
-          className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
-          type='button'
-          onClick={() => {
-            swal
-              ?.fire({
-                html: 'Apakah anda yakin ingin menghapus data ini?',
-                icon: 'warning',
-                buttonsStyling: false,
-                confirmButtonText: 'Ya, hapus!',
-                cancelButtonText: 'Tidak, batal',
-                showCancelButton: true,
-                customClass: {
-                  confirmButton: 'btn fw-bold btn-danger',
-                  cancelButton: 'btn fw-bold btn-active-light-primary',
-                },
-              })
-              .then(async (value) => {
-                if (value.isConfirmed) {
-                  await deleteItem.mutateAsync()
-                  swal.fire({
-                    title: 'Data berhasil dihapus',
-                    icon: 'success',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ok, mengerti!',
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
-                    },
-                  })
-                }
-              })
-          }}
-        >
-          <KTIcon iconName='trash' className='fs-3 text-danger' />
-        </button>}
-      </div> */}
     </>
   )
 }

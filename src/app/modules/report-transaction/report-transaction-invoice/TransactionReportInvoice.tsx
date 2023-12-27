@@ -132,7 +132,7 @@ const TransactionReportInvoice = () => {
                               const products = reportTransaction?.transaction_product?.filter(transaction_product => transaction_product.pic_employee_guid === guid);
 
                               return <tr key={guid + '-main-' + index} className='fs-5'>
-                                <td className='d-flex align-items-center pt-6 text-gray-600'>
+                                <td className='d-flex align-items-start pt-6 text-gray-600'>
                                   <i className='fa fa-genderless text-primary fs-2 me-2' />
                                   <div className='d-flex flex-column'>
                                     <div
