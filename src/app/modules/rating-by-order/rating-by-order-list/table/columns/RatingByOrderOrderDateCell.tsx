@@ -1,6 +1,6 @@
 import moment from 'moment'
 import {FC} from 'react'
-import {Rating, RatingByOrder} from '../../../core/_models'
+import {Rating} from '../../../core/_models'
 
 type Props = {
   order: Rating

@@ -1,16 +1,14 @@
-import {useEffect, useMemo} from 'react'
-import {useTable, ColumnInstance, Row} from 'react-table'
+import {useMemo} from 'react'
+import {ColumnInstance, Row, useTable} from 'react-table'
 // import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
 // import {RawMaterialListPagination} from '../components/pagination/RawMaterialListPagination'
 // import {rawMaterialColumns} from './columns/_columns'
-import {CustomRow} from './columns/CustomRow'
-import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
-import axios from 'axios'
-import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
-import {dummyDataRatingByOrder, Rating, RatingByOrder} from '../../core/_models'
-import {ratingByOrderColumns} from './columns/_columns'
 import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
+import {Rating} from '../../core/_models'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
+import {ratingByOrderColumns} from './columns/_columns'
 
 const RatingByOrderTable = () => {
   const products = useQueryResponseData()

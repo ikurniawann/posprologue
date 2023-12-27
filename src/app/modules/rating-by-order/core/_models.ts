@@ -1,88 +1,6 @@
+import {Response} from '@/_metronic/helpers'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-
-export type RatingByOrder = {
-  order_id: string
-  brand: RatingByOrderBrand
-  sub_brand: RatingByOrderSubBrand
-  area: string
-  province: string
-  outlet: RatingByOrderOutlet
-  therapist: RatingByOrderEmployee
-  customer: RatingByOrderCustomer
-  total: number
-  rating: number
-}
-
-export type RatingByOrderBrand = {
-  name: string
-}
-
-export type RatingByOrderSubBrand = {
-  name: string
-}
-
-export type RatingByOrderOutlet = {
-  name: string
-}
-
-export type RatingByOrderEmployee = {
-  name: string
-}
-
-export type RatingByOrderCustomer = {
-  name: string
-  phone: string
-}
-
-export const dummyDataRatingByOrder: Array<RatingByOrder> = [
-  {
-    order_id: 'ORD0001',
-    brand: {
-      name: 'Brand Name',
-    },
-    sub_brand: {
-      name: 'Sub Brand Name',
-    },
-    area: 'WIB',
-    province: 'Banten',
-    outlet: {
-      name: 'Outlet Tanggerang',
-    },
-    therapist: {
-      name: 'Banu Rusman',
-    },
-    customer: {
-      name: 'Arie Anggono',
-      phone: '081234567890',
-    },
-    total: 500000,
-    rating: 5,
-  },
-  {
-    order_id: 'ORD0002',
-    brand: {
-      name: 'Brand Name',
-    },
-    sub_brand: {
-      name: 'Sub Brand Name',
-    },
-    area: 'WIB',
-    province: 'Jawa Barat',
-    outlet: {
-      name: 'Outlet Bandung',
-    },
-    therapist: {
-      name: 'Yogie',
-    },
-    customer: {
-      name: 'Arie Anggono',
-      phone: '081234567890',
-    },
-    total: 350000,
-    rating: 3,
-  },
-]
 
 export type FilterRating = {
   set_book_order_guid?: boolean
@@ -159,7 +77,106 @@ export type BookOrder = {
   book_order_number?: string
 }
 
+/**
+ * Rating Detail
+ */
+export type RatingDetail = {
+  guid?: string
+  link_rating?: null
+  rating?: number
+  comment?: string
+  created_at?: Date
+  created_by?: string
+  book_order?: Response<BookOrderDetail>
+}
+
+export type BookOrderDetail = {
+  guid?: string
+  book_order_number?: string
+  outlet?: Outlet
+  employee?: Employee
+  customer?: Customer
+  teraphist?: Teraphist
+  type_order?: string
+  room_number?: number
+  type_facility?: string
+  booking_date?: Date
+  status_booking?: string
+  duration?: number
+  is_assistance?: boolean
+  notes?: string
+  detail?: Detail[]
+  transaction?: Transaction
+  rating?: RatingInfoDetail
+  created_at?: Date
+  created_by?: string
+  updated_at?: Date
+  updated_by?: string
+}
+
+export type Customer = {
+  guid?: string
+  name?: string
+  phone?: string
+  gender?: string
+}
+
+export type Detail = {
+  book_detail_guid?: string
+  product?: Product
+}
+
+export type Product = {
+  product_guid?: string
+  product_name?: string
+  product_image?: ProductImage
+  varian_guid?: string
+  varian_name?: string
+  varian_sku?: string
+  sell_price?: number
+  qty?: number
+}
+
+export type ProductImage = {
+  thumbnail?: string
+  images?: any[]
+}
+
+export type Employee = {
+  guid?: string
+  name?: string
+}
+
+export type RatingInfoDetail = {
+  guid?: string
+  rating?: number
+  comment?: string
+}
+
+export type Teraphist = {
+  guid?: string
+  name?: string
+  start_time?: Date
+  end_time?: Date
+}
+
+export type Transaction = {
+  transaction_id?: string
+  transaction_number?: string
+  summary?: {[key: string]: number}
+  payment?: Payment
+}
+
+export type Payment = {
+  payment_method_id?: string
+  payment_method?: string
+  payment_channel_id?: string
+  payment_channel_name?: string
+  payment_channel_logo?: string
+}
+
 export type ListRatingResponse = BaseResponse<Array<Rating>>
+export type RatingDetailResponse = BaseResponse<RatingDetail>
 
 const initialFilterRating: BaseRequest<FilterRating> = {
   filter: {
