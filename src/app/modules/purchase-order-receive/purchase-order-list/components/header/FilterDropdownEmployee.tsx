@@ -1,4 +1,4 @@
-import {FilterEmployee} from '@/app/core/employee/_model'
+import {FilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
 import {getEmployees} from '@/app/modules/human-resources/employee/core/_requests'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
@@ -44,7 +44,7 @@ const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange, outlet}
           set_phone_number: false,
           phone_number: '',
           set_job_id: false,
-          job_id: '',
+          job_id: [],
           set_department_id: false,
           department_id: '',
           set_group_id: false,

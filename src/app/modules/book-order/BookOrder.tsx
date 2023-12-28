@@ -1,30 +1,31 @@
 'use client'
 
-import { capitalizeEachWord } from '@/app/utils'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
+import {capitalizeEachWord} from '@/app/utils'
+import {EMPLOYEE_JOB_ID} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
 import moment from 'moment'
-import { FC, useEffect, useMemo, useState } from 'react'
-import { Calendar as BigCalendar, momentLocalizer, Views } from 'react-big-calendar'
+import {FC, useEffect, useMemo, useState} from 'react'
+import {Calendar as BigCalendar, momentLocalizer, Views} from 'react-big-calendar'
 import withDragDrop from 'react-big-calendar/lib/addons/dragAndDrop'
-import { Spinner } from 'react-bootstrap'
+import {Spinner} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { useAuth } from '../auth'
+import {useAuth} from '../auth'
 import {
   Employee,
   initialFilter as initialFilterEmployee,
 } from '../human-resources/employee/core/_models'
-import { getEmployees } from '../human-resources/employee/core/_requests'
-import { BookingOrder, initialFilter } from '../order-list/core/_models'
-import { FormStateProvider } from '../order/core/FormStateProvider'
-import { ModalProvider } from '../order/core/_ModalProvider'
-import { AssignTherapistModal } from './components/AssignTherapistModal'
-import { BookingFormModal } from './components/BookingFormModal'
-import { OutletListModal } from './components/OutletListModal'
+import {getEmployees} from '../human-resources/employee/core/_requests'
+import {BookingOrder, initialFilter} from '../order-list/core/_models'
+import {FormStateProvider} from '../order/core/FormStateProvider'
+import {ModalProvider} from '../order/core/_ModalProvider'
+import {AssignTherapistModal} from './components/AssignTherapistModal'
+import {BookingFormModal} from './components/BookingFormModal'
+import {OutletListModal} from './components/OutletListModal'
 import UnAssignedOrder from './components/UnAssignedOrder'
-import { AssignedOrderProvider, useAssignedOrder } from './core/AssignedOrderProvider'
-import { BookOrderProvider, useBookOrder } from './core/BookOrderProvider'
-import { UnAssignedOrderProvider, useUnassignedOrder } from './core/UnAssignedOrderProvider'
-import { EventItem } from './core/_models'
+import {AssignedOrderProvider, useAssignedOrder} from './core/AssignedOrderProvider'
+import {BookOrderProvider, useBookOrder} from './core/BookOrderProvider'
+import {UnAssignedOrderProvider, useUnassignedOrder} from './core/UnAssignedOrderProvider'
+import {EventItem} from './core/_models'
 
 const DnDCalendar = withDragDrop<EventItem>(BigCalendar)
 
@@ -64,7 +65,7 @@ export const EVENTS: EventItem[] = [
 ]
 
 const BookOrderPage: FC = () => {
-  const { currentUser } = useAuth()
+  const {currentUser} = useAuth()
   const [events, setEvents] = useState([])
   const [currentDate, setCurrentDate] = useState(moment())
   const [showNewReservation, setShowNewReservation] = useState<boolean>(false)
@@ -73,7 +74,7 @@ const BookOrderPage: FC = () => {
   const [showSelectOutlet, setShowSelectOutlet] = useState(false)
   const [request, setRequest] = useState(initialFilter)
   const [therapist, setTherapist] = useState<Array<Employee>>([])
-  const { updateOutlet, setDate, outlet } = useBookOrder()
+  const {updateOutlet, setDate, outlet} = useBookOrder()
 
   useEffect(() => {
     if (selectedOrder) {
@@ -93,8 +94,8 @@ const BookOrderPage: FC = () => {
     }
   }, [currentDate])
 
-  const { data, refetch } = useUnassignedOrder()
-  const { data: assignedOrders, refetch: refetchAssigned } = useAssignedOrder()
+  const {data, refetch} = useUnassignedOrder()
+  const {data: assignedOrders, refetch: refetchAssigned} = useAssignedOrder()
 
   const assignedOrderData = useMemo(() => assignedOrders, [assignedOrders])
 
@@ -102,7 +103,7 @@ const BookOrderPage: FC = () => {
     if (data) {
       // check count
       if ((data?.response?.data?.length || 0) < (data?.response?.total_data || 0)) {
-        setRequest({ ...request, limit: data?.response?.total_data })
+        setRequest({...request, limit: data?.response?.total_data})
       }
     }
   }, [data])
@@ -149,7 +150,7 @@ const BookOrderPage: FC = () => {
           outlet_id: outlet?.outlet_guid,
           set_outlet_id: Boolean(outlet?.outlet_guid),
           set_job_id: true,
-          job_id: '499db2c1-bca9-46a1-b921-34a036bc0fe6',
+          job_id: [EMPLOYEE_JOB_ID],
           // outlet_guid: selectedOutlet?.guid,
           // set_outlet_guid: true
         },
@@ -201,14 +202,13 @@ const BookOrderPage: FC = () => {
             <div className='w-100 mb-5'>
               <div className='d-flex flex-row align-items-end'>
                 <div className='col-6'>
-                <div className='d-flex flex-row justify-content-between align-items-end'>
+                  <div className='d-flex flex-row justify-content-between align-items-end'>
                     <div className='d-flex flex-row gap-3'>
                       <span className='badge badge-danger'>
                         <b className='me-3'>{outlet?.order_expired || 0}</b> Order Expired
                       </span>
                       <span className='badge badge-warning'>
-                        <b className='me-3'>{outlet?.need_confirm || 0}</b> Order Perlu
-                        Konfirmasi
+                        <b className='me-3'>{outlet?.need_confirm || 0}</b> Order Perlu Konfirmasi
                       </span>
                       <span className='badge badge-light-success'>
                         <b className='me-3'>{outlet?.in_treatment || 0}</b> In Treatment
@@ -222,7 +222,7 @@ const BookOrderPage: FC = () => {
                 <div className='col-6 d-flex justify-content-end'>
                   <div
                     className='btn btn-info d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
-                    style={{ width: 'max-content', paddingRight: 12 }}
+                    style={{width: 'max-content', paddingRight: 12}}
                     onClick={() => {
                       // const outlet = currentUser?.detail_data?.outlet
                       // if (outlet?.outlet_id && outlet?.outlet_name) {
@@ -240,7 +240,6 @@ const BookOrderPage: FC = () => {
             </div>
             <div className='w-100 card p-5 mb-5'>
               <div className='w-100'>
-
                 <div className='col-12'>
                   <div className='d-flex flex-row justify-content-between'>
                     <select
@@ -271,7 +270,7 @@ const BookOrderPage: FC = () => {
                           title='This week'
                           aria-pressed='false'
                           className='fc-today-button fc-button fc-button-primary mx-3'
-                        // onClick={() => props.onNavigate('TODAY')}
+                          // onClick={() => props.onNavigate('TODAY')}
                         >
                           {moment(currentDate).format('DD MMMM yyyy')}
                         </button>
@@ -283,34 +282,27 @@ const BookOrderPage: FC = () => {
                           title='Previous week'
                           aria-pressed='false'
                           className='fc-prev-button btn btn-secondary px-5 py-2'
-                        // onClick={() => props.onNavigate('PREV')}
+                          // onClick={() => props.onNavigate('PREV')}
                         >
-                          <span
-                            className='bi fs-3 bi-chevron-left'
-                            style={{ marginTop: '4px' }}
-                          />
+                          <span className='bi fs-3 bi-chevron-left' style={{marginTop: '4px'}} />
                         </button>
                         <button
                           type='button'
                           title='Next week'
                           aria-pressed='false'
                           className='fc-next-button btn btn-secondary px-5 py-2'
-                        // onClick={() => props.onNavigate('NEXT')}
+                          // onClick={() => props.onNavigate('NEXT')}
                         >
-                          <span
-                            className='bi fs-3 bi-chevron-right'
-                            style={{ marginTop: '4px' }}
-                          />
+                          <span className='bi fs-3 bi-chevron-right' style={{marginTop: '4px'}} />
                         </button>
                       </div>
                     </div>
                   </div>
                 </div>
-                
               </div>
             </div>
             <div className='w-100 card shadow-wit-2 p-6'>
-              <div style={{ position: 'relative', height: '600px', overflow: 'auto' }}>
+              <div style={{position: 'relative', height: '600px', overflow: 'auto'}}>
                 {!outlet && (
                   <div className='d-flex flex-row justify-content-center'>
                     <Spinner animation='border' />
@@ -318,9 +310,7 @@ const BookOrderPage: FC = () => {
                 )}
                 {outlet && (
                   <>
-                    <div className='mb-3'>
-
-                    </div>
+                    <div className='mb-3'></div>
                     <DnDCalendar
                       events={events}
                       resources={therapist?.map((x) => ({
@@ -367,7 +357,7 @@ const BookOrderPage: FC = () => {
                           return null
                         },
                         resourceHeader: (props: any) => {
-                          const { resource } = props
+                          const {resource} = props
                           return (
                             <div className='py-2 d-flex flex-column align-items-center gap-2'>
                               <div className='symbol symbol-50px symbol-circle'>
@@ -389,12 +379,12 @@ const BookOrderPage: FC = () => {
                                 <p>
                                   {/* <b>{props.event?.data?.appoinment?.status}</b> */}
                                   <span className='mt-3 text-white'>
-                                    <span style={{ fontSize: 12 }}>
+                                    <span style={{fontSize: 12}}>
                                       {props.event?.data?.appoinment?.room}
                                     </span>
                                     <br />
                                     <br />
-                                    <span className='mt-3' style={{ fontSize: 13, fontWeight: 600 }}>
+                                    <span className='mt-3' style={{fontSize: 13, fontWeight: 600}}>
                                       {props.event?.data?.appoinment?.status}
                                     </span>
                                   </span>

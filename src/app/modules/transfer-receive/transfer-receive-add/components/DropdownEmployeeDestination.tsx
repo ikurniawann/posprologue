@@ -1,13 +1,13 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterEmployee } from '@/app/core/employee/_model'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { FC, FocusEventHandler, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
-import { useTransferReceiveForm } from '../../core/TransferReceiveFormProvider'
+import {FilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
+import {getEmployeeDropdown} from '@/app/core/employee/_requests'
+import {FC, FocusEventHandler, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
+import {useTransferReceiveForm} from '../../core/TransferReceiveFormProvider'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -63,7 +63,7 @@ const DropdownEmployeeDestination: FC<Props> = ({
           set_phone_number: false,
           phone_number: '',
           set_job_id: false,
-          job_id: '',
+          job_id: [],
           set_department_id: false,
           department_id: '',
           set_group_id: false,
@@ -136,5 +136,4 @@ const DropdownEmployeeDestination: FC<Props> = ({
   )
 }
 
-export { DropdownEmployeeDestination }
-
+export {DropdownEmployeeDestination}
