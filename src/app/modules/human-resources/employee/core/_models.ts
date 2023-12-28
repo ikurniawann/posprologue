@@ -1,5 +1,5 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
 export interface Employee {
   job?: Job
@@ -82,7 +82,7 @@ export interface FilterEmployee {
   set_phone_number?: boolean
   phone_number?: string
   set_job_id?: boolean
-  job_id?: string
+  job_id?: Array<string>
   job_name?: string
   set_department_id?: boolean
   department_id?: string
@@ -123,7 +123,7 @@ export const initialFilter: BaseRequest<FilterEmployee> = {
     set_phone_number: false,
     phone_number: '',
     set_job_id: false,
-    job_id: '',
+    job_id: [],
     set_department_id: false,
     department_id: '',
     set_group_id: false,

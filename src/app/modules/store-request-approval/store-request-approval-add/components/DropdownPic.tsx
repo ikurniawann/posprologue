@@ -1,11 +1,11 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { DropdownSelectAsyncPaginateBody } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
-import { FilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
-import { getEmployees } from '@/app/modules/human-resources/employee/core/_requests'
-import { useFormikContext } from 'formik'
-import { FC, FocusEventHandler, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {DropdownSelectAsyncPaginateBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
+import {FilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
+import {getEmployees} from '@/app/modules/human-resources/employee/core/_requests'
+import {useFormikContext} from 'formik'
+import {FC, FocusEventHandler, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -60,7 +60,7 @@ const DropdownPic: FC<Props> = ({
           set_phone_number: false,
           phone_number: '',
           set_job_id: false,
-          job_id: '',
+          job_id: [],
           set_department_id: false,
           department_id: '',
           set_group_id: false,
@@ -133,5 +133,4 @@ const DropdownPic: FC<Props> = ({
   )
 }
 
-export { DropdownPic }
-
+export {DropdownPic}
