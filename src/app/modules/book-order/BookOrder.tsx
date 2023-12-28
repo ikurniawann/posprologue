@@ -181,7 +181,7 @@ const BookOrderPage: FC = () => {
         <div className='row pb-5'>
           <div className='col-3'>
             <button
-              className='btn btn-primary btn-sm mb-5 w-100'
+              className='btn btn-primary mb-5 w-100'
               onClick={() => setShowNewReservation(true)}
             >
               Tambah Reservasi
@@ -198,10 +198,10 @@ const BookOrderPage: FC = () => {
             
           </div> */}
           <div className='col-9'>
-            <div className='w-100 mb-3'>
-              <div className='d-flex flex-row align-items-center'>
+            <div className='w-100 mb-5'>
+              <div className='d-flex flex-row align-items-end'>
                 <div className='col-6'>
-                <div className='d-flex flex-row justify-content-between align-items-center'>
+                <div className='d-flex flex-row justify-content-between align-items-end'>
                     <div className='d-flex flex-row gap-3'>
                       <span className='badge badge-danger'>
                         <b className='me-3'>{outlet?.order_expired || 0}</b> Order Expired
@@ -233,7 +233,7 @@ const BookOrderPage: FC = () => {
                     }}
                   >
                     <span>{outlet?.outlet_name}</span>
-                    <i className='fa fa-location-dot fs-3 mb-1'></i>
+                    <i style={{fontSize: '14px'}} className='fa fa-location-dot mx-1 my-1'></i>
                   </div>
                 </div>
               </div>
