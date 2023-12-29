@@ -11,10 +11,12 @@ import { DropdownRawMaterialPriceHasMapping } from './DropdownRawMaterialPriceHa
 
 type Props = {
   isReadOnly?: boolean
-  arrayHelpers: FieldArrayRenderProps
+  arrayHelpers: FieldArrayRenderProps,
+  outletId: string,
   index: number
 }
-const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
+
+const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, outletId, index}) => {
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
   const [unit, setUnit] = useState<any>([])
 
@@ -90,6 +92,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
           ) : (
             <DropdownRawMaterialPriceHasMapping
               // key={JSON.stringify(transferDropdownSourceFormValue)}
+              outletId={outletId}
               currentValue={x.raw_material}
               onValueChange={(newValue) => {
                 if (newValue) {

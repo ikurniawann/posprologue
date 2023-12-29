@@ -68,7 +68,7 @@ const storeRequestApprovalColumns: ReadonlyArray<Column<StoreRequestApproval>> =
     id: 'actions',
     Cell: ({...props}) => (
       <StoreRequestApprovalActionsCell
-        id={props.data[props.row.index].guid}
+        id={props.data[props.row.index].id}
         status={props.data[props.row.index].po_status}
       />
     ),

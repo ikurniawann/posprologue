@@ -35,10 +35,10 @@ const storeRequestInitialValues = {
 
 const storeRequestSchemes = Yup.object().shape({
   outlet: Yup.object()
-    .shape({value: Yup.string(), label: Yup.string()})
+    .shape({ value: Yup.string(), label: Yup.string() })
     .required('Outlet tidak boleh kosong'),
   pic_request: Yup.object()
-    .shape({value: Yup.string(), label: Yup.string()})
+    .shape({ value: Yup.string(), label: Yup.string() })
     .required('PIC tidak boleh kosong'),
   request_date: Yup.string().required('Tanggal permintaan tidak boleh kosong'),
   remarks: Yup.string().nullable().default(''),
@@ -60,7 +60,7 @@ const storeRequestSchemes = Yup.object().shape({
           .required('Raw Material tidak boleh kosong'),
         category: Yup.string().notRequired(),
         quantity: Yup.number().required('Quantity tidak boleh kosong'),
-        unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
+        unit: Yup.object().shape({ value: Yup.string(), label: Yup.string() }).required(),
         type: Yup.string().notRequired(),
       })
     )
@@ -71,10 +71,10 @@ const StoreRequestAdd = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
 
-  const {id} = useParams()
-  const {data} = useDetailResponse()
-  const {toDelete} = useRawMaterialForm()
-  const {currentUser} = useAuth()
+  const { id } = useParams()
+  const { data } = useDetailResponse()
+  const { toDelete } = useRawMaterialForm()
+  const { currentUser } = useAuth()
 
   const navigate = useNavigate()
   const requestDateRef = useRef<any>()
@@ -87,24 +87,33 @@ const StoreRequestAdd = () => {
     validateOnChange: true,
     onSubmit: async (values: any) => {
       try {
+
         const body = {
           outlet_id: values?.outlet?.value,
           outlet_name: values?.outlet?.label,
           pic_id: values?.pic?.value,
           pic_name: values?.pic?.label,
           request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+          transfer_date: null,
+          received_date: null,
+          subtotal: sumQuantity.toString(),
           remarks: values?.remarks,
-          details: values?.details?.map((x) => ({
+          created_by: "your_created_by",
+          store_request_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
+            unit_id: x.raw_material?.value,
             unit_large_id: x.raw_material?.unit_large_id,
-            unit_large_name: x.raw_material?.unit_large_name,
+            unit_name: x.raw_material?.unit_large_name,
             unit_type: 'large',
             conversion: x.raw_material?.conversion,
-            quantity: parseInt(removeDots(x.quantity?.toString())),
-            price: parseInt(removeDots(x.price?.toString())),
-            tax: parseInt(removeDots(x.tax?.toString())),
+            request: parseInt(removeDots(x.quantity?.toString())),
+            subtotal_request: parseInt(removeDots(x.quantity?.toString())),
+            transfer: 0,
+            subtotal_transfer: 0,
+            receive: 0,
+            subtotal_receive: 0,
           })),
-          status: statusRef.current,
+          status_store_request: statusRef.current === 'draft' ? 'Draft Request' : statusRef.current,
         }
 
         if (id) {
@@ -114,14 +123,17 @@ const StoreRequestAdd = () => {
           values?.details?.forEach((x) => {
             if (x.id?.startsWith('detail-po-')) {
               toCreate.push({
-                raw_material_id: x.raw_material?.value,
+                unit_id: x.raw_material?.value,
                 unit_large_id: x.raw_material?.unit_large_id,
-                unit_large_name: x.raw_material?.unit_large_name,
+                unit_name: x.raw_material?.unit_large_name,
                 unit_type: 'large',
                 conversion: x.raw_material?.conversion,
-                quantity: parseInt(removeDots(x.quantity?.toString())),
-                price: parseInt(removeDots(x.price?.toString())),
-                tax: parseInt(removeDots(x.tax?.toString())),
+                request: parseInt(removeDots(x.quantity?.toString())),
+                subtotal_request: parseInt(removeDots(x.quantity?.toString())),
+                transfer: 0,
+                subtotal_transfer: 0,
+                receive: 0,
+                subtotal_receive: 0,
               })
               return
             }
@@ -160,7 +172,7 @@ const StoreRequestAdd = () => {
 
           // create new details
 
-          delete body.details
+          delete body.store_request_detail
 
           // const res = await updateStoreRequest(id, body)
           // if (res?.response?.code === RESP.SUCCESS) {
@@ -188,12 +200,12 @@ const StoreRequestAdd = () => {
             console.log(statusRef.current)
             const createApprovalLogBody = {
               outlet_id: body.outlet_id,
-              workflow_id: WORKFLOW.APPROVAL,
+              workflow_id: WORKFLOW.STORE_REQUEST,
               request_value_id: res?.response?.data?.guid,
               request_value_data: res?.response?.data,
               reference_document: res?.response?.data?.po_number,
               remarks: body.remarks,
-              status: 'waiting for approval',
+              status: 'Waiting For Approval',
             }
 
             // await createApprovalLog(createApprovalLogBody)
@@ -228,7 +240,7 @@ const StoreRequestAdd = () => {
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -266,8 +278,10 @@ const StoreRequestAdd = () => {
         return
       }
       const detailData: any = {
-        outlet_request: {label: data?.outlet_request_name, value: data?.outlet_request_id},
-        pic: {label: data?.pic_request_name, value: data?.pic_request_id},
+        outlet: { label: data?.outlet_request_name, value: data?.outlet_request_id },
+        outlet_request: { label: data?.outlet_request_name, value: data?.outlet_request_id },
+        pic: { label: data?.pic_request_name, value: data?.pic_request_id },
+        pic_request: { label: data?.pic_request_name, value: data?.pic_request_id },
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remark,
         details: data?.detail?.map((x) => ({
@@ -359,7 +373,7 @@ const StoreRequestAdd = () => {
                   label='Outlet'
                   currentValue={values.outlet || null}
                   onValueChange={(newValue) => {
-                    setFieldValue('outlet_routletequest', newValue)
+                    setFieldValue('outlet', newValue)
                     setFieldValue('pic', null)
                   }}
                   onBlur={handleBlur('outlet')}
@@ -368,7 +382,7 @@ const StoreRequestAdd = () => {
                   isDisabled={
                     Boolean(
                       currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
+                      currentUser?.detail_data?.outlet?.outlet_name
                     ) || isReadOnly
                   }
                 />
@@ -432,7 +446,7 @@ const StoreRequestAdd = () => {
                     </thead>
                     <tbody className='text-dark mb-1 fs-6'>
                       <>
-                        <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
+                        <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} outlet={values?.outlet} />
                       </>
                     </tbody>
                   </table>
