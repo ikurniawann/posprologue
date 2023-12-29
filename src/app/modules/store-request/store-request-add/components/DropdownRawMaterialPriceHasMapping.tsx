@@ -10,16 +10,15 @@ import { getRawMaterialPriceHasMapping } from '../../core/_requests'
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
   onValueChange: any
+  outletId: string,
   key?: any
 }
 
-const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueChange, key}) => {
+const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueChange, outletId, key}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
-  const {values} = useFormikContext<any>()
-
   const loadOptionsEmployees = async (search: string, page: number) => {
-    if (!Boolean(values?.outlet_request?.value)) {
+    if (!Boolean(outletId)) {
       return {
         options: [],
         hasMore: false,
@@ -28,7 +27,7 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueCha
     try {
       const body = {
         filter: {
-          outlet_id: values?.outlet_request?.value,
+          outlet_id: outletId,
           set_has_price: false,
           has_price: false,
         },
@@ -94,7 +93,7 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueCha
       value={currentValue}
       className='min-w-250px'
       isClearable
-      cacheUniqs={[values?.outlet_request]}
+      cacheUniqs={[outletId]}
     />
   )
 }

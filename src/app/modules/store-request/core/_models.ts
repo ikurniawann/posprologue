@@ -205,6 +205,7 @@ export const initialFilter: BaseRequest<FilterStoreRequest> = {
     receive_end_date: null,
     set_status_transfer: false,
     status_transfer: [],
+    // status_transfer: ['Draft Request', 'Waiting for Approval', 'Rejected', 'Approved', 'Finished'],
     set_remark: false,
     remark: '',
   },
