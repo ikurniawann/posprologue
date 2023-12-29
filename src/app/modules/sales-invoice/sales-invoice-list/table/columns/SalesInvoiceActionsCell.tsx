@@ -41,7 +41,7 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
   return (
     <>
       <Dropdown>
-        <DropdownButton id="dropdown-basic-button" title="Menu">
+        <DropdownButton id="dropdown-basic-button" title="Action">
           <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/detail/${id}`} className='link-primary'>
               <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
@@ -49,13 +49,13 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
               </a>
             </Link>
           </Dropdown.Item>
-          <Dropdown.Item>
+          {salesInvoice.status === 'paid' && <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/print/${id}`} className='link-primary'>
               <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
                 Print
               </a>
             </Link>
-          </Dropdown.Item>
+          </Dropdown.Item>}
           {salesInvoice.status !== 'deleted' && <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/edit/${id}`} className='link-primary'>
               <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
