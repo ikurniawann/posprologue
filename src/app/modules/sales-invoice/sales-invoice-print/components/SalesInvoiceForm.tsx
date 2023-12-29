@@ -64,18 +64,18 @@ const SalesInvoiceForm: FC = () => {
   const getClosedShiftList = async (salesInvoice: SalesInvoice) => {
 
     try {
-      // const res = await getReportTransactionCloseds({
-      //   set_outlet_guid: true,
-      //   outlet_guid: [salesInvoice?.outlet?.id!],
-      //   start_date: moment(salesInvoice.invoice_date).toDate(),
-      //   end_date: moment(salesInvoice.invoice_due_date).toDate()
-      // })
       const res = await getReportTransactionCloseds({
-        set_outlet_guid: false,
+        set_outlet_guid: true,
         outlet_guid: [salesInvoice?.outlet?.id!],
-        start_date: moment('2023-12-01T08:00:00Z').toDate(),
-        end_date: moment('2023-12-28T23:00:00Z').toDate()
+        start_date: moment(salesInvoice.invoice_date).toDate(),
+        end_date: moment(salesInvoice.invoice_due_date).toDate()
       })
+      // const res = await getReportTransactionCloseds({
+      //   set_outlet_guid: false,
+      //   outlet_guid: [salesInvoice?.outlet?.id!],
+      //   start_date: moment('2023-12-01T08:00:00Z').toDate(),
+      //   end_date: moment('2023-12-28T23:00:00Z').toDate()
+      // })
 
       setSummary(res?.response?.data?.summary ? res?.response?.data?.summary[0] : null!)
 
