@@ -39,16 +39,17 @@ const RatingByOrderActionsCell: FC<Props> = ({order}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <button
+        <Link
+          to={`/report/rating-by-therapist/${order?.employee?.guid}`}
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
-          type='button'
-          onClick={() => {
-            setOrder(order)
-            setShow(true)
-          }}
+          // type='button'
+          // onClick={() => {
+          //   setOrder(order)
+          //   setShow(true)
+          // }}
         >
           <KTIcon iconName='eye' className='fs-3 text-info' />
-        </button>
+        </Link>
       </div>
       {/* end::Menu */}
     </>

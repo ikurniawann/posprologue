@@ -1,6 +1,7 @@
 'use client'
 
 import {capitalizeEachWord} from '@/app/utils'
+import {EMPLOYEE_JOB_ID} from '@/_metronic/helpers'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import moment from 'moment'
 import {FC, useEffect, useMemo, useState} from 'react'
@@ -149,7 +150,7 @@ const BookOrderPage: FC = () => {
           outlet_id: outlet?.outlet_guid,
           set_outlet_id: Boolean(outlet?.outlet_guid),
           set_job_id: true,
-          job_id: '499db2c1-bca9-46a1-b921-34a036bc0fe6',
+          job_id: [EMPLOYEE_JOB_ID],
           // outlet_guid: selectedOutlet?.guid,
           // set_outlet_guid: true
         },
@@ -181,14 +182,11 @@ const BookOrderPage: FC = () => {
         <div className='row pb-5'>
           <div className='col-3'>
             <button
-              className='btn btn-primary btn-sm mb-5 w-100'
+              className='btn btn-primary mb-5 w-100'
               onClick={() => setShowNewReservation(true)}
             >
               Tambah Reservasi
             </button>
-          </div>
-          <div className='col-9'>&nbsp;</div>
-          <div className='col-3'>
             {outlet && (
               <UnAssignedOrder
                 onSelectOrder={(order) => setSelectedOrder(order)}
@@ -196,7 +194,113 @@ const BookOrderPage: FC = () => {
               />
             )}
           </div>
+          {/* <div className='col-9'>&nbsp;</div> */}
+          {/* <div className='col-3'>
+            
+          </div> */}
           <div className='col-9'>
+            <div className='w-100 mb-5'>
+              <div className='d-flex flex-row align-items-end'>
+                <div className='col-6'>
+                  <div className='d-flex flex-row justify-content-between align-items-end'>
+                    <div className='d-flex flex-row gap-3'>
+                      <span className='badge badge-danger'>
+                        <b className='me-3'>{outlet?.order_expired || 0}</b> Order Expired
+                      </span>
+                      <span className='badge badge-warning'>
+                        <b className='me-3'>{outlet?.need_confirm || 0}</b> Order Perlu Konfirmasi
+                      </span>
+                      <span className='badge badge-light-success'>
+                        <b className='me-3'>{outlet?.in_treatment || 0}</b> In Treatment
+                      </span>
+                      <span className='badge badge-success'>
+                        <b className='me-3'>{outlet?.complete || 0}</b> Complete
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div className='col-6 d-flex justify-content-end'>
+                  <div
+                    className='btn btn-info d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
+                    style={{width: 'max-content', paddingRight: 12}}
+                    onClick={() => {
+                      // const outlet = currentUser?.detail_data?.outlet
+                      // if (outlet?.outlet_id && outlet?.outlet_name) {
+                      //   return
+                      // }
+
+                      setShowSelectOutlet(true)
+                    }}
+                  >
+                    <span>{outlet?.outlet_name}</span>
+                    <i style={{fontSize: '14px'}} className='fa fa-location-dot mx-1 my-1'></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className='w-100 card p-5 mb-5'>
+              <div className='w-100'>
+                <div className='col-12'>
+                  <div className='d-flex flex-row justify-content-between'>
+                    <select
+                      className='form-select form-select-sm form-select-solid w-200px'
+                      data-control='select2'
+                      data-placeholder='Latest'
+                      data-hide-search='true'
+                      placeholder='Filter'
+                    >
+                      <option value='0'>All</option>
+                      <option value='1'>Order Perlu Konfirmasi</option>
+                      <option value='2'>In Treatment</option>
+                      <option value='3'>Order Expired</option>
+                    </select>
+                    <div className='d-flex flex-row gap-2'>
+                      <DateRangePicker
+                        initialSettings={{
+                          singleDatePicker: true,
+                          showDropdowns: true,
+                          startDate: moment().format('MM/dd/yyyy'),
+                        }}
+                        onCallback={(start) => {
+                          setCurrentDate(start)
+                        }}
+                      >
+                        <button
+                          type='button'
+                          title='This week'
+                          aria-pressed='false'
+                          className='fc-today-button fc-button fc-button-primary mx-3'
+                          // onClick={() => props.onNavigate('TODAY')}
+                        >
+                          {moment(currentDate).format('DD MMMM yyyy')}
+                        </button>
+                      </DateRangePicker>
+
+                      <div className='fc-button-group btn-group'>
+                        <button
+                          type='button'
+                          title='Previous week'
+                          aria-pressed='false'
+                          className='fc-prev-button btn btn-secondary px-5 py-2'
+                          // onClick={() => props.onNavigate('PREV')}
+                        >
+                          <span className='bi fs-3 bi-chevron-left' style={{marginTop: '4px'}} />
+                        </button>
+                        <button
+                          type='button'
+                          title='Next week'
+                          aria-pressed='false'
+                          className='fc-next-button btn btn-secondary px-5 py-2'
+                          // onClick={() => props.onNavigate('NEXT')}
+                        >
+                          <span className='bi fs-3 bi-chevron-right' style={{marginTop: '4px'}} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div className='w-100 card shadow-wit-2 p-6'>
               <div style={{position: 'relative', height: '600px', overflow: 'auto'}}>
                 {!outlet && (
@@ -206,116 +310,7 @@ const BookOrderPage: FC = () => {
                 )}
                 {outlet && (
                   <>
-                    <div className='mb-3'>
-                      <div className='w-100'>
-                        <div className='d-flex flex-row align-items-center'>
-                          <div className='col-6'>
-                            <h3>Jadwal Terapis</h3>
-                          </div>
-                          <div className='col-6 d-flex justify-content-end'>
-                            <div
-                              className='btn btn-light-primary d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
-                              style={{width: 'max-content', paddingRight: 12}}
-                              onClick={() => {
-                                // const outlet = currentUser?.detail_data?.outlet
-                                // if (outlet?.outlet_id && outlet?.outlet_name) {
-                                //   return
-                                // }
-
-                                setShowSelectOutlet(true)
-                              }}
-                            >
-                              <span>{outlet?.outlet_name}</span>
-                              <i className='fa fa-location-dot fs-3 mb-1'></i>
-                            </div>
-                          </div>
-                        </div>
-                        <div className='col-12 mt-3'>
-                          <div className='d-flex flex-row justify-content-between'>
-                            <select
-                              className='form-select form-select-sm form-select-solid w-200px'
-                              data-control='select2'
-                              data-placeholder='Latest'
-                              data-hide-search='true'
-                              placeholder='Filter'
-                            >
-                              <option value='0'>All</option>
-                              <option value='1'>Order Perlu Konfirmasi</option>
-                              <option value='2'>In Treatment</option>
-                              <option value='3'>Order Expired</option>
-                            </select>
-                            <div className='d-flex flex-row gap-2'>
-                              <DateRangePicker
-                                initialSettings={{
-                                  singleDatePicker: true,
-                                  showDropdowns: true,
-                                  startDate: moment().format('MM/dd/yyyy'),
-                                }}
-                                onCallback={(start) => {
-                                  setCurrentDate(start)
-                                }}
-                              >
-                                <button
-                                  type='button'
-                                  title='This week'
-                                  aria-pressed='false'
-                                  className='fc-today-button fc-button fc-button-primary mx-3'
-                                  // onClick={() => props.onNavigate('TODAY')}
-                                >
-                                  {moment(currentDate).format('DD MMMM yyyy')}
-                                </button>
-                              </DateRangePicker>
-
-                              <div className='fc-button-group btn-group'>
-                                <button
-                                  type='button'
-                                  title='Previous week'
-                                  aria-pressed='false'
-                                  className='fc-prev-button btn btn-secondary px-5 py-2'
-                                  // onClick={() => props.onNavigate('PREV')}
-                                >
-                                  <span
-                                    className='bi fs-3 bi-chevron-left'
-                                    style={{marginTop: '4px'}}
-                                  />
-                                </button>
-                                <button
-                                  type='button'
-                                  title='Next week'
-                                  aria-pressed='false'
-                                  className='fc-next-button btn btn-secondary px-5 py-2'
-                                  // onClick={() => props.onNavigate('NEXT')}
-                                >
-                                  <span
-                                    className='bi fs-3 bi-chevron-right'
-                                    style={{marginTop: '4px'}}
-                                  />
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className='col-12 mt-3'>
-                          <div className='d-flex flex-row justify-content-between align-items-center'>
-                            <div className='d-flex flex-row gap-3'>
-                              <span className='badge badge-danger'>
-                                <b className='me-3'>{outlet?.order_expired || 0}</b> Order Expired
-                              </span>
-                              <span className='badge badge-warning'>
-                                <b className='me-3'>{outlet?.need_confirm || 0}</b> Order Perlu
-                                Konfirmasi
-                              </span>
-                              <span className='badge badge-light-success'>
-                                <b className='me-3'>{outlet?.in_treatment || 0}</b> In Treatment
-                              </span>
-                              <span className='badge badge-success'>
-                                <b className='me-3'>{outlet?.complete || 0}</b> Complete
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <div className='mb-3'></div>
                     <DnDCalendar
                       events={events}
                       resources={therapist?.map((x) => ({

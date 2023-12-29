@@ -3,7 +3,7 @@ import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {FilterEmployee} from '@/app/core/employee/_model'
+import {FilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
 import {getEmployeeDropdown} from '@/app/core/employee/_requests'
 import {useFormikContext} from 'formik'
 import {FC, FocusEventHandler, useEffect, useState} from 'react'
@@ -62,7 +62,7 @@ const DropdownEmployee: FC<Props> = ({
           set_phone_number: false,
           phone_number: '',
           set_job_id: false,
-          job_id: '',
+          job_id: [],
           set_department_id: false,
           department_id: '',
           set_group_id: false,
@@ -118,7 +118,7 @@ const DropdownEmployee: FC<Props> = ({
 
   return (
     <div className='col-12 mb-10'>
-      <label htmlFor='employee-select' className='required form-label'>
+      <label htmlFor='employee-select' className='form-label'>
         {label}
       </label>
       <DropdownSelectAsyncPaginate

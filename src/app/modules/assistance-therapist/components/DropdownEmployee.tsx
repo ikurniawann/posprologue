@@ -63,7 +63,7 @@ const DropdownEmployee: FC<Props> = ({
           set_phone_number: false,
           phone_number: '',
           set_job_id: false,
-          job_id: '',
+          job_id: [],
           set_department_id: false,
           department_id: '',
           set_group_id: false,

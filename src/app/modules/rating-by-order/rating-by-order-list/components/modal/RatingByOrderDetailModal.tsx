@@ -1,9 +1,13 @@
+import {capitalizeEachWord} from '@/app/utils'
+import {QUERIES} from '@/_metronic/helpers'
 import {Rating as ReactRating} from '@smastrom/react-rating'
 import moment from 'moment'
-import React, {FC} from 'react'
+import {FC, useMemo} from 'react'
 import {FormattedNumber} from 'react-intl'
+import {useQuery} from 'react-query'
 import {useModalRating} from '../../../core/ModalRatingProvider'
-import {Rating, RatingByOrder} from '../../../core/_models'
+import {Rating} from '../../../core/_models'
+import {getRatingById} from '../../../core/_requests'
 
 type Props = {
   order: Rating | undefined
@@ -11,32 +15,58 @@ type Props = {
 
 const RatingByOrderDetailModal: FC<Props> = ({order}) => {
   const {setShow} = useModalRating()
+  const {data: response} = useQuery(
+    `${QUERIES.RATING_LIST}-rating-${order?.guid}`,
+    () => {
+      return getRatingById(order?.guid || '')
+    },
+    {
+      enabled: Boolean(order?.guid),
+    }
+  )
+  const orderData = useMemo(() => response?.response?.data, [response])
+
+  const subTotal = useMemo(() => {
+    let subtotal = 0
+    orderData?.book_order?.data?.detail?.forEach((detail) => {
+      const amount = (detail?.product?.qty || 0) * (detail?.product?.sell_price || 0)
+      subtotal += amount
+    })
+
+    return subtotal
+  }, [orderData])
+
   return (
     <div className='modal-content'>
       <div className='modal-body'>
         <div className='row'>
           <div className='col-12'>
-            <h1>Order Detail</h1>
+            <h1>
+              Order Detail{' '}
+              {orderData?.book_order?.data?.book_order_number
+                ? `(${orderData?.book_order?.data?.book_order_number})`
+                : ''}
+            </h1>
           </div>
           <hr />
           <div className='col-12'>
             <div className='row'>
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
-                  <span className='form-label text-muted'>Order ID</span>
-                  <span>{order?.book_order_number}</span>
+                  <span className='form-label text-muted'>Gender</span>
+                  <span>{orderData?.book_order?.data?.customer?.gender || '-'}</span>
                 </div>
               </div>
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Customer Name</span>
-                  <span>-</span>
+                  <span>{orderData?.book_order?.data?.customer?.name || '-'}</span>
                 </div>
               </div>
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Phone</span>
-                  <span>-</span>
+                  <span>{orderData?.book_order?.data?.customer?.phone || '-'}</span>
                 </div>
               </div>
               <div className='col-12'>
@@ -55,27 +85,32 @@ const RatingByOrderDetailModal: FC<Props> = ({order}) => {
                   {/* end::Table head */}
                   {/* begin::Table body */}
                   <tbody>
-                    <tr>
-                      <td>SKU00001</td>
-                      <td className='min-w-125px'>60 menit</td>
-                      <td>
-                        <div className='d-flex flex-row gap-3 align-items-center'>
-                          <span>1x</span>
-                        </div>
-                      </td>
-                      <td className='min-w-125px'>
-                        Rp. <FormattedNumber value={550000} />
-                      </td>
-                      <td className='min-w-125px'>
-                        Rp. <FormattedNumber value={550000} />
-                      </td>
-                    </tr>
+                    {orderData?.book_order?.data?.detail?.map((detail) => (
+                      <tr key={detail.book_detail_guid}>
+                        <td>{detail?.product?.product_name}</td>
+                        <td className='min-w-125px'>{detail?.product?.varian_name}</td>
+                        <td>
+                          <div className='d-flex flex-row gap-3 align-items-center'>
+                            <span>{`${detail?.product?.qty}x`}</span>
+                          </div>
+                        </td>
+                        <td className='min-w-125px'>
+                          Rp. <FormattedNumber value={detail?.product?.sell_price || 0} />
+                        </td>
+                        <td className='min-w-125px'>
+                          Rp.{' '}
+                          <FormattedNumber
+                            value={(detail?.product?.qty || 0) * (detail?.product?.sell_price || 0)}
+                          />
+                        </td>
+                      </tr>
+                    ))}
                     <tr>
                       <td colSpan={4} className='text-end fw-bold'>
                         Total
                       </td>
                       <td className='fw-bold'>
-                        Rp. <FormattedNumber value={550000} />
+                        Rp. <FormattedNumber value={subTotal} />
                       </td>
                     </tr>
                   </tbody>
@@ -85,37 +120,47 @@ const RatingByOrderDetailModal: FC<Props> = ({order}) => {
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Status</span>
-                  <span>Done</span>
+                  <span>
+                    {capitalizeEachWord(orderData?.book_order?.data?.status_booking || '')}
+                  </span>
                 </div>
               </div>
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Therapist</span>
-                  <span>Banu Rusman</span>
+                  <span>{orderData?.book_order?.data?.teraphist?.name || '-'}</span>
                 </div>
               </div>
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Rating</span>
-                  <ReactRating value={5} readOnly className='w-150px' />
+                  <ReactRating value={orderData?.rating || 0} readOnly className='w-150px' />
                 </div>
               </div>
               <div className='col-12'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Feedback</span>
-                  <span>Lorem ipsum dolor sit amet</span>
+                  <span>{orderData?.comment || '-'}</span>
                 </div>
               </div>
-              <div className='col-4'>
+              {/* <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Payment Channel</span>
-                  <span>BCA Virtual Account</span>
+                  <span>
+                    {orderData?.book_order?.data?.transaction?.payment?.payment_channel_name || '-'}
+                  </span>
                 </div>
-              </div>
+              </div> */}
               <div className='col-4'>
                 <div className='mb-5 d-flex flex-column'>
                   <span className='form-label text-muted'>Transaction Date</span>
-                  <span>{moment().format('DD MMMM yyyy HH:mm:ss')}</span>
+                  <span>
+                    {orderData
+                      ? moment(orderData?.book_order?.data?.created_at).format(
+                          'DD MMMM yyyy HH:mm:ss'
+                        )
+                      : moment().format('DD MMMM yyyy HH:mm:ss')}
+                  </span>
                 </div>
               </div>
             </div>
