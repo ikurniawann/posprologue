@@ -9,6 +9,60 @@ export interface ReportTransaction {
   transaction_id?: string[];
 }
 
+export interface ReportTransactionClosed {
+  summary?: Summary[];
+  list?: List[];
+}
+
+export interface List {
+  guid?: string;
+  outlet_guid?: string;
+  outlet_name?: string;
+  is_sales_invoiced?: boolean;
+  start_date_transaction?: Date;
+  end_date_transaction?: Date;
+  total_treatment?: number;
+  total_transaction?: number;
+  total_gross_sales?: number;
+  total_discount_product?: number;
+  total_discount_transaction?: number;
+  total_subtotal?: number;
+  total_revenue_exclude_tax_service?: number;
+  total_rounding?: number;
+  total_grandtotal?: number;
+  total_revenue_share_to_outlet?: number;
+  total_revenue_share_to_partner?: number;
+  total_service_share_to_outlet?: number;
+  total_service_share_to_partner?: number;
+  created_at?: Date;
+  created_by?: CreatedBy;
+}
+
+export interface CreatedBy {
+  guid?: string;
+  name?: string;
+}
+
+export interface Summary {
+  outlet_guid?: string;
+  total_treatment?: number;
+  total_transaction?: number;
+  total_gross_sales?: number;
+  total_discount_product?: number;
+  total_discount_transaction?: number;
+  total_subtotal?: number;
+  total_tax?: number;
+  total_service?: number;
+  total_revenue_onhand?: number;
+  total_revenue_exclude_tax_service?: number;
+  total_rounding?: number;
+  total_grandtotal?: number;
+  total_revenue_share_to_outlet?: number;
+  total_revenue_share_to_partner?: number;
+  total_service_share_to_outlet?: number;
+  total_service_share_to_partner?: number;
+}
+
 export interface Outlet {
   outlet_guid?: string;
   outlet_name?: string;
@@ -60,7 +114,15 @@ export interface FilterReportTransaction {
   end_date?: Date
 }
 
+export interface FilterReportTransactionClosed {
+  outlet_guid?: string[]
+  set_outlet_guid?: boolean
+  start_date?: Date
+  end_date?: Date
+}
+
 export type ReportTransactionQueryResponse = BaseResponse<ReportTransaction>
+export type ReportTransactionClosedQueryResponse = BaseResponse<ReportTransactionClosed>
 
 export const initialFilter: FilterReportTransaction = {
   outlet_guid: '',

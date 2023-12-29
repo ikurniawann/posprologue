@@ -1,15 +1,15 @@
-import {mediaUpload} from '@/app/core/media/_requests'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { useFormik } from 'formik'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {KTCard, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
-import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {useQueryRequest} from '../../core/QueryRequestProvider'
+import { KTCard, KTSVG, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { useQueryRequest } from '../../core/QueryRequestProvider'
 import {
   CreateConfigurationRequest,
   UpdateConfigurationRequest,
@@ -25,11 +25,13 @@ import {
   updateOutletConfiguration,
   updateOutletOrganization,
 } from '../../core/_requests'
-import {useOutletForm} from '../core/OutletFormProvider'
-import {DropdownBrand} from './DropdownBrand'
-import {DropdownCity} from './DropdownCity'
-import {DropdownProvince} from './DropdownProvince'
-import {DropdownSubBrand} from './DropdownSubBrand'
+import QRCode from 'qrcode.react';
+import { useOutletForm } from '../core/OutletFormProvider'
+import { DropdownBrand } from './DropdownBrand'
+import { DropdownCity } from './DropdownCity'
+import { DropdownProvince } from './DropdownProvince'
+import { DropdownSubBrand } from './DropdownSubBrand'
+import html2canvas from 'html2canvas'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
@@ -114,17 +116,19 @@ const generalInformationInitialValue: GeneralInformationInitialValue = {
 }
 
 const optionsArea = [
-  {value: 'WIB', label: 'WIB'},
-  {value: 'WITA', label: 'WITA'},
-  {value: 'WIT', label: 'WIT'},
+  { value: 'WIB', label: 'WIB' },
+  { value: 'WITA', label: 'WITA' },
+  { value: 'WIT', label: 'WIT' },
 ]
 
 const GeneralInformationFormPage = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const {id} = useParams() // Access the user ID from the URL
+  const { id } = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
-  const {updateStateBrand, updateStateProvince} = useQueryRequest()
+  const { updateStateBrand, updateStateProvince } = useQueryRequest()
+
+  const contentRef = useRef(null);
 
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
   const [selectedFile, setSelectedFile] = useState<any>()
@@ -135,6 +139,7 @@ const GeneralInformationFormPage = () => {
     set_city_id: false,
     city_id: '',
   })
+
   const {
     updateGeneralInformationFormValid,
     updateGeneralInformationFormValue,
@@ -145,7 +150,18 @@ const GeneralInformationFormPage = () => {
     configurationFormValue,
     configurationFormValid,
   } = useOutletForm()
-  const {data, refetch} = useDetailResponse()
+  const { data, refetch } = useDetailResponse()
+
+  const qrValue = 'https://alaya.wit.id/order/' + data?.guid
+
+  function downloadComponentAsImage() {
+    html2canvas(contentRef!.current!).then((canvas) => {
+      const link = document.createElement('a');
+      link.download = data?.guid+'.png'; // Customize filename if needed
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  }
 
   const {
     handleChange,
@@ -323,7 +339,7 @@ const GeneralInformationFormPage = () => {
                           }
                           //Update Join Organization is Exist
                           updateJoinOutletAndOrganization(data?.response?.data?.guid, req)
-                            .then((data) => {})
+                            .then((data) => { })
                             .catch((err) => console.error(err))
                         }
                       })
@@ -339,7 +355,7 @@ const GeneralInformationFormPage = () => {
                           }
                           //Update Join new Organization
                           updateJoinOutletAndOrganization(data?.response?.data?.guid, req)
-                            .then((data) => {})
+                            .then((data) => { })
                             .catch((err) => console.error(err))
                         }
                       })
@@ -360,7 +376,7 @@ const GeneralInformationFormPage = () => {
                           }
                           // Create new Join Organization
                           createJoinOutletAndOrganization(req)
-                            .then((data) => {})
+                            .then((data) => { })
                             .catch((err) => console.error(err))
                         }
                       })
@@ -375,7 +391,7 @@ const GeneralInformationFormPage = () => {
                             outlet_organization_guid: data?.response?.data?.guid,
                           }
                           createJoinOutletAndOrganization(req)
-                            .then((data) => {})
+                            .then((data) => { })
                             .catch((err) => console.error(err))
                         }
                       })
@@ -417,7 +433,7 @@ const GeneralInformationFormPage = () => {
                   console.log(createRequestBody)
 
                   createOutletConfiguration(createRequestBody)
-                    .then((data) => {})
+                    .then((data) => { })
                     .catch((err) => console.error(err))
                 } else {
                   const updateRequestBody: UpdateConfigurationRequest = {
@@ -451,7 +467,7 @@ const GeneralInformationFormPage = () => {
                     data?.response?.data?.outlet_configuration.guid,
                     updateRequestBody
                   )
-                    .then((data) => {})
+                    .then((data) => { })
                     .catch((err) => console.error(err))
                 }
               }
@@ -508,11 +524,11 @@ const GeneralInformationFormPage = () => {
         setValues({
           outlet_code: data?.outlet_code,
           name: data?.name,
-          brand: {value: data?.brand_id, label: data?.brand_name},
-          sub_brand: {value: data?.sub_brand_id, label: data?.sub_brand_name},
-          area: {value: data?.region?.area, label: data?.region?.area},
-          region: {value: data?.region?.region_id, label: data?.region?.region_name},
-          city: {value: data?.region?.city_id, label: data?.region?.city_name},
+          brand: { value: data?.brand_id, label: data?.brand_name },
+          sub_brand: { value: data?.sub_brand_id, label: data?.sub_brand_name },
+          area: { value: data?.region?.area, label: data?.region?.area },
+          region: { value: data?.region?.region_id, label: data?.region?.region_name },
+          city: { value: data?.region?.city_id, label: data?.region?.city_name },
           image_url: data?.image_url,
           address: data?.region?.address,
           phone_number: data?.phone_number,
@@ -580,7 +596,7 @@ const GeneralInformationFormPage = () => {
         const res = await mediaUpload(file)
 
         if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
-          setSelectedFile({...selectedFile, preview: res?.data?.url})
+          setSelectedFile({ ...selectedFile, preview: res?.data?.url })
           setFieldValue('image_url', res?.data?.url)
           // setFileUrl(res?.data?.url)
         }
@@ -612,91 +628,76 @@ const GeneralInformationFormPage = () => {
         <div id='kt_detail_information' className='collapse show'>
           <form className='form' onSubmit={handleSubmit}>
             <div className='card-body border-top p-9'>
-              <div className='row mb-6'>
-                <label className='col-lg-2 col-form-label fw-bold fs-6 required'>
-                  <span className=''>Profile Picture</span>
-                </label>
-                <div className='col-lg-10'>
-                  <style
-                    dangerouslySetInnerHTML={{
-                      __html:
-                        ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
-                    }}
-                  />
-                  <div
-                    className='image-input image-input-empty image-input-outline image-input-placeholder input-image-wrapper w-125px h-125px position-relative'
-                    data-kt-image-input='true'
-                    style={{
-                      backgroundImage: `url(${values.image_url})`,
-                    }}
-                  >
-                    {/*begin::Preview existing avatar*/}
-                    {uploadLoading && (
-                      <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
-                        <div className='spinner-border'>
-                          <span className='sr-only'>Loading...</span>
-                        </div>
-                      </div>
-                    )}
-                    {!values.image_url && (
-                      <img
-                        src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
-                        alt={'No Photo'}
-                        className='image-input-wrapper w-125px h-125px'
-                      />
-                    )}
-                    {/*end::Preview existing avatar*/}
-                    {/*begin::Label*/}
-                    {!isReadOnly ? (
-                      <label
-                        className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                        data-kt-image-input-action='change'
-                        data-bs-toggle='tooltip'
-                        aria-label='Change avatar'
-                        data-bs-original-title='Change avatar'
-                        data-kt-initialized={1}
-                      >
-                        <i className='ki-duotone ki-pencil fs-7'>
-                          <span className='path1' />
-                          <span className='path2' />
-                        </i>
-                        {/*begin::Inputs*/}
-                        <input
-                          type='file'
-                          name='avatar'
-                          accept='.png, .jpg, .jpeg'
-                          onChange={handleFileChange}
-                        />
-                        <input type='hidden' name='avatar_remove' />
-                        {/*end::Inputs*/}
-                      </label>
-                    ) : (
-                      <></>
-                    )}
-                    {/*end::Label*/}
-                    {/*begin::Cancel*/}
-                    <span
-                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                      data-kt-image-input-action='cancel'
-                      data-bs-toggle='tooltip'
-                      aria-label='Cancel avatar'
-                      data-bs-original-title='Cancel avatar'
-                      data-kt-initialized={1}
+              <div className='row col-lg-12 mb-6'>
+                <div className='row col-lg-6'>
+                  <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                    <span className=''>Profile Picture</span>
+                  </label>
+                  <div className='col-lg-8'>
+                    <style
+                      dangerouslySetInnerHTML={{
+                        __html:
+                          ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
+                      }}
+                    />
+                    <div
+                      className='image-input image-input-empty image-input-outline image-input-placeholder input-image-wrapper w-125px h-125px position-relative'
+                      data-kt-image-input='true'
+                      style={{
+                        backgroundImage: `url(${values.image_url})`,
+                      }}
                     >
-                      <i className='ki-duotone ki-cross fs-2'>
-                        <span className='path1' />
-                        <span className='path2' />
-                      </i>{' '}
-                    </span>
-                    {/*end::Cancel*/}
-                    {/*begin::Remove*/}
-                    {!isReadOnly ? (
+                      {/*begin::Preview existing avatar*/}
+                      {uploadLoading && (
+                        <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
+                          <div className='spinner-border'>
+                            <span className='sr-only'>Loading...</span>
+                          </div>
+                        </div>
+                      )}
+                      {!values.image_url && (
+                        <img
+                          src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
+                          alt={'No Photo'}
+                          className='image-input-wrapper w-125px h-125px'
+                        />
+                      )}
+                      {/*end::Preview existing avatar*/}
+                      {/*begin::Label*/}
+                      {!isReadOnly ? (
+                        <label
+                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                          data-kt-image-input-action='change'
+                          data-bs-toggle='tooltip'
+                          aria-label='Change avatar'
+                          data-bs-original-title='Change avatar'
+                          data-kt-initialized={1}
+                        >
+                          <i className='ki-duotone ki-pencil fs-7'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>
+                          {/*begin::Inputs*/}
+                          <input
+                            type='file'
+                            name='avatar'
+                            accept='.png, .jpg, .jpeg'
+                            onChange={handleFileChange}
+                          />
+                          <input type='hidden' name='avatar_remove' />
+                          {/*end::Inputs*/}
+                        </label>
+                      ) : (
+                        <></>
+                      )}
+                      {/*end::Label*/}
+                      {/*begin::Cancel*/}
                       <span
                         className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                        data-kt-image-input-action='remove'
+                        data-kt-image-input-action='cancel'
                         data-bs-toggle='tooltip'
-                        aria-label='Remove avatar'
-                        data-bs-original-title='Remove avatar'
+                        aria-label='Cancel avatar'
+                        data-bs-original-title='Cancel avatar'
                         data-kt-initialized={1}
                       >
                         <i className='ki-duotone ki-cross fs-2'>
@@ -704,11 +705,48 @@ const GeneralInformationFormPage = () => {
                           <span className='path2' />
                         </i>{' '}
                       </span>
-                    ) : (
-                      <></>
-                    )}
-                    {/*end::Remove*/}
+                      {/*end::Cancel*/}
+                      {/*begin::Remove*/}
+                      {!isReadOnly ? (
+                        <span
+                          className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                          data-kt-image-input-action='remove'
+                          data-bs-toggle='tooltip'
+                          aria-label='Remove avatar'
+                          data-bs-original-title='Remove avatar'
+                          data-kt-initialized={1}
+                        >
+                          <i className='ki-duotone ki-cross fs-2'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>{' '}
+                        </span>
+                      ) : (
+                        <></>
+                      )}
+                      {/*end::Remove*/}
+                    </div>
                   </div>
+                </div>
+                <div className='row col-lg-6'>
+                  <label className='col-lg-4 col-form-label fw-bold fs-6'>
+                    <span className=''>QR Outlet</span>
+                  </label>
+                  <div className='col-auto pt-2 pb2' ref={contentRef}>
+                    {data?.guid && <QRCode value={qrValue} size={150} />}
+                  </div>
+                  {data?.guid && <div className='col-auto d-flex align-items-center ms-5'>
+                    <button
+                      className='btn btn-icon btn-active-color-primary btn-sm'
+                      type='button'
+                      onClick={downloadComponentAsImage}
+                    >
+                      <KTSVG
+                        path='/media/icons/duotune/files/fil027.svg'
+                        className='svg-icon-muted svg-icon-3hx me-3'
+                      />
+                    </button>
+                  </div>}
                 </div>
               </div>
               <div className='col-12 mb-10'>
@@ -929,4 +967,4 @@ const GeneralInformationFormPage = () => {
   )
 }
 
-export {GeneralInformationFormPage}
+export { GeneralInformationFormPage }

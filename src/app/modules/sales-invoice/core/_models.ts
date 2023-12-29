@@ -40,6 +40,7 @@ export interface Additional {
   id?: string;
   tax?: number;
   vat?: number;
+  item?: string;
   name?: string;
   amount?: number;
   description?: string;
@@ -111,6 +112,7 @@ export interface TransactionDataOutlet {
 export interface PartnerClass {
   id?: string;
   name?: string;
+  address?: string;
 }
 
 export interface UGrid {

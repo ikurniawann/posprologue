@@ -85,9 +85,9 @@ const TransactionReportInvoice = () => {
                     </a>
                     {/*end::Logo*/}
                     {/*begin::Label*/}
-                    <div className='fw-bold fs-1 text-gray-800 mb-8'>
-                      Laporan Tutup Kasir Keseluruhan
-                    </div>
+                    {/* <div className='fw-bold fs-1 text-gray-800 mb-8'>
+                      Closing Shift Report
+                    </div> */}
                     {/*end::Label*/}
                   </div>
                   {/*end::Top*/}
@@ -96,6 +96,9 @@ const TransactionReportInvoice = () => {
                     {/*begin::Row*/}
                     <div className='row g-5 mb-12'>
                       {/*end::Col*/}
+                      <div className='fw-bold fs-1 text-gray-800 mb-8'>
+                        Closing Shift Report
+                      </div>
                       <div className='col-sm-6'>
                         {/*end::Label*/}
                         <div className='fw-semibold fs-7 text-gray-600 mb-1'>Report Date:</div>
@@ -132,7 +135,7 @@ const TransactionReportInvoice = () => {
                               const products = reportTransaction?.transaction_product?.filter(transaction_product => transaction_product.pic_employee_guid === guid);
 
                               return <tr key={guid + '-main-' + index} className='fs-5'>
-                                <td className='d-flex align-items-center pt-6 text-gray-600'>
+                                <td className='d-flex align-items-start pt-6 text-gray-600'>
                                   <i className='fa fa-genderless text-primary fs-2 me-2' />
                                   <div className='d-flex flex-column'>
                                     <div
@@ -252,275 +255,278 @@ const TransactionReportInvoice = () => {
               </div>
               {/*end::Content*/}
               {/*begin::Sidebar*/}
-              <div className='m-0'>
-                {/*begin::Invoice 2 sidebar*/}
-                <div className='d-print-none border border-dashed border-gray-300 card-rounded w-md-350px p-9 bg-lighten'>
-                  {/*begin::Title*/}
-                  <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>DETAILS</h6>
-                  {/*end::Title*/}
-                  {/*begin::Item*/}
-                  <div className='mb-6'>
-                    <div className='fw-semibold text-gray-600 fs-7'>
-                      Outlet Name:
+
+              <div className='m-0 mt-20'>
+                <div className='m-0 mt-20'>
+                  {/*begin::Invoice 2 sidebar*/}
+                  <div className='d-print-none border border-dashed border-gray-300 card-rounded w-md-350px p-9 bg-lighten'>
+                    {/*begin::Title*/}
+                    <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>DETAILS</h6>
+                    {/*end::Title*/}
+                    {/*begin::Item*/}
+                    <div className='mb-6'>
+                      <div className='fw-semibold text-gray-600 fs-7'>
+                        Outlet Name:
+                      </div>
+                      <div className='fw-bold text-gray-800 fs-6'>
+                        {currentUser?.detail_data?.outlet?.outlet_name ?? ''}
+                      </div>
                     </div>
-                    <div className='fw-bold text-gray-800 fs-6'>
-                      {currentUser?.detail_data?.outlet?.outlet_name ?? ''}
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='mb-6'>
+                      <div className='fw-semibold text-gray-600 fs-7'>
+                        Address Outlet:
+                      </div>
+                      <div className='fw-bold text-gray-800 fs-6'>
+                        {reportTransaction?.outlet?.outlet_address ?? ''}
+                      </div>
                     </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='mb-6'>
+                      <div className='fw-semibold text-gray-600 fs-7'>
+                        Print Date:
+                      </div>
+                      <div className='fw-bold text-gray-800 fs-6'>
+                        {moment().format('DD MMMM yyyy HH:mm')}
+                      </div>
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='m-0'>
+                      <div className='fw-semibold text-gray-600 fs-7'>Printed by:</div>
+                      <div className='fw-bold text-gray-800 fs-6'>{currentUser?.detail_data?.fullname ?? ''}</div>
+                    </div>
+                    {/*end::Item*/}
                   </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='mb-6'>
-                    <div className='fw-semibold text-gray-600 fs-7'>
-                      Address Outlet:
+                  {/*end::Invoice 2 sidebar*/}
+                  {/*begin::Section*/}
+                  <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten mt-8'>
+                    {/*begin::Title*/}
+                    <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>Summary</h6>
+                    {/*end::Title*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Accountname*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Walk In</div>
+                      {/*end::Accountname*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_walk_in ?? 0}</div>
+                      {/*end::Label*/}
                     </div>
-                    <div className='fw-bold text-gray-800 fs-6'>
-                      {reportTransaction?.outlet?.outlet_address ?? ''}
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Accountname*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Cabin</div>
+                      {/*end::Accountname*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_cabin ?? 0}</div>
+                      {/*end::Label*/}
                     </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Accountname*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>In Room</div>
+                      {/*end::Accountname*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_in_room ?? 0}</div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Accountname*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</div>
+                      {/*end::Accountname*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        {reportTransaction?.transaction_product?.length}
+                      </div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Accountname*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Transaction</div>
+                      {/*end::Accountname*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        {reportTransaction?.transaction_summary?.total_transaction ?? 0}
+                      </div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Accountnumber*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</div>
+                      {/*end::Accountnumber*/}
+                      {/*begin::Number*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              reportTransaction?.transaction_summary?.total_subtotal || 0
+                            }
+                          />
+                        </IntlProvider>
+                      </div>
+                      {/*end::Number*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Code*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Discount</div>
+                      {/*end::Code*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              reportTransaction?.transaction_summary?.total_discount_product || 0
+                            }
+                          />
+                        </IntlProvider>
+                      </div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Code*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
+                      {/*end::Code*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              0
+                            }
+                          />
+                        </IntlProvider>
+                      </div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack mb-3'>
+                      {/*begin::Code*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
+                      {/*end::Code*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 0</div>
+                      {/*end::Label*/}
+                    </div>
+                    {/*end::Item*/}
+                    {/*begin::Item*/}
+                    <div className='d-flex flex-stack  mb-3'>
+                      {/*begin::Code*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Grand Total</div>
+                      {/*end::Code*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              reportTransaction?.transaction_summary?.total_grandtotal || 0
+                            }
+                          />
+                        </IntlProvider>
+                      </div>
+                      {/*end::Label*/}
+                    </div>
+                    {isDetail && <div>
+                      <div className='d-flex flex-stack mb-3'>
+                        {/*begin::Code*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue exclude tax and service</div>
+                        {/*end::Code*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>
+                          Rp. <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                reportTransaction?.transaction_summary?.total_revenue_exlcude_tax_service || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </div>
+                        {/*end::Label*/}
+                      </div>
+                      <div className='d-flex flex-stack mb-3'>
+                        {/*begin::Code*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue share to Outlet</div>
+                        {/*end::Code*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>
+                          Rp. <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                reportTransaction?.transaction_summary?.revenue_share_outlet || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </div>
+                        {/*end::Label*/}
+                      </div>
+                      <div className='d-flex flex-stack mb-3'>
+                        {/*begin::Code*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue share to Hotel</div>
+                        {/*end::Code*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>
+                          Rp. <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                reportTransaction?.transaction_summary?.revenue_share_partner || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </div>
+                        {/*end::Label*/}
+                      </div>
+                      <div className='d-flex flex-stack mb-3'>
+                        {/*begin::Code*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service share to Outlet</div>
+                        {/*end::Code*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>
+                          Rp. <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                reportTransaction?.transaction_summary?.service_share_outlet || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </div>
+                        {/*end::Label*/}
+                      </div>
+                      <div className='d-flex flex-stack'>
+                        {/*begin::Code*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service share to Hotel</div>
+                        {/*end::Code*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>
+                          Rp. <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                reportTransaction?.transaction_summary?.service_share_partner || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </div>
+                        {/*end::Label*/}
+                      </div>
+                    </div>}
+                    {/*end::Item*/}
                   </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='mb-6'>
-                    <div className='fw-semibold text-gray-600 fs-7'>
-                      Print Date:
-                    </div>
-                    <div className='fw-bold text-gray-800 fs-6'>
-                      {moment().format('DD MMMM yyyy HH:mm')}
-                    </div>
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='m-0'>
-                    <div className='fw-semibold text-gray-600 fs-7'>Printed by:</div>
-                    <div className='fw-bold text-gray-800 fs-6'>{currentUser?.detail_data?.fullname ?? ''}</div>
-                  </div>
-                  {/*end::Item*/}
+                  {/*end::Section*/}
                 </div>
-                {/*end::Invoice 2 sidebar*/}
-                {/*begin::Section*/}
-                <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten mt-8'>
-                  {/*begin::Title*/}
-                  <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>Summary</h6>
-                  {/*end::Title*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Accountname*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Walk In</div>
-                    {/*end::Accountname*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_walk_in ?? 0}</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Accountname*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Cabin</div>
-                    {/*end::Accountname*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_cabin ?? 0}</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Accountname*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>In Room</div>
-                    {/*end::Accountname*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_in_room ?? 0}</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Accountname*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</div>
-                    {/*end::Accountname*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>
-                      {reportTransaction?.transaction_product?.length}
-                    </div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Accountname*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Transaction</div>
-                    {/*end::Accountname*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>
-                      {reportTransaction?.transaction_summary?.total_transaction ?? 0}
-                    </div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Accountnumber*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Subtotal</div>
-                    {/*end::Accountnumber*/}
-                    {/*begin::Number*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>
-                      Rp. <IntlProvider locale='id'>
-                        <FormattedNumber
-                          value={
-                            reportTransaction?.transaction_summary?.total_subtotal || 0
-                          }
-                        />
-                      </IntlProvider>
-                    </div>
-                    {/*end::Number*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Discount</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>
-                      Rp. <IntlProvider locale='id'>
-                        <FormattedNumber
-                          value={
-                            reportTransaction?.transaction_summary?.total_discount_product || 0
-                          }
-                        />
-                      </IntlProvider>
-                    </div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>
-                      Rp. <IntlProvider locale='id'>
-                        <FormattedNumber
-                          value={
-                            0
-                          }
-                        />
-                      </IntlProvider>
-                    </div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 0</div>
-                    {/*end::Label*/}
-                  </div>
-                  {/*end::Item*/}
-                  {/*begin::Item*/}
-                  <div className='d-flex flex-stack  mb-3'>
-                    {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Grand Total</div>
-                    {/*end::Code*/}
-                    {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>
-                      Rp. <IntlProvider locale='id'>
-                        <FormattedNumber
-                          value={
-                            reportTransaction?.transaction_summary?.total_grandtotal || 0
-                          }
-                        />
-                      </IntlProvider>
-                    </div>
-                    {/*end::Label*/}
-                  </div>
-                  {isDetail && <div>
-                    <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue exclude tax and service</div>
-                      {/*end::Code*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>
-                        Rp. <IntlProvider locale='id'>
-                          <FormattedNumber
-                            value={
-                              reportTransaction?.transaction_summary?.total_revenue_exlcude_tax_service || 0
-                            }
-                          />
-                        </IntlProvider>
-                      </div>
-                      {/*end::Label*/}
-                    </div>
-                    <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue share to Outlet</div>
-                      {/*end::Code*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>
-                        Rp. <IntlProvider locale='id'>
-                          <FormattedNumber
-                            value={
-                              reportTransaction?.transaction_summary?.revenue_share_outlet || 0
-                            }
-                          />
-                        </IntlProvider>
-                      </div>
-                      {/*end::Label*/}
-                    </div>
-                    <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue share to Hotel</div>
-                      {/*end::Code*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>
-                        Rp. <IntlProvider locale='id'>
-                          <FormattedNumber
-                            value={
-                              reportTransaction?.transaction_summary?.revenue_share_partner || 0
-                            }
-                          />
-                        </IntlProvider>
-                      </div>
-                      {/*end::Label*/}
-                    </div>
-                    <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service share to Outlet</div>
-                      {/*end::Code*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>
-                        Rp. <IntlProvider locale='id'>
-                          <FormattedNumber
-                            value={
-                              reportTransaction?.transaction_summary?.service_share_outlet || 0
-                            }
-                          />
-                        </IntlProvider>
-                      </div>
-                      {/*end::Label*/}
-                    </div>
-                    <div className='d-flex flex-stack'>
-                      {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service share to Hotel</div>
-                      {/*end::Code*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>
-                        Rp. <IntlProvider locale='id'>
-                          <FormattedNumber
-                            value={
-                              reportTransaction?.transaction_summary?.service_share_partner || 0
-                            }
-                          />
-                        </IntlProvider>
-                      </div>
-                      {/*end::Label*/}
-                    </div>
-                  </div>}
-                  {/*end::Item*/}
-                </div>
-                {/*end::Section*/}
               </div>
               {/*end::Sidebar*/}
             </div>

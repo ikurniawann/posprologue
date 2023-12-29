@@ -2,6 +2,7 @@ import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import SalesInvoiceListWrapper from './sales-invoice-list/SalesInvoiceList'
 import SalesInvoiceEditWrapper from './sales-invoice-edit/SalesInvoiceEdit'
+import SalesInvoicePrintWrapper from './sales-invoice-print/SalesInvoicePrint'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Invoice',
@@ -80,6 +81,15 @@ const SalesInvoicePage = () => {
             <>
               <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Payment Sales Invoice</PageTitle>
               <SalesInvoiceEditWrapper />
+            </>
+          }
+        />
+        <Route
+          path='/sales-invoice/print/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Print Sales Invoice</PageTitle>
+              <SalesInvoicePrintWrapper />
             </>
           }
         />
