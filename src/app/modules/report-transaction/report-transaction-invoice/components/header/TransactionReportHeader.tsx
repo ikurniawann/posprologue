@@ -39,9 +39,10 @@ const TransactionReportHeader = () => {
   return <>
     <div className='card-header border-0 pt-6'>
       <div className='row'>
+        <label className='required form-label'>Select Date</label>
         <div className='d-flex align-items-center position-relative my-1 col-lg-6'>
           <div className='col-4 me-4'>
-            <label className='required form-label'>From</label>
+            {/* <label className='required form-label'>From</label> */}
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
                 startDate={moment().format('MM/dd/yyyy HH:mm')}
@@ -76,7 +77,7 @@ const TransactionReportHeader = () => {
                 )} */}
           </div>
           <div className='col-4 me-6'>
-            <label className='required form-label'>To</label>
+            {/* <label className='required form-label'>To</label> */}
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
                 startDate={moment().format('MM/dd/yyyy HH:mm')}
@@ -112,7 +113,7 @@ const TransactionReportHeader = () => {
           </div>
           <div className='d-flex align-items-end'>
             <button
-              className='btn btn-primary btn-sm me-5'
+              className='btn btn-outline btn-outline-primary btn-outline-default me-5'
               type='button'
               disabled={!fromDate! || !toDate!}
               onClick={() => {
@@ -129,16 +130,16 @@ const TransactionReportHeader = () => {
               type='button'
               disabled={!start! || !end!}
               onClick={() => setShowCloseModal(true)}
-              className='btn btn-danger fw-bold px-6 me-3'
+              className='btn btn-primary fw-bold px-6 me-3'
               data-kt-menu-dismiss='true'
               data-kt-user-table-filter='filter'
             >
-              Close
+              Close Report
             </button>
             <Dropdown>
               <DropdownButton
                 disabled={!start! || !end!}
-                variant="success"
+                variant="secondary"
                 id="dropdown-basic-button"
                 title="Print">
                 <Dropdown.Item>

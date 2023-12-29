@@ -1,20 +1,25 @@
 import { DetailResponseProvider } from "../core/DetailResponseProvider"
+import { SalesInvoicePrintProvider } from "../core/RequestProvider"
 import { SalesInvoiceForm } from "./components/SalesInvoiceForm"
+import { SalesInvoicePrintHeader } from "./components/SalesInvoicePrintHeader"
 
 const SalesInvoicePrint = () => {
-    return (
-      <>
-        <SalesInvoiceForm />
-      </>
-    )
-  }
-  
-  const SalesInvoicePrintWrapper = () => {
-    return (
+  return (
+    <>
+      <SalesInvoicePrintHeader />
+      <SalesInvoiceForm />
+    </>
+  )
+}
+
+const SalesInvoicePrintWrapper = () => {
+  return (
+    <SalesInvoicePrintProvider>
       <DetailResponseProvider>
         <SalesInvoicePrint />
-      </DetailResponseProvider> 
-    )
-  }
-  
-  export default SalesInvoicePrintWrapper
+      </DetailResponseProvider>
+    </SalesInvoicePrintProvider>
+  )
+}
+
+export default SalesInvoicePrintWrapper

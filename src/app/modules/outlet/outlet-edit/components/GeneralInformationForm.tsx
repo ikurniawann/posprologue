@@ -152,7 +152,7 @@ const GeneralInformationFormPage = () => {
   } = useOutletForm()
   const { data, refetch } = useDetailResponse()
 
-  const qrValue = process.env.REACT_APP_BASE_API_URL + '/order/' + data?.guid
+  const qrValue = 'https://alaya.wit.id/order/' + data?.guid
 
   function downloadComponentAsImage() {
     html2canvas(contentRef!.current!).then((canvas) => {
@@ -742,7 +742,7 @@ const GeneralInformationFormPage = () => {
                       onClick={downloadComponentAsImage}
                     >
                       <KTSVG
-                        path='/media/icons/duotune/files/fil010.svg'
+                        path='/media/icons/duotune/files/fil027.svg'
                         className='svg-icon-muted svg-icon-3hx me-3'
                       />
                     </button>
