@@ -60,7 +60,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   }
 
   const logout = () => {
-    doLogout()
+    doLogout().catch((err) => console.error(err))
     saveAuth(undefined)
     setCurrentUser(undefined)
   }
