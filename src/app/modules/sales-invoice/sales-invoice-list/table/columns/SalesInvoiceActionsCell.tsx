@@ -44,21 +44,21 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
         <DropdownButton id="dropdown-basic-button" title="Action">
           <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/detail/${id}`} className='link-primary'>
-              <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
+              <a href='#' className='text-dark'>
                 View
               </a>
             </Link>
           </Dropdown.Item>
           {salesInvoice.status === 'paid' && <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/print/${id}`} className='link-primary'>
-              <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
+              <a href='#' className='text-dark'>
                 Print
               </a>
             </Link>
           </Dropdown.Item>}
           {salesInvoice.status !== 'deleted' && <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/edit/${id}`} className='link-primary'>
-              <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
+              <a href='#' className='text-dark'>
                 Edit
               </a>
             </Link>
@@ -69,15 +69,13 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
               salesInvoice.status === 'partial') &&
             <Dropdown.Item>
               <Link to={`/invoice/sales-invoice/payment/${id}`} className='link-primary'>
-                <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
+                <a href='#' className='text-dark'>
                   Payment
                 </a>
               </Link>
             </Dropdown.Item>}
           {salesInvoice.status !== 'deleted' && <Dropdown.Item>
-            <button
-              className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
-              type='button'
+            <div 
               onClick={() => {
                 swal
                   ?.fire({
@@ -106,10 +104,11 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
                       })
                     }
                   })
-              }}
-            >
-              Delete
-            </button>
+              }}>
+            <a href='#' className='text-dark'>
+                  Delete
+                </a>
+            </div>
           </Dropdown.Item>}
         </DropdownButton>
       </Dropdown>
