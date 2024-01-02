@@ -54,7 +54,7 @@ const ProductPriceListToolbar = () => {
         if (!x.price_guid && x.price && x.price?.toString().length) {
           createPrice.push(x)
         } else {
-          updatePrice.push(x)
+          if (x.price_guid && x.price && x.price?.toString().length) updatePrice.push(x)
         }
       })
 
