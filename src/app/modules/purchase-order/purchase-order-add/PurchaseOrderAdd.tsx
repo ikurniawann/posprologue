@@ -26,6 +26,8 @@ import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseP
 import {PurchaseOrderFormProvider, usePurchaseOrderForm} from '../core/PurchaseOrderFormProvider'
 import clsx from 'clsx'
 import {useAuth} from '../../auth'
+import {useSwal} from '@/app/core/SwalProvider'
+import {toast} from 'react-toastify'
 
 const purchaseOrderInitialValues = {
   outlet: null,
@@ -91,6 +93,7 @@ const PurchaseOrderAdd = () => {
   const {data} = useDetailResponse()
   const {toDelete} = usePurchaseOrderForm()
   const {currentUser} = useAuth()
+  const {swal} = useSwal()
 
   const navigate = useNavigate()
   const statusRef = useRef<string>('draft')
@@ -198,6 +201,9 @@ const PurchaseOrderAdd = () => {
               }
 
               await createApprovalLog(createApprovalLogBody)
+            }
+            if (statusRef.current === 'finished') {
+              toast.success('PO berhasil di-close')
             }
             navigate('/raw-material/purchase-order/list')
           }
@@ -371,7 +377,7 @@ const PurchaseOrderAdd = () => {
                   }}
                 />
                 {Boolean(errors.outlet) && Boolean(touched.outlet) && (
-                  <span className='text-danger mt-2'>{errors.outlet}</span>
+                  <span className='text-danger mt-2'>{String(errors.outlet)}</span>
                 )}
               </div>
               <div className='col-6'>
@@ -396,7 +402,7 @@ const PurchaseOrderAdd = () => {
                   }}
                 />
                 {Boolean(errors.supplier) && Boolean(touched.supplier) && (
-                  <span className='text-danger mt-2'>{errors.supplier}</span>
+                  <span className='text-danger mt-2'>{String(errors.supplier)}</span>
                 )}
               </div>
               <div className='col-4'>
@@ -580,6 +586,35 @@ const PurchaseOrderAdd = () => {
           )}
           {!isReadOnly && (
             <>
+              {data?.po_status === 'in process' && (
+                <button
+                  className='btn btn-light-primary border border-primary'
+                  disabled={!isValid}
+                  onClick={() => {
+                    swal
+                      ?.fire({
+                        html: 'Apakah anda yakin ingin close PO ini?',
+                        icon: 'warning',
+                        buttonsStyling: false,
+                        confirmButtonText: 'Ya',
+                        cancelButtonText: 'Tidak, batal',
+                        showCancelButton: true,
+                        customClass: {
+                          confirmButton: 'btn fw-bold btn-danger',
+                          cancelButton: 'btn fw-bold btn-active-light-primary',
+                        },
+                      })
+                      .then(async (value) => {
+                        if (value.isConfirmed) {
+                          statusRef.current = 'finished'
+                          handleSubmit()
+                        }
+                      })
+                  }}
+                >
+                  Close
+                </button>
+              )}
               <button
                 className='btn btn-light-primary border border-primary'
                 disabled={!isValid}

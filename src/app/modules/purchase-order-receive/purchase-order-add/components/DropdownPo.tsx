@@ -35,8 +35,8 @@ const DropdownPo: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
           set_due_date_receive: false,
           due_date_receive_from: null, // Format : yyyy-mm-ddThh:mm:ssZ
           due_date_receive_to: null, // Format : yyyy-mm-ddThh:mm:ssZ
-          set_po_status: false,
-          status: [], // LoV : {"draft","waiting for approval","approved","in process", "finished"}
+          set_po_status: true,
+          status: ['in process'], // LoV : {"draft","waiting for approval","approved","in process", "finished"}
           set_has_outstanding_quantity: false,
           has_outstanding_quantity: false,
           set_remarks: false,
@@ -54,7 +54,6 @@ const DropdownPo: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
       const resp = await getPurchaseOrders(body)
       if (resp?.response?.data) {
         const {data} = resp.response
-        console.log({data})
         return {
           options: data?.map((x) => ({label: x.po_number, value: x.guid, data: x})),
           hasMore: page < (resp?.response?.total_page || 0),
