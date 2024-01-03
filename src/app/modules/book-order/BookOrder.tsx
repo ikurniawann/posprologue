@@ -1,7 +1,7 @@
 'use client'
 
 import {capitalizeEachWord} from '@/app/utils'
-import {EMPLOYEE_JOB_ID} from '@/_metronic/helpers'
+import {EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID} from '@/_metronic/helpers'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import moment from 'moment'
 import {FC, useEffect, useMemo, useState} from 'react'
@@ -150,7 +150,7 @@ const BookOrderPage: FC = () => {
           outlet_id: outlet?.outlet_guid,
           set_outlet_id: Boolean(outlet?.outlet_guid),
           set_job_id: true,
-          job_id: [EMPLOYEE_JOB_ID],
+          job_id: [EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID],
           // outlet_guid: selectedOutlet?.guid,
           // set_outlet_guid: true
         },
