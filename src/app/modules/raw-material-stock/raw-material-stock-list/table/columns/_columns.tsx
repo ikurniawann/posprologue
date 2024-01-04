@@ -30,7 +30,7 @@ const rawMaterialStockColumns: ReadonlyArray<Column<RawMaterialStock>> = [
   },
   {
     Header: (props) => (
-      <RawMaterialStockCustomHeader tableProps={props} title='Code' className='min-w-125px pb-3' />
+      <RawMaterialStockCustomHeader tableProps={props} title='Barcode' className='min-w-125px pb-3' />
     ),
     id: 'code',
     Cell: ({ ...props }) => (

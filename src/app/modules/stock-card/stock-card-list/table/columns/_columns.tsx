@@ -23,12 +23,19 @@ const stockCardColumns: ReadonlyArray<Column<StockCard>> = [
     Header: (props) => <StockCardCustomHeader tableProps={props} title='Raw Material' className='min-w-125px' />,
     id: 'raw_material',
     Cell: (props) => {
-      return <label>{props.data[props.row.index].raw_material_name+' ('+props.data[props.row.index].category_name+') '}</label>
+      return <div className='d-flex flex-column min-w-150px'>
+        <span className='fw-normal'>{props.data[props.row.index].raw_material_name}</span>
+        <span className='text-muted'>{props.data[props.row.index].category_name}</span>
+      </div>
     },
   },
   {
     Header: (props) => <StockCardCustomHeader tableProps={props} title='Saldo Awal' className='min-w-125px' />,
     accessor: 'saldo_awal',
+  },
+  {
+    Header: (props) => <StockCardCustomHeader tableProps={props} title='Saldo Akhir' className='min-w-125px' />,
+    accessor: 'saldo_akhir',
   },
   {
     Header: (props) => <StockCardCustomHeader tableProps={props} title='In' className='min-w-125px' />,
