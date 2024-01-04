@@ -67,7 +67,7 @@ export const initialFilter: BaseRequest<FilterRawMaterialStock> = {
     set_category_id: false,
     category_id: [],
     set_stock_status: false,
-    stock_status: "below minimal" // "above minimal" atau "below minimal"
+    stock_status: "" // "above minimal" atau "below minimal"
   },
   limit: 10,
   page: 1,

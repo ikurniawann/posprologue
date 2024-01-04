@@ -7,7 +7,8 @@ import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { getProductCategoryDropdown } from '@/app/core/product/product-category/_requests'
-import { initialFilter as inititalFilterCategory } from '@/app/modules/product-category/core/_models'
+import { getRawMaterialCategories } from '@/app/modules/raw-material-category/core/_requests'
+import { initialFilter as inititalFilterCategory } from '@/app/modules/raw-material-category/core/_models'
 
 const optionsStockStatus = [
   { value: 'below minimal', label: 'Below Minimal' },
@@ -58,11 +59,11 @@ const RawMaterialStockListFilter= () => {
       const requestBody = inititalFilterCategory
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      const data = await getProductCategoryDropdown(requestBody)
+      const data = await getRawMaterialCategories(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
-        value: item.id,
+        value: item.guid,
         label: item.name,
       }))
 
@@ -107,12 +108,12 @@ const RawMaterialStockListFilter= () => {
           <PropagateWrapper>
             {/* begin::Input group */}
             <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>SKU/Barcode:</label>
+              <label className='form-label fs-6 fw-bold'>Barcode:</label>
               <input
                 type='text'
                 data-kt-user-table-filter='search'
                 className='form-control form-control-solid'
-                placeholder='SKU/Barcode'
+                placeholder='Barcode'
                 value={filterValue?.barcode}
                 onChange={(e: any) => setFilterValue({ ...filterValue, barcode: e.target.value, set_barcode: e.target.value !== null })}
               />
@@ -136,10 +137,8 @@ const RawMaterialStockListFilter= () => {
               <label className='form-label fs-6 fw-bold'>Category:</label>
               <DropdownAsyncSelect
                 loadOptions={loadCategory}
-                isMulti
-                value={filterValue?.category_id} 
-                onChange={(newValue: any) => setFilterValue({ ...filterValue, 'category_id': newValue, set_category_id: true })}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, category_id: e.value, category_name: e.label, set_category_id: true })}
+                value={(filterValue?.category_id ?? []).length > 0? filterValue?.category_id![0] : null} 
+                onChange={(newValue: any) => setFilterValue({ ...filterValue, 'category_id': [newValue], set_category_id: true })}
                 placeholder='Select Category'
               />
             </div>
