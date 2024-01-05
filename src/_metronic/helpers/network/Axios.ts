@@ -42,13 +42,16 @@ axios.interceptors.response.use(undefined, async (error) => {
     // token not provided
     if (message === API_MESSAGE.TOKEN_NOT_FOUND) {
       const token = await auth.fetchToken()
-      config._retry = true
-      config.headers = {
-        ...config.headers,
-        token,
-        'Content-Type': 'application/json',
+
+      if (token) {
+        config._retry = true
+        config.headers = {
+          ...config.headers,
+          token,
+          'Content-Type': 'application/json',
+        }
+        return axios.request(config)
       }
-      return axios.request(config)
     }
 
     // token expired
