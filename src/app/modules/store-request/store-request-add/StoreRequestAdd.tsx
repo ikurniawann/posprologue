@@ -15,6 +15,7 @@ import { createStoreRequest } from '../core/_requests'
 import { DropdownOutlet } from './components/DropdownOutlet'
 import { DropdownPic } from './components/DropdownPic'
 import { RowDetails } from './components/RowDetails'
+import { createApprovalLog } from '../../purchase-order/core/_requests'
 
 const storeRequestInitialValues = {
   outlet: null,
@@ -110,7 +111,7 @@ const StoreRequestAdd = () => {
             receive: 0,
             subtotal_receive: 0,
           })),
-          status_store_request: statusRef.current === 'draft' ? 'Draft Store Request' : statusRef.current,
+          status_store_request: statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
         }
 
         if (id) {
@@ -200,12 +201,12 @@ const StoreRequestAdd = () => {
               workflow_id: WORKFLOW.STORE_REQUEST,
               request_value_id: res?.response?.data?.guid,
               request_value_data: res?.response?.data,
-              reference_document: res?.response?.data?.po_number,
+              reference_document: res?.response?.data?.store_request_number,
               remarks: body.remarks,
-              status: 'Waiting For Approval',
+              status: 'waiting for approval',
             }
 
-            // await createApprovalLog(createApprovalLogBody)
+            await createApprovalLog(createApprovalLogBody)
           }
           navigate('/raw-material/store-request/request/list')
         }

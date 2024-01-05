@@ -259,8 +259,8 @@ const StoreRequestApprovalAdd = () => {
   useEffect(() => {
     if (data) {
       let outputRequestDateString = ''
-      if (data.request_value_data?.po_date) {
-        const momentEnd = moment(data.request_value_data?.po_date)
+      if (data.request_value_data?.request_date) {
+        const momentEnd = moment(data.request_value_data?.request_date)
         const inputEndDate = new Date(momentEnd.toLocaleString())
         requestDateRef.current.setStartDate(inputEndDate)
         outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
@@ -278,26 +278,26 @@ const StoreRequestApprovalAdd = () => {
           label: data?.request_value_data?.outlet_name,
           value: data?.request_value_data?.outlet_id,
         },
-        pic: {label: data?.request_value_data?.pic_name, value: data?.request_value_data?.pic_id},
+        pic: {label: data?.request_value_data?.pic_request_name, value: data?.request_value_data?.pic_request_id},
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remarks,
-        details: data?.request_value_data?.po_details?.map((x) => ({
-          id: x.guid,
+        details: data?.request_value_data?.detail?.map((x) => ({
+          id: x.store_request_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
-            large_unit_id: x.unit_type === 'large' ? x.unit_large_id : '',
-            large_unit_name: x.unit_type === 'large' ? x.unit_large_name : '',
-            small_unit_id: x.unit_type === 'small' ? x.unit_large_id : '',
-            small_unit_name: x.unit_type === 'small' ? x.unit_large_name : '',
+            large_unit_id: x.unit_type === 'large' ? x.unit_id : '',
+            large_unit_name: x.unit_type === 'large' ? x.unit_name : '',
+            small_unit_id: x.unit_type === 'small' ? x.unit_id : '',
+            small_unit_name: x.unit_type === 'small' ? x.unit_name : '',
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
           },
           category: '',
-          quantity: Math.round(x.quantity || 0),
+          quantity: Math.round(x.request || 0),
           unit: {
-            label: x.unit_large_name,
-            value: x.unit_large_id,
+            label: x.unit_name,
+            value: x.unit_id,
             other: x.unit_type,
           },
         })),
@@ -381,7 +381,7 @@ const StoreRequestApprovalAdd = () => {
             //     confirmButton: 'btn fw-bold btn-primary',
             //   },
             // })
-            navigate('/raw-material/purchase-order/approval/list')
+            navigate('/raw-material/store-request/approval/list')
             return
           }
 
