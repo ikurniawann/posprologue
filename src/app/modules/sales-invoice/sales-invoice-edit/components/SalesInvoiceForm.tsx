@@ -27,6 +27,9 @@ import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { formatRupiah, removeDots } from '@/app/utils'
 import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
 import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
+import { Summary } from '@/app/modules/report-transaction/core/_models'
+import { SalesInvoice } from '../../core/_models'
+import { getReportTransactionCloseds } from '@/app/modules/report-transaction/core/_requests'
 
 const optionsStatusInvoice = [
   { value: 'draft', label: 'Draft' },
@@ -202,16 +205,15 @@ const SalesInvoiceForm: FC = () => {
   const [additionals, setAdditionals] = useState<any>([])
   const [discounts, setDiscounts] = useState<any>([])
   const [valuePayment, setValuePayment] = useState(paymentInvoiceInitialValue)
+  const [summary, setSummary] = useState<Summary>()
+  const [salesInvoice, setSalesInvoice] = useState<SalesInvoice>()
 
-  const additionalRef = useRef(null);
+  const additionalRef = useRef(null)
 
-  const sumRevenue = transactions?.reduce((accumulator, currentValue) => accumulator + currentValue?.grandtotal!, 0)
-  const sumTax = transactions?.reduce((accumulator, currentValue) => accumulator + currentValue?.additional_amount_tax!, 0)
-  const sumService = transactions?.reduce((accumulator, currentValue) => accumulator + currentValue?.additional_amount_service!, 0)
-  const sumRevenueExcludeTaxService = transactions?.reduce((accumulator, currentValue) => accumulator + currentValue?.revenue_exlcude_tax_service!, 0)
-  const revenueSharedOutlet = 0
-  const serviceChargeOutlet = 0
-  const serviceChargePartner = 0
+  const sumAdditional = salesInvoice?.additional?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
+  const sumDiscount = salesInvoice?.discount?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
+
+  const sumGrandTotal = (summary?.total_revenue_share_to_outlet ?? 0) + (summary?.total_service_share_to_outlet ?? 0) + (sumAdditional ?? 0) - (summary?.total_service_share_to_partner ?? 0) - (sumDiscount ?? 0)
 
   const isBrowser = () => typeof window !== 'undefined'; //The approach recommended by Next.js
 
@@ -259,12 +261,12 @@ const SalesInvoiceForm: FC = () => {
         return
       }
 
-      values.tax = sumTax
-      values.service_fee = sumService
-      values.revenue = sumRevenue
-      values.grand_total = sumRevenue
-      values.revenue_excluded_tax_service = sumRevenueExcludeTaxService
-      values.outstanding = sumRevenue
+      values.tax = summary?.total_tax || 0
+      values.service_fee = summary?.total_service || 0
+      values.revenue = summary?.total_revenue_onhand || 0
+      values.grand_total = summary?.total_grandtotal || 0
+      values.revenue_excluded_tax_service = summary?.total_revenue_exclude_tax_service || 0
+      values.outstanding = 0
       values.invoice_detail = transactions
       values.total_additional = sumAdditional
       values.total_discount = sumDiscount
@@ -334,8 +336,8 @@ const SalesInvoiceForm: FC = () => {
     setValuePayment({ ...valuePayment, Amount: price })
   }
 
-  const sumAdditional = values.invoice_additional?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
-  const sumDiscount = values.invoice_discount?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
+  // const sumAdditional = values.invoice_additional?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
+  // const sumDiscount = values.invoice_discount?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
 
   useEffect(() => {
     const formattedStartDate = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
@@ -410,8 +412,31 @@ const SalesInvoiceForm: FC = () => {
       if (location?.pathname?.includes('/payment')) {
         setIsPayment(true)
       }
+      setSalesInvoice(data!)
+      getClosedShiftList(data!)
     }
   }, [response])
+
+  const getClosedShiftList = async (salesInvoice: SalesInvoice) => {
+
+    try {
+      const res = await getReportTransactionCloseds({
+        set_outlet_guid: true,
+        outlet_guid: [salesInvoice?.outlet?.id!],
+        start_date: moment(salesInvoice.invoice_date).toDate(),
+        end_date: moment(salesInvoice.invoice_due_date).toDate()
+      })
+      // const res = await getReportTransactionCloseds({
+      //   set_outlet_guid: false,
+      //   outlet_guid: [salesInvoice?.outlet?.id!],
+      //   start_date: moment('2023-12-01T08:00:00Z').toDate(),
+      //   end_date: moment('2023-12-28T23:00:00Z').toDate()
+      // })
+
+      setSummary(res?.response?.data?.summary ? res?.response?.data?.summary[0] : null!)
+
+    } catch (error) { }
+  }
 
   useEffect(() => {
     if (location?.pathname?.includes('/detail') || location?.pathname?.includes('/payment')) {
@@ -788,77 +813,201 @@ const SalesInvoiceForm: FC = () => {
                     {/*begin::Title*/}
                     <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>SUMMARY</h6>
                     {/*end::Title*/}
-                    {/*begin::Item*/}
                     <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Accountnumber*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue</div>
-                      {/*end::Accountnumber*/}
-                      {/*begin::Number*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>
-                        Rp. <IntlProvider locale='id'>
-                          <FormattedNumber
-                            value={
-                              sumRevenue || 0
-                            }
-                          />
-                        </IntlProvider>
-                      </div>
-                      {/*end::Number*/}
+                    {/*begin::Accountname*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue</div>
+                    {/*end::Accountname*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                      Rp. <IntlProvider locale='id'>
+                        <FormattedNumber
+                          value={
+                            summary?.total_revenue_onhand || 0
+                          }
+                        />
+                      </IntlProvider>
                     </div>
-                    {/*end::Item*/}
-                    {/*begin::Item*/}
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                      Rp. <IntlProvider locale='id'>
+                        <FormattedNumber
+                          value={
+                            summary?.total_tax || 0
+                          }
+                        />
+                      </IntlProvider>
+                    </div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service Charge</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                      Rp. <IntlProvider locale='id'>
+                        <FormattedNumber
+                          value={
+                            summary?.total_service || 0
+                          }
+                        />
+                      </IntlProvider>
+                    </div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  <div
+                    className='d-flex flex-stack mb-3 border-bottom-dashed w-100 pb-3'
+                    style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue Exclude Tax and Service</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                      Rp. <IntlProvider locale='id'>
+                        <FormattedNumber
+                          value={
+                            summary?.total_revenue_exclude_tax_service || 0
+                          }
+                        />
+                      </IntlProvider>
+                    </div>
+                    {/*end::Label*/}
+                  </div>
+                  { <div>
                     <div className='d-flex flex-stack mb-3'>
                       {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Tax</div>
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue Share to Outlet</div>
                       {/*end::Code*/}
                       {/*begin::Label*/}
                       <div className='text-end fw-bold fs-6 text-gray-800'>
                         Rp. <IntlProvider locale='id'>
                           <FormattedNumber
                             value={
-                              sumTax || 0
+                              summary?.total_revenue_share_to_outlet || 0
                             }
                           />
                         </IntlProvider>
                       </div>
                       {/*end::Label*/}
                     </div>
-                    {/*end::Item*/}
-                    {/*begin::Item*/}
                     <div className='d-flex flex-stack mb-3'>
                       {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue Share to Hotel</div>
                       {/*end::Code*/}
                       {/*begin::Label*/}
                       <div className='text-end fw-bold fs-6 text-gray-800'>
                         Rp. <IntlProvider locale='id'>
                           <FormattedNumber
                             value={
-                              sumService || 0
+                              summary?.total_revenue_share_to_partner || 0
                             }
                           />
                         </IntlProvider>
                       </div>
                       {/*end::Label*/}
                     </div>
-                    {/*end::Item*/}
-                    {/*begin::Item*/}
                     <div className='d-flex flex-stack mb-3'>
                       {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Revenue exclude Tax Service</div>
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service Charge to Outlet</div>
                       {/*end::Code*/}
                       {/*begin::Label*/}
                       <div className='text-end fw-bold fs-6 text-gray-800'>
                         Rp. <IntlProvider locale='id'>
                           <FormattedNumber
                             value={
-                              sumRevenueExcludeTaxService || 0
+                              summary?.total_service_share_to_outlet || 0
                             }
                           />
-                        </IntlProvider></div>
+                        </IntlProvider>
+                      </div>
                       {/*end::Label*/}
                     </div>
-                    {/*end::Item*/}
+                    <div
+                      className='d-flex flex-stack mb-3 border-bottom-dashed w-100 pb-3'
+                      style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}>
+                      {/*begin::Code*/}
+                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service Charge to Hotel</div>
+                      {/*end::Code*/}
+                      {/*begin::Label*/}
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                        Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              summary?.total_service_share_to_partner || 0
+                            }
+                          />
+                        </IntlProvider>
+                      </div>
+                      {/*end::Label*/}
+                    </div>
+                  </div>}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Additional</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                      Rp. <IntlProvider locale='id'>
+                        <FormattedNumber
+                          value={
+                            sumAdditional || 0
+                          }
+                        />
+                      </IntlProvider>
+                    </div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div
+                    className='d-flex flex-stack mb-3 border-bottom-dashed w-100 pb-3'
+                    style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Discount</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                      Rp. <IntlProvider locale='id'>
+                        <FormattedNumber
+                          value={
+                            sumDiscount || 0
+                          }
+                        />
+                      </IntlProvider>
+                    </div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
+                  {/*begin::Item*/}
+                  <div className='d-flex flex-stack  mb-3'>
+                    {/*begin::Code*/}
+                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Grand Total</div>
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                      Rp. <IntlProvider locale='id'>
+                        <FormattedNumber
+                          value={
+                            sumGrandTotal || 0
+                          }
+                        />
+                      </IntlProvider>
+                    </div>
+                    {/*end::Label*/}
+                  </div>
+                  {/*end::Item*/}
                   </div>
                 </div>
               </div>

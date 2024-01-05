@@ -355,6 +355,11 @@ const PurchaseOrderAdd = () => {
       .catch((err) => console.error(err))
   }
 
+  const isInProcess = useMemo(() => {
+    if (!data) return false
+    return data?.po_status === 'in process'
+  }, [data])
+
   return (
     <>
       <FormikProvider value={formik}>
@@ -584,37 +589,37 @@ const PurchaseOrderAdd = () => {
               Process Order
             </button>
           )}
+          {isInProcess && (
+            <button
+              className='btn btn-light-primary border border-primary'
+              disabled={!isValid}
+              onClick={() => {
+                swal
+                  ?.fire({
+                    html: 'Apakah anda yakin ingin close PO ini?',
+                    icon: 'warning',
+                    buttonsStyling: false,
+                    confirmButtonText: 'Ya',
+                    cancelButtonText: 'Tidak, batal',
+                    showCancelButton: true,
+                    customClass: {
+                      confirmButton: 'btn fw-bold btn-danger',
+                      cancelButton: 'btn fw-bold btn-active-light-primary',
+                    },
+                  })
+                  .then(async (value) => {
+                    if (value.isConfirmed) {
+                      statusRef.current = 'finished'
+                      handleSubmit()
+                    }
+                  })
+              }}
+            >
+              Finish
+            </button>
+          )}
           {!isReadOnly && (
             <>
-              {data?.po_status === 'in process' && (
-                <button
-                  className='btn btn-light-primary border border-primary'
-                  disabled={!isValid}
-                  onClick={() => {
-                    swal
-                      ?.fire({
-                        html: 'Apakah anda yakin ingin close PO ini?',
-                        icon: 'warning',
-                        buttonsStyling: false,
-                        confirmButtonText: 'Ya',
-                        cancelButtonText: 'Tidak, batal',
-                        showCancelButton: true,
-                        customClass: {
-                          confirmButton: 'btn fw-bold btn-danger',
-                          cancelButton: 'btn fw-bold btn-active-light-primary',
-                        },
-                      })
-                      .then(async (value) => {
-                        if (value.isConfirmed) {
-                          statusRef.current = 'finished'
-                          handleSubmit()
-                        }
-                      })
-                  }}
-                >
-                  Close
-                </button>
-              )}
               <button
                 className='btn btn-light-primary border border-primary'
                 disabled={!isValid}

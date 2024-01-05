@@ -439,6 +439,11 @@ const PurchaseOrderAdd = () => {
                                             }
                                           }}
                                         />
+                                        <span
+                                          className='input-group-text'
+                                          style={{fontSize: 12}}
+                                          id='qty'
+                                        >{`${values.details[i].raw_material?.unit_large_name}`}</span>
                                       </div>
                                     </div>
                                     <span className='text-danger' style={{fontSize: 10}}>
@@ -483,6 +488,11 @@ const PurchaseOrderAdd = () => {
                                             }
                                           }}
                                         />
+                                        <span
+                                          className='input-group-text'
+                                          style={{fontSize: 12}}
+                                          id='qty'
+                                        >{`${values.details[i].raw_material?.unit_large_name}`}</span>
                                       </div>
                                     </div>
                                     <span className='text-danger' style={{fontSize: 10}}>
@@ -525,6 +535,11 @@ const PurchaseOrderAdd = () => {
                                           }
                                         }}
                                       />
+                                      <span
+                                        className='input-group-text'
+                                        style={{fontSize: 12}}
+                                        id='qty'
+                                      >{`${values.details[i].raw_material?.unit_large_name}`}</span>
                                     </div>
                                   </div>
                                 )}

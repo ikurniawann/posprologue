@@ -31,7 +31,7 @@ import {initialFilter as initialFilterEmployee} from '../../human-resources/empl
 import {useBookOrder} from '../core/BookOrderProvider'
 import {toast} from 'react-toastify'
 import {isAxiosError} from 'axios'
-import {EMPLOYEE_JOB_ID} from '@/_metronic/helpers'
+import {EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID} from '@/_metronic/helpers'
 
 type Props = {
   show: boolean
@@ -110,7 +110,7 @@ const AssignTherapistModal: FC<Props> = ({
           // outlet_id: selectedOutlet?.guid,
           // set_outlet_id: Boolean(selectedOutlet?.guid) && help,
           set_job_id: true,
-          job_id: [EMPLOYEE_JOB_ID],
+          job_id: [EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID],
         },
         limit,
       })
