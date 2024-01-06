@@ -255,7 +255,7 @@ const PartnershipContractFormPage = () => {
         },
         partner_organization: {
           value: data?.partner_organization_data?.guid,
-          label: data?.partner_organization_data?.organization_name,
+          label: data?.partner_organization_data?.name,
         },
         start_date: outputStartDateString || '',
         end_date: outputEndDateString || '',
