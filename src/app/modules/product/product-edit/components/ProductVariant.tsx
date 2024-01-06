@@ -59,7 +59,9 @@ const ProductVariant = () => {
     if (variants?.length) {
       variants?.forEach((variant) => {
         variant?.combination?.forEach((combination) => {
-          const oneVariant = variantTypes?.find((x) => x.value === combination.type)
+          const oneVariant = variantTypes?.find(
+            (x) => x.value?.toLowerCase() === combination.type?.toLowerCase()
+          )
           if (oneVariant && !types.includes(oneVariant)) {
             types.push(oneVariant)
           }
@@ -77,7 +79,7 @@ const ProductVariant = () => {
       const tmpFormVariant: FormVariantProps[] = []
       types.forEach((x) => {
         const rawProductVariants = populatedVariants
-          ?.filter((v) => v.type === x.value)
+          ?.filter((v) => v.type?.toLowerCase() === x.value?.toLowerCase())
           .map(
             (x) =>
               ({
