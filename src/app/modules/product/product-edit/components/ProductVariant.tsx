@@ -463,7 +463,7 @@ const ProductVariant = () => {
             const body = {
               product_id: id,
               sku: x.sku,
-              barcode: x.sku,
+              barcode: x.barcode,
               type: x.type,
               variant: x.value,
               weight: 0,
@@ -483,7 +483,7 @@ const ProductVariant = () => {
             const body = {
               product_id: id,
               sku: x.sku,
-              barcode: x.sku,
+              barcode: x.barcode,
               type: x.type,
               variant: x.value,
               weight: 0,
