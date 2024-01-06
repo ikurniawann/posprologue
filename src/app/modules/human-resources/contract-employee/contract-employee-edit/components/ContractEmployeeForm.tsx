@@ -1,37 +1,33 @@
-import {isNotEmpty, KTIcon, QUERIES} from '@/_metronic/helpers'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useFormik} from 'formik'
-import {useCallback, useEffect, useState} from 'react'
-import {QueryClient, useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { isNotEmpty, KTIcon, QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import { getJobDropdown } from '@/app/core/master-data/job/_requests'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { useSwal } from '@/app/core/SwalProvider'
+import { useAuth } from '@/app/modules/auth'
+import { formatRupiah, removeDots } from '@/app/utils'
+import clsx from 'clsx'
+import { useFormik } from 'formik'
+import moment from 'moment'
+import { useCallback, useEffect, useState } from 'react'
+import { useDropzone } from 'react-dropzone'
+import { QueryClient, useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
+import { initialFilterExpiringTwoMonth } from '../../core/_models'
 import {
   createContractEmployee,
   getContractEmployeeById,
   updateContractEmployee,
 } from '../../core/_requests'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import moment from 'moment'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {initialFilterJob} from '@/app/core/master-data/job/_models'
-import {getJobDropdown} from '@/app/core/master-data/job/_requests'
-import {useDropzone} from 'react-dropzone'
-import {useAuth} from '@/app/modules/auth'
-import {getUserByToken} from '@/app/modules/auth/core/_requests'
-import {getEmployeeDropdown} from '@/app/core/employee/_requests'
-import {initialFilter} from '../../../employee/core/_models'
-import {formatRupiah, removeDots} from '@/app/utils'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import clsx from 'clsx'
-import {initialFilterExpiringTwoMonth} from '../../core/_models'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {useSwal} from '@/app/core/SwalProvider'
+import { DropdownEmployee } from './DropdownEmployee'
+import { DropdownOutlet } from './DropdownOutlet'
 
 const contractEmployeeScheme = Yup.object().shape({
   employee_guid: Yup.string().required('Employee tidak boleh kosong'),
@@ -90,6 +86,8 @@ const ContractEmployeeForm = () => {
   const [files, setFiles] = useState([])
   const {currentUser, token} = useAuth()
   const {swal} = useSwal()
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const [selectedEmployee, setSelectedEmployee] = useState<any>(null)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -103,48 +101,6 @@ const ContractEmployeeForm = () => {
       enabled: enabledQuery,
     }
   )
-
-  const loadOutlet = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterOutlet
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
-      const data = await getOutletDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadEmployee = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilter
-      requestBody!.filter!.set_fullname = inputValue !== ''
-      requestBody!.filter!.fullname = inputValue
-      requestBody!.limit = 50
-      const data = await getEmployeeDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.fullname,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
 
   const loadDepartment = async (inputValue: any) => {
     try {
@@ -192,29 +148,24 @@ const ContractEmployeeForm = () => {
 
   const queryClient = new QueryClient()
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setFieldValue, setValues} =
-    useFormik({
-      validationSchema: contractEmployeeScheme,
-      initialValues: contractEmployeeInitialValue,
-      validateOnBlur: false,
-      validateOnChange: false,
-      onSubmit: async (values) => {
-        values.basic_salary = removeDots(values.basic_salary)
-        if (!id) {
-          createContractEmployee(values)
-            .then((data) => {
-              queryClient.invalidateQueries([
-                `${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(
-                  initialFilterExpiringTwoMonth
-                )}`,
-              ])
-              navigate('/human-resources/contract-employee/list')
-            })
-            .catch((err) => console.error(err))
-          return
-        }
-
-        updateContractEmployee(id, values)
+  const {
+    handleChange,
+    handleBlur,
+    values,
+    errors,
+    handleSubmit,
+    setFieldValue,
+    setValues,
+    touched,
+  } = useFormik({
+    validationSchema: contractEmployeeScheme,
+    initialValues: contractEmployeeInitialValue,
+    validateOnBlur: false,
+    validateOnChange: false,
+    onSubmit: async (values) => {
+      values.basic_salary = removeDots(values.basic_salary)
+      if (!id) {
+        createContractEmployee(values)
           .then((data) => {
             queryClient.invalidateQueries([
               `${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(initialFilterExpiringTwoMonth)}`,
@@ -222,12 +173,25 @@ const ContractEmployeeForm = () => {
             navigate('/human-resources/contract-employee/list')
           })
           .catch((err) => console.error(err))
-      },
-    })
+        return
+      }
+
+      updateContractEmployee(id, values)
+        .then((data) => {
+          queryClient.invalidateQueries([
+            `${QUERIES.CONTRACT_EMPLOYEE_LIST}-${JSON.stringify(initialFilterExpiringTwoMonth)}`,
+          ])
+          navigate('/human-resources/contract-employee/list')
+        })
+        .catch((err) => console.error(err))
+    },
+  })
 
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
+      setSelectedEmployee({label: data?.employee_data?.fullname, value: data?.employee_guid})
+      setSelectedOutlet({label: data?.outlet_data?.name, value: data?.outlet_guid})
       setValues({
         employee_guid: data?.employee_guid || '',
         employee_name: data?.employee_data?.fullname || '',
@@ -294,40 +258,42 @@ const ContractEmployeeForm = () => {
           </div>
           <div className='card-body pt-0'>
             <div className='row'>
-              <div className='col-6 mb-10'>
-                <label className='required form-label'>Employee</label>
-                <DropdownAsyncSelect
-                  loadOptions={loadEmployee}
-                  placeholder='Select Employee'
-                  isValid={!Boolean(errors?.employee_guid)}
-                  errorMessage={errors?.employee_guid}
+              <div className='col-6'>
+                <DropdownEmployee
+                  label='Employee'
+                  currentValue={selectedEmployee}
+                  onValueChange={(newValue) => {
+                    setSelectedEmployee(newValue)
+                    console.log(newValue)
+                    setValues({
+                      ...values,
+                      employee_name: newValue && newValue.label,
+                      employee_guid: newValue && newValue.value,
+                    })
+                  }}
+                  onBlur={handleBlur('employee_guid')}
+                  errorMessage={touched?.employee_guid ? errors?.employee_guid?.toString() : ''}
+                  isValid={!Boolean(errors.employee_guid)}
                   isDisabled={isReadOnly}
-                  value={
-                    values.employee_guid
-                      ? {label: values.employee_name, value: values.employee_guid}
-                      : null
-                  }
-                  onChange={(e: any) =>
-                    setValues({...values, employee_name: e.label, employee_guid: e.value})
-                  }
                 />
               </div>
-              <div className='col-6 mb-10'>
-                <label className='required form-label'>Outlet</label>
-                <DropdownAsyncSelect
-                  loadOptions={loadOutlet}
-                  placeholder='Select Outlet'
-                  isValid={!Boolean(errors?.outlet_guid)}
-                  errorMessage={errors?.outlet_guid}
+              <div className='col-6'>
+                <DropdownOutlet
+                  label='Outlet'
+                  currentValue={selectedOutlet}
+                  onValueChange={(newValue) => {
+                    setSelectedOutlet(newValue)
+                    console.log(newValue)
+                    setValues({
+                      ...values,
+                      outlet_name: newValue && newValue.label,
+                      outlet_guid: newValue && newValue.value,
+                    })
+                  }}
+                  onBlur={handleBlur('outlet_guid')}
+                  errorMessage={touched?.outlet_guid ? errors?.outlet_guid?.toString() : ''}
+                  isValid={!Boolean(errors.outlet_guid)}
                   isDisabled={isReadOnly}
-                  value={
-                    values.outlet_guid
-                      ? {label: values.outlet_name, value: values.outlet_guid}
-                      : null
-                  }
-                  onChange={(e: any) =>
-                    setValues({...values, outlet_name: e.label, outlet_guid: e.value})
-                  }
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -654,4 +620,5 @@ const ContractEmployeeForm = () => {
   )
 }
 
-export {ContractEmployeeForm}
+export { ContractEmployeeForm }
+
