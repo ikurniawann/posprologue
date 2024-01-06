@@ -50,7 +50,7 @@ const ProductCollection = () => {
       if (resp?.response?.code === RESP.SUCCESS) {
         const {data} = resp.response
         return {
-          options: data?.map((x) => ({label: x.name, value: x.id})),
+          options: (data ?? [])?.map((x) => ({label: x.name, value: x.id})),
           hasMore: page < (resp?.response?.total_page || 0),
         }
       }
@@ -67,7 +67,7 @@ const ProductCollection = () => {
   const loadOptions: any = async (q, _, additional) => {
     const {page} = additional!
     const {options: responseOptions, hasMore} = await loadOptionsCollections(q, page)
-
+    
     return {
       options: responseOptions,
       hasMore,
