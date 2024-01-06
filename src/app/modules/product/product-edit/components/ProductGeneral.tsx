@@ -33,14 +33,14 @@ const productScheme = Yup.object().shape({
   tags: Yup.array().nullable().default([]),
   description: Yup.string().nullable().default(''),
   image_thumbnail_url: Yup.string().nullable().default(''),
-  images_url: Yup.array().of(Yup.string()).nullable().default([]),
+  // images_url: Yup.array().of(Yup.string()).nullable().default([]),
   code_product: Yup.string().required('Kode produk tidak boleh kosong'),
-  coa: Yup.object()
-    .shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    })
-    .required('Chart of Account tidak boleh kosong'),
+  // coa: Yup.object()
+  //   .shape({
+  //     label: Yup.string(),
+  //     value: Yup.string(),
+  //   })
+  //   .required('Chart of Account tidak boleh kosong'),
   category: Yup.object()
     .shape({
       label: Yup.string(),
@@ -485,6 +485,10 @@ const ProductGeneral = () => {
                   onValueChange={(newValue) => {
                     console.log(newValue)
                     setFieldValue('category', newValue)
+                    setValues({
+                      ...values,
+                      category: newValue,
+                    })
                   }}
                   onBlur={handleBlur('category')}
                   errorMessage={touched?.category ? errors?.category?.toString() : ''}
@@ -517,7 +521,7 @@ const ProductGeneral = () => {
                   )}
                 </div>
                 <div className='col-6 mb-10'>
-                  <label className='form-label'>Chart of Account</label>
+                  <label className='form-label required'>Chart of Account</label>
                   <DropdownSelect
                     options={coa}
                     onChange={(newValue) => setFieldValue('coa', newValue)}
@@ -632,7 +636,7 @@ const ProductGeneral = () => {
             {!isReadOnly && (
               <button
                 className='btn btn-primary'
-                disabled={!isValid || !isGeneratedVariantsValid()}
+                disabled={!isValid || !isGeneratedVariantsValid() || !values.coa}
                 type='submit'
               >
                 Save Changes
