@@ -34,16 +34,16 @@ const AssistanceTherapistTable = () => {
     usePagination
   )
 
-  useEffect(() => {
-    updateState({
-      filter: {
-        ...initialFilterAssistanceTherapist.filter,
-        employee_guid_value: currentUser?.detail_data?.guid ? [currentUser?.detail_data?.guid] : [],
-        set_employee_guid: Boolean(currentUser?.detail_data?.guid),
-      },
-      ...updateState,
-    })
-  }, [])
+  // useEffect(() => {
+  //   updateState({
+  //     filter: {
+  //       ...initialFilterAssistanceTherapist.filter,
+  //       employee_guid_value: currentUser?.detail_data?.guid ? [currentUser?.detail_data?.guid] : [],
+  //       set_employee_guid: Boolean(currentUser?.detail_data?.guid),
+  //     },
+  //     ...updateState,
+  //   })
+  // }, [])
 
   return (
     <KTCardBody className='py-4'>

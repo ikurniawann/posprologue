@@ -1,6 +1,4 @@
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterCOACategory } from '@/app/core/accounting/coa-category/_model'
-import { getCoaCategoryDropdown } from '@/app/core/accounting/coa-category/_requests'
 import { useAuth } from '@/app/modules/auth'
 import { useFormik } from 'formik'
 import { FC, useEffect, useState } from 'react'
