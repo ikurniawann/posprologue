@@ -9,15 +9,17 @@ import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {initialFilterAssistanceTherapist} from '../../../core/_models'
 import {useDetailResponse} from '../../../core/DetailResponseProvider'
+import { useAuth } from '@/app/modules/auth'
 
 const optionsStatus = [
-  {value: 'perbantuan', label: 'Perbantuan'},
-  {value: 'kembali', label: 'Kembali'},
+  {value: 'Perbantuan', label: 'Perbantuan'},
+  {value: 'Kembali', label: 'Kembali'},
 ]
 
 const AssistanceTherapistListFilter = () => {
   const {updateState, state} = useQueryRequest()
   const {isLoading} = useQueryResponse()
+  const {currentUser} = useAuth()
 
   const [filterValue, setFilterValue] = useState<typeof initialFilterAssistanceTherapist.filter>(
     initialFilterAssistanceTherapist.filter
@@ -30,14 +32,32 @@ const AssistanceTherapistListFilter = () => {
 
   useEffect(() => {
     MenuComponent.reinitialization()
+
+    updateState({
+      filter: {
+        ...initialFilterAssistanceTherapist.filter,
+        employee_guid_value: currentUser?.detail_data?.guid ? [currentUser?.detail_data?.guid] : [],
+        set_employee_guid: Boolean(currentUser?.detail_data?.guid),
+      },
+      ...updateState,
+    })
   }, [])
 
   const resetData = () => {
     setFilterValue(initialFilterAssistanceTherapist.filter)
+    setFilterValue({
+      ...filterValue,
+      employee_guid_value: currentUser?.detail_data?.guid ? [currentUser?.detail_data?.guid] : [],
+      set_employee_guid: Boolean(currentUser?.detail_data?.guid),
+    })
     setOutlet(null)
     setStatus([])
     updateState({
-      filter: initialFilterAssistanceTherapist.filter,
+      filter: {
+        ...initialFilterAssistanceTherapist.filter,
+        employee_guid_value: currentUser?.detail_data?.guid ? [currentUser?.detail_data?.guid] : [],
+        set_employee_guid: Boolean(currentUser?.detail_data?.guid),
+      },
       ...updateState,
     })
   }
@@ -80,6 +100,8 @@ const AssistanceTherapistListFilter = () => {
                   setOutlet(newValue)
                   setFilterValue({
                     ...filterValue,
+                    employee_guid_value: currentUser?.detail_data?.guid ? [currentUser?.detail_data?.guid] : [],
+                    set_employee_guid: Boolean(currentUser?.detail_data?.guid),
                     set_outlet_guid_before: Boolean(newValue?.length),
                     outlet_guid_before_value: newValue?.map((x) => x.value),
                   })
@@ -98,6 +120,8 @@ const AssistanceTherapistListFilter = () => {
                   setStatus(newValue)
                   setFilterValue({
                     ...filterValue,
+                    employee_guid_value: currentUser?.detail_data?.guid ? [currentUser?.detail_data?.guid] : [],
+                    set_employee_guid: Boolean(currentUser?.detail_data?.guid),
                     set_status_perbantuan: Boolean(newValue?.length),
                     status_perbantuan_value: newValue?.map((x) => x.value),
                   })
