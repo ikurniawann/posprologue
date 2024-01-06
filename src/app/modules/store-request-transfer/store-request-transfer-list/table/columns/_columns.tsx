@@ -7,6 +7,7 @@ import { StoreRequestTransferDateCell } from './StoreRequestTransferDateCell'
 import { StoreRequestTransferNumberCell } from './StoreRequestTransferNumberCell'
 import { StoreRequestTransferOutletRequestCell } from './StoreRequestTransferOutletRequestCell'
 import { StoreRequestTransferStatusCell } from './StoreRequestTransferStatusCell'
+import { StoreRequestRequestDateCell } from './StoreRequestRequestDateCell'
 
 const storeRequestTransferColumns: ReadonlyArray<Column<StoreRequestTransfer>> = [
   {
@@ -38,7 +39,7 @@ const storeRequestTransferColumns: ReadonlyArray<Column<StoreRequestTransfer>> =
     Header: (props) => <StoreRequestTransferCustomHeader tableProps={props} title='Request Date' />,
     id: 'request_date',
     Cell: (props) => {
-      return <StoreRequestTransferDateCell data={props.data[props.row.index]} />
+      return <StoreRequestRequestDateCell data={props.data[props.row.index]} />
     },
   },
   {
@@ -76,7 +77,7 @@ const storeRequestTransferColumns: ReadonlyArray<Column<StoreRequestTransfer>> =
     Cell: ({...props}) => (
       <StoreRequestTransferActionsCell
         id={props.data[props.row.index].guid}
-        status={props.data[props.row.index].po_status}
+        status={props.data[props.row.index].status_store_request}
       />
     ),
   },

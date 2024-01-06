@@ -3,7 +3,7 @@ import { FC } from 'react'
 import { StoreRequestTransfer } from '../../../core/_models'
 
 type Props = {
-  data: StoreRequestTransfer
+  data: StoreRequestTransfer,
 }
 
 const StoreRequestTransferDateCell: FC<Props> = ({data}) => {

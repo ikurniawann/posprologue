@@ -10,7 +10,7 @@ const StoreRequestTransferStatusCell: FC<Props> = ({data}) => {
   const renderStatus = () => {
     let className = 'badge badge-secondary'
 
-    switch (data?.status_transfer?.toLowerCase()) {
+    switch (data?.status_store_request?.toLowerCase()) {
       case 'request':
         className = 'badge badge-dark'
         break
@@ -33,7 +33,7 @@ const StoreRequestTransferStatusCell: FC<Props> = ({data}) => {
         break
     }
 
-    return <span className={className}>{capitalizeEachWord(data?.status_transfer || '')}</span>
+    return <span className={className}>{capitalizeEachWord(data?.status_store_request || '')}</span>
   }
   return <div className='d-flex align-items-center text-nowrap'>{renderStatus()}</div>
 }
