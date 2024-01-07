@@ -72,11 +72,13 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.PRODUCT_PRICE_LIST}-${JSON.stringify({
       ...request,
+      limit: 1000,
       filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
     })}`,
     () => {
       return getProductVariantMobile({
         ...request,
+        limit: 1000,
         filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
       })
     },

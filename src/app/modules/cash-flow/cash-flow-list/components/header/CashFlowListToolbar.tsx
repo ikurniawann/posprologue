@@ -1,19 +1,17 @@
-import { Link } from 'react-router-dom'
 import { KTIcon } from '@/_metronic/helpers'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { useEffect, useState } from 'react'
-import Select, { components } from 'react-select'
-import clsx from 'clsx'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import moment from 'moment'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
 import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
 import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { useAuth } from '@/app/modules/auth'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import clsx from 'clsx'
+import moment from 'moment'
+import { useState } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
+import { FilterDropdownCoa } from './FilterDropdownCoa'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -21,8 +19,11 @@ type DatePickerProps = {
 }
 
 const CashFlowListToolbar = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter)
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const [selectedCoa, setSelectedCoa] = useState<any>(null)
+  const {currentUser} = useAuth()
 
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
@@ -32,10 +33,10 @@ const CashFlowListToolbar = () => {
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({ start, end })
+    setState({start, end})
   }
 
-  const { start, end } = state
+  const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   const filterData = () => {
@@ -43,72 +44,86 @@ const CashFlowListToolbar = () => {
     const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T00:00:00.000Z'
     filterValue!.journal_date_from = formattedFromDateTime
     filterValue!.journal_date_to = formattedEndDateTime
-    filterValue!.set_journal_date_range = true;
+    filterValue!.set_journal_date_range = true
     updateState(filterValue)
   }
 
   const loadOutlet = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterOutlet;
+      const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getOutletDropdown(requestBody);
+      requestBody!.limit = 50
+      const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
-      }));
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
   const loadCoa = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterCOA;
+      const requestBody = initialFilterCOA
       requestBody!.filter!.set_account_name = inputValue !== ''
       requestBody!.filter!.account_name = inputValue
       requestBody!.filter!.set_account_code = inputValue !== ''
       requestBody!.filter!.account_code = inputValue
-      requestBody!.limit = 50;
-      const data = await getCoaDropdown(requestBody);
+      requestBody!.limit = 50
+      const data = await getCoaDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.id,
-        label: '('+item?.account_code+') '+item?.account_name?.en,
-      }));
+        label: '(' + item?.account_code + ') ' + item?.account_name?.en,
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
       <div className='min-w-200px me-5'>
-        <DropdownAsyncSelect
-          loadOptions={loadOutlet}
+        <FilterDropdownOutlet
           placeholder='Select Outlet'
-          isClearable
-          value={filterValue?.outlet_id ? { label: filterValue?.outlet_name, value: filterValue?.outlet_id } : null}
-          onChange={(e: any) => setFilterValue({ ...filterValue, outlet_name: e?.label, outlet_id: e?.value, set_outlet_id: Boolean(e?.value) })}
+          currentValue={selectedOutlet || null}
+          onValueChange={(newValue) => {
+            setSelectedOutlet(newValue)
+            setFilterValue({
+              ...filterValue,
+              outlet_name: newValue && newValue?.label,
+              outlet_id: newValue && newValue?.value,
+              set_outlet_id: Boolean(newValue),
+            })
+          }}
+          isDisabled={false}
         />
       </div>
       <div className='min-w-200px me-5'>
-        <DropdownAsyncSelect
-          loadOptions={loadCoa}
+        <FilterDropdownCoa
           placeholder='Select Account'
-          isClearable
-          value={filterValue?.account_id ? { label: filterValue?.account_name, value: filterValue?.account_id } : null}
-          onChange={(e: any) => setFilterValue({ ...filterValue, account_name: e?.label, account_id: e?.value, set_account_id: Boolean(e?.value) })}
+          currentValue={selectedCoa || null}
+          onValueChange={(newValue) => {
+            setSelectedCoa(newValue)
+            setFilterValue({
+              ...filterValue,
+              account_name: newValue?.label,
+              account_id: newValue?.value,
+              set_account_id: Boolean(newValue?.value),
+            })
+          }}
+          isDisabled={false}
         />
       </div>
       <DateRangePicker
@@ -123,10 +138,7 @@ const CashFlowListToolbar = () => {
             ],
             'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
             'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
-            'This Month': [
-              moment().startOf('month').toDate(),
-              moment().endOf('month').toDate(),
-            ],
+            'This Month': [moment().startOf('month').toDate(), moment().endOf('month').toDate()],
             'Last Month': [
               moment().subtract(1, 'month').startOf('month').toDate(),
               moment().subtract(1, 'month').endOf('month').toDate(),
@@ -147,10 +159,7 @@ const CashFlowListToolbar = () => {
           <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
         </div>
       </DateRangePicker>
-      <button
-        className='btn btn-primary btn-sm me-5'
-        type='button'
-        onClick={filterData}>
+      <button className='btn btn-primary btn-sm me-5' type='button' onClick={filterData}>
         Search
       </button>
     </div>
@@ -158,3 +167,4 @@ const CashFlowListToolbar = () => {
 }
 
 export { CashFlowListToolbar }
+
