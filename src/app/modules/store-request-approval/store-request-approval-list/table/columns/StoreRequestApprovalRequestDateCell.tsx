@@ -9,8 +9,8 @@ type Props = {
 const StoreRequestApprovalRequestDateCell: FC<Props> = ({po}) => {
   return (
     <div className='d-flex align-items-center text-nowrap'>
-      {po.request_value_data?.po_date
-        ? moment(po.request_value_data?.po_date).format('DD MMMM yyyy')
+      {po.request_value_data?.request_date
+        ? moment(po.request_value_data?.request_date).format('DD MMMM yyyy')
         : '-'}
     </div>
   )

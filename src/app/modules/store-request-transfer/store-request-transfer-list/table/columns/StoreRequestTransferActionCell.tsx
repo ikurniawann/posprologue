@@ -12,7 +12,7 @@ type Props = {
   status: string
 }
 
-const actionEditDeleteStatus = ['approved']
+const actionEditDeleteStatus = ['Approved']
 
 const StoreRequestTransferActionsCell: FC<Props> = ({id, status}) => {
   // const {setItemIdForUpdate} = useListView()
@@ -32,6 +32,8 @@ const StoreRequestTransferActionsCell: FC<Props> = ({id, status}) => {
   //     queryClient.invalidateQueries([`${QUERIES.TRANSFER_LIST}-${JSON.stringify(request)}`])
   //   },
   // })
+
+  console.log(status)
 
   return (
     <>

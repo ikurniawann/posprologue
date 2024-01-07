@@ -15,6 +15,9 @@ import { createStoreRequestReceive } from '../../core/_requests'
 import { DropdownEmployee } from './DropdownEmployee'
 import { DropdownOutlet } from './DropdownOutlet'
 import { RowDetails } from './RowDetails'
+import { updateStoreRequest } from '@/app/modules/store-request/core/_requests'
+import { updateStoreRequestTransferDetail } from '@/app/modules/store-request-transfer/core/_requests'
+import { useSwal } from '@/app/core/SwalProvider'
 
 const storeReceiveScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -30,20 +33,20 @@ const storeReceiveScheme = Yup.object().shape({
     })
     .required('PIC Request tidak boleh kosong')
     .default(undefined),
-  pic_transfer: Yup.object()
-    .shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    })
-    .required('PIC Transfer tidak boleh kosong')
-    .default(undefined),
-  pic_receive: Yup.object()
-    .shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    })
-    .required('PIC Receive tidak boleh kosong')
-    .default(undefined),
+  // pic_transfer: Yup.object()
+  //   .shape({
+  //     label: Yup.string(),
+  //     value: Yup.string(),
+  //   })
+  //   .required('PIC Transfer tidak boleh kosong')
+  //   .default(undefined),
+  // pic_receive: Yup.object()
+  //   .shape({
+  //     label: Yup.string(),
+  //     value: Yup.string(),
+  //   })
+  //   .required('PIC Receive tidak boleh kosong')
+  //   .default(undefined),
   request_date: Yup.string()
     .required('Request Date tidak boleh kosong')
     .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
@@ -74,7 +77,7 @@ const storeReceiveScheme = Yup.object().shape({
         price: Yup.number().notRequired(),
         quantity_request: Yup.number().notRequired(),
         quantity_transfer: Yup.number().required('Quantity Transfer tidak boleh kosong'),
-        unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
+        unit: Yup.object().shape({ value: Yup.string(), label: Yup.string() }).required(),
         type: Yup.string().notRequired(),
       })
     )
@@ -110,16 +113,21 @@ const StoreRequestReceiveForm = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
 
-  const {id} = useParams()
-  const {data} = useDetailResponse()
-  const {toDelete} = useRawMaterialForm()
-  const {currentUser} = useAuth()
+  const { swal } = useSwal()
+  const { id } = useParams()
+  const { data } = useDetailResponse()
+  const { toDelete } = useRawMaterialForm()
+  const { currentUser } = useAuth()
 
   const navigate = useNavigate()
   const requestDateRef = useRef<any>()
   const transferDateRef = useRef<any>()
   const receiveDateRef = useRef<any>()
-  const statusRef = useRef<string>('draft')
+  const statusRef = useRef<string>('Finished')
+
+  const onlyView = useMemo(() => {
+    return data?.status_store_request?.toLowerCase() === 'finished'
+  }, [data])
 
   const formik = useFormik({
     validationSchema: storeReceiveScheme,
@@ -269,7 +277,7 @@ const StoreRequestReceiveForm = () => {
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -283,7 +291,7 @@ const StoreRequestReceiveForm = () => {
   const sumQuantity = useMemo(() => {
     let quantity = 0
     values?.details?.forEach((x) => {
-      quantity += parseInt(removeDots(x?.quantity?.toString()) || '0')
+      quantity += parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
     })
 
     return quantity
@@ -298,8 +306,22 @@ const StoreRequestReceiveForm = () => {
         requestDateRef.current.setStartDate(inputEndDate)
         outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
+      let outputTransferDateString = ''
+      if (data.transfer_date) {
+        const momentEnd = moment(data.transfer_date)
+        const inputEndDate = new Date(momentEnd.toLocaleString())
+        transferDateRef.current.setStartDate(inputEndDate)
+        outputTransferDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+      }
+      let outputReceivedDateString = ''
+      if (data.received_date) {
+        const momentEnd = moment(data.received_date)
+        const inputEndDate = new Date(momentEnd.toLocaleString())
+        receiveDateRef.current.setStartDate(inputEndDate)
+        outputReceivedDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+      }
       if (
-        data?.status_transfer === 'waiting for approval' &&
+        data?.status_store_request === 'waiting for approval' &&
         !window?.location?.pathname?.includes('/detail')
       ) {
         // navigate(`/raw-material/purchase-order/detail/${id}`, {replace: true})
@@ -307,12 +329,14 @@ const StoreRequestReceiveForm = () => {
         return
       }
       const detailData: any = {
-        outlet_request: {label: data?.outlet_request_name, value: data?.outlet_request_id},
-        pic: {label: data?.pic_request_name, value: data?.pic_request_id},
+        outlet: { label: data?.outlet_name, value: data?.outlet_id },
+        pic_request: { label: data?.pic_request_name, value: data?.pic_request_id },
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        receive_date: outputReceivedDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remark,
         details: data?.detail?.map((x) => ({
-          id: x.transfer_detail_guid,
+          id: x.store_request_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
@@ -335,7 +359,7 @@ const StoreRequestReceiveForm = () => {
         })),
       }
 
-      if (data?.status_transfer === 'approved') {
+      if (data?.status_store_request === 'approved') {
         setIsReadOnly(true)
         setIsApproved(true)
       }
@@ -359,31 +383,66 @@ const StoreRequestReceiveForm = () => {
     }
   }, [data])
 
-  const handleProcessOrder = () => {
+  const handleProcessOrder = async () => {
     const copyValues: any = Object.assign({}, values)
-    const body = {
-      outlet_id: copyValues?.outlet?.value,
-      outlet_name: copyValues?.outlet?.label,
-      supplier_id: copyValues?.supplier?.value,
-      supplier_name: copyValues?.supplier?.label,
-      pic_id: copyValues?.pic?.value,
-      pic_name: copyValues?.pic?.label,
-      po_date: moment(copyValues?.po_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      due_date_receive: moment(copyValues?.due_date_receive)
-        .local()
-        .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      down_payment: copyValues?.down_payment?.toString(),
-      remarks: copyValues?.remarks,
-      status: 'in process',
+    const toUpdate = copyValues.details.map((x) => (
+      {
+        guid: x.id,
+        raw_material_id: x.raw_material?.value,
+        unit_id: x.unit?.value,
+        unit_name: x.unit?.label,
+        unit_type: x.unit?.other,
+        raw_material_unit: x.unit?.other,
+        conversion: x.raw_material?.conversion,
+        request: parseInt(removeDots(x.quantity_request?.toString())),
+        subtotal_request: 0,
+        transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+        subtotal_transfer: 0,
+        receive: parseInt(removeDots(x.quantity_transfer?.toString())),
+        subtotal_receive: 0,
+      }
+    ))
+
+    if (toUpdate?.length) {
+      const toUpdateBody = {
+        store_request_guid: id,
+        store_request_detail: toUpdate,
+      }
+
+      console.log('toUpdateBody', toUpdateBody)
+      await updateStoreRequestTransferDetail(toUpdateBody)
     }
 
-    // updateStoreRequest(id || '', body)
-    //   .then((d) => {
-    //     if (d?.response?.code === RESP.SUCCESS) {
-    //       navigate('/raw-material/purchase-order/list')
-    //     }
-    //   })
-    //   .catch((err) => console.error(err))
+    const bodyUpdate = {
+      guid: id,
+      outlet_id: data?.outlet_id || '',
+      pic_request_id: data?.pic_request_id || '',
+      request_date: values?.request_date,
+      transfer_date: values?.transfer_date,
+      received_date: values?.receive_date,
+      subtotal: sumQuantity,
+      remarks: values?.remarks,
+      status_store_request: statusRef.current
+    }
+
+    const res = await updateStoreRequest(bodyUpdate)
+    if (res?.response?.code === RESP.SUCCESS) {
+
+      navigate('/raw-material/store-request/receive/list')
+      return
+    }
+
+
+    swal?.fire({
+      title: res?.response?.message_id,
+      icon: 'error',
+      buttonsStyling: false,
+      confirmButtonText: 'Ok, mengerti!',
+      customClass: {
+        confirmButton: 'btn fw-bold btn-primary',
+      },
+    })
+
   }
 
   return (
@@ -410,7 +469,7 @@ const StoreRequestReceiveForm = () => {
                   isDisabled={
                     Boolean(
                       currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
+                      currentUser?.detail_data?.outlet?.outlet_name
                     ) || isReadOnly
                   }
                 />
@@ -426,7 +485,7 @@ const StoreRequestReceiveForm = () => {
                   onBlur={handleBlur('pic_request')}
                   errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
                   isValid={Boolean(values.pic_request)}
-                  isDisabled={isReadOnly}
+                  isDisabled
                 />
               </div>
               <div className='col-md-4'>
@@ -438,7 +497,7 @@ const StoreRequestReceiveForm = () => {
                     const outputDateString = moment(date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
                     if (!isReadOnly) setFieldValue('request_date', outputDateString)
                   }}
-                  disabled={isReadOnly}
+                  disabled
                   placeholder='Select request date'
                 />
                 {!Boolean(values.request_date) && touched?.request_date && (
@@ -446,8 +505,8 @@ const StoreRequestReceiveForm = () => {
                 )}
               </div>
             </div>
-            <div className='row'>
-              <div className='col-md-6'>
+            <div className='row mb-5'>
+              {/* <div className='col-md-6'>
                 <DropdownEmployee
                   label='PIC Transfer'
                   currentValue={values.pic_transfer || null}
@@ -459,7 +518,7 @@ const StoreRequestReceiveForm = () => {
                   isValid={Boolean(values.pic_transfer)}
                   isDisabled={isReadOnly}
                 />
-              </div>
+              </div> */}
               <div className='col-md-6'>
                 <label className='form-label'>Transfer Date</label>
                 <SingleDatePicker
@@ -469,15 +528,31 @@ const StoreRequestReceiveForm = () => {
                     const outputDateString = moment(date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
                     if (!isReadOnly) setFieldValue('transfer_date', outputDateString)
                   }}
-                  disabled={isReadOnly}
+                  disabled={true}
                   placeholder='Select transfer date'
                 />
                 {!Boolean(values.transfer_date) && touched?.transfer_date && (
                   <span className='text-danger mt-2'>{errors?.transfer_date?.toString()}</span>
                 )}
               </div>
+              <div className='col-md-6'>
+                <label className='form-label'>Receive Date</label>
+                <SingleDatePicker
+                  pickerRef={receiveDateRef}
+                  startDate={moment().format('MM/DD/yyyy')}
+                  onCallback={(date) => {
+                    const outputDateString = moment(date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+                    if (!isReadOnly) setFieldValue('receive_date', outputDateString)
+                  }}
+                  disabled={isReadOnly}
+                  placeholder='Select receive date'
+                />
+                {!Boolean(values.receive_date) && touched?.receive_date && (
+                  <span className='text-danger mt-2'>{errors?.receive_date?.toString()}</span>
+                )}
+              </div>
             </div>
-            <div className='row'>
+            {/* <div className='row'>
               <div className='col-md-6'>
                 <DropdownEmployee
                   label='PIC Receive'
@@ -507,7 +582,7 @@ const StoreRequestReceiveForm = () => {
                   <span className='text-danger mt-2'>{errors?.receive_date?.toString()}</span>
                 )}
               </div>
-            </div>
+            </div> */}
             <div className='col-md-12'>
               <label className='form-label'>Approved by</label>
             </div>
@@ -627,7 +702,7 @@ const StoreRequestReceiveForm = () => {
               {isReadOnly ? 'Back' : 'Cancel'}
             </a>
           </Link>
-          {isApproved && (
+          {!onlyView && (
             <button
               className='btn btn-primary'
               disabled={!isValid}

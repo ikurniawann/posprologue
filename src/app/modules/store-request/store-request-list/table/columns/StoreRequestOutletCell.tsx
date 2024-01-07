@@ -6,7 +6,7 @@ type Props = {
 }
 
 const StoreRequestOutletCell: FC<Props> = ({po}) => {
-  return <div className='d-flex align-items-center text-nowrap'>{po?.outlet_request_name || '-'}</div>
+  return <div className='d-flex align-items-center text-nowrap'>{po?.outlet_name || '-'}</div>
 }
 
 export {StoreRequestOutletCell}

@@ -15,6 +15,7 @@ import { createStoreRequest } from '../core/_requests'
 import { DropdownOutlet } from './components/DropdownOutlet'
 import { DropdownPic } from './components/DropdownPic'
 import { RowDetails } from './components/RowDetails'
+import { createApprovalLog } from '../../purchase-order/core/_requests'
 
 const storeRequestInitialValues = {
   outlet: null,
@@ -90,21 +91,18 @@ const StoreRequestAdd = () => {
 
         const body = {
           outlet_id: values?.outlet?.value,
-          outlet_name: values?.outlet?.label,
-          pic_id: values?.pic?.value,
-          pic_name: values?.pic?.label,
+          pic_request_id: values?.pic_request?.value,
           request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
           transfer_date: null,
           received_date: null,
-          subtotal: sumQuantity.toString(),
+          subtotal: sumQuantity,
           remarks: values?.remarks,
-          created_by: "your_created_by",
           store_request_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
             unit_id: x.raw_material?.value,
             unit_large_id: x.raw_material?.unit_large_id,
-            unit_name: x.raw_material?.unit_large_name,
-            unit_type: 'large',
+            unit_name: x.raw_material?.large_unit_name ?? '',
+            unit_type: x.raw_material?.small_unit_name ?? '',
             conversion: x.raw_material?.conversion,
             request: parseInt(removeDots(x.quantity?.toString())),
             subtotal_request: parseInt(removeDots(x.quantity?.toString())),
@@ -113,7 +111,7 @@ const StoreRequestAdd = () => {
             receive: 0,
             subtotal_receive: 0,
           })),
-          status_store_request: statusRef.current === 'draft' ? 'Draft Request' : statusRef.current,
+          status_store_request: statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
         }
 
         if (id) {
@@ -203,12 +201,12 @@ const StoreRequestAdd = () => {
               workflow_id: WORKFLOW.STORE_REQUEST,
               request_value_id: res?.response?.data?.guid,
               request_value_data: res?.response?.data,
-              reference_document: res?.response?.data?.po_number,
+              reference_document: res?.response?.data?.store_request_number,
               remarks: body.remarks,
-              status: 'Waiting For Approval',
+              status: 'waiting for approval',
             }
 
-            // await createApprovalLog(createApprovalLogBody)
+            await createApprovalLog(createApprovalLogBody)
           }
           navigate('/raw-material/store-request/request/list')
         }
@@ -270,7 +268,7 @@ const StoreRequestAdd = () => {
         outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
       if (
-        data?.status_transfer === 'waiting for approval' &&
+        data?.status_store_request === 'waiting for approval' &&
         !window?.location?.pathname?.includes('/detail')
       ) {
         // navigate(`/raw-material/purchase-order/detail/${id}`, {replace: true})
@@ -278,14 +276,14 @@ const StoreRequestAdd = () => {
         return
       }
       const detailData: any = {
-        outlet: { label: data?.outlet_request_name, value: data?.outlet_request_id },
-        outlet_request: { label: data?.outlet_request_name, value: data?.outlet_request_id },
+        outlet: { label: data?.outlet_name, value: data?.outlet_id },
+        outlet_request: { label: data?.outlet_name, value: data?.outlet_id },
         pic: { label: data?.pic_request_name, value: data?.pic_request_id },
         pic_request: { label: data?.pic_request_name, value: data?.pic_request_id },
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remark,
         details: data?.detail?.map((x) => ({
-          id: x.transfer_detail_guid,
+          id: x.store_request_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
@@ -306,7 +304,7 @@ const StoreRequestAdd = () => {
         })),
       }
 
-      if (data?.status_transfer === 'approved') {
+      if (data?.status_store_request === 'approved') {
         setIsReadOnly(true)
         setIsApproved(true)
       }

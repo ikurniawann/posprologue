@@ -18,76 +18,70 @@ export type FilterStoreRequestApproval = {
 }
 
 // PO Request Approval
-export type StoreRequestApproval = {
-  id?: string
-  user?: User
-  outlet?: Outlet
-  status?: string
-  remarks?: string
-  created_at?: Date
-  activity_type?: string
-  user_requester?: Outlet
-  reference_document?: string
-  request_value_data?: StoreRequestData
+export interface StoreRequestApproval {
+  id?: string;
+  user?: User;
+  outlet?: Outlet;
+  activity_type?: string;
+  request_value_data?: RequestValueData;
+  user_requester?: Outlet;
+  reference_document?: string;
+  remarks?: string;
+  status?: string;
+  created_at?: Date;
 }
 
-export type Outlet = {
-  id?: string
-  name?: string
+export interface Outlet {
+  id?: string;
+  name?: string;
 }
 
-export type StoreRequestData = {
-  guid?: string
-  pic_id?: string
-  po_date?: Date
-  remarks?: string
-  pic_name?: string
-  subtotal?: number
-  outlet_id?: string
-  po_number?: string
-  po_status?: string
-  total_tax?: number
-  created_at?: Date
-  created_by?: string
-  po_details?: Array<StoreRequestDetail>
-  updated_at?: null
-  updated_by?: null
-  grand_total?: number
-  outlet_name?: string
-  supplier_id?: string
-  down_payment?: number
-  supplier_name?: string
-  total_quantity?: number
-  due_date_receive?: Date
-  total_outstanding_quantity?: number
+export interface RequestValueData {
+  guid?: string;
+  store_request_number?: string;
+  outlet_id?: string;
+  outlet_name?: string;
+  pic_request_id?: string;
+  pic_request_name?: string;
+  request_date?: Date;
+  transfer_date?: null;
+  received_date?: null;
+  subtotal?: number;
+  status_store_request?: string;
+  remark?: string;
+  detail?: Detail[];
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: null;
+  updated_by?: null;
 }
 
-export type StoreRequestDetail = {
-  guid?: string
-  purchase_order_id?: string
-  raw_material_id?: string
-  raw_material_name?: string
-  unit_large_id?: string
-  unit_large_name?: string
-  unit_type?: string
-  conversion?: number
-  quantity?: number
-  price?: number
-  tax?: number
-  total_tax?: number
-  subtotal?: number
-  grand_total?: number
-  outstanding_quantity?: number
-  created_at?: Date
-  created_by?: string
-  updated_at?: Date | null
-  updated_by?: null | string
+export interface Detail {
+  store_request_detail_guid?: string;
+  store_request_id?: string;
+  raw_material_id?: string;
+  raw_material_name?: string;
+  unit_id?: string;
+  unit_name?: string;
+  unit_type?: string;
+  conversion?: number;
+  price?: number;
+  request?: number;
+  subtotal_request?: number;
+  transfer?: number;
+  subtotal_transfer?: number;
+  receive?: number;
+  subtotal_receive?: number;
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: null;
+  updated_by?: null;
 }
 
-export type User = {
-  id?: string
-  name?: string
-  job_title?: string
+export interface User {
+  id?: string;
+  name?: string;
+  job_title?: string;
 }
 
 export type FilterRawMaterialPriceHasMapping = {
@@ -144,7 +138,7 @@ const initialFilter: BaseRequest<FilterStoreRequestApproval> = {
     set_outlet_id: false,
     outlet_id: '',
     set_activity_type: true,
-    activity_type: 'Raw Material - Store Request',
+    activity_type: 'Store Request',
     set_user_requester_name: false,
     requester_name: '',
     set_status: false,
@@ -161,4 +155,4 @@ const initialFilter: BaseRequest<FilterStoreRequestApproval> = {
   sort: 'DESC',
 }
 
-export {initialFilter}
+export { initialFilter }

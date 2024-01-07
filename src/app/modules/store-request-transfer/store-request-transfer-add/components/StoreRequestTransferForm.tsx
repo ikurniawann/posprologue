@@ -16,6 +16,9 @@ import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
 import { DropdownEmployee } from './DropdownEmployee'
 import { DropdownOutlet } from './DropdownOutlet'
 import { RowDetails } from './RowDetails'
+import { updateStoreRequestTransferDetail } from '../../core/_requests'
+import { updateStoreRequest } from '@/app/modules/store-request/core/_requests'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 
 const storeTransferScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -31,13 +34,13 @@ const storeTransferScheme = Yup.object().shape({
     })
     .required('PIC Request tidak boleh kosong')
     .default(undefined),
-  pic_transfer: Yup.object()
-    .shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    })
-    .required('PIC Transfer tidak boleh kosong')
-    .default(undefined),
+  // pic_transfer: Yup.object()
+  //   .shape({
+  //     label: Yup.string(),
+  //     value: Yup.string(),
+  //   })
+  //   .required('PIC Transfer tidak boleh kosong')
+  //   .default(undefined),
   request_date: Yup.string()
     .required('Request Date tidak boleh kosong')
     .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
@@ -169,12 +172,12 @@ const StoreRequestTransferForm = () => {
 
           if (toUpdate?.length) {
             const toUpdateBody = {
-              transfer_guid: id,
-              transfer_detail: toUpdate,
+              store_request_guid: id,
+              store_request_detail: toUpdate,
             }
 
             console.log('toUpdateBody', toUpdateBody)
-            // await updateTransferDetail(toUpdateBody)
+            await updateStoreRequestTransferDetail(toUpdateBody)
           }
 
           if (toDelete?.length) {
@@ -187,26 +190,33 @@ const StoreRequestTransferForm = () => {
 
           const bodyUpdate = {
             guid: id,
-            outlet_request_id: data?.outlet_request_id || '',
+            outlet_id: data?.outlet_id || '',
             pic_request_id: data?.pic_request_id || '',
-            outlet_source_id: values?.outlet_source?.value,
-            outlet_source_name: values?.outlet_source?.label,
-            pic_source_id: values?.pic?.value,
-            outlet_destination_id: values?.outlet_destination?.value,
-            pic_destination_id: '',
-            request_date: data?.request_date || '',
+            request_date: values?.request_date,
             transfer_date: values?.transfer_date,
-            received_date: '',
-            param_subtotal: sumConversion,
-            remarks: values?.remark,
-            status_transfer: statusRef.current,
+            received_date: null,
+            subtotal: sumQuantity,  
+            remarks: values?.remarks,
+            status_store_request: statusRef.current
           }
 
-          // updateTransfer(bodyUpdate)
-          //   .then((data) => {
-          //     navigate('/raw-material/store-request/transfer/list')
-          //   })
-          //   .catch((err) => console.error(err))
+
+          const res = await updateStoreRequest(bodyUpdate)
+          if (res?.response?.code === RESP.SUCCESS) {
+           
+            navigate('/raw-material/store-request/transfer/list')
+            return
+          }
+
+          swal?.fire({
+            title: res?.response?.message_id,
+            icon: 'error',
+            buttonsStyling: false,
+            confirmButtonText: 'Ok, mengerti!',
+            customClass: {
+              confirmButton: 'btn fw-bold btn-primary',
+            },
+          })
 
           return
         }
@@ -273,23 +283,31 @@ const StoreRequestTransferForm = () => {
         transferDateRef.current.setStartDate(inputEndDate)
         outputTransferDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
+      let outputRequestDateString = ''
+      if (data.request_date) {
+        const momentEnd = moment(data.request_date)
+        const inputEndDate = new Date(momentEnd.toLocaleString())
+        requestDateRef.current.setStartDate(inputEndDate)
+        outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+      }
+      
       let tmpOutletDestination: any = null
-      if (data.outlet_destination_id) {
+      if (data.outlet_id) {
         tmpOutletDestination = {
-          value: data.outlet_destination_id,
-          label: data.outlet_destination_name,
+          value: data.outlet_id,
+          label: data.outlet_name,
         }
-      } else if (data.outlet_request_id) {
+      } else if (data.outlet_id) {
         tmpOutletDestination = {
-          value: data.outlet_request_id,
-          label: data.outlet_request_name,
+          value: data.outlet_id,
+          label: data.outlet_name,
         }
       }
       let tmp_pic_source: any = null
-      if (data.pic_source_id) {
+      if (data.pic_request_id) {
         tmp_pic_source = {
-          value: data.pic_source_id,
-          label: data.pic_source_name,
+          value: data.pic_request_id,
+          label: data.pic_request_name,
         }
       } else {
         tmp_pic_source = {
@@ -300,15 +318,16 @@ const StoreRequestTransferForm = () => {
 
       const detailData: any = {
         outlet_destination: tmpOutletDestination,
-        outlet_source: {
-          value: data.outlet_source_id,
-          label: data.outlet_source_name,
+        outlet: {
+          value: data.outlet_id,
+          label: data.outlet_name,
         },
-        pic: tmp_pic_source,
+        pic_request: tmp_pic_source,
+        request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
-          id: x.transfer_detail_guid,
+          id: x.store_request_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
@@ -458,7 +477,7 @@ const StoreRequestTransferForm = () => {
                 </div>
               </div>
               <div className='row'>
-                <div className='col-md-6'>
+                {/* <div className='col-md-6'>
                   <DropdownEmployee
                     label='PIC Transfer'
                     currentValue={values.pic_transfer || null}
@@ -470,7 +489,7 @@ const StoreRequestTransferForm = () => {
                     isValid={Boolean(values.pic_transfer)}
                     isDisabled={isReadOnly}
                   />
-                </div>
+                </div> */}
                 <div className='col-md-6'>
                   <label className='form-label'>Transfer Date</label>
                   <SingleDatePicker
@@ -536,7 +555,7 @@ const StoreRequestTransferForm = () => {
                       </tbody>
                     </table>
                   </div>
-                  {data?.status_transfer !== 'Request' && !isReadOnly && (
+                  {data?.status_store_request !== 'Request' && !isReadOnly && (
                     <button
                       className='btn btn-primary mt-3'
                       type='button'
@@ -570,7 +589,7 @@ const StoreRequestTransferForm = () => {
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)
                     }}
-                    readOnly={Boolean(data?.status_transfer === 'Request') || isReadOnly}
+                    readOnly={Boolean(data?.status_store_request === 'Request') || isReadOnly}
                   />
                 </div>
                 <div className='col-1'></div>

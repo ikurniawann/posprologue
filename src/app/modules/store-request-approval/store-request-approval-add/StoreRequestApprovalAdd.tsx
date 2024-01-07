@@ -16,10 +16,11 @@ import { approveStoreRequest, rejectStoreRequest } from '../core/_requests'
 import { DropdownOutlet } from './components/DropdownOutlet'
 import { DropdownPic } from './components/DropdownPic'
 import { RowDetails } from './components/RowDetails'
+import { updateStoreRequest } from '../../store-request/core/_requests'
 
 const storeRequestApprovalInitialValues = {
-  outlet_request: null,
-  pic: null,
+  outlet: null,
+  pic_request: null,
   request_date: moment().format('MM/DD/yyyy'),
   remarks: '',
   details: [
@@ -35,10 +36,10 @@ const storeRequestApprovalInitialValues = {
 }
 
 const storeRequestApprovalSchemes = Yup.object().shape({
-  outlet_request: Yup.object()
+  outlet: Yup.object()
     .shape({value: Yup.string(), label: Yup.string()})
     .required('Outlet tidak boleh kosong'),
-  pic: Yup.object()
+  pic_request: Yup.object()
     .shape({value: Yup.string(), label: Yup.string()})
     .required('PIC tidak boleh kosong'),
   request_date: Yup.string().required('Tanggal permintaan tidak boleh kosong'),
@@ -93,25 +94,18 @@ const StoreRequestApprovalAdd = () => {
     validateOnChange: true,
     onSubmit: async (values: any) => {
       try {
-        const body = {
-          outlet_id: values?.outlet?.value,
-          outlet_name: values?.outlet?.label,
-          pic_id: values?.pic?.value,
-          pic_name: values?.pic?.label,
-          request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-          remarks: values?.remarks,
-          details: values?.details?.map((x) => ({
-            raw_material_id: x.raw_material?.value,
-            unit_large_id: x.raw_material?.unit_large_id,
-            unit_large_name: x.raw_material?.unit_large_name,
-            unit_type: 'large',
-            conversion: x.raw_material?.conversion,
-            quantity: parseInt(removeDots(x.quantity?.toString())),
-            price: parseInt(removeDots(x.price?.toString())),
-            tax: parseInt(removeDots(x.tax?.toString())),
-          })),
-          status: statusRef.current,
-        }
+
+      const body = {
+        guid: id,
+        outlet_id: values?.outlet?.value,
+        pic_request_id: values?.pic_request?.value,
+        request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        transfer_date: null,
+        received_date: null,
+        subtotal: sumQuantity.toString(),
+        remarks: values?.remarks,
+        status_store_request: statusRef.current === 'approved' ? 'Approved' : 'Rejected',
+      }
 
         if (id) {
           // filter details, create or update
@@ -166,25 +160,23 @@ const StoreRequestApprovalAdd = () => {
 
           // create new details
 
-          delete body.details
+          const res = await updateStoreRequest(body)
+          if (res?.response?.code === RESP.SUCCESS) {
+            if (statusRef.current === 'waiting for approval') {
+              // const createApprovalLogBody = {
+              //   outlet_id: body.outlet_id,
+              //   workflow_id: WORKFLOW.APPROVAL,
+              //   request_value_id: id,
+              //   request_value_data: res?.response?.data,
+              //   reference_document: res?.response?.data?.po_number,
+              //   remarks: body.remarks,
+              //   status: 'waiting for approval',
+              // }
 
-          // const res = await updateStoreRequestApproval(id, body)
-          // if (res?.response?.code === RESP.SUCCESS) {
-          //   if (statusRef.current === 'waiting for approval') {
-          //     const createApprovalLogBody = {
-          //       outlet_id: body.outlet_id,
-          //       workflow_id: WORKFLOW.APPROVAL,
-          //       request_value_id: id,
-          //       request_value_data: res?.response?.data,
-          //       reference_document: res?.response?.data?.po_number,
-          //       remarks: body.remarks,
-          //       status: 'waiting for approval',
-          //     }
-
-          //     // await createApprovalLog(createApprovalLogBody)
-          //   }
-          //   navigate('/raw-material/store-request/request/list')
-          // }
+              // await createApprovalLog(createApprovalLogBody)
+            }
+            navigate('/raw-material/store-request/request/list')
+          }
           return
         }
 
@@ -223,8 +215,6 @@ const StoreRequestApprovalAdd = () => {
     handleBlur,
   } = formik
 
-  console.log(errors)
-
   const hasOutlet = useMemo(
     () =>
       Boolean(
@@ -259,8 +249,8 @@ const StoreRequestApprovalAdd = () => {
   useEffect(() => {
     if (data) {
       let outputRequestDateString = ''
-      if (data.request_value_data?.po_date) {
-        const momentEnd = moment(data.request_value_data?.po_date)
+      if (data.request_value_data?.request_date) {
+        const momentEnd = moment(data.request_value_data?.request_date)
         const inputEndDate = new Date(momentEnd.toLocaleString())
         requestDateRef.current.setStartDate(inputEndDate)
         outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
@@ -274,30 +264,30 @@ const StoreRequestApprovalAdd = () => {
         return
       }
       const detailData: any = {
-        outlet_request: {
+        outlet: {
           label: data?.request_value_data?.outlet_name,
           value: data?.request_value_data?.outlet_id,
         },
-        pic: {label: data?.request_value_data?.pic_name, value: data?.request_value_data?.pic_id},
+        pic_request: {label: data?.request_value_data?.pic_request_name, value: data?.request_value_data?.pic_request_id},
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remarks,
-        details: data?.request_value_data?.po_details?.map((x) => ({
-          id: x.guid,
+        details: data?.request_value_data?.detail?.map((x) => ({
+          id: x.store_request_detail_guid,
           raw_material: {
             label: x.raw_material_name,
             value: x.raw_material_id,
-            large_unit_id: x.unit_type === 'large' ? x.unit_large_id : '',
-            large_unit_name: x.unit_type === 'large' ? x.unit_large_name : '',
-            small_unit_id: x.unit_type === 'small' ? x.unit_large_id : '',
-            small_unit_name: x.unit_type === 'small' ? x.unit_large_name : '',
+            large_unit_id: x.unit_type === 'large' ? x.unit_id : '',
+            large_unit_name: x.unit_type === 'large' ? x.unit_name : '',
+            small_unit_id: x.unit_type === 'small' ? x.unit_id : '',
+            small_unit_name: x.unit_type === 'small' ? x.unit_name : '',
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
           },
           category: '',
-          quantity: Math.round(x.quantity || 0),
+          quantity: Math.round(x.request || 0),
           unit: {
-            label: x.unit_large_name,
-            value: x.unit_large_id,
+            label: x.unit_name,
+            value: x.unit_id,
             other: x.unit_type,
           },
         })),
@@ -370,18 +360,23 @@ const StoreRequestApprovalAdd = () => {
       })
       .then(async (value) => {
         if (value.isConfirmed) {
+
           const res = await approveStoreRequest(id || '')
           if (res?.response?.code === RESP.SUCCESS) {
-            // swal.fire({
-            //   title: 'Data berhasil di-approve',
-            //   icon: 'success',
-            //   buttonsStyling: false,
-            //   confirmButtonText: 'Ok, mengerti!',
-            //   customClass: {
-            //     confirmButton: 'btn fw-bold btn-primary',
-            //   },
-            // })
-            navigate('/raw-material/purchase-order/approval/list')
+            const body = {
+              guid: data?.request_value_data?.guid,
+              outlet_id: data?.outlet?.id,
+              pic_request_id: data?.request_value_data?.pic_request_id,
+              request_date: moment(data?.request_value_data?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+              transfer_date: null,
+              received_date: null,
+              subtotal: sumQuantity,  
+              remarks: data?.remarks,
+              status_store_request: 'Approved'
+            }
+            
+            await updateStoreRequest(body)
+            navigate('/raw-material/store-request/approval/list')
             return
           }
 
@@ -425,8 +420,20 @@ const StoreRequestApprovalAdd = () => {
             //     confirmButton: 'btn fw-bold btn-primary',
             //   },
             // })
-            navigate('/raw-material/purchase-order/approval/list')
-            return
+            // const body = {
+            //   guid: id,
+            //   outlet_id: values?.outlet?.value,
+            //   pic_request_id: values?.pic_request?.value,
+            //   request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+            //   transfer_date: null,
+            //   received_date: null,
+            //   subtotal: sumQuantity.toString(),
+            //   remarks: values?.remarks,
+            //   status_store_request: statusRef.current === 'approved' ? 'Approved' : 'Rejected',
+            // }
+            // await updateStoreRequest(body)
+            // navigate('/raw-material/purchase-order/approval/list')
+            // return
           }
 
           swal.fire({
@@ -456,28 +463,27 @@ const StoreRequestApprovalAdd = () => {
               <div className='col-md-4'>
                 <DropdownOutlet
                   label='Outlet Request'
-                  currentValue={values.outlet_request || null}
+                  currentValue={values.outlet || null}
                   onValueChange={(newValue) => {
-                    setFieldValue('outlet_request', newValue)
+                    setFieldValue('outlet', newValue)
                     setFieldValue('pic', null)
                   }}
-                  onBlur={handleBlur('outlet_request')}
-                  errorMessage={touched?.outlet_request ? errors?.outlet_request?.toString() : ''}
-                  isValid={!Boolean(errors.outlet_request)}
+                  onBlur={handleBlur('outlet')}
+                  errorMessage={touched?.outlet ? errors?.outlet?.toString() : ''}
+                  isValid={!Boolean(errors.outlet)}
                   isDisabled={isReadOnly}
                 />
               </div>
               <div className='col-md-4'>
                 <DropdownPic
-                  key={JSON.stringify(values.outlet_request)}
                   label='PIC'
-                  currentValue={values.pic || null}
+                  currentValue={values.pic_request || null}
                   onValueChange={(newValue) => {
-                    setFieldValue('pic', newValue)
+                    setFieldValue('pic_request', newValue)
                   }}
-                  onBlur={handleBlur('pic')}
-                  errorMessage={touched?.pic ? errors?.pic?.toString() : ''}
-                  isValid={Boolean(values.pic)}
+                  onBlur={handleBlur('pic_request')}
+                  errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
+                  isValid={Boolean(values.pic_request)}
                   isDisabled={isReadOnly}
                 />
               </div>

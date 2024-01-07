@@ -361,8 +361,8 @@ const StoreRequestTransferListFilter = () => {
                       setStatus(newValue)
                       setFilterValue({
                         ...filterValue,
-                        status_transfer: newValue?.map((x) => x.value),
-                        set_status_transfer: Boolean(newValue?.value),
+                        status_store_request_value: newValue?.map((x) => x.value),
+                        set_status_store_request: Boolean(newValue?.value),
                       })
                     }}
                   />
