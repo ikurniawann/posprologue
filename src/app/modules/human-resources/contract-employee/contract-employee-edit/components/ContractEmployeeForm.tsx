@@ -283,7 +283,6 @@ const ContractEmployeeForm = () => {
                   currentValue={selectedOutlet}
                   onValueChange={(newValue) => {
                     setSelectedOutlet(newValue)
-                    console.log(newValue)
                     setValues({
                       ...values,
                       outlet_name: newValue && newValue.label,

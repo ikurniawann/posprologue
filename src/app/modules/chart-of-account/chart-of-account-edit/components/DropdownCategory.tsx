@@ -20,16 +20,6 @@ const DropdownCategory: FC<Props> = ({currentValue, onValueChange, placeholder, 
 
   const loadOptionsOutlets = async (search: string, page: number) => {
     try {
-      // const body = {
-      //   filter: {
-      //     name: search,
-      //     set_name: search?.length > 0,
-      //   },
-      //   page: page,
-      //   limit: 10,
-      //   sort: 'ASC',
-      //   order: 'name',
-      // } as BaseRequest<FilterOutlet>
       const body = {
         filter: {
           set_is_child_category: false,
