@@ -24,6 +24,7 @@ import { RawMaterialStockOpnameConfirmationList } from '@/app/modules/raw-materi
 import { RawMaterialStockOpnameDetailEditList } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/RawMaterialStockOpnameDetailEditList'
 import { createApprovalLogUser } from '@/app/modules/approval-user/core/_requests'
 import { useStockOpnameDetailRequest } from '@/app/modules/raw-material-stock-opname/core/ListStockOpnameDetailRequestProvider'
+import { toast } from 'react-toastify'
 
 const rawMaterialCategoryScheme = Yup.object().shape({
   stock_opname_date: Yup.string().required('Date tidak boleh kosong'),
@@ -90,6 +91,7 @@ const RawMaterialStockOpnameForm = () => {
         reason: item.reason
       }
     })
+    console.log(auth)
     const body = {
       ...values,
       guid: id ? id : undefined,
@@ -113,14 +115,18 @@ const RawMaterialStockOpnameForm = () => {
         })
       })
     } else {
-      updateRawMaterialStockOpname(body).then(({response}) => {
-        const detailBody = {
-          stock_opname_guid: response?.data?.guid,
-          stock_opname_detail: stockOpnameDetail
+      const detailBody = {
+        stock_opname_guid: id,
+        stock_opname_detail: stockOpnameDetail
+      }
+      updateRawMaterialStockOpnameDetail(detailBody).then(({response}) => {
+        if (outletId) {
+          updateRawMaterialStockOpname(body).then(({response}) => {
+            navigate("/raw-material/stock-raw-material/stock-opname")
+          })
+        } else {
+          toast.error("User ini tidak memiliki data outlet")
         }
-        updateRawMaterialStockOpnameDetail(detailBody).then(({response}) => {
-          navigate("/raw-material/stock-raw-material/stock-opname")
-        })
       })
     }
   }
