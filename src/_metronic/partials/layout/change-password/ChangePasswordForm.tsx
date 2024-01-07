@@ -11,7 +11,9 @@ import clsx from 'clsx'
 // import { closingReportTransaction } from '../core/_requests'
 import { useSwal } from '@/app/core/SwalProvider'
 import { ModalProvider } from '@/app/modules/report-transaction/core/_ModalProvider'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { isAxiosError } from 'axios'
+import { changePassword } from '@/app/modules/auth/core/_requests'
 
 type Props = {
   id: string
@@ -19,32 +21,16 @@ type Props = {
 }
 
 
-const paymentInvoiceScheme = Yup.object().shape({
+const changePasswordScheme = Yup.object().shape({
+  old_password: Yup.string().required('Kata sandi lama tidak boleh kosong'),
+  password: Yup.string().required('Kata sandi baru tidak boleh kosong'),
+  password_confirmation: Yup.string().required('Konfirmasi kata sandi baru tidak boleh kosong'),
 })
 
-const paymentInvoiceInitialValue = {
-  outlet_guid: '',
-  start_date: moment().toDate(),
-  end_date: moment().toDate(),
-  close_date: '',
-  transaction_summary: {
-    total_transaction: 0,
-    total_treatment: 0,
-    total_gross_sales: 0,
-    total_discount_product: 0,
-    total_discount_transaction: 0,
-    total_subtotal: 0,
-    total_revenue_exclude_tax_service: 0,
-    total_rounding: 0,
-    total_grandtotal: 0,
-    revenue_share_outlet: 0,
-    revenue_share_partner: 0,
-    service_share_outlet: 0,
-    service_share_partner: 0
-  },
-  transaction_id: [
-    '',
-  ]
+const changePasswordInitialValue = {
+  old_password: '',
+  password: '',
+  password_confirmation: '',
 }
 
 const ChangePasswordForm: FC<Props> = ({ id, closeModal }) => {
@@ -53,58 +39,42 @@ const ChangePasswordForm: FC<Props> = ({ id, closeModal }) => {
   const { swal } = useSwal()
 
   const formik = useFormik({
-    validationSchema: paymentInvoiceScheme,
-    initialValues: paymentInvoiceInitialValue,
+    validationSchema: changePasswordScheme,
+    initialValues: changePasswordInitialValue,
     validateOnBlur: false,
     validateOnChange: false,
     onSubmit: async (values) => {
+
+      if(values.password.length<6){
+        toast.error('Password baru minimal 6 huruf!')
+        return
+      }
+
+      if(values.password!==values.password_confirmation){
+        toast.error('Konfirmasi password tidak sama!')
+        return
+      }
+
       setSubmitting(true)
-      // values!.outlet_guid = reportTransactionResponse?.outlet?.outlet_guid!
-      // values!.start_date = start?.toDate()!
-      // values!.end_date = end?.toDate()!
-      // values!.close_date = (values.close_date? (values.close_date + 'T00:00:00.000Z') : moment().format('YYYY-MM-DDT00:00:00.000Z')) 
-      // values!.transaction_id = reportTransactionResponse?.transaction_id!
-      // values!.transaction_summary = {
-      //   total_transaction: reportTransactionResponse?.transaction_summary?.total_transaction || 0,
-      //   total_treatment: reportTransactionResponse?.transaction_summary?.total_treatment || 0,
-      //   total_gross_sales: reportTransactionResponse?.transaction_summary?.total_gross_sales || 0,
-      //   total_discount_product: reportTransactionResponse?.transaction_summary?.total_discount_product || 0,
-      //   total_discount_transaction: reportTransactionResponse?.transaction_summary?.total_discount_transaction || 0,
-      //   total_subtotal: reportTransactionResponse?.transaction_summary?.total_subtotal || 0,
-      //   total_revenue_exclude_tax_service: reportTransactionResponse?.transaction_summary?.total_revenue_exlcude_tax_service || 0,
-      //   total_rounding: reportTransactionResponse?.transaction_summary?.total_rounding || 0,
-      //   total_grandtotal: reportTransactionResponse?.transaction_summary?.total_grandtotal || 0,
-      //   revenue_share_outlet: reportTransactionResponse?.transaction_summary?.revenue_share_outlet || 0,
-      //   revenue_share_partner: reportTransactionResponse?.transaction_summary?.revenue_share_partner || 0,
-      //   service_share_outlet: reportTransactionResponse?.transaction_summary?.service_share_outlet || 0,
-      //   service_share_partner: reportTransactionResponse?.transaction_summary?.service_share_partner || 0
-      // }
-
-      // closingReportTransaction(values)
-      //   .then((data) => {
-      //     if (data?.response?.code === RESP.SUCCESS) {
-      //       setStart(null)
-      //       setEnd(null)
-      //       closeModal()
-      //       swal!.fire({
-      //         title: 'Close success',
-      //         icon: 'success',
-      //         buttonsStyling: false,
-      //         confirmButtonText: 'Ok',
-      //         customClass: {
-      //           confirmButton: 'btn fw-bold btn-primary',
-      //         },
-      //       })
-      //       // navigate('/invoice/sales-invoice/list')
-      //       return
-      //     }
-
-      //     toast.error(data?.response?.message_en)
-      //   })
-      //   .catch((err) => console.error(err))
-      //   .finally(() => {
-      //     setSubmitting(false)
-      //   })
+      try {
+        const res = await changePassword(values)
+        if (res?.data?.response?.code === RESP.SUCCESS) {
+          closeModal()
+          toast.success(res?.data?.response?.message_en)
+          return
+        }
+  
+        toast.error(res?.data?.response?.message_id)
+      } catch (error) {
+        if (isAxiosError(error)) {
+          toast.error(error?.response?.data?.response?.message_id)
+          return
+        }
+  
+        toast.error('Server error. Please try again later')
+      } finally {
+        setSubmitting(false)
+      }
     },
   })
 
@@ -112,6 +82,8 @@ const ChangePasswordForm: FC<Props> = ({ id, closeModal }) => {
     handleChange,
     handleBlur,
     values,
+    touched,
+    isValid,
     errors,
     handleSubmit,
     setValues,
@@ -120,41 +92,61 @@ const ChangePasswordForm: FC<Props> = ({ id, closeModal }) => {
     setSubmitting,
   } = formik
 
-
   return (
     <ModalProvider>
       <FormikProvider value={formik}>
         <form className='form d-flex flex-column flex-row' onSubmit={handleSubmit}>
           <div className='row'>
             <div className='col-12 mb-5'>
-            <div className='mb-5'>
-            <InputGroup
-              label='Kata Sandi Baru'
-              type='password'
-              placeholder='Kata Sandi Baru'
-              isValid={Boolean(values.new_password)}
-              errorMessage={
-                !Boolean(values.new_password) && touched?.new_password
-                  ? errors?.new_password?.toString()
-                  : ''
-              }
-              value={values.new_password}
-              onChange={handleChange('new_password')}
-              onBlur={handleBlur('new_password')}
+              <InputGroup
+                label='Old Password'
+                type='password'
+                placeholder='Old Password'
+                isValid={Boolean(values.old_password)}
+                errorMessage={errors?.old_password}
+                value={values.old_password}
+                onChange={handleChange('old_password')}
+                onBlur={handleBlur('old_password')}
               // icon='/media/svg/orders/user.svg'
-            />
-          </div>
+              />
+            </div>
+            <div className='col-12 mb-5'>
+              <InputGroup
+                label='New Password'
+                type='password'
+                placeholder='New Password'
+                isValid={Boolean(values.password)}
+                errorMessage={errors?.password}
+                value={values.password}
+                onChange={handleChange('password')}
+                onBlur={handleBlur('password')}
+              // icon='/media/svg/orders/user.svg'
+              />
+            </div>
+            <div className='col-12 mb-5'>
+              <InputGroup
+                label='Confirm New Password'
+                type='password'
+                placeholder='Confirm New Password'
+                isValid={Boolean(values.password_confirmation)}
+                errorMessage={errors?.password_confirmation
+                }
+                value={values.password_confirmation}
+                onChange={handleChange('password_confirmation')}
+                onBlur={handleBlur('password_confirmation')}
+              // icon='/media/svg/orders/user.svg'
+              />
             </div>
             <div className='col-12'>
               <div className='row'>
-                <div className='col-6' />
-                <div className='col-6'>
+                <div className='col-4' />
+                <div className='col-8'>
                   <div className='d-flex justify-content-end gap-3'>
                     <button className='btn btn-primary' type='submit' disabled={isSubmitting}>
                       {isSubmitting ? (
                         <Spinner animation='border' color='white' size='sm' />
                       ) : (
-                        'Ok'
+                        'Change Password'
                       )}</button>
                     <button className='btn btn-secondary' type='button' onClick={closeModal}>
                       Cancel

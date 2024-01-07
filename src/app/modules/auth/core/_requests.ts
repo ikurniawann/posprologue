@@ -1,6 +1,7 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {axios as customAxios} from '@/_metronic/helpers/network/Axios'
 import axios from 'axios'
+import {axios as axios2} from '@/_metronic/helpers/network/Axios'
 import {
   AuthModel,
   GenerateTokenModel,
@@ -21,6 +22,7 @@ export const LOGOUT_URL = `${AUTH_URL}/authentication/logout`
 export const PROFILE_URL = `${AUTH_URL}/authentication/profile`
 export const IAM_USER_URL = `${AUTH_URL}/authentication/iam-access`
 export const RESET_PASSWORD_URL = `${AUTH_URL}/authentication/forgot-password-submit`
+export const CHANGE_PASSWORD_URL = `${AUTH_URL}/authentication/change-password`
 
 export function generateToken(body: GenerateTokenRequest) {
   return customAxios.post<BaseResponse<GenerateTokenModel>>(GENERATE_TOKEN, body)
@@ -76,4 +78,8 @@ export function getIamUserAccess() {
 
 export function resetPasswordSubmit(token, body) {
   return customAxios.post(`${RESET_PASSWORD_URL}/${token}`, body)
+}
+
+export function changePassword(body) {
+  return axios2.post(`${CHANGE_PASSWORD_URL}`, body)
 }

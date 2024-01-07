@@ -39,7 +39,9 @@ const paymentInvoiceInitialValue = {
     revenue_share_outlet: 0,
     revenue_share_partner: 0,
     service_share_outlet: 0,
-    service_share_partner: 0
+    service_share_partner: 0,
+    total_tax: 0,
+    total_service: 0,
   },
   transaction_id: [
     '',
@@ -70,13 +72,15 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
         total_discount_product: reportTransactionResponse?.transaction_summary?.total_discount_product || 0,
         total_discount_transaction: reportTransactionResponse?.transaction_summary?.total_discount_transaction || 0,
         total_subtotal: reportTransactionResponse?.transaction_summary?.total_subtotal || 0,
-        total_revenue_exclude_tax_service: reportTransactionResponse?.transaction_summary?.total_revenue_exlcude_tax_service || 0,
+        total_revenue_exclude_tax_service: reportTransactionResponse?.transaction_summary?.total_revenue_exclude_tax_service || 0,
         total_rounding: reportTransactionResponse?.transaction_summary?.total_rounding || 0,
         total_grandtotal: reportTransactionResponse?.transaction_summary?.total_grandtotal || 0,
         revenue_share_outlet: reportTransactionResponse?.transaction_summary?.revenue_share_outlet || 0,
         revenue_share_partner: reportTransactionResponse?.transaction_summary?.revenue_share_partner || 0,
         service_share_outlet: reportTransactionResponse?.transaction_summary?.service_share_outlet || 0,
-        service_share_partner: reportTransactionResponse?.transaction_summary?.service_share_partner || 0
+        service_share_partner: reportTransactionResponse?.transaction_summary?.service_share_partner || 0,
+        total_tax: reportTransactionResponse?.transaction_summary?.total_tax || 0,
+        total_service: reportTransactionResponse?.transaction_summary?.total_service || 0,
       }
 
       closingReportTransaction(values)
