@@ -474,7 +474,7 @@ const AssignTherapistModal: FC<Props> = ({
                         <tbody>
                           {form.treatment.map((treat) => (
                             <tr key={treat.book_detail_guid}>
-                              <td>{treat.product?.varian_sku}</td>
+                              <td>{treat.product?.product_name}</td>
                               <td>{treat.product?.varian_name}</td>
                               <td>
                                 <div className='d-flex flex-row gap-3 align-items-center'>

@@ -348,7 +348,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   <tbody>
                     {treatments.map((treat) => (
                       <tr key={treat.sku}>
-                        <td>{treat.sku}</td>
+                        <td>{treat?.product?.name}</td>
                         <td>
                           <div className='d-flex flex-row gap-3 align-items-center'>
                             <i

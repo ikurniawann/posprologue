@@ -64,7 +64,10 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id}) => {
       return treatments
     }
 
-    return treatments.filter((x) => x.sku?.toLowerCase().includes(keyword?.toLowerCase()))
+    console.log(keyword)
+
+    return treatments.filter((x) => x.sku?.toLowerCase().includes(keyword?.toLowerCase()) || 
+                                    x.product?.name?.toLowerCase().includes(keyword?.toLowerCase()))
   }
 
   const isSelectTreatmentValid = () => {
