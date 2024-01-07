@@ -36,11 +36,13 @@ const RawMaterialListFilter = () => {
     <>
       {/* begin::Filter Button */}
       <button
-        disabled={isLoading}
+        // disabled={isLoading}
+        disabled
         type='button'
-        className='btn btn-light-primary me-3'
+        className='btn btn-light-primary me-3 '
         data-kt-menu-trigger='click'
         data-kt-menu-placement='bottom-end'
+        style={{opacity: 0}}
       >
         <KTIcon iconName='filter' className='fs-2' />
         Filter

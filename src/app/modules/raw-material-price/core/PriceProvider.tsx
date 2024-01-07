@@ -28,7 +28,6 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
   useEffect(() => {
     if (response && form.length === 0) {
       const data = response?.response?.data
-
       // generate price form
       const forms: any[] = []
       data?.forEach((v) => {
@@ -41,12 +40,15 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
           minimal_stock: v.minimal_stock,
           is_add: !Boolean(v.price),
           is_add_stock: !Boolean(v.minimal_stock),
-          raw_material_price_id: v.raw_material_price_id
+          raw_material_price_id: v.raw_material_price_id,
+          conversion: v.conversion
         }
+
+        obj.price = obj.price * obj.conversion
 
         forms.push(obj)
       })
-      console.log(forms)
+      // console.log(forms)
       setForm(forms)
     }
   }, [response])
