@@ -90,7 +90,7 @@ const RawMaterialListToolbar = () => {
                 {
                   outlet_id: selectedOutlet?.value,
                   outlet_name: selectedOutlet?.label,
-                  price: parseInt(removeDots(x.price?.toString())),
+                  price: parseInt(removeDots(x.price?.toString()))/x.conversion,
                   minimal_stock: parseInt(x.minimal_stock),
                 },
               ],
@@ -111,7 +111,7 @@ const RawMaterialListToolbar = () => {
           data: updatePrice.map((x) => {
             return {
               raw_material_price_id: x.raw_material_price_id,
-              price: parseInt(removeDots(x.price?.toString())),
+              price: parseInt(removeDots(x.price?.toString()))/x.conversion,
               minimal_stock: parseInt(x.minimal_stock ?? 0),
             }
           }),
@@ -140,7 +140,7 @@ const RawMaterialListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      {/* <RawMaterialListFilter /> */}
+      <RawMaterialListFilter />
 
       {/* <Select
         styles={{
