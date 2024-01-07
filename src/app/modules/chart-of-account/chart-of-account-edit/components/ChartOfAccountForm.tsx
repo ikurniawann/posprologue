@@ -41,6 +41,7 @@ const ChartOfAccountForm: FC = () => {
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const {updateState} = useQueryRequest()
+  const [selectedCategory, setSelectedCategory] = useState<any>(null)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -116,28 +117,22 @@ const ChartOfAccountForm: FC = () => {
                       <label className='required form-label'>Category</label>
                       <DropdownCategory
                         placeholder='Select Category'
-                        currentValue={
-                          values.account_category_id
-                            ? {
-                                label: values.account_category_name,
-                                value: values.account_category_id,
-                              }
-                            : null
-                        }
+                        currentValue={selectedCategory}
                         onValueChange={async (e) => {
-                          values.account_category_name = e.label
-                          values.account_category_id = e.value
+                          setSelectedCategory(e)
+                          values.account_category_name = e && e.label
+                          values.account_category_id = e && e.value
                           setValues({
                             ...values,
-                            account_category_name: e.label,
-                            account_category_id: e.value,
+                            account_category_name: e && e.label,
+                            account_category_id: e && e.value,
                           })
 
                           const response = await getChartofAccounts({
                             sort: 'DESC',
                             filter: {
                               ...initialFilter.filter,
-                              account_category_id: e.value,
+                              account_category_id: e && e.value,
                               set_account_category_id: true,
                             },
                             limit: 1,
@@ -151,7 +146,7 @@ const ChartOfAccountForm: FC = () => {
                                 account_code: (parseInt(data?.account_code!) + 1).toString(),
                               })
                             } catch (error) {
-                              setValues({...values, account_code: e?.order_point + '00001'})
+                              setValues({...values, account_code: e && e?.order_point + '00001'})
                             }
                           }
                         }}
