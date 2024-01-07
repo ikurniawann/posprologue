@@ -29,7 +29,7 @@ const OutletListModal: FC<Props> = ({show, closeModal, onSelect}) => {
     return outlets.filter((x) => x.outlet_name?.toLowerCase().includes(keyword?.toLowerCase()))
   }
 
-  const fetchOutlets = async (limit = 20) => {
+  const fetchOutlets = async (limit = 1000) => {
     try {
       const res = await getOutletWithStatus({...initialFilterOutlet, limit})
       if (res.response?.code === RESP.SUCCESS) {
