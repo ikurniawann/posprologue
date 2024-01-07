@@ -370,7 +370,7 @@ const StoreRequestApprovalAdd = () => {
               request_date: moment(data?.request_value_data?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
               transfer_date: null,
               received_date: null,
-              subtotal: sumQuantity.toString(),  
+              subtotal: sumQuantity,  
               remarks: data?.remarks,
               status_store_request: 'Approved'
             }

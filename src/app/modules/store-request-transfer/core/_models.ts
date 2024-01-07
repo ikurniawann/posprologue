@@ -195,5 +195,5 @@ export const initialFilter: BaseRequest<FilterStoreRequestTransfer> = {
   limit: 10,
   page: 1,
   order: 'created_at',
-  sort: 'DESC',
+  sort: 'DESC', 
 }

@@ -16,6 +16,9 @@ import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
 import { DropdownEmployee } from './DropdownEmployee'
 import { DropdownOutlet } from './DropdownOutlet'
 import { RowDetails } from './RowDetails'
+import { updateStoreRequestTransferDetail } from '../../core/_requests'
+import { updateStoreRequest } from '@/app/modules/store-request/core/_requests'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 
 const storeTransferScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -174,7 +177,7 @@ const StoreRequestTransferForm = () => {
             }
 
             console.log('toUpdateBody', toUpdateBody)
-            // await updateTransferDetail(toUpdateBody)
+            await updateStoreRequestTransferDetail(toUpdateBody)
           }
 
           if (toDelete?.length) {
@@ -189,20 +192,31 @@ const StoreRequestTransferForm = () => {
             guid: id,
             outlet_id: data?.outlet_id || '',
             pic_request_id: data?.pic_request_id || '',
-            request_date: data?.request_date || '',
+            request_date: values?.request_date,
             transfer_date: values?.transfer_date,
-            received_date: '',
-            param_subtotal: sumConversion,
-            remarks: values?.remark,
-            status_transfer: statusRef.current,
+            received_date: null,
+            subtotal: sumQuantity,  
+            remarks: values?.remarks,
+            status_store_request: statusRef.current
           }
-          console.log(bodyUpdate)
 
-          // updateTransfer(bodyUpdate)
-          //   .then((data) => {
-          //     navigate('/raw-material/store-request/transfer/list')
-          //   })
-          //   .catch((err) => console.error(err))
+
+          const res = await updateStoreRequest(bodyUpdate)
+          if (res?.response?.code === RESP.SUCCESS) {
+           
+            navigate('/raw-material/store-request/transfer/list')
+            return
+          }
+
+          swal?.fire({
+            title: res?.response?.message_id,
+            icon: 'error',
+            buttonsStyling: false,
+            confirmButtonText: 'Ok, mengerti!',
+            customClass: {
+              confirmButton: 'btn fw-bold btn-primary',
+            },
+          })
 
           return
         }

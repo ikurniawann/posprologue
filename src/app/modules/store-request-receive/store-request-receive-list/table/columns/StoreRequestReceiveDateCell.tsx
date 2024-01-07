@@ -9,7 +9,7 @@ type Props = {
 const StoreRequestReceiveDateCell: FC<Props> = ({po}) => {
   return (
     <div className='d-flex align-items-center text-nowrap'>
-      {po.request_date ? moment(po.request_date).format('DD MMMM yyyy') : '-'}
+      {po.received_date ? moment(po.received_date).format('DD MMMM yyyy') : '-'}
     </div>
   )
 }

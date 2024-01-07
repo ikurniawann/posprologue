@@ -6,7 +6,7 @@ import { StoreRequestReceiveListWrapper } from './store-request-receive-list/Sto
 const storeRequestReceiveBreadcrumbs = [
   {
     title: 'Raw Material',
-    path: '#',
+    path: '/raw-material/store-request/receive/list',
     isSeparator: false,
     isActive: false,
   },
@@ -20,20 +20,8 @@ const storeRequestReceiveBreadcrumbs = [
 
 const addStoreRequestReceiveBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Raw Material Store Request Receive',
-    path: '#',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-  {
     title: 'Raw Material Store Request Receive List',
-    path: '#',
+    path: '/raw-material/store-request/receive/list',
     isSeparator: false,
     isActive: false,
   },

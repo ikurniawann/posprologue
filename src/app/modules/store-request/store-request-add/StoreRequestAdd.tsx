@@ -95,7 +95,7 @@ const StoreRequestAdd = () => {
           request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
           transfer_date: null,
           received_date: null,
-          subtotal: sumQuantity.toString(),
+          subtotal: sumQuantity,
           remarks: values?.remarks,
           store_request_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,

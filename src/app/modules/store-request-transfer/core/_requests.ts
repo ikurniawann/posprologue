@@ -14,7 +14,7 @@ const PRODUCT_API_URL = '/product-services'
 const GET_TRANSFER_LIST = '/store-request/list'
 const GET_RAW_MATERIAL_PRICE_HAS_MAPPING_LIST = '/raw-material/price/list-has-mapping'
 const GET_TRANSFER_BY_ID_URL = '/store-request'
-const GET_TRANSFER_DETAIL_BY_ID_URL = '/transfer-detail-raw-material'
+const GET_TRANSFER_DETAIL_BY_ID_URL = '/store-request-detail'
 
 const getRawMaterialPriceHasMapping = (
   body: BaseRequest<FilterRawMaterialPriceHasMapping>
