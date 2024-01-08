@@ -1,20 +1,20 @@
-import { QUERIES, isNotEmpty } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { useFormik } from 'formik'
-import { FC, useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import {QUERIES, isNotEmpty} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {useFormik} from 'formik'
+import {FC, useEffect, useState} from 'react'
+import {useQuery} from 'react-query'
+import {useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 import {
   createForecastTargetSales,
   getForecastTargetSalesById,
   updateForecastTargetSales,
 } from '../../core/_requests'
-import { DropdownOutlet } from './DropdownOutlet'
-import { ForecastTargetAnnualForm } from './ForecastTargetAnnualForm'
+import {DropdownOutlet} from './DropdownOutlet'
+import {ForecastTargetAnnualForm} from './ForecastTargetAnnualForm'
 
 const forecastScheme = Yup.object().shape({
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
@@ -185,6 +185,7 @@ const ForecastTargetSalesForm: FC = () => {
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
+      if (data?.outlet_guid) setSelectedOutlet({label: data?.outlet_name, value: data?.outlet_guid})
       setValues({
         outlet_guid: data?.outlet_guid || '',
         outlet_name: data?.outlet_name || '',
@@ -384,5 +385,4 @@ const ForecastTargetSalesForm: FC = () => {
   )
 }
 
-export { ForecastTargetSalesForm }
-
+export {ForecastTargetSalesForm}
