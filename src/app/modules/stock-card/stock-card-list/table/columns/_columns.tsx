@@ -34,16 +34,26 @@ const stockCardColumns: ReadonlyArray<Column<StockCard>> = [
     accessor: 'saldo_awal',
   },
   {
-    Header: (props) => <StockCardCustomHeader tableProps={props} title='Saldo Akhir' className='min-w-125px' />,
-    accessor: 'saldo_akhir',
-  },
-  {
     Header: (props) => <StockCardCustomHeader tableProps={props} title='In' className='min-w-125px' />,
-    accessor: 'in',
+    id: 'in',
+    Cell: (props) => {
+      return <div className='d-flex flex-column min-w-150px'>
+        <span className='text-success'>{props.data[props.row.index].in}</span>
+      </div>
+    },
   },
   {
     Header: (props) => <StockCardCustomHeader tableProps={props} title='Out' className='min-w-125px' />,
-    accessor: 'out',
+    id: 'out',
+    Cell: (props) => {
+      return <div className='d-flex flex-column min-w-150px'>
+        <span className='text-danger'>{props.data[props.row.index].out}</span>
+      </div>
+    },
+  },
+  {
+    Header: (props) => <StockCardCustomHeader tableProps={props} title='Saldo Akhir' className='min-w-125px' />,
+    accessor: 'saldo_akhir',
   },
 ]
 

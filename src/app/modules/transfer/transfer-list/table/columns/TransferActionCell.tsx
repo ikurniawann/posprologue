@@ -11,11 +11,12 @@ import {deleteTransferWithChild} from '../../../core/_requests'
 type Props = {
   id: string
   status: string
+  outlet_request_id: string
 }
 
 const actionEditDeleteStatus = ['Request', 'Draft Transfer']
 
-const TransferActionsCell: FC<Props> = ({id, status}) => {
+const TransferActionsCell: FC<Props> = ({id, status, outlet_request_id}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
@@ -52,7 +53,7 @@ const TransferActionsCell: FC<Props> = ({id, status}) => {
                 <KTIcon iconName='pencil' className='fs-3 text-primary' />
               </a>
             </Link>
-            <button
+            {!(status.includes('Request') && Boolean(outlet_request_id)) && <button
               className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
               type='button'
               onClick={() => {
@@ -86,7 +87,7 @@ const TransferActionsCell: FC<Props> = ({id, status}) => {
               }}
             >
               <KTIcon iconName='trash' className='fs-3 text-danger' />
-            </button>
+            </button>}
           </>
         )}
       </div>

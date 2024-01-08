@@ -164,8 +164,8 @@ export const initialFilterRawMaterialPriceHasMapping: BaseRequest<FilterRawMater
   {
     filter: {
       outlet_id: '',
-      set_has_price: false,
-      has_price: false,
+      set_has_price: true,
+      has_price: true,
     },
     limit: 10,
     page: 1,

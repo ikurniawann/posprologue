@@ -6,7 +6,7 @@ import { TransferReceiveListWrapper } from './transfer-receive-list/TransferRece
 const transferBreadcrumbs = [
   {
     title: 'Raw Material',
-    path: '#',
+    path: '/raw-material/transfer/receive/list',
     isSeparator: false,
     isActive: false,
   },
@@ -20,20 +20,8 @@ const transferBreadcrumbs = [
 
 const addTransferReceiveBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Raw Material Transfer Receive',
-    path: '#',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-  {
     title: 'Raw Material Transfer Receive List',
-    path: '#',
+    path: '/raw-material/transfer/receive/list',
     isSeparator: false,
     isActive: false,
   },
