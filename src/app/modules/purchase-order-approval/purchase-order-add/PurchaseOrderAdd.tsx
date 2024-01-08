@@ -9,6 +9,7 @@ import {FormattedNumber, IntlProvider} from 'react-intl'
 import {Link, useNavigate, useParams} from 'react-router-dom'
 import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
 import {approveOrder, rejectOrder} from '../core/_requests'
+import {toast} from 'react-toastify'
 
 const PurchaseOrderAdd = () => {
   const {id} = useParams()
@@ -74,6 +75,7 @@ const PurchaseOrderAdd = () => {
             //     confirmButton: 'btn fw-bold btn-primary',
             //   },
             // })
+            toast.success('PO berhasil di-approve')
             navigate('/raw-material/purchase-order/approval/list')
             return
           }
@@ -118,6 +120,7 @@ const PurchaseOrderAdd = () => {
             //     confirmButton: 'btn fw-bold btn-primary',
             //   },
             // })
+            toast.success('PO berhasil di-reject')
             navigate('/raw-material/purchase-order/approval/list')
             return
           }

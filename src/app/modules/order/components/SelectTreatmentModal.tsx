@@ -55,12 +55,18 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
   }, [outlet_id])
 
   const selectTreatment = (x: ProductVariantMobile) => () => {
-    const copyTreatments = selectedTreatment.slice(0)
-    let newTreatment: Array<ProductVariantMobile> = []
+    const copyTreatments = selectedTreatment.slice(0) as Array<any>
+    let newTreatment: Array<any> = []
     if (copyTreatments.includes(x)) {
       newTreatment = copyTreatments.filter((v) => v.sku !== x.sku)
     } else {
-      copyTreatments.push(x)
+      copyTreatments.push({
+        ...x,
+        product: {
+          ...x.product,
+          varian_name: `${x?.variant?.[0]?.type} ${x?.variant?.[0]?.variant}`,
+        },
+      })
       newTreatment = copyTreatments
     }
 
@@ -72,10 +78,11 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
       return treatments
     }
 
-    console.log(keyword)
-
-    return treatments.filter((x) => x.sku?.toLowerCase().includes(keyword?.toLowerCase()) ||
-      x.product?.name?.toLowerCase().includes(keyword?.toLowerCase()))
+    return treatments.filter(
+      (x) =>
+        x.sku?.toLowerCase().includes(keyword?.toLowerCase()) ||
+        x.product?.name?.toLowerCase().includes(keyword?.toLowerCase())
+    )
   }
 
   const isSelectTreatmentValid = () => {

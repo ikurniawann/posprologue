@@ -13,6 +13,7 @@ import {
   getProductCategoryById,
   updateProductCategory,
 } from '../../core/_requests'
+import {toast} from 'react-toastify'
 
 const categoryScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -64,6 +65,7 @@ const ProductCategoryForm = () => {
       if (!id) {
         createProductCategory(values)
           .then((data) => {
+            toast.success('Category berhasil dibuat')
             navigate('/master-data/product/category/list')
           })
           .catch((err) => console.error(err))
@@ -72,6 +74,7 @@ const ProductCategoryForm = () => {
 
       updateProductCategory(id, values)
         .then((data) => {
+          toast.success('Category berhasil diubah')
           navigate('/master-data/product/category/list')
         })
         .catch((err) => console.error(err))
