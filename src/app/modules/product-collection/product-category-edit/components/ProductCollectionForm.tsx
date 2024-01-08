@@ -13,6 +13,7 @@ import {
   getProductCollectionById,
   updateProductCollection,
 } from '../../core/_requests'
+import {toast} from 'react-toastify'
 
 const collectionScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -64,6 +65,7 @@ const ProductCollectionForm = () => {
       if (!id) {
         createProductCollection(values)
           .then((data) => {
+            toast.success('Collection berhasil dibuat')
             navigate('/master-data/product/collection/list')
           })
           .catch((err) => console.error(err))
@@ -72,6 +74,7 @@ const ProductCollectionForm = () => {
 
       updateProductCollection(id, values)
         .then((data) => {
+          toast.success('Collection berhasil diubah')
           navigate('/master-data/product/collection/list')
         })
         .catch((err) => console.error(err))

@@ -302,6 +302,7 @@ const AssignTherapistModal: FC<Props> = ({
       }
       await updateBooking(order?.guid || '', body)
       if (form.therapist.value === order?.teraphist?.guid) {
+        toast.success('Order berhasil diubah')
         onSuccessAssign?.()
       }
     } catch (error) {
@@ -332,6 +333,11 @@ const AssignTherapistModal: FC<Props> = ({
 
         const res = await assignTherapist(order?.guid || '', body)
         if (res?.response?.code === RESP.SUCCESS) {
+          // if (order?.status_booking?.toLowerCase() === 'unassign') {
+          //   toast.success('Berhasil assign terapis')
+          // } else if (order?.status_booking?.toLowerCase() === 'assigned') {
+          //   toast.success('Order berhasil diubah')
+          // }
           onSuccessAssign?.()
           return
         }
