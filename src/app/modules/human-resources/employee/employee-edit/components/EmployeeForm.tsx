@@ -1,31 +1,31 @@
-import {initialFilterJob} from '@/app/core/master-data/job/_models'
-import {getJobDropdown} from '@/app/core/master-data/job/_requests'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES} from '@/_metronic/helpers'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import { getJobDropdown } from '@/app/core/master-data/job/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
-import {FormikProvider, useFormik} from 'formik'
+import { FormikProvider, useFormik } from 'formik'
 import moment from 'moment'
-import {useCallback, useEffect, useState} from 'react'
-import {Spinner} from 'react-bootstrap'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {useDropzone} from 'react-dropzone'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import {toast} from 'react-toastify'
+import { useCallback, useEffect, useState } from 'react'
+import { Spinner } from 'react-bootstrap'
+import { useDropzone } from 'react-dropzone'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import * as Yup from 'yup'
-import {createEmployee, getEmployeeById, updateEmployee} from '../../core/_requests'
-import {CvSection} from './CvSection'
-import {EmployeeFormSocmed} from './EmployeeFormSocmed'
+import { createEmployee, getEmployeeById, updateEmployee } from '../../core/_requests'
+import { CvSection } from './CvSection'
+import { DropdownOutlet } from './DropdownOutlet'
+import { EmployeeFormSocmed } from './EmployeeFormSocmed'
 
 const employeeScheme = Yup.object().shape({
   fullname: Yup.string().required('Fullname tidak boleh kosong'),
@@ -174,6 +174,7 @@ const EmployeeForm = () => {
   const [educations] = useState(optionsEducations)
   const [banks] = useState(optionsBank)
   const [files, setFiles] = useState([])
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -368,6 +369,7 @@ const EmployeeForm = () => {
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
+      setSelectedOutlet({label: data?.outlet?.outlet_name, value: data?.outlet?.outlet_name})
       setValues({
         guid: data?.guid || '',
         fullname: data?.fullname || '',
@@ -728,21 +730,21 @@ const EmployeeForm = () => {
                       />
                     </div>
                     <div className='col-4 mb-10'>
-                      <label className='required form-label'>Outlet</label>
-                      <DropdownAsyncSelect
-                        loadOptions={loadOutlet}
-                        placeholder='Select Outlet'
-                        isValid={!Boolean(errors?.outlet_id)}
-                        errorMessage={errors?.outlet_id}
+                      <DropdownOutlet
+                        label='Outlet'
+                        currentValue={selectedOutlet}
+                        onValueChange={(newValue) => {
+                          setSelectedOutlet(newValue)
+                          setValues({
+                            ...values,
+                            outlet_name: newValue && newValue.label,
+                            outlet_id: newValue && newValue.value,
+                          })
+                        }}
+                        onBlur={handleBlur('outlet_id')}
+                        errorMessage={touched?.outlet_id ? errors?.outlet_id?.toString() : ''}
+                        isValid={!Boolean(errors.outlet_id)}
                         isDisabled={isReadOnly}
-                        value={
-                          values.outlet_id
-                            ? {label: values.outlet_name, value: values.outlet_id}
-                            : null
-                        }
-                        onChange={(e: any) =>
-                          setValues({...values, outlet_name: e.label, outlet_id: e.value})
-                        }
                       />
                     </div>
                     <div className='col-8 mb-10'>
@@ -1165,4 +1167,5 @@ const EmployeeForm = () => {
   )
 }
 
-export {EmployeeForm}
+export { EmployeeForm }
+

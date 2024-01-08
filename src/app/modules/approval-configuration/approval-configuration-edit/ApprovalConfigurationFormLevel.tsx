@@ -1,6 +1,9 @@
-import { KTIcon } from '@/_metronic/helpers'
-import { useEffect, useState } from 'react'
-import { DropdownEmployee } from './DropdownEmployee'
+import {KTIcon} from '@/_metronic/helpers'
+import {useEffect, useState} from 'react'
+import {DropdownEmployee} from './DropdownEmployee'
+import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { initialFilter } from '../../human-resources/employee/core/_models'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 type Props = {
   readOnly?: boolean
   currents?: any
@@ -14,12 +17,30 @@ const initialForm = {
 }
 
 const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, onChange}) => {
-
   const [selectedEmployee, setSelectedEmployee] = useState<any>(null)
   const [formData, setFormData] = useState({
     // Initialize formData with an empty list
     items: [initialForm],
   })
+
+  const loadEmployee = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilter
+      requestBody!.filter!.set_fullname = inputValue !== ''
+      requestBody!.filter!.fullname = inputValue
+      requestBody!.limit = 10000
+      const data = await getEmployeeDropdown(requestBody)
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.fullname,
+      }))
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
 
   const handleInputChange = (index: number, value: any, name: string) => {
     setSelectedEmployee(value)
@@ -68,32 +89,57 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, on
   return (
     <>
       <div className='col-12'>
-        {formData.items.map((item, index) => (
-          <div key={index} className='row'>
-            <div className={`col-10`}>
-              <div className='col-12 mb-4'>
-                <label className='form-label'>{`Approval Level ${index + 1}`}</label>
-                <DropdownEmployee
-                  placeholder='Select Approval Level'
-                  currentValue={selectedEmployee}
-                  onValueChange={(e: any) => handleInputChange(index, e, 'approval_user')}
-                  isDisabled={Boolean(readOnly)}
-                />
+        {formData.items.map((item, index) => {
+        //   if (item.approval_user_id !== '') {
+        //     setSelectedEmployee({
+        //       label: item.full_name,
+        //       value: item.approval_user_id,
+        //       approval_order_number: item.approval_order_number,
+        //     })
+        //   }
+          return (
+            <div key={index} className='row'>
+              <div className={`col-10`}>
+                <div className='col-12 mb-4'>
+                  <label className='form-label'>{`Approval Level ${index + 1}`}</label>
+                  <DropdownAsyncSelect
+                    loadOptions={loadEmployee}
+                    placeholder='Select Approval Level'
+                    isDisabled={readOnly}
+                    value={
+                      item.approval_user_id !== ''
+                        ? {
+                            label: item.full_name,
+                            value: item.approval_user_id,
+                            approval_order_number: item.approval_order_number,
+                          }
+                        : null
+                    }
+                    onChange={(e: any) => handleInputChange(index, e, 'approval_user')}
+                  />
+                  {/* <DropdownEmployee
+                    key={index}
+                    placeholder='Select Approval Level'
+                    currentValue={selectedEmployee}
+                    onValueChange={(e: any) => handleInputChange(index, e, 'approval_user')}
+                    isDisabled={Boolean(readOnly)}
+                  /> */}
+                </div>
               </div>
+              {!readOnly && index > 0 && (
+                <div className='col-1 d-flex justify-content-center align-items-center'>
+                  <button
+                    className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
+                    type='button'
+                    onClick={() => handleRemoveItem(index)}
+                  >
+                    <KTIcon iconName='trash' className='fs-2x text-danger' />
+                  </button>
+                </div>
+              )}
             </div>
-            {!readOnly && index > 0 && (
-              <div className='col-1 d-flex justify-content-center align-items-center'>
-                <button
-                  className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
-                  type='button'
-                  onClick={() => handleRemoveItem(index)}
-                >
-                  <KTIcon iconName='trash' className='fs-2x text-danger' />
-                </button>
-              </div>
-            )}
-          </div>
-        ))}
+          )
+        })}
         {!readOnly && (
           <button
             type='button'
@@ -114,5 +160,4 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, on
   )
 }
 
-export { ApprovalConfigurationFormLevel }
-
+export {ApprovalConfigurationFormLevel}
