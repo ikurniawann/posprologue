@@ -1,18 +1,16 @@
-import {isNotEmpty, KTSVG} from '@/_metronic/helpers'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useEffect, useState} from 'react'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { isNotEmpty } from '@/_metronic/helpers'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import {
   createRawMaterialCategory,
   getRawMaterialCategoryById,
   updateRawMaterialCategory,
 } from '../../core/_requests'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {useAuth} from '@/app/modules/auth'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {useFormik} from 'formik'
 
 const rawMaterialCategoryScheme = Yup.object().shape({
   code_category: Yup.string().required('Category Code tidak boleh kosong'),
@@ -154,4 +152,4 @@ const RawMaterialCategoryForm = () => {
   )
 }
 
-export {RawMaterialCategoryForm}
+export { RawMaterialCategoryForm }

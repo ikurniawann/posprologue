@@ -1,15 +1,10 @@
-import clsx from 'clsx'
-import moment from 'moment'
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../_metronic/helpers'
-import {initialFilter} from '../../../core/_models'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
+import { KTIcon } from '../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const optionsRole = [
   {value: 'Manager', label: 'Manager'},
@@ -152,4 +147,4 @@ const MappingOutletPicListFilter = () => {
   )
 }
 
-export {MappingOutletPicListFilter}
+export { MappingOutletPicListFilter }

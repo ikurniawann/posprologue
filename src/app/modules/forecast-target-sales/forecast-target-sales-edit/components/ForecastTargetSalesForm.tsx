@@ -263,22 +263,6 @@ const ForecastTargetSalesForm: FC = () => {
               <div className='card-body pt-0 mt-7'>
                 <div className='row'>
                   <div className='col-3'>
-                    {/* <label className='form-label'>Select Outlet</label> */}
-                    {/* <DropdownAsyncSelect
-                      loadOptions={loadOutlet}
-                      placeholder='-'
-                      isDisabled={enabledQuery || isReadOnly}
-                      isValid={!Boolean(errors?.outlet_guid)}
-                      errorMessage={errors?.outlet_guid}
-                      value={
-                        values?.outlet_guid
-                          ? {label: values.outlet_name, value: values.outlet_guid}
-                          : null
-                      }
-                      onChange={(e: any) =>
-                        setValues({...values, outlet_name: e.label, outlet_guid: e.value})
-                      }
-                    /> */}
                     <DropdownOutlet
                       label='Outlet'
                       currentValue={selectedOutlet}

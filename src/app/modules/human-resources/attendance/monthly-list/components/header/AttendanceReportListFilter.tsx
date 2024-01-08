@@ -134,15 +134,6 @@ const AttendanceReportListFilter = () => {
                 onChange={(e) => setTherapistName(e.target.value)}
               />
             </div>
-            {/* <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Partner Organization:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadPartnerOrganization}
-                value={selectedPartnerOrganization}
-                onChange={onChangeSelected('partner_organization')}
-                placeholder='Select Partner Organization'
-              />
-            </div> */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Status:</label>
               <DropdownSelect

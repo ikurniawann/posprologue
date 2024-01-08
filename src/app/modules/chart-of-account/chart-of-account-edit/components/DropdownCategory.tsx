@@ -33,8 +33,8 @@ const DropdownCategory: FC<Props> = ({currentValue, onValueChange, placeholder, 
           set_assets_liabilities: false,
           assets_liabilities: 1, // 1 AKTIVA, 2 = PASIVA
         },
-        limit: 50,
-        page: 1,
+        limit: 10,
+        page: page,
         order: 'created_at',
         sort: 'DESC',
       } as BaseRequest<FilterCOACategory>

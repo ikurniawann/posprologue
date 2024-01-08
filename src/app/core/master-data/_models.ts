@@ -27,7 +27,7 @@ export const initialFilterMasterData: BaseRequest<FilterMasterData> = {
     set_value: false,
     value: ""
   },
-  limit: 50,
+  limit: 1000,
   page: 1,
   order: 'created_at',
   sort: 'ASC',
