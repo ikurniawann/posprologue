@@ -31,8 +31,8 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueCha
       const body = {
         filter: {
           outlet_id: values?.outlet_source?.value,
-          set_has_price: false,
-          has_price: false,
+          set_has_price: true,
+          has_price: true,
         },
         page: page,
         limit: 10,

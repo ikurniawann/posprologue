@@ -57,6 +57,7 @@ const transferColumns: ReadonlyArray<Column<Supplier>> = [
       <TransferActionsCell
         id={props.data[props.row.index].guid}
         status={props.data[props.row.index].status_transfer}
+        outlet_request_id={props.data[props.row.index].outlet_request_id}
       />
     ),
   },

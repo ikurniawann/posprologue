@@ -18,6 +18,7 @@ import {DropdownEmployeeRequest} from './DropdownEmployeeRequest'
 import {DropdownEmployeeSource} from './DropdownEmployeeSource'
 import {DropdownOutlet} from './DropdownOutlet'
 import {RowDetails} from './RowDetails'
+import { createTransferDetail, updateTransferDetail } from '@/app/modules/transfer/core/_requests'
 
 const receiveScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -147,6 +148,65 @@ const TransferReceiveForm = () => {
     onSubmit: async (values: any) => {
       try {
         if (id) {
+
+          const toCreate: any[] = [],
+            toUpdate: any[] = []
+          values?.details?.forEach((x) => {
+            if (x.id?.startsWith('detail-transfer-')) {
+              toCreate.push({
+                raw_material_id: x.raw_material?.value,
+                unit_id: x.unit?.value,
+                unit_name: x.unit?.label,
+                unit_type: x.unit?.other,
+                raw_material_unit: x.unit?.other,
+                conversion: x.raw_material?.conversion,
+                request: parseInt(removeDots(x.quantity_request?.toString())),
+                subtotal_request: 0,
+                transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+                subtotal_transfer: 0,
+                receive: 0,
+                subtotal_receive: 0,
+              })
+              return
+            }
+
+            toUpdate.push({
+              guid: x.id,
+              raw_material_id: x.raw_material?.value,
+              unit_id: x.unit?.value,
+              unit_name: x.unit?.label,
+              unit_type: x.unit?.other,
+              raw_material_unit: x.unit?.other,
+              conversion: x.raw_material?.conversion,
+              request: parseInt(removeDots(x.quantity_request?.toString())),
+              subtotal_request: 0,
+              transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+              subtotal_transfer: 0,
+              receive: parseInt(removeDots(x.quantity_transfer?.toString())),
+              subtotal_receive: parseInt(removeDots(x.subtotal_transfer?.toString())),
+            })
+          })
+
+          if (toCreate?.length) {
+            const toCreateBody = {
+              transfer_guid: id,
+              transfer_detail: toCreate,
+            }
+
+            console.log('toCreateBody', toCreateBody)
+            await createTransferDetail(toCreateBody)
+          }
+
+          if (toUpdate?.length) {
+            const toUpdateBody = {
+              transfer_guid: id,
+              transfer_detail: toUpdate,
+            }
+
+            console.log('toUpdateBody', toUpdateBody)
+            await updateTransferDetail(toUpdateBody)
+          }
+
           const bodyUpdate = {
             guid: id,
             outlet_request_id: values?.outlet_request?.value,
@@ -162,7 +222,7 @@ const TransferReceiveForm = () => {
             param_subtotal: paramSubtotal,
             remarks: values?.remark,
             status_transfer: statusRef.current,
-          }
+          } 
 
           updateTransfer(bodyUpdate)
             .then((data) => {
