@@ -456,7 +456,7 @@ const StoreRequestTransferForm = () => {
                     onBlur={handleBlur('pic_request')}
                     errorMessage={touched?.pic_request ? errors?.pic_request?.toString() : ''}
                     isValid={Boolean(values.pic_request)}
-                    isDisabled={isReadOnly}
+                    isDisabled
                   />
                 </div>
                 <div className='col-md-4'>
@@ -468,7 +468,7 @@ const StoreRequestTransferForm = () => {
                       const outputDateString = moment(date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
                       if (!isReadOnly) setFieldValue('request_date', outputDateString)
                     }}
-                    disabled={isReadOnly}
+                    disabled
                     placeholder='Select request date'
                   />
                   {!Boolean(values.request_date) && touched?.request_date && (

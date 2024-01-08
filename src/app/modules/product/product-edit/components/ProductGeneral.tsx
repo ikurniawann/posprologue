@@ -144,6 +144,7 @@ const ProductGeneral = () => {
         updateProduct(id, body)
           .then((data) => {
             if (data?.response?.code === RESP.SUCCESS) {
+              toast.success('Product berhasil diubah')
               navigate('/master-data/product/list')
               return
             }
@@ -183,6 +184,7 @@ const ProductGeneral = () => {
       createProduct(body)
         .then((data) => {
           if (data?.response?.code === RESP.SUCCESS) {
+            toast.success('Product berhasil dibuat')
             navigate('/master-data/product/list')
             return
           }

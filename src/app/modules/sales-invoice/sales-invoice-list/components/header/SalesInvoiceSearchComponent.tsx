@@ -39,7 +39,7 @@ const SalesInvoiceSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-400px ps-14'
-          placeholder='Search SalesInvoice Name'
+          placeholder='Search Sales Invoice Number'
           // placeholder='Search Fullname/Nickname/Email/Phone Number'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}

@@ -7,6 +7,7 @@ import {useMutation, useQueryClient} from 'react-query'
 import {Link} from 'react-router-dom'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {deleteProductCollection} from '../../../core/_requests'
+import {toast} from 'react-toastify'
 
 type Props = {
   id: string
@@ -30,6 +31,7 @@ const ProductCollectionActionsCell: FC<Props> = ({id}) => {
       queryClient.invalidateQueries([
         `${QUERIES.PRODUCT_COLLECTION_LIST}-${JSON.stringify(request)}`,
       ])
+      toast.success('Collection berhasil dihapus')
     },
   })
 
