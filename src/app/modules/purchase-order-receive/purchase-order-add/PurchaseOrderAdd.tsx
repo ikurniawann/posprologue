@@ -17,6 +17,7 @@ import {DropdownSupplier} from '../../purchase-order/purchase-order-add/componen
 import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
 import {createReceivePo} from '../core/_requests'
 import {DropdownPo} from './components/DropdownPo'
+import {toast} from 'react-toastify'
 
 const createReceiveScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -155,6 +156,7 @@ const PurchaseOrderAdd = () => {
       try {
         const res = await createReceivePo(body)
         if (res?.response?.code === RESP.SUCCESS) {
+          toast.success('Receive PO berhasil dibuat')
           navigate('/raw-material/purchase-order/receive/list')
         }
       } catch (error) {

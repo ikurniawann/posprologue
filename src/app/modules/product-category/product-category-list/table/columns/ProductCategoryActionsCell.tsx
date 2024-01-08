@@ -7,6 +7,7 @@ import {useMutation, useQueryClient} from 'react-query'
 import {Link} from 'react-router-dom'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {deleteProductCategory} from '../../../core/_requests'
+import {toast} from 'react-toastify'
 
 type Props = {
   id: string
@@ -28,6 +29,7 @@ const ProductCategoryActionsCell: FC<Props> = ({id}) => {
     onSuccess: () => {
       // ✅ update detail view directly
       queryClient.invalidateQueries([`${QUERIES.PRODUCT_CATEGORY_LIST}-${JSON.stringify(request)}`])
+      toast.success('Category berhasil dihapus')
     },
   })
 
@@ -64,15 +66,15 @@ const ProductCategoryActionsCell: FC<Props> = ({id}) => {
               .then(async (value) => {
                 if (value.isConfirmed) {
                   await deleteItem.mutateAsync()
-                  swal.fire({
-                    title: 'Data berhasil dihapus',
-                    icon: 'success',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ok, mengerti!',
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
-                    },
-                  })
+                  // swal.fire({
+                  //   title: 'Data berhasil dihapus',
+                  //   icon: 'success',
+                  //   buttonsStyling: false,
+                  //   confirmButtonText: 'Ok, mengerti!',
+                  //   customClass: {
+                  //     confirmButton: 'btn fw-bold btn-primary',
+                  //   },
+                  // })
                 }
               })
           }}

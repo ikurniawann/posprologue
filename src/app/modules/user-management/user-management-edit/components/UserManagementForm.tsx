@@ -142,7 +142,7 @@ const UserManagementFormPage = () => {
       updateAccess(id, createRequestBody)
         .then((d) => {
           if (d?.response?.code === RESP.SUCCESS) {
-            toast.success('Access berhasil diperbarui')
+            toast.success('Access berhasil diubah')
             navigate('/user-management/user-management/list')
             return
           }

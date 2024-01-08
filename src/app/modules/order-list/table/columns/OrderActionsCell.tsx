@@ -12,10 +12,25 @@ const OrderActionsCell: FC<Props> = ({data}) => {
     return data?.status_booking?.toLowerCase() === 'complete'
   }, [data])
 
+  const buttonText = useMemo(() => {
+    switch (data?.status_booking?.toLowerCase()) {
+      case 'unassign':
+        return 'Assign'
+      case 'assigned':
+      case 'in treatment':
+      case 'confirmed':
+        return 'Edit'
+      case 'complete':
+        return 'View'
+      default:
+        break
+    }
+  }, [isComplete])
+
   return (
     <>
       <button className='btn btn-primary btn-sm' onClick={() => assignAndShow(data)}>
-        {isComplete ? 'View' : 'Assign'}
+        {buttonText}
       </button>
       {/* <AssignTherapistModal
         show={showAssignTherapist}
