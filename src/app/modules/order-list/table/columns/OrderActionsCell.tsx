@@ -14,11 +14,9 @@ const OrderActionsCell: FC<Props> = ({data}) => {
 
   return (
     <>
-      {!isComplete && (
-        <button className='btn btn-primary btn-sm' onClick={() => assignAndShow(data)}>
-          Assign
-        </button>
-      )}
+      <button className='btn btn-primary btn-sm' onClick={() => assignAndShow(data)}>
+        {isComplete ? 'View' : 'Assign'}
+      </button>
       {/* <AssignTherapistModal
         show={showAssignTherapist}
         closeModal={() => setShowAssignTherapist(false)}
