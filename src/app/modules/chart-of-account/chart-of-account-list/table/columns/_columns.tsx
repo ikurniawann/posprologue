@@ -46,7 +46,7 @@ const chartofAccountColumns: ReadonlyArray<Column<ChartofAccount>> = [
       <ChartOfAccountCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({ ...props }) => <ChartOfAccountActionsCell id={props.data[props.row.index]} />,
+    Cell: ({ ...props }) => <ChartOfAccountActionsCell chartofAccount={props.data[props.row.index]} />,
   },
 ]
 

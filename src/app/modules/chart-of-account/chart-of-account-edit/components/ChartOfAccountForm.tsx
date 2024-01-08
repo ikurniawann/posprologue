@@ -81,6 +81,15 @@ const ChartOfAccountForm: FC = () => {
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
+      if (
+        data?.account_category &&
+        data?.account_category?.category_name &&
+        data?.account_category?.category_name?.en
+      )
+        setSelectedCategory({
+          label: data?.account_category?.category_name?.en,
+          value: data?.account_category?.guid,
+        })
       setValues({
         brand_id: data?.brand?.id || '',
         account_category_id: data?.account_category?.guid || '',
