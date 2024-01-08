@@ -52,7 +52,7 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
     ),
     id: 'status',
     Cell: ({...props}) => {
-      const status = props.row.original.status_booking
+      const status = props.row.original.status_booking?.toLowerCase()
       let statusBadge
       switch (status) {
         case 'unassign':
@@ -60,6 +60,9 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
           break
         case 'assigned':
           statusBadge = <span className='badge badge-secondary'>Assigned</span>
+          break
+        case 'complete':
+          statusBadge = <span className='badge badge-success'>Complete</span>
           break
         default:
           statusBadge = <span className='badge badge-warning'>Order Perlu Konfirmasi</span>

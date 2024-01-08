@@ -148,7 +148,15 @@ const AssignTherapistModal: FC<Props> = ({
       ...form,
       booking_date: moment(order?.booking_date),
       booking_time: moment(order?.booking_date).format('HH:mm'),
-      treatment: order?.detail || [],
+      treatment: (order?.detail || []).map((detail: any) => {
+        return {
+          ...detail,
+          product: {
+            ...detail.product,
+            name: detail?.product?.product_name || '',
+          },
+        }
+      }),
       // therapist: order?.type_facility === 'cabin' ? 'cabin' : 'in room',
       therapist: order?.teraphist?.guid
         ? {label: order?.teraphist?.name, value: order?.teraphist?.guid}
@@ -472,9 +480,9 @@ const AssignTherapistModal: FC<Props> = ({
                         {/* end::Table head */}
                         {/* begin::Table body */}
                         <tbody>
-                          {form.treatment.map((treat) => (
+                          {form.treatment.map((treat: any) => (
                             <tr key={treat.book_detail_guid}>
-                              <td>{treat.product?.product_name}</td>
+                              <td>{treat.product?.name}</td>
                               <td>{treat.product?.varian_name}</td>
                               <td>
                                 <div className='d-flex flex-row gap-3 align-items-center'>
@@ -752,6 +760,7 @@ const AssignTherapistModal: FC<Props> = ({
         prevData={form.treatment?.map(
           (x) =>
             ({
+              product: {...x.product},
               sku: x.product?.varian_sku,
               price: [
                 {
@@ -769,6 +778,7 @@ const AssignTherapistModal: FC<Props> = ({
               const obj = {
                 book_detail_guid: null,
                 product: {
+                  ...x.product,
                   sell_price: x.price?.[0]?.sell_price,
                   varian_sku: x.sku,
                   qty: x.qty,
