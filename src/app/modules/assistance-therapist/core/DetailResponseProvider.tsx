@@ -35,14 +35,21 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
         ...initialFilterMappingOutletPic,
         filter: {
           ...initialFilterMappingOutletPic.filter,
-          set_employee_guid: Boolean(currentUser?.detail_data?.guid),
-          employee_guid: currentUser?.detail_data?.guid,
+          set_employee_guid: Boolean(
+            currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+          ),
+          employee_guid:
+            currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+              ? currentUser?.detail_data?.guid
+                ? currentUser?.detail_data?.guid
+                : ''
+              : '',
         },
       })
     },
     {
       cacheTime: 0,
-      enabled: enabledQuery,
+      enabled: true,
       onError: (err) => {
         console.error(err)
       },
