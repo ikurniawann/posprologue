@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {useDropzone} from 'react-dropzone'
-import {KTIcon} from '@/_metronic/helpers'
+import {BRAND_ID, KTIcon} from '@/_metronic/helpers'
 import ReactQuill from 'react-quill'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {ProductCategory} from './ProductCategory'
@@ -321,7 +321,7 @@ const ProductGeneral = () => {
       filter: {
         ...initialFilterCOA.filter,
         set_brand_id: true,
-        brand_id: currentUser?.detail_data?.outlet?.brand_id,
+        brand_id: currentUser?.detail_data?.outlet?.brand_id || BRAND_ID,
       },
       limit,
     }
