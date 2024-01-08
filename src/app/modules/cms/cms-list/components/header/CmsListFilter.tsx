@@ -1,17 +1,19 @@
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
+import { KTIcon } from '../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
+import { FilterDropdownCategory } from './FilterDropdownCategory'
+import { FilterDropdownTags } from './FilterDropdownTags'
 
 const CmsListFilter = () => {
   const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
-  const [categories, setCategories] = useState<any>(null)
+  const [selectedCategory, setSelectedCategory] = useState<any>(null)
+  const [selectedTags, setSelectedTags] = useState<any>(null)
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -126,45 +128,39 @@ const CmsListFilter = () => {
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Category:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadCategory}
+              <FilterDropdownCategory
                 placeholder='Select Category'
-                // isValid={!Boolean(errors?.category)}
-                // errorMessage={touched?.category ? errors?.category?.toString() : ''}
-                isMulti
-                value={categories}
-                onChange={(newValue: any) => {
-                  console.log(newValue)
-                  setCategories(newValue)
+                currentValue={selectedCategory || null}
+                onValueChange={(newValue) => {
+                  setSelectedCategory(newValue)
                   setFilterValue({
                     ...filterValue,
                     category: newValue?.map((x) => x.value),
-                    set_category: true,
+                    set_category: Boolean(newValue),
                   })
                 }}
+                isDisabled={false}
               />
             </div>
             {/* end::Input group */}
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Tags:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadTags}
+              <FilterDropdownTags
                 placeholder='Select Tags'
-                // isValid={!Boolean(errors?.category)}
-                // errorMessage={touched?.category ? errors?.category?.toString() : ''}
-                isMulti
-                value={filterValue?.tags}
-                onChange={(newValue) =>
+                currentValue={selectedTags || null}
+                onValueChange={(newValue) => {
+                  setSelectedTags(newValue)
                   setFilterValue({
                     ...filterValue,
-                    tags: [{...filterValue?.tags, newValue}],
-                    set_tags: true,
+                    tags: newValue?.map((x) => x.value),
+                    set_tags: Boolean(newValue),
                   })
-                }
+                }}
+                isDisabled={false}
               />
             </div>
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Status:</label>
               <DropdownAsyncSelect
                 loadOptions={loadCategory}
@@ -181,7 +177,7 @@ const CmsListFilter = () => {
                   })
                 }
               />
-            </div>
+            </div> */}
           </PropagateWrapper>
           {/* end::Input group */}
           {/* begin::Actions */}
@@ -216,4 +212,5 @@ const CmsListFilter = () => {
   )
 }
 
-export {CmsListFilter}
+export { CmsListFilter }
+
