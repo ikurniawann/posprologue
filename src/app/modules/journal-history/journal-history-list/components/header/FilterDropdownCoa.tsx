@@ -1,12 +1,12 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
-import { FC, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
+import {FilterCOA} from '@/app/core/accounting/coa/_model'
+import {getCoaDropdown} from '@/app/core/accounting/coa/_requests'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -45,10 +45,11 @@ const FilterDropdownCoa: FC<Props> = ({currentValue, onValueChange, placeholder,
       if (resp?.response?.data) {
         const {data} = resp.response
         return {
-          options: data?.map((item) => ({
-            value: item.id,
-            label: '(' + item?.account_code + ') ' + item?.account_name?.en,
-          })),
+          options:
+            data?.map((item) => ({
+              value: item.id,
+              label: '(' + item?.account_code + ') ' + item?.account_name?.en,
+            })) || [],
           hasMore: page < (resp?.response?.total_page || 0),
         }
       }
@@ -92,5 +93,4 @@ const FilterDropdownCoa: FC<Props> = ({currentValue, onValueChange, placeholder,
   )
 }
 
-export { FilterDropdownCoa }
-
+export {FilterDropdownCoa}
