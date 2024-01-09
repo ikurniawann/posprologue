@@ -1,5 +1,4 @@
 import { KTIcon } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
@@ -16,6 +15,7 @@ import { FormattedNumber, IntlProvider } from 'react-intl'
 import { useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { createJournal } from '../../core/_requests'
+import { DropdownOutlet } from './DropdownOutlet'
 import { JournalEntryFormAddtionalData } from './JournalEntryFormAddtionalData'
 
 const journalScheme = Yup.object().shape({
@@ -36,92 +36,94 @@ const journalInitialValue = {
       account_id: '',
       debit: 0,
       credit: 0,
-      remarks: ''
-    }
+      remarks: '',
+    },
   ],
   file_upload: [
     {
       file_url: '',
       file_name: '',
-      file_extension: '' // JPEG, PNG, SVG, GIF, PDF, MOV, etc
-    }
-  ]
+      file_extension: '', // JPEG, PNG, SVG, GIF, PDF, MOV, etc
+    },
+  ],
 }
 
 const loadOutlet = async (inputValue: any) => {
   try {
-    const requestBody = initialFilterOutlet;
+    const requestBody = initialFilterOutlet
     requestBody!.filter!.set_name = inputValue !== ''
     requestBody!.filter!.name = inputValue
-    requestBody!.limit = 10000;
-    const data = await getOutletDropdown(requestBody);
+    requestBody!.limit = 10000
+    const data = await getOutletDropdown(requestBody)
 
     // Transform data to options format expected by react-select
     const options = data.response?.data?.map((item) => ({
       value: item.guid,
       label: item.name,
-    }));
+    }))
 
-    return options;
+    return options
   } catch (error) {
-    console.error(error);
-    return [];
+    console.error(error)
+    return []
   }
-};
+}
 
 const JournalEntryForm: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
+  const {isView} = useParams() // Access the user ID from the URL
   const date = new Date()
   const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
   const [thumbnailImages, setThumbnailImages] = useState<any>([])
   const [isLoading, setLoading] = useState<boolean>(false)
-  const { swal } = useSwal()
+  const {swal} = useSwal()
   const navigate = useNavigate()
   const [accounts, setAccounts] = useState<any>([])
-  const { currentUser } = useAuth()
+  const {currentUser} = useAuth()
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues, touched} = useFormik({
     validationSchema: journalScheme,
     initialValues: journalInitialValue,
     onSubmit: async (values) => {
-      setLoading(true)  
+      setLoading(true)
       if (thumbnailImages) {
-        let datas = [{
-          file_url: "",
-          file_name: "",
-          file_extension: ""
-        }];
-        datas = [];
+        let datas = [
+          {
+            file_url: '',
+            file_name: '',
+            file_extension: '',
+          },
+        ]
+        datas = []
         // Use for await...of to iterate over the response body
         for await (const file of thumbnailImages) {
-          const preview = file as File;
-          let data = await mediaUpload(preview);
-          const item = data.data.url!;
+          const preview = file as File
+          let data = await mediaUpload(preview)
+          const item = data.data.url!
           const newItem = {
             file_url: item,
             file_name: preview.name.replaceAll('.' + preview.name.split('.').pop() ?? '', ''),
-            file_extension: preview.name.split('.').pop() ?? ''
-          };
+            file_extension: preview.name.split('.').pop() ?? '',
+          }
 
-          const newDatas = [...datas, newItem];
-          datas = newDatas;
+          const newDatas = [...datas, newItem]
+          datas = newDatas
         }
 
-        values.file_upload = [...values.file_upload, ...datas];
-
+        values.file_upload = [...values.file_upload, ...datas]
       }
       values.file_upload = values.file_upload?.filter((file_upload) => file_upload.file_url)
 
-      const formattedDateTime = moment(values.journal_date).format('YYYY-MM-DD') + 'T00:00:00.000Z';
-      values.brand_id = currentUser?.detail_data?.outlet?.brand_id ?? '';
-      values.journal_date = formattedDateTime;
+      const formattedDateTime = moment(values.journal_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+      values.brand_id = currentUser?.detail_data?.outlet?.brand_id ?? ''
+      values.journal_date = formattedDateTime
       values.detail = values.detail.filter((detail) => detail.account_id)
 
       createJournal(values)
         .then((data) => {
           setLoading(false)
           setValues(journalInitialValue)
-          setAccounts([]);
+          setAccounts([])
           setThumbnailImages([])
           setThumbnailPreviewImages([])
           swal!.fire({
@@ -142,16 +144,22 @@ const JournalEntryForm: FC = () => {
     },
   })
 
-  const sumDebit = values.detail.reduce((accumulator, currentValue) => accumulator + currentValue.debit, 0);
-  const sumCredit = values.detail.reduce((accumulator, currentValue) => accumulator + currentValue.credit, 0);
-  const validationSum = sumCredit === sumDebit;
+  const sumDebit = values.detail.reduce(
+    (accumulator, currentValue) => accumulator + currentValue.debit,
+    0
+  )
+  const sumCredit = values.detail.reduce(
+    (accumulator, currentValue) => accumulator + currentValue.credit,
+    0
+  )
+  const validationSum = sumCredit === sumDebit
 
   const onDrop = useCallback((acceptedFiles) => {
     processFile(acceptedFiles)
   }, [])
 
-  const { getInputProps } = useDropzone({
-    onDrop
+  const {getInputProps} = useDropzone({
+    onDrop,
   })
 
   const processFile = async (acceptedFiles) => {
@@ -185,15 +193,22 @@ const JournalEntryForm: FC = () => {
           </div>
           <div className='card-body pt-0'>
             <div className='row'>
-              <div className='col-6 mb-10'>
-                <label className='required form-label'>Outlet</label>
-                <DropdownAsyncSelect
-                  loadOptions={loadOutlet}
-                  placeholder='Select Outlet'
-                  isValid={!Boolean(errors?.outlet_id)}
-                  errorMessage={errors?.outlet_id}
-                  value={values.outlet_id ? { label: values.outlet_name, value: values.outlet_id } : null}
-                  onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_id: e.value })}
+              <div className='col-6'>
+                <DropdownOutlet
+                  label='Outlet'
+                  currentValue={selectedOutlet}
+                  onValueChange={(newValue) => {
+                    setSelectedOutlet(newValue)
+                    setValues({
+                      ...values,
+                      outlet_name: newValue && newValue.label,
+                      outlet_id: newValue && newValue.value,
+                    })
+                  }}
+                  onBlur={handleBlur('outlet_id')}
+                  errorMessage={touched?.outlet_id ? errors?.outlet_id?.toString() : ''}
+                  isValid={!Boolean(errors.outlet_id)}
+                  isDisabled={false}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -202,7 +217,7 @@ const JournalEntryForm: FC = () => {
                   <SingleDatePicker
                     startDate={moment().format('MM/dd/yyyy')}
                     onCallback={(start) => {
-                      setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })
+                      setValues({...values, journal_date: moment(start).format('yyyy-MM-DD')})
                     }}
                     placeholder='Select Journal Date'
                   />
@@ -214,10 +229,9 @@ const JournalEntryForm: FC = () => {
         </div>
         <JournalEntryFormAddtionalData
           currents={accounts}
-          onChange={
-            (value: any) => {
-              setValues({ ...values, detail: value })
-            }}
+          onChange={(value: any) => {
+            setValues({...values, detail: value})
+          }}
         />
         <div className='card card-flush py-4'>
           <div className='card-header'>
@@ -242,25 +256,21 @@ const JournalEntryForm: FC = () => {
                   <div className='col-6 d-flex flex-column'>
                     <label className='form-label'>Total Debit</label>
                     <IntlProvider locale='id'>
-                      <FormattedNumber
-                        value={
-                          sumDebit || 0
-                        }
-                      />
+                      <FormattedNumber value={sumDebit || 0} />
                     </IntlProvider>
                   </div>
                   <div className='col-6 d-flex flex-column'>
                     <label className='form-label'>Total Credit</label>
                     <IntlProvider locale='id'>
-                      <FormattedNumber
-                        value={
-                          sumCredit || 0
-                        }
-                      />
+                      <FormattedNumber value={sumCredit || 0} />
                     </IntlProvider>
                   </div>
                 </div>
-                {!validationSum && <span className='text-danger mt-2'>{'Harap periksa kembali inputan Anda, nilai debit dan credit belum seimbang'}</span>}
+                {!validationSum && (
+                  <span className='text-danger mt-2'>
+                    {'Harap periksa kembali inputan Anda, nilai debit dan credit belum seimbang'}
+                  </span>
+                )}
               </div>
               <div className='col-12 mb-10'>
                 <div className='col-6'>
@@ -281,7 +291,7 @@ const JournalEntryForm: FC = () => {
                     <input
                       {...getInputProps()}
                       className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{ display: 'block' }}
+                      style={{display: 'block'}}
                     />
                     <div className='dropzone' id='kt_ecommerce_add_product_media'>
                       {thumbnailPreviewImages?.length === 0 && (
@@ -294,7 +304,9 @@ const JournalEntryForm: FC = () => {
                             <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
                               Drop files here or click to upload.
                             </h3>
-                            <span className='fs-7 fw-semibold text-gray-400'>Upload up to 10 files</span>
+                            <span className='fs-7 fw-semibold text-gray-400'>
+                              Upload up to 10 files
+                            </span>
                           </div>
                         </div>
                       )}
@@ -306,7 +318,8 @@ const JournalEntryForm: FC = () => {
                                 <div className='ratio ratio-1x1 w-100'>
                                   {
                                     // eslint-disable-next-line jsx-a11y/alt-text
-                                    <img src={file} className='rounded object-fit-cover' />}
+                                    <img src={file} className='rounded object-fit-cover' />
+                                  }
                                 </div>
                                 <button
                                   className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
@@ -316,7 +329,9 @@ const JournalEntryForm: FC = () => {
                                   onClick={() => {
                                     const copyFiles = [...thumbnailImages]
                                     const copyPreviewFiles = [...thumbnailPreviewImages]
-                                    setThumbnailPreviewImages(copyPreviewFiles.filter((_, i) => i !== index))
+                                    setThumbnailPreviewImages(
+                                      copyPreviewFiles.filter((_, i) => i !== index)
+                                    )
                                     setThumbnailImages(copyFiles.filter((_, i) => i !== index))
                                   }}
                                 >
@@ -337,10 +352,12 @@ const JournalEntryForm: FC = () => {
         </div>
         {isView !== 'true' && (
           <div className='d-flex justify-content-end'>
-            <button className='btn btn-primary'
+            <button
+              className='btn btn-primary'
               disabled={isLoading && !validationSum}
               type='button'
-              onClick={() => handleSubmit()}>
+              onClick={() => handleSubmit()}
+            >
               Save
             </button>
           </div>
@@ -351,3 +368,4 @@ const JournalEntryForm: FC = () => {
 }
 
 export { JournalEntryForm }
+
