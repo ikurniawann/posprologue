@@ -248,7 +248,7 @@ const ProfileHeader: React.FC<Props> = ({
                         data-kt-countup-value='80'
                         data-kt-initialized='1'
                       >
-                        Rp. {formatRupiah(target_sales as number)}
+                        Rp. {formatRupiah(target_sales || 0)}
                       </div>
                     </div>
 
@@ -265,7 +265,7 @@ const ProfileHeader: React.FC<Props> = ({
                         data-kt-countup-prefix='Rp'
                         data-kt-initialized='1'
                       >
-                        Rp. {formatRupiah(actual_sales as number)}
+                        Rp. {formatRupiah(actual_sales || 0)}
                       </div>
                     </div>
 
