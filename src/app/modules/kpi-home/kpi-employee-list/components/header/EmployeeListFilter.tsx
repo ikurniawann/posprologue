@@ -1,29 +1,22 @@
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon, KTSVG } from '@/_metronic/helpers'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { initialFilterCity } from '@/app/core/commons/city/_models'
+import { getCity } from '@/app/core/commons/city/_requests'
+import { initialFilterProvince } from '@/app/core/commons/province/_models'
+import { getProvince } from '@/app/core/commons/province/_requests'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import { getJobDropdown } from '@/app/core/master-data/job/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { useQueryRequest } from '@/app/modules/kpi-home/core/QueryRequestProvider'
+import { initialFilter as initialFilterKpiEmployee } from '@/app/modules/kpi-home/core/_models'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
 import moment from 'moment'
 import { useEffect, useRef, useState } from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon, KTSVG } from '@/_metronic/helpers'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { initialFilterProductVariant } from '@/app/core/product/product-variant/_models'
-import { getProductVariantDropdown } from '@/app/core/product/product-variant/_requests'
 import Select, { components } from 'react-select'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { initialFilter as initialFilterKpiEmployee } from '@/app/modules/kpi-home/core/_models'
-import { useQueryRequest } from '@/app/modules/kpi-home/core/QueryRequestProvider'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -101,7 +94,7 @@ const EmployeeListFilter = () => {
       const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -188,7 +181,7 @@ const EmployeeListFilter = () => {
       const requestBody = initialFilterProvince
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getProvince(requestBody)
 
       // Transform data to options format expected by react-select
@@ -209,7 +202,7 @@ const EmployeeListFilter = () => {
       const requestBody = initialFilterCity
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getCity(requestBody)
 
       // Transform data to options format expected by react-select

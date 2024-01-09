@@ -1,19 +1,15 @@
-import { Link } from 'react-router-dom'
 import { KTIcon } from '@/_metronic/helpers'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { useEffect, useState } from 'react'
-import Select, { components } from 'react-select'
-import clsx from 'clsx'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import moment from 'moment'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
 import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import clsx from 'clsx'
+import moment from 'moment'
+import { useState } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -55,7 +51,7 @@ const JournalHistoryListToolbar = () => {
       const requestBody = initialFilterOutlet;
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
+      requestBody!.limit = 10000;
       const data = await getOutletDropdown(requestBody);
 
       // Transform data to options format expected by react-select
@@ -78,7 +74,7 @@ const JournalHistoryListToolbar = () => {
       requestBody!.filter!.account_name = inputValue
       requestBody!.filter!.set_account_code = inputValue !== ''
       requestBody!.filter!.account_code = inputValue
-      requestBody!.limit = 50;
+      requestBody!.limit = 10000;
       const data = await getCoaDropdown(requestBody);
 
       // Transform data to options format expected by react-select

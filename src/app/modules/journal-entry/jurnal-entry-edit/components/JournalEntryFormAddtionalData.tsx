@@ -1,9 +1,9 @@
-import { FC, useEffect, useState } from 'react'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { KTIcon } from '@/_metronic/helpers'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
 import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
+import { useEffect, useState } from 'react'
 
 
 type Props = {
@@ -25,7 +25,7 @@ const loadCoa = async (inputValue: any) => {
         const requestBody = initialFilterCOA;
         requestBody!.filter!.set_account_name = inputValue !== ''
         requestBody!.filter!.account_name = inputValue
-        requestBody!.limit = 50;
+        requestBody!.limit = 10000;
         const data = await getCoaDropdown(requestBody);
 
         // Transform data to options format expected by react-select

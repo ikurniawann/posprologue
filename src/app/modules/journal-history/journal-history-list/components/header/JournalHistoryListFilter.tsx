@@ -1,19 +1,19 @@
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
+import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
+import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilter as initialFilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
 import moment from 'moment'
 import { useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { initialFilter as initialFilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { initialFilter } from '../../../core/_models'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -62,7 +62,7 @@ const JournalHistoryListFilter = () => {
       const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -83,7 +83,7 @@ const JournalHistoryListFilter = () => {
       const requestBody = initialFilterEmployee
       requestBody!.filter!.set_fullname = inputValue !== ''
       requestBody!.filter!.fullname = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getEmployeeDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -104,7 +104,7 @@ const JournalHistoryListFilter = () => {
       const requestBody = initialFilterCOA;
       requestBody!.filter!.set_account_name = inputValue !== ''
       requestBody!.filter!.account_name = inputValue
-      requestBody!.limit = 50;
+      requestBody!.limit = 10000;
       const data = await getCoaDropdown(requestBody);
 
       // Transform data to options format expected by react-select

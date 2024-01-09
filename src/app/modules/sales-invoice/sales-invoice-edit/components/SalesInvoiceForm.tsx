@@ -131,7 +131,7 @@ const loadOutlet = async (inputValue: any) => {
     const requestBody = initialFilterOutlet
     requestBody!.filter!.set_name = inputValue !== ''
     requestBody!.filter!.name = inputValue
-    requestBody!.limit = 50
+    requestBody!.limit = 10000
     const data = await getOutletDropdown(requestBody)
 
     // Transform data to options format expected by react-select
@@ -152,7 +152,7 @@ const loadPartnerOrganization = async (inputValue: any) => {
     const requestBody = initialFilterPartnerOrganization
     requestBody!.filter!.set_name = inputValue !== ''
     requestBody!.filter!.name = inputValue
-    requestBody!.limit = 50;
+    requestBody!.limit = 10000;
     const data = await getPartnerOrganizations(requestBody)
 
     // Transform data to options format expected by react-select
@@ -177,7 +177,7 @@ const loadCoa = async (inputValue: any) => {
     requestBody!.filter!.account_code = inputValue
     requestBody!.filter!.set_account_category_id = true
     requestBody!.filter!.account_category_id = '28633e48-11f2-4879-993b-3c9c40a31cbc'!
-    requestBody!.limit = 50;
+    requestBody!.limit = 10000;
     const data = await getCoaDropdown(requestBody);
 
     // Transform data to options format expected by react-select

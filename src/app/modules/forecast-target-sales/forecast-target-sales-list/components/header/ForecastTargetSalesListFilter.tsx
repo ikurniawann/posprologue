@@ -38,7 +38,7 @@ const ForecastTargetSalesListFilter = () => {
       const requestBody = initialFilterOutlet;
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
+      requestBody!.limit = 10000;
       const data = await getOutletDropdown(requestBody);
 
       // Transform data to options format expected by react-select

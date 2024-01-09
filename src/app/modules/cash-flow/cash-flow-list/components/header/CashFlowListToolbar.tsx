@@ -53,7 +53,7 @@ const CashFlowListToolbar = () => {
       const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -76,7 +76,7 @@ const CashFlowListToolbar = () => {
       requestBody!.filter!.account_name = inputValue
       requestBody!.filter!.set_account_code = inputValue !== ''
       requestBody!.filter!.account_code = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getCoaDropdown(requestBody)
 
       // Transform data to options format expected by react-select
