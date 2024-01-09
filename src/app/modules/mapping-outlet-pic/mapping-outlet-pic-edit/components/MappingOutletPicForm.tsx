@@ -1,18 +1,19 @@
-import { KTIcon, isNotEmpty } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { useFormik } from 'formik'
-import { useEffect, useState } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import {KTIcon, isNotEmpty} from '@/_metronic/helpers'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {getEmployeeDropdown} from '@/app/core/employee/_requests'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {initialFilter} from '@/app/modules/human-resources/employee/core/_models'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {useFormik} from 'formik'
+import {useEffect, useState} from 'react'
+import {useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useListView } from '../../core/ListViewProvider'
-import { useQueryResponse } from '../../core/QueryResponseProvider'
-import { MappingOutletPic } from '../../core/_models'
-import { createMappingOutletPic, updateMappingOutletPic } from '../../core/_requests'
+import {useListView} from '../../core/ListViewProvider'
+import {useQueryResponse} from '../../core/QueryResponseProvider'
+import {MappingOutletPic} from '../../core/_models'
+import {createMappingOutletPic, updateMappingOutletPic} from '../../core/_requests'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 type Props = {
   isLoading?: boolean
@@ -58,24 +59,48 @@ const optionsRole = [
   {value: 'Supervisor', label: 'Supervisor'},
 ]
 
-const loadEmployee = async (inputValue: any) => {
+const loadEmployee = async (inputValue: any, page: number) => {
   try {
     const requestBody = initialFilter
     requestBody!.filter!.set_fullname = inputValue !== ''
     requestBody!.filter!.fullname = inputValue
-    requestBody!.limit = 10000
+    requestBody!.limit = 10
+    requestBody!.page = page
     const data = await getEmployeeDropdown(requestBody)
 
     // Transform data to options format expected by react-select
-    const options = data.response?.data?.map((item) => ({
-      value: item.guid,
-      label: item.fullname,
-    }))
+    const options =
+      data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.fullname,
+      })) || []
 
-    return options
+    return {
+      options,
+      hasMore: page < (data?.response?.total_page || 1),
+      additional: {
+        page: page + 1,
+      },
+    }
   } catch (error) {
     console.error(error)
-    return []
+    return {
+      options: [],
+      hasMore: false,
+    }
+  }
+}
+
+const loadOptionsEmployee: any = async (q, _, additional) => {
+  const {page} = additional!
+  const {options: responseOptions, hasMore} = await loadEmployee(q, page)
+
+  return {
+    options: responseOptions,
+    hasMore,
+    additional: {
+      page: page + 1,
+    },
   }
 }
 
@@ -88,25 +113,27 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
   const {itemIdForUpdate, itemId, setItemId} = useListView()
   const {refetch} = useQueryResponse()
 
-  const loadOutlet = async (inputValue: any) => {
+  const loadOutlet = async (inputValue: any, page: number) => {
     try {
       const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10000
+      requestBody!.limit = 10
+      requestBody!.page = page
       const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-        outlet_guid: item.guid,
-        outlet: item?.name,
-        area: item.region?.area,
-        region: item.region?.region_name,
-        city: item.region?.city_name,
-        address: item.region?.address,
-      }))
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.name,
+          outlet_guid: item.guid,
+          outlet: item?.name,
+          area: item.region?.area,
+          region: item.region?.region_name,
+          city: item.region?.city_name,
+          address: item.region?.address,
+        })) || []
 
       // const currents = values?.outlet_current?.map((item) => (
       //   item.outlet_guid
@@ -119,10 +146,32 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
       //   itemOption.value
       // )).includes(item));
 
-      return options
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsOutlet: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadOutlet(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -219,12 +268,12 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
                   <div className='row'>
                     <div className='col'>
                       <label className='form-label'>Select Employee</label>
-                      <DropdownAsyncSelect
-                        loadOptions={loadEmployee}
+                      <DropdownSelectAsyncPaginate
+                        loadOptions={loadOptionsEmployee}
                         placeholder='-'
                         isDisabled={itemId !== null}
-                        isValid={!Boolean(errors?.employee_guid)}
-                        errorMessage={errors?.employee_guid}
+                        // isValid={!Boolean(errors?.employee_guid)}
+                        // errorMessage={errors?.employee_guid}
                         value={
                           values?.employee_guid
                             ? {label: values.employee_name, value: values.employee_guid}
@@ -234,6 +283,9 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
                           setValues({...values, employee_name: e.label, employee_guid: e.value})
                         }
                       />
+                      {Boolean(errors?.employee_guid) && (
+                        <span className='text-danger mt-2'>{errors?.employee_guid}</span>
+                      )}
                     </div>
                     <div className='col'>
                       <label className='form-label'>Select Role</label>
@@ -249,8 +301,8 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
                     </div>
                     <div className='col'>
                       <label className='form-label'>Select Outlet</label>
-                      <DropdownAsyncSelect
-                        loadOptions={loadOutlet}
+                      <DropdownSelectAsyncPaginate
+                        loadOptions={loadOptionsOutlet}
                         placeholder='-'
                         isMulti
                         isDisabled={enabledQuery || isReadOnly}
@@ -366,5 +418,4 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
   )
 }
 
-export { MappingOutletPicForm }
-
+export {MappingOutletPicForm}

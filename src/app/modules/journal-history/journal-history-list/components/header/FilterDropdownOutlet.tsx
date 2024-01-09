@@ -1,12 +1,12 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { FC, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
+import {FilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -40,7 +40,7 @@ const FilterDropdownOutlet: FC<Props> = ({
       if (resp?.response?.data) {
         const {data} = resp.response
         return {
-          options: data?.map((x) => ({label: x.name, value: x.guid})),
+          options: data?.map((x) => ({label: x.name, value: x.guid})) || [],
           hasMore: page < (resp?.response?.total_page || 0),
         }
       }
@@ -84,5 +84,4 @@ const FilterDropdownOutlet: FC<Props> = ({
   )
 }
 
-export { FilterDropdownOutlet }
-
+export {FilterDropdownOutlet}
