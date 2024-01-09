@@ -5,6 +5,8 @@ import { initialFilterRawMaterialPriceHasMapping } from '@/app/modules/store-req
 import { getRawMaterialPriceHasMapping } from '@/app/modules/store-request/core/_requests'
 import { useEffect, useState } from 'react'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilterUnit } from '@/app/modules/raw-material/core/_models'
+import { getRawMaterials } from '@/app/modules/raw-material/core/_requests'
 
 const optionsMonth = [
   { value: '1', label: 'January' },
@@ -45,7 +47,7 @@ const StockCardListToolbar = () => {
     )
   }
 
-  const loadRawMaterial = async (inputValue: any) => {
+  const loadRawMaterialPrice = async (inputValue: any) => {
     try {
       const requestBody = initialFilterRawMaterialPriceHasMapping;
       requestBody!.filter!.has_price = true
@@ -53,8 +55,29 @@ const StockCardListToolbar = () => {
       requestBody!.filter!.outlet_id = currentUser?.detail_data?.outlet?.outlet_id ?? 'a4f238b7-ecc7-4947-86f9-98865a36ae86'
       // requestBody!.filter!.set_name = inputValue !== ''
       // requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
+      requestBody!.limit = 1000;
       const data = await getRawMaterialPriceHasMapping(requestBody);
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }));
+
+      return options;
+    } catch (error) {
+      console.error(error);
+      return [];
+    }
+  };
+
+  const loadRawMaterial = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterUnit;
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 100;
+      const data = await getRawMaterials(requestBody);
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
@@ -103,7 +126,7 @@ const StockCardListToolbar = () => {
       </div>
       <div className='min-w-200px me-5'>
         <DropdownAsyncSelect
-          loadOptions={loadRawMaterial}
+          loadOptions={currentUser?.detail_data?.outlet?.outlet_id? loadRawMaterialPrice : loadRawMaterial}
           placeholder='Select Raw Material'
           isClearable
           value={filterValue?.raw_material_id ? { label: filterValue?.raw_material_name, value: filterValue?.raw_material_id } : null}
