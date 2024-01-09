@@ -1,7 +1,14 @@
 import clsx from 'clsx'
-import {FC, FocusEventHandler, Key, ReactNode} from 'react'
-import {ActionMeta, components, GroupBase, Options, OptionsOrGroups} from 'react-select'
-import {AsyncPaginate, LoadOptions} from 'react-select-async-paginate'
+import {FC, FocusEventHandler, Key, ReactElement, ReactNode} from 'react'
+import {ActionMeta, GroupBase, Options, OptionsOrGroups, components} from 'react-select'
+import {
+  AsyncPaginate,
+  ComponentProps,
+  LoadOptions,
+  UseAsyncPaginateParams,
+  withAsyncPaginate,
+} from 'react-select-async-paginate'
+import Creatable, {CreatableProps} from 'react-select/creatable'
 
 export type OptionType = {
   label: string
@@ -39,6 +46,26 @@ type Props = {
   noOptionsMessage?: (obj: {inputValue: string}) => ReactNode
 }
 
+type AsyncPaginateCreatableProps<
+  OptionType,
+  Group extends GroupBase<OptionType>,
+  Additional,
+  IsMulti extends boolean
+> = CreatableProps<OptionType, IsMulti, Group> &
+  UseAsyncPaginateParams<OptionType, Group, Additional> &
+  ComponentProps<OptionType, Group, IsMulti>
+
+type AsyncPaginateCreatableType = <
+  OptionType,
+  Group extends GroupBase<OptionType>,
+  Additional,
+  IsMulti extends boolean = false
+>(
+  props: AsyncPaginateCreatableProps<OptionType, Group, Additional, IsMulti>
+) => ReactElement
+
+const CreatableAsyncPaginate = withAsyncPaginate(Creatable) as AsyncPaginateCreatableType
+
 const DropdownSelectAsyncPaginate: FC<Props> = ({
   onChange,
   placeholder,
@@ -47,6 +74,8 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
   isClearable,
   isDisabled,
   loadOptions,
+  onCreateOption,
+  isCreatable,
   onBlur,
   className,
   type = 'normal',
@@ -111,6 +140,57 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
         menuPortalTarget={useBody ? document.body : null}
         loadOptionsOnMenuOpen={loadOptionsOnMenuOpen}
         cacheUniqs={cacheUniqs}
+      />
+    )
+  }
+
+  if (isCreatable) {
+    return (
+      <CreatableAsyncPaginate
+        key={selectKey}
+        styles={{
+          option: (provided) => ({
+            ...provided,
+            fontSize: 12,
+          }),
+          menuPortal: (provided) => ({
+            ...provided,
+            zIndex: 3,
+          }),
+        }}
+        components={{
+          IndicatorSeparator: null,
+          Control: (props) => (
+            <components.Control
+              {...props}
+              className={clsx(props.className, 'custom-dropdown-control')}
+            />
+          ),
+          Input: (props) => (
+            <components.Input
+              {...props}
+              className={clsx(props.className, 'custom-dropdown-input')}
+            />
+          ),
+        }}
+        defaultValue={value}
+        isMulti={isMulti}
+        onChange={onChange}
+        placeholder={<span className='custom-dropdown-placeholder fw-semibold'>{placeholder}</span>}
+        value={value}
+        isSearchable
+        defaultOptions
+        onBlur={onBlur}
+        className={className}
+        additional={defaultAdditional}
+        isClearable={isClearable}
+        loadOptions={loadOptions}
+        isDisabled={isDisabled}
+        noOptionsMessage={noOptionsMessage}
+        menuPortalTarget={useBody ? document.body : null}
+        loadOptionsOnMenuOpen={loadOptionsOnMenuOpen}
+        cacheUniqs={cacheUniqs}
+        onCreateOption={onCreateOption}
       />
     )
   }

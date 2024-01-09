@@ -55,7 +55,7 @@ const StockCardListToolbar = () => {
       requestBody!.filter!.outlet_id = currentUser?.detail_data?.outlet?.outlet_id ?? 'a4f238b7-ecc7-4947-86f9-98865a36ae86'
       // requestBody!.filter!.set_name = inputValue !== ''
       // requestBody!.filter!.name = inputValue
-      requestBody!.limit = 1000;
+      requestBody!.limit = 10000;
       const data = await getRawMaterialPriceHasMapping(requestBody);
 
       // Transform data to options format expected by react-select

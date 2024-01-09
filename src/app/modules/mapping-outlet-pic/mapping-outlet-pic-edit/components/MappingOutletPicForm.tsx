@@ -1,18 +1,18 @@
-import {ChangeEvent, FC, useEffect, useState} from 'react'
-import {useLocation, useNavigate, useParams} from 'react-router-dom'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { KTIcon, isNotEmpty } from '@/_metronic/helpers'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilter } from '@/app/modules/human-resources/employee/core/_models'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {useFormik} from 'formik'
-import {createMappingOutletPic, updateMappingOutletPic} from '../../core/_requests'
-import {KTIcon, isNotEmpty} from '@/_metronic/helpers'
-import {getEmployeeDropdown} from '@/app/core/employee/_requests'
-import {initialFilter} from '@/app/modules/human-resources/employee/core/_models'
-import {useListView} from '../../core/ListViewProvider'
-import {MappingOutletPic} from '../../core/_models'
-import {useQueryResponse} from '../../core/QueryResponseProvider'
+import { useListView } from '../../core/ListViewProvider'
+import { useQueryResponse } from '../../core/QueryResponseProvider'
+import { MappingOutletPic } from '../../core/_models'
+import { createMappingOutletPic, updateMappingOutletPic } from '../../core/_requests'
 
 type Props = {
   isLoading?: boolean
@@ -63,7 +63,7 @@ const loadEmployee = async (inputValue: any) => {
     const requestBody = initialFilter
     requestBody!.filter!.set_fullname = inputValue !== ''
     requestBody!.filter!.fullname = inputValue
-    requestBody!.limit = 50
+    requestBody!.limit = 10000
     const data = await getEmployeeDropdown(requestBody)
 
     // Transform data to options format expected by react-select
@@ -93,7 +93,7 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
       const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -366,4 +366,5 @@ const MappingOutletPicForm: React.FC<Props> = ({data}) => {
   )
 }
 
-export {MappingOutletPicForm}
+export { MappingOutletPicForm }
+

@@ -1,9 +1,11 @@
 import {FC, useEffect, useRef, useState} from 'react'
 import {SearchComponent} from '../../../assets/ts/components'
 import {KTIcon, toAbsoluteUrl} from '../../../helpers'
+import {useAsideMenu} from '@/_metronic/layout/core/AsideMenuProvider'
 
 const Search: FC = () => {
-  const [searchVal, setSearchVal] = useState<string>('')
+  const {setSearch, search} = useAsideMenu()
+  const [searchVal, setSearchVal] = useState<string>(search || '')
   const [menuState, setMenuState] = useState<'main' | 'advanced' | 'preferences'>('main')
   const element = useRef<HTMLDivElement | null>(null)
   const wrapperElement = useRef<HTMLDivElement | null>(null)
@@ -47,13 +49,13 @@ const Search: FC = () => {
   useEffect(() => {
     // // Initialize search handler
     // const searchObject = SearchComponent.createInsance('#kt_header_search')
-
     // // Search handler
     // searchObject!.on('kt.search.process', processs)
-
     // // Clear handler
     // searchObject!.on('kt.search.clear', clear)
   }, [])
+
+  const timeout = useRef<NodeJS.Timeout>()
 
   return (
     <>
@@ -81,7 +83,16 @@ const Search: FC = () => {
             className='search-input form-control ps-13 fs-7 h-40px'
             name='search'
             value={searchVal}
-            onChange={(e) => setSearchVal(e.target.value)}
+            onChange={(e) => {
+              setSearchVal(e.target.value)
+              if (timeout.current) {
+                clearTimeout(timeout.current)
+              }
+
+              timeout.current = setTimeout(() => {
+                setSearch(e.target.value)
+              }, 800)
+            }}
             placeholder='Quick Search'
             // data-kt-search-element='input'
           />
