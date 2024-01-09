@@ -3,7 +3,7 @@ import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/Dro
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { FilterOutlet, initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import moment from 'moment'
 import { FC, useEffect } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
@@ -11,6 +11,8 @@ import { Link, useParams } from 'react-router-dom'
 import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
 import { PurchaseOrderInvoiceFormAdditionalData } from './PurchaseOrderInvoiceFormAdditionalData'
 import { PurchaseOrderInvoiceFormDiscount } from './PurchaseOrderInvoiceFormDiscount'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 const optionsStatusInvoice = [
   { value: 'Draft', label: 'Draft' },
@@ -22,26 +24,53 @@ const optionsStatusInvoice = [
 ]
 
 
-const loadOutlet = async (inputValue: any) => {
+const loadOutlet = async (search: string, page: number) => {
   try {
-    const requestBody = initialFilterOutlet;
-    requestBody!.filter!.set_name = inputValue !== ''
-    requestBody!.filter!.name = inputValue
-    requestBody!.limit = 10000;
-    const data = await getOutletDropdown(requestBody);
+    const requestBody = {
+      filter: {
+        ...initialFilterOutlet.filter,
+        name: search,
+        set_name: search?.length > 0,
+      },
+      page: page,
+      limit: 10,
+      sort: 'ASC',
+      order: 'name',
+    } as BaseRequest<FilterOutlet>
+
+    const res = await getOutletDropdown(requestBody)
 
     // Transform data to options format expected by react-select
-    const options = data.response?.data?.map((item) => ({
+    const options = res.response?.data?.map((item) => ({
       value: item.guid,
       label: item.name,
-    }));
+    }))
 
-    return options;
+    return {
+      options: options,
+      hasMore: page < (res?.response?.total_page || 0),
+    }
   } catch (error) {
-    console.error(error);
-    return [];
+    console.error(error)
+    return {
+      options: [],
+      hasMore: false
+    }
   }
-};
+}
+
+const loadOutletOptions: any = async (q, _, additional) => {
+  const {page} = additional!
+  const {options: responseOptions, hasMore} = await loadOutlet(q, page)
+
+  return {
+    options: responseOptions,
+    hasMore,
+    additional: {
+      page: page + 1,
+    },
+  }
+}
 
 const PurchaseOrderInvoiceForm: FC = () => {
   const { isView } = useParams() // Access the user ID from the URL
@@ -68,8 +97,8 @@ const PurchaseOrderInvoiceForm: FC = () => {
               </div>
               <div className='col-6'>
                 <label className='required form-label'>Outlet To</label>
-                <DropdownAsyncSelect
-                  loadOptions={loadOutlet}
+                <DropdownSelectAsyncPaginate
+                  loadOptions={loadOutletOptions}
                   placeholder='Select Outlet To'
                 // isDisabled={isView}
                 // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
