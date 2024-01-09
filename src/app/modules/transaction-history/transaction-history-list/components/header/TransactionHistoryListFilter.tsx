@@ -26,8 +26,8 @@ const TransactionHistoryListFilter = () => {
   const [selectedStatus, setSelectedStatus] = useState<any>([])
   const [selectedOutletRequest, setSelectedOutletRequest] = useState<any>(null)
   const [selectedOutletSource, setSelectedOutletSource] = useState<any>(null)
-  const [startDateRequest, setStartDateRequest] = useState<moment.Moment>(moment())
-  const [endDateRequest, setEndDateRequest] = useState<moment.Moment>(moment())
+  const [startDateRequest, setStartDateRequest] = useState<moment.Moment>(moment().startOf('month'))
+  const [endDateRequest, setEndDateRequest] = useState<moment.Moment>(moment().endOf('month'))
   const [startDateTransfer, setStartDateTransfer] = useState<moment.Moment>(moment())
   const [endDateTransfer, setEndDateTransfer] = useState<moment.Moment>(moment())
 
@@ -73,10 +73,10 @@ const TransactionHistoryListFilter = () => {
     }
     setSelectedOutletSource(null)
     setSelectedStatus([])
-    setStartDateRequest(moment())
-    setEndDateRequest(moment())
-    setStartDateTransfer(moment())
-    setEndDateTransfer(moment())
+    setStartDateRequest(moment().startOf('month'))
+    setEndDateRequest(moment().endOf('month'))
+    setStartDateTransfer(moment().startOf('month'))
+    setEndDateTransfer(moment().endOf('month'))
 
     setFilterValue({
       ...initialFilter.filter,
@@ -233,10 +233,10 @@ const TransactionHistoryListFilter = () => {
                       initialSettings={{
                         startDate: startDateRequest
                           ? startDateRequest.format('MM/DD/yyyy')
-                          : moment().format('MM/DD/yyyy'),
+                          : moment().startOf('month').format('MM/DD/yyyy'),
                         endDate: endDateRequest
                           ? endDateRequest.format('MM/DD/yyyy')
-                          : moment().format('MM/DD/yyyy'),
+                          : moment().endOf('month').format('MM/DD/yyyy'),
                         ranges: {
                           Today: [moment().toDate(), moment().toDate()],
                           Yesterday: [
@@ -299,7 +299,7 @@ const TransactionHistoryListFilter = () => {
                 </div>
               </div> */}
 
-              <div className='col-6'>
+              {/* <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Payment Date:</label>
                   <DateRangePicker
@@ -347,7 +347,7 @@ const TransactionHistoryListFilter = () => {
                     </div>
                   </DateRangePicker>
                 </div>
-              </div>
+              </div> */}
             </div>
           </PropagateWrapper>
           <div className='d-flex justify-content-end'>

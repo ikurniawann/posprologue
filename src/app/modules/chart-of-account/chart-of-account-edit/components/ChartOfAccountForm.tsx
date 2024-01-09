@@ -42,6 +42,7 @@ const ChartOfAccountForm: FC = () => {
   const enabledQuery: boolean = isNotEmpty(id)
   const {updateState} = useQueryRequest()
   const [selectedCategory, setSelectedCategory] = useState<any>(null)
+  const [first, setFirst] = useState<boolean>(false)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -108,6 +109,10 @@ const ChartOfAccountForm: FC = () => {
     }
   }, [location])
 
+  useEffect(() => {
+    setFirst(true)
+  }, [])
+
   return (
     <div className='row'>
       <div className='col-12'>
@@ -137,7 +142,14 @@ const ChartOfAccountForm: FC = () => {
                             account_category_id: e && e.value,
                           })
 
-                          const response = await getChartofAccounts({
+
+                          if(response && first){
+                            return
+                          }
+
+                          setFirst(false)
+
+                          const responseCode = await getChartofAccounts({
                             sort: 'DESC',
                             filter: {
                               ...initialFilter.filter,
@@ -147,9 +159,9 @@ const ChartOfAccountForm: FC = () => {
                             limit: 1,
                             ...updateState,
                           })
-                          if (response.response?.data?.length! > 0) {
+                          if (responseCode.response?.data?.length! > 0) {
                             try {
-                              const data = response?.response?.data![0]
+                              const data = responseCode?.response?.data![0]
                               setValues({
                                 ...values,
                                 account_code: (parseInt(data?.account_code!) + 1).toString(),

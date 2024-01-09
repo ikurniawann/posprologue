@@ -12,6 +12,7 @@ import { UserActionsCell } from './TransactionHistoryActionsCell'
 import { UserCustomHeader } from './TransactionHistoryCustomHeader'
 import { OrderDateCell } from './TransactionHistoryTwoStepsCell'
 import { TypeCell } from './TypeCell'
+import { PaymentCell } from './PaymentCell'
 
 const transactionHistoryColumns: ReadonlyArray<Column<User>> = [
   {
@@ -74,6 +75,13 @@ const transactionHistoryColumns: ReadonlyArray<Column<User>> = [
     ),
     id: 'grand_total',
     Cell: ({...props}) => <GrandTotalCell data={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <UserCustomHeader tableProps={props} title='Payment' className='min-w-125px' />
+    ),
+    id: 'payment',
+    Cell: ({...props}) => <PaymentCell data={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

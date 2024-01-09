@@ -1,5 +1,6 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export interface FilterTransactionHistory {
   set_transaction_guid?: boolean
@@ -66,12 +67,20 @@ export interface TransactionHistory {
   total_transaction_item?: number
   additional_amount_service?: number
   revenue_exlcude_tax_service?: number
+  payment?: Payment
 }
 
 export interface BookingData {
   type_order?: string
   type_facility?: string
   therapist_name?: string
+}
+
+export interface Payment {
+  payment_method_guid?: string
+  payment_method_name?: string
+  payment_channel_guid?: string
+  payment_channel_name?: string
 }
 
 export interface CustomField {
@@ -229,10 +238,10 @@ export const initialFilter: BaseRequest<FilterTransactionHistory> = {
     param_brand_guid: '',
     set_brand_name: false,
     param_brand_name: '',
-    set_start_transaction_date: false,
-    param_start_transaction_date: null,
-    set_end_transaction_date: false,
-    param_end_transaction_date: null,
+    set_start_transaction_date: true,
+    param_start_transaction_date: moment().startOf('month').format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+    set_end_transaction_date: true,
+    param_end_transaction_date: moment().endOf('month').format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
     set_start_payment_date: false,
     param_start_payment_date: null,
     set_end_payment_date: false,
@@ -240,7 +249,7 @@ export const initialFilter: BaseRequest<FilterTransactionHistory> = {
     set_status: false,
     param_status: [],
   },
-  limit: 10,
+  limit: 25,
   page: 1,
   order: 'created_at',
   sort: 'DESC',
