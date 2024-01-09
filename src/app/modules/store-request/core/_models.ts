@@ -6,8 +6,8 @@ export type FilterStoreRequest = {
   guid?: string
   set_transfer_number?: boolean
   transfer_number?: string
-  set_outlet_request_guid?: boolean
-  outlet_request_guid?: string
+  set_outlet_id?: boolean
+  outlet_id_value?: string
   set_pic_request_guid?: boolean
   pic_request_guid?: string
   set_outlet_source_guid?: boolean
@@ -51,6 +51,10 @@ export type StoreRequest = {
   transfer_date?: null;
   pic_request_id?: string;
   pic_request_name?: string;
+  pic_transfer_id?: string;
+  pic_transfer_name?: string;
+  pic_receive_id?: string;
+  pic_receive_name?: string;
   status_store_request?: string;
   store_request_number?: string;
 }
@@ -163,8 +167,8 @@ export const initialFilter: BaseRequest<FilterStoreRequest> = {
     guid: '',
     set_transfer_number: false,
     transfer_number: '',
-    set_outlet_request_guid: false,
-    outlet_request_guid: '',
+    set_outlet_id: false,
+    outlet_id_value: '',
     set_pic_request_guid: false,
     pic_request_guid: '',
     set_outlet_source_guid: false,
@@ -188,7 +192,6 @@ export const initialFilter: BaseRequest<FilterStoreRequest> = {
     set_receive_end_date: false,
     receive_end_date: null,
     set_status_transfer: false,
-    // status_transfer: [],
     status_transfer: ['Draft Request', 'Waiting for Approval', 'Rejected', 'Approved', 'Finished'],
     set_remark: false,
     remark: '',

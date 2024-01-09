@@ -34,13 +34,13 @@ const storeTransferScheme = Yup.object().shape({
     })
     .required('PIC Request tidak boleh kosong')
     .default(undefined),
-  // pic_transfer: Yup.object()
-  //   .shape({
-  //     label: Yup.string(),
-  //     value: Yup.string(),
-  //   })
-  //   .required('PIC Transfer tidak boleh kosong')
-  //   .default(undefined),
+  pic_transfer: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('PIC Transfer tidak boleh kosong')
+    .default(undefined),
   request_date: Yup.string()
     .required('Request Date tidak boleh kosong')
     .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
@@ -192,6 +192,7 @@ const StoreRequestTransferForm = () => {
             guid: id,
             outlet_id: data?.outlet_id || '',
             pic_request_id: data?.pic_request_id || '',
+            pic_transfer_id: values?.pic_transfer?.value || '',
             request_date: values?.request_date,
             transfer_date: values?.transfer_date,
             received_date: null,
@@ -477,7 +478,7 @@ const StoreRequestTransferForm = () => {
                 </div>
               </div>
               <div className='row'>
-                {/* <div className='col-md-6'>
+                <div className='col-md-6'>
                   <DropdownEmployee
                     label='PIC Transfer'
                     currentValue={values.pic_transfer || null}
@@ -489,7 +490,7 @@ const StoreRequestTransferForm = () => {
                     isValid={Boolean(values.pic_transfer)}
                     isDisabled={isReadOnly}
                   />
-                </div> */}
+                </div>
                 <div className='col-md-6'>
                   <label className='form-label'>Transfer Date</label>
                   <SingleDatePicker
@@ -507,16 +508,16 @@ const StoreRequestTransferForm = () => {
                   )}
                 </div>
               </div>
-              <div className='col-md-12'>
+              <div className='col-md-12 mt-5'>
                 <label className='form-label'>Approved by</label>
               </div>
-              {approved_by_dummy.map((data: any) => (
+              {/* {approved_by_dummy.map((data: any) => (
                 <tr>
                   <td>
                     <span className='fs-5 fw-bold'>- {data}</span>
                   </td>
                 </tr>
-              ))}
+              ))} */}
             </div>
           </div>
           <div className='card card-flush mt-5 shadow-wit-2'>

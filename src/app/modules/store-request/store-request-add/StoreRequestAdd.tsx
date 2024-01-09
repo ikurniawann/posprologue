@@ -11,11 +11,12 @@ import * as Yup from 'yup'
 import { useAuth } from '../../auth'
 import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
 import { RawMaterialFormProvider, useRawMaterialForm } from '../core/RawMaterialFormProvider'
-import { createStoreRequest } from '../core/_requests'
+import { createStoreRequest, updateStoreRequest } from '../core/_requests'
 import { DropdownOutlet } from './components/DropdownOutlet'
 import { DropdownPic } from './components/DropdownPic'
 import { RowDetails } from './components/RowDetails'
 import { createApprovalLog } from '../../purchase-order/core/_requests'
+import { updateStoreRequestTransferDetail } from '../../store-request-transfer/core/_requests'
 
 const storeRequestInitialValues = {
   outlet: null,
@@ -99,10 +100,10 @@ const StoreRequestAdd = () => {
           remarks: values?.remarks,
           store_request_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
-            unit_id: x.raw_material?.value,
-            unit_large_id: x.raw_material?.unit_large_id,
-            unit_name: x.raw_material?.large_unit_name ?? '',
-            unit_type: x.raw_material?.small_unit_name ?? '',
+            unit_id: x.unit.value,
+            unit_large_id: x.raw_material?.large_unit_id,
+            unit_name: x.unit?.label ?? '',
+            unit_type: x.unit?.other ?? '',
             conversion: x.raw_material?.conversion,
             request: parseInt(removeDots(x.quantity?.toString())),
             subtotal_request: parseInt(removeDots(x.quantity?.toString())),
@@ -137,16 +138,19 @@ const StoreRequestAdd = () => {
             }
 
             toUpdate.push({
-              po_detail_guid: x.id,
+              guid: x.id,
               raw_material_id: x.raw_material?.value,
-              unit_large_id: x.raw_material?.unit_large_id,
-              unit_large_name: x.raw_material?.unit_large_name,
-              unit_type: 'large',
+              unit_id: x.unit?.value,
+              unit_name: x.unit?.label,
+              unit_type: x.unit?.other,
+              raw_material_unit: x.unit?.other,
               conversion: x.raw_material?.conversion,
-              quantity: parseInt(removeDots(x.quantity?.toString())),
-              price: parseInt(removeDots(x.price?.toString())),
-              tax: parseInt(removeDots(x.tax?.toString())),
-              outstanding_quantity: x.outstanding_quantity,
+              request: parseInt(removeDots(x.quantity?.toString())),
+              subtotal_request: parseInt(removeDots(x.quantity?.toString())),
+              transfer: 0,
+              subtotal_transfer: 0,
+              receive: 0,
+              subtotal_receive: 0,
             })
           })
 
@@ -157,6 +161,15 @@ const StoreRequestAdd = () => {
             }
 
             // await createStoreRequestDetail(toCreateBody)
+          }
+
+          if (toUpdate?.length) {
+            const toUpdateBody = {
+              store_request_guid: id,
+              store_request_detail: toUpdate,
+            }
+
+            await updateStoreRequestTransferDetail(toUpdateBody)
           }
 
           if (toDelete?.length || toUpdate?.length) {
@@ -172,30 +185,46 @@ const StoreRequestAdd = () => {
 
           delete body.store_request_detail
 
-          // const res = await updateStoreRequest(id, body)
-          // if (res?.response?.code === RESP.SUCCESS) {
-          //   if (statusRef.current === 'waiting for approval') {
-          //     const createApprovalLogBody = {
-          //       outlet_id: body.outlet_id,
-          //       workflow_id: WORKFLOW.APPROVAL,
-          //       request_value_id: id,
-          //       request_value_data: res?.response?.data,
-          //       reference_document: res?.response?.data?.po_number,
-          //       remarks: body.remarks,
-          //       status: 'waiting for approval',
-          //     }
+          const bodyUpdate = {
+            guid: id,
+            outlet_id: data?.outlet_id || '',
+            pic_request_id: data?.pic_request_id || '',
+            pic_transfer_id: null,
+            pic_receive_id: null,
+            request_date: values?.request_date,
+            transfer_date: null,
+            received_date: null,
+            subtotal: sumQuantity,  
+            remarks: values?.remarks,
+            status_store_request: 'Waiting for Approval'
+          }
 
-          //     // await createApprovalLog(createApprovalLogBody)
-          //   }
-          //   navigate('/raw-material/store-request/request/list')
-          // }
+          const res = await updateStoreRequest(bodyUpdate)
+          if (res?.response?.code === RESP.SUCCESS) {
+           
+            const createApprovalLogBody = {
+              outlet_id: body.outlet_id,
+              workflow_id: WORKFLOW.STORE_REQUEST,
+              request_value_id: res?.response?.data?.guid,
+              request_value_data: res?.response?.data,
+              reference_document: res?.response?.data?.store_request_number,
+              remarks: body.remarks,
+              status: 'waiting for approval',
+            }
+
+            await createApprovalLog(createApprovalLogBody)
+
+            navigate('/raw-material/store-request/request/list')
+
+            return
+          }
+
           return
         }
 
         const res = await createStoreRequest(body)
         if (res?.response?.code === RESP.SUCCESS) {
           if (statusRef.current === 'waiting for approval') {
-            console.log(statusRef.current)
             const createApprovalLogBody = {
               outlet_id: body.outlet_id,
               workflow_id: WORKFLOW.STORE_REQUEST,

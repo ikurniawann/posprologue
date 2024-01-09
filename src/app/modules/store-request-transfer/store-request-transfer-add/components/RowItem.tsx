@@ -81,6 +81,8 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
     arrayHelpers.remove(i)
   }
 
+  // quantity_request
+
   return (
     <>
       <tr key={x.id}>
@@ -160,7 +162,18 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
                   <InputGroup
                     placeholder='Qty'
                     value={values.details[i].quantity_transfer}
-                    onChange={handleChange(`details.[${i}].quantity_transfer`)}
+                    onChange={(e)=> {
+                      let qty = parseInt(e.target.value ?? '0')
+                      if(qty > x.quantity_request){
+                        qty = x.quantity_request
+                      }
+
+                      if(isNaN(qty)){
+                        qty = 0
+                      }
+                      
+                      setFieldValue(`details.[${i}].quantity_transfer`, qty)
+                    }}
                     readOnly={!Boolean(x.raw_material)}
                   />
                 )}

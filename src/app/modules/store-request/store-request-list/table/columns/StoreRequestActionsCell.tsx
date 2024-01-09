@@ -6,16 +6,18 @@ import { useMutation, useQueryClient } from 'react-query'
 import { Link } from 'react-router-dom'
 import { useSwal } from '@/app/core/SwalProvider'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { deleteStoreRequest } from '../../../core/_requests'
+import { deleteStoreRequest, deleteStoreRequestWithChild } from '../../../core/_requests'
+import { StoreRequest } from '../../../core/_models'
 
 type Props = {
   id: string
   status: string
+  storeRequest: StoreRequest
 }
 
-const actionEditDeleteStatus = ['draft request']
+const actionEditDeleteStatus = ['Draft Store Request']
 
-const StoreRequestActionsCell: FC<Props> = ({id, status}) => {
+const StoreRequestActionsCell: FC<Props> = ({id, status, storeRequest}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
@@ -26,11 +28,16 @@ const StoreRequestActionsCell: FC<Props> = ({id, status}) => {
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteStoreRequest(id), {
+  const bodyDelete = {
+    store_request_guid: storeRequest.guid,
+    store_request_detail_guid: []
+}
+
+  const deleteItem = useMutation(() => deleteStoreRequest(bodyDelete), {
     // 💡 response of the mutation is passed to onSuccess
-    onSuccess: () => {
+    onSuccess: async () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.PURCHASE_ORDER_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.STORE_REQUEST_LIST}-${JSON.stringify(request)}`])
     },
   })
 

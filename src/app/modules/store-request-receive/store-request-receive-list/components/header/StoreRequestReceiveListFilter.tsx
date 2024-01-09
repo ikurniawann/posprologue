@@ -43,8 +43,8 @@ const StoreRequestReceiveListFilter = () => {
       updateState({
         filter: {
           ...filterValue,
-          outlet_request_guid: userOutlet?.outlet_id,
-          set_outlet_request_guid: true,
+          outlet_id_value: userOutlet?.outlet_id,
+          set_outlet_id: true,
         },
         ...updateState,
       })
@@ -72,8 +72,8 @@ const StoreRequestReceiveListFilter = () => {
       updateState({
         filter: {
           ...filterValue,
-          outlet_request_guid: userOutlet?.outlet_id,
-          set_outlet_request_guid: true,
+          outlet_id_value: userOutlet?.outlet_id,
+          set_outlet_id: true,
         },
         ...updateState,
       })
@@ -177,8 +177,8 @@ const StoreRequestReceiveListFilter = () => {
                       setOutlet(newValue)
                       setFilterValue({
                         ...filterValue,
-                        outlet_request_guid: newValue?.value,
-                        set_outlet_request_guid: Boolean(newValue?.value),
+                        outlet_id_value: newValue?.value,
+                        set_outlet_id: Boolean(newValue?.value),
                       })
                     }}
                     currentValue={outlet}
