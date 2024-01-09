@@ -1,14 +1,14 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, { useEffect, useRef, useState } from 'react'
-import Select, { components } from 'react-select'
-import { toAbsoluteUrl } from '../../../../_metronic/helpers'
-import { formatRupiah } from '@/app/utils'
-import { useDetailRequest } from '@/app/modules/kpi-home/core/DetailRequestProvider'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterReportKpiSummary } from '@/app/modules/kpi-home/core/_models'
+import { useDetailRequest } from '@/app/modules/kpi-home/core/DetailRequestProvider'
 import { useRevenueStreamRequest } from '@/app/modules/kpi-home/core/RevenueStreamRequestProvider'
+import { initialFilterReportKpiSummary } from '@/app/modules/kpi-home/core/_models'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { formatRupiah } from '@/app/utils'
+import React, { useState } from 'react'
+import Select from 'react-select'
+import { toAbsoluteUrl } from '../../../../_metronic/helpers'
 
 type Props = {
     jabatan?: string,
@@ -76,7 +76,7 @@ const ProfileHeader: React.FC<Props> = ({jabatan, nama, targetPersen, foto, bran
           const requestBody = initialFilterOutlet
           requestBody!.filter!.set_name = inputValue !== ''
           requestBody!.filter!.name = inputValue
-          requestBody!.limit = 50
+          requestBody!.limit = 10000
           const data = await getOutletDropdown(requestBody)
     
           // Transform data to options format expected by react-select

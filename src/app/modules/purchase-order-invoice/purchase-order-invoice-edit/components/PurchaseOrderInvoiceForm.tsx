@@ -1,19 +1,16 @@
-import { FC, useEffect, useLayoutEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { KTCard, KTSVG, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { PageLink, PageTitle } from '../../../../../_metronic/layout/core'
-import { ModalProvider } from '../../../order/core/_ModalProvider'
-import Select from 'react-select'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import moment from 'moment'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { PurchaseOrderInvoiceFormAdditionalData } from './PurchaseOrderInvoiceFormAdditionalData'
-import { PurchaseOrderInvoiceFormDiscount } from './PurchaseOrderInvoiceFormDiscount'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import moment from 'moment'
+import { FC, useEffect } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { Link, useParams } from 'react-router-dom'
+import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { PurchaseOrderInvoiceFormAdditionalData } from './PurchaseOrderInvoiceFormAdditionalData'
+import { PurchaseOrderInvoiceFormDiscount } from './PurchaseOrderInvoiceFormDiscount'
 
 const optionsStatusInvoice = [
   { value: 'Draft', label: 'Draft' },
@@ -30,7 +27,7 @@ const loadOutlet = async (inputValue: any) => {
     const requestBody = initialFilterOutlet;
     requestBody!.filter!.set_name = inputValue !== ''
     requestBody!.filter!.name = inputValue
-    requestBody!.limit = 50;
+    requestBody!.limit = 10000;
     const data = await getOutletDropdown(requestBody);
 
     // Transform data to options format expected by react-select

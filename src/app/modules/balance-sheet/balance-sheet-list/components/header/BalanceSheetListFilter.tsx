@@ -84,7 +84,7 @@ const BalanceSheetListFilter = () => {
       const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -149,7 +149,7 @@ const BalanceSheetListFilter = () => {
       const requestBody = initialFilterProvince
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getProvince(requestBody)
 
       // Transform data to options format expected by react-select
@@ -170,7 +170,7 @@ const BalanceSheetListFilter = () => {
       const requestBody = initialFilterCity
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getCity(requestBody)
 
       // Transform data to options format expected by react-select

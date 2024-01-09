@@ -1,22 +1,22 @@
-import { FC, useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import moment from 'moment'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { JournalEntryFormAddtionalData } from './JournalEntryFormAddtionalData'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { useDropzone } from 'react-dropzone'
 import { KTIcon } from '@/_metronic/helpers'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import { useSwal } from '@/app/core/SwalProvider'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { useAuth } from '@/app/modules/auth'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { useFormik } from 'formik'
+import moment from 'moment'
+import { FC, useCallback, useState } from 'react'
+import { useDropzone } from 'react-dropzone'
+import { FormattedNumber, IntlProvider } from 'react-intl'
 import { useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import { useFormik } from 'formik'
 import { createJournal } from '../../core/_requests'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { useAuth } from '@/app/modules/auth'
-import { mediaUpload } from '@/app/core/media/_requests'
+import { JournalEntryFormAddtionalData } from './JournalEntryFormAddtionalData'
 
 const journalScheme = Yup.object().shape({
   outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
@@ -53,7 +53,7 @@ const loadOutlet = async (inputValue: any) => {
     const requestBody = initialFilterOutlet;
     requestBody!.filter!.set_name = inputValue !== ''
     requestBody!.filter!.name = inputValue
-    requestBody!.limit = 50;
+    requestBody!.limit = 10000;
     const data = await getOutletDropdown(requestBody);
 
     // Transform data to options format expected by react-select
