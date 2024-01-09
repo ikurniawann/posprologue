@@ -21,6 +21,11 @@ import {
   getRawMaterialCategoryById,
 } from '@/app/modules/raw-material-category/core/_requests'
 import {mediaUpload} from '@/app/core/media/_requests'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { FilterRawMaterialCategory } from '@/app/modules/raw-material-category/core/_models'
+import {initialFilter as inititalFilterCategory } from '@/app/modules/raw-material-category/core/_models'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { FilterRawMaterialUnit, initialFilterUnit } from '@/app/modules/raw-material/core/_models'
 
 const rawMaterialScheme = Yup.object().shape({
   category_id: Yup.string().required('Category tidak boleh kosong'),
@@ -70,34 +75,51 @@ const RawMaterialForm = () => {
     }
   )
 
-  const fetchCategories = async (limit = 10) => {
+  const loadCategory = async (search: string, page: number) => {
     try {
-      const response = await getRawMaterialCategories({
+      const requestBody = {
         filter: {
-          set_code_category: false,
-          code_category: '',
-          set_name: false,
-          name: '',
-          set_description: true,
-          description: '',
+          ...inititalFilterCategory.filter,
+          name: search,
+          set_name: search?.length > 0,
         },
-        limit: limit,
-        page: 1,
-        order: 'created_at',
-        sort: 'DESC',
-      })
-      const options = response.response?.data?.map((item) => ({
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterRawMaterialCategory>
+
+      const res = await getRawMaterialCategories(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = res.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
       }))
 
-      if (response.response?.total_data && response.response.total_data > limit) {
-        fetchCategories(response.response.total_data)
+      return {
+        options: options ? options : [],
+        hasMore: page < (res?.response?.total_page || 0),
       }
-
-      setCategoryOptions(options)
     } catch (error) {
       console.error(error)
+      return {
+        options: [],
+        hasMore: false
+      }
+    }
+  }
+
+  const loadCategoryOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadCategory(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -125,6 +147,54 @@ const RawMaterialForm = () => {
       setUnitOptions(options)
     } catch (error) {
       console.error(error)
+    }
+  }
+
+  const loadUnits = async (search: string, page: number) => {
+    try {
+      const requestBody = {
+        filter: {
+          ...initialFilterUnit.filter,
+          name: search,
+          set_name: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterRawMaterialUnit>
+
+      const res = await getRawMaterialUnits(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = res.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }))
+
+      return {
+        options: options ? options : [],
+        hasMore: page < (res?.response?.total_page || 0),
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false
+      }
+    }
+  }
+
+  const loadUnitOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadUnits(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -169,7 +239,7 @@ const RawMaterialForm = () => {
 
       setCategoryLabel(newCategoryLabel)
 
-      await fetchCategories()
+      // await fetchCategories()
     }
   }
 
@@ -253,7 +323,7 @@ const RawMaterialForm = () => {
   }, [location])
 
   useEffect(() => {
-    fetchCategories()
+    // fetchCategories()
     fetchUnits()
   }, [])
 
@@ -367,20 +437,16 @@ const RawMaterialForm = () => {
                   </div>
                   <div className='col-md-6 mb-10'>
                     <label className='required form-label'>Category</label>
-                    <DropdownAsyncSelect
-                      placeholder='Select Category'
-                      isValid={!Boolean(errors?.category_id)}
-                      errorMessage={errors?.category_id}
-                      isDisabled={isReadOnly}
-                      value={
-                        values.category_id ? {label: categoryLabel, value: values.category_id} : ''
-                      }
+                    <DropdownSelectAsyncPaginate
+                      key={'categories'}
+                      loadOptions={loadCategoryOptions}
+                      value={values.category_id ? {label: categoryLabel, value: values.category_id} : ''}
                       onChange={(e: any) => {
                         setValues({...values, category_id: e.value})
                         setCategoryLabel(e.label)
                       }}
+                      placeholder='Select Category'
                       isCreatable
-                      options={categoryOptions}
                       onCreateOption={(inputValue) => {
                         handleCreateCategory(inputValue)
                       }}
@@ -423,11 +489,9 @@ const RawMaterialForm = () => {
                   </div>
                   <div className='col-md-4 mb-10'>
                     <label className='required form-label'>Unit Small</label>
-                    <DropdownAsyncSelect
-                      placeholder='Select Small unit'
-                      isValid={!Boolean(errors?.small_unit_id)}
-                      errorMessage={errors?.small_unit_id}
-                      isDisabled={isReadOnly}
+                    <DropdownSelectAsyncPaginate
+                      key={'small_units'}
+                      loadOptions={loadUnitOptions}
                       value={
                         values.small_unit_id
                           ? {label: smallUnitLabel, value: values.small_unit_id}
@@ -437,8 +501,8 @@ const RawMaterialForm = () => {
                         setValues({...values, small_unit_id: e.value})
                         setSmallUnitLabel(e.label)
                       }}
+                      placeholder='Select Small unit'
                       isCreatable
-                      options={unitOptions}
                       onCreateOption={(inputValue) => {
                         handleCreateUnit(inputValue, 'small')
                       }}
@@ -464,11 +528,9 @@ const RawMaterialForm = () => {
                   </div>
                   <div className='col-md-4 mb-10'>
                     <label className='required form-label'>Unit Large</label>
-                    <DropdownAsyncSelect
-                      placeholder='Select Large Unit'
-                      isValid={!Boolean(errors?.large_unit_id)}
-                      errorMessage={errors?.large_unit_id}
-                      isDisabled={isReadOnly}
+                    <DropdownSelectAsyncPaginate
+                      key={'large_units'}
+                      loadOptions={loadUnitOptions}
                       value={
                         values.large_unit_id
                           ? {label: largeUnitLabel, value: values.large_unit_id}
@@ -476,10 +538,10 @@ const RawMaterialForm = () => {
                       }
                       onChange={(e: any) => {
                         setValues({...values, large_unit_id: e.value})
-                        setLargeUnitLabel(e.label) // Update the label
+                        setLargeUnitLabel(e.label)
                       }}
+                      placeholder='Select Large unit'
                       isCreatable
-                      options={unitOptions}
                       onCreateOption={(inputValue) => {
                         handleCreateUnit(inputValue, 'large')
                       }}
