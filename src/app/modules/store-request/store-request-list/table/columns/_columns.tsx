@@ -63,7 +63,8 @@ const storeRequestColumns: ReadonlyArray<Column<StoreRequest>> = [
     Cell: ({...props}) => (
       <StoreRequestActionsCell
         id={props.data[props.row.index].guid}
-        status={props.data[props.row.index].po_status}
+        status={props.data[props.row.index].status_store_request}
+        storeRequest={props.data[props.row.index]}
       />
     ),
   },

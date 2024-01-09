@@ -33,20 +33,20 @@ const storeReceiveScheme = Yup.object().shape({
     })
     .required('PIC Request tidak boleh kosong')
     .default(undefined),
-  // pic_transfer: Yup.object()
-  //   .shape({
-  //     label: Yup.string(),
-  //     value: Yup.string(),
-  //   })
-  //   .required('PIC Transfer tidak boleh kosong')
-  //   .default(undefined),
-  // pic_receive: Yup.object()
-  //   .shape({
-  //     label: Yup.string(),
-  //     value: Yup.string(),
-  //   })
-  //   .required('PIC Receive tidak boleh kosong')
-  //   .default(undefined),
+  pic_transfer: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('PIC Transfer tidak boleh kosong')
+    .default(undefined),
+  pic_receive: Yup.object()
+    .shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    })
+    .required('PIC Receive tidak boleh kosong')
+    .default(undefined),
   request_date: Yup.string()
     .required('Request Date tidak boleh kosong')
     .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
@@ -331,6 +331,7 @@ const StoreRequestReceiveForm = () => {
       const detailData: any = {
         outlet: { label: data?.outlet_name, value: data?.outlet_id },
         pic_request: { label: data?.pic_request_name, value: data?.pic_request_id },
+        pic_transfer: { label: data?.pic_transfer_name, value: data?.pic_transfer_id },
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         receive_date: outputReceivedDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
@@ -417,6 +418,8 @@ const StoreRequestReceiveForm = () => {
       guid: id,
       outlet_id: data?.outlet_id || '',
       pic_request_id: data?.pic_request_id || '',
+      pic_transfer_id: data?.pic_transfer_id || '',
+      pic_receive_id: values?.pic_receive?.value || '',
       request_date: values?.request_date,
       transfer_date: values?.transfer_date,
       received_date: values?.receive_date,
@@ -506,7 +509,7 @@ const StoreRequestReceiveForm = () => {
               </div>
             </div>
             <div className='row mb-5'>
-              {/* <div className='col-md-6'>
+              <div className='col-md-6'>
                 <DropdownEmployee
                   label='PIC Transfer'
                   currentValue={values.pic_transfer || null}
@@ -516,9 +519,9 @@ const StoreRequestReceiveForm = () => {
                   onBlur={handleBlur('pic_transfer')}
                   errorMessage={touched?.pic_transfer ? errors?.pic_transfer?.toString() : ''}
                   isValid={Boolean(values.pic_transfer)}
-                  isDisabled={isReadOnly}
+                  isDisabled
                 />
-              </div> */}
+              </div>
               <div className='col-md-6'>
                 <label className='form-label'>Transfer Date</label>
                 <SingleDatePicker
@@ -535,24 +538,8 @@ const StoreRequestReceiveForm = () => {
                   <span className='text-danger mt-2'>{errors?.transfer_date?.toString()}</span>
                 )}
               </div>
-              <div className='col-md-6'>
-                <label className='form-label'>Receive Date</label>
-                <SingleDatePicker
-                  pickerRef={receiveDateRef}
-                  startDate={moment().format('MM/DD/yyyy')}
-                  onCallback={(date) => {
-                    const outputDateString = moment(date).format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-                    if (!isReadOnly) setFieldValue('receive_date', outputDateString)
-                  }}
-                  disabled={isReadOnly}
-                  placeholder='Select receive date'
-                />
-                {!Boolean(values.receive_date) && touched?.receive_date && (
-                  <span className='text-danger mt-2'>{errors?.receive_date?.toString()}</span>
-                )}
-              </div>
             </div>
-            {/* <div className='row'>
+            <div className='row'>
               <div className='col-md-6'>
                 <DropdownEmployee
                   label='PIC Receive'
@@ -582,8 +569,8 @@ const StoreRequestReceiveForm = () => {
                   <span className='text-danger mt-2'>{errors?.receive_date?.toString()}</span>
                 )}
               </div>
-            </div> */}
-            <div className='col-md-12'>
+            </div>
+            {/* <div className='col-md-12'>
               <label className='form-label'>Approved by</label>
             </div>
             {approved_by_dummy.map((data: any) => (
@@ -592,7 +579,7 @@ const StoreRequestReceiveForm = () => {
                   <span className='fs-5 fw-bold'>- {data}</span>
                 </td>
               </tr>
-            ))}
+            ))} */}
           </div>
         </div>
         <div className='card card-flush mt-5'>
