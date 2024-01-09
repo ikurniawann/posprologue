@@ -1,9 +1,10 @@
 import {KTIcon} from '@/_metronic/helpers'
 import {useEffect, useState} from 'react'
 import {DropdownEmployee} from './DropdownEmployee'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { initialFilter } from '../../human-resources/employee/core/_models'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {getEmployeeDropdown} from '@/app/core/employee/_requests'
+import {initialFilter} from '../../human-resources/employee/core/_models'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 type Props = {
   readOnly?: boolean
   currents?: any
@@ -23,22 +24,46 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, on
     items: [initialForm],
   })
 
-  const loadEmployee = async (inputValue: any) => {
+  const loadEmployee = async (inputValue: any, page: number) => {
     try {
       const requestBody = initialFilter
       requestBody!.filter!.set_fullname = inputValue !== ''
       requestBody!.filter!.fullname = inputValue
-      requestBody!.limit = 10000
+      requestBody!.limit = 10
+      requestBody!.page = page
       const data = await getEmployeeDropdown(requestBody)
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.fullname,
-      }))
-      return options
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.fullname,
+        })) || []
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsEmployee: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadEmployee(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -90,20 +115,20 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, on
     <>
       <div className='col-12'>
         {formData.items.map((item, index) => {
-        //   if (item.approval_user_id !== '') {
-        //     setSelectedEmployee({
-        //       label: item.full_name,
-        //       value: item.approval_user_id,
-        //       approval_order_number: item.approval_order_number,
-        //     })
-        //   }
+          //   if (item.approval_user_id !== '') {
+          //     setSelectedEmployee({
+          //       label: item.full_name,
+          //       value: item.approval_user_id,
+          //       approval_order_number: item.approval_order_number,
+          //     })
+          //   }
           return (
             <div key={index} className='row'>
               <div className={`col-10`}>
                 <div className='col-12 mb-4'>
                   <label className='form-label'>{`Approval Level ${index + 1}`}</label>
-                  <DropdownAsyncSelect
-                    loadOptions={loadEmployee}
+                  <DropdownSelectAsyncPaginate
+                    loadOptions={loadOptionsEmployee}
                     placeholder='Select Approval Level'
                     isDisabled={readOnly}
                     value={

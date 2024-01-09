@@ -1,15 +1,16 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers/components/KTIcon'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {useEffect, useState} from 'react'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 const ApprovalConfigurationListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -53,47 +54,97 @@ const ApprovalConfigurationListFilter = () => {
     }
   }
 
-  const loadBrand = async (inputValue: any) => {
+  const loadBrand = async (inputValue: any, page: number) => {
     try {
       const requestBody = initialFilterMasterData
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
       requestBody!.filter!.category = 'Brand'
+      requestBody!.limit = 10
+      requestBody!.page = page
       const data = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }))
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.value,
+        })) || []
 
-      return options
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false,
+      }
     }
   }
 
-  const loadSubBrand = async (inputValue: any) => {
+  const loadOptionsBrand: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadBrand(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadSubBrand = async (inputValue: any, page: number) => {
     try {
       const requestBody = initialFilterMasterData
       requestBody!.filter!.set_value = inputValue !== ''
       requestBody!.filter!.value = inputValue
       requestBody!.filter!.set_category = true
       requestBody!.filter!.category = 'Sub Brand'
+      requestBody!.limit = 10
+      requestBody!.page = page
       const data = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }))
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.value,
+        })) || []
 
-      return options
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsSubBrand: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadSubBrand(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -132,8 +183,8 @@ const ApprovalConfigurationListFilter = () => {
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Brand:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadBrand}
+              <DropdownSelectAsyncPaginate
+                loadOptions={loadOptionsBrand}
                 // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
                 // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
                 placeholder='Select Brand'
@@ -143,8 +194,8 @@ const ApprovalConfigurationListFilter = () => {
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadSubBrand}
+              <DropdownSelectAsyncPaginate
+                loadOptions={loadOptionsSubBrand}
                 // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
                 // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
                 placeholder='Select Sub Brand'
@@ -203,5 +254,4 @@ const ApprovalConfigurationListFilter = () => {
   )
 }
 
-export { ApprovalConfigurationListFilter }
-
+export {ApprovalConfigurationListFilter}
