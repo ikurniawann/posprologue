@@ -6,8 +6,12 @@ import { initialFilterEmployee } from '@/app/core/employee/_model'
 import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 import moment from 'moment'
 import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { FilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
+import { initialFilterApprovalLogUser } from '@/app/modules/approval-user/core/_models'
+import { useQueryRequest } from '@/app/modules/approval-user/core/QueryRequestProvider'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -21,7 +25,7 @@ const optionsStockStatus = [
 
 const RawMaterialStockOpnameApprovalFilter = () => {
   const { updateState } = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [filterValue, setFilterValue] = useState(initialFilterApprovalLogUser.filter)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
     end: moment(),
@@ -40,8 +44,8 @@ const RawMaterialStockOpnameApprovalFilter = () => {
   }, [])
 
   const resetData = () => {
-    setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    setFilterValue(initialFilterApprovalLogUser.filter)
+    updateState({ filter: initialFilterApprovalLogUser.filter })
   }
 
   const filterData = () => {
@@ -51,23 +55,51 @@ const RawMaterialStockOpnameApprovalFilter = () => {
     })
   }
 
-  const loadEmployee = async (inputValue: any) => {
+  const loadEmployee = async (search: string, page: number) => {
     try {
-      const requestBody = initialFilterEmployee
-      requestBody!.filter!.set_fullname = inputValue !== ''
-      requestBody!.filter!.fullname = inputValue
-      const data = await getEmployeeDropdown(requestBody)
+      const requestBody = {
+        filter: {
+          ...initialFilterEmployee.filter,
+          fullname: search,
+          set_fullname: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterEmployee>
+
+      const res = await getEmployeeDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const options = res.response?.data?.map((item) => ({
         value: item.guid,
         label: item.fullname,
       }))
 
-      return options
+      return {
+        options: options ? options : [],
+        hasMore: page < (res?.response?.total_page || 0),
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false
+      }
+    }
+  }
+
+  const loadOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadEmployee(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -132,10 +164,18 @@ const RawMaterialStockOpnameApprovalFilter = () => {
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Employee:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadEmployee}
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
+              <DropdownSelectAsyncPaginate
+                key={'employees'}
+                loadOptions={loadOptions}
+                value={filterValue?.requester_name ? { label: filterValue?.requester_name, value: filterValue?.requester_id } : null}
+                onChange={(e: any) => setFilterValue({
+                  ...filterValue,
+                  requester_id: e.value,
+                  requester_name: e.label,
+                  set_user_requester_name: true,
+                  set_activity_type: true,
+                  activity_type: "Raw Material - Stock Opname"
+                })}
                 placeholder='Select Employee'
               />
             </div>

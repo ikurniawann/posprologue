@@ -8,7 +8,9 @@ import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { getProductCategoryDropdown } from '@/app/core/product/product-category/_requests'
 import { getRawMaterialCategories } from '@/app/modules/raw-material-category/core/_requests'
-import { initialFilter as inititalFilterCategory } from '@/app/modules/raw-material-category/core/_models'
+import { FilterRawMaterialCategory, initialFilter as inititalFilterCategory } from '@/app/modules/raw-material-category/core/_models'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 const optionsStockStatus = [
   { value: 'below minimal', label: 'Below Minimal' },
@@ -54,23 +56,71 @@ const RawMaterialStockListFilter= () => {
     localStorage.setItem('raw_material_stock_filter', JSON.stringify(filterValue))
   }
 
-  const loadCategory = async (inputValue: any) => {
+  // const loadCategory = async (inputValue: any) => {
+  //   try {
+  //     const requestBody = inititalFilterCategory
+  //     requestBody!.filter!.set_name = inputValue !== ''
+  //     requestBody!.filter!.name = inputValue
+  //     const data = await getRawMaterialCategories(requestBody)
+
+  //     // Transform data to options format expected by react-select
+  //     const options = data.response?.data?.map((item) => ({
+  //       value: item.guid,
+  //       label: item.name,
+  //     }))
+
+  //     return options
+  //   } catch (error) {
+  //     console.error(error)
+  //     return []
+  //   }
+  // }
+
+  const loadCategory = async (search: string, page: number) => {
     try {
-      const requestBody = inititalFilterCategory
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      const data = await getRawMaterialCategories(requestBody)
+      const requestBody = {
+        filter: {
+          ...inititalFilterCategory.filter,
+          name: search,
+          set_name: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterRawMaterialCategory>
+
+      const res = await getRawMaterialCategories(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const options = res.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
       }))
 
-      return options
+      return {
+        options: options ? options : [],
+        hasMore: page < (res?.response?.total_page || 0),
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false
+      }
+    }
+  }
+
+  const loadOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadCategory(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -135,9 +185,10 @@ const RawMaterialStockListFilter= () => {
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Category:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadCategory}
-                value={(filterValue?.category_id ?? []).length > 0? filterValue?.category_id![0] : null} 
+              <DropdownSelectAsyncPaginate
+                key={'categories'}
+                loadOptions={loadOptions}
+                value={(filterValue?.category_id ?? []).length > 0? filterValue?.category_id![0] : null}
                 onChange={(newValue: any) => setFilterValue({ ...filterValue, 'category_id': [newValue], set_category_id: true })}
                 placeholder='Select Category'
               />
