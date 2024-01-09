@@ -494,7 +494,7 @@ const CmsForm = () => {
                     />
                   </div>
                   <div className='col-4'>
-                    <label className='form-label'>Tags</label>
+                    {/* <label className='form-label'>Tags</label>
                     <CreatableDropdownSelect
                       options={tags}
                       isMulti
@@ -519,8 +519,8 @@ const CmsForm = () => {
                     />
                     {touched.tags && errors?.tags && (
                       <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
-                    )}
-                    {/* <DropdownTags
+                    )} */}
+                    <DropdownTags
                       label='Tags'
                       currentValue={values.tags}
                       onValueChange={(newValue) => setFieldValue('tags', newValue)}
@@ -541,7 +541,7 @@ const CmsForm = () => {
                       errorMessage={touched?.tags ? errors?.tags?.toString() : ''}
                       isValid={!Boolean(errors.tags)}
                       isDisabled={isReadOnly}
-                    /> */}
+                    />
                   </div>
                 </div>
               </div>

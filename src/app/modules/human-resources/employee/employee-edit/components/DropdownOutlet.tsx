@@ -90,6 +90,7 @@ const DropdownOutlet: FC<Props> = ({
         onBlur={onBlur}
         onChange={(newValues) => onValueChange(newValues)}
         isDisabled={isDisabled}
+        isCreatable
       />
       {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
     </div>

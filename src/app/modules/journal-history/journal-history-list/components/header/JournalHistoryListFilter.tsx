@@ -1,6 +1,5 @@
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
 import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
@@ -14,6 +13,8 @@ import { useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
+import { FilterDropdownCoa } from './FilterDropdownCoa'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -21,7 +22,7 @@ type DatePickerProps = {
 }
 
 const JournalHistoryListFilter = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
@@ -30,19 +31,23 @@ const JournalHistoryListFilter = () => {
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({ start, end })
+    setState({start, end})
   }
 
-  const { start, end } = state
+  const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const [selectedCoa, setSelectedCoa] = useState<any>(null)
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
+    setSelectedOutlet(null)
+    setSelectedCoa(null)
     setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
@@ -50,7 +55,7 @@ const JournalHistoryListFilter = () => {
     const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T00:00:00.000Z'
     filterValue!.journal_date_from = formattedFromDateTime
     filterValue!.journal_date_to = formattedEndDateTime
-    filterValue!.set_journal_date_range = true;
+    filterValue!.set_journal_date_range = true
     updateState({
       filter: filterValue,
       ...updateState,
@@ -101,25 +106,25 @@ const JournalHistoryListFilter = () => {
 
   const loadCoa = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterCOA;
+      const requestBody = initialFilterCOA
       requestBody!.filter!.set_account_name = inputValue !== ''
       requestBody!.filter!.account_name = inputValue
-      requestBody!.limit = 10000;
-      const data = await getCoaDropdown(requestBody);
+      requestBody!.limit = 10000
+      const data = await getCoaDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.id,
         label: item?.account_name?.en,
-        // label: item.account_name?.en, 
-      }));
+        // label: item.account_name?.en,
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
   return (
     <>
@@ -156,20 +161,68 @@ const JournalHistoryListFilter = () => {
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Outlet:</label>
-              <DropdownAsyncSelect
+              {/* <DropdownAsyncSelect
                 loadOptions={loadOutlet}
-                value={filterValue?.outlet_id ? { label: filterValue?.outlet_name, value: filterValue?.outlet_id } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label, set_outlet_id: true })}
+                value={
+                  filterValue?.outlet_id
+                    ? {label: filterValue?.outlet_name, value: filterValue?.outlet_id}
+                    : null
+                }
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    outlet_id: e.value,
+                    outlet_name: e.label,
+                    set_outlet_id: true,
+                  })
+                }
                 placeholder='Select Outlet'
+              /> */}
+              <FilterDropdownOutlet
+                placeholder='Select Outlet'
+                currentValue={selectedOutlet}
+                onValueChange={(newValue) => {
+                  setSelectedOutlet(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    outlet_id: newValue.value,
+                    outlet_name: newValue.label,
+                    set_outlet_id: true,
+                  })
+                }}
+                isDisabled={false}
               />
             </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Accounts:</label>
-              <DropdownAsyncSelect
+              {/* <DropdownAsyncSelect
                 loadOptions={loadCoa}
-                value={filterValue?.actor_outlet_id ? { label: filterValue?.actor_outlet_name, value: filterValue?.actor_outlet_id } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, actor_outlet_id: e?.value, actor_outlet_name: e?.label })}
+                value={
+                  filterValue?.actor_outlet_id
+                    ? {label: filterValue?.actor_outlet_name, value: filterValue?.actor_outlet_id}
+                    : null
+                }
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    actor_outlet_id: e?.value,
+                    actor_outlet_name: e?.label,
+                  })
+                }
                 placeholder='Select Accounts'
+              /> */}
+              <FilterDropdownCoa
+                placeholder='Select Account'
+                currentValue={selectedCoa}
+                onValueChange={(newValue) => {
+                  setSelectedCoa(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    actor_outlet_id: newValue.value,
+                    actor_outlet_name: newValue.label,
+                  })
+                }}
+                isDisabled={false}
               />
             </div>
             {/* end::Input group */}
@@ -256,3 +309,4 @@ const JournalHistoryListFilter = () => {
 }
 
 export { JournalHistoryListFilter }
+

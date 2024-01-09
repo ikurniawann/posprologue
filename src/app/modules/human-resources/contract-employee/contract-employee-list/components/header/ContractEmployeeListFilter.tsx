@@ -1,7 +1,4 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
 import { useAuth } from '@/app/modules/auth'
 import moment from 'moment'
 import { useEffect, useState } from 'react'
@@ -9,6 +6,7 @@ import { MenuComponent } from '../../../../../../../_metronic/assets/ts/componen
 import { KTIcon } from '../../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
+import { FilterDropdownBrand } from './FilterDropdownBrand'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 type DatePickerProps = {
@@ -24,6 +22,7 @@ const ContractEmployeeListFilter = () => {
     end: moment(),
   })
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const [selectedBrand, setSelectedBrand] = useState<any>(null)
   const {currentUser} = useAuth()
 
   useEffect(() => {
@@ -75,6 +74,7 @@ const ContractEmployeeListFilter = () => {
   }, [])
 
   const resetData = () => {
+    setSelectedBrand(null)
     if (
       !Boolean(
         currentUser?.detail_data?.outlet?.outlet_name && currentUser?.detail_data?.outlet?.outlet_id
@@ -134,50 +134,6 @@ const ContractEmployeeListFilter = () => {
       filter: filterValue,
       ...updateState,
     })
-  }
-
-  const loadBrand = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterMasterData
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
-      const data = await getMasterDataDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadSubBrand = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterMasterData
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Sub Brand'
-      const data = await getMasterDataDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
   }
 
   return (
@@ -256,14 +212,19 @@ const ContractEmployeeListFilter = () => {
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Brand:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadBrand}
-                isMulti
+              <FilterDropdownBrand
                 placeholder='Select Brand'
-                value={filterValue?.brand_data}
-                onChange={(newValue: any) =>
-                  setFilterValue({...filterValue, brand_data: newValue, set_brand_guid: true})
-                }
+                currentValue={selectedBrand}
+                onValueChange={(newValue) => {
+                  setSelectedBrand(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    brand_data: newValue,
+                    brand_guid: newValue ? newValue.value : '',
+                    set_brand_guid: Boolean(newValue),
+                  })
+                }}
+                isDisabled={false}
               />
             </div>
             {/* end::Input group */}
