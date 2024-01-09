@@ -15,6 +15,7 @@ import {getJobDropdown} from '@/app/core/master-data/job/_requests'
 import {initialFilterJob} from '@/app/core/master-data/job/_models'
 import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import {forecaseTargetSalesColumns} from '@/app/modules/forecast-target-sales/forecast-target-sales-list/table/columns/_columns'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 const partnerOrganizationScheme = Yup.object().shape({
   surname: Yup.string().required('Name tidak boleh kosong'),
@@ -49,25 +50,50 @@ const PersoninChargeForm = () => {
     }
   )
 
-  const loadJobs = async (inputValue: any) => {
+  const loadJobs = async (inputValue: any, page: number) => {
     try {
       const requestBody = initialFilterJob
       requestBody!.filter!.set_job_title = inputValue !== ''
       requestBody!.filter!.job_title = inputValue
+      requestBody!.limit = 10
+      requestBody!.page = page
       const data = await getJobDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.job_title,
-        job_level: 'Job 1',
-        // job_level: item?.level?.guid,
-      }))
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.job_title,
+          job_level: 'Job 1',
+          // job_level: item?.level?.guid,
+        })) || []
 
-      return options
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsJob: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadJobs(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -163,17 +189,20 @@ const PersoninChargeForm = () => {
               </div>
               <div className='col-6 mb-10'>
                 <label className='required form-label'>Job Title</label>
-                <DropdownAsyncSelect
-                  loadOptions={loadJobs}
+                <DropdownSelectAsyncPaginate
+                  loadOptions={loadOptionsJob}
                   placeholder='Select Job Title'
-                  isValid={!Boolean(errors?.job_title)}
-                  errorMessage={errors?.job_title}
+                  // isValid={!Boolean(errors?.job_title)}
+                  // errorMessage={errors?.job_title}
                   isDisabled={isReadOnly}
                   value={
                     values.job_title ? {label: values.job_title, value: values.job_title} : null
                   }
                   onChange={(e: any) => setValues({...values, job_title: e.label})}
                 />
+                {Boolean(errors?.job_title) && (
+                  <span className='text-danger mt-2'>{errors?.job_title}</span>
+                )}
               </div>
             </div>
           </div>

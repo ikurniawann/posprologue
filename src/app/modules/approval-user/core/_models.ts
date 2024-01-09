@@ -18,6 +18,7 @@ export type FilterApprovalLogUser = {
   activity_type?: string
   set_user_requester_name?: boolean
   requester_name?: string
+  requester_id?: string
   set_status?: boolean
   status?: string
   set_reference_document?: boolean
@@ -88,6 +89,7 @@ export const initialFilterApprovalLogUser: BaseRequest<FilterApprovalLogUser> = 
     activity_type: '',
     set_user_requester_name: false,
     requester_name: '',
+    requester_id: '',
     set_status: false,
     status: '',
     set_reference_document: false,

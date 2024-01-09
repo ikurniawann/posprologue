@@ -13,6 +13,7 @@ export type FilterRawMaterialStockOpname = {
   created_at_to?: string
   set_created_by?: boolean
   created_by_guid?: string
+  created_by?: string
   set_stock_opname_status?: boolean
   stock_opname_status?: string[]
   set_remark?: boolean
@@ -158,6 +159,7 @@ export const initialFilter: BaseRequest<FilterRawMaterialStockOpname> = {
     created_at_to: '',
     set_created_by: false,
     created_by_guid: '',
+    created_by: '',
     set_stock_opname_status: false,
     stock_opname_status: [],
     set_remark: false,
