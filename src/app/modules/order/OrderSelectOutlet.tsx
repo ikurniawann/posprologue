@@ -94,7 +94,7 @@ const OrderSelectOutletPage: FC = () => {
             <div className='card py-4 px-5 shadow-wit-2 bg-illustration-order'>
               <div className='text-center'>
                 <h1 className='fw-bolder mt-4'>Booking Reservation</h1>
-                <p className='text-gray-600 mb-0 mt-8'>Pilih Outlet</p>
+                <p className='text-gray-600 mt-8'>Pilih Outlet</p>
                 <DropdownOutletOrder
                   loadOptions={loadOptionsOutlet}
                   value={outlet}
