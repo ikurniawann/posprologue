@@ -29,10 +29,14 @@ const CustomGrid: FC<Props> = ({row, index}) => {
           <div style={{flex: 1}}>
             <div className='ratio ratio-1x1'>
               <img
-                src={toAbsoluteUrl(row.image_thumbnail_url)}
+                src={toAbsoluteUrl(row.image_thumbnail_url || '/media/logos/logo-alaya.png')}
+                onError={({currentTarget}) => {
+                  currentTarget.onerror = null
+                  currentTarget.src = toAbsoluteUrl('/media/logos/logo-alaya.png')
+                }}
                 className='rounded-3 mb-4 w-100 h-100'
                 alt=''
-                style={{objectFit: 'cover'}}
+                style={{objectFit: 'contain'}} 
               />
             </div>
             <div className='mt-2 mb-2'>
