@@ -14,7 +14,7 @@ const ProductListToolbar = () => {
       <ProductListFilter />
 
       {/* begin::Add user */}
-      <Link to='/master-data/product/add'>
+      <Link to='/master-data/product/add' reloadDocument>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
           Add Product
