@@ -7,6 +7,7 @@ import {
   useRef,
   Dispatch,
   SetStateAction,
+  useMemo,
 } from 'react'
 import {LayoutSplashScreen} from '@/_metronic/layout/core'
 import {AuthModel, GenerateTokenRequest, ProfileModel, UserModel} from './_models'
@@ -101,6 +102,14 @@ const AuthInit: FC<WithChildren> = ({children}) => {
   const [showSplashScreen, setShowSplashScreen] = useState(true)
   const location = useLocation()
 
+  const notForbiddenRoutes = useMemo(() => {
+    return (
+      !location?.pathname?.startsWith('/order/') &&
+      !location?.pathname?.startsWith('/rating/') &&
+      !location?.pathname?.startsWith('/forgot-password/')
+    )
+  }, [location])
+
   // We should request user by authToken (IN OUR EXAMPLE IT'S API_TOKEN) before rendering the application
   useEffect(() => {
     const requestIam = async () => {
@@ -131,12 +140,7 @@ const AuthInit: FC<WithChildren> = ({children}) => {
           const {data} = await getUserByToken(apiToken)
           if (data) {
             setCurrentUser(data?.response?.data)
-            if (
-              !location?.pathname?.startsWith('/order/') &&
-              !location?.pathname?.startsWith('/rating/') &&
-              !location?.pathname?.startsWith('/forgot-password/') &&
-              location.pathname !== '/error/404'
-            ) {
+            if (notForbiddenRoutes && location.pathname !== '/error/404') {
               requestIam()
             }
           }
@@ -153,11 +157,7 @@ const AuthInit: FC<WithChildren> = ({children}) => {
       return () => (didRequest.current = true)
     }
 
-    if (
-      !location?.pathname?.startsWith('/order/') &&
-      !location?.pathname?.startsWith('/rating/') &&
-      !location?.pathname?.startsWith('/forgot-password/')
-    ) {
+    if (notForbiddenRoutes) {
       if (token) {
         requestUser(token)
       } else {

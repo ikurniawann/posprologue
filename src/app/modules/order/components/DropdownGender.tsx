@@ -5,6 +5,7 @@ type Props = {
   currentValue: any
   onChange: (newValue: any) => void
   onBlur?: FocusEventHandler<HTMLInputElement>
+  isDisabled?: boolean
 }
 
 const options = [
@@ -12,7 +13,7 @@ const options = [
   {label: 'Perempuan', value: 'Perempuan'},
 ]
 
-const DropdownGender: FC<Props> = ({currentValue, onChange, onBlur}) => {
+const DropdownGender: FC<Props> = ({currentValue, onChange, onBlur, isDisabled}) => {
   return (
     <>
       <DropdownIconSelect
@@ -46,6 +47,7 @@ const DropdownGender: FC<Props> = ({currentValue, onChange, onBlur}) => {
         placeholder={<span className='custom-dropdown-placeholder fw-semibold'>Jenis Kelamin</span>}
         value={currentValue}
         isClearable={false}
+        isDisabled={isDisabled}
         icon='/media/svg/orders/user.svg'
       />
     </>
