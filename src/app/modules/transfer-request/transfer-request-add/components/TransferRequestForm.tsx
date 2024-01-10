@@ -84,6 +84,7 @@ const requestInitialValue: any = {
   details: [
     {
       id: uniqueId(),
+      status_flag: '',
       raw_material: undefined,
       category: '',
       quantity: '0',
@@ -125,6 +126,7 @@ const TransferRequestForm = () => {
               toCreate.push({
                 raw_material_id: x.raw_material?.value,
                 unit_id: x.unit?.value,
+                status_flag: statusRef.current,
                 unit_name: x.unit?.label,
                 unit_type: x.unit?.other,
                 raw_material_unit: x.unit?.other,
@@ -143,6 +145,7 @@ const TransferRequestForm = () => {
               guid: x.id,
               raw_material_id: x.raw_material?.value,
               unit_id: x.unit?.value,
+              status_flag: statusRef.current,
               unit_name: x.unit?.label,
               unit_type: x.unit?.other,
               raw_material_unit: x.unit?.other,
@@ -227,6 +230,7 @@ const TransferRequestForm = () => {
           transfer_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
             unit_id: x.unit?.value,
+            status_flag: statusRef.current,
             unit_name: x.unit?.label,
             unit_type: x.unit?.other,
             raw_material_unit: x.unit?.other,
@@ -546,6 +550,7 @@ const TransferRequestForm = () => {
                         arrayHelpers.push({
                           id: uniqueId('detail-transfer-'),
                           raw_material: undefined,
+                          status_flag: '',
                           category: '',
                           quantity: '0',
                           unit: undefined,

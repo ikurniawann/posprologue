@@ -111,9 +111,12 @@ const receiveInitialValue: any = {
     {
       id: uniqueId(),
       raw_material: undefined,
+      status_flag: '',
       category: '',
       quantity_request: '0',
+      subtotal_request: 0,
       quantity_transfer: '0',
+      subtotal_transfer: 0,
       price: '0',
       unit: undefined,
       type: '',
@@ -156,14 +159,15 @@ const TransferReceiveForm = () => {
               toCreate.push({
                 raw_material_id: x.raw_material?.value,
                 unit_id: x.unit?.value,
+                status_flag: statusRef.current,
                 unit_name: x.unit?.label,
                 unit_type: x.unit?.other,
                 raw_material_unit: x.unit?.other,
                 conversion: x.raw_material?.conversion,
                 request: parseInt(removeDots(x.quantity_request?.toString())),
-                subtotal_request: 0,
+                subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
                 transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-                subtotal_transfer: 0,
+                subtotal_transfer: parseInt(removeDots(x.subtotal_transfer?.toString())),
                 receive: 0,
                 subtotal_receive: 0,
               })
@@ -174,14 +178,15 @@ const TransferReceiveForm = () => {
               guid: x.id,
               raw_material_id: x.raw_material?.value,
               unit_id: x.unit?.value,
+              status_flag: statusRef.current,
               unit_name: x.unit?.label,
               unit_type: x.unit?.other,
               raw_material_unit: x.unit?.other,
               conversion: x.raw_material?.conversion,
               request: parseInt(removeDots(x.quantity_request?.toString())),
-              subtotal_request: 0,
+              subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
               transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-              subtotal_transfer: 0,
+              subtotal_transfer: parseInt(removeDots(x.subtotal_transfer?.toString())),
               receive: parseInt(removeDots(x.quantity_transfer?.toString())),
               subtotal_receive: parseInt(removeDots(x.subtotal_transfer?.toString())),
             })
@@ -250,7 +255,7 @@ const TransferReceiveForm = () => {
     setValues,
   } = formik
 
-  console.log(errors)
+  // console.log(errors)
 
   useEffect(() => {
     if (data) {
@@ -339,7 +344,9 @@ const TransferReceiveForm = () => {
           price: Math.round(x.price || 0),
           category: '',
           quantity_request: Math.round(x.request || 0),
+          subtotal_request: Math.round(x.subtotal_request || 0),
           quantity_transfer: Math.round(x.transfer || 0),
+          subtotal_transfer: Math.round(x.subtotal_transfer || 0),
           unit: {
             label: x.unit_name,
             value: x.unit_id,
@@ -348,6 +355,7 @@ const TransferReceiveForm = () => {
         })),
       }
       setValues(detailData)
+      // console.log(detailData)
     }
   }, [data])
 
