@@ -97,7 +97,6 @@ const DropdownOutletOrder: FC<Props> = ({
       styles={{
         control: (provided) => ({
           ...provided,
-          border: 'none',
           borderRadius: 6,
           background: 'transparent',
         }),
@@ -116,11 +115,11 @@ const DropdownOutletOrder: FC<Props> = ({
       }}
       components={{
         IndicatorSeparator: null,
-        DropdownIndicator: null,
+        // DropdownIndicator: null,
         Control: (props) => (
           <components.Control
             {...props}
-            className={clsx(props.className, 'form-select form-select-solid py-2 px-1 border-0')}
+            className={clsx(props.className, 'form-select py-2 px-1')}
           />
         ),
         // ClearIndicator: undefined,
