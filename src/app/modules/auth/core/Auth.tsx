@@ -104,7 +104,7 @@ const AuthInit: FC<WithChildren> = ({children}) => {
 
   const notForbiddenRoutes = useMemo(() => {
     return (
-      !location?.pathname?.startsWith('/order/') &&
+      !location?.pathname?.startsWith('/order') &&
       !location?.pathname?.startsWith('/rating/') &&
       !location?.pathname?.startsWith('/forgot-password/')
     )
