@@ -20,20 +20,8 @@ const transferBreadcrumbs = [
 
 const addTransferRequestBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Raw Material Transfer Request',
-    path: '#',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-  {
     title: 'Raw Material Transfer Request List',
-    path: '#',
+    path: '/raw-material/transfer/request/list',
     isSeparator: false,
     isActive: false,
   },

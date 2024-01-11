@@ -1,23 +1,23 @@
-import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {KTIcon} from '@/_metronic/helpers'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import {useAuth} from '@/app/modules/auth'
 import {useEffect, useState} from 'react'
+import {useDetailResponse} from '../../../core/DetailResponseProvider'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {initialFilterAssistanceTherapist} from '../../../core/_models'
-import {useDetailResponse} from '../../../core/DetailResponseProvider'
 
 const optionsStatus = [
-  {value: 'perbantuan', label: 'Perbantuan'},
-  {value: 'kembali', label: 'Kembali'},
+  {value: 'Perbantuan', label: 'Perbantuan'},
+  {value: 'Kembali', label: 'Kembali'},
 ]
 
 const AssistanceTherapistListFilter = () => {
   const {updateState, state} = useQueryRequest()
   const {isLoading} = useQueryResponse()
+  const {currentUser} = useAuth()
 
   const [filterValue, setFilterValue] = useState<typeof initialFilterAssistanceTherapist.filter>(
     initialFilterAssistanceTherapist.filter
@@ -30,14 +30,53 @@ const AssistanceTherapistListFilter = () => {
 
   useEffect(() => {
     MenuComponent.reinitialization()
+
+    updateState({
+      filter: {
+        ...initialFilterAssistanceTherapist.filter,
+        set_employee_guid: Boolean(
+          currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+        ),
+        employee_guid_value:
+          currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+            ? currentUser?.detail_data?.guid
+              ? [currentUser?.detail_data?.guid]
+              : []
+            : [],
+      },
+      ...updateState,
+    })
   }, [])
 
   const resetData = () => {
     setFilterValue(initialFilterAssistanceTherapist.filter)
+    setFilterValue({
+      ...filterValue,
+      set_employee_guid: Boolean(
+        currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+      ),
+      employee_guid_value:
+        currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+          ? currentUser?.detail_data?.guid
+            ? [currentUser?.detail_data?.guid]
+            : []
+          : [],
+    })
     setOutlet(null)
     setStatus([])
     updateState({
-      filter: initialFilterAssistanceTherapist.filter,
+      filter: {
+        ...initialFilterAssistanceTherapist.filter,
+        set_employee_guid: Boolean(
+          currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+        ),
+        employee_guid_value:
+          currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+            ? currentUser?.detail_data?.guid
+              ? [currentUser?.detail_data?.guid]
+              : []
+            : [],
+      },
       ...updateState,
     })
   }
@@ -80,6 +119,17 @@ const AssistanceTherapistListFilter = () => {
                   setOutlet(newValue)
                   setFilterValue({
                     ...filterValue,
+                    set_employee_guid: Boolean(
+                      currentUser?.detail_data?.job?.job_id ===
+                        'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+                    ),
+                    employee_guid_value:
+                      currentUser?.detail_data?.job?.job_id ===
+                      'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+                        ? currentUser?.detail_data?.guid
+                          ? [currentUser?.detail_data?.guid]
+                          : []
+                        : [],
                     set_outlet_guid_before: Boolean(newValue?.length),
                     outlet_guid_before_value: newValue?.map((x) => x.value),
                   })
@@ -98,6 +148,17 @@ const AssistanceTherapistListFilter = () => {
                   setStatus(newValue)
                   setFilterValue({
                     ...filterValue,
+                    set_employee_guid: Boolean(
+                      currentUser?.detail_data?.job?.job_id ===
+                        'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+                    ),
+                    employee_guid_value:
+                      currentUser?.detail_data?.job?.job_id ===
+                      'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+                        ? currentUser?.detail_data?.guid
+                          ? [currentUser?.detail_data?.guid]
+                          : []
+                        : [],
                     set_status_perbantuan: Boolean(newValue?.length),
                     status_perbantuan_value: newValue?.map((x) => x.value),
                   })

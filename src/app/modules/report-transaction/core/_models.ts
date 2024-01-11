@@ -87,7 +87,7 @@ export interface TransactionProduct {
   total_qty?: number;
   total_subtotal?: number;
 }
-
+ 
 export interface TransactionSummary {
   total_transaction?: number;
   total_treatment?: number;
@@ -95,7 +95,6 @@ export interface TransactionSummary {
   total_discount_product?: number;
   total_discount_transaction?: number;
   total_subtotal?: number;
-  total_revenue_exlcude_tax_service?: number;
   total_rounding?: number;
   total_grandtotal?: number;
   revenue_share_outlet?: number;
@@ -106,6 +105,9 @@ export interface TransactionSummary {
   total_guest_hotel?: number;
   total_cabin?: number;
   total_in_room?: number;
+  total_tax?: number;
+  total_service?: number;
+  total_revenue_exclude_tax_service?: number;
 }
 
 export interface FilterReportTransaction {

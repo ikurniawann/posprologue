@@ -1,22 +1,17 @@
-import clsx from 'clsx'
-import moment from 'moment'
-import { useEffect, useRef, useState } from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon, KTSVG } from '@/_metronic/helpers'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
+import { KTIcon } from '@/_metronic/helpers'
 import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
+import { getCity } from '@/app/core/commons/city/_requests'
 import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import Select, { components } from 'react-select'
+import { getProvince } from '@/app/core/commons/province/_requests'
 import { initialFilterMasterData } from '@/app/core/master-data/_models'
 import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { initialFilter } from '../../../core/_models'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import moment from 'moment'
+import { useEffect, useRef, useState } from 'react'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -84,7 +79,7 @@ const StockCardListFilter = () => {
       const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
@@ -149,7 +144,7 @@ const StockCardListFilter = () => {
       const requestBody = initialFilterProvince
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getProvince(requestBody)
 
       // Transform data to options format expected by react-select
@@ -170,7 +165,7 @@ const StockCardListFilter = () => {
       const requestBody = initialFilterCity
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
+      requestBody!.limit = 10000
       const data = await getCity(requestBody)
 
       // Transform data to options format expected by react-select

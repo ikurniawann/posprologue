@@ -1,18 +1,20 @@
-import { FC, useEffect, useLayoutEffect, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { KTCard, KTSVG, QUERIES, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import * as Yup from 'yup'
-import { useQuery } from 'react-query'
-import { createChartofAccount, getChartofAccountById, getChartofAccounts, updateChartofAccount } from '../../core/_requests'
-import { useFormik } from 'formik'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { initialFilterCOACategory } from '@/app/core/accounting/coa-category/_model'
-import { getCoaCategoryDropdown } from '@/app/core/accounting/coa-category/_requests'
-import { useQueryResponseData } from '../../core/QueryResponseProvider'
+import { useAuth } from '@/app/modules/auth'
+import { useFormik } from 'formik'
+import { FC, useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import * as Yup from 'yup'
+import { QUERIES, isNotEmpty } from '../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../core/QueryRequestProvider'
 import { initialFilter } from '../../core/_models'
-import { useAuth } from '@/app/modules/auth'
+import {
+  createChartofAccount,
+  getChartofAccountById,
+  getChartofAccounts,
+  updateChartofAccount,
+} from '../../core/_requests'
+import { DropdownCategory } from './DropdownCategory'
 
 const chartofAccountScheme = Yup.object().shape({
   account_category_id: Yup.string().required('Category tidak boleh kosong'),
@@ -28,22 +30,23 @@ const chartofAccountInitialValue = {
   account_code: '',
   account_name: {
     en: '',
-    id: ''
-  }
+    id: '',
+  },
 }
 
 const ChartOfAccountForm: FC = () => {
   const location = useLocation()
   const {currentUser} = useAuth()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
+  const [selectedCategory, setSelectedCategory] = useState<any>(null)
+  const [first, setFirst] = useState<boolean>(false)
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-
-  const { data: response } = useQuery(
+  const {data: response} = useQuery(
     `${QUERIES.CHART_OF_ACCOUNT_LIST}-account-${id}`,
     () => {
       return getChartofAccountById(id)
@@ -54,33 +57,10 @@ const ChartOfAccountForm: FC = () => {
     }
   )
 
-  const loadCoaCategory = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterCOACategory;
-      requestBody!.filter!.set_category_name = inputValue !== ''
-      requestBody!.filter!.category_name = inputValue
-      requestBody!.limit = 50;
-      const data = await getCoaCategoryDropdown(requestBody);
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.id,
-        label: item.category_name?.en!,
-        order_point: item.order_point
-      }));
-
-      return options;
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  };
-
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: chartofAccountScheme,
     initialValues: chartofAccountInitialValue,
     onSubmit: async (values) => {
-
       if (!id) {
         values.brand_id = currentUser?.detail_data?.outlet?.brand_id!
         createChartofAccount(values)
@@ -102,6 +82,15 @@ const ChartOfAccountForm: FC = () => {
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
+      if (
+        data?.account_category &&
+        data?.account_category?.category_name &&
+        data?.account_category?.category_name?.en
+      )
+        setSelectedCategory({
+          label: data?.account_category?.category_name?.en,
+          value: data?.account_category?.guid,
+        })
       setValues({
         brand_id: data?.brand?.id || '',
         account_category_id: data?.account_category?.guid || '',
@@ -109,7 +98,7 @@ const ChartOfAccountForm: FC = () => {
         is_looked: data?.is_looked || false,
         is_automation: data?.is_automation || false,
         account_code: data?.account_code || '',
-        account_name: data?.account_name!
+        account_name: data?.account_name!,
       })
     }
   }, [response])
@@ -119,6 +108,10 @@ const ChartOfAccountForm: FC = () => {
       setIsReadOnly(true)
     }
   }, [location])
+
+  useEffect(() => {
+    setFirst(true)
+  }, [])
 
   return (
     <div className='row'>
@@ -136,35 +129,49 @@ const ChartOfAccountForm: FC = () => {
                   <div className='col-12 mb-10'>
                     <div className='col-6'>
                       <label className='required form-label'>Category</label>
-                      <DropdownAsyncSelect
-                        loadOptions={loadCoaCategory}
+                      <DropdownCategory
                         placeholder='Select Category'
-                        isDisabled={isReadOnly}
-                        value={values.account_category_id ? { label: values.account_category_name, value: values.account_category_id } : null}
-                        onChange={async (e: any) => {
-                          values.account_category_name = e.label
-                          values.account_category_id = e.value
-                          setValues({ ...values, account_category_name: e.label, account_category_id: e.value })
+                        currentValue={selectedCategory}
+                        onValueChange={async (e) => {
+                          setSelectedCategory(e)
+                          values.account_category_name = e && e.label
+                          values.account_category_id = e && e.value
+                          setValues({
+                            ...values,
+                            account_category_name: e && e.label,
+                            account_category_id: e && e.value,
+                          })
 
-                          const response = await getChartofAccounts({
+
+                          if(response && first){
+                            return
+                          }
+
+                          setFirst(false)
+
+                          const responseCode = await getChartofAccounts({
                             sort: 'DESC',
-                            filter: {...initialFilter.filter, account_category_id: e.value, set_account_category_id: true},
+                            filter: {
+                              ...initialFilter.filter,
+                              account_category_id: e && e.value,
+                              set_account_category_id: true,
+                            },
                             limit: 1,
                             ...updateState,
                           })
-                          if(response.response?.data?.length! > 0){
-
-                            try{
-                              const data = response?.response?.data![0]
-                              setValues({ ...values, account_code: (parseInt(data?.account_code!) + 1).toString()})
-                            }catch(error){
-                              setValues({ ...values, account_code: e?.order_point+'00001'})
+                          if (responseCode.response?.data?.length! > 0) {
+                            try {
+                              const data = responseCode?.response?.data![0]
+                              setValues({
+                                ...values,
+                                account_code: (parseInt(data?.account_code!) + 1).toString(),
+                              })
+                            } catch (error) {
+                              setValues({...values, account_code: e && e?.order_point + '00001'})
                             }
-
                           }
-                          
-                        }
-                        }
+                        }}
+                        isDisabled={isReadOnly}
                       />
                     </div>
                   </div>
@@ -174,7 +181,12 @@ const ChartOfAccountForm: FC = () => {
                       isValid={!Boolean(errors?.account_name)}
                       errorMessage={errors?.account_name?.en}
                       value={values.account_name.en}
-                      onChange={(e: any) => setValues({ ...values, account_name: { en: e.target.value, id: e.target.value } })}
+                      onChange={(e: any) =>
+                        setValues({
+                          ...values,
+                          account_name: {en: e.target.value, id: e.target.value},
+                        })
+                      }
                       onBlur={handleBlur('account_name')}
                       readOnly={isReadOnly}
                     />
@@ -198,7 +210,9 @@ const ChartOfAccountForm: FC = () => {
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary' type="submit">Save Changes</button>
+                <button className='btn btn-primary' type='submit'>
+                  Save Changes
+                </button>
               </div>
             )}
           </div>
@@ -207,6 +221,5 @@ const ChartOfAccountForm: FC = () => {
     </div>
   )
 }
-
 
 export default ChartOfAccountForm

@@ -2,7 +2,7 @@ import {Link} from 'react-router-dom'
 import {KTIcon} from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {FilterOutlet, initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useEffect, useState} from 'react'
 import Select, {GroupBase, components} from 'react-select'
@@ -11,6 +11,8 @@ import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { ProductPriceListSearchComponent } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-list/components/header/ProductPriceListSearchComponent'
 import { useQueryRequest } from '@/app/modules/approval-user/core/QueryRequestProvider'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -43,7 +45,6 @@ const RawMaterialStockOpnameApprovalListToolbar = () => {
     setItemIdForUpdate(null)
   }
 
-  const [outlets, setOutlets] = useState<Array<any>>([])
   const [dateState, setDateState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
     end: moment(),
@@ -81,63 +82,64 @@ const RawMaterialStockOpnameApprovalListToolbar = () => {
     })
   }
 
-  const fetchOutlets = async () => {
+  const fetchOutlets = async (search: string, page: number) => {
     try {
-      const res = await getOutlets(initialFilterOutlet)
-      if (res.response?.code === RESP.SUCCESS) {
-        setOutlets(
-          (res?.response?.data || []).map((x) => ({
-            label: x.name,
-            value: x.guid,
-          }))
-        )
+      const requestBody = {
+        filter: {
+          ...initialFilterOutlet.filter,
+          name: search,
+          set_name: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterOutlet>
+
+      const res = await getOutlets(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = res.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }))
+
+      return {
+        options: options,
+        hasMore: page < (res?.response?.total_page || 0),
       }
     } catch (error) {
       console.error(error)
+      return {
+        options: [],
+        hasMore: false
+      }
     }
   }
 
-  useEffect(() => {
-    fetchOutlets()
-  }, [])
+  const loadOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await fetchOutlets(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
 
   return (
     <div>
       <div className='d-flex align-items-start' data-kt-user-table-toolbar='base'>
-        {/* <ProductPriceListSearchComponent /> */}
-        <Select
-          styles={{
-            control: (provided) => ({
-              ...provided,
-              border: 'none',
-            }),
-          }}
-          components={{
-            IndicatorSeparator: null,
-            DropdownIndicator: null,
-            Control: (props) => (
-              <components.Control
-                {...props}
-                className={clsx(props.className, 'form-select form-select-solid py-1 px-1 border-0')}
-              />
-            ),
-            Placeholder: (props) => (
-              <components.Placeholder {...props} className={clsx(props.className)} />
-            ),
-            SelectContainer: (props) => (
-              <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
-            ),
-            Input: (props) => <components.Input {...props} />,
-          }}
-          options={outlets}
+        <DropdownSelectAsyncPaginate
           className='min-w-250px me-5'
-          placeholder='Select Outlet'
+          key={'outlets'}
+          loadOptions={loadOptions}
           value={outletState}
           onChange={handleChangeFilter("outlet_id")}
-          // isDisabled={isDisabled}
-          // placeholder='Tipe fasilitas'
-          // options={options}
-          // onBlur={onBlur}
+          placeholder='Select Outlets'
         />
         <Select
           styles={{
@@ -165,7 +167,7 @@ const RawMaterialStockOpnameApprovalListToolbar = () => {
           }}
           options={enumStatusOptions}
           className='min-w-100px me-5'
-          placeholder='Status'
+          placeholder='Select Status'
           value={{
             label: state.filter?.status,
             value: state.filter?.status

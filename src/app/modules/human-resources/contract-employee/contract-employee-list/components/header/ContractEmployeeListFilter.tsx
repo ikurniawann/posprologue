@@ -1,19 +1,13 @@
-import clsx from 'clsx'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { useAuth } from '@/app/modules/auth'
 import moment from 'moment'
 import { useEffect, useState } from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../../_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { FilterDropdownBrand } from './FilterDropdownBrand'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -21,38 +15,119 @@ type DatePickerProps = {
 }
 
 const ContractEmployeeListFilter = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
     end: moment(),
   })
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const [selectedBrand, setSelectedBrand] = useState<any>(null)
+  const {currentUser} = useAuth()
 
   useEffect(() => {
     MenuComponent.reinitialization()
+
+    if (
+      currentUser?.detail_data?.outlet?.outlet_id &&
+      currentUser?.detail_data?.outlet?.outlet_name
+    ) {
+      setFilterValue({
+        ...initialFilter.filter,
+        outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
+          ? [currentUser?.detail_data?.outlet?.outlet_id]
+          : [],
+        outlet_data: currentUser?.detail_data?.outlet?.outlet_id
+          ? [
+              {
+                label: currentUser?.detail_data?.outlet?.outlet_name,
+                value: currentUser?.detail_data?.outlet?.outlet_id,
+              },
+            ]
+          : [],
+        set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      })
+      updateState({
+        filter: {
+          ...initialFilter.filter,
+          outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
+            ? [currentUser?.detail_data?.outlet?.outlet_id]
+            : [],
+          outlet_data: currentUser?.detail_data?.outlet?.outlet_id
+            ? [
+                {
+                  label: currentUser?.detail_data?.outlet?.outlet_name,
+                  value: currentUser?.detail_data?.outlet?.outlet_id,
+                },
+              ]
+            : [],
+          set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        },
+        ...updateState,
+      })
+      const selected = {
+        label: currentUser?.detail_data?.outlet?.outlet_name,
+        value: currentUser?.detail_data?.outlet?.outlet_id,
+      }
+      setSelectedOutlet(selected)
+    }
   }, [])
 
   const resetData = () => {
-    setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    setSelectedBrand(null)
+    if (
+      !Boolean(
+        currentUser?.detail_data?.outlet?.outlet_name && currentUser?.detail_data?.outlet?.outlet_id
+      )
+    ) {
+      setSelectedOutlet(null)
+    }
+    setFilterValue({
+      ...initialFilter.filter,
+      outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
+        ? [currentUser?.detail_data?.outlet?.outlet_id]
+        : [],
+      outlet_data: currentUser?.detail_data?.outlet?.outlet_id
+        ? [
+            {
+              label: currentUser?.detail_data?.outlet?.outlet_name,
+              value: currentUser?.detail_data?.outlet?.outlet_id,
+            },
+          ]
+        : [],
+      set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+    })
+    updateState({
+      filter: {
+        ...initialFilter.filter,
+        outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
+          ? [currentUser?.detail_data?.outlet?.outlet_id]
+          : [],
+        outlet_data: currentUser?.detail_data?.outlet?.outlet_id
+          ? [
+              {
+                label: currentUser?.detail_data?.outlet?.outlet_name,
+                value: currentUser?.detail_data?.outlet?.outlet_id,
+              },
+            ]
+          : [],
+        set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      },
+      ...updateState,
+    })
   }
 
   const filterData = () => {
-
     if (filterValue?.brand_data) {
-      filterValue.brand_guid = filterValue?.brand_data.map((item) => (
-        item.value
-      ))
+      filterValue.brand_guid = filterValue?.brand_data.map((item) => item.value)
 
-      filterValue.set_brand_guid = filterValue.brand_guid.length > 0;
+      filterValue.set_brand_guid = filterValue.brand_guid.length > 0
     }
 
     if (filterValue?.outlet_data) {
-      filterValue.outlet_guid = filterValue?.outlet_data.map((item) => (
-        item.value
-      ))
+      filterValue.outlet_guid = filterValue?.outlet_data.map((item) => item.value)
 
-      filterValue.set_outlet_guid = filterValue.outlet_guid.length > 0;
+      filterValue.set_outlet_guid = filterValue.outlet_guid.length > 0
     }
 
     updateState({
@@ -60,71 +135,6 @@ const ContractEmployeeListFilter = () => {
       ...updateState,
     })
   }
-
-  const loadOutlet = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterOutlet;
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getOutletDropdown(requestBody);
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }));
-
-      return options;
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  };
-
-  const loadBrand = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterMasterData;
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
-      const data = await getMasterDataDropdown(requestBody);
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }));
-
-      return options;
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  };
-
-  const loadSubBrand = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterMasterData;
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Sub Brand'
-      const data = await getMasterDataDropdown(requestBody);
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.value,
-      }));
-
-      return options;
-    } catch (error) {
-      console.error(error);
-      return [];
-    }
-  };
 
   return (
     <>
@@ -167,31 +177,54 @@ const ContractEmployeeListFilter = () => {
                 className='form-control form-control-solid'
                 placeholder='Name'
                 value={filterValue?.employee_name}
-                onChange={(e: any) => setFilterValue({ ...filterValue, employee_name: e.target.value, set_employee_name: e.target.value !== null })}
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    employee_name: e.target.value,
+                    set_employee_name: e.target.value !== null,
+                  })
+                }
               />
             </div>
             {/* end::Input group */}
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Outlet:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadOutlet}
-                isMulti
+              <FilterDropdownOutlet
                 placeholder='Select Outlet'
-                value={filterValue?.outlet_data}
-                onChange={(newValue: any) => setFilterValue({ ...filterValue, 'outlet_data': newValue, set_outlet_guid: true })}
+                currentValue={selectedOutlet || null}
+                onValueChange={(newValue) => {
+                  setSelectedOutlet(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    outlet_guid: newValue ? [newValue.value] : [],
+                    set_outlet_guid: Boolean(newValue),
+                    outlet_data: newValue ? [newValue] : [],
+                  })
+                }}
+                isDisabled={Boolean(
+                  currentUser?.detail_data?.outlet?.outlet_id &&
+                    currentUser?.detail_data?.outlet?.outlet_name
+                )}
               />
             </div>
             {/* end::Input group */}
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Brand:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadBrand}
-                isMulti
+              <FilterDropdownBrand
                 placeholder='Select Brand'
-                value={filterValue?.brand_data}
-                onChange={(newValue: any) => setFilterValue({ ...filterValue, 'brand_data': newValue, set_brand_guid: true })}
+                currentValue={selectedBrand}
+                onValueChange={(newValue) => {
+                  setSelectedBrand(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    brand_data: newValue,
+                    brand_guid: newValue ? newValue.value : '',
+                    set_brand_guid: Boolean(newValue),
+                  })
+                }}
+                isDisabled={false}
               />
             </div>
             {/* end::Input group */}
@@ -240,3 +273,4 @@ const ContractEmployeeListFilter = () => {
 }
 
 export { ContractEmployeeListFilter }
+

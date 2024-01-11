@@ -1,23 +1,24 @@
-import { isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES, toAbsoluteUrl } from '@/_metronic/helpers'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useFormik } from 'formik'
-import { useCallback, useEffect, useState } from 'react'
-import { useQuery } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import * as Yup from 'yup'
-import { createCustomer, getCustomerById, updateCustomer } from '../../core/_requests'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {initialFilterCity} from '@/app/core/commons/city/_models'
+import {getCity} from '@/app/core/commons/city/_requests'
+import {initialFilterProvince} from '@/app/core/commons/province/_models'
+import {getProvince} from '@/app/core/commons/province/_requests'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {useFormik} from 'formik'
 import moment from 'moment'
+import {useCallback, useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { useDropzone } from 'react-dropzone'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { mediaUpload } from '@/app/core/media/_requests'
+import {useDropzone} from 'react-dropzone'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import * as Yup from 'yup'
+import {createCustomer, getCustomerById, updateCustomer} from '../../core/_requests'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 const customerScheme = Yup.object().shape({
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
@@ -37,30 +38,31 @@ const customerInitialValue = {
   date_of_birth: '',
   gender: '',
   main_address: '',
-  additional_address: [{
-    "address": ""
-  }],
+  additional_address: [
+    {
+      address: '',
+    },
+  ],
   province: '',
-  city: ''
+  city: '',
 }
 
 const optionsGender = [
-  { value: 'laki-laki', label: 'Laki-laki' },
-  { value: 'perempuan', label: 'Perempuan' },
+  {value: 'laki-laki', label: 'Laki-laki'},
+  {value: 'perempuan', label: 'Perempuan'},
 ]
 
 const CustomerForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [genders] = useState(optionsGender)
   const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-
-  const { data: response } = useQuery(
+  const {data: response} = useQuery(
     `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
     () => {
       return getCustomerById(id)
@@ -71,96 +73,166 @@ const CustomerForm = () => {
     }
   )
 
-  const loadOutlet = async (inputValue: any) => {
+  const loadOutlet = async (inputValue: any, page: number) => {
     try {
-      const requestBody = initialFilterOutlet;
+      const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getOutletDropdown(requestBody);
+      requestBody!.limit = 10
+      const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }));
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.name,
+        })) || []
 
-      return options;
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
     }
-  };
+  }
 
-  const loadProvince = async (inputValue: any) => {
+  const loadOptionsOutlet: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadOutlet(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadProvince = async (inputValue: any, page: number) => {
     try {
-      const requestBody = initialFilterProvince;
+      const requestBody = initialFilterProvince
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getProvince(requestBody);
+      requestBody!.limit = 10
+      requestBody!.page = page
+      const data = await getProvince(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.provinsi_id,
-        label: item.name,
-      }));
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.provinsi_id,
+          label: item.name,
+        })) || []
 
-      return options;
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
     }
-  };
+  }
 
-  const loadCity = async (inputValue: any) => {
+  const loadOptionsProvince: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadProvince(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadCity = async (inputValue: any, page: number) => {
     try {
-      const requestBody = initialFilterCity;
+      const requestBody = initialFilterCity
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getCity(requestBody);
+      requestBody!.limit = 10
+      requestBody!.page = page
+      const data = await getCity(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.city_id,
-        label: item.name,
-      }));
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.city_id,
+          label: item.name,
+        })) || []
 
-      return options;
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
     }
-  };
+  }
 
-  const [selectedFile, setSelectedFile] = useState<any>();
+  const loadOptionsCity: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadCity(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const [selectedFile, setSelectedFile] = useState<any>()
 
   const handleFileChange = (event) => {
-    const file = event.target.files[0];
+    const file = event.target.files[0]
     if (file) {
-      const reader = new FileReader();
+      const reader = new FileReader()
       reader.onload = (e) => {
-        setSelectedFile({ file, preview: e?.target?.result });
-      };
-      reader.readAsDataURL(file);
+        setSelectedFile({file, preview: e?.target?.result})
+      }
+      reader.readAsDataURL(file)
     } else {
-      setSelectedFile(null);
+      setSelectedFile(null)
     }
-  };
+  }
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: customerScheme,
     initialValues: customerInitialValue,
     onSubmit: async (values) => {
-
       if (selectedFile) {
         try {
-          const preview = selectedFile.file; 
-          const data = await mediaUpload(preview);
-          values.profile_picture = data.data.url!;
+          const preview = selectedFile.file
+          const data = await mediaUpload(preview)
+          values.profile_picture = data.data.url!
         } catch (error) {
-          console.log(error);
+          console.log(error)
         }
       }
 
@@ -197,7 +269,7 @@ const CustomerForm = () => {
         main_address: data?.main_address || '',
         additional_address: data?.additional_address || [],
         province: data?.province || '',
-        city: data?.city || ''
+        city: data?.city || '',
       })
     }
   }, [response])
@@ -212,7 +284,7 @@ const CustomerForm = () => {
     processFile(acceptedFiles)
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop })
+  const {getInputProps} = useDropzone({onDrop})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -258,7 +330,11 @@ const CustomerForm = () => {
                   <div className='image-input-wrapper w-150px h-150px'>
                     {(selectedFile || values.profile_picture) && (
                       <div>
-                        <img src={selectedFile?.preview ?? values.profile_picture} alt="Preview" className=' w-150px h-150px' />
+                        <img
+                          src={selectedFile?.preview ?? values.profile_picture}
+                          alt='Preview'
+                          className=' w-150px h-150px'
+                        />
                       </div>
                     )}
                   </div>
@@ -273,7 +349,13 @@ const CustomerForm = () => {
                       <span className='path1' />
                       <span className='path2' />
                     </i>
-                    <input type='file' name='avatar' accept='.png, .jpg, .jpeg' disabled={isReadOnly} onChange={handleFileChange} />
+                    <input
+                      type='file'
+                      name='avatar'
+                      accept='.png, .jpg, .jpeg'
+                      disabled={isReadOnly}
+                      onChange={handleFileChange}
+                    />
                     <input type='hidden' name='avatar_remove' disabled={isReadOnly} />
                   </label>
                   <span
@@ -318,15 +400,24 @@ const CustomerForm = () => {
                   <div className='row col-12'>
                     <div className='col-6 mb-10'>
                       <label className='required form-label'>Outlet</label>
-                      <DropdownAsyncSelect
-                        loadOptions={loadOutlet}
+                      <DropdownSelectAsyncPaginate
+                        loadOptions={loadOptionsOutlet}
                         placeholder='Select Outlet'
-                        isValid={!Boolean(errors?.outlet_guid)}
-                        errorMessage={errors?.outlet_guid}
+                        // isValid={!Boolean(errors?.outlet_guid)}
+                        // errorMessage={errors?.outlet_guid}
                         isDisabled={isReadOnly}
-                        value={values.outlet_name ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                        onChange={(e: any) => setValues({ ...values, outlet_guid: e.value, outlet_name: e.label })}
+                        value={
+                          values.outlet_name
+                            ? {label: values.outlet_name, value: values.outlet_guid}
+                            : null
+                        }
+                        onChange={(e: any) =>
+                          setValues({...values, outlet_guid: e.value, outlet_name: e.label})
+                        }
                       />
+                      {Boolean(errors?.outlet_guid) && (
+                        <span className='text-danger mt-2'>{errors?.outlet_guid}</span>
+                      )}
                     </div>
                   </div>
                   <div className='col-6 mb-10'>
@@ -370,8 +461,8 @@ const CustomerForm = () => {
                       isValid={!Boolean(errors?.gender)}
                       errorMessage={errors?.gender}
                       isDisabled={isReadOnly}
-                      value={values.gender ? { label: values.gender, value: values.gender } : null}
-                      onChange={(e: any) => setValues({ ...values, gender: e.label })}
+                      value={values.gender ? {label: values.gender, value: values.gender} : null}
+                      onChange={(e: any) => setValues({...values, gender: e.label})}
                     />
                   </div>
                   <div className='col-6 mb-10'>
@@ -383,7 +474,10 @@ const CustomerForm = () => {
                         startDate: moment().format('MM/dd/yyyy'),
                       }}
                       onCallback={(date_of_birth) => {
-                        setValues({ ...values, date_of_birth: moment(date_of_birth).format('yyyy-MM-DD') })
+                        setValues({
+                          ...values,
+                          date_of_birth: moment(date_of_birth).format('yyyy-MM-DD'),
+                        })
                       }}
                     >
                       <div className='d-flex align-items-center position-relative w-100'>
@@ -401,22 +495,24 @@ const CustomerForm = () => {
                   </div>
                   <div className='col-6 mb-10'>
                     <label className='form-label'>Province</label>
-                    <DropdownAsyncSelect
-                      loadOptions={loadProvince}
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadOptionsProvince}
                       placeholder='Select Province'
                       isDisabled={isReadOnly}
-                      value={values.province ? { label: values.province, value: values.province } : null}
-                      onChange={(e: any) => setValues({ ...values, province: e.label })}
+                      value={
+                        values.province ? {label: values.province, value: values.province} : null
+                      }
+                      onChange={(e: any) => setValues({...values, province: e.label})}
                     />
                   </div>
                   <div className='col-6 mb-10'>
                     <label className='form-label'>City</label>
-                    <DropdownAsyncSelect
-                      loadOptions={loadCity}
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadOptionsCity}
                       placeholder='Select City'
                       isDisabled={isReadOnly}
-                      value={values.city ? { label: values.city, value: values.city } : null}
-                      onChange={(e: any) => setValues({ ...values, city: e.label })}
+                      value={values.city ? {label: values.city, value: values.city} : null}
+                      onChange={(e: any) => setValues({...values, city: e.label})}
                     />
                   </div>
                 </div>
@@ -429,7 +525,9 @@ const CustomerForm = () => {
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary' type="submit">Save Changes</button>
+                <button className='btn btn-primary' type='submit'>
+                  Save Changes
+                </button>
               </div>
             )}
           </div>
@@ -439,4 +537,4 @@ const CustomerForm = () => {
   )
 }
 
-export { CustomerForm }
+export {CustomerForm}

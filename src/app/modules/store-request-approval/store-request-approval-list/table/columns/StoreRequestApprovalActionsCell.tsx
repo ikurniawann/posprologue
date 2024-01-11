@@ -16,7 +16,7 @@ type Props = {
   status: string
 }
 
-const actionEditDeleteStatus = ['waiting for approval']
+const actionEditDeleteStatus = ['Waiting For Approval']
 
 const StoreRequestApprovalActionsCell: FC<Props> = ({id, status}) => {
   // const {setItemIdForUpdate} = useListView()

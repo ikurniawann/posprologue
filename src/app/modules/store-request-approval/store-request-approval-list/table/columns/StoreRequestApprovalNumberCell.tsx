@@ -6,7 +6,7 @@ type Props = {
 }
 
 const StoreRequestApprovalNumberCell: FC<Props> = ({po}) => {
-  return <div className='d-flex align-items-center text-nowrap'>{po?.request_value_data?.po_number || '-'}</div>
+  return <div className='d-flex align-items-center text-nowrap'>{po?.request_value_data?.store_request_number || '-'}</div>
 }
 
 export { StoreRequestApprovalNumberCell }

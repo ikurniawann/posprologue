@@ -73,7 +73,7 @@ const ProductPriceCellItem: FC<Props> = ({ index, raw_material }) => {
   return (
     <div>
       <div className='row'>
-        <div className='d-flex col-9'>
+        <div className='d-flex col-12'>
           <input
             type='text'
             className='form-control py-2 w-25'
@@ -83,13 +83,20 @@ const ProductPriceCellItem: FC<Props> = ({ index, raw_material }) => {
           />
           <input
             value={getValue}
-            className='form-control py-2 border-start-0'
+            className='form-control py-2 border-start-0 border-end-0'
             onChange={onChange}
+            style={{ borderRadius: '0 0 0 0' }}
+          />
+          <input
+            type='text'
+            className='form-control py-2 w-25'
+            value={raw_material?.large_unit_name}
             style={{ borderRadius: '0 5px 5px 0' }}
+            disabled
           />
           {/* <input className='form-control py-2' value={getValue} onChange={onChange} /> */}
         </div>
-        <div className='col-3'>
+        {/* <div className='col-3'>
           <Select
             className='h-100'
             placeholder='Unit'
@@ -98,7 +105,7 @@ const ProductPriceCellItem: FC<Props> = ({ index, raw_material }) => {
             styles={{ control: (base) => ({ ...base, width: '100px' }) }}
           // onChange={handleOptionChange}
           />
-        </div>
+        </div> */}
       </div>
       {renderPriceSet()}
     </div>

@@ -2,7 +2,7 @@ import {Link} from 'react-router-dom'
 import {KTIcon} from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {FilterOutlet, initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useEffect, useState} from 'react'
 import Select, {components} from 'react-select'
@@ -10,6 +10,8 @@ import clsx from 'clsx'
 import { useAuth } from '@/app/modules/auth'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 const RawMaterialStockListToolbar = () => {
 
@@ -19,7 +21,7 @@ const RawMaterialStockListToolbar = () => {
   const [outlets, setOutlets] = useState<Array<any>>([])
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
 
-  const fetchOutlets = async () => {
+  const loadOutlets = async () => {
     try {
       const res = await getOutlets(initialFilterOutlet)
       if (res.response?.code === RESP.SUCCESS) {
@@ -42,6 +44,54 @@ const RawMaterialStockListToolbar = () => {
     }
   }
 
+  const fetchOutlets = async (search: string, page: number) => {
+    try {
+      const requestBody = {
+        filter: {
+          ...initialFilterOutlet.filter,
+          name: search,
+          set_name: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterOutlet>
+
+      const res = await getOutlets(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = res.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }))
+
+      return {
+        options: options,
+        hasMore: page < (res?.response?.total_page || 0),
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false
+      }
+    }
+  }
+
+  const loadOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await fetchOutlets(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
   const initOutletSelected = () => {
 
     const outlet = currentUser?.detail_data?.outlet!
@@ -54,15 +104,15 @@ const RawMaterialStockListToolbar = () => {
   }
 
   useEffect(() => {
-    fetchOutlets()
+    loadOutlets()
     initOutletSelected()
   }, [])
 
   useEffect(() => {
     const parsedJsonObject = JSON.parse(localStorage!.getItem('raw_material_stock_filter')!)
-    var newValue = {...initialFilter.filter, outlet_id: filterValue?.outlet_id};
+    var newValue = {...initialFilter.filter, outlet_id: filterValue?.outlet_id, outlet_name: filterValue?.outlet_name};
     if(parsedJsonObject){
-      newValue = {...parsedJsonObject, outlet_id: filterValue?.outlet_id};
+      newValue = {...parsedJsonObject, outlet_id: filterValue?.outlet_id, outlet_name: filterValue?.outlet_name};
     }
     
     updateState({filter: newValue, ...updateState})
@@ -72,7 +122,7 @@ const RawMaterialStockListToolbar = () => {
 
   return (
     <div className='d-flex me-5' data-kt-user-table-toolbar='base'>
-      <Select
+      {/* <Select
         styles={{
           control: (provided) => ({
             ...provided,
@@ -101,6 +151,14 @@ const RawMaterialStockListToolbar = () => {
         placeholder='Select Outlet'
         value={filterValue?.outlet_id ? { label: filterValue?.outlet_name, value: filterValue?.outlet_id } : null}
         onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label })}
+      /> */}
+      <DropdownSelectAsyncPaginate
+        className='min-w-250px me-5'
+        key={'outlets'}
+        loadOptions={loadOptions}
+        value={{ label: filterValue?.outlet_name, value: filterValue?.outlet_id }}
+        onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label })}
+        placeholder='Select Outlets'
       />
     </div>
   )

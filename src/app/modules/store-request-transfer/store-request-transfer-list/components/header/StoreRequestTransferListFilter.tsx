@@ -43,8 +43,8 @@ const StoreRequestTransferListFilter = () => {
       updateState({
         filter: {
           ...filterValue,
-          outlet_request_guid: userOutlet?.outlet_id,
-          set_outlet_request_guid: true,
+          outlet_id_value: userOutlet?.outlet_id,
+          set_outlet_id: true,
         },
         ...updateState,
       })
@@ -72,8 +72,8 @@ const StoreRequestTransferListFilter = () => {
       updateState({
         filter: {
           ...filterValue,
-          outlet_request_guid: userOutlet?.outlet_id,
-          set_outlet_request_guid: true,
+          outlet_id_value: userOutlet?.outlet_id,
+          set_outlet_id: true,
         },
         ...updateState,
       })
@@ -177,8 +177,8 @@ const StoreRequestTransferListFilter = () => {
                       setOutlet(newValue)
                       setFilterValue({
                         ...filterValue,
-                        outlet_request_guid: newValue?.value,
-                        set_outlet_request_guid: Boolean(newValue?.value),
+                        outlet_id_value: newValue?.value,
+                        set_outlet_id: Boolean(newValue?.value),
                       })
                     }}
                     currentValue={outlet}
@@ -361,8 +361,8 @@ const StoreRequestTransferListFilter = () => {
                       setStatus(newValue)
                       setFilterValue({
                         ...filterValue,
-                        status_transfer: newValue?.map((x) => x.value),
-                        set_status_transfer: Boolean(newValue?.value),
+                        status_store_request_value: newValue?.map((x) => x.value),
+                        set_status_store_request: Boolean(newValue?.value),
                       })
                     }}
                   />

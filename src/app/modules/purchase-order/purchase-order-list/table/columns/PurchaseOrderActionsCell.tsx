@@ -9,6 +9,7 @@ import {ID, KTIcon, QUERIES} from '@/_metronic/helpers'
 import {useSwal} from '@/app/core/SwalProvider'
 import {deletePurchaseOrder} from '../../../core/_requests'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {toast} from 'react-toastify'
 // import {deleteProduct} from '../../../core/_requests'
 // import {deleteUser} from '../../core/_requests'
 
@@ -35,6 +36,7 @@ const PurchaseOrderActionsCell: FC<Props> = ({id, status}) => {
     onSuccess: () => {
       // ✅ update detail view directly
       queryClient.invalidateQueries([`${QUERIES.PURCHASE_ORDER_LIST}-${JSON.stringify(request)}`])
+      toast.success('PO berhasil dihapus')
     },
   })
 
@@ -76,15 +78,15 @@ const PurchaseOrderActionsCell: FC<Props> = ({id, status}) => {
                   .then(async (value) => {
                     if (value.isConfirmed) {
                       await deleteItem.mutateAsync()
-                      swal.fire({
-                        title: 'Data berhasil dihapus',
-                        icon: 'success',
-                        buttonsStyling: false,
-                        confirmButtonText: 'Ok, mengerti!',
-                        customClass: {
-                          confirmButton: 'btn fw-bold btn-primary',
-                        },
-                      })
+                      // swal.fire({
+                      //   title: 'Data berhasil dihapus',
+                      //   icon: 'success',
+                      //   buttonsStyling: false,
+                      //   confirmButtonText: 'Ok, mengerti!',
+                      //   customClass: {
+                      //     confirmButton: 'btn fw-bold btn-primary',
+                      //   },
+                      // })
                     }
                   })
               }}

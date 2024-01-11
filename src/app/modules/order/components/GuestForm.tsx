@@ -1,20 +1,20 @@
-import { toAbsoluteUrl } from '@/_metronic/helpers'
-import { InputIconGroup } from '@/_metronic/partials/content/input-group/InputIconGroup'
-import { FormikValues, useFormik } from 'formik'
+import {toAbsoluteUrl} from '@/_metronic/helpers'
+import {InputIconGroup} from '@/_metronic/partials/content/input-group/InputIconGroup'
+import {FormikValues, useFormik} from 'formik'
 import moment from 'moment'
-import { FC, useEffect, useRef, useState } from 'react'
-import { Spinner } from 'react-bootstrap'
+import {FC, useEffect, useRef, useState} from 'react'
+import {Spinner} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import SVG from 'react-inlinesvg'
-import { FormattedNumber, IntlProvider } from 'react-intl'
+import {FormattedNumber, IntlProvider} from 'react-intl'
 import * as Yup from 'yup'
-import { useBookingFormState } from '../core/FormStateProvider'
-import { useSelectTreatmentModal } from '../core/_ModalProvider'
-import { ProductPrice } from '../core/_models'
-import { BookingSuccessModal } from './BookingSuccessModal'
+import {useBookingFormState} from '../core/FormStateProvider'
+import {useSelectTreatmentModal} from '../core/_ModalProvider'
+import {ProductPrice} from '../core/_models'
+import {BookingSuccessModal} from './BookingSuccessModal'
 import DropdownFacility from './DropdownFacility'
-import { DropdownGender } from './DropdownGender'
-import { SelectTreatmentModal } from './SelectTreatmentModal'
+import {DropdownGender} from './DropdownGender'
+import {SelectTreatmentModal} from './SelectTreatmentModal'
 
 const guestFormSchemes = Yup.object().shape({
   name: Yup.string().nullable(),
@@ -158,6 +158,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                 onChange={handleChange('name')}
                 onBlur={handleBlur('name')}
                 icon='/media/svg/orders/user.svg'
+                disabled={!outlet_id}
               />
             </div>
           </div>
@@ -179,6 +180,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                 onChange={handleChange('phone_number')}
                 onBlur={handleBlur('phone_number')}
                 icon='/media/svg/orders/phone.svg'
+                disabled={!outlet_id}
               />
             </div>
           </div>
@@ -197,6 +199,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                 onChange={handleChange('room_number')}
                 onBlur={handleBlur('room_number')}
                 icon='/media/svg/orders/receipt_square.svg'
+                disabled={!outlet_id}
               />
             </div>
           </div>
@@ -208,6 +211,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
               <DropdownFacility
                 value={values.room_type}
                 onBlur={handleBlur('room_type')}
+                isDisabled={!outlet_id}
                 onChange={(newValue) => {
                   setFieldValue('room_type', newValue)
                   setTimeout(() => {
@@ -241,6 +245,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
               </label>
               <DropdownGender
                 currentValue={values.gender}
+                isDisabled={!outlet_id}
                 onChange={(newValue) => {
                   setFieldValue('gender', newValue)
                   setTimeout(() => {
@@ -284,6 +289,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                     value={values.booking_date}
                     readOnly
                     icon='/media/svg/orders/calendar.svg'
+                    disabled={!outlet_id}
                   />
                 </div>
               </DateRangePicker>
@@ -311,6 +317,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   onChange={(e) => setFieldValue('booking_time', e.target.value)}
                   onBlur={handleBlur}
                   icon='/media/svg/orders/clock.svg'
+                  disabled={!Boolean(values.booking_date) || !outlet_id}
                 />
               </div>
               {touched.booking_time && errors.booking_time && (
@@ -329,6 +336,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                 <button
                   className='btn btn-icon bg-info btn-sm text-white'
                   onClick={onClickShowTreatment}
+                  disabled={!outlet_id}
                 >
                   <i className='bi-plus fs-3'></i>
                 </button>
@@ -340,6 +348,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                     className='btn d-flex flex-row align-items-center gap-2'
                     onClick={onClickShowTreatment}
                     type='button'
+                    disabled={!outlet_id}
                   >
                     <div className='btn btn-outline btn-outline btn-outline-default p-3 border-muted d-flex flex-row justify-content-center'>
                       <SVG className='fs-3' src={toAbsoluteUrl('/media/svg/orders/magicpen.svg')} />
@@ -364,13 +373,14 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                   <tbody>
                     {treatments.map((treat) => (
                       <tr key={treat.sku}>
-                        <td>{treat.sku}</td>
+                        <td>{treat?.product?.name}</td>
                         <td>
                           <div className='d-flex flex-row gap-3 align-items-center'>
                             <i
                               className='bi bi-plus-circle-fill fs-1'
                               style={{cursor: 'pointer'}}
                               onClick={(event) => {
+                                if (!outlet_id) return
                                 const qty = (treat?.qty || 0) + 1
                                 const treatment = treatments.map((x) => {
                                   if (x.sku === treat.sku) {
@@ -387,6 +397,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                               className='bi bi-dash-circle-fill fs-1'
                               style={{cursor: 'pointer'}}
                               onClick={(event) => {
+                                if (!outlet_id) return
                                 const qty = (treat?.qty || 0) - 1
                                 const treatment = treatments.map((x) => {
                                   if (x.sku === treat.sku) {
@@ -413,6 +424,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                           <i
                             className='bi bi-x-lg fs-3 text-danger cursor-pointer'
                             onClick={() => {
+                              if (!outlet_id) return
                               setTreatments((prev) => prev.filter((x) => x.sku !== treat.sku))
                             }}
                           ></i>
@@ -445,7 +457,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
             </div>
           </div>
           <div className='col-12'>
-            <button className='btn btn-md btn-info w-100' disabled={isFormInvalid}>
+            <button className='btn btn-md btn-info w-100' disabled={isFormInvalid || !outlet_id}>
               {isLoading ? <Spinner animation='border' color='white' size='sm' /> : 'Book'}
             </button>
           </div>

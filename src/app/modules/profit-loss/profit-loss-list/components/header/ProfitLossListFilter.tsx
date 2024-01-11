@@ -1,22 +1,23 @@
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon, KTSVG } from '@/_metronic/helpers'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { FilterCity, initialFilterCity } from '@/app/core/commons/city/_models'
+import { getCity } from '@/app/core/commons/city/_requests'
+import { FilterProvince, initialFilterProvince } from '@/app/core/commons/province/_models'
+import { getProvince } from '@/app/core/commons/province/_requests'
+import { FilterMasterData, initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { FilterOutlet, initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
 import moment from 'moment'
 import { useEffect, useRef, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon, KTSVG } from '@/_metronic/helpers'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
 import Select, { components } from 'react-select'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { initialFilter } from '../../../core/_models'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -79,110 +80,247 @@ const ProfitLossListFilter = () => {
 
   }
 
-  const loadOutlet = async (inputValue: any) => {
+  const loadOutlet = async (search: string, page: number) => {
     try {
-      const requestBody = initialFilterOutlet
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
-      const data = await getOutletDropdown(requestBody)
+      const requestBody = {
+        filter: {
+          ...initialFilterOutlet.filter,
+          name: search,
+          set_name: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterOutlet>
+
+      const res = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const options = res.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
       }))
 
-      return options
+      return {
+        options: options,
+        hasMore: page < (res?.response?.total_page || 0),
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false
+      }
     }
   }
 
-  const loadBrand = async (inputValue: any) => {
+  const loadOutletOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadOutlet(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadBrand = async (search: string, page: number) => {
     try {
-      const requestBody = initialFilterMasterData;
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Brand'
-      const data = await getMasterDataDropdown(requestBody);
+      const requestBody = {
+        filter: {
+          ...initialFilterMasterData.filter,
+          value: search,
+          set_value: search?.length > 0,
+          set_category: true,
+          category: "Brand"
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterMasterData>
+
+      const res = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const options = res.response?.data?.map((item) => ({
         value: item.guid,
         label: item.value,
-      }));
+      }))
 
-      return options;
+      return {
+        options: options,
+        hasMore: page < (res?.response?.total_page || 0),
+      }
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false
+      }
     }
-  };
+  }
 
-  const loadSubBrand = async (inputValue: any) => {
+  const loadBrandOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadBrand(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadSubBrand = async (search: string, page: number) => {
     try {
-      const requestBody = initialFilterMasterData;
-      requestBody!.filter!.set_value = inputValue !== ''
-      requestBody!.filter!.value = inputValue
-      requestBody!.filter!.set_category = true
-      requestBody!.filter!.category = 'Sub Brand'
-      const data = await getMasterDataDropdown(requestBody);
+      const requestBody = {
+        filter: {
+          ...initialFilterMasterData.filter,
+          value: search,
+          set_value: search?.length > 0,
+          set_category: true,
+          category: "Sub Brand"
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterMasterData>
+
+      const res = await getMasterDataDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const options = res.response?.data?.map((item) => ({
         value: item.guid,
         label: item.value,
-      }));
+      }))
 
-      return options;
+      return {
+        options: options,
+        hasMore: page < (res?.response?.total_page || 0),
+      }
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false
+      }
     }
-  };
+  }
 
-  const loadRegion = async (inputValue: any) => {
+  const loadSubBrandOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadSubBrand(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadRegion = async (search: string, page: number) => {
     try {
-      const requestBody = initialFilterProvince
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
-      const data = await getProvince(requestBody)
+      const requestBody = {
+        filter: {
+          ...initialFilterProvince.filter,
+          name: search,
+          set_name: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterProvince>
+
+      const res = await getProvince(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const options = res.response?.data?.map((item) => ({
         value: item.provinsi_id,
         label: item.name,
       }))
 
-      return options
+      return {
+        options: options,
+        hasMore: page < (res?.response?.total_page || 0),
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false
+      }
     }
   }
 
-  const loadCity = async (inputValue: any) => {
+  const loadRegionOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadRegion(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadCity = async (search: string, page: number) => {
     try {
-      const requestBody = initialFilterCity
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50
-      const data = await getCity(requestBody)
+      const requestBody = {
+        filter: {
+          ...initialFilterCity.filter,
+          name: search,
+          set_name: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterCity>
+
+      const res = await getCity(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const options = res.response?.data?.map((item) => ({
         value: item.city_id,
         label: item.name,
       }))
 
-      return options
+      return {
+        options: options,
+        hasMore: page < (res?.response?.total_page || 0),
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false
+      }
+    }
+  }
+
+  const loadCityOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadCity(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -361,8 +499,8 @@ const ProfitLossListFilter = () => {
                     <h5 className="modal-title">Brand</h5>
                   </div>
                   <div className='col-10'>
-                    <DropdownAsyncSelect
-                      loadOptions={loadBrand}
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadBrandOptions}
                       value={filterValue.brand_id_array}
                       onChange={handleChangeFilter("brand_id_array")}
                       placeholder='All Brand'
@@ -375,8 +513,8 @@ const ProfitLossListFilter = () => {
                     <h5 className="modal-title">Sub-Brand</h5>
                   </div>
                   <div className='col-10'>
-                    <DropdownAsyncSelect
-                      loadOptions={loadSubBrand}
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadSubBrandOptions}
                       value={filterValue.sub_brand_id_array}
                       onChange={handleChangeFilter("sub_brand_id_array")}
                       placeholder='All Sub Brand'
@@ -430,8 +568,8 @@ const ProfitLossListFilter = () => {
                     <h5 className="modal-title">Region</h5>
                   </div>
                   <div className='col-10'>
-                    <DropdownAsyncSelect
-                      loadOptions={loadRegion}
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadRegionOptions}
                       value={filterValue.region_id_array}
                       onChange={handleChangeFilter("region_id_array")}
                       placeholder='All Region'
@@ -444,8 +582,8 @@ const ProfitLossListFilter = () => {
                     <h5 className="modal-title">City</h5>
                   </div>
                   <div className='col-10'>
-                    <DropdownAsyncSelect
-                      loadOptions={loadCity}
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadCityOptions}
                       value={filterValue.city_id_array}
                       onChange={handleChangeFilter("city_id_array")}
                       placeholder='All City'
@@ -458,11 +596,12 @@ const ProfitLossListFilter = () => {
                     <h5 className="modal-title">Outlet</h5>
                   </div>
                   <div className='col-10'>
-                    <DropdownAsyncSelect
-                      loadOptions={loadOutlet}
+                    <DropdownSelectAsyncPaginate
+                      key={'outlets'}
+                      loadOptions={loadOutletOptions}
                       value={filterValue.outlet_id_array}
                       onChange={handleChangeFilter("outlet_id_array")}
-                      placeholder='All Outlet'
+                      placeholder='Select Outlets'
                       isMulti
                     />
                   </div>

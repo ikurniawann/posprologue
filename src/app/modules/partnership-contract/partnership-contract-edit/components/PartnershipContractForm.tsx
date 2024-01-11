@@ -1,11 +1,15 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {DropdownAsyncSelectBody} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelectBody'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {mediaUpload} from '@/app/core/media/_requests'
 import {initialFilterPartnerOrganization} from '@/app/modules/outlet/core/_models'
 import {getPartnerOrganizations} from '@/app/modules/outlet/core/_requests'
+import clsx from 'clsx'
 import {useFormik} from 'formik'
 import moment from 'moment'
-import {LegacyRef, useCallback, useEffect, useRef, useState} from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
+import {useCallback, useEffect, useRef, useState} from 'react'
+import {Spinner} from 'react-bootstrap'
 import {useDropzone} from 'react-dropzone'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
@@ -14,12 +18,7 @@ import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {createPartnershipContract, updatePartnershipContract} from '../../core/_requests'
 import {useOutletContractForm} from '../core/OutletContractFormProvider'
 import {DropdownOutlet} from './DropdownOutlet'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import clsx from 'clsx'
-import {DropdownAsyncSelectBody} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelectBody'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {Spinner} from 'react-bootstrap'
+import {DropdownSelectAsyncPaginateBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
 
 const partnershipContractScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -135,22 +134,54 @@ const PartnershipContractFormPage = () => {
     setFieldValue('file_upload', [...fileRef.current, ...arrFiles])
   }
 
-  const loadPartnerOrganization = async () => {
+  const loadPartnerOrganization = async (q: string, page: number) => {
     try {
-      const requestBody = initialFilterPartnerOrganization
+      const requestBody = {
+        ...initialFilterPartnerOrganization,
+        filter: {
+          ...initialFilterPartnerOrganization.filter,
+          set_name: Boolean(q),
+          name: q,
+        },
+        page,
+        limit: 10,
+      }
       const data = await getPartnerOrganizations(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }))
-      setPartnerOrganizationList(options)
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.name,
+        })) || []
+      // setPartnerOrganizationList(options)
 
-      return options
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsPartnerOrganization: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadPartnerOrganization(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -171,13 +202,13 @@ const PartnershipContractFormPage = () => {
     validateOnBlur: true,
     validateOnChange: true,
     validate(values) {
-      if (values.share_profit_outlet)
+      if (values.share_profit_outlet >= 0)
         values.share_profit_outlet = parseFloat(values.share_profit_outlet).toFixed(2)
-      if (values.share_profit_partner)
+      if (values.share_profit_partner >= 0)
         values.share_profit_partner = parseFloat(values.share_profit_partner).toFixed(2)
-      if (values.service_charge_outlet)
+      if (values.service_charge_outlet >= 0)
         values.service_charge_outlet = parseFloat(values.service_charge_outlet).toFixed(2)
-      if (values.service_charge_partner)
+      if (values.service_charge_partner >= 0)
         values.service_charge_partner = parseFloat(values.service_charge_partner).toFixed(2)
     },
     onSubmit: (values) => {
@@ -257,7 +288,7 @@ const PartnershipContractFormPage = () => {
         },
         partner_organization: {
           value: data?.partner_organization_data?.guid,
-          label: data?.partner_organization_data?.organization_name,
+          label: data?.partner_organization_data?.name,
         },
         start_date: outputStartDateString || '',
         end_date: outputEndDateString || '',
@@ -285,9 +316,9 @@ const PartnershipContractFormPage = () => {
     }
   }, [location])
 
-  useEffect(() => {
-    loadPartnerOrganization()
-  }, [])
+  // useEffect(() => {
+  //   loadPartnerOrganization()
+  // }, [])
 
   useEffect(() => {
     updatePartnershipContractFormValid(isValid)
@@ -336,8 +367,8 @@ const PartnershipContractFormPage = () => {
                 </div>
                 <div className='col-6'>
                   <label className='required form-label'>Partner Organization (Hotel)</label>
-                  <DropdownAsyncSelectBody
-                    options={partnerOrganizationList}
+                  <DropdownSelectAsyncPaginateBody
+                    loadOptions={loadOptionsPartnerOrganization}
                     value={values.partner_organization}
                     onChange={onChangeSelected('partner_organization')}
                     placeholder='Select/Create Partner Organization (Hotel) Name'
@@ -349,7 +380,7 @@ const PartnershipContractFormPage = () => {
                       setFieldValue('partner_organization', newValue)
                       partnerOrganizationList.push(newValue)
                     }}
-                    isValid={Boolean(values.partner_organization)}
+                    // isValid={Boolean(values.partner_organization)}
                   />
                   {!Boolean(values.partner_organization) && touched?.partner_organization && (
                     <span className='text-danger mt-2'>
@@ -487,8 +518,8 @@ const PartnershipContractFormPage = () => {
                 <div className='col-6'>
                   <InputGroup
                     type='number'
-                    label='Outlet Service Charge Sharing (%)'
-                    placeholder='Outlet Service Charge Sharing'
+                    label='Partner Service Charge Sharing (%)'
+                    placeholder='Partner Service Charge Sharing'
                     isValid={Boolean(values.service_charge_partner)}
                     errorMessage={
                       !Boolean(values.service_charge_partner) && touched?.service_charge_partner

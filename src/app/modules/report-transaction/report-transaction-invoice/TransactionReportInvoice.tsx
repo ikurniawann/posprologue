@@ -355,7 +355,7 @@ const TransactionReportInvoice = () => {
                       {/*end::Accountname*/}
                       {/*begin::Label*/}
                       <div className='text-end fw-bold fs-6 text-gray-800'>
-                        {reportTransaction?.transaction_summary?.total_transaction ?? 0}
+                        {reportTransaction?.transaction_summary?.total_treatment ?? 0}
                       </div>
                       {/*end::Label*/}
                     </div>
@@ -406,7 +406,7 @@ const TransactionReportInvoice = () => {
                         Rp. <IntlProvider locale='id'>
                           <FormattedNumber
                             value={
-                              0
+                              reportTransaction?.transaction_summary?.total_tax || 0
                             }
                           />
                         </IntlProvider>
@@ -420,7 +420,15 @@ const TransactionReportInvoice = () => {
                       <div className='fw-semibold pe-10 text-gray-600 fs-7'>Service</div>
                       {/*end::Code*/}
                       {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>Rp. 0</div>
+                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                      Rp. <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={
+                              reportTransaction?.transaction_summary?.total_service || 0
+                            }
+                          />
+                        </IntlProvider>
+                        </div>
                       {/*end::Label*/}
                     </div>
                     {/*end::Item*/}
@@ -451,7 +459,7 @@ const TransactionReportInvoice = () => {
                           Rp. <IntlProvider locale='id'>
                             <FormattedNumber
                               value={
-                                reportTransaction?.transaction_summary?.total_revenue_exlcude_tax_service || 0
+                                reportTransaction?.transaction_summary?.total_revenue_exclude_tax_service || 0
                               }
                             />
                           </IntlProvider>

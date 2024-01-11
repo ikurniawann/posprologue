@@ -6,7 +6,7 @@ import { StoreRequestTransferListWrapper } from './store-request-transfer-list/S
 const storeRequestTransferBreadcrumbs = [
   {
     title: 'Raw Material',
-    path: '#',
+    path: '/raw-material/store-request/transfer/list',
     isSeparator: false,
     isActive: false,
   },
@@ -20,20 +20,8 @@ const storeRequestTransferBreadcrumbs = [
 
 const addStoreRequestTransferBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Store Request Transfer Raw Material',
-    path: '#',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-  {
     title: 'Store Request Transfer Raw Material List',
-    path: '#',
+    path: '/raw-material/store-request/transfer/list',
     isSeparator: false,
     isActive: false,
   },

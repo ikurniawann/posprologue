@@ -11,9 +11,9 @@ import {
 } from './_models'
 
 const PRODUCT_API_URL = '/product-services'
-const GET_STORE_REQUEST_LIST = '/transfer-raw-material/list'
+const GET_STORE_REQUEST_LIST = '/store-request/list'
 const GET_RAW_MATERIAL_PRICE_HAS_MAPPING_LIST = '/raw-material/price/list-has-mapping'
-const GET_STORE_REQUEST_BY_ID_URL = '/transfer-raw-material'
+const GET_STORE_REQUEST_BY_ID_URL = '/store-request'
 const GET_STORE_REQUEST_DETAIL_BY_ID_URL = '/transfer-detail-raw-material'
 
 const getRawMaterialPriceHasMapping = (
@@ -52,13 +52,13 @@ const updateStoreRequest = (body: any): Promise<BaseResponse<any>> => {
 
 const deleteStoreRequest = (body: any): Promise<BaseResponse<any>> => {
   return axios
-    .put(`${PRODUCT_API_URL}${GET_STORE_REQUEST_BY_ID_URL}/delete`, {data: body})
+    .delete(`${PRODUCT_API_URL}${GET_STORE_REQUEST_BY_ID_URL}/delete-with-child`, {data: body})
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
 const deleteStoreRequestWithChild = (id: string): Promise<BaseResponse<any>> => {
   return axios
-    .delete(`${PRODUCT_API_URL}${GET_STORE_REQUEST_BY_ID_URL}/delete-with-details/${id}`)
+    .delete(`${PRODUCT_API_URL}${GET_STORE_REQUEST_BY_ID_URL}/delete-all-details/${id}`)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 

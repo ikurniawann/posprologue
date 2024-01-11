@@ -8,6 +8,7 @@ import {useListView} from '../../../core/ListViewProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useSwal} from '@/app/core/SwalProvider'
 import {deleteProduct} from '../../../core/_requests'
+import {toast} from 'react-toastify'
 // import {deleteUser} from '../../core/_requests'
 
 type Props = {
@@ -30,6 +31,7 @@ const ProductActionsCell: FC<Props> = ({id}) => {
     onSuccess: () => {
       // ✅ update detail view directly
       queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
+      toast.success('Product berhasil dihapus')
     },
   })
 
@@ -66,15 +68,15 @@ const ProductActionsCell: FC<Props> = ({id}) => {
               .then(async (value) => {
                 if (value.isConfirmed) {
                   await deleteItem.mutateAsync()
-                  swal.fire({
-                    title: 'Data berhasil dihapus',
-                    icon: 'success',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ok, mengerti!',
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
-                    },
-                  })
+                  // swal.fire({
+                  //   title: 'Data berhasil dihapus',
+                  //   icon: 'success',
+                  //   buttonsStyling: false,
+                  //   confirmButtonText: 'Ok, mengerti!',
+                  //   customClass: {
+                  //     confirmButton: 'btn fw-bold btn-primary',
+                  //   },
+                  // })
                 }
               })
           }}

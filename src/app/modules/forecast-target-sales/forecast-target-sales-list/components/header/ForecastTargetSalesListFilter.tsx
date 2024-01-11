@@ -1,26 +1,27 @@
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../_metronic/helpers'
-import { initialFilter } from '../../../core/_models'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../_metronic/helpers'
+import {initialFilter} from '../../../core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const ForecastTargetSalesListFilter = () => {
-
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [periode, setPeriode] = useState<any>([])
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
 
   useEffect(() => {
     MenuComponent.reinitialization()
 
-    const currentYear = new Date().getFullYear() - 4;
+    const currentYear = new Date().getFullYear() - 4
     let currentMonth = new Date().getMonth() + 1
     if (currentMonth > 12) {
       currentMonth = 12
@@ -28,35 +29,36 @@ const ForecastTargetSalesListFilter = () => {
     const periods = [] as any
     for (let index = 0; index < 7; index++) {
       const periodeYear = currentYear + (index + 1)
-      periods.push({ value: periodeYear, label: periodeYear })
+      periods.push({value: periodeYear, label: periodeYear})
     }
     setPeriode(periods)
   }, [])
 
   const loadOutlet = async (inputValue: any) => {
     try {
-      const requestBody = initialFilterOutlet;
+      const requestBody = initialFilterOutlet
       requestBody!.filter!.set_name = inputValue !== ''
       requestBody!.filter!.name = inputValue
-      requestBody!.limit = 50;
-      const data = await getOutletDropdown(requestBody);
+      requestBody!.limit = 10000
+      const data = await getOutletDropdown(requestBody)
 
       // Transform data to options format expected by react-select
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.name,
-      }));
+      }))
 
-      return options;
+      return options
     } catch (error) {
-      console.error(error);
-      return [];
+      console.error(error)
+      return []
     }
-  };
+  }
 
   const resetData = () => {
+    setSelectedOutlet(null)
     setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    updateState({filter: initialFilter.filter})
   }
 
   const filterData = () => {
@@ -105,19 +107,30 @@ const ForecastTargetSalesListFilter = () => {
               <DropdownSelect
                 options={periode}
                 placeholder='-'
-                value={filterValue?.year ? { label: filterValue.year, value: filterValue.year } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, year: e.label, set_year: true })}
+                value={
+                  filterValue?.year ? {label: filterValue.year, value: filterValue.year} : null
+                }
+                onChange={(e: any) =>
+                  setFilterValue({...filterValue, year: e.label, set_year: true})
+                }
               />
             </div>
             {/* end::Input group */}
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Outlet:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadOutlet}
-                value={filterValue?.outlet_guid ? { label: filterValue?.outlet_name, value: filterValue?.outlet_guid } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, outlet_guid: e.value, outlet_name: e.label, set_outlet_guid: true })}
+              <FilterDropdownOutlet
                 placeholder='Select Outlet'
+                currentValue={selectedOutlet}
+                onValueChange={(newValue) => {
+                  setSelectedOutlet(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    outlet_guid: newValue && newValue.value,
+                    set_outlet_guid: Boolean(newValue),
+                  })
+                }}
+                isDisabled={false}
               />
             </div>
             {/* end::Input group */}
@@ -154,4 +167,4 @@ const ForecastTargetSalesListFilter = () => {
   )
 }
 
-export { ForecastTargetSalesListFilter }
+export {ForecastTargetSalesListFilter}

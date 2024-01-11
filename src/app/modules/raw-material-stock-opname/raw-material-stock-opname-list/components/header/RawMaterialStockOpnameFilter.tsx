@@ -1,18 +1,16 @@
-import clsx from 'clsx'
-import moment from 'moment'
-import { useEffect, useState } from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { initialFilterEmployee } from '@/app/core/employee/_model'
+import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import moment from 'moment'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { FilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -56,23 +54,51 @@ const RawMaterialStockOpnameFilter = () => {
     })
   }
 
-  const loadEmployee = async (inputValue: any) => {
+  const loadEmployee = async (search: string, page: number) => {
     try {
-      const requestBody = initialFilterEmployee
-      requestBody!.filter!.set_fullname = inputValue !== ''
-      requestBody!.filter!.fullname = inputValue
-      const data = await getEmployeeDropdown(requestBody)
+      const requestBody = {
+        filter: {
+          ...initialFilterEmployee.filter,
+          fullname: search,
+          set_fullname: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterEmployee>
+
+      const res = await getEmployeeDropdown(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
+      const options = res.response?.data?.map((item) => ({
         value: item.guid,
         label: item.fullname,
       }))
 
-      return options
+      return {
+        options: options ? options : [],
+        hasMore: page < (res?.response?.total_page || 0),
+      }
     } catch (error) {
       console.error(error)
-      return []
+      return {
+        options: [],
+        hasMore: false
+      }
+    }
+  }
+
+  const loadOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadEmployee(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
     }
   }
 
@@ -137,10 +163,16 @@ const RawMaterialStockOpnameFilter = () => {
             {/* begin::Input group */}
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Employee:</label>
-              <DropdownAsyncSelect
-                loadOptions={loadEmployee}
-                // value={filterValue?.job_id ? { label: filterValue?.job_name, value: filterValue?.job_id } : null}
-                // onChange={(e: any) => setFilterValue({ ...filterValue, job_id: e.value, job_name: e.label, set_job_id: true })}
+              <DropdownSelectAsyncPaginate
+                key={'employees'}
+                loadOptions={loadOptions}
+                value={filterValue?.created_by_guid ? { label: filterValue?.created_by, value: filterValue?.created_by_guid } : null}
+                onChange={(e: any) => setFilterValue({
+                  ...filterValue,
+                  created_by: e.label,
+                  created_by_guid: e.value,
+                  set_created_by: true,
+                })}
                 placeholder='Select Employee'
               />
             </div>

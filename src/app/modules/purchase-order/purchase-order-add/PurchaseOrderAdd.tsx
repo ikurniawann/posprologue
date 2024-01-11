@@ -190,6 +190,7 @@ const PurchaseOrderAdd = () => {
           const res = await updatePurchaseOrder(id, body)
           if (res?.response?.code === RESP.SUCCESS) {
             if (statusRef.current === 'waiting for approval') {
+              toast.success('PO berhasil diubah')
               const createApprovalLogBody = {
                 outlet_id: body.outlet_id,
                 workflow_id: WORKFLOW.APPROVAL,
@@ -213,7 +214,7 @@ const PurchaseOrderAdd = () => {
         const res = await createPurchaseOrder(body)
         if (res?.response?.code === RESP.SUCCESS) {
           if (statusRef.current === 'waiting for approval') {
-            console.log(statusRef.current)
+            toast.success('PO berhasil dibuat')
             const createApprovalLogBody = {
               outlet_id: body.outlet_id,
               workflow_id: WORKFLOW.APPROVAL,
@@ -349,6 +350,7 @@ const PurchaseOrderAdd = () => {
     updatePurchaseOrder(id || '', body)
       .then((d) => {
         if (d?.response?.code === RESP.SUCCESS) {
+          toast.success('Status PO berhasil diubah menjadi "Sedang diproses"')
           navigate('/raw-material/purchase-order/list')
         }
       })

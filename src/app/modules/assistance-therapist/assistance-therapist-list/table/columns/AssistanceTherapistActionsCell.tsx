@@ -1,13 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon, KTSVG, QUERIES} from '@/_metronic/helpers'
-import {useSwal} from '@/app/core/SwalProvider'
-import {FC, useEffect, useState} from 'react'
-import {useMutation, useQueryClient} from 'react-query'
-import {AssistanceTherapistModal} from '../../../components/AssistanceTherapistModal'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {updateAssistanceTherapist} from '../../../core/_requests'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTSVG, QUERIES } from '@/_metronic/helpers'
+import { useSwal } from '@/app/core/SwalProvider'
+import { FC, useEffect, useState } from 'react'
+import { useMutation, useQueryClient } from 'react-query'
+import { AssistanceTherapistModal } from '../../../components/AssistanceTherapistModal'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { updateAssistanceTherapist } from '../../../core/_requests'
 
 type Props = {
   id: string
@@ -157,4 +156,4 @@ const AssistanceTherapistActionsCell: FC<Props> = ({id, status}) => {
   )
 }
 
-export {AssistanceTherapistActionsCell}
+export { AssistanceTherapistActionsCell }

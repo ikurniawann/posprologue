@@ -4,10 +4,50 @@ import {useIntl} from 'react-intl'
 import {AsideMenuItem} from './AsideMenuItem'
 import {AsideMenuItemWithSub} from './AsideMenuItemWithSub'
 import {AsideMenuItemWrapper} from './AsideMenuItemWrapper'
+import {useMemo} from 'react'
+import {MenuAccess} from '@/app/modules/user-management/user-management-edit/core/_model'
+import {useAsideMenu} from '../../core/AsideMenuProvider'
+
+const findMenu = (access: MenuAccess, search: string): any => {
+  if (access?.sub_menu && access?.sub_menu?.length) {
+    const subMenu: any = findMenu(access, search)
+    if (subMenu?.length) {
+      return {
+        ...access,
+        sub_menu: subMenu,
+      }
+    }
+
+    return null
+  }
+
+  if (access?.text?.toLowerCase().includes(search?.toLowerCase())) {
+    return access
+  }
+}
 
 export function AsideMenuMain() {
   const intl = useIntl()
-  const {menuAccess} = useAuth()
+  const {menuAccess: menus} = useAuth()
+  const {search} = useAsideMenu()
+
+  const menuAccess = useMemo<Array<MenuAccess>>(() => {
+    if (search?.length) {
+      const findMenu = (data, value) => {
+        return data.reduce((r, e) => {
+          const object = {...e}
+          const result = findMenu(e.sub_menu || [], value)
+          if (result.length) object.sub_menu = result
+          if (e.text?.toLowerCase().includes(value?.toLowerCase()) || result.length) r.push(object)
+          return r
+        }, [])
+      }
+
+      return findMenu(menus, search)
+    }
+
+    return menus
+  }, [menus, search])
 
   return (
     <>

@@ -18,6 +18,7 @@ import {DropdownEmployeeRequest} from './DropdownEmployeeRequest'
 import {DropdownEmployeeSource} from './DropdownEmployeeSource'
 import {DropdownOutlet} from './DropdownOutlet'
 import {RowDetails} from './RowDetails'
+import { createTransferDetail, updateTransferDetail } from '@/app/modules/transfer/core/_requests'
 
 const receiveScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -110,9 +111,12 @@ const receiveInitialValue: any = {
     {
       id: uniqueId(),
       raw_material: undefined,
+      status_flag: '',
       category: '',
       quantity_request: '0',
+      subtotal_request: 0,
       quantity_transfer: '0',
+      subtotal_transfer: 0,
       price: '0',
       unit: undefined,
       type: '',
@@ -147,6 +151,67 @@ const TransferReceiveForm = () => {
     onSubmit: async (values: any) => {
       try {
         if (id) {
+
+          const toCreate: any[] = [],
+            toUpdate: any[] = []
+          values?.details?.forEach((x) => {
+            if (x.id?.startsWith('detail-transfer-')) {
+              toCreate.push({
+                raw_material_id: x.raw_material?.value,
+                unit_id: x.unit?.value,
+                status_flag: statusRef.current,
+                unit_name: x.unit?.label,
+                unit_type: x.unit?.other,
+                raw_material_unit: x.unit?.other,
+                conversion: x.raw_material?.conversion,
+                request: parseInt(removeDots(x.quantity_request?.toString())),
+                subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
+                transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+                subtotal_transfer: parseInt(removeDots(x.subtotal_transfer?.toString())),
+                receive: 0,
+                subtotal_receive: 0,
+              })
+              return
+            }
+
+            toUpdate.push({
+              guid: x.id,
+              raw_material_id: x.raw_material?.value,
+              unit_id: x.unit?.value,
+              status_flag: statusRef.current,
+              unit_name: x.unit?.label,
+              unit_type: x.unit?.other,
+              raw_material_unit: x.unit?.other,
+              conversion: x.raw_material?.conversion,
+              request: parseInt(removeDots(x.quantity_request?.toString())),
+              subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
+              transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
+              subtotal_transfer: parseInt(removeDots(x.subtotal_transfer?.toString())),
+              receive: parseInt(removeDots(x.quantity_transfer?.toString())),
+              subtotal_receive: parseInt(removeDots(x.subtotal_transfer?.toString())),
+            })
+          })
+
+          if (toCreate?.length) {
+            const toCreateBody = {
+              transfer_guid: id,
+              transfer_detail: toCreate,
+            }
+
+            console.log('toCreateBody', toCreateBody)
+            await createTransferDetail(toCreateBody)
+          }
+
+          if (toUpdate?.length) {
+            const toUpdateBody = {
+              transfer_guid: id,
+              transfer_detail: toUpdate,
+            }
+
+            console.log('toUpdateBody', toUpdateBody)
+            await updateTransferDetail(toUpdateBody)
+          }
+
           const bodyUpdate = {
             guid: id,
             outlet_request_id: values?.outlet_request?.value,
@@ -162,7 +227,7 @@ const TransferReceiveForm = () => {
             param_subtotal: paramSubtotal,
             remarks: values?.remark,
             status_transfer: statusRef.current,
-          }
+          } 
 
           updateTransfer(bodyUpdate)
             .then((data) => {
@@ -190,7 +255,7 @@ const TransferReceiveForm = () => {
     setValues,
   } = formik
 
-  console.log(errors)
+  // console.log(errors)
 
   useEffect(() => {
     if (data) {
@@ -279,7 +344,9 @@ const TransferReceiveForm = () => {
           price: Math.round(x.price || 0),
           category: '',
           quantity_request: Math.round(x.request || 0),
+          subtotal_request: Math.round(x.subtotal_request || 0),
           quantity_transfer: Math.round(x.transfer || 0),
+          subtotal_transfer: Math.round(x.subtotal_transfer || 0),
           unit: {
             label: x.unit_name,
             value: x.unit_id,
@@ -288,6 +355,7 @@ const TransferReceiveForm = () => {
         })),
       }
       setValues(detailData)
+      // console.log(detailData)
     }
   }, [data])
 

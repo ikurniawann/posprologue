@@ -7,7 +7,7 @@ type Props = {
 
 const StoreRequestTransferOutletRequestCell: FC<Props> = ({data}) => {
   return (
-    <div className='d-flex align-items-center text-nowrap'>{data?.outlet_request_name || '-'}</div>
+    <div className='d-flex align-items-center text-nowrap'>{data?.outlet_name || '-'}</div>
   )
 }
 

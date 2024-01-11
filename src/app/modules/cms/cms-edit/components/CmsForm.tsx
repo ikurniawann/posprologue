@@ -1,19 +1,20 @@
-import {isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES, toAbsoluteUrl} from '@/_metronic/helpers'
+import {isNotEmpty, KTIcon, QUERIES} from '@/_metronic/helpers'
+import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {createMasterData, getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {mediaUpload} from '@/app/core/media/_requests'
 import {useFormik} from 'formik'
 import {useCallback, useEffect, useState} from 'react'
+import {useDropzone} from 'react-dropzone'
 import {useQuery} from 'react-query'
+import ReactQuill from 'react-quill'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 import {createCms, getCmsById, updateCms} from '../../core/_requests'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {useDropzone} from 'react-dropzone'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {createMasterData, getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import ReactQuill from 'react-quill'
-import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
+import {DropdownCategory} from './DropdownCategory'
+import {DropdownTags} from './DropdownTags'
 
 const cmsScheme = Yup.object().shape({
   // tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
@@ -349,17 +350,14 @@ const CmsForm = () => {
                     />
                   </div>
                   <div className='col-6 mb-10'>
-                    <label className='required form-label'>Category</label>
-                    <DropdownAsyncSelect
-                      loadOptions={loadCategory}
-                      placeholder='Select Category'
-                      // isValid={!Boolean(errors?.category)}
-                      // errorMessage={touched?.category ? errors?.category?.toString() : ''}
-                      isMulti
-                      isDisabled={isReadOnly}
+                    <DropdownCategory
+                      label='Category'
+                      currentValue={values.category}
+                      onValueChange={(newValue) => setFieldValue('category', newValue)}
                       onBlur={handleBlur('category')}
-                      value={values.category}
-                      onChange={(newValue) => setFieldValue('category', newValue)}
+                      errorMessage={touched?.category ? errors?.category?.toString() : ''}
+                      isValid={!Boolean(errors.category)}
+                      isDisabled={isReadOnly}
                     />
                   </div>
 
@@ -496,7 +494,7 @@ const CmsForm = () => {
                     />
                   </div>
                   <div className='col-4'>
-                    <label className='form-label'>Tags</label>
+                    {/* <label className='form-label'>Tags</label>
                     <CreatableDropdownSelect
                       options={tags}
                       isMulti
@@ -521,7 +519,29 @@ const CmsForm = () => {
                     />
                     {touched.tags && errors?.tags && (
                       <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
-                    )}
+                    )} */}
+                    <DropdownTags
+                      label='Tags'
+                      currentValue={values.tags}
+                      onValueChange={(newValue) => setFieldValue('tags', newValue)}
+                      onCreateOption={(inputValue) => {
+                        const body = {
+                          parent_id: '',
+                          category: 'CMS Tags',
+                          value: inputValue,
+                        }
+                        createMasterData(body).then(async () => {
+                          const newData = await loadTags()
+                          const guid = newData?.find((item) => item.label === inputValue)?.value
+
+                          setFieldValue('tags', [...values.tags, {label: inputValue, value: guid}])
+                        })
+                      }}
+                      onBlur={handleBlur('tags')}
+                      errorMessage={touched?.tags ? errors?.tags?.toString() : ''}
+                      isValid={!Boolean(errors.tags)}
+                      isDisabled={isReadOnly}
+                    />
                   </div>
                 </div>
               </div>

@@ -1,29 +1,24 @@
-import {isNotEmpty, KTSVG} from '@/_metronic/helpers'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useEffect, useMemo, useState} from 'react'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import * as Yup from 'yup'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {useAuth} from '@/app/modules/auth'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {useFormik} from 'formik'
-import { RawMaterialStockOpnameDetailList } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/RawMaterialStockOpnameDetailList'
-import { ModalRawMaterialStockOpnameConfirmation } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/ModalRawMaterialStockOpnameConfirmation'
-import moment from 'moment'
-import { useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination } from '@/app/modules/raw-material-stock/core/QueryResponseProvider'
-import { rawMaterialStockOpnameDetailColumns } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/columns/_columns'
-import { usePagination, useTable } from 'react-table'
-import { initialFilter } from '@/app/modules/raw-material-stock/core/_models'
-import { useStockOpnameDetail } from '@/app/modules/raw-material-stock-opname/core/StockOpnameDetailProvider'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { createApprovalLogUser } from '@/app/modules/approval-user/core/_requests'
+import { useAuth } from '@/app/modules/auth'
 import { RawMaterialStockOpnameDetail } from '@/app/modules/raw-material-stock-opname/core/_models'
-import { Toast, ToastContainer } from 'react-bootstrap'
 import { createRawMaterialStockOpname, updateRawMaterialStockOpname, updateRawMaterialStockOpnameDetail } from '@/app/modules/raw-material-stock-opname/core/_requests'
 import { useDetailResponse } from '@/app/modules/raw-material-stock-opname/core/DetailResponseProvider'
+import { useStockOpnameDetailRequest } from '@/app/modules/raw-material-stock-opname/core/ListStockOpnameDetailRequestProvider'
+import { useStockOpnameDetail } from '@/app/modules/raw-material-stock-opname/core/StockOpnameDetailProvider'
+import { ModalRawMaterialStockOpnameConfirmation } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/ModalRawMaterialStockOpnameConfirmation'
 import { RawMaterialStockOpnameConfirmationList } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/RawMaterialStockOpnameConfirmationList'
 import { RawMaterialStockOpnameDetailEditList } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/RawMaterialStockOpnameDetailEditList'
-import { createApprovalLogUser } from '@/app/modules/approval-user/core/_requests'
-import { useStockOpnameDetailRequest } from '@/app/modules/raw-material-stock-opname/core/ListStockOpnameDetailRequestProvider'
+import { RawMaterialStockOpnameDetailList } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/RawMaterialStockOpnameDetailList'
+import { useQueryResponseData } from '@/app/modules/raw-material-stock/core/QueryResponseProvider'
+import { useFormik } from 'formik'
+import moment from 'moment'
+import { useEffect } from 'react'
+import { Toast } from 'react-bootstrap'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import * as Yup from 'yup'
 
 const rawMaterialCategoryScheme = Yup.object().shape({
   stock_opname_date: Yup.string().required('Date tidak boleh kosong'),
@@ -90,6 +85,7 @@ const RawMaterialStockOpnameForm = () => {
         reason: item.reason
       }
     })
+    console.log(auth)
     const body = {
       ...values,
       guid: id ? id : undefined,
@@ -113,14 +109,18 @@ const RawMaterialStockOpnameForm = () => {
         })
       })
     } else {
-      updateRawMaterialStockOpname(body).then(({response}) => {
-        const detailBody = {
-          stock_opname_guid: response?.data?.guid,
-          stock_opname_detail: stockOpnameDetail
+      const detailBody = {
+        stock_opname_guid: id,
+        stock_opname_detail: stockOpnameDetail
+      }
+      updateRawMaterialStockOpnameDetail(detailBody).then(({response}) => {
+        if (outletId) {
+          updateRawMaterialStockOpname(body).then(({response}) => {
+            navigate("/raw-material/stock-raw-material/stock-opname")
+          })
+        } else {
+          toast.error("User ini tidak memiliki data outlet")
         }
-        updateRawMaterialStockOpnameDetail(detailBody).then(({response}) => {
-          navigate("/raw-material/stock-raw-material/stock-opname")
-        })
       })
     }
   }

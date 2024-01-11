@@ -1,13 +1,13 @@
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
 export type FilterStoreRequestTransfer = {
   set_guid?: boolean
   guid?: string
   set_transfer_number?: boolean
   transfer_number?: string
-  set_outlet_request_guid?: boolean
-  outlet_request_guid?: string
+  set_outlet_id?: boolean
+  outlet_id_value?: string
   set_pic_request_guid?: boolean
   pic_request_guid?: string
   set_outlet_source_guid?: boolean
@@ -30,87 +30,75 @@ export type FilterStoreRequestTransfer = {
   receive_start_date?: string | null
   set_receive_end_date?: boolean
   receive_end_date?: string | null
-  set_status_transfer?: boolean
-  status_transfer?: string[]
+  set_status_store_request?: boolean
+  status_store_request_value?: string[]
   set_remark?: boolean
   remark?: string
 }
 
 export type StoreRequestTransfer = {
-  guid?: string
-  remark?: string
-  subtotal?: number
-  created_at?: Date
-  created_by?: string
-  updated_at?: Date
-  updated_by?: string
-  request_date?: Date
-  pic_source_id?: string
-  received_date?: Date
-  transfer_date?: Date
-  pic_request_id?: string
-  pic_source_name?: string
-  status_transfer?: string
-  transfer_number?: string
-  outlet_source_id?: string
-  pic_request_name?: string
-  outlet_request_id?: string
-  outlet_source_name?: string
-  pic_destination_id?: string
-  outlet_request_name?: string
-  pic_destination_name?: string
-  outlet_destination_id?: string
-  outlet_destination_name?: string
+  guid?: string;
+  remark?: string;
+  subtotal?: number;
+  outlet_id?: string;
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: null;
+  updated_by?: null;
+  outlet_name?: string;
+  request_date?: Date;
+  received_date?: null;
+  transfer_date?: null;
+  pic_request_id?: string;
+  pic_request_name?: string;
+  pic_transfer_id?: string;
+  pic_transfer_name?: string;
+  pic_receive_id?: string;
+  pic_receive_name?: string;
+  status_store_request?: string;
+  store_request_number?: string;
 }
 
 export type StoreRequestTransferDetail = {
-  guid?: string
-  transfer_number?: string
-  outlet_request_id?: string
-  outlet_request_name?: string
-  pic_request_id?: string
-  pic_request_name?: string
-  outlet_source_id?: string
-  outlet_source_name?: string
-  pic_source_id?: string
-  pic_source_name?: string
-  outlet_destination_id?: string
-  outlet_destination_name?: string
-  pic_destination_id?: string
-  pic_destination_name?: string
-  request_date?: Date
-  transfer_date?: Date
-  received_date?: null
-  subtotal?: number
-  status_transfer?: string
-  remark?: string
-  detail?: Detail[]
-  created_at?: Date
-  created_by?: string
-  updated_at?: Date
-  updated_by?: string
+  guid?: string;
+  store_request_number?: string;
+  outlet_id?: string;
+  outlet_name?: string;
+  pic_request_id?: string;
+  pic_request_name?: string;
+  request_date?: Date;
+  transfer_date?: null;
+  received_date?: null;
+  subtotal?: number;
+  status_store_request?: string;
+  remark?: string;
+  detail?: Detail[];
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: null;
+  updated_by?: null;
 }
 
 export type Detail = {
-  transfer_detail_guid?: string
-  transfer_id?: string
-  raw_material_id?: string
-  raw_material_name?: string
-  unit_id?: string
-  unit_name?: string
-  unit_type?: string
-  conversion?: number
-  price?: number
-  request?: number
-  subtotal_request?: number
-  transfer?: number
-  subtotal_transfer?: number
-  receive?: number
-  subtotal_receive?: number
-  created_at?: Date
-  created_by?: string
-  updated_at?: Date
-  updated_by?: string
+  store_request_detail_guid?: string;
+  store_request_id?: string;
+  raw_material_id?: string;
+  raw_material_name?: string;
+  unit_id?: string;
+  unit_name?: string;
+  unit_type?: string;
+  conversion?: number;
+  price?: null;
+  request?: number;
+  subtotal_request?: number;
+  transfer?: number;
+  subtotal_transfer?: number;
+  receive?: number;
+  subtotal_receive?: number;
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: null;
+  updated_by?: null;
 }
 
 export type FilterRawMaterialPriceHasMapping = {
@@ -161,17 +149,17 @@ export type RawMaterialPriceHasMappingQueryResponse = BaseResponse<
 >
 
 export const initialFilterRawMaterialPriceHasMapping: BaseRequest<FilterRawMaterialPriceHasMapping> =
-  {
-    filter: {
-      outlet_id: '',
-      set_has_price: false,
-      has_price: false,
-    },
-    limit: 10,
-    page: 1,
-    order: 'created_at',
-    sort: 'DESC',
-  }
+{
+  filter: {
+    outlet_id: '',
+    set_has_price: false,
+    has_price: false,
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'DESC',
+}
 
 export const initialFilter: BaseRequest<FilterStoreRequestTransfer> = {
   filter: {
@@ -179,8 +167,8 @@ export const initialFilter: BaseRequest<FilterStoreRequestTransfer> = {
     guid: '',
     set_transfer_number: false,
     transfer_number: '',
-    set_outlet_request_guid: false,
-    outlet_request_guid: '',
+    set_outlet_id: false,
+    outlet_id_value: '',
     set_pic_request_guid: false,
     pic_request_guid: '',
     set_outlet_source_guid: false,
@@ -203,13 +191,13 @@ export const initialFilter: BaseRequest<FilterStoreRequestTransfer> = {
     receive_start_date: null,
     set_receive_end_date: false,
     receive_end_date: null,
-    set_status_transfer: false,
-    status_transfer: [],
+    set_status_store_request: true,
+    status_store_request_value: ['Rejected', 'Approved', 'In Process', 'Finished', ],
     set_remark: false,
     remark: '',
   },
   limit: 10,
   page: 1,
   order: 'created_at',
-  sort: 'DESC',
+  sort: 'DESC', 
 }

@@ -47,7 +47,7 @@ const employeeColumns: ReadonlyArray<Column<Employee>> = [
   },
   {
     Header: (props) => (
-      <EmployeeCustomHeader tableProps={props} title='Join Date' className='min-w-125px' />
+      <EmployeeCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />
     ),
     id: 'join_date',
     Cell: ({...props}) => <JoinDateCell employee={props.data[props.row.index]} />,

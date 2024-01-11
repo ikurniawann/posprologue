@@ -94,6 +94,10 @@ export interface FilterEmployee {
   status?: string
   set_outlet_id?: boolean
   outlet_id?: string
+  set_is_perbantuan?: boolean,
+  is_perbantuan?: boolean,
+  set_perbantuan_outlet_id?: boolean,
+  perbantuan_outlet_id?: string
 }
 
 export type EmployeeQueryResponse = BaseResponse<Array<Employee>>
@@ -134,6 +138,10 @@ export const initialFilter: BaseRequest<FilterEmployee> = {
     status: '',
     set_outlet_id: false,
     outlet_id: '',
+    set_is_perbantuan: false,
+    is_perbantuan: true,
+    set_perbantuan_outlet_id: false,
+    perbantuan_outlet_id: ""
   },
   limit: 10,
   page: 1,

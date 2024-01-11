@@ -1,6 +1,6 @@
-import { toAbsoluteUrl } from '@/_metronic/helpers'
+import {toAbsoluteUrl} from '@/_metronic/helpers'
 import clsx from 'clsx'
-import { FC, useState } from 'react'
+import {FC, useState} from 'react'
 import SVG from 'react-inlinesvg'
 import GuestForm from './GuestForm'
 import WalkInForm from './WalkInForm'
@@ -24,7 +24,7 @@ const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
         <div className='col-lg-6'>
           <div
             className='position-relative overflow-hidden cursor-pointer'
-            onClick={() => setBookingType('walkin')}
+            onClick={() => Boolean(outlet_id) && setBookingType('walkin')}
           >
             <label
               className={clsx(
@@ -55,7 +55,7 @@ const BookingForm: FC<Props> = ({outlet_id, handleSubmit}) => {
         <div className='col-lg-6'>
           <div
             className='position-relative overflow-hidden cursor-pointer'
-            onClick={() => setBookingType('guest')}
+            onClick={() => Boolean(outlet_id) && setBookingType('guest')}
           >
             <label
               className={clsx(
