@@ -152,7 +152,7 @@ const GeneralInformationFormPage = () => {
   } = useOutletForm()
   const { data, refetch } = useDetailResponse()
 
-  const qrValue = 'https://alaya.wit.id/order/' + data?.guid
+  const qrValue = 'https://backoffice.annathaya.com/order/' + data?.guid
 
   function downloadComponentAsImage() {
     html2canvas(contentRef!.current!).then((canvas) => {
