@@ -21,8 +21,8 @@ const loginSchema = Yup.object().shape({
 })
 
 const initialValues = {
-  email: 'superadmin@wit.id',
-  password: 'wit.id',
+  email: '',
+  password: '',
 }
 
 /*
