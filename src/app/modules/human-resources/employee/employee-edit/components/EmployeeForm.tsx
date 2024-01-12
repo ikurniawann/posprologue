@@ -1,31 +1,31 @@
-import { isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES } from '@/_metronic/helpers'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import {isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {initialFilterJob} from '@/app/core/master-data/job/_models'
+import {getJobDropdown} from '@/app/core/master-data/job/_requests'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
-import { FormikProvider, useFormik } from 'formik'
+import {FormikProvider, useFormik} from 'formik'
 import moment from 'moment'
-import { useCallback, useEffect, useState } from 'react'
-import { Spinner } from 'react-bootstrap'
-import { useDropzone } from 'react-dropzone'
-import { useQuery } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { toast } from 'react-toastify'
+import {useCallback, useEffect, useState} from 'react'
+import {Spinner} from 'react-bootstrap'
+import {useDropzone} from 'react-dropzone'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import {toast} from 'react-toastify'
 import * as Yup from 'yup'
-import { createEmployee, getEmployeeById, updateEmployee } from '../../core/_requests'
-import { CvSection } from './CvSection'
-import { DropdownOutlet } from './DropdownOutlet'
-import { EmployeeFormSocmed } from './EmployeeFormSocmed'
+import {createEmployee, getEmployeeById, updateEmployee} from '../../core/_requests'
+import {CvSection} from './CvSection'
+import {DropdownOutlet} from './DropdownOutlet'
+import {EmployeeFormSocmed} from './EmployeeFormSocmed'
 
 const employeeScheme = Yup.object().shape({
   fullname: Yup.string().required('Fullname tidak boleh kosong'),
@@ -559,7 +559,7 @@ const EmployeeForm = () => {
                     </div>
                   </div>
                   <div className='d-flex flex-wrap flex-stack'>
-                    <div className='d-flex flex-column flex-grow-1 pe-8'>
+                    {/* <div className='d-flex flex-column flex-grow-1 pe-8'>
                       <div className='d-flex flex-wrap'>
                         <div className='border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-6 mb-3'>
                           <div className='d-flex align-items-center'>
@@ -582,7 +582,7 @@ const EmployeeForm = () => {
                           <div className='fw-bold fs-6 text-gray-400'>Total Product</div>
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                     {/* <div className='d-flex align-items-center w-200px w-sm-300px flex-column mt-3'>
                   <div className='d-flex justify-content-between w-100 mt-auto mb-2'>
                     <span className='fw-bold fs-6 text-gray-400'>Profile Compleation</span>
@@ -1167,5 +1167,4 @@ const EmployeeForm = () => {
   )
 }
 
-export { EmployeeForm }
-
+export {EmployeeForm}
