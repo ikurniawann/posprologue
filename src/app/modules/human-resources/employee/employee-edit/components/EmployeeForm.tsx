@@ -369,7 +369,7 @@ const EmployeeForm = () => {
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
-      setSelectedOutlet({label: data?.outlet?.outlet_name, value: data?.outlet?.outlet_name})
+      setSelectedOutlet({label: data?.outlet?.outlet_name, value: data?.outlet?.outlet_id})
       setValues({
         guid: data?.guid || '',
         fullname: data?.fullname || '',
