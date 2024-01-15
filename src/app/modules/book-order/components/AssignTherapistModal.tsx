@@ -16,6 +16,7 @@ import {Employee} from '../../human-resources/employee/core/_models'
 import {
   addTreatment,
   assignTherapist,
+  cancelBooking,
   deleteTreatment,
   getBookingDetail,
   updateBooking,
@@ -292,6 +293,24 @@ const AssignTherapistModal: FC<Props> = ({
   }
 
   const handleAssignTherapist = async () => {
+    const treatmentCrud = async () => {
+      if (form.treatment && form.treatment?.length) {
+        const treatments: any[] = []
+        form.treatment?.forEach((tr) => {
+          treatments.push({sku: tr.product?.varian_sku, qty: tr.product?.qty})
+        })
+
+        if (treatments?.length) {
+          const body = {
+            product: treatments,
+          }
+          await addTreatment(order?.guid || '', body)
+        }
+      }
+      if (form.deletedTreatment && form.deletedTreatment?.length) {
+        doDeleteTreatment(form.deletedTreatment?.map((x) => x.product?.varian_sku))
+      }
+    }
     try {
       const body = {
         type_facility: form.cabin,
@@ -300,31 +319,19 @@ const AssignTherapistModal: FC<Props> = ({
         room_number: order?.room_number,
         notes: form.note,
       }
-      await updateBooking(order?.guid || '', body)
-      if (form.therapist.value === order?.teraphist?.guid) {
+      const res = await updateBooking(order?.guid || '', body)
+      if (res?.response?.code === RESP.SUCCESS) {
         toast.success('Order berhasil diubah')
+        treatmentCrud()
+      }
+      if (form.therapist.value === order?.teraphist?.guid) {
         onSuccessAssign?.()
       }
     } catch (error) {
       console.error(error)
     }
-    if (form.treatment && form.treatment?.length) {
-      const treatments: any[] = []
-      form.treatment?.forEach((tr) => {
-        treatments.push({sku: tr.product?.varian_sku, qty: tr.product?.qty})
-      })
 
-      if (treatments?.length) {
-        const body = {
-          product: treatments,
-        }
-        await addTreatment(order?.guid || '', body)
-      }
-    }
-    if (form.deletedTreatment && form.deletedTreatment?.length) {
-      doDeleteTreatment(form.deletedTreatment?.map((x) => x.product?.varian_sku))
-    }
-    if (form.therapist.value !== order?.teraphist?.guid) {
+    if (form.therapist?.value && form.therapist?.value !== order?.teraphist?.guid) {
       try {
         const body = {
           employee_guid: form.therapist?.value,
@@ -352,6 +359,9 @@ const AssignTherapistModal: FC<Props> = ({
         }
       }
     }
+    if (!form.therapist?.value) {
+      onSuccessAssign?.()
+    }
   }
 
   useEffect(() => {
@@ -359,6 +369,26 @@ const AssignTherapistModal: FC<Props> = ({
       setForm(initialFormValue)
     }
   }, [show])
+
+  const buttonText = useMemo(() => {
+    if (form.therapist?.value) {
+      return 'Update & Assign'
+    }
+
+    return 'Update'
+  }, [form])
+
+  const cancelOrder = async () => {
+    try {
+      const res = await cancelBooking(order?.guid || '')
+      if (res?.response?.code === RESP.SUCCESS) {
+        toast.success('Order berhasil dibatalkan')
+        onSuccessAssign?.()
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   return (
     <>
@@ -562,6 +592,7 @@ const AssignTherapistModal: FC<Props> = ({
                                 <td>
                                   <button
                                     className='btn btn-sm'
+                                    // disabled={form.treatment?.length === 1}
                                     onClick={() => {
                                       swal
                                         ?.fire({
@@ -767,12 +798,36 @@ const AssignTherapistModal: FC<Props> = ({
                             <>
                               <button
                                 className='btn btn-primary'
-                                disabled={form.therapist == null}
+                                // disabled={form.therapist == null}
                                 onClick={handleAssignTherapist}
                               >
-                                {isUpdate ? 'Update' : 'Assign'}
+                                {isUpdate ? 'Update' : buttonText}
                               </button>
-                              <button className='btn btn-danger'>Cancel Order</button>
+                              <button
+                                className='btn btn-danger'
+                                onClick={() => {
+                                  swal
+                                    ?.fire({
+                                      html: 'Apakah anda yakin ingin membatalkan order ini?',
+                                      icon: 'warning',
+                                      buttonsStyling: false,
+                                      confirmButtonText: 'Ya, batalkan!',
+                                      cancelButtonText: 'Tidak',
+                                      showCancelButton: true,
+                                      customClass: {
+                                        confirmButton: 'btn fw-bold btn-danger',
+                                        cancelButton: 'btn fw-bold btn-active-light-primary',
+                                      },
+                                    })
+                                    .then(async (value) => {
+                                      if (value.isConfirmed) {
+                                        cancelOrder()
+                                      }
+                                    })
+                                }}
+                              >
+                                Cancel Order
+                              </button>
                             </>
                           )}
                           <button className='btn btn-secondary' onClick={closeModal}>
