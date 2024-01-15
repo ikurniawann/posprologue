@@ -21,6 +21,7 @@ const OrderActionsCell: FC<Props> = ({data}) => {
       case 'confirmed':
         return 'Edit'
       case 'complete':
+      case 'canceled':
         return 'View'
       default:
         break

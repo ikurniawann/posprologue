@@ -64,6 +64,9 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
         case 'complete':
           statusBadge = <span className='badge badge-success'>Complete</span>
           break
+        case 'canceled':
+          statusBadge = <span className='badge badge-secondary'>Canceled</span>
+          break
         default:
           statusBadge = <span className='badge badge-warning'>Order Perlu Konfirmasi</span>
           break

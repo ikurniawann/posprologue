@@ -215,7 +215,8 @@ const AssignTherapistModal: FC<Props> = ({
   }
 
   const isComplete = useMemo(() => {
-    return order?.status_booking?.toLowerCase() === 'complete'
+    const statuses = ['complete', 'canceled']
+    return statuses.includes(order?.status_booking?.toLowerCase() || '')
   }, [order])
 
   const renderStatus = () => {
@@ -229,6 +230,9 @@ const AssignTherapistModal: FC<Props> = ({
         break
       case 'complete':
         statusBadge = <span className='badge badge-success'>Complete</span>
+        break
+      case 'canceled':
+        statusBadge = <span className='badge badge-secondary'>Canceled</span>
         break
       default:
         statusBadge = <span className='badge badge-warning'>Order Perlu Konfirmasi</span>
