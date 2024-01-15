@@ -145,7 +145,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
         <td className='min-w-150px w-300px'>
           <>
             <div className='row'>
-              <div className='w-125px'>{`${x.quantity_request}`}</div>
+              <div className='w-125px'>{`${x.quantity_request ?? 0}`}</div>
               <div className='w-175px'>{x.unit?.label}</div>
             </div>
           </>

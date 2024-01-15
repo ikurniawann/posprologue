@@ -131,13 +131,13 @@ const TransferForm = () => {
               toCreate.push({
                 raw_material_id: x.raw_material?.value,
                 unit_id: x.unit?.value,
-                status_flag: statusRef.current,
+                // status_flag: statusRef.current,
                 unit_name: x.unit?.label,
                 unit_type: x.unit?.other,
                 raw_material_unit: x.unit?.other,
                 conversion: x.raw_material?.conversion,
-                request: statusRef.current === 'In Process'? parseInt(removeDots(x.quantity_request?.toString())) : 0,
-                subtotal_request: statusRef.current === 'In Process'? parseInt(removeDots(x.subtotal_request?.toString())) : 0,
+                request: parseInt(removeDots(x.quantity_request?.toString())),
+                subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
                 transfer: statusRef.current === 'Rejected'? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
                 subtotal_transfer: statusRef.current === 'Draft Transfer'? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
                 receive: 0,
@@ -148,15 +148,15 @@ const TransferForm = () => {
 
             toUpdate.push({
               guid: x.id,
-              status_flag: statusRef.current,
+              // status_flag: statusRef.current,
               raw_material_id: x.raw_material?.value,
               unit_id: x.unit?.value,
               unit_name: x.unit?.label,
               unit_type: x.unit?.other,
               raw_material_unit: x.unit?.other,
               conversion: x.raw_material?.conversion,
-              request: statusRef.current === 'In Process'? parseInt(removeDots(x.quantity_request?.toString())) : 0,
-              subtotal_request: statusRef.current === 'In Process'? parseInt(removeDots(x.subtotal_request?.toString())) : 0,
+              request: parseInt(removeDots(x.quantity_request?.toString())),
+              subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
               transfer: statusRef.current === 'Rejected'? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
               subtotal_transfer: statusRef.current === 'Draft Transfer'? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
               receive: 0,
@@ -177,6 +177,7 @@ const TransferForm = () => {
           if (toUpdate?.length) {
             const toUpdateBody = {
               transfer_guid: id,
+              status_flag: statusRef.current,
               transfer_detail: toUpdate,
             }
 
@@ -199,10 +200,10 @@ const TransferForm = () => {
             outlet_source_id: values?.outlet_source?.value,
             outlet_source_name: values?.outlet_source?.label,
             pic_source_id: values?.pic?.value,
-            outlet_destination_id: values?.outlet_destination?.value,
+            outlet_destination_id: statusRef.current === 'Rejected'? null : values?.outlet_destination?.value,
             pic_destination_id: '',
             request_date: data?.request_date || '',
-            transfer_date: values?.transfer_date,
+            transfer_date: statusRef.current === 'Rejected'? null : values?.transfer_date,
             received_date: '',
             param_subtotal: sumConversion,
             remarks: values?.remark,
@@ -437,8 +438,44 @@ const TransferForm = () => {
                     label='Outlet Source'
                     currentValue={values.outlet_source || null}
                     onValueChange={(newValue) => {
-                      setFieldValue('outlet_source', newValue)
-                      updateTransferDropdownSourceFormValue(newValue)
+                      if (
+                        values?.outlet_source &&
+                        newValue.value !== values?.outlet_source?.value
+                      ) {
+                        swal
+                          ?.fire({
+                            html: 'Apakah anda yakin ingin menghapus semua data Raw Material?',
+                            icon: 'warning',
+                            buttonsStyling: false,
+                            confirmButtonText: 'Ya, hapus!',
+                            cancelButtonText: 'Tidak, batal',
+                            showCancelButton: true,
+                            customClass: {
+                              confirmButton: 'btn fw-bold btn-danger',
+                              cancelButton: 'btn fw-bold btn-active-light-primary',
+                            },
+                          })
+                          .then(async (value) => {
+                            if (value.isConfirmed) {
+                              setFieldValue('outlet_source', newValue)
+                              setFieldValue('details', [
+                                {
+                                  id: uniqueId('detail-transfer-'),
+                                  raw_material: undefined,
+                                  category: '',
+                                  quantity: '0',
+                                  quantity_request: '0',
+                                  unit: undefined,
+                                  type: '',
+                                },
+                              ])
+                            }
+
+                            updateTransferDropdownSourceFormValue(newValue)
+                          })
+                      } else {
+                        setFieldValue('outlet_source', newValue)
+                      }
                     }}
                     onBlur={handleBlur('outlet_source')}
                     errorMessage={touched?.outlet_source ? errors?.outlet_source?.toString() : ''}
@@ -447,7 +484,9 @@ const TransferForm = () => {
                       Boolean(
                         currentUser?.detail_data?.outlet?.outlet_id &&
                           currentUser?.detail_data?.outlet?.outlet_name
-                      ) || isReadOnly
+                      ) || Boolean(
+                        data
+                      ) 
                     }
                   />
                 </div>
@@ -473,39 +512,10 @@ const TransferForm = () => {
                     currentValue={values.outlet_destination || null}
                     onValueChange={(newValue) => {
                       if (
-                        values?.outlet_destination &&
-                        newValue.value !== values?.outlet_destination?.value
+                        values?.outlet_source
                       ) {
-                        swal
-                          ?.fire({
-                            html: 'Apakah anda yakin ingin menghapus semua data Raw Material?',
-                            icon: 'warning',
-                            buttonsStyling: false,
-                            confirmButtonText: 'Ya, hapus!',
-                            cancelButtonText: 'Tidak, batal',
-                            showCancelButton: true,
-                            customClass: {
-                              confirmButton: 'btn fw-bold btn-danger',
-                              cancelButton: 'btn fw-bold btn-active-light-primary',
-                            },
-                          })
-                          .then(async (value) => {
-                            if (value.isConfirmed) {
-                              setFieldValue('outlet_destination', newValue)
-                              setFieldValue('details', [
-                                {
-                                  id: uniqueId('detail-transfer-'),
-                                  raw_material: undefined,
-                                  category: '',
-                                  quantity: '0',
-                                  unit: undefined,
-                                  type: '',
-                                },
-                              ])
-                            }
-                          })
-                      } else {
                         setFieldValue('outlet_destination', newValue)
+                        updateTransferDropdownDestinationFormValue(newValue)
                       }
                     }}
                     onBlur={handleBlur('outlet_destination')}
@@ -513,7 +523,11 @@ const TransferForm = () => {
                       touched?.outlet_destination ? errors?.outlet_destination?.toString() : ''
                     }
                     isValid={!Boolean(errors.outlet_destination)}
-                    isDisabled={Boolean(data?.status_transfer === 'Request') || isReadOnly}
+                    isDisabled={
+                      Boolean(
+                        data
+                      )
+                    }
                   />
                 </div>
                 <div className='col-6'>
