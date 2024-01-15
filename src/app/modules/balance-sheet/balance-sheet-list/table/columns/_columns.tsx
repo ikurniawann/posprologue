@@ -12,7 +12,7 @@ const balanceSheetColumns: ReadonlyArray<Column<BalanceSheet>> = [
     Cell: (props) => <BalanceSheetCategoryCell balanceSheet={props.data[props.row.index]}/>
   },
   {
-    Header: (props) => <BalanceSheetCustomHeader tableProps={props} title='30-11-2023' className='min-w-125px' />,
+    Header: (props) => <BalanceSheetCustomHeader tableProps={props} title='' className='min-w-125px' />,
     id: 'balance',
     Cell: (props) => <BalanceSheetBalanceCategoryCell balanceSheet={props.data[props.row.index]}/>
   }, 

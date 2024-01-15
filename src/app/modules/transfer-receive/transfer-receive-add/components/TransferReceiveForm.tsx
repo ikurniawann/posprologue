@@ -159,7 +159,7 @@ const TransferReceiveForm = () => {
               toCreate.push({
                 raw_material_id: x.raw_material?.value,
                 unit_id: x.unit?.value,
-                status_flag: statusRef.current,
+                // status_flag: statusRef.current,
                 unit_name: x.unit?.label,
                 unit_type: x.unit?.other,
                 raw_material_unit: x.unit?.other,
@@ -178,7 +178,7 @@ const TransferReceiveForm = () => {
               guid: x.id,
               raw_material_id: x.raw_material?.value,
               unit_id: x.unit?.value,
-              status_flag: statusRef.current,
+              // status_flag: statusRef.current,
               unit_name: x.unit?.label,
               unit_type: x.unit?.other,
               raw_material_unit: x.unit?.other,
@@ -205,6 +205,7 @@ const TransferReceiveForm = () => {
           if (toUpdate?.length) {
             const toUpdateBody = {
               transfer_guid: id,
+              status_flag: statusRef.current,
               transfer_detail: toUpdate,
             }
 
