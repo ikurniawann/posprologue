@@ -14,6 +14,8 @@ export type FilterCOA = {
   account_name?: string
   set_brand_id?: boolean
   brand_id?: string
+  set_order_point?: boolean
+  order_point?: string[]
 }
 
 export const initialFilterCOA: BaseRequest<FilterCOA> = {
@@ -30,6 +32,8 @@ export const initialFilterCOA: BaseRequest<FilterCOA> = {
     account_name: '',
     set_brand_id: false,
     brand_id: '',
+    set_order_point: false,
+    order_point: [],
   },
   limit: 50,
   page: 1,
