@@ -1,20 +1,21 @@
-import { Modal, Spinner } from 'react-bootstrap'
-import { FC, useEffect, useState } from 'react'
-import { useSelectTreatmentModal } from '../core/_ModalProvider'
-import { FormattedNumber, IntlProvider } from 'react-intl'
+import {Modal, Spinner} from 'react-bootstrap'
+import {FC, useEffect, useState} from 'react'
+import {useSelectTreatmentModal} from '../core/_ModalProvider'
+import {FormattedNumber, IntlProvider} from 'react-intl'
 import clsx from 'clsx'
-import { KTIcon } from '@/_metronic/helpers'
-import { initialFilterProductVariantMobile, ProductVariantMobile } from '../core/_models'
-import { getProductPrice, getProductTreatments, getProductVariantMobile } from '../core/_requests'
+import {KTIcon} from '@/_metronic/helpers'
+import {initialFilterProductVariantMobile, ProductVariantMobile} from '../core/_models'
+import {getProductPrice, getProductTreatments, getProductVariantMobile} from '../core/_requests'
 
 type Props = {
   prevData: Array<ProductVariantMobile>
   onSave: (treatments: Array<ProductVariantMobile>) => void
   outlet_id: string
+  ids?: string
 }
 
-const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
-  const { show, closeModal } = useSelectTreatmentModal()
+const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => {
+  const {show, closeModal} = useSelectTreatmentModal()
 
   const [keyword, setKeyword] = useState<string>('')
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -35,7 +36,7 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
     try {
       const res = await getProductVariantMobile({
         ...initialFilterProductVariantMobile,
-        filter: { ...initialFilterProductVariantMobile.filter, set_outlet_id: true, outlet_id },
+        filter: {...initialFilterProductVariantMobile.filter, set_outlet_id: true, outlet_id},
         limit,
       })
       const total = res?.response?.total_data || 10
@@ -47,7 +48,7 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
       }
 
       setTreatments(res.response?.data || [])
-    } catch (error) { }
+    } catch (error) {}
   }
 
   useEffect(() => {
@@ -123,6 +124,7 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
       onHide={closeModal}
       className='modal fade'
       dialogClassName='h-200px'
+      id={`modal-dialog-select-treatment${ids ? `-${ids}` : ''}`}
     >
       <div className='modal-content'>
         <div className='modal-body'>
@@ -145,14 +147,15 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
             </div>
             <div className='col-12'>
               <div className='mh-250px d-flex flex-column overflow-auto mt-5'>
-                {isLoading ?
+                {isLoading ? (
                   <div className='d-flex justify-content-center'>
                     <Spinner
                       animation='border'
                       color='white'
-                      style={{ width: 50, height: 50, paddingTop: 5, paddingBottom: 5 }}
+                      style={{width: 50, height: 50, paddingTop: 5, paddingBottom: 5}}
                     />
-                  </div> :
+                  </div>
+                ) : (
                   filterTreatment().map((x) => {
                     const isSelected = selectedTreatment.find((v) => {
                       return v.sku === x.sku
@@ -163,14 +166,17 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
                         className='d-flex flex-row gap-3 justify-content-between align-items-center border-bottom py-3 pe-3 cursor-pointer'
                         onClick={selectTreatment(x)}
                       >
-                        <div className='d-flex flex-column' style={{ flex: 1 }}>
+                        <div className='d-flex flex-column' style={{flex: 1}}>
                           <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
                             {`${x.product?.name} - ${x.variant?.[0]?.variant}`}
                           </span>
                           <span>
                             <IntlProvider locale='id'>
                               Rp.{' '}
-                              <FormattedNumber value={x.price?.[0]?.sell_price || 0} currency='IDR' />
+                              <FormattedNumber
+                                value={x.price?.[0]?.sell_price || 0}
+                                currency='IDR'
+                              />
                             </IntlProvider>
                             {/* <span className='mx-3'>·</span>
                         <span>{x.} menit</span> */}
@@ -202,28 +208,31 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
                         )}
                       </div>
                     )
-                  })}
+                  })
+                )}
               </div>
-              {!isLoading && <button
-                className={clsx('btn w-100 mt-3', {
-                  'btn-secondary': !isSelectTreatmentValid(),
-                  'btn-primary': isSelectTreatmentValid(),
-                })}
-                disabled={selectedTreatment?.length === 0}
-                onClick={() =>
-                  onSave(
-                    selectedTreatment.map((x) => {
-                      if (x.qty) {
-                        return x
-                      }
+              {!isLoading && (
+                <button
+                  className={clsx('btn w-100 mt-3', {
+                    'btn-secondary': !isSelectTreatmentValid(),
+                    'btn-primary': isSelectTreatmentValid(),
+                  })}
+                  disabled={selectedTreatment?.length === 0}
+                  onClick={() =>
+                    onSave(
+                      selectedTreatment.map((x) => {
+                        if (x.qty) {
+                          return x
+                        }
 
-                      return { ...x, qty: 1 }
-                    })
-                  )
-                }
-              >
-                Simpan
-              </button>}
+                        return {...x, qty: 1}
+                      })
+                    )
+                  }
+                >
+                  Simpan
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -232,4 +241,4 @@ const SelectTreatmentModal: FC<Props> = ({ onSave, prevData, outlet_id }) => {
   )
 }
 
-export { SelectTreatmentModal }
+export {SelectTreatmentModal}
