@@ -12,7 +12,7 @@ type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
   onValueChange: any
   onCreateOption: any
-  onBlur: FocusEventHandler<HTMLInputElement>
+  onBlur?: FocusEventHandler<HTMLInputElement>
   isValid?: boolean
   isDisabled?: boolean
   errorMessage?: string
@@ -93,14 +93,14 @@ const DropdownTags: FC<Props> = ({
         placeholder={`Select ${label}`}
         loadOptions={loadOptions}
         value={currentValue}
-        onBlur={onBlur}
+        // onBlur={onBlur}
         onChange={(newValues) => onValueChange(newValues)}
         isDisabled={isDisabled}
         // isMulti
         isCreatable
         onCreateOption={onCreateOption}
       />
-      {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
+      {/* {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>} */}
     </div>
   )
 }

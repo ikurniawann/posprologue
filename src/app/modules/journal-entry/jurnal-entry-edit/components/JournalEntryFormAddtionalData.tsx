@@ -9,7 +9,8 @@ import {useEffect, useState} from 'react'
 type Props = {
   readOnly?: boolean
   currents?: any
-  onChange?: any
+  onChange?: any,
+  journalType: string
 }
 
 const initialForm = {
@@ -20,56 +21,58 @@ const initialForm = {
   remarks: '',
 }
 
-const loadCoa = async (inputValue: any, page: number) => {
-  try {
-    const requestBody = initialFilterCOA
-    requestBody!.filter!.set_account_name = inputValue !== ''
-    requestBody!.filter!.account_name = inputValue
-    requestBody!.limit = 10
-    requestBody!.page = page
-    const data = await getCoaDropdown(requestBody)
-
-    // Transform data to options format expected by react-select
-    const options =
-      data.response?.data?.map((item) => ({
-        value: item.id,
-        label: '(' + item?.account_code + ') ' + item?.account_name?.en,
-      })) || []
-
-    return {
-      options,
-      hasMore: page < (data?.response?.total_page || 1),
-      additional: {
-        page: page + 1,
-      },
-    }
-  } catch (error) {
-    console.error(error)
-    return {
-      options: [],
-      hasMore: false,
-    }
-  }
-}
-
-const loadOptionsCoa: any = async (q, _, additional) => {
-  const {page} = additional!
-  const {options: responseOptions, hasMore} = await loadCoa(q, page)
-
-  return {
-    options: responseOptions,
-    hasMore,
-    additional: {
-      page: page + 1,
-    },
-  }
-}
-
-const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onChange}) => {
+const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onChange, journalType}) => {
   const [formData, setFormData] = useState({
     // Initialize formData with an empty list
     items: [initialForm],
   })
+
+  const loadCoa = async (inputValue: any, page: number) => {
+    try {
+      const requestBody = initialFilterCOA
+      requestBody!.filter!.set_account_name = inputValue !== ''
+      requestBody!.filter!.account_name = inputValue
+      requestBody!.filter!.order_point = journalType === 'Expenses'? ['1', '6', '7', '9'] : [] 
+      requestBody!.filter!.set_order_point = journalType === 'Expenses' 
+      requestBody!.limit = 10
+      requestBody!.page = page
+      const data = await getCoaDropdown(requestBody)
+  
+      // Transform data to options format expected by react-select
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.id,
+          label: '(' + item?.account_code + ') ' + item?.account_name?.en,
+        })) || []
+  
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+  
+  const loadOptionsCoa: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadCoa(q, page)
+  
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
 
   const handleInputChange = (index, value, name: string) => {
     const updatedItems = [...formData.items]
@@ -139,6 +142,7 @@ const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onC
                     <DropdownSelectAsyncPaginate
                       loadOptions={loadOptionsCoa}
                       placeholder='Select Account'
+                      cacheUniqs={[journalType]}
                       value={
                         item.account_id !== ''
                           ? {label: item.account_name, value: item.account_id}

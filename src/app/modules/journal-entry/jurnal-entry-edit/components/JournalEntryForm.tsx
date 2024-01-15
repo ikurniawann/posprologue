@@ -31,7 +31,6 @@ const optionsJournalType = [
 const journalScheme = Yup.object().shape({
   outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
   journal_date: Yup.string().required('Journal date tidak boleh kosong'),
-  journal_type: Yup.string().required('Journal Type tidak boleh kosong'),
 })
 
 const journalInitialValue = {
@@ -128,7 +127,7 @@ const JournalEntryForm: FC = () => {
 
       const formattedDateTime = moment(values.journal_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
       values.brand_id = currentUser?.detail_data?.outlet?.brand_id ?? ''
-      values.journal_tag_id = (values.journal_tag_id as any)!.value
+      values.journal_tag_id = (values?.journal_tag_id as any)?.value
       values.journal_date = formattedDateTime
       values.detail = values.detail.filter((detail) => detail.account_id)
 
@@ -260,8 +259,8 @@ const JournalEntryForm: FC = () => {
               <div className='col-6 mb-10'>
                 <DropdownTags
                   label='Journal Tag'
-                  currentValue={values.journal_tag_id}
-                  onValueChange={(newValue) => setFieldValue('journal_tag', newValue)}
+                  currentValue={values?.journal_tag_id}
+                  onValueChange={(newValue) => setFieldValue('journal_tag_id', newValue)}
                   onCreateOption={(inputValue) => {
                     const body = {
                       parent_id: '',
@@ -269,15 +268,9 @@ const JournalEntryForm: FC = () => {
                       value: inputValue,
                     }
                     createMasterData(body).then(async () => {
-                      // const newData = await loadTags()
-                      // const guid = newData?.find((item) => item.label === inputValue)?.value
-
-                      // setFieldValue('tags', [...values.journal_tag, {label: inputValue, value: guid}])
+                      setValues({ ...values, journal_type: values.journal_type })
                     })
                   }}
-                  onBlur={handleBlur('tags')}
-                  errorMessage={touched?.journal_tag_id ? errors?.journal_tag_id?.toString() : ''}
-                  isValid={!Boolean(errors.journal_tag_id)}
                 />
               </div>
             </div>
@@ -285,6 +278,7 @@ const JournalEntryForm: FC = () => {
         </div>
         <JournalEntryFormAddtionalData
           currents={accounts}
+          journalType={values.journal_type}
           onChange={(value: any) => {
             setValues({ ...values, detail: value })
           }}
