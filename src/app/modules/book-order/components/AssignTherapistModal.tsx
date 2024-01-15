@@ -264,7 +264,7 @@ const AssignTherapistModal: FC<Props> = ({
 
   const doDeleteTreatment = async (skus: any) => {
     try {
-      const body = {skus}
+      const body = {sku: skus}
       const res = await deleteTreatment(order?.guid || '', body)
       if (res?.response === RESP.MSG_SUCCESS) {
         const treatments = form.treatment?.slice(0)
@@ -843,42 +843,45 @@ const AssignTherapistModal: FC<Props> = ({
           </div>
         </div>
       </Modal>
-      <SelectTreatmentModal
-        outlet_id={order?.outlet?.guid || ''}
-        prevData={form.treatment?.map(
-          (x) =>
-            ({
-              product: {...x.product},
-              sku: x.product?.varian_sku,
-              price: [
-                {
-                  sell_price: x.product?.sell_price,
-                },
-              ],
-              // sell_price: x.product?.sell_price,
-              qty: x.product?.qty,
-            } as ProductPrice)
-        )}
-        onSave={(data: Array<ProductPrice>) => {
-          setForm({
-            ...form,
-            treatment: data.map((x) => {
-              const obj = {
-                book_detail_guid: null,
-                product: {
-                  ...x.product,
-                  sell_price: x.price?.[0]?.sell_price,
-                  varian_sku: x.sku,
-                  qty: x.qty,
-                },
-              }
+      {show && (
+        <SelectTreatmentModal
+          outlet_id={order?.outlet?.guid || ''}
+          ids='assign'
+          prevData={form.treatment?.map(
+            (x) =>
+              ({
+                product: {...x.product},
+                sku: x.product?.varian_sku,
+                price: [
+                  {
+                    sell_price: x.product?.sell_price,
+                  },
+                ],
+                // sell_price: x.product?.sell_price,
+                qty: x.product?.qty,
+              } as ProductPrice)
+          )}
+          onSave={(data: Array<ProductPrice>) => {
+            setForm({
+              ...form,
+              treatment: data.map((x) => {
+                const obj = {
+                  book_detail_guid: null,
+                  product: {
+                    ...x.product,
+                    sell_price: x.price?.[0]?.sell_price,
+                    varian_sku: x.sku,
+                    qty: x.qty,
+                  },
+                }
 
-              return obj as any
-            }),
-          })
-          closeSelectTreatment()
-        }}
-      />
+                return obj as any
+              }),
+            })
+            closeSelectTreatment()
+          }}
+        />
+      )}
     </>
   )
 }

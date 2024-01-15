@@ -474,6 +474,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
       {show && (
         <SelectTreatmentModal
           outlet_id={outlet_id}
+          ids='cobacoba'
           prevData={treatments}
           onSave={(data: Array<ProductPrice>) => {
             setTreatments(data)
