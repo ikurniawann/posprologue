@@ -458,6 +458,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
       {show && (
         <SelectTreatmentModal
           outlet_id={outlet_id}
+          ids='walkin'
           prevData={treatments}
           onSave={(data: Array<ProductPrice>) => {
             setTreatments(data)

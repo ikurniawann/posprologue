@@ -40,3 +40,9 @@ export const getOutletWithStatus = (body: any): Promise<OutletWithStatusResponse
     .post<OutletWithStatusResponse>(`${BOOKING_ID_URL}/list/outlet-status`, body)
     .then((d) => d.data)
 }
+
+export const cancelBooking = (id: string): Promise<UpdateBookingResponse> => {
+  return axios
+    .put<UpdateBookingResponse>(`${BOOKING_ID_URL}/${id}/cancel`)
+    .then((d: AxiosResponse<UpdateBookingResponse>) => d.data)
+}
