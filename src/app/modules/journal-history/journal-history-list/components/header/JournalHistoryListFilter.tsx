@@ -15,6 +15,7 @@ import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { FilterDropdownCoa } from './FilterDropdownCoa'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { useAuth } from '@/app/modules/auth'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -23,9 +24,10 @@ type DatePickerProps = {
 
 const JournalHistoryListFilter = () => {
   const {updateState} = useQueryRequest()
+  const {currentUser} = useAuth()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [state, setState] = useState<DatePickerProps>({
-    start: moment().subtract(29, 'days'),
+    start: moment().subtract(5, 'days'),
     end: moment(),
   })
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
@@ -41,6 +43,11 @@ const JournalHistoryListFilter = () => {
 
   useEffect(() => {
     MenuComponent.reinitialization()
+
+    if(currentUser?.detail_data?.outlet){
+      setSelectedOutlet({value: currentUser?.detail_data?.outlet.outlet_id, label: currentUser?.detail_data?.outlet.outlet_name})
+    }
+
   }, [])
 
   const resetData = () => {
@@ -184,6 +191,7 @@ const JournalHistoryListFilter = () => {
                 currentValue={selectedOutlet}
                 onValueChange={(newValue) => {
                   setSelectedOutlet(newValue)
+                  console.log(newValue)
                   setFilterValue({
                     ...filterValue,
                     outlet_id: newValue.value,
@@ -232,8 +240,8 @@ const JournalHistoryListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Date Period:</label>
               <DateRangePicker
                 initialSettings={{
-                  startDate: state.start.toDate(),
-                  endDate: state.end.toDate(),
+                  startDate: new Date(),
+                  endDate: new Date(),
                   ranges: {
                     Today: [moment().toDate(), moment().toDate()],
                     Yesterday: [

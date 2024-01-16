@@ -24,12 +24,15 @@ const TransactionReportInvoice = () => {
 
   const getTransactionReport = async () => {
     filterReportTransaction!.outlet_guid = currentUser?.detail_data?.outlet?.outlet_id!
-
     try {
-      const res = await getReportTransactions(filterReportTransaction!)
+      const res = await getReportTransactions(
+          {...filterReportTransaction, 
+            start_date: moment(filterReportTransaction.start_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+            end_date: moment(filterReportTransaction!.end_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+          }!)
       setReportTransaction(res?.response?.data!)
       setReportTransactionResponse(res?.response?.data!)
-    } catch (error) { }
+    } catch (error) {}
   }
 
   useEffect(() => {
@@ -40,6 +43,8 @@ const TransactionReportInvoice = () => {
       getTransactionReport()
 
     }
+
+    console.log(start)
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [start, end])
