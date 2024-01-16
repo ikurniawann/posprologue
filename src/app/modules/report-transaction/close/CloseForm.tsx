@@ -63,7 +63,7 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
       values!.outlet_guid = reportTransactionResponse?.outlet?.outlet_guid!
       values!.start_date = start?.toDate()!
       values!.end_date = end?.toDate()!
-      values!.close_date = (values.close_date? (values.close_date + 'T00:00:00.000Z') : moment().format('YYYY-MM-DDT00:00:00.000Z')) 
+      // values!.close_date = (values.close_date? (values.close_date.replaceAll('T00:00:00.000Z', '') + 'T00:00:00.000Z') : (moment().format('YYYY-MM-DD').replaceAll('T00:00:00.000Z', '')+'T00:00:00.000Z')) 
       values!.transaction_id = reportTransactionResponse?.transaction_id!
       values!.transaction_summary = {
         total_transaction: reportTransactionResponse?.transaction_summary?.total_transaction || 0,
@@ -82,13 +82,14 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
         total_tax: reportTransactionResponse?.transaction_summary?.total_tax || 0,
         total_service: reportTransactionResponse?.transaction_summary?.total_service || 0,
       }
-
-      closingReportTransaction(values)
+      
+      closingReportTransaction({...values, close_date: (values.close_date? (values.close_date.replaceAll('T00:00:00.000Z', '') + 'T00:00:00.000Z') : (moment().format('YYYY-MM-DD').replaceAll('T00:00:00.000Z', '')+'T00:00:00.000Z'))})
         .then((data) => {
           if (data?.response?.code === RESP.SUCCESS) {
             setStart(null)
             setEnd(null)
             closeModal()
+            setFieldValue('close_date', '')
             swal!.fire({
               title: 'Close success',
               icon: 'success',

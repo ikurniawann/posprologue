@@ -93,6 +93,7 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
     return (
       <AsyncPaginate
         key={selectKey}
+        debounceTimeout={1000}
         styles={{
           control: (provided) => ({
             ...provided,
@@ -148,6 +149,7 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
     return (
       <CreatableAsyncPaginate
         key={selectKey}
+        debounceTimeout={1000}
         styles={{
           option: (provided) => ({
             ...provided,
@@ -198,6 +200,7 @@ const DropdownSelectAsyncPaginate: FC<Props> = ({
   return (
     <AsyncPaginate
       key={selectKey}
+      debounceTimeout={1000}
       styles={{
         option: (provided) => ({
           ...provided,

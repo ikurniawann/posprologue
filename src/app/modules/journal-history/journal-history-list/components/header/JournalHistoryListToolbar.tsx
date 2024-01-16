@@ -5,12 +5,13 @@ import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
 import moment from 'moment'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { FilterDropdownCoa } from './FilterDropdownCoa'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { useAuth } from '@/app/modules/auth'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -19,10 +20,11 @@ type DatePickerProps = {
 
 const JournalHistoryListToolbar = () => {
   const {updateState} = useQueryRequest()
+  const {currentUser} = useAuth()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
 
   const [state, setState] = useState<DatePickerProps>({
-    start: moment().subtract(29, 'days'),
+    start: moment(),
     end: moment(),
   })
 
@@ -92,6 +94,24 @@ const JournalHistoryListToolbar = () => {
       return []
     }
   }
+
+  useEffect(() => {
+
+    if(currentUser?.detail_data?.outlet){
+      setSelectedOutlet({value: currentUser?.detail_data?.outlet.outlet_id, label: currentUser?.detail_data?.outlet.outlet_name})
+      updateState({
+        filter: {
+          ...filterValue, 
+          set_outlet_id: Boolean(currentUser?.detail_data?.outlet.outlet_id), 
+          outlet_id: currentUser?.detail_data?.outlet.outlet_id, 
+          set_outlet_name: Boolean(currentUser?.detail_data?.outlet.outlet_name),
+          outlet_name: currentUser?.detail_data?.outlet.outlet_name
+        },
+        ...updateState, 
+      })
+    }
+
+  }, [])
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
