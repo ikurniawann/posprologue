@@ -137,6 +137,7 @@ const JournalEntryForm: FC = () => {
         .then((data) => {
           setLoading(false)
           if (data?.response?.code === RESP.SUCCESS) {
+            setSelectedOutlet(null)
             setValues(journalInitialValue)
             setAccounts([])
             setThumbnailImages([])

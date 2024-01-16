@@ -112,8 +112,8 @@ export interface TransactionSummary {
 
 export interface FilterReportTransaction {
   outlet_guid?: string
-  start_date?: Date
-  end_date?: Date
+  start_date?: any
+  end_date?: any
 }
 
 export interface FilterReportTransactionClosed {
