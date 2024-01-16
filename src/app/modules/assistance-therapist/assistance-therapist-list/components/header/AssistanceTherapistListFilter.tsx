@@ -77,6 +77,7 @@ const AssistanceTherapistListFilter = () => {
               : []
             : [],
       },
+      page: 1,
       ...updateState,
     })
   }
@@ -84,6 +85,7 @@ const AssistanceTherapistListFilter = () => {
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

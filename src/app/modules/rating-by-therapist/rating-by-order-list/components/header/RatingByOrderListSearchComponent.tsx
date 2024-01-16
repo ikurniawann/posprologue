@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilterRatingByTherapist} from '../../../core/_models'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilterRatingByTherapist } from '../../../core/_models'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {initialFilter} from '../../../core/_models'
 
@@ -24,6 +24,7 @@ const RatingByOrderListSearchComponent = () => {
             employee_name_value: searchTerm,
             set_employee_name: Boolean(searchTerm),
           },
+          page: 1,
           ...updateState,
         })
       }
@@ -51,4 +52,5 @@ const RatingByOrderListSearchComponent = () => {
   )
 }
 
-export {RatingByOrderListSearchComponent}
+export { RatingByOrderListSearchComponent }
+

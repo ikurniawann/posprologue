@@ -94,6 +94,7 @@ const TransactionHistoryListFilter = () => {
           : '',
         set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
       },
+      page: 1,
       ...updateState,
     })
   }
@@ -101,6 +102,7 @@ const TransactionHistoryListFilter = () => {
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

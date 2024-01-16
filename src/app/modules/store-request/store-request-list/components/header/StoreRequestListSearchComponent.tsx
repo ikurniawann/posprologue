@@ -24,6 +24,7 @@ const StoreRequestListSearchComponent = () => {
             set_transfer_number: Boolean(searchTerm),
             transfer_number: searchTerm,
           },
+          page: 1,
           ...updateState,
         })
       }

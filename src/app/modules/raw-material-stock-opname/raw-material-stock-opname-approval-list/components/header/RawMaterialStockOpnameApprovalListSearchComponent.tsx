@@ -1,9 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
-import { RawMaterialStockOpnameApprovalListToolbar } from './RawMaterialStockOpnameApprovalListToolbar'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const RawMaterialStockOpnameApprovalListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -17,7 +16,11 @@ const RawMaterialStockOpnameApprovalListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({filter: {...initialFilter.filter, raw_material_id: searchTerm}, ...updateState})
+        updateState({
+          filter: {...initialFilter.filter, raw_material_id: searchTerm},
+          page: 1,
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
@@ -42,4 +45,5 @@ const RawMaterialStockOpnameApprovalListSearchComponent = () => {
   )
 }
 
-export {RawMaterialStockOpnameApprovalListSearchComponent}
+export { RawMaterialStockOpnameApprovalListSearchComponent }
+

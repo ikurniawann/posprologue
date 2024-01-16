@@ -18,6 +18,7 @@ const ChartOfAccountSearchComponent = () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: { ...initialFilter.filter, account_name: searchTerm, set_account_name: Boolean(searchTerm), account_code: searchTerm, set_account_code: Boolean(searchTerm)  },
+          page: 1,
           ...updateState,
         })
         // transactionHistoryDummy.filter((value, index) => value.employee === searchTerm);

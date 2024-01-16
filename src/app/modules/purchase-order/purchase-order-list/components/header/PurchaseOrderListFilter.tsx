@@ -1,21 +1,18 @@
-import {useEffect, useMemo, useState} from 'react'
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {initialQueryState, KTIcon} from '@/_metronic/helpers'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import {FilterDropdownCategory} from '@/app/modules/product-stock/product-stock-list/components/header/FilterDropdownCategory'
-import {FilterDropdownOutlet} from './FilterDropdownOutlet'
-import {FilterDropdownEmployee} from './FilterDropdownEmployee'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {FilterDropdownSupplier} from './FilterDropdownSupplier'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import moment from 'moment'
-import {FilterDropdownStatus} from './FilterDropdownStatus'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilterPurchaseOrder} from '../../../core/_models'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { useAuth } from '@/app/modules/auth'
 import clsx from 'clsx'
-import {useAuth} from '@/app/modules/auth'
+import moment from 'moment'
+import { useEffect, useMemo, useState } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilterPurchaseOrder } from '../../../core/_models'
+import { FilterDropdownEmployee } from './FilterDropdownEmployee'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { FilterDropdownStatus } from './FilterDropdownStatus'
+import { FilterDropdownSupplier } from './FilterDropdownSupplier'
 
 const PurchaseOrderListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -58,12 +55,13 @@ const PurchaseOrderListFilter = () => {
     setStartDate(moment())
     setEndDate(moment())
     setStatus(null)
-    updateState({filter: initialFilterPurchaseOrder.filter})
+    updateState({filter: initialFilterPurchaseOrder.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -280,4 +278,5 @@ const PurchaseOrderListFilter = () => {
   )
 }
 
-export {PurchaseOrderListFilter}
+export { PurchaseOrderListFilter }
+

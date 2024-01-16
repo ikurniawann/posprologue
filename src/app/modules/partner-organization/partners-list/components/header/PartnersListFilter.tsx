@@ -25,12 +25,13 @@ const PartnersListFilter = () => {
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

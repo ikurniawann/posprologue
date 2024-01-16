@@ -1,15 +1,12 @@
-import clsx from 'clsx'
-import moment from 'moment'
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../_metronic/helpers'
-import {initialFilter} from '../../../core/_models'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
+import { KTIcon } from '../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const ForecastTargetSalesListFilter = () => {
@@ -58,12 +55,13 @@ const ForecastTargetSalesListFilter = () => {
   const resetData = () => {
     setSelectedOutlet(null)
     setFilterValue(initialFilter.filter)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -167,4 +165,5 @@ const ForecastTargetSalesListFilter = () => {
   )
 }
 
-export {ForecastTargetSalesListFilter}
+export { ForecastTargetSalesListFilter }
+

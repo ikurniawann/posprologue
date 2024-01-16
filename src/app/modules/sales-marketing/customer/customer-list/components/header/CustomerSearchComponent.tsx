@@ -1,11 +1,11 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '../../../../../../../_metronic/helpers'
-import { initialFilter } from '../../../core/_models'
+import { useEffect, useState } from 'react'
+import { KTIcon, useDebounce } from '../../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const CustomerSearchComponent = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -17,7 +17,12 @@ const CustomerSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: { ...initialFilter.filter, full_name: searchTerm, set_full_name: Boolean(searchTerm) },
+          filter: {
+            ...initialFilter.filter,
+            full_name: searchTerm,
+            set_full_name: Boolean(searchTerm),
+          },
+          page: 1,
           ...updateState,
         })
       }
@@ -45,4 +50,5 @@ const CustomerSearchComponent = () => {
   )
 }
 
-export {CustomerSearchComponent}
+export { CustomerSearchComponent }
+

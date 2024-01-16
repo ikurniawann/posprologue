@@ -18,6 +18,7 @@ const RawMaterialListSearchComponent = ({searchName, onSearchNameChange}) => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: {...initialFilter.filter, name: searchTerm, set_name: true},
+          page: 1,
           ...updateState,
         })
       }

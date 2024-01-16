@@ -1,18 +1,15 @@
-import clsx from 'clsx'
-import moment from 'moment'
-import {useEffect, useState} from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../../_metronic/helpers'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
-import {getJobDropdown} from '@/app/core/master-data/job/_requests'
-import {initialFilterJob} from '@/app/core/master-data/job/_models'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
-import {FilterDropdownBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
-import {FilterDropdownSubBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownSubBrand'
+import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import { getJobDropdown } from '@/app/core/master-data/job/_requests'
+import { FilterDropdownOutlet } from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
+import { FilterDropdownBrand } from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
+import moment from 'moment'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
+import { KTIcon } from '../../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -46,12 +43,13 @@ const EmployeeListFilter = () => {
     setFilterValue(initialFilter.filter)
     setOutlet(null)
     setBrand(null)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -274,4 +272,5 @@ const EmployeeListFilter = () => {
   )
 }
 
-export {EmployeeListFilter}
+export { EmployeeListFilter }
+

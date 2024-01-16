@@ -18,6 +18,7 @@ const JournalHistorySearchComponent = () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: { ...initialFilter.filter, journal_number: searchTerm, set_journal_number: Boolean(searchTerm) },
+          page: 1,
           ...updateState,
         })
       }
