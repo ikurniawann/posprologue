@@ -17,13 +17,13 @@ const GeneralLedgerDescriptionCell: FC<Props> = ({ generalLedger }) => {
               className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
               style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}
             >
-              <label style={{ paddingLeft: '0.75rem'}}>{detail?.remarks === ''? '--' : detail?.remarks }</label>
+              <label style={{ paddingLeft: '0.75rem'}}>{detail?.remarks? detail?.remarks : '-' }</label>
             </div>
           )
         }
         return (
           <div key={detail.id} className='w-100 py-3 d-flex align-items-center' style={{ flex: 1 }}>
-            <label style={{ paddingLeft: '0.75rem'}}>{detail?.remarks === ''? '--' : detail?.remarks }</label>
+            <label style={{ paddingLeft: '0.75rem'}}>{detail?.remarks? detail?.remarks : '-' }</label>
           </div>
         )
       })}
