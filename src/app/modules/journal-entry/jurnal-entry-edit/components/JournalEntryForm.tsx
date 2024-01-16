@@ -20,6 +20,8 @@ import { JournalEntryFormAddtionalData } from './JournalEntryFormAddtionalData'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { DropdownTags } from './DropdownTags'
 import { createMasterData } from '@/app/core/master-data/_requests'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { toast } from 'react-toastify'
 
 
 const optionsJournalType = [
@@ -134,19 +136,24 @@ const JournalEntryForm: FC = () => {
       createJournal(values)
         .then((data) => {
           setLoading(false)
-          setValues(journalInitialValue)
-          setAccounts([])
-          setThumbnailImages([])
-          setThumbnailPreviewImages([])
-          swal!.fire({
-            title: 'Congratulations, the transaction was successfully made!',
-            icon: 'success',
-            buttonsStyling: false,
-            confirmButtonText: 'Ok',
-            customClass: {
-              confirmButton: 'btn fw-bold btn-success',
-            },
-          })
+          if (data?.response?.code === RESP.SUCCESS) {
+            setValues(journalInitialValue)
+            setAccounts([])
+            setThumbnailImages([])
+            setThumbnailPreviewImages([])
+
+            swal!.fire({
+              title: 'Congratulations, the transaction was successfully made!',
+              icon: 'success',
+              buttonsStyling: false,
+              confirmButtonText: 'Ok',
+              customClass: {
+                confirmButton: 'btn fw-bold btn-success',
+              },
+            })
+            return
+          }
+          toast.error(data?.response?.message_en)
           // navigate('/finance-of-accounting/journal-history/list')
         })
         .catch((err) => {
@@ -164,7 +171,7 @@ const JournalEntryForm: FC = () => {
     (accumulator, currentValue) => accumulator + currentValue.credit,
     0
   )
-  const validationSum = sumCredit === sumDebit
+  const validationSum = sumCredit === sumDebit 
 
   const onDrop = useCallback((acceptedFiles) => {
     processFile(acceptedFiles)
