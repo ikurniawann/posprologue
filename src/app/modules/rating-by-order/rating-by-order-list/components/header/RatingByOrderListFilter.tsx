@@ -61,12 +61,13 @@ const RatingByOrderListFilter = () => {
     setOutlet(null)
     setEmployee(null)
     setRating(null)
-    updateState({filter: initialFilterRating.filter})
+    updateState({filter: initialFilterRating.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

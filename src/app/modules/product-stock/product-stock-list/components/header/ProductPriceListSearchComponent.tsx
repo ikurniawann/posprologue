@@ -19,7 +19,8 @@ const ProductPriceListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && keyword !== undefined) {
-        updateState({filter: {...initialFilter.filter, name: keyword}, ...updateState})
+        updateState({filter: {...initialFilter.filter, name: keyword},
+          page: 1, ...updateState})
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

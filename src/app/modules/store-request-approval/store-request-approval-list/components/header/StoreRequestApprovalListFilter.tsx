@@ -46,6 +46,7 @@ const StoreRequestApprovalListFilter = () => {
           outlet_id: userOutlet?.outlet_id,
           set_outlet_id: Boolean(userOutlet?.outlet_id),
         },
+        page: 1,
         ...updateState,
       })
     }
@@ -71,6 +72,7 @@ const StoreRequestApprovalListFilter = () => {
         outlet_id: userOutlet?.outlet_id,
         set_outlet_id: Boolean(userOutlet?.outlet_id),
       },
+      page: 1,
       ...updateState,
     })
   }
@@ -78,6 +80,7 @@ const StoreRequestApprovalListFilter = () => {
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

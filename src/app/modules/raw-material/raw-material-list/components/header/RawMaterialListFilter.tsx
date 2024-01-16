@@ -1,14 +1,13 @@
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {initialFilter} from '../../../core/_models'
-import {getRawMaterials} from '../../../core/_requests'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {getRawMaterialCategories} from '@/app/modules/raw-material-category/core/_requests'
-import Select, {components} from 'react-select'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
+import { getRawMaterialCategories } from '@/app/modules/raw-material-category/core/_requests'
 import clsx from 'clsx'
+import { useEffect, useState } from 'react'
+import Select, { components } from 'react-select'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilter } from '../../../core/_models'
+import { getRawMaterials } from '../../../core/_requests'
 
 const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
   const {updateState} = useQueryRequest()
@@ -24,12 +23,13 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -284,4 +284,5 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
   )
 }
 
-export {RawMaterialListFilter}
+export { RawMaterialListFilter }
+

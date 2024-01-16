@@ -15,6 +15,7 @@ import OrderWrapper from '../modules/order/Order'
 import RatingWrapper from '../modules/rating/Rating'
 import {PrivateRoutes} from './PrivateRoutes'
 import OrderSelectOutletWrapper from '../modules/order/OrderSelectOutlet'
+import PrivacyPolicyPage from '../modules/privacy-policy/PrivacyPolicyPage'
 
 /**
  * Base URL of the website.
@@ -34,6 +35,7 @@ const AppRoutes: FC = () => {
           <Route path='forgot-password/:id' element={<ForgotPasswordWrapper />} />
           <Route path='order/:id' element={<OrderWrapper />} />
           <Route path='order' element={<OrderSelectOutletWrapper />} />
+          <Route path='privacy-policy' element={<PrivacyPolicyPage />} />
           <Route path='rating/:id' element={<RatingWrapper />} />
           {currentUser && token ? (
             <>

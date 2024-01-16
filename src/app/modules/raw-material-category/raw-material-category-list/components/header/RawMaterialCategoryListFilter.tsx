@@ -1,9 +1,9 @@
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {initialFilter} from '../../../core/_models'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilter } from '../../../core/_models'
 
 const RawMaterialCategoryListFilter = ({searchName, onSearchNameChange}) => {
   const {updateState} = useQueryRequest()
@@ -16,12 +16,13 @@ const RawMaterialCategoryListFilter = ({searchName, onSearchNameChange}) => {
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -138,4 +139,5 @@ const RawMaterialCategoryListFilter = ({searchName, onSearchNameChange}) => {
   )
 }
 
-export {RawMaterialCategoryListFilter}
+export { RawMaterialCategoryListFilter }
+

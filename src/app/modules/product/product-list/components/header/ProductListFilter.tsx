@@ -1,11 +1,11 @@
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {initialQueryState, KTIcon} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {initialFilter} from '../../../core/_models'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import {FilterDropdownCategory} from '@/app/modules/product-stock/product-stock-list/components/header/FilterDropdownCategory'
+import { FilterDropdownCategory } from '@/app/modules/product-stock/product-stock-list/components/header/FilterDropdownCategory'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilter } from '../../../core/_models'
 
 const ProductListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -20,12 +20,13 @@ const ProductListFilter = () => {
   const resetData = () => {
     setFilterValue(initialFilter.filter)
     setCategory(null)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -155,4 +156,5 @@ const ProductListFilter = () => {
   )
 }
 
-export {ProductListFilter}
+export { ProductListFilter }
+

@@ -23,6 +23,7 @@ const PurchaseOrderListSearchComponent = () => {
             set_reference_document: Boolean(searchTerm),
             reference_document: searchTerm,
           },
+          page: 1,
           ...updateState,
         })
       }

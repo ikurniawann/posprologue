@@ -45,6 +45,7 @@ const ContractListFilter = () => {
         set_expiring_in_month: false,
         expiring_in_month: 2,
       },
+      page: 1,
       ...updateState,
     })
   }

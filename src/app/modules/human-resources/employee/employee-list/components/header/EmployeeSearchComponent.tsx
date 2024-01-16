@@ -22,6 +22,7 @@ const EmployeeSearchComponent = () => {
             fullname: searchTerm,
             set_fullname: Boolean(searchTerm),
           },
+          page:1,
           // filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm), nickname: searchTerm, set_nickname: Boolean(searchTerm), email: searchTerm, set_email: Boolean(searchTerm), phone_number: searchTerm, set_phone_number: Boolean(searchTerm) },
           ...updateState,
         })

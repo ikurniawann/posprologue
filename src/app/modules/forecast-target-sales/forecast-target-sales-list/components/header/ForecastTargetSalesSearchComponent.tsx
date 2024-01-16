@@ -20,6 +20,7 @@ const ForecastTargetSalesSearchComponent = () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: { ...initialFilter.filter, year: parseInt(searchTerm), set_year: Boolean(searchTerm) },
+          page: 1,
           ...updateState,
         })
       }

@@ -35,6 +35,7 @@ const ChartOfAccountListFilter = () => {
       filter: {
         ...initialFilter.filter,
       },
+      page: 1,
       ...updateState,
     })
   }
@@ -45,6 +46,7 @@ const ChartOfAccountListFilter = () => {
         ...filterValue,
         // set_invoice_date_range: Boolean(filterValue?.invoice_date_range_from!) && Boolean(filterValue?.invoice_date_range_to!)
       },
+      page: 1,
       ...updateState,
     })
   }

@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilterReceivePurchaseOrder} from '../../../core/_models'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilterReceivePurchaseOrder } from '../../../core/_models'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {initialFilter} from '../../../core/_models'
 
@@ -24,6 +24,7 @@ const PurchaseOrderListSearchComponent = () => {
             set_receive_number: Boolean(searchTerm),
             receive_number: searchTerm,
           },
+          page: 1,
           ...updateState,
         })
       }
@@ -51,4 +52,5 @@ const PurchaseOrderListSearchComponent = () => {
   )
 }
 
-export {PurchaseOrderListSearchComponent}
+export { PurchaseOrderListSearchComponent }
+

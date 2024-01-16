@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 import { RawMaterialStockListToolbar } from './RawMaterialStockListToolbar'
 
 const RawMaterialStockListSearchComponent = () => {
@@ -18,11 +18,18 @@ const RawMaterialStockListSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         const parsedJsonObject = JSON.parse(localStorage!.getItem('raw_material_stock_filter')!)
-        if(parsedJsonObject){
+        if (parsedJsonObject) {
           initialFilter.filter!.outlet_id = parsedJsonObject?.outlet_id!
         }
-        updateState({filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)}, ...updateState})
-        localStorage.setItem('raw_material_stock_filter', JSON.stringify({...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)}))
+        updateState({
+          filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)},
+          page: 1,
+          ...updateState,
+        })
+        localStorage.setItem(
+          'raw_material_stock_filter',
+          JSON.stringify({...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)})
+        )
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
@@ -49,4 +56,5 @@ const RawMaterialStockListSearchComponent = () => {
   )
 }
 
-export {RawMaterialStockListSearchComponent}
+export { RawMaterialStockListSearchComponent }
+
