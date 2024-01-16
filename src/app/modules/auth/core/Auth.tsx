@@ -106,6 +106,7 @@ const AuthInit: FC<WithChildren> = ({children}) => {
     return (
       !location?.pathname?.startsWith('/order') &&
       !location?.pathname?.startsWith('/rating/') &&
+      !location?.pathname?.startsWith('/privacy-policy') &&
       !location?.pathname?.startsWith('/forgot-password/')
     )
   }, [location])
