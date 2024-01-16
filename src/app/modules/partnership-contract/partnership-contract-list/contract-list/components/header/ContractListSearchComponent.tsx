@@ -23,6 +23,7 @@ const ContractListSearchComponent = () => {
             outlet_guid: selectedOutlet.value,
             set_outlet_guid: Boolean(selectedOutlet.value),
           },
+          page: 1,
           ...updateState,
         })
       }

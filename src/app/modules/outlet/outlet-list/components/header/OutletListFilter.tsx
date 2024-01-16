@@ -65,6 +65,7 @@ const OutletListFilter = () => {
         set_city_id: false,
         city_id: '',
       },
+      page: 1,
       ...updateState,
     })
   }
@@ -84,6 +85,7 @@ const OutletListFilter = () => {
         set_city_id: Boolean(selectedCity),
         city_id: selectedCity && selectedCity.value,
       },
+      page: 1,
       ...updateState,
     })
   }

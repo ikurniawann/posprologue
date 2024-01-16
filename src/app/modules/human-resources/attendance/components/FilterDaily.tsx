@@ -32,6 +32,7 @@ const FilterDaily = () => {
         set_employee_id: Boolean(selectedEmployee),
         employee_id: selectedEmployee ? [selectedEmployee.value] : [],
       },
+      page: 1,
       ...updateState,
     })
   }

@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const RawMaterialCategoryListSearchComponent = ({searchName, onSearchNameChange}) => {
   const {updateState} = useQueryRequest()
@@ -18,6 +18,7 @@ const RawMaterialCategoryListSearchComponent = ({searchName, onSearchNameChange}
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: {...initialFilter.filter, name: searchTerm, set_name: true},
+          page: 1,
           ...updateState,
         })
       }
@@ -51,4 +52,5 @@ const RawMaterialCategoryListSearchComponent = ({searchName, onSearchNameChange}
   )
 }
 
-export {RawMaterialCategoryListSearchComponent}
+export { RawMaterialCategoryListSearchComponent }
+

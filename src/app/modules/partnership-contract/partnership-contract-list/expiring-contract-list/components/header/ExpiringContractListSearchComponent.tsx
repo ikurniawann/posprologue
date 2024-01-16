@@ -18,6 +18,7 @@ const ExpiringContractListSearchComponent = () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: {...initialFilterOutletContract.filter, outlet_guid: searchTerm, set_outlet_guid: Boolean(searchTerm)},
+          page: 1,
           ...updateState,
         })
       }

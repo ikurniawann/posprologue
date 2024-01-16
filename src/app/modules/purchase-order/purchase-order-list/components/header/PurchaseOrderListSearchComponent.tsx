@@ -24,6 +24,7 @@ const PurchaseOrderListSearchComponent = () => {
             set_po_number: Boolean(searchTerm),
             po_number: searchTerm,
           },
+          page: 1,
           ...updateState,
         })
       }

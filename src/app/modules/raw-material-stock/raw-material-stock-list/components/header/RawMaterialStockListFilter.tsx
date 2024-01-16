@@ -31,7 +31,8 @@ const RawMaterialStockListFilter= () => {
       initialFilter.filter!.outlet_id = parsedJsonObject?.outlet_id!
     }
     setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    updateState({ filter: initialFilter.filter ,
+      page: 1,})
     localStorage.setItem('raw_material_stock_filter', JSON.stringify(initialFilter.filter))
   }
 
@@ -51,6 +52,7 @@ const RawMaterialStockListFilter= () => {
     
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
     localStorage.setItem('raw_material_stock_filter', JSON.stringify(filterValue))

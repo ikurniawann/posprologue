@@ -47,7 +47,7 @@ const JournalHistoryListFilter = () => {
     setSelectedOutlet(null)
     setSelectedCoa(null)
     setFilterValue(initialFilter.filter)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
@@ -58,6 +58,7 @@ const JournalHistoryListFilter = () => {
     filterValue!.set_journal_date_range = true
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

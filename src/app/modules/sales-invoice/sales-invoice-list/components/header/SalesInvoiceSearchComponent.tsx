@@ -22,6 +22,7 @@ const SalesInvoiceSearchComponent = () => {
             invoice_number: searchTerm,
             set_invoice_number: Boolean(searchTerm),
           },
+          page: 1,
           ...updateState,
         })
       }

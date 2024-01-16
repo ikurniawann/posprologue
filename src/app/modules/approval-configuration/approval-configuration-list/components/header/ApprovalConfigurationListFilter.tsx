@@ -1,16 +1,15 @@
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers/components/KTIcon'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {useEffect, useState} from 'react'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
-import {FilterDropdownOutlet} from './FilterDropdownOutlet'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const ApprovalConfigurationListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -23,12 +22,13 @@ const ApprovalConfigurationListFilter = () => {
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -254,4 +254,5 @@ const ApprovalConfigurationListFilter = () => {
   )
 }
 
-export {ApprovalConfigurationListFilter}
+export { ApprovalConfigurationListFilter }
+

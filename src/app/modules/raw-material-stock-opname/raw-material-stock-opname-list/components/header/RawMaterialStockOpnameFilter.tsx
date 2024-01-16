@@ -1,16 +1,15 @@
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { initialFilterEmployee } from '@/app/core/employee/_model'
 import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import { FilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
 import moment from 'moment'
 import { useEffect, useState } from 'react'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -18,12 +17,12 @@ type DatePickerProps = {
 }
 
 const optionsStockStatus = [
-  { value: '1', label: 'Below Minimum' },
-  { value: '2', label: 'Normal' },
+  {value: '1', label: 'Below Minimum'},
+  {value: '2', label: 'Normal'},
 ]
 
 const RawMaterialStockOpnameFilter = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
@@ -32,10 +31,10 @@ const RawMaterialStockOpnameFilter = () => {
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({ start, end })
+    setState({start, end})
   }
 
-  const { start, end } = state
+  const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   useEffect(() => {
@@ -44,12 +43,13 @@ const RawMaterialStockOpnameFilter = () => {
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter })
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -84,7 +84,7 @@ const RawMaterialStockOpnameFilter = () => {
       console.error(error)
       return {
         options: [],
-        hasMore: false
+        hasMore: false,
       }
     }
   }
@@ -166,13 +166,19 @@ const RawMaterialStockOpnameFilter = () => {
               <DropdownSelectAsyncPaginate
                 key={'employees'}
                 loadOptions={loadOptions}
-                value={filterValue?.created_by_guid ? { label: filterValue?.created_by, value: filterValue?.created_by_guid } : null}
-                onChange={(e: any) => setFilterValue({
-                  ...filterValue,
-                  created_by: e.label,
-                  created_by_guid: e.value,
-                  set_created_by: true,
-                })}
+                value={
+                  filterValue?.created_by_guid
+                    ? {label: filterValue?.created_by, value: filterValue?.created_by_guid}
+                    : null
+                }
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    created_by: e.label,
+                    created_by_guid: e.value,
+                    set_created_by: true,
+                  })
+                }
                 placeholder='Select Employee'
               />
             </div>
@@ -211,3 +217,4 @@ const RawMaterialStockOpnameFilter = () => {
 }
 
 export { RawMaterialStockOpnameFilter }
+

@@ -66,6 +66,7 @@ const StoreRequestReceiveListFilter = () => {
       setOutlet(null)
       updateState({
         filter: filterValue,
+        page: 1,
         ...updateState,
       })
     } else {
@@ -75,6 +76,7 @@ const StoreRequestReceiveListFilter = () => {
           outlet_id_value: userOutlet?.outlet_id,
           set_outlet_id: true,
         },
+        page: 1,
         ...updateState,
       })
     }
@@ -83,6 +85,7 @@ const StoreRequestReceiveListFilter = () => {
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

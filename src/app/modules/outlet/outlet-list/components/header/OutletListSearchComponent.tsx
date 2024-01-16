@@ -18,6 +18,7 @@ const OutletListSearchComponent = () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: {...initialFilterOutlet.filter, name: searchTerm, set_name: Boolean(searchTerm)},
+          page: 1,
           ...updateState,
         })
       }
