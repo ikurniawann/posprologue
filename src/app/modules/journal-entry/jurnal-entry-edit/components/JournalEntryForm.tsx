@@ -17,6 +17,16 @@ import * as Yup from 'yup'
 import { createJournal } from '../../core/_requests'
 import { DropdownOutlet } from './DropdownOutlet'
 import { JournalEntryFormAddtionalData } from './JournalEntryFormAddtionalData'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { DropdownTags } from './DropdownTags'
+import { createMasterData } from '@/app/core/master-data/_requests'
+
+
+const optionsJournalType = [
+  { value: 'Beginning Balance', label: 'Beginning Balance' },
+  { value: 'Journal Entry', label: 'Journal Entry' },
+  { value: 'Expenses', label: 'Expenses' },
+]
 
 const journalScheme = Yup.object().shape({
   outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
@@ -27,6 +37,7 @@ const journalInitialValue = {
   brand_id: '',
   outlet_id: '',
   outlet_name: '',
+  journal_tag_id: null,
   journal_type: 'Journal Entry',
   journal_date: moment().format('yyyy-MM-DD'),
   document_reference: '',
@@ -70,18 +81,18 @@ const loadOutlet = async (inputValue: any) => {
 }
 
 const JournalEntryForm: FC = () => {
-  const {isView} = useParams() // Access the user ID from the URL
+  const { isView } = useParams() // Access the user ID from the URL
   const date = new Date()
   const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
   const [thumbnailImages, setThumbnailImages] = useState<any>([])
   const [isLoading, setLoading] = useState<boolean>(false)
-  const {swal} = useSwal()
+  const { swal } = useSwal()
   const navigate = useNavigate()
   const [accounts, setAccounts] = useState<any>([])
-  const {currentUser} = useAuth()
+  const { currentUser } = useAuth()
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues, touched} = useFormik({
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue, touched } = useFormik({
     validationSchema: journalScheme,
     initialValues: journalInitialValue,
     onSubmit: async (values) => {
@@ -116,6 +127,7 @@ const JournalEntryForm: FC = () => {
 
       const formattedDateTime = moment(values.journal_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
       values.brand_id = currentUser?.detail_data?.outlet?.brand_id ?? ''
+      values.journal_tag_id = (values?.journal_tag_id as any)?.value
       values.journal_date = formattedDateTime
       values.detail = values.detail.filter((detail) => detail.account_id)
 
@@ -158,7 +170,7 @@ const JournalEntryForm: FC = () => {
     processFile(acceptedFiles)
   }, [])
 
-  const {getInputProps} = useDropzone({
+  const { getInputProps } = useDropzone({
     onDrop,
   })
 
@@ -217,20 +229,58 @@ const JournalEntryForm: FC = () => {
                   <SingleDatePicker
                     startDate={moment().format('MM/dd/yyyy')}
                     onCallback={(start) => {
-                      setValues({...values, journal_date: moment(start).format('yyyy-MM-DD')})
+                      setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })
                     }}
                     placeholder='Select Journal Date'
                   />
                   <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                 </div>
               </div>
+              <div className='col-6 mb-10'>
+                <label className='form-label required'>Journal Type</label>
+                <DropdownSelect
+                  options={optionsJournalType}
+                  placeholder='Select Journal Type'
+                  isValid={!Boolean(errors?.journal_type)}
+                  errorMessage={errors?.journal_type}
+                  value={
+                    values.journal_type
+                      ? {
+                        label:
+                          values?.journal_type?.charAt(0)?.toUpperCase() +
+                          values?.journal_type?.slice(1),
+                        value: values.journal_type,
+                      }
+                      : null
+                  }
+                  onChange={(e: any) => setValues({ ...values, journal_type: e.value })}
+                />
+              </div>
+              <div className='col-6 mb-10'>
+                <DropdownTags
+                  label='Journal Tag'
+                  currentValue={values?.journal_tag_id}
+                  onValueChange={(newValue) => setFieldValue('journal_tag_id', newValue)}
+                  onCreateOption={(inputValue) => {
+                    const body = {
+                      parent_id: '',
+                      category: 'Journal Tag',
+                      value: inputValue,
+                    }
+                    createMasterData(body).then(async () => {
+                      setValues({ ...values, journal_type: values.journal_type })
+                    })
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>
         <JournalEntryFormAddtionalData
           currents={accounts}
+          journalType={values.journal_type}
           onChange={(value: any) => {
-            setValues({...values, detail: value})
+            setValues({ ...values, detail: value })
           }}
         />
         <div className='card card-flush py-4'>
@@ -291,7 +341,7 @@ const JournalEntryForm: FC = () => {
                     <input
                       {...getInputProps()}
                       className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{display: 'block'}}
+                      style={{ display: 'block' }}
                     />
                     <div className='dropzone' id='kt_ecommerce_add_product_media'>
                       {thumbnailPreviewImages?.length === 0 && (

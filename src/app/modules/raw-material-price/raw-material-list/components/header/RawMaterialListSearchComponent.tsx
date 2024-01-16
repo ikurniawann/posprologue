@@ -61,6 +61,7 @@ const RawMaterialListSearchComponent = () => {
                       setTimeout(() => {
                         updateState({
                           filter: {...state.filter, outlet_id: newValue?.value},
+                          page: 1,
                           ...updateState,
                         })
                       }, 500)
@@ -73,6 +74,7 @@ const RawMaterialListSearchComponent = () => {
               setTimeout(() => {
                 updateState({
                   filter: {...state.filter, outlet_id: newValue?.value},
+                  page: 1,
                   ...updateState,
                 })
               }, 500)

@@ -43,6 +43,7 @@ const PurchaseOrderListFilter = () => {
       setOutlet({label: userOutlet?.outlet_name, value: userOutlet?.outlet_id})
       updateState({
         filter: {...filterValue, outlet_id: userOutlet?.outlet_id, set_outlet_id: true},
+        page: 1,
         ...updateState,
       })
     }
@@ -58,7 +59,8 @@ const PurchaseOrderListFilter = () => {
     setStartDate(moment())
     setEndDate(moment())
     setStatus(null)
-    updateState({filter: initialFilterReceivePurchaseOrder.filter})
+    updateState({filter: initialFilterReceivePurchaseOrder.filter, 
+      page: 1,})
   }
 
   const filterData = () => {

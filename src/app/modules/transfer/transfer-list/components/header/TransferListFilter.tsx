@@ -108,6 +108,7 @@ const TransferListFilter = () => {
         set_status_transfer: true,
         status_transfer: ['Draft Transfer', 'In Process', 'Rejected', 'Request', 'Finished']
       },
+      page: 1,
       ...updateState,
     })
   }
@@ -115,6 +116,7 @@ const TransferListFilter = () => {
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

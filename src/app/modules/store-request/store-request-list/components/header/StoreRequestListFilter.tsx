@@ -46,6 +46,7 @@ const StoreRequestListFilter = () => {
           outlet_id_value: userOutlet?.outlet_id,
           set_outlet_id: true,
         },
+        page: 1,
         ...updateState,
       })
     }
@@ -66,6 +67,7 @@ const StoreRequestListFilter = () => {
       setOutlet(null)
       updateState({
         filter: filterValue,
+        page: 1,
         ...updateState,
       })
     } else {
@@ -75,6 +77,7 @@ const StoreRequestListFilter = () => {
           outlet_id_value: userOutlet?.outlet_id,
           set_outlet_id: true,
         },
+        page: 1,
         ...updateState,
       })
     }
@@ -83,6 +86,7 @@ const StoreRequestListFilter = () => {
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

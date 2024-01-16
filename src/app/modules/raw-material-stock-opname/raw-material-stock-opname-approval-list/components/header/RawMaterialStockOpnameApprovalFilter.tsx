@@ -45,12 +45,14 @@ const RawMaterialStockOpnameApprovalFilter = () => {
 
   const resetData = () => {
     setFilterValue(initialFilterApprovalLogUser.filter)
-    updateState({ filter: initialFilterApprovalLogUser.filter })
+    updateState({ filter: initialFilterApprovalLogUser.filter , 
+      page: 1,})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }

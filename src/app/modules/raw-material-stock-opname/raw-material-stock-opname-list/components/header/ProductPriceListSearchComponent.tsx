@@ -1,9 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
-import { ProductPriceListToolbar } from './ProductPriceListToolbar'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const ProductPriceListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -17,7 +16,11 @@ const ProductPriceListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({filter: {...initialFilter.filter, stock_opname_number: searchTerm}, ...updateState})
+        updateState({
+          filter: {...initialFilter.filter, stock_opname_number: searchTerm},
+          page: 1,
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
@@ -42,4 +45,5 @@ const ProductPriceListSearchComponent = () => {
   )
 }
 
-export {ProductPriceListSearchComponent}
+export { ProductPriceListSearchComponent }
+

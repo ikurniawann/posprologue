@@ -36,12 +36,13 @@ const PurchaseOrderListFilter = () => {
     setStartDate(moment())
     setEndDate(moment())
     setStatus(null)
-    updateState({filter: initialFilterPoApproval.filter})
+    updateState({filter: initialFilterPoApproval.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -248,3 +249,4 @@ const PurchaseOrderListFilter = () => {
 }
 
 export { PurchaseOrderListFilter }
+

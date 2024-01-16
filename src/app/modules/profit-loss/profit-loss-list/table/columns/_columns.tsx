@@ -12,7 +12,7 @@ const profitLossColumns: ReadonlyArray<Column<ProfitLoss>> = [
     Cell: (props) => <ProfitLossDateCell profitLoss={props.data[props.row.index]}/>
   },
   {
-    Header: (props) => <ProfitLossCustomHeader tableProps={props} title='30-11-2023' className='min-w-125px' />,
+    Header: (props) => <ProfitLossCustomHeader tableProps={props} title='' className='min-w-125px' />,
     id: 'balance',
     Cell: (props) => <ProfitLossBalanceCell profitLoss={props.data[props.row.index]}/>
   }, 

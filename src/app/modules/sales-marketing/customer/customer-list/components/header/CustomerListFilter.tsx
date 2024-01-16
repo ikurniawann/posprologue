@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import { useEffect, useState } from 'react'
 import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
@@ -14,12 +14,13 @@ const CustomerListFilter = () => {
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
-    updateState({filter: initialFilter.filter})
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
     updateState({
       filter: filterValue,
+      page: 1,
       ...updateState,
     })
   }
@@ -64,7 +65,13 @@ const CustomerListFilter = () => {
               className='form-control form-control-solid'
               placeholder='Full Name'
               value={filterValue?.full_name}
-              onChange={(e: any) => setFilterValue({ ...filterValue, full_name: e.target.value, set_full_name: e.target.value !== null })}
+              onChange={(e: any) =>
+                setFilterValue({
+                  ...filterValue,
+                  full_name: e.target.value,
+                  set_full_name: e.target.value !== null,
+                })
+              }
             />
           </div>
           {/* end::Input group */}
@@ -77,7 +84,13 @@ const CustomerListFilter = () => {
               className='form-control form-control-solid'
               placeholder='Phone Number'
               value={filterValue?.phone_number}
-              onChange={(e: any) => setFilterValue({ ...filterValue, phone_number: e.target.value, set_phone_number: e.target.value !== null })}
+              onChange={(e: any) =>
+                setFilterValue({
+                  ...filterValue,
+                  phone_number: e.target.value,
+                  set_phone_number: e.target.value !== null,
+                })
+              }
             />
           </div>
           {/* end::Input group */}
@@ -90,7 +103,13 @@ const CustomerListFilter = () => {
               className='form-control form-control-solid'
               placeholder='Email'
               value={filterValue?.email}
-              onChange={(e: any) => setFilterValue({ ...filterValue, email: e.target.value, set_email: e.target.value !== null })}
+              onChange={(e: any) =>
+                setFilterValue({
+                  ...filterValue,
+                  email: e.target.value,
+                  set_email: e.target.value !== null,
+                })
+              }
             />
           </div>
           {/* end::Input group */}
@@ -126,4 +145,5 @@ const CustomerListFilter = () => {
   )
 }
 
-export {CustomerListFilter}
+export { CustomerListFilter }
+

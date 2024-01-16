@@ -1,8 +1,8 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useEffect, useState} from 'react'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const ProductCategoryListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -18,6 +18,7 @@ const ProductCategoryListSearchComponent = () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)},
+          page: 1,
           ...updateState,
         })
       }
@@ -45,4 +46,5 @@ const ProductCategoryListSearchComponent = () => {
   )
 }
 
-export {ProductCategoryListSearchComponent}
+export { ProductCategoryListSearchComponent }
+

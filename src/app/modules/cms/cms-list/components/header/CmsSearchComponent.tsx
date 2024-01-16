@@ -18,6 +18,7 @@ const CmsSearchComponent = () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: {...initialFilter.filter, title: searchTerm, set_title: Boolean(searchTerm)},
+          page: 1,
           ...updateState,
         })
       }
