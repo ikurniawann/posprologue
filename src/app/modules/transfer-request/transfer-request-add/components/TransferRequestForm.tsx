@@ -84,7 +84,6 @@ const requestInitialValue: any = {
   details: [
     {
       id: uniqueId(),
-      status_flag: '',
       raw_material: undefined,
       category: '',
       quantity: '0',
@@ -550,7 +549,6 @@ const TransferRequestForm = () => {
                         arrayHelpers.push({
                           id: uniqueId('detail-transfer-'),
                           raw_material: undefined,
-                          status_flag: '',
                           category: '',
                           quantity: '0',
                           unit: undefined,
@@ -566,7 +564,7 @@ const TransferRequestForm = () => {
             />
             <div className='card-body pt-0'>
               <div className='row mt-0'>
-                <div className='col-6'>
+                {/* <div className='col-6'>
                   <InputTextAreaGroup
                     value={values.remark}
                     label='Description'
@@ -578,7 +576,7 @@ const TransferRequestForm = () => {
                     readOnly={isReadOnly}
                   />
                 </div>
-                <div className='col-1'></div>
+                <div className='col-1'></div> */}
                 <div className='col-5'>
                   <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
                     <IntlProvider locale='id'>
