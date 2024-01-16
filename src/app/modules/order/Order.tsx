@@ -1,7 +1,7 @@
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {FC, useEffect, useState} from 'react'
 import SVG from 'react-inlinesvg'
-import {useParams} from 'react-router-dom'
+import {Link, useParams} from 'react-router-dom'
 import {toAbsoluteUrl} from '../../../_metronic/helpers'
 import {Outlet} from '../outlet/core/_models'
 import {getOutletById} from '../outlet/core/_requests'
@@ -61,6 +61,9 @@ const OrderPage: FC = () => {
                 </p>
               </div>
               {Boolean(id) && <BookingForm outlet_id={id || ''} handleSubmit={handleCreateOrder} />}
+              <Link to='/privacy-policy' className='w-100 text-center text-info mt-3 fs-5 fw-bold'>
+                Privacy Policy
+              </Link>
               <img
                 src={toAbsoluteUrl('/media/illustrations/Ilustration_order.png')}
                 className='w-200px img-fluid position-absolute backdrop-order bottom-0 z-9'
