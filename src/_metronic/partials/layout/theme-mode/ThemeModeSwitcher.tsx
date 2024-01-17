@@ -1,7 +1,7 @@
 import clsx from 'clsx'
-import {KTIcon} from '../../../helpers'
-import {ThemeModeComponent} from '../../../assets/ts/layout'
-import {ThemeModeType, useThemeMode} from './ThemeModeProvider'
+import { ThemeModeComponent } from '../../../assets/ts/layout'
+import { KTIcon } from '../../../helpers'
+import { ThemeModeType, useThemeMode } from './ThemeModeProvider'
 
 /* eslint-disable jsx-a11y/anchor-is-valid */
 type Props = {
@@ -29,21 +29,29 @@ const ThemeModeSwitcher = ({
   return (
     <>
       {/* begin::Menu toggle */}
+
       <a
         href='#'
-        className={clsx('btn btn-icon ', toggleBtnClass)}
+        className={clsx('', toggleBtnClass)}
         data-kt-menu-trigger={menuTrigger}
         data-kt-menu-attach='parent'
         data-kt-menu-placement={menuPlacement}
       >
         {calculatedMode === 'dark' && (
-          <KTIcon iconName='moon' className={clsx('theme-light-hide', toggleBtnIconClass)} />
+          <div className='my-1 d-flex align-items-center justify-content-lg-between'>
+            <span className='px-5'>Dark Mode</span>
+            <KTIcon iconName='moon' className={clsx('theme-light-hide', toggleBtnIconClass)} />
+          </div>
         )}
 
         {calculatedMode === 'light' && (
-          <KTIcon iconName='night-day' className={clsx('theme-dark-hide', toggleBtnIconClass)} />
+          <div className='my-1 d-flex align-items-center justify-content-lg-between'>
+            <span className='px-5'>Light Mode</span>
+            <KTIcon iconName='night-day' className={clsx('theme-dark-hide', toggleBtnIconClass)} />
+          </div>
         )}
       </a>
+
       {/* begin::Menu toggle */}
 
       {/* begin::Menu */}
@@ -101,4 +109,5 @@ const ThemeModeSwitcher = ({
   )
 }
 
-export {ThemeModeSwitcher}
+export { ThemeModeSwitcher }
+
