@@ -1,8 +1,8 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { FC, useState } from 'react'
-import { ThemeModeSwitcher } from '../..'
-import { useAuth } from '../../../../app/modules/auth'
-import { ChangePasswordModal } from '../change-password/ChangePasswordModal'
+import {FC, useState} from 'react'
+import {ThemeModeSwitcher} from '../..'
+import {useAuth} from '../../../../app/modules/auth'
+import {ChangePasswordModal} from '../change-password/ChangePasswordModal'
 
 const HeaderUserMenu: FC = () => {
   const {currentUser, logout} = useAuth()
@@ -133,20 +133,19 @@ const HeaderUserMenu: FC = () => {
         </Link>
       </div> */}
 
-        <div className='menu-item px-0 my-0'>
-          <ThemeModeSwitcher toggleBtnClass='btn btn-icon-muted btn-active-icon-primary' />
-        </div>
-
         <div className='menu-item px-5 my-1'>
           <a onClick={() => setShowChangePasswordModal(true)} className='menu-link px-5'>
             Change Password
           </a>
         </div>
 
-        <div className='menu-item px-5'>
-          <a onClick={logout} className='menu-link px-5'>
-            Sign Out
-          </a>
+        <div className='d-flex align-items-center justify-content-lg-between'>
+          <div className='menu-item px-5'>
+            <a onClick={logout} className='menu-link px-5'>
+              Sign Out
+            </a>
+          </div>
+          <ThemeModeSwitcher toggleBtnClass='btn btn-icon-muted btn-active-icon-primary' />
         </div>
       </div>
 
@@ -159,5 +158,4 @@ const HeaderUserMenu: FC = () => {
   )
 }
 
-export { HeaderUserMenu }
-
+export {HeaderUserMenu}
