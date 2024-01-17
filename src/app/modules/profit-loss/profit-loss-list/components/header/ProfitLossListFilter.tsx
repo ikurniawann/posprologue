@@ -46,7 +46,8 @@ const ProfitLossListFilter = () => {
     setFilterValue((prevState) => ({
       ...prevState,
       journal_date_from: start.toDate(),
-      journal_date_to: end.toDate()
+      journal_date_to: end.toDate(),
+      set_journal_date_range: true
     }))
   }
 

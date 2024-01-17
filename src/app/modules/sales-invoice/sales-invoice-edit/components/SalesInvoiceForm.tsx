@@ -356,6 +356,10 @@ const SalesInvoiceForm: FC = () => {
       values.service_fee = summary?.total_service || 0
       values.revenue = summary?.total_revenue_onhand || 0
       values.grand_total = summary?.total_grandtotal || 0
+      values.revenue_share_outlet = summary?.total_revenue_share_to_outlet || 0
+      values.revenue_share_partner = summary?.total_revenue_share_to_partner || 0
+      values.service_share_outlet = summary?.total_service_share_to_outlet || 0
+      values.service_share_partner = summary?.total_service_share_to_partner || 0
       values.revenue_excluded_tax_service = summary?.total_revenue_exclude_tax_service || 0
       values.outstanding = 0
       values.invoice_detail = transactions

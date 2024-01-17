@@ -49,7 +49,7 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
               </a>
             </Link>
           </Dropdown.Item>
-          {salesInvoice.status === 'paid' && <Dropdown.Item>
+          {(salesInvoice.status === 'paid' || salesInvoice.status?.toLowerCase() === 'payment completed') && <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/print/${id}`} className='link-primary'>
               <a href='#' className='text-dark'>
                 Print
