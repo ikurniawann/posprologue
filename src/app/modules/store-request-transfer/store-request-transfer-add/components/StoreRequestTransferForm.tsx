@@ -173,6 +173,7 @@ const StoreRequestTransferForm = () => {
           if (toUpdate?.length) {
             const toUpdateBody = {
               store_request_guid: id,
+              status_flag: statusRef.current,
               store_request_detail: toUpdate,
             }
 

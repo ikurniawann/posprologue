@@ -57,7 +57,7 @@ export const initialFilter: BaseRequest<FilterRawMaterialStock> = {
   filter: {
     outlet_id: '', //Mandatory
     set_has_stock: true,
-    has_stock: true,
+    has_stock: false,
     set_name: false,
     name: '',
     set_sku: false,

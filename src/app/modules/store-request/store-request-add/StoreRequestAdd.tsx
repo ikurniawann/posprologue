@@ -166,6 +166,7 @@ const StoreRequestAdd = () => {
           if (toUpdate?.length) {
             const toUpdateBody = {
               store_request_guid: id,
+              status_flag: statusRef.current === 'draft'? 'Draft Store Request' : 'Waiting for Approval',
               store_request_detail: toUpdate,
             }
 
