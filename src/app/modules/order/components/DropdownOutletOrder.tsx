@@ -94,6 +94,7 @@ const DropdownOutletOrder: FC<Props> = ({
   return (
     <AsyncPaginate
       key={selectKey}
+      debounceTimeout={1000}
       styles={{
         control: (provided) => ({
           ...provided,

@@ -14,7 +14,7 @@ import { ListViewProvider } from '../core/ListViewProvider'
 import JournalHistoryTable from './table/JournalHistoryTable'
 
 const JournalHistoryListPage: FC = () => {
-
+ 
   return (
     <>
       <ModalProvider>

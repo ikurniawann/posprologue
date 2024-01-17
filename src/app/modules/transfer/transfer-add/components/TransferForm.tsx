@@ -88,7 +88,6 @@ const requestInitialValue: any = {
       id: uniqueId(),
       raw_material: undefined,
       category: '',
-      status_flag: '',
       quantity_request: '0',
       subtotal_request: 0,
       quantity_transfer: '0',
@@ -131,7 +130,6 @@ const TransferForm = () => {
               toCreate.push({
                 raw_material_id: x.raw_material?.value,
                 unit_id: x.unit?.value,
-                // status_flag: statusRef.current,
                 unit_name: x.unit?.label,
                 unit_type: x.unit?.other,
                 raw_material_unit: x.unit?.other,
@@ -148,7 +146,6 @@ const TransferForm = () => {
 
             toUpdate.push({
               guid: x.id,
-              // status_flag: statusRef.current,
               raw_material_id: x.raw_material?.value,
               unit_id: x.unit?.value,
               unit_name: x.unit?.label,
@@ -236,7 +233,6 @@ const TransferForm = () => {
           transfer_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
             unit_id: x.unit?.value,
-            status_flag: statusRef.current,
             unit_name: x.unit?.label,
             unit_type: x.unit?.other,
             raw_material_unit: x.unit?.other,
@@ -616,8 +612,8 @@ const TransferForm = () => {
                 <div className='col-6'>
                   <InputTextAreaGroup
                     value={values.remark}
-                    label='Description'
-                    placeholder='Input description'
+                    label='Droppoint Stock'
+                    placeholder='Droppoint Stock'
                     required={false}
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)

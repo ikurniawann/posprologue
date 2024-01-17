@@ -111,7 +111,6 @@ const receiveInitialValue: any = {
     {
       id: uniqueId(),
       raw_material: undefined,
-      status_flag: '',
       category: '',
       quantity_request: '0',
       subtotal_request: 0,
@@ -225,7 +224,7 @@ const TransferReceiveForm = () => {
             request_date: values?.request_date,
             transfer_date: values?.transfer_date,
             received_date: values?.receive_date,
-            param_subtotal: paramSubtotal,
+            param_subtotal: statusRef.current === 'Finished'? paramSubtotal : 0,
             remarks: values?.remark,
             status_transfer: statusRef.current,
           } 
@@ -385,9 +384,10 @@ const TransferReceiveForm = () => {
     let conversion = 0
     values?.details?.forEach((x) => {
       const price = parseInt(removeDots(x?.price?.toString()) || '0')
-      const qty = parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
+      const qty = parseInt(removeDots(x?.subtotal_transfer?.toString()) || '0')
 
-      const conv = price * qty
+      const conv = qty
+      // const conv = price * qty
       conversion += conv
     })
 

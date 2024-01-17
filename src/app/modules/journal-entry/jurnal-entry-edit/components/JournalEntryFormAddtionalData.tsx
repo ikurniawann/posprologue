@@ -30,6 +30,8 @@ const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onC
   const loadCoa = async (inputValue: any, page: number) => {
     try {
       const requestBody = initialFilterCOA
+      requestBody!.filter!.set_account_code = inputValue !== ''
+      requestBody!.filter!.account_code = inputValue? inputValue : 'empty'
       requestBody!.filter!.set_account_name = inputValue !== ''
       requestBody!.filter!.account_name = inputValue
       requestBody!.filter!.order_point = journalType === 'Expenses'? ['1', '6', '7', '9'] : [] 
@@ -73,6 +75,7 @@ const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onC
       },
     }
   }
+
 
   const handleInputChange = (index, value, name: string) => {
     const updatedItems = [...formData.items]

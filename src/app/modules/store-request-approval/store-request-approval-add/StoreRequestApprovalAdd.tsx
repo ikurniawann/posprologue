@@ -411,29 +411,20 @@ const StoreRequestApprovalAdd = () => {
         if (value.isConfirmed) {
           const res = await rejectStoreRequest(id || '')
           if (res?.response?.code === RESP.SUCCESS) {
-            // swal.fire({
-            //   title: 'Data berhasil di-approve',
-            //   icon: 'success',
-            //   buttonsStyling: false,
-            //   confirmButtonText: 'Ok, mengerti!',
-            //   customClass: {
-            //     confirmButton: 'btn fw-bold btn-primary',
-            //   },
-            // })
-            // const body = {
-            //   guid: id,
-            //   outlet_id: values?.outlet?.value,
-            //   pic_request_id: values?.pic_request?.value,
-            //   request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-            //   transfer_date: null,
-            //   received_date: null,
-            //   subtotal: sumQuantity.toString(),
-            //   remarks: values?.remarks,
-            //   status_store_request: statusRef.current === 'approved' ? 'Approved' : 'Rejected',
-            // }
-            // await updateStoreRequest(body)
-            // navigate('/raw-material/purchase-order/approval/list')
-            // return
+            const body = {
+              guid: data?.request_value_data?.guid,
+              outlet_id: data?.outlet?.id,
+              pic_request_id: data?.request_value_data?.pic_request_id,
+              request_date: moment(data?.request_value_data?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+              transfer_date: null,
+              received_date: null,
+              subtotal: sumQuantity,  
+              remarks: data?.remarks,
+              status_store_request: 'Rejected',
+            }
+            await updateStoreRequest(body)
+            navigate('/raw-material/purchase-order/approval/list')
+            return
           }
 
           swal.fire({

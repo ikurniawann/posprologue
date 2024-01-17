@@ -110,7 +110,7 @@ const GeneralLedgerListPage: FC = () => {
                             </span>
                           </td>
                           <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>
+                            <span className={(generalLedger.total_balance || 0) < 0?'h5 text-danger' : 'h5'}>
                               <IntlProvider locale='id'>
                                 <FormattedNumber
                                   value={
