@@ -1,6 +1,6 @@
 import clsx from 'clsx'
-import {KTIcon} from '../../../helpers'
 import {ThemeModeComponent} from '../../../assets/ts/layout'
+import {KTIcon} from '../../../helpers'
 import {ThemeModeType, useThemeMode} from './ThemeModeProvider'
 
 /* eslint-disable jsx-a11y/anchor-is-valid */
@@ -29,9 +29,10 @@ const ThemeModeSwitcher = ({
   return (
     <>
       {/* begin::Menu toggle */}
+
       <a
         href='#'
-        className={clsx('btn btn-icon ', toggleBtnClass)}
+        className={clsx('', toggleBtnClass)}
         data-kt-menu-trigger={menuTrigger}
         data-kt-menu-attach='parent'
         data-kt-menu-placement={menuPlacement}
@@ -44,6 +45,7 @@ const ThemeModeSwitcher = ({
           <KTIcon iconName='night-day' className={clsx('theme-dark-hide', toggleBtnIconClass)} />
         )}
       </a>
+
       {/* begin::Menu toggle */}
 
       {/* begin::Menu */}

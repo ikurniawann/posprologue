@@ -1,12 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useEffect} from 'react'
-import {useLayout} from '../../core'
-import {KTIcon, toAbsoluteUrl} from '../../../helpers'
-import {DefaultTitle} from './page-title/DefaultTitle'
-import {HeaderUserMenu, ThemeModeSwitcher} from '../../../partials'
-import {MenuComponent} from '../../../assets/ts/components'
-import {useLocation} from 'react-router-dom'
 import { useAuth } from '@/app/modules/auth'
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+import { MenuComponent } from '../../../assets/ts/components'
+import { KTIcon } from '../../../helpers'
+import { HeaderUserMenu, ThemeModeSwitcher } from '../../../partials'
+import { useLayout } from '../../core'
+import { DefaultTitle } from './page-title/DefaultTitle'
 
 const HeaderToolbar = () => {
   const {classes} = useLayout()
@@ -44,11 +44,17 @@ const HeaderToolbar = () => {
               </div> */}
               {/* end::Notifications */}
 
-              {/* begin::Theme mode */}
               <div className='d-flex align-items-center'>
-                <ThemeModeSwitcher toggleBtnClass='btn btn-sm btn-icon btn-icon-muted btn-active-icon-primary' />
+                <KTIcon iconName='geolocation' className='fs-1 d-flex me-3' />
+                <div className='d-flex flex-column me-5'>
+                  <span className='text-muted'>Outlet anda saat ini,</span>
+                  <span className='fw-bold'>{currentUser?.detail_data?.outlet?.outlet_name}</span>
+                </div>
               </div>
-              {/* end::Theme mode */}
+
+              {/* <div className='d-flex align-items-center'>
+                <ThemeModeSwitcher toggleBtnClass='btn btn-sm btn-icon btn-icon-muted btn-active-icon-primary' />
+              </div> */}
             </div>
             {/* end::Actions */}
           </div>
@@ -78,4 +84,5 @@ const HeaderToolbar = () => {
   )
 }
 
-export {HeaderToolbar}
+export { HeaderToolbar }
+
