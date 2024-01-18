@@ -1,24 +1,25 @@
-import { useEffect, useState } from 'react'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { FilterRawMaterialStock, initialFilter } from '../../../core/_models'
-import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { getProductCategoryDropdown } from '@/app/core/product/product-category/_requests'
-import { getRawMaterialCategories } from '@/app/modules/raw-material-category/core/_requests'
-import { FilterRawMaterialCategory, initialFilter as inititalFilterCategory } from '@/app/modules/raw-material-category/core/_models'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import {
+  FilterRawMaterialCategory,
+  initialFilter as inititalFilterCategory,
+} from '@/app/modules/raw-material-category/core/_models'
+import { getRawMaterialCategories } from '@/app/modules/raw-material-category/core/_requests'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { initialFilter } from '../../../core/_models'
 
 const optionsStockStatus = [
-  { value: 'below minimal', label: 'Below Minimal' },
-  { value: 'above minimal', label: 'Above Minimal' },
+  {value: 'below minimal', label: 'Below Minimal'},
+  {value: 'above minimal', label: 'Above Minimal'},
 ]
 
-const RawMaterialStockListFilter= () => {
-  const { updateState, state } = useQueryRequest()
+const RawMaterialStockListFilter = () => {
+  const {updateState, state} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(state.filter)
 
   useEffect(() => {
@@ -27,29 +28,26 @@ const RawMaterialStockListFilter= () => {
 
   const resetData = () => {
     const parsedJsonObject = JSON.parse(localStorage!.getItem('raw_material_stock_filter')!)
-    if(parsedJsonObject){
+    if (parsedJsonObject) {
       initialFilter.filter!.outlet_id = parsedJsonObject?.outlet_id!
     }
     setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter ,
-      page: 1,})
+    updateState({filter: initialFilter.filter, page: 1})
     localStorage.setItem('raw_material_stock_filter', JSON.stringify(initialFilter.filter))
   }
 
   const filterData = () => {
     const parsedJsonObject = JSON.parse(localStorage!.getItem('raw_material_stock_filter')!)
-    if(parsedJsonObject){
+    if (parsedJsonObject) {
       filterValue!.outlet_id = parsedJsonObject?.outlet_id!
     }
 
     if (filterValue?.category_id) {
-      filterValue.category_id = filterValue?.category_id.map((item) => (
-        item.value
-      ))
+      filterValue.category_id = filterValue?.category_id.map((item) => item.value)
 
-      filterValue.set_category_id = filterValue.category_id.length > 0;
-    } 
-    
+      filterValue.set_category_id = filterValue.category_id.length > 0
+    }
+
     updateState({
       filter: filterValue,
       page: 1,
@@ -108,7 +106,7 @@ const RawMaterialStockListFilter= () => {
       console.error(error)
       return {
         options: [],
-        hasMore: false
+        hasMore: false,
       }
     }
   }
@@ -167,7 +165,13 @@ const RawMaterialStockListFilter= () => {
                 className='form-control form-control-solid'
                 placeholder='Barcode'
                 value={filterValue?.barcode}
-                onChange={(e: any) => setFilterValue({ ...filterValue, barcode: e.target.value, set_barcode: e.target.value !== null })}
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    barcode: e.target.value,
+                    set_barcode: e.target.value !== null,
+                  })
+                }
               />
             </div>
             {/* end::Input group */}
@@ -180,7 +184,13 @@ const RawMaterialStockListFilter= () => {
                 className='form-control form-control-solid'
                 placeholder='Raw Material Name'
                 value={filterValue?.name}
-                onChange={(e: any) => setFilterValue({ ...filterValue, name: e.target.value, set_name: e.target.value !== null })}
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    name: e.target.value,
+                    set_name: e.target.value !== null,
+                  })
+                }
               />
             </div>
             {/* end::Input group */}
@@ -190,8 +200,12 @@ const RawMaterialStockListFilter= () => {
               <DropdownSelectAsyncPaginate
                 key={'categories'}
                 loadOptions={loadOptions}
-                value={(filterValue?.category_id ?? []).length > 0? filterValue?.category_id![0] : null}
-                onChange={(newValue: any) => setFilterValue({ ...filterValue, 'category_id': [newValue], set_category_id: true })}
+                value={
+                  (filterValue?.category_id ?? []).length > 0 ? filterValue?.category_id![0] : null
+                }
+                onChange={(newValue: any) =>
+                  setFilterValue({...filterValue, category_id: [newValue], set_category_id: true})
+                }
                 placeholder='Select Category'
               />
             </div>
@@ -200,8 +214,19 @@ const RawMaterialStockListFilter= () => {
               <DropdownSelect
                 options={optionsStockStatus}
                 placeholder='Select Stock Status'
-                value={filterValue?.stock_status ? { label: optionsStockStatus.find(item => item.value === filterValue?.stock_status)?.label, value: filterValue?.stock_status } : null}
-                onChange={(e: any) => setFilterValue({ ...filterValue, stock_status: e.value, set_stock_status: true })}
+                value={
+                  filterValue?.stock_status
+                    ? {
+                        label: optionsStockStatus.find(
+                          (item) => item.value === filterValue?.stock_status
+                        )?.label,
+                        value: filterValue?.stock_status,
+                      }
+                    : null
+                }
+                onChange={(e: any) =>
+                  setFilterValue({...filterValue, stock_status: e.value, set_stock_status: true})
+                }
               />
             </div>
             {/* end::Input group */}
@@ -239,3 +264,4 @@ const RawMaterialStockListFilter= () => {
 }
 
 export { RawMaterialStockListFilter }
+

@@ -121,7 +121,7 @@ const RawMaterialStockListToolbar = () => {
   }, [filterValue?.outlet_id])
 
   return (
-    <div className='d-flex me-5' data-kt-user-table-toolbar='base'>
+    <div className='d-flex' data-kt-user-table-toolbar='base'>
       {/* <Select
         styles={{
           control: (provided) => ({
@@ -159,6 +159,10 @@ const RawMaterialStockListToolbar = () => {
         value={{ label: filterValue?.outlet_name, value: filterValue?.outlet_id }}
         onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label })}
         placeholder='Select Outlets'
+        isDisabled={Boolean(
+          currentUser?.detail_data?.outlet?.outlet_id &&
+            currentUser?.detail_data?.outlet?.outlet_name
+        )}
       />
     </div>
   )

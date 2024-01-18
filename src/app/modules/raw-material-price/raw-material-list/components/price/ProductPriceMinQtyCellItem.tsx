@@ -1,11 +1,11 @@
-import {formatRupiah, removeDots} from '@/app/utils'
-import {FC, useMemo} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
 import { RawMaterial } from '@/app/modules/raw-material/core/_models'
+import { removeDots } from '@/app/utils'
+import { FC, useMemo } from 'react'
+import { useProductPrice } from '../../../core/PriceProvider'
 
 type Props = {
-  index?: number,
-  raw_material?: RawMaterial,
+  index?: number
+  raw_material?: RawMaterial
 }
 
 const ProductPriceMinQtyCellItem: FC<Props> = ({index, raw_material}) => {
@@ -22,7 +22,7 @@ const ProductPriceMinQtyCellItem: FC<Props> = ({index, raw_material}) => {
       try {
         minimal_stock = parseInt(minimal_stock)?.toString()
       } catch (error) {
-        minimal_stock = '0'
+        minimal_stock = ''
       }
     }
 
@@ -55,24 +55,24 @@ const ProductPriceMinQtyCellItem: FC<Props> = ({index, raw_material}) => {
 
   const getValue = useMemo(() => {
     const inNum = parseInt(removeDots(currentPrice?.minimal_stock?.toString()))
-    return isNaN(inNum)? 0 : inNum ?? 0
+    return isNaN(inNum) ? '' : inNum ?? ''
   }, [currentPrice])
 
   return (
     <div>
       <div className='d-flex w-100'>
-       <input
-            value={getValue}
-            className='form-control py-2'
-            onChange={onChange}
-            style={{borderRadius: '0 5px 5px 0'}}
-          />
-      {/* <input className='form-control py-2' value={getValue} onChange={onChange} /> */}
+        <input
+          value={getValue}
+          className='form-control py-2'
+          onChange={onChange}
+          style={{borderRadius: '0 5px 5px 0'}}
+        />
+        {/* <input className='form-control py-2' value={getValue} onChange={onChange} /> */}
+      </div>
+      {renderPriceSet()}
     </div>
-    {renderPriceSet()}
-    </div>
-    
   )
 }
 
-export {ProductPriceMinQtyCellItem}
+export { ProductPriceMinQtyCellItem }
+
