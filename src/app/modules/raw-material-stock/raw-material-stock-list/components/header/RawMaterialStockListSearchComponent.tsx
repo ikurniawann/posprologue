@@ -1,9 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { KTIcon, useDebounce } from '@/_metronic/helpers'
-import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
-import { RawMaterialStockListToolbar } from './RawMaterialStockListToolbar'
+import {KTIcon, useDebounce} from '@/_metronic/helpers'
+import {useEffect, useState} from 'react'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
+import {RawMaterialStockListToolbar} from './RawMaterialStockListToolbar'
 
 const RawMaterialStockListSearchComponent = () => {
   const {updateState} = useQueryRequest()
@@ -38,6 +38,7 @@ const RawMaterialStockListSearchComponent = () => {
 
   return (
     <div className='card-title'>
+      <RawMaterialStockListToolbar />
       {/* begin::Search */}
       <div className='d-flex align-items-center position-relative my-1 me-5'>
         <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
@@ -51,10 +52,8 @@ const RawMaterialStockListSearchComponent = () => {
         />
       </div>
       {/* end::Search */}
-      <RawMaterialStockListToolbar />
     </div>
   )
 }
 
-export { RawMaterialStockListSearchComponent }
-
+export {RawMaterialStockListSearchComponent}
