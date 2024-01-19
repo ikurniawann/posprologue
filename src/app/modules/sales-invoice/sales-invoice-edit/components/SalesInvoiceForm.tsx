@@ -14,7 +14,7 @@ import {
 import {getPartnerOrganizations} from '@/app/modules/partner-organization/core/_requests'
 import {Transaction, initialFilterTransaction} from '@/app/modules/pos/core/_models'
 import {getTransactions} from '@/app/modules/pos/core/_requests'
-import {Summary} from '@/app/modules/report-transaction/core/_models'
+import {ReportTransactionClosed, Summary} from '@/app/modules/report-transaction/core/_models'
 import {getReportTransactionCloseds} from '@/app/modules/report-transaction/core/_requests'
 import {formatRupiah, removeDots} from '@/app/utils'
 import {FormikProvider, useFormik} from 'formik'
@@ -286,25 +286,12 @@ const SalesInvoiceForm: FC = () => {
   const [discounts, setDiscounts] = useState<any>([])
   const [valuePayment, setValuePayment] = useState(paymentInvoiceInitialValue)
   const [summary, setSummary] = useState<Summary>()
+  const [closedShift, setClosedShift] = useState<ReportTransactionClosed>()
   const [salesInvoice, setSalesInvoice] = useState<SalesInvoice>()
+  const [sumAdditional, setSumAdditional] = useState(0)
+  const [sumDiscount, setSumDiscount] = useState(0)
 
   const additionalRef = useRef(null)
-
-  const sumAdditional = salesInvoice?.additional?.reduce(
-    (accumulator, currentValue) => accumulator + currentValue?.vat!,
-    0
-  )
-  const sumDiscount = salesInvoice?.discount?.reduce(
-    (accumulator, currentValue) => accumulator + currentValue?.vat!,
-    0
-  )
-
-  const sumGrandTotal =
-    (summary?.total_revenue_share_to_outlet ?? 0) +
-    (summary?.total_service_share_to_outlet ?? 0) +
-    (sumAdditional ?? 0) -
-    (summary?.total_service_share_to_partner ?? 0) -
-    (sumDiscount ?? 0)
 
   const isBrowser = () => typeof window !== 'undefined' //The approach recommended by Next.js
 
@@ -362,12 +349,12 @@ const SalesInvoiceForm: FC = () => {
       values.service_share_partner = summary?.total_service_share_to_partner || 0
       values.revenue_excluded_tax_service = summary?.total_revenue_exclude_tax_service || 0
       values.outstanding = 0
-      values.invoice_detail = transactions
+      values.invoice_detail = closedShift?.list ?? []
       values.total_additional = sumAdditional
       values.total_discount = sumDiscount
 
-      values.invoice_additional = values.invoice_additional.filter((detail) => detail.item)
-      values.invoice_discount = values.invoice_discount.filter((detail) => detail.item)
+      // values.invoice_additional = values.invoice_additional.filter((detail) => detail.item)
+      // values.invoice_discount = values.invoice_discount.filter((detail) => detail.item)
 
       if (!id) {
         createSalesInvoice(values)
@@ -406,6 +393,13 @@ const SalesInvoiceForm: FC = () => {
 
   const {values, errors, handleSubmit, setValues, isSubmitting, setSubmitting} = formik
 
+  const sumGrandTotal =
+    (summary?.total_revenue_share_to_outlet ?? 0) +
+    (summary?.total_service_share_to_outlet ?? 0) +
+    (sumAdditional ?? 0) -
+    (summary?.total_service_share_to_partner ?? 0) -
+    (sumDiscount ?? 0)
+    
   const getValue = useMemo(() => {
     const inNum = parseInt(removeDots(valuePayment.Amount?.toString() || '0'))
     return formatRupiah(inNum ?? 0)
@@ -453,6 +447,20 @@ const SalesInvoiceForm: FC = () => {
   }, [])
 
   useEffect(() => {
+    const sumAdditional = values?.invoice_additional?.reduce(
+    (accumulator, currentValue) => accumulator + currentValue?.vat!,
+    0
+  )
+  const sumDiscount = values?.invoice_discount?.reduce(
+    (accumulator, currentValue) => accumulator + currentValue?.vat!,
+    0
+  )
+    setSumAdditional(sumAdditional)
+    setSumDiscount(sumDiscount)
+
+  }, [values])
+
+  useEffect(() => {
     if (response) {
       const data = response?.response?.data
       setValues({
@@ -486,9 +494,9 @@ const SalesInvoiceForm: FC = () => {
 
       setAdditionals(data?.additional)
       setDiscounts(data?.discount)
-      const transactionsData = data?.detail!.map((item) => item.transaction_data!)
+      // const transactionsData = data?.detail?.map((item) => item.transaction_data!)
 
-      setTransactions(transactionsData!)
+      // setTransactions(transactionsData!)
       if (location?.pathname?.includes('/payment')) {
         setIsPayment(true)
       }
@@ -499,19 +507,18 @@ const SalesInvoiceForm: FC = () => {
 
   const getClosedShiftList = async (salesInvoice: SalesInvoice) => {
     try {
+      setSubmitting(true)
       const res = await getReportTransactionCloseds({
         set_outlet_guid: true,
-        outlet_guid: [salesInvoice?.outlet?.id!],
-        start_date: moment(salesInvoice.invoice_date).toDate(),
-        end_date: moment(salesInvoice.invoice_due_date).toDate(),
-      })
-      // const res = await getReportTransactionCloseds({
-      //   set_outlet_guid: false,
-      //   outlet_guid: [salesInvoice?.outlet?.id!],
-      //   start_date: moment('2023-12-01T08:00:00Z').toDate(),
-      //   end_date: moment('2023-12-28T23:00:00Z').toDate()
-      // })
-
+        outlet_guid: [ salesInvoice? salesInvoice?.outlet?.id! : values.outlet_id!],
+        start_date: moment( salesInvoice? salesInvoice.invoice_date : values.transaction_start_date).toDate(),
+        end_date: moment(salesInvoice? salesInvoice.invoice_due_date : values.transaction_end_date).toDate(),
+      }).finally(()=> setSubmitting(false))
+      if (additionalRef.current) {
+        ;(additionalRef.current! as any).scrollIntoView({behavior: 'smooth', block: 'center'})
+      }
+     
+      setClosedShift(res?.response?.data)
       setSummary(res?.response?.data?.summary ? res?.response?.data?.summary[0] : null!)
     } catch (error) {}
   }
@@ -782,7 +789,7 @@ const SalesInvoiceForm: FC = () => {
                       className='btn btn-primary'
                       type='button'
                       disabled={isSubmitting}
-                      onClick={() => getTransactionList()}
+                      onClick={() => getClosedShiftList(null!)} 
                     >
                       {isSubmitting ? (
                         <Spinner animation='border' color='white' size='sm' />
@@ -1160,7 +1167,7 @@ const SalesInvoiceForm: FC = () => {
               <button
                 className='btn btn-primary'
                 type='submit'
-                disabled={transactions.length === 0 || isSubmitting}
+                disabled={isSubmitting}
               >
                 {isSubmitting ? (
                   <Spinner animation='border' color='white' size='sm' />
