@@ -108,7 +108,7 @@ const RawMaterialListToolbar = () => {
        */
       if (updatePrice?.length) {
         const updateBody = {
-          data: updatePrice.filter((x) => {
+          data: updatePrice.map((x) => {
             if (
               parseInt(removeDots(x.price?.toString())) >= 0 &&
               parseInt(x.minimal_stock?.toString()) >= 0
