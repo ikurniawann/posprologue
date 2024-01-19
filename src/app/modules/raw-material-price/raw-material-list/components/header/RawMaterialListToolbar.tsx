@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react'
 import { useProductPrice } from '../../../core/PriceProvider'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { updateRawMaterialPrice } from '../../../core/_requests'
+import { createRawMaterialPrice, updateRawMaterialPrice } from '../../../core/_requests'
 import { RawMaterialListFilter } from './RawMaterialListFilter'
 
 const RawMaterialListToolbar = () => {
@@ -97,10 +97,10 @@ const RawMaterialListToolbar = () => {
             }
           }),
         }
-        // const resCreate = await createRawMaterialPrice(createBody)
-        // if (resCreate?.response?.code !== RESP.SUCCESS) {
-        //   isCreateSuccess = false
-        // }
+        const resCreate = await createRawMaterialPrice(createBody)
+        if (resCreate?.response?.code !== RESP.SUCCESS) {
+          isCreateSuccess = false
+        }
       }
 
       /**
