@@ -1,22 +1,19 @@
-import {Link} from 'react-router-dom'
-import {KTIcon} from '@/_metronic/helpers'
-import {RawMaterialListFilter} from './RawMaterialListFilter'
-import {useEffect, useState} from 'react'
-import Select, {components} from 'react-select'
-import {getOutlets} from '@/app/modules/outlet/core/_requests'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import clsx from 'clsx'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { useSwal } from '@/app/core/SwalProvider'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { getOutlets } from '@/app/modules/outlet/core/_requests'
 import { removeDots } from '@/app/utils'
+import { useEffect, useState } from 'react'
 import { useProductPrice } from '../../../core/PriceProvider'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
 import { createRawMaterialPrice, updateRawMaterialPrice } from '../../../core/_requests'
-import { useSwal } from '@/app/core/SwalProvider'
+import { RawMaterialListFilter } from './RawMaterialListFilter'
 
 const RawMaterialListToolbar = () => {
   const {isFormValid, form, setForm, setSelectedOutlet, selectedOutlet} = useProductPrice()
   const {state, updateState} = useQueryRequest()
+  const {refetch} = useQueryResponse()
   // const [selectedOutlet, setSelectedOutlet] = useState<any>()
   const [outlets, setOutlets] = useState<Array<any>>([])
   const {swal} = useSwal()
@@ -59,21 +56,24 @@ const RawMaterialListToolbar = () => {
 
   const handleCreateUpdatePrice = async () => {
     try {
-    //   /**
-    //    * Sort Create/Update Price
-    //    */
+      //   /**
+      //    * Sort Create/Update Price
+      //    */
       const createPrice: any[] = [],
         updatePrice: any[] = []
       form.forEach((x) => {
         if (x.is_add) {
-          if(x.price){
+          if (
+            parseInt(removeDots(x.price?.toString())) >= 0 &&
+            parseInt(x.minimal_stock?.toString()) >= 0
+          ) {
             createPrice.push(x)
           }
         } else {
           updatePrice.push(x)
         }
       })
-   
+
       let isCreateSuccess = true,
         isUpdateSuccess = true
 
@@ -90,7 +90,7 @@ const RawMaterialListToolbar = () => {
                 {
                   outlet_id: selectedOutlet?.value,
                   outlet_name: selectedOutlet?.label,
-                  price: parseInt(removeDots(x.price?.toString()))/x.conversion,
+                  price: parseInt(removeDots(x.price?.toString())) / x.conversion,
                   minimal_stock: parseInt(x.minimal_stock),
                 },
               ],
@@ -109,10 +109,17 @@ const RawMaterialListToolbar = () => {
       if (updatePrice?.length) {
         const updateBody = {
           data: updatePrice.map((x) => {
-            return {
-              raw_material_price_id: x.raw_material_price_id,
-              price: parseInt(removeDots(x.price?.toString()))/x.conversion,
-              minimal_stock: parseInt(x.minimal_stock ?? 0),
+            if (
+              parseInt(removeDots(x.price?.toString())) >= 0 &&
+              parseInt(x.minimal_stock?.toString()) >= 0
+            ) {
+              return {
+                raw_material_price_id: x.raw_material_price_id,
+                price: parseInt(removeDots(x.price?.toString())) / x.conversion,
+                minimal_stock: parseInt(x.minimal_stock),
+              }
+            } else {
+              return
             }
           }),
         }
@@ -123,9 +130,29 @@ const RawMaterialListToolbar = () => {
       }
 
       if (isUpdateSuccess && isCreateSuccess) {
+        swal
+          ?.fire({
+            html: 'Data Raw Material Price berhasil diubah',
+            icon: 'success',
+            buttonsStyling: false,
+            confirmButtonText: 'Tutup',
+            customClass: {
+              confirmButton: 'btn fw-bold btn-danger',
+            },
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+          })
+          .then(async (value) => {
+            if (value.isConfirmed) {
+              setForm([])
+              refetch()
+            }
+          })
+        return
+      } else {
         swal?.fire({
-          html: 'Data Raw Material Price berhasil diubah',
-          icon: 'success',
+          html: 'Data Raw Material Price gagal diubah',
+          icon: 'error',
           buttonsStyling: false,
           confirmButtonText: 'Tutup',
           customClass: {
@@ -192,11 +219,12 @@ const RawMaterialListToolbar = () => {
         type='button'
         disabled={!isFormValid}
         onClick={handleCreateUpdatePrice}
-        >
+      >
         Submit Price
       </button>
     </div>
   )
 }
 
-export {RawMaterialListToolbar}
+export { RawMaterialListToolbar }
+

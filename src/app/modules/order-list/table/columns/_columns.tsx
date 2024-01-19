@@ -1,8 +1,7 @@
-import {Column} from 'react-table'
-import {Order} from '../../../book-order/core/_models'
 import moment from 'moment'
-import {OrderActionsCell} from './OrderActionsCell'
+import {Column} from 'react-table'
 import {BookingOrder} from '../../core/_models'
+import {OrderActionsCell} from './OrderActionsCell'
 import {OrderCustomHeader} from './OrderCustomHeader'
 
 const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
@@ -12,6 +11,20 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
     Cell: (props) => {
       return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
     },
+  },
+  {
+    Header: (props) => (
+      <th {...props.column.getHeaderProps} className='px-5'>
+        <div>Book Number</div>
+      </th>
+    ),
+    id: 'book_order_number',
+    Cell: ({...props}) => (
+      <div className='d-flex flex-column min-w-150px'>
+        <span className='fw-bold'>{props.row.original.book_order_number}</span>
+        <span className='text-muted'>{props.row.original.outlet?.name}</span>
+      </div>
+    ),
   },
   {
     Header: (props) => (

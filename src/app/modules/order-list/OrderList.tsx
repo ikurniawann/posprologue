@@ -1,39 +1,145 @@
-import {FC, useEffect, useMemo, useState} from 'react'
-import {PageTitle} from '@/_metronic/layout/core'
 import {KTCard} from '@/_metronic/helpers'
-import {orderListColumns} from './table/columns/_columns'
-import {ModalProvider} from '../order/core/_ModalProvider'
-import moment from 'moment'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {OrderTable} from './table/OrderTable'
-import {QueryRequestProvider, useQueryRequest} from './core/QueryRequestProvider'
-import {QueryResponseProvider, useQueryResponse} from './core/QueryResponseProvider'
-import {ListViewProvider} from './core/ListViewProvider'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {initialFilter} from './core/_models'
+import moment from 'moment'
+import {FC, useEffect, useState} from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import {useAuth} from '../auth'
+import {AssignTherapistModal} from '../book-order/components/AssignTherapistModal'
+import {BookingFormModal} from '../book-order/components/BookingFormModal'
+import {OutletListModal} from '../book-order/components/OutletListModal'
 import {BookOrderProvider, useBookOrder} from '../book-order/core/BookOrderProvider'
 import {FormStateProvider} from '../order/core/FormStateProvider'
-import {OutletListModal} from '../book-order/components/OutletListModal'
-import {BookingFormModal} from '../book-order/components/BookingFormModal'
+import {ModalProvider} from '../order/core/_ModalProvider'
+import {FilterOutlet, initialFilterOutlet} from '../outlet/core/_models'
+import {getOutlets} from '../outlet/core/_requests'
+import {ListViewProvider} from './core/ListViewProvider'
 import {OrderAssignProvider, useOrderAssign} from './core/OrderAssignProvider'
-import {AssignTherapistModal} from '../book-order/components/AssignTherapistModal'
+import {QueryRequestProvider, useQueryRequest} from './core/QueryRequestProvider'
+import {QueryResponseProvider, useQueryResponse} from './core/QueryResponseProvider'
+import {OrderTable} from './table/OrderTable'
 
 const OrderListPage: FC = () => {
   const [selectedDate, setSelectedDate] = useState(moment())
   const [showNewReservation, setShowNewReservation] = useState<boolean>(false)
   const [showSelectOutlet, setShowSelectOutlet] = useState<boolean>(false)
+  const [outlets, setOutlets] = useState<Array<any>>([])
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
 
   const {updateOutlet, outlet} = useBookOrder()
   const {selectedOrder, showAssignTherapist, setShowAssignTherapist} = useOrderAssign()
 
   const {updateState, state} = useQueryRequest()
   const {refetch} = useQueryResponse()
+  const {currentUser} = useAuth()
 
   // useEffect(() => {
   //   if (selectedDate) {
 
   //   }
   // }, [])
+
+  const loadOutlets = async () => {
+    try {
+      const res = await getOutlets(initialFilterOutlet)
+      if (res.response?.code === RESP.SUCCESS) {
+        setOutlets(
+          (res?.response?.data || []).map((x) => ({
+            label: x.name,
+            value: x.guid,
+          }))
+        )
+        // if (!initOutletSelected()) {
+        //   updateState({
+        //     filter: {
+        //       ...state.filter,
+        //       outlet_guid: e?.value,
+        //       set_outlet_guid: Boolean(e),
+        //     },
+        //     ...updateState,
+        //   })
+        // }
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  const fetchOutlets = async (search: string, page: number) => {
+    try {
+      const requestBody = {
+        filter: {
+          ...initialFilterOutlet.filter,
+          name: search,
+          set_name: search?.length > 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterOutlet>
+
+      const res = await getOutlets(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = res.response?.data?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }))
+
+      return {
+        options: options,
+        hasMore: page < (res?.response?.total_page || 0),
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptions: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await fetchOutlets(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const initOutletSelected = () => {
+    const outlet = currentUser?.detail_data?.outlet!
+    if (outlet?.outlet_id) {
+      // const select = outlets.find((item) => item.value === outlet?.outlet_id)
+      setSelectedOutlet({
+        label: currentUser?.detail_data?.outlet?.outlet_name,
+        value: outlet?.outlet_id,
+      })
+
+      updateState({
+        filter: {
+          ...state.filter,
+          outlet_guid: outlet?.outlet_id,
+          set_outlet_guid: Boolean(outlet?.outlet_id),
+        },
+        ...updateState,
+      })
+    }
+
+    return Boolean(outlet?.outlet_id)
+  }
+
+  useEffect(() => {
+    loadOutlets()
+    initOutletSelected()
+  }, [])
 
   return (
     <>
@@ -50,6 +156,45 @@ const OrderListPage: FC = () => {
             <div className='d-flex flex-column gap-2'>
               <h3 className='text-end'>{selectedDate?.format('DD MMMM yyyy')}</h3>
               <div className='d-flex flex-row justify-content-end gap-2'>
+                {/* <DropdownSelectAsyncPaginate
+                  className='min-w-250px me-5'
+                  key={'outlets'}
+                  loadOptions={loadOptions}
+                  value={selectedOutlet}
+                  onChange={(e: any) => {
+                    setSelectedOutlet(e)
+                    updateState({
+                      filter: {
+                        ...state.filter,
+                        outlet_guid: e?.value,
+                        set_outlet_guid: Boolean(e),
+                      },
+                      ...updateState,
+                    })
+                  }}
+                  placeholder='Select Outlets'
+                  isDisabled={Boolean(
+                    currentUser?.detail_data?.outlet?.outlet_id &&
+                      currentUser?.detail_data?.outlet?.outlet_name
+                  )}
+                /> */}
+                <div className='d-flex justify-content-end'>
+                  <div
+                    className='btn btn-info d-flex flex-row justify-content-end align-items-center gap-2 cursor-pointer'
+                    style={{width: 'max-content', paddingRight: 12}}
+                    onClick={() => {
+                      // const outlet = currentUser?.detail_data?.outlet
+                      // if (outlet?.outlet_id && outlet?.outlet_name) {
+                      //   return
+                      // }
+
+                      setShowSelectOutlet(true)
+                    }}
+                  >
+                    <span>{outlet?.outlet_name}</span>
+                    <i style={{fontSize: '14px'}} className='fa fa-location-dot mx-1 my-1'></i>
+                  </div>
+                </div>
                 <div style={{minWidth: 150}}>
                   <DropdownSelect
                     onChange={(newValue) => {
@@ -204,15 +349,14 @@ const OrderListPage: FC = () => {
           onSelect={(data) => {
             setShowSelectOutlet(false)
             updateOutlet(data)
-            setShowNewReservation(true)
-            // setRequest({
-            //   ...request,
-            //   filter: {
-            //     ...request.filter,
-            //     set_outlet_guid: Boolean(data),
-            //     outlet_guid: data?.outlet_guid,
-            //   },
-            // })
+            updateState({
+              filter: {
+                ...state.filter,
+                outlet_guid: data.outlet_guid,
+                set_outlet_guid: Boolean(data.outlet_guid),
+              },
+              ...updateState,
+            })
           }}
         />
 

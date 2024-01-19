@@ -1,13 +1,12 @@
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {useAuth} from '@/app/modules/auth'
-import {initialFilterRawMaterialPriceHasMapping} from '@/app/modules/store-request/core/_models'
-import {getRawMaterialPriceHasMapping} from '@/app/modules/store-request/core/_requests'
-import {useEffect, useState} from 'react'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilterUnit} from '@/app/modules/raw-material/core/_models'
-import {getRawMaterials} from '@/app/modules/raw-material/core/_requests'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { useAuth } from '@/app/modules/auth'
+import { initialFilterUnit } from '@/app/modules/raw-material/core/_models'
+import { getRawMaterials } from '@/app/modules/raw-material/core/_requests'
+import { initialFilterRawMaterialPriceHasMapping } from '@/app/modules/store-request/core/_models'
+import { getRawMaterialPriceHasMapping } from '@/app/modules/store-request/core/_requests'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
 
 const optionsMonth = [
   {value: '1', label: 'January'},
@@ -34,6 +33,7 @@ const StockCardListToolbar = () => {
 
   const filterData = () => {
     filterValue!.view_type = 'Stock Card'
+    filterValue!.set_outlet_id = Boolean(currentUser?.detail_data?.outlet?.outlet_id)
     filterValue!.outlet_id = currentUser?.detail_data?.outlet?.outlet_id
     filterValue!.set_outlet_id = Boolean(currentUser?.detail_data?.outlet?.outlet_id)
     if (filterValue!.set_month) {
@@ -144,6 +144,36 @@ const StockCardListToolbar = () => {
     setOptionsYear(years?.map((x) => ({label: x, value: x})))
   }, [])
 
+  useEffect(() => {
+    const currentYear = new Date().getFullYear()
+    const currentMonth = new Date().getMonth()
+    let newYear: any
+    let newMonth: any
+    if (optionsYear) {
+      newYear = optionsYear.find((item) => item.value === currentYear)
+      if (newYear) {
+        setFilterValue({...filterValue, year: newYear.value, set_year: Boolean(newYear)})
+        setSelectedYear(newYear)
+      }
+    }
+    if (optionsMonth) {
+      newMonth = optionsMonth.find((item) => item.value === (currentMonth + 1).toString())
+      if (newMonth) {
+        setFilterValue({...filterValue, month: newMonth.value, set_month: Boolean(newMonth)})
+        setSelectedMonth(newMonth)
+      }
+    }
+
+    updateState({
+      set_year: Boolean(newYear),
+      year: newYear && newYear.value,
+      set_month: Boolean(newMonth),
+      month: newMonth && parseInt(newMonth.value),
+      set_outlet_id: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      outlet_id: currentUser?.detail_data?.outlet?.outlet_id,
+    })
+  }, [optionsYear, optionsMonth])
+
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
       <div className='min-w-200px me-5'>
@@ -201,4 +231,5 @@ const StockCardListToolbar = () => {
   )
 }
 
-export {StockCardListToolbar}
+export { StockCardListToolbar }
+

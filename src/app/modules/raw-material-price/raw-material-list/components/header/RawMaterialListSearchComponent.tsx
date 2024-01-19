@@ -1,11 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '@/_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {initialFilter} from '../../../core/_models'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { KTIcon, useDebounce } from '@/_metronic/helpers'
 import { useSwal } from '@/app/core/SwalProvider'
+import { useEffect, useState } from 'react'
+import { useProductPrice } from '../../../core/PriceProvider'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const RawMaterialListSearchComponent = () => {
   const {setKeyword, updateState, state} = useQueryRequest()
@@ -37,50 +36,50 @@ const RawMaterialListSearchComponent = () => {
     <div className='card-title'>
       {/* begin::Search */}
       <div className='card-title min-w-125px'>
-          <FilterDropdownOutlet
-            currentValue={selectedOutlet}
-            onValueChange={(newValue) => {
-              if (selectedOutlet?.value !== newValue?.value) {
-                swal
-                  ?.fire({
-                    html: 'Apakah anda yakin ingin mengubah outlet? Data harga yang sudah diinput akan dihapus',
-                    icon: 'warning',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ya, ubah!',
-                    cancelButtonText: 'Tidak, batal',
-                    showCancelButton: true,
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-danger',
-                      cancelButton: 'btn fw-bold btn-active-light-primary',
-                    },
-                  })
-                  .then(async (value) => {
-                    if (value.isConfirmed) {
-                      setSelectedOutlet(newValue)
-                      setForm([])
-                      setTimeout(() => {
-                        updateState({
-                          filter: {...state.filter, outlet_id: newValue?.value},
-                          page: 1,
-                          ...updateState,
-                        })
-                      }, 500)
-                    }
-                  })
-                return
-              }
-              setSelectedOutlet(newValue)
-              setForm([])
-              setTimeout(() => {
-                updateState({
-                  filter: {...state.filter, outlet_id: newValue?.value},
-                  page: 1,
-                  ...updateState,
+        <FilterDropdownOutlet
+          currentValue={selectedOutlet}
+          onValueChange={(newValue) => {
+            if (selectedOutlet?.value !== newValue?.value) {
+              swal
+                ?.fire({
+                  html: 'Apakah anda yakin ingin mengubah outlet? Data harga yang sudah diinput akan dihapus',
+                  icon: 'warning',
+                  buttonsStyling: false,
+                  confirmButtonText: 'Ya, ubah!',
+                  cancelButtonText: 'Tidak, batal',
+                  showCancelButton: true,
+                  customClass: {
+                    confirmButton: 'btn fw-bold btn-danger',
+                    cancelButton: 'btn fw-bold btn-active-light-primary',
+                  },
                 })
-              }, 500)
-            }}
-          />
-        </div>
+                .then(async (value) => {
+                  if (value.isConfirmed) {
+                    setSelectedOutlet(newValue)
+                    setForm([])
+                    setTimeout(() => {
+                      updateState({
+                        filter: {...state.filter, outlet_id: newValue?.value},
+                        page: 1,
+                        ...updateState,
+                      })
+                    }, 500)
+                  }
+                })
+              return
+            }
+            setSelectedOutlet(newValue)
+            setForm([])
+            setTimeout(() => {
+              updateState({
+                filter: {...state.filter, outlet_id: newValue?.value},
+                page: 1,
+                ...updateState,
+              })
+            }, 500)
+          }}
+        />
+      </div>
       <div className='d-flex align-items-center position-relative my-1'>
         <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
         <input
@@ -97,4 +96,5 @@ const RawMaterialListSearchComponent = () => {
   )
 }
 
-export {RawMaterialListSearchComponent}
+export { RawMaterialListSearchComponent }
+
