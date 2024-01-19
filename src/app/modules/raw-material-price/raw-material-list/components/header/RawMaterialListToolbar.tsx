@@ -106,11 +106,14 @@ const RawMaterialListToolbar = () => {
       if (updatePrice?.length) {
         const updateBody = {
           data: updatePrice.filter((x) => {
-            if (x.price >= 0 && x.minimal_stock >= 0) {
+            if (
+              parseInt(removeDots(x.price?.toString())) >= 0 &&
+              parseInt(x.minimal_stock?.toString()) >= 0
+            ) {
               return {
                 raw_material_price_id: x.raw_material_price_id,
-                price: parseInt(removeDots(x.price?.toString())) / x.conversion,
-                minimal_stock: parseInt(x.minimal_stock ?? ''),
+                price: x.price / x.conversion,
+                minimal_stock: parseInt(x.minimal_stock),
               }
             } else {
               return
@@ -139,9 +142,7 @@ const RawMaterialListToolbar = () => {
           .then(async (value) => {
             if (value.isConfirmed) {
               setForm([])
-              setTimeout(() => {
-                refetch()
-              }, 500)
+              refetch()
             }
           })
         return
