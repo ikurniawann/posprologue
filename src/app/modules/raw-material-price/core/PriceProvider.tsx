@@ -36,8 +36,8 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
           outlet_id: selectedOutlet?.value,
           outlet_name: selectedOutlet?.label,
           minimal_stock: v.minimal_stock,
-          is_add: !Boolean(v.price),
-          is_add_stock: !Boolean(v.minimal_stock),
+          is_add: !Boolean(v.price !== null),
+          is_add_stock: !Boolean(v.minimal_stock !== null),
           raw_material_price_id: v.raw_material_price_id,
           conversion: v.conversion,
         }
@@ -60,9 +60,9 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
       /**
        * jika sudah ada yang diisi, tapi yang lain tidak diisi, maka form tidak valid
        */
-      if (x.price || x.sell_price || x.hpp || x.discount || x.minimal_stock) {
+      if (x.price !== null || x.sell_price || x.hpp || x.discount || x.minimal_stock !== null) {
         isAllEmpty = false
-        if (!x.price || !x.sell_price || !x.hpp || !x.discount || !x.minimal_stock) {
+        if (!x.price || !x.sell_price || !x.hpp || !x.discount || !x.minimal_stock !== null) {
           // isValid = false
         }
       }

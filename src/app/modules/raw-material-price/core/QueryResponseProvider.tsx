@@ -62,6 +62,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
       return getRawMaterialPrices({
         ...request,
         filter: {...request.filter},
+        limit: 10000
       })
     },
     {cacheTime: 0, enabled: enabledQuery, keepPreviousData: true, refetchOnWindowFocus: false}

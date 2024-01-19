@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react'
 import { useProductPrice } from '../../../core/PriceProvider'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { createRawMaterialPrice, updateRawMaterialPrice } from '../../../core/_requests'
+import { updateRawMaterialPrice } from '../../../core/_requests'
 import { RawMaterialListFilter } from './RawMaterialListFilter'
 
 const RawMaterialListToolbar = () => {
@@ -63,7 +63,10 @@ const RawMaterialListToolbar = () => {
         updatePrice: any[] = []
       form.forEach((x) => {
         if (x.is_add) {
-          if (x.price) {
+          if (
+            parseInt(removeDots(x.price?.toString())) >= 0 &&
+            parseInt(x.minimal_stock?.toString()) >= 0
+          ) {
             createPrice.push(x)
           }
         } else {
@@ -94,10 +97,10 @@ const RawMaterialListToolbar = () => {
             }
           }),
         }
-        const resCreate = await createRawMaterialPrice(createBody)
-        if (resCreate?.response?.code !== RESP.SUCCESS) {
-          isCreateSuccess = false
-        }
+        // const resCreate = await createRawMaterialPrice(createBody)
+        // if (resCreate?.response?.code !== RESP.SUCCESS) {
+        //   isCreateSuccess = false
+        // }
       }
 
       /**
@@ -112,7 +115,7 @@ const RawMaterialListToolbar = () => {
             ) {
               return {
                 raw_material_price_id: x.raw_material_price_id,
-                price: x.price / x.conversion,
+                price: parseInt(removeDots(x.price?.toString())) / x.conversion,
                 minimal_stock: parseInt(x.minimal_stock),
               }
             } else {

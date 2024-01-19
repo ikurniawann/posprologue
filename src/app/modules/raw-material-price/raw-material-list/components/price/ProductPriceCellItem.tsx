@@ -50,7 +50,7 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
   }
 
   const renderPriceSet = () => {
-    if (!currentPrice?.is_add || parseInt(removeDots(currentPrice?.price?.toString()))) {
+    if (!currentPrice?.is_add || parseInt(removeDots(currentPrice?.price?.toString())) >= 0) {
       return (
         <span className='text-success' style={{fontSize: 10}}>
           Harga sudah diset
