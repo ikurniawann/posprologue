@@ -1,6 +1,7 @@
-import { WithChildren } from '@/_metronic/helpers'
-import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
-import { useQueryResponse } from './QueryResponseProvider'
+import {WithChildren} from '@/_metronic/helpers'
+import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
+import {useQueryResponse} from './QueryResponseProvider'
+import {removeDots} from '@/app/utils'
 
 type PriceContextProps = {
   selectedOutlet: any
@@ -48,7 +49,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
 
         forms.push(obj)
       })
-      // console.log(forms)
+      // console.log({forms})
       setForm(forms)
     }
   }, [response])
@@ -60,10 +61,16 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
       /**
        * jika sudah ada yang diisi, tapi yang lain tidak diisi, maka form tidak valid
        */
-      if (x.price !== null || x.sell_price || x.hpp || x.discount || x.minimal_stock !== null) {
-        isAllEmpty = false
-        if (!x.price || !x.sell_price || !x.hpp || !x.discount || !x.minimal_stock !== null) {
-          // isValid = false
+
+      if (
+        parseInt(removeDots(x.price?.toString())) >= 0 ||
+        parseInt(removeDots(x.minimal_stock?.toString())) >= 0
+      ) {
+        // console.log({x})
+        if (!x.minimal_stock?.toString().length || !x.price?.toString().length) {
+          isValid = false
+        } else {
+          isAllEmpty = false
         }
       }
 
@@ -92,5 +99,4 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
 
 const useProductPrice = () => useContext(PriceContext)
 
-export { PriceProvider, useProductPrice }
-
+export {PriceProvider, useProductPrice}
