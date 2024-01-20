@@ -1,7 +1,7 @@
-import {RawMaterial} from '@/app/modules/raw-material/core/_models'
-import {formatRupiah, removeDots} from '@/app/utils'
-import {FC, useMemo} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
+import { RawMaterial } from '@/app/modules/raw-material/core/_models'
+import { formatRupiah, removeDots } from '@/app/utils'
+import { FC, useMemo } from 'react'
+import { useProductPrice } from '../../../core/PriceProvider'
 
 type Props = {
   index?: number
@@ -50,7 +50,7 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
   }
 
   const renderPriceSet = () => {
-    if (!currentPrice?.is_add || parseInt(removeDots(currentPrice?.price?.toString())) >= 0) {
+    if (!currentPrice?.is_add && parseInt(removeDots(currentPrice?.price?.toString())) >= 0) {
       return (
         <span className='text-success' style={{fontSize: 10}}>
           Harga sudah diset
@@ -111,4 +111,5 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
   )
 }
 
-export {ProductPriceCellItem}
+export { ProductPriceCellItem }
+

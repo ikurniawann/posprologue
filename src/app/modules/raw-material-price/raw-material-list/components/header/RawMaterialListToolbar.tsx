@@ -1,14 +1,14 @@
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { useSwal } from '@/app/core/SwalProvider'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { removeDots } from '@/app/utils'
-import { useEffect, useState } from 'react'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { createRawMaterialPrice, updateRawMaterialPrice } from '../../../core/_requests'
-import { RawMaterialListFilter } from './RawMaterialListFilter'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {useSwal} from '@/app/core/SwalProvider'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {removeDots} from '@/app/utils'
+import {useEffect, useState} from 'react'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {createRawMaterialPrice, updateRawMaterialPrice} from '../../../core/_requests'
+import {RawMaterialListFilter} from './RawMaterialListFilter'
 
 const RawMaterialListToolbar = () => {
   const {isFormValid, form, setForm, setSelectedOutlet, selectedOutlet} = useProductPrice()
@@ -145,7 +145,9 @@ const RawMaterialListToolbar = () => {
           .then(async (value) => {
             if (value.isConfirmed) {
               setForm([])
-              refetch()
+              setTimeout(() => {
+                refetch()
+              }, 1000)
             }
           })
         return
@@ -226,5 +228,4 @@ const RawMaterialListToolbar = () => {
   )
 }
 
-export { RawMaterialListToolbar }
-
+export {RawMaterialListToolbar}
