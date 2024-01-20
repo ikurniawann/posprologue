@@ -56,7 +56,7 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
               </a>
             </Link>
           </Dropdown.Item>}
-          {salesInvoice.status !== 'deleted' && <Dropdown.Item>
+          {salesInvoice.status === 'draft' && <Dropdown.Item>
             <Link to={`/invoice/sales-invoice/edit/${id}`} className='link-primary'>
               <a href='#' className='text-dark'>
                 Edit

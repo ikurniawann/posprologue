@@ -396,11 +396,11 @@ const StoreRequestReceiveForm = () => {
         raw_material_unit: x.unit?.other,
         conversion: x.raw_material?.conversion,
         request: parseInt(removeDots(x.quantity_request?.toString())),
-        subtotal_request: 0,
+        subtotal_request: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity_request?.toString())),
         transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-        subtotal_transfer: 0,
+        subtotal_transfer: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity_request?.toString())),
         receive: parseInt(removeDots(x.quantity_transfer?.toString())),
-        subtotal_receive: 0,
+        subtotal_receive: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity_transfer?.toString())),
       }
     ))
 
