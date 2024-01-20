@@ -1,7 +1,7 @@
-import {RawMaterial} from '@/app/modules/raw-material/core/_models'
-import {removeDots} from '@/app/utils'
-import {FC, useMemo} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
+import { RawMaterial } from '@/app/modules/raw-material/core/_models'
+import { removeDots } from '@/app/utils'
+import { FC, useMemo } from 'react'
+import { useProductPrice } from '../../../core/PriceProvider'
 
 type Props = {
   index?: number
@@ -40,7 +40,7 @@ const ProductPriceMinQtyCellItem: FC<Props> = ({index, raw_material}) => {
 
   const renderPriceSet = () => {
     if (
-      !currentPrice?.is_add_stock ||
+      !currentPrice?.is_add_stock &&
       parseInt(removeDots(currentPrice?.minimal_stock?.toString())) >= 0
     ) {
       return (
@@ -77,4 +77,5 @@ const ProductPriceMinQtyCellItem: FC<Props> = ({index, raw_material}) => {
   )
 }
 
-export {ProductPriceMinQtyCellItem}
+export { ProductPriceMinQtyCellItem }
+
