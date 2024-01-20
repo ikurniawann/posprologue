@@ -154,7 +154,7 @@ const StoreRequestTransferForm = () => {
               request: parseInt(removeDots(x.quantity_request?.toString())),
               subtotal_request: 0,
               transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-              subtotal_transfer: 0,
+              subtotal_transfer: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity_request?.toString())),
               receive: 0,
               subtotal_receive: 0,
             })
