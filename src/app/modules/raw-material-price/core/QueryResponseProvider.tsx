@@ -54,7 +54,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_PRICE_LIST}-${JSON.stringify({
+    `${QUERIES.RAW_MATERIAL_PRICE_LIST}-${JSON.stringify({
       ...request,
       filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
     })}`,
