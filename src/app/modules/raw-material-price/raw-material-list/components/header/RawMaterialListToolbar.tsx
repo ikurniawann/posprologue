@@ -1,22 +1,26 @@
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {useSwal} from '@/app/core/SwalProvider'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {getOutlets} from '@/app/modules/outlet/core/_requests'
-import {removeDots} from '@/app/utils'
-import {useEffect, useState} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {createRawMaterialPrice, updateRawMaterialPrice} from '../../../core/_requests'
-import {RawMaterialListFilter} from './RawMaterialListFilter'
+import { QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { useSwal } from '@/app/core/SwalProvider'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { getOutlets } from '@/app/modules/outlet/core/_requests'
+import { removeDots } from '@/app/utils'
+import { useEffect, useMemo, useState } from 'react'
+import { QueryClient } from 'react-query'
+import { useProductPrice } from '../../../core/PriceProvider'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { createRawMaterialPrice, updateRawMaterialPrice } from '../../../core/_requests'
+import { RawMaterialListFilter } from './RawMaterialListFilter'
 
 const RawMaterialListToolbar = () => {
+  const queryClient = new QueryClient()
   const {isFormValid, form, setForm, setSelectedOutlet, selectedOutlet} = useProductPrice()
   const {state, updateState} = useQueryRequest()
   const {refetch} = useQueryResponse()
   // const [selectedOutlet, setSelectedOutlet] = useState<any>()
   const [outlets, setOutlets] = useState<Array<any>>([])
   const {swal} = useSwal()
+  const updatedQuery = useMemo(() => state, [state])
   const fetchOutlets = async () => {
     try {
       const res = await getOutlets(initialFilterOutlet)
@@ -144,10 +148,15 @@ const RawMaterialListToolbar = () => {
           })
           .then(async (value) => {
             if (value.isConfirmed) {
-              setForm([])
-              setTimeout(() => {
-                refetch()
-              }, 1000)
+              queryClient.invalidateQueries([
+                `${QUERIES.RAW_MATERIAL_PRICE_LIST}-${JSON.stringify({
+                  ...updatedQuery,
+                  filter: {
+                    ...updatedQuery.filter,
+                    set_outlet_id: Boolean(updatedQuery.filter?.outlet_id),
+                  },
+                })}`,
+              ])
             }
           })
         return
@@ -228,4 +237,5 @@ const RawMaterialListToolbar = () => {
   )
 }
 
-export {RawMaterialListToolbar}
+export { RawMaterialListToolbar }
+
