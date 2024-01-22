@@ -91,7 +91,7 @@ export const initialFilter: BaseRequest<FilterJournalHistory> = {
     journal_number: '',
     set_journal_date_range: true,
     journal_date_from: moment().local().format('yyyy-MM-DD[T]00:00:00[Z]'),
-    journal_date_to: moment().local().format('yyyy-MM-DD[T]00:00:00[Z]')
+    journal_date_to: moment().local().format('yyyy-MM-DD[T]23:59:00[Z]')
   },
   limit: 10,
   page: 1,
