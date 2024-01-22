@@ -64,13 +64,16 @@ const rawMaterialStockOpnameApprovalColumns: ReadonlyArray<Column<Product>> = [
     ),
     id: 'status',
     Cell: ({...props}) => {
-      const status = props.data[props.row.index]?.request_value_data?.stock_opname_status?.toLowerCase()
+      const status = props.data[props.row.index]?.status?.toLowerCase()
       let statusBadge
       switch (status) {
         case 'rejected':
           statusBadge = 'badge badge-danger'
           break
         case 'finished':
+          statusBadge = 'badge badge-success'
+          break
+        case 'approved':
           statusBadge = 'badge badge-success'
           break
         case 'waiting for approval':
@@ -83,7 +86,7 @@ const rawMaterialStockOpnameApprovalColumns: ReadonlyArray<Column<Product>> = [
           statusBadge = 'badge badge-warning'
           break
       }
-      return <span className={statusBadge}>{props.data[props.row.index]?.request_value_data?.stock_opname_status}</span>
+      return <span className={statusBadge}>{props.data[props.row.index]?.status}</span>
     },
   },
   {
