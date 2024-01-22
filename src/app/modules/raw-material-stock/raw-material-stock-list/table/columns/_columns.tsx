@@ -43,7 +43,7 @@ const rawMaterialStockColumns: ReadonlyArray<Column<RawMaterialStock>> = [
     id: 'code',
     Cell: ({...props}) => (
       <div
-        className='border-bottom-dashed w-100 py-3 d-flex flex-column'
+        className=' w-100 py-3 d-flex flex-column'
         style={{borderColor: '#ccc', borderWidth: '1px'}}
       >
         <span>{props.data[props.row.index]?.barcode}</span>
