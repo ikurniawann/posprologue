@@ -14,6 +14,11 @@ const journalHistoryColumns: ReadonlyArray<Column<JournalHistory>> = [
     Cell: (props) => <IndexCell index={props.row.index + 1} />,
   },
   {
+    Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Journal Date' className='min-w-125px' />,
+    id: 'journal_date',
+    Cell: (props) => <label>{moment(props.data[props.row.index].journal_date).format('yyyy-MM-DD')}</label>
+  },
+  {
     Header: (props) => <JournalHistoryCustomHeader tableProps={props} title='Journal Number' className='min-w-125px' />,
     accessor: 'journal_number',
   },
@@ -33,7 +38,7 @@ const journalHistoryColumns: ReadonlyArray<Column<JournalHistory>> = [
 
       return <label>
         <div
-          className={`badge text-${color} bg-light-${color}`}>
+          className={`badge text-primary bg-light-primary`}>
           {props.data[props.row.index].journal_type}
         </div>
       </label>

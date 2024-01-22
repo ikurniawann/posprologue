@@ -233,36 +233,36 @@ const loadOptionsPartnerOrganization: any = async (q, _, additional) => {
 const loadCoa = async (inputValue: any, page: number) => {
   try {
 
-    const bodyCategory = {
-      filter: {
-        set_is_child_category: true,
-        is_child_category: false,
-        set_order_point: false,
-        order_point: '',
-        set_category_name: true,
-        category_name: 'Assets',
-        set_normal_balance: false,
-        normal_balance: 1, // 1 = DEBET, 2 = CREDIT
-        set_assets_liabilities: false,
-        assets_liabilities: 1, // 1 AKTIVA, 2 = PASIVA
-      },
-      limit: 10,
-      page: page,
-      order: 'created_at',
-      sort: 'DESC',
-    } as BaseRequest<FilterCOACategory>
+    // const bodyCategory = {
+    //   filter: {
+    //     set_is_child_category: true,
+    //     is_child_category: false,
+    //     set_order_point: false,
+    //     order_point: '',
+    //     set_category_name: true,
+    //     category_name: 'Assets',
+    //     set_normal_balance: false,
+    //     normal_balance: 1, // 1 = DEBET, 2 = CREDIT
+    //     set_assets_liabilities: false,
+    //     assets_liabilities: 1, // 1 AKTIVA, 2 = PASIVA
+    //   },
+    //   limit: 10,
+    //   page: page,
+    //   order: 'created_at',
+    //   sort: 'DESC',
+    // } as BaseRequest<FilterCOACategory>
 
-    const respCoaCategory = await getCoaCategoryDropdown(bodyCategory)
-    let category_id = ''
+    // const respCoaCategory = await getCoaCategoryDropdown(bodyCategory)
+    // let category_id = ''
 
-    const dataCategory = respCoaCategory?.response?.data
+    // const dataCategory = respCoaCategory?.response?.data
 
-    if (dataCategory) {
-      const filterCategory = dataCategory.find((item) =>
-        item.category_name?.en === 'Assets'
-      )
-      category_id = filterCategory?.id ?? ''
-    }
+    // if (dataCategory) {
+    //   const filterCategory = dataCategory.find((item) =>
+    //     item.category_name?.en === 'Assets'
+    //   )
+    //   category_id = filterCategory?.id ?? ''
+    // }
 
     const bodyBrand = initialFilterMasterData
     bodyBrand!.filter!.set_value = true
@@ -285,10 +285,10 @@ const loadCoa = async (inputValue: any, page: number) => {
     const requestBody = initialFilterCOA
     requestBody!.filter!.set_account_name = inputValue !== ''
     requestBody!.filter!.account_name = inputValue
-    requestBody!.filter!.set_account_code = inputValue !== ''
-    requestBody!.filter!.account_code = inputValue
-    requestBody!.filter!.set_account_category_id = Boolean(category_id)
-    requestBody!.filter!.account_category_id = category_id!
+    requestBody!.filter!.set_account_code = true
+    requestBody!.filter!.account_code = '1001'
+    requestBody!.filter!.set_account_category_id = false
+    requestBody!.filter!.account_category_id = ''
     requestBody!.filter!.set_brand_id = false
     // requestBody!.filter!.set_brand_id = Boolean(brand_id)
     requestBody!.filter!.brand_id = brand_id!
@@ -573,8 +573,9 @@ const SalesInvoiceForm: FC = () => {
         total_revenue_share_to_outlet: data?.revenue_share_outlet,
         total_revenue_share_to_partner: data?.revenue_share_partner,
         total_service_share_to_outlet: data?.service_share_outlet,
-        total_service_share_to_partner: data?.revenue_share_partner
+        total_service_share_to_partner: data?.service_share_partner
       }
+      setValuePayment({...valuePayment, Amount: data?.outstanding || 0})
       setSummary(summaryData)
 
     }
