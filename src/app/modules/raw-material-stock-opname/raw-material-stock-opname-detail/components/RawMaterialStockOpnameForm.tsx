@@ -85,7 +85,7 @@ const RawMaterialStockOpnameForm = () => {
         reason: item.reason
       }
     })
-    console.log(auth)
+
     const body = {
       ...values,
       guid: id ? id : undefined,
@@ -96,17 +96,21 @@ const RawMaterialStockOpnameForm = () => {
 
     if (!id) {
       createRawMaterialStockOpname(body).then(({response}) => {
-        createApprovalLogUser({
-          outlet_id: outletId,
-          workflow_id: "85f76356-4489-46ec-a616-f53e862e6349", // Workflow ID (hardcoded)
-          request_value_id: response?.data?.guid, // RAW MATERIAL SO GUID
-          request_value_data: response?.data,
-          reference_document: response?.data?.stock_opname_number, // SO Number
-          remarks: response?.data?.remark, // SO Remarks
-          status: response?.data?.stock_opname_status // waiting for approval (status) [hardcoded]
-        }).then(({response}) => {
+        if (response?.data?.stock_opname_status !== "Draft") {
+          createApprovalLogUser({
+            outlet_id: outletId,
+            workflow_id: "85f76356-4489-46ec-a616-f53e862e6349", // Workflow ID (hardcoded)
+            request_value_id: response?.data?.guid, // RAW MATERIAL SO GUID
+            request_value_data: response?.data,
+            reference_document: response?.data?.stock_opname_number, // SO Number
+            remarks: response?.data?.remark, // SO Remarks
+            status: response?.data?.stock_opname_status?.toLowerCase() // waiting for approval (status) [hardcoded]
+          }).then(({response}) => {
+            navigate("/raw-material/stock-raw-material/stock-opname")
+          })
+        } else {
           navigate("/raw-material/stock-raw-material/stock-opname")
-        })
+        }
       })
     } else {
       const detailBody = {
