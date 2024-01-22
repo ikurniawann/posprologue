@@ -17,7 +17,7 @@ export type FilterRawMaterialStock = {
   category_name?: any[]
   set_stock_status?: boolean
   stock_status?: string
-  set_price?: boolean
+  set_has_price?: boolean
   has_price?: boolean
 }
 
@@ -70,7 +70,7 @@ export const initialFilter: BaseRequest<FilterRawMaterialStock> = {
     category_id: [],
     set_stock_status: false,
     stock_status: '', // "above minimal" atau "below minimal"
-    set_price: true,
+    set_has_price: true,
     has_price: true,
   },
   limit: 25,
