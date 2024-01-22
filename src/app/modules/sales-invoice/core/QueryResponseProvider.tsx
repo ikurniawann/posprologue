@@ -51,7 +51,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.EMPLOYEE_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.SALES_INVOICE_LIST}-${JSON.stringify(request)}`,
     () => {
       return getSalesInvoices(request)
     },

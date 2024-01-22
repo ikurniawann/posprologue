@@ -1,36 +1,43 @@
-import { EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID } from '@/_metronic/helpers'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import {
-  DropdownSelectAsyncPaginate
-} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { useSwal } from '@/app/core/SwalProvider'
-import { FilterOutlet, initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { isAxiosError } from 'axios'
+import {EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID} from '@/_metronic/helpers'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {useSwal} from '@/app/core/SwalProvider'
+import {FilterOutlet, initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {isAxiosError} from 'axios'
 import clsx from 'clsx'
-import moment, { Moment } from 'moment'
-import { FC, useCallback, useEffect, useMemo, useState } from 'react'
-import { Modal } from 'react-bootstrap'
+import moment, {Moment} from 'moment'
+import {FC, useCallback, useEffect, useMemo, useState} from 'react'
+import {Modal} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import Select, { components } from 'react-select'
-import { toast } from 'react-toastify'
-import { Employee, initialFilter as initialFilterEmployee } from '../../human-resources/employee/core/_models'
-import { getEmployees } from '../../human-resources/employee/core/_requests'
-import { BookingOrder } from '../../order-list/core/_models'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import Select, {components} from 'react-select'
+import {toast} from 'react-toastify'
+import {
+  Employee,
+  initialFilter as initialFilterEmployee,
+} from '../../human-resources/employee/core/_models'
+import {getEmployees} from '../../human-resources/employee/core/_requests'
+import {BookingOrder} from '../../order-list/core/_models'
 import DropdownFacility from '../../order/components/DropdownFacility'
-import { SelectTreatmentModal } from '../../order/components/SelectTreatmentModal'
-import { useSelectTreatmentModal } from '../../order/core/_ModalProvider'
-import { ProductPrice } from '../../order/core/_models'
-import { useBookOrder } from '../core/BookOrderProvider'
-import { BookingOrderDetail, Detail } from '../core/_models'
+import {SelectTreatmentModal} from '../../order/components/SelectTreatmentModal'
+import {useSelectTreatmentModal} from '../../order/core/_ModalProvider'
+import {ProductPrice} from '../../order/core/_models'
+import {useBookOrder} from '../core/BookOrderProvider'
+import {
+  BookingOrderDetail,
+  Detail,
+  EmployeeWithAvailability,
+  FilterEmployeeWithAvailability,
+} from '../core/_models'
 import {
   addTreatment,
   assignTherapist,
   cancelBooking,
   deleteTreatment,
   getBookingDetail,
+  getEmployeeWithAvailability,
   updateBooking,
 } from '../core/_requests'
 
@@ -78,7 +85,7 @@ const AssignTherapistModal: FC<Props> = ({
   const [help, setHelp] = useState<boolean>(false)
   const [outlets, setOutlets] = useState<Array<any>>([])
   const [bookingDetail, setBookingDetail] = useState<BookingOrderDetail | undefined>(undefined)
-  const [currentTherapist, setCurrentTherapist] = useState<Array<Employee>>(therapist || [])
+  const [currentTherapist, setCurrentTherapist] = useState<Array<EmployeeWithAvailability>>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
   const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
 
@@ -162,29 +169,24 @@ const AssignTherapistModal: FC<Props> = ({
 
   useEffect(() => {
     // if (selectedOutlet) {
-    fetchEmployees()
+    if (outlet && bookingDetail) {
+      fetchEmployees()
+    }
     // }
-  }, [outlet])
+  }, [outlet, bookingDetail])
 
   const fetchEmployees = async (limit = 10) => {
     try {
-      const res = await getEmployees({
-        ...initialFilterEmployee,
-        filter: {
-          ...initialFilterEmployee.filter,
-          // outlet_id: selectedOutlet?.guid,
-          // set_outlet_id: Boolean(selectedOutlet?.guid) && help,
-          set_job_id: true,
-          job_id: [EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID],
-        },
-        limit,
-      })
+      const body: FilterEmployeeWithAvailability = {
+        outlet_id: outlet?.outlet_guid,
+        job_id: [EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID],
+        total_duration: bookingDetail?.duration?.toString(),
+        booking_date: moment(bookingDetail?.booking_date).format('YYYY-MM-DD'),
+        booking_time: moment(bookingDetail?.booking_date).format('HH:mm:ss'),
+      }
+      const res = await getEmployeeWithAvailability(body)
 
       if (res?.response?.code === RESP.SUCCESS) {
-        if ((res?.response?.total_data || 0) > (res?.response?.data?.length || 0)) {
-          fetchEmployees(res?.response?.total_data)
-          return
-        }
         setCurrentTherapist(res?.response?.data || [])
       }
     } catch (error) {
@@ -194,11 +196,13 @@ const AssignTherapistModal: FC<Props> = ({
 
   const filteredTherapist = useCallback(() => {
     if (selectedOutlet && help) {
-      return currentTherapist?.filter((x) => x.outlet?.outlet_id === selectedOutlet?.value)
+      return currentTherapist?.filter(
+        (x) => x.employee?.outlet?.outlet_id === selectedOutlet?.value
+      )
     }
 
     if (outlet) {
-      return currentTherapist?.filter((x) => x.outlet?.outlet_id === outlet?.outlet_guid)
+      return currentTherapist?.filter((x) => x.employee?.outlet?.outlet_id === outlet?.outlet_guid)
     }
 
     if (help) {
@@ -741,14 +745,14 @@ const AssignTherapistModal: FC<Props> = ({
                       isDisabled={isComplete}
                       options={
                         filteredTherapist().map((tr) => ({
-                          label: tr.fullname,
-                          value: tr.guid,
-                          // isAvailable: tr.isAvailable,
+                          label: `${tr.employee?.fullname} (${tr.employee?.nickname})`,
+                          value: tr.employee?.guid,
+                          isAvailable: tr.is_available,
                         })) as any
                       }
-                      // isOptionDisabled={(opt) => opt.isAvailable || false}
                       placeholder='Search'
                       value={form.therapist}
+                      isOptionDisabled={(opt) => !opt.isAvailable}
                       onChange={(value) => setForm({...form, therapist: value})}
                       components={{
                         IndicatorSeparator: null,
@@ -767,7 +771,7 @@ const AssignTherapistModal: FC<Props> = ({
                         //     <components.Option {...props}>
                         //       <div className='d-flex flex-row justify-content-between'>
                         //         {props.children}
-                        //         {props.data?.isAvailable && (
+                        //         {!props.data?.isAvailable && (
                         //           <span className='text-danger text-xs'>Tidak Tersedia</span>
                         //         )}
                         //       </div>
@@ -920,5 +924,4 @@ const AssignTherapistModal: FC<Props> = ({
   )
 }
 
-export { AssignTherapistModal }
-
+export {AssignTherapistModal}

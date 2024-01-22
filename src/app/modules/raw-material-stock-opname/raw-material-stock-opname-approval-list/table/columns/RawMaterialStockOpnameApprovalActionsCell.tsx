@@ -5,10 +5,10 @@ import {Link} from 'react-router-dom'
 import {MenuComponent} from '@/_metronic/assets/ts/components'
 import {ID, KTIcon, QUERIES} from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useSwal} from '@/app/core/SwalProvider'
 import {deleteRawMaterialStockOpname, deleteRawMaterialStockOpnameWithDetail} from '../../../core/_requests'
 import { approveApprovalLogUser, rejectApprovalLogUser } from '@/app/modules/approval-user/core/_requests'
+import { useQueryResponse } from '@/app/modules/approval-user/core/QueryResponseProvider'
 // import {deleteUser} from '../../core/_requests'
 
 type Props = {
@@ -48,7 +48,7 @@ const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id}) => {
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
         <button
-          className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
+          className='btn btn-bg-light btn-active-color-primary btn-sm me-5'
           type='button'
           onClick={() => {
             swal
@@ -80,10 +80,10 @@ const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id}) => {
               })
           }}
         >
-          <KTIcon iconName='double-check' className='fs-3 text-success' />
+          <label className='text-success cursor-pointer'>Approve</label>
         </button>
         <button
-          className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
+          className='btn btn-bg-light btn-active-color-primary btn-sm'
           type='button'
           onClick={() => {
             swal
@@ -115,7 +115,7 @@ const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id}) => {
               })
           }}
         >
-          <KTIcon iconName='minus' className='fs-3 text-danger' />
+          <label className='text-danger cursor-pointer'>Reject</label>
         </button>
       </div>
       {/* end::Menu */}

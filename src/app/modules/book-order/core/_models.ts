@@ -38,6 +38,86 @@ export type Order = {
 }
 
 /**
+ * Filter Employee with Availability
+ */
+export type FilterEmployeeWithAvailability = {
+  outlet_id?: string
+  job_id?: string[]
+  total_duration?: string
+  booking_date?: string
+  booking_time?: string
+}
+
+/**
+ * Employee with availability
+ */
+export type EmployeeWithAvailability = {
+  is_attend?: boolean
+  has_order?: boolean
+  is_available?: boolean
+  booking_data?: null
+  employee?: EmployeeAvailability
+}
+
+export type EmployeeAvailability = {
+  guid?: string
+  fullname?: string
+  nickname?: string
+  date_of_birth?: Date
+  gender?: string
+  address_id_card?: null
+  address_domicile?: null
+  marital_status?: string
+  education?: string
+  email?: string
+  phone_number?: string
+  id_card?: null
+  npwp?: null
+  bank_name?: null
+  bank_account?: null
+  insurance_number?: null
+  insurance_institution?: null
+  bpjs_ketenagakerjaan?: null
+  url_profile_picture?: string
+  about_me?: string
+  skills?: string[]
+  interests?: string
+  expertise?: string
+  cv_file_url?: string
+  url_social_media?: any[]
+  job?: Job
+  outlet?: OutletEmployee
+  status?: string
+  is_perbantuan?: boolean
+  perbantuan_outlet_id?: null
+  outlet_perbantuan?: null
+  created_at?: Date
+  created_by?: string
+  updated_at?: Date
+  updated_by?: string
+}
+
+export type Job = {
+  join_date?: Date
+  nik?: null
+  job_id?: string
+  job_name?: string
+  department_id?: string
+  department_name?: null
+}
+
+export type OutletEmployee = {
+  outlet_id?: string
+  outlet_name?: string
+  brand_id?: string
+  brand_name?: string
+  sub_brand_id?: string
+  sub_brand_name?: string
+  group_id?: string
+  group_name?: string
+}
+
+/**
  * Booking Order Detail Model
  */
 export type BookingOrderDetail = {
@@ -134,6 +214,7 @@ export type OutletWithStatus = {
 export type DetailBookingResponse = BaseResponse<BookingOrderDetail>
 export type UpdateBookingResponse = BaseResponse<any>
 export type OutletWithStatusResponse = BaseResponse<Array<OutletWithStatus>>
+export type EmployeeWithAvailabilityResponse = BaseResponse<Array<EmployeeWithAvailability>>
 
 export const AVAILABLE_THERAPIST: Therapist[] = [
   {
@@ -180,3 +261,11 @@ export const ORDER: Order[] = [
     color: '#ffc700',
   },
 ]
+
+export const initialFilterEmployeeWithAvailability: FilterEmployeeWithAvailability = {
+  outlet_id: '',
+  job_id: [],
+  total_duration: '',
+  booking_date: '',
+  booking_time: '',
+}

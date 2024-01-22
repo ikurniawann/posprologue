@@ -121,6 +121,8 @@ export interface FilterReportTransactionClosed {
   set_outlet_guid?: boolean
   start_date?: Date
   end_date?: Date
+  set_is_invoiced?: boolean
+  is_invoiced?: boolean
 }
 
 export type ReportTransactionQueryResponse = BaseResponse<ReportTransaction>
@@ -129,5 +131,5 @@ export type ReportTransactionClosedQueryResponse = BaseResponse<ReportTransactio
 export const initialFilter: FilterReportTransaction = {
   outlet_guid: '',
   start_date: moment().toDate(),
-  end_date: moment().toDate()
+  end_date: moment().toDate(),
 }

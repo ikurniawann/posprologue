@@ -11,9 +11,11 @@ import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 
 const optionsStatusInvoice = [
-  { value: 'awaiting_payment', label: 'Awaiting Payment' },
+  { value: 'draft', label: 'Draft' },
+  { value: 'active', label: 'Active' },
   { value: 'partial', label: 'Partial' },
-  { value: 'paid', label: 'Paid' },
+  { value: 'payment completed', label: 'Payment Completed' },
+  { value: 'deleted', label: 'Deleted' },
 ]
 
 const ChartOfAccountListFilter = () => {
