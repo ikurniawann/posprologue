@@ -65,6 +65,7 @@ const SalesInvoiceActionsCell: FC<Props> = ({ id, salesInvoice }) => {
           </Dropdown.Item>}
           {
             (salesInvoice.status === 'paid' ||
+              salesInvoice.status === 'active' ||
               salesInvoice.status?.toLowerCase() === 'waiting for payment' ||
               salesInvoice.status === 'partial') &&
             <Dropdown.Item>
