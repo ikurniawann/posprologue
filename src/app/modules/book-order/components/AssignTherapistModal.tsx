@@ -766,18 +766,18 @@ const AssignTherapistModal: FC<Props> = ({
                             )}
                           />
                         ),
-                        Option: (props) => {
-                          return (
-                            <components.Option {...props}>
-                              <div className='d-flex flex-row justify-content-between'>
-                                {props.children}
-                                {props.data?.isAvailable && (
-                                  <span className='text-danger text-xs'>Tidak Tersedia</span>
-                                )}
-                              </div>
-                            </components.Option>
-                          )
-                        },
+                        // Option: (props) => {
+                        //   return (
+                        //     <components.Option {...props}>
+                        //       <div className='d-flex flex-row justify-content-between'>
+                        //         {props.children}
+                        //         {!props.data?.isAvailable && (
+                        //           <span className='text-danger text-xs'>Tidak Tersedia</span>
+                        //         )}
+                        //       </div>
+                        //     </components.Option>
+                        //   )
+                        // },
                       }}
                     />
                   </div>
