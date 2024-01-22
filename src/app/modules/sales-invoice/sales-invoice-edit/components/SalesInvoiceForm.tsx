@@ -55,11 +55,11 @@ const optionsStatusInvoice = [
 ]
 
 const optionsTermofPayment = [
-  { value: '1', label: '15 Days' },
-  { value: '2', label: '30 Days' },
-  { value: '3', label: '60 Days' },
-  { value: '4', label: '90 Days' },
-  { value: '5', label: 'Custom' },
+  { value: 15, label: '15 Days' },
+  { value: 30, label: '30 Days' },
+  { value: 60, label: '60 Days' },
+  { value: 90, label: '90 Days' },
+  { value: 100, label: 'Custom' },
 ]
 
 const salesInvoiceScheme = Yup.object().shape({
@@ -233,36 +233,36 @@ const loadOptionsPartnerOrganization: any = async (q, _, additional) => {
 const loadCoa = async (inputValue: any, page: number) => {
   try {
 
-    const bodyCategory = {
-      filter: {
-        set_is_child_category: true,
-        is_child_category: false,
-        set_order_point: false,
-        order_point: '',
-        set_category_name: true,
-        category_name: 'Assets',
-        set_normal_balance: false,
-        normal_balance: 1, // 1 = DEBET, 2 = CREDIT
-        set_assets_liabilities: false,
-        assets_liabilities: 1, // 1 AKTIVA, 2 = PASIVA
-      },
-      limit: 10,
-      page: page,
-      order: 'created_at',
-      sort: 'DESC',
-    } as BaseRequest<FilterCOACategory>
+    // const bodyCategory = {
+    //   filter: {
+    //     set_is_child_category: true,
+    //     is_child_category: false,
+    //     set_order_point: false,
+    //     order_point: '',
+    //     set_category_name: true,
+    //     category_name: 'Assets',
+    //     set_normal_balance: false,
+    //     normal_balance: 1, // 1 = DEBET, 2 = CREDIT
+    //     set_assets_liabilities: false,
+    //     assets_liabilities: 1, // 1 AKTIVA, 2 = PASIVA
+    //   },
+    //   limit: 10,
+    //   page: page,
+    //   order: 'created_at',
+    //   sort: 'DESC',
+    // } as BaseRequest<FilterCOACategory>
 
-    const respCoaCategory = await getCoaCategoryDropdown(bodyCategory)
-    let category_id = ''
+    // const respCoaCategory = await getCoaCategoryDropdown(bodyCategory)
+    // let category_id = ''
 
-    const dataCategory = respCoaCategory?.response?.data
+    // const dataCategory = respCoaCategory?.response?.data
 
-    if (dataCategory) {
-      const filterCategory = dataCategory.find((item) =>
-        item.category_name?.en === 'Assets'
-      )
-      category_id = filterCategory?.id ?? ''
-    }
+    // if (dataCategory) {
+    //   const filterCategory = dataCategory.find((item) =>
+    //     item.category_name?.en === 'Assets'
+    //   )
+    //   category_id = filterCategory?.id ?? ''
+    // }
 
     const bodyBrand = initialFilterMasterData
     bodyBrand!.filter!.set_value = true
@@ -285,10 +285,10 @@ const loadCoa = async (inputValue: any, page: number) => {
     const requestBody = initialFilterCOA
     requestBody!.filter!.set_account_name = inputValue !== ''
     requestBody!.filter!.account_name = inputValue
-    requestBody!.filter!.set_account_code = inputValue !== ''
-    requestBody!.filter!.account_code = inputValue
-    requestBody!.filter!.set_account_category_id = Boolean(category_id)
-    requestBody!.filter!.account_category_id = category_id!
+    requestBody!.filter!.set_account_code = true
+    requestBody!.filter!.account_code = '1001'
+    requestBody!.filter!.set_account_category_id = false
+    requestBody!.filter!.account_category_id = ''
     requestBody!.filter!.set_brand_id = false
     // requestBody!.filter!.set_brand_id = Boolean(brand_id)
     requestBody!.filter!.brand_id = brand_id!
@@ -403,13 +403,13 @@ const SalesInvoiceForm: FC = () => {
       values.tax = summary?.total_tax || 0
       values.service_fee = summary?.total_service || 0
       values.revenue = summary?.total_revenue_onhand || 0
-      values.grand_total = sumGrandTotalFinal || 0
+      values.grand_total = sumGrandTotal || 0
       values.revenue_share_outlet = summary?.total_revenue_share_to_outlet || 0
       values.revenue_share_partner = summary?.total_revenue_share_to_partner || 0
       values.service_share_outlet = summary?.total_service_share_to_outlet || 0
       values.service_share_partner = summary?.total_service_share_to_partner || 0
       values.revenue_excluded_tax_service = summary?.total_revenue_exclude_tax_service || 0
-      values.outstanding = sumGrandTotalFinal || 0
+      values.outstanding = sumGrandTotal || 0
       values.invoice_detail = closedShift?.list ?? []
       values.total_additional = sumAdditional
       values.total_discount = sumDiscount
@@ -464,7 +464,7 @@ const SalesInvoiceForm: FC = () => {
   const sumGrandTotalFinal = ((sumGrandTotalFromShift ?? 0) + sumAdditional) - sumDiscount
 
   const getValue = useMemo(() => {
-    const inNum = parseInt(removeDots(valuePayment.Amount?.toString() || '0'))
+    const inNum = parseFloat(removeDots(valuePayment.Amount?.toString() || '0'))
     return formatRupiah(inNum ?? 0)
   }, [valuePayment.Amount])
 
@@ -564,7 +564,20 @@ const SalesInvoiceForm: FC = () => {
         setIsPayment(true)
       }
       setSalesInvoice(data!)
-      getClosedShiftList(data!)
+      const summaryData = {
+        total_tax: data?.tax,
+        total_service: data?.service_fee,
+        total_revenue_onhand: data?.revenue,
+        total_revenue_exclude_tax_service: data?.revenue_excluded_tax_service,
+        total_grandtotal: data?.grand_total,
+        total_revenue_share_to_outlet: data?.revenue_share_outlet,
+        total_revenue_share_to_partner: data?.revenue_share_partner,
+        total_service_share_to_outlet: data?.service_share_outlet,
+        total_service_share_to_partner: data?.service_share_partner
+      }
+      setValuePayment({...valuePayment, Amount: data?.outstanding || 0})
+      setSummary(summaryData)
+
     }
   }, [response])
 
@@ -576,6 +589,8 @@ const SalesInvoiceForm: FC = () => {
         outlet_guid: [salesInvoice ? salesInvoice?.outlet?.id! : values.outlet_id!],
         start_date: moment(salesInvoice ? salesInvoice.invoice_date : values.transaction_start_date).toDate(),
         end_date: moment(salesInvoice ? salesInvoice.invoice_due_date : values.transaction_end_date).toDate(),
+        set_is_invoiced: true,
+        is_invoiced: false
       }).finally(() => setSubmitting(false))
       if (additionalRef.current) {
         ; (additionalRef.current! as any).scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -757,8 +772,18 @@ const SalesInvoiceForm: FC = () => {
                     options={optionsTermofPayment}
                     placeholder='Select Term of Payment'
                     isDisabled={isReadOnly}
-                  // value={values.outlet_guid ? { label: values.outlet_name, value: values.outlet_guid } : null}
-                  // onChange={(e: any) => setValues({ ...values, outlet_name: e.label, outlet_guid: e.value })}
+                    value={
+                      optionsTermofPayment?.find((item) => item.value === Math.floor(moment(values?.invoice_due_date)?.diff(values?.invoice_date, 'days')) - 1) ?? {
+                        label: 'Custom',
+                        value: 100
+                      }}
+                    onChange={(e: any) => {
+                      if (e.value === 100) {
+                        return
+                      }
+                      const dateNew = moment(values?.invoice_date!).add('days', e.value + 1)
+                      setValues({ ...values, invoice_due_date: dateNew.format('YYYY-MM-DD') + 'T00:00:00.000Z' })
+                    }}
                   />
                 </div>
                 <div className='col-6 mb-10'>
@@ -892,7 +917,7 @@ const SalesInvoiceForm: FC = () => {
               <div className='row'>
                 <div className='col-8'>
                   <div className='row col-6'>
-                    <div className='col-12 mb-10'>
+                    {/* <div className='col-12 mb-10'>
                       <label className='form-label required'>Status Invoice</label>
                       <DropdownSelect
                         options={optionsStatusInvoice}
@@ -912,7 +937,7 @@ const SalesInvoiceForm: FC = () => {
                         }
                         onChange={(e: any) => setValues({ ...values, status: e.value })}
                       />
-                    </div>
+                    </div> */}
                     <div className='col-12 mb-10'>
                       <InputTextAreaGroup
                         label='Description'
@@ -1184,17 +1209,34 @@ const SalesInvoiceForm: FC = () => {
                   Cancel
                 </a>
               </Link>
+              {!isPayment && (!enabledQuery || salesInvoice?.status === 'active') && <button
+                className='btn btn-light-primary border border-primary me-5'
+                type='button'
+                disabled={isSubmitting}
+                onClick={() => {
+                  values.status = 'draft'
+                  handleSubmit()
+                }}
+              >
+                {isSubmitting ? (
+                  <Spinner animation='border' color='white' size='sm' />
+                ) : 'Save as Draft'}
+              </button>}
               <button
                 className='btn btn-primary'
-                type='submit'
+                type='button'
                 disabled={isSubmitting}
+                onClick={() => {
+                  values.status = 'active'
+                  handleSubmit()
+                }}
               >
                 {isSubmitting ? (
                   <Spinner animation='border' color='white' size='sm' />
                 ) : isPayment ? (
                   'Payment'
                 ) : (
-                  'Save Changes'
+                  'Save'
                 )}
               </button>
             </div>

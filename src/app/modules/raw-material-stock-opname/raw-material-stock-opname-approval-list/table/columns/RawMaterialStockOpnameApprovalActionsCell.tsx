@@ -80,7 +80,7 @@ const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id}) => {
               })
           }}
         >
-          <label className='text-success'>Approve</label>
+          <label className='text-success cursor-pointer'>Approve</label>
         </button>
         <button
           className='btn btn-bg-light btn-active-color-primary btn-sm'
@@ -115,7 +115,7 @@ const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id}) => {
               })
           }}
         >
-          <label className='text-danger'>Reject</label>
+          <label className='text-danger cursor-pointer'>Reject</label>
         </button>
       </div>
       {/* end::Menu */}
