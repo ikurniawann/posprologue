@@ -81,9 +81,9 @@ Deploy PROD Env:
     # Connecting to the server using SSH and executing commands like pulling updates to the cloned repo
     #- ssh -o StrictHostKeyChecking=no blade@192.53.175.254 "cd /project && git pull"
     # -o StrictHostKeyCheking=no is to disable strict host key checking in SSH
-    - ssh -o StrictHostKeyChecking=no blade@34.128.122.136 "docker pull $IMAGE_TAG"
-    - ssh -o StrictHostKeyChecking=no blade@34.128.122.136 "docker stop alaya-dashboard-prod || true && docker rm alaya-dashboard-prod || true"
-    - ssh -o StrictHostKeyChecking=no blade@34.128.122.136 "docker run -p 3000:3000 -d --name alaya-production --restart=always registry.gitlab.com/wit-id/alaya/web/alaya-dashboard-react:production"
-    - ssh -o StrictHostKeyChecking=no blade@34.128.122.136 "docker system prune -f"
+    - ssh -o StrictHostKeyChecking=no stealth@34.128.122.136 "docker pull $IMAGE_TAG"
+    - ssh -o StrictHostKeyChecking=no stealth@34.128.122.136 "docker stop alaya-dashboard-prod || true && docker rm alaya-dashboard-prod || true"
+    - ssh -o StrictHostKeyChecking=no stealth@34.128.122.136 "docker run -p 3000:3000 -d --name alaya-production --restart=always registry.gitlab.com/wit-id/alaya/web/alaya-dashboard-react:production"
+    - ssh -o StrictHostKeyChecking=no stealth@34.128.122.136 "docker system prune -f"
   only:
     - production
