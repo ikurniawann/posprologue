@@ -1,7 +1,8 @@
-FROM node:19 as dependencies
-WORKDIR /alaya-dashboard
+FROM node:19 as builder
+WORKDIR /
 COPY . .
+RUN npm i -g serve
 RUN yarn install
 RUN yarn build
 EXPOSE 3000
-CMD ["yarn", "start"]
+CMD ["serve", "-s", "build"]

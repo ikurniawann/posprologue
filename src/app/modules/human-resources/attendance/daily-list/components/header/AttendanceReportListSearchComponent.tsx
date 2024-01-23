@@ -1,10 +1,10 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useDebounce } from '@/_metronic/helpers'
 import { useEffect, useState } from 'react'
-import { useMonthlyQueryRequest } from '../../../core/QueryRequestProvider'
+import { useDailyQueryRequest } from '../../../core/DailyQueryRequestProvider'
 
 const AttendanceReportListSearchComponent = () => {
-  const {updateState} = useMonthlyQueryRequest()
+  const {updateDailyState} = useDailyQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
