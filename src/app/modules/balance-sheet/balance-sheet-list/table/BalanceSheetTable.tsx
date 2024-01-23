@@ -53,7 +53,7 @@ const BalanceSheetTable = () => {
                         </span>
                       </td>
                       <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                        <span className='h5'>
+                        <span className={balanceSheet.total_assets_liability! < 0? 'h5 text-danger' : 'h5'}>
                           <IntlProvider locale='id'>
                             <FormattedNumber
                               value={

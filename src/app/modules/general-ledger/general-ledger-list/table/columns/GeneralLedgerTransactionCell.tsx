@@ -22,13 +22,13 @@ const GeneralLedgerTransactionCell: FC<Props> = ({ generalLedger }) => {
               className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
               style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}
             >
-              <label className={'text-'+color} style={{ paddingLeft: '0.75rem'}}>{detail.journal_type}</label>
+              <label className={'text-primary'} style={{ paddingLeft: '0.75rem'}}>{detail.journal_type}</label>
             </div>
           )
         }
         return (
           <div key={detail.id} className='w-100 py-3 d-flex align-items-center' style={{ flex: 1 }}>
-            <label className={'text-'+color} style={{ paddingLeft: '0.75rem'}}>{detail.journal_type}</label>
+            <label className={'text-primary'} style={{ paddingLeft: '0.75rem'}}>{detail.journal_type}</label>
           </div>
         )
       })}
