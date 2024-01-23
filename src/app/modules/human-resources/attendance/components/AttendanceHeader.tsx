@@ -1,10 +1,14 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import clsx from 'clsx'
 import React from 'react'
+import { useDailyQueryRequest } from '../core/DailyQueryRequestProvider'
+import { useMonthlyQueryRequest } from '../core/QueryRequestProvider'
 import { useAttendanceTab } from '../core/TabProvider'
 
 const AttendanceHeader: React.FC = () => {
   const {selectedTab, onChangeTab} = useAttendanceTab()
+  const {updateState} = useMonthlyQueryRequest()
+  const {updateDailyState} = useDailyQueryRequest()
 
   return (
     <div className='card mb-5 shadow-wit-2'>
@@ -14,7 +18,13 @@ const AttendanceHeader: React.FC = () => {
             <li className='nav-item'>
               <button
                 className={`nav-link text-active-primary me-6 ` + (selectedTab === 0 && 'active')}
-                onClick={() => onChangeTab(0)}
+                onClick={() => {
+                  updateDailyState({
+                    page: 1,
+                    ...updateDailyState,
+                  })
+                  onChangeTab(0)
+                }}
               >
                 Monthly
               </button>
@@ -22,7 +32,13 @@ const AttendanceHeader: React.FC = () => {
             <li className='nav-item'>
               <button
                 className={`nav-link text-active-primary me-6 ` + (selectedTab === 1 && 'active')}
-                onClick={() => onChangeTab(1)}
+                onClick={() => {
+                  updateState({
+                    page: 1,
+                    ...updateState,
+                  })
+                  onChangeTab(1)
+                }}
               >
                 Daily
               </button>

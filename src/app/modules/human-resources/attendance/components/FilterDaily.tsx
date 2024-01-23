@@ -1,14 +1,14 @@
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { optionsMonth } from '@/app/utils'
 import { useEffect, useState } from 'react'
-import { useDailyQueryRequest } from '../core/QueryRequestProvider'
+import { useDailyQueryRequest } from '../core/DailyQueryRequestProvider'
 import { FilterDropdownBrand } from './FilterDropdownBrand'
 import { FilterDropdownEmployee } from './FilterDropdownEmployee'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
 
 const FilterDaily = () => {
-  const {updateState, state, updateStateBrand} = useDailyQueryRequest()
+  const {updateDailyState, state, updateStateBrand} = useDailyQueryRequest()
   const [selectedBrand, setSelectedBrand] = useState<any>(null)
   const [selectedSubBrand, setSelectedSubBrand] = useState<any>(null)
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
@@ -19,10 +19,10 @@ const FilterDaily = () => {
   const currentDate = new Date()
 
   const filterData = () => {
-    updateState({
+    updateDailyState({
       filter: {
         ...state.filter,
-        brand_name: selectedBrand.label ? [selectedBrand.label] : [],
+        brand_name: selectedBrand.label ? [selectedBrand.label] : ['Alaya'],
         set_sub_brand: Boolean(selectedSubBrand),
         sub_brand_name: selectedSubBrand ? [selectedSubBrand.label] : [],
         set_outlet: Boolean(selectedOutlet),
@@ -33,7 +33,7 @@ const FilterDaily = () => {
         employee_id: selectedEmployee ? [selectedEmployee.value] : [],
       },
       page: 1,
-      ...updateState,
+      ...updateDailyState,
     })
   }
 
@@ -68,14 +68,14 @@ const FilterDaily = () => {
     )
 
     if (state.filter?.brand_name && selectedBrand) {
-      updateState({
+      updateDailyState({
         filter: {
           ...state.filter,
           brand_name: [selectedBrand.label],
           months: [Number(selectedMonth.value)],
           years: [selectedYear.value],
         },
-        ...updateState,
+        ...updateDailyState,
       })
     }
   }, [selectedBrand])
@@ -93,14 +93,14 @@ const FilterDaily = () => {
                   setSelectedSubBrand(null)
                   updateStateBrand({
                     value: newValue.value,
-                    ...updateState,
+                    ...updateDailyState,
                   })
                 } else {
-                  setSelectedBrand(null)
+                  setSelectedBrand({label: 'Alaya', value: 'Alaya'})
                   setSelectedSubBrand(null)
                   updateStateBrand({
-                    value: '',
-                    ...updateState,
+                    value: 'Alaya',
+                    ...updateDailyState,
                   })
                 }
               }}

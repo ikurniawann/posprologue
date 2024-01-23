@@ -1,18 +1,21 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
-import { useMonthlyQueryResponseLoading, useMonthlyQueryResponsePagination } from '../../../core/QueryResponseProvider'
-import { useMonthlyQueryRequest } from '../../../core/QueryRequestProvider'
+import { useDailyQueryRequest } from '../../../core/DailyQueryRequestProvider'
+import {
+  useDailyQueryResponseLoading,
+  useDailyQueryResponsePagination,
+} from '../../../core/DailyQueryResponseProvider'
 
-const AttendanceReportListPagination = () => {
-  const pagination = useMonthlyQueryResponsePagination()
-  const isLoading = useMonthlyQueryResponseLoading()
-  const {updateState} = useMonthlyQueryRequest()
+const AttendanceDailyReportListPagination = () => {
+  const pagination = useDailyQueryResponsePagination()
+  const isLoading = useDailyQueryResponseLoading()
+  const {updateDailyState} = useDailyQueryRequest()
   const updatePage = (page: number | undefined | null) => {
     if (!page || isLoading || pagination.page === page) {
       return
     }
 
-    updateState({page})
+    updateDailyState({page})
   }
 
   return (
@@ -32,5 +35,5 @@ const AttendanceReportListPagination = () => {
   )
 }
 
-export { AttendanceReportListPagination }
+export { AttendanceDailyReportListPagination }
 

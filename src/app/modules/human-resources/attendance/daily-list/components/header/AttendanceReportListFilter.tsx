@@ -6,8 +6,8 @@ import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWr
 import { initialFilterPartnerOrganization } from '@/app/modules/outlet/core/_models'
 import { getPartnerOrganizations } from '@/app/modules/partner-organization/core/_requests'
 import { useEffect, useState } from 'react'
-import { useMonthlyQueryRequest } from '../../../core/QueryRequestProvider'
-import { useMonthlyQueryResponse } from '../../../core/QueryResponseProvider'
+import { useDailyQueryRequest } from '../../../core/DailyQueryRequestProvider'
+import { useDailyQueryResponse } from '../../../core/DailyQueryResponseProvider'
 
 const optionsStatus = [
   {value: 'active', label: 'Active'},
@@ -15,8 +15,8 @@ const optionsStatus = [
 ]
 
 const AttendanceReportListFilter = () => {
-  const {updateState} = useMonthlyQueryRequest()
-  const {isLoading} = useMonthlyQueryResponse()
+  const {updateDailyState} = useDailyQueryRequest()
+  const {isLoading} = useDailyQueryResponse()
 
   const [therapistName, setTherapistName] = useState<string>('')
   const [partnerOrganizationList, setPartnerOrganizationList] = useState<any>([])
