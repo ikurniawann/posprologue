@@ -1,11 +1,11 @@
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {optionsMonth} from '@/app/utils'
-import {useEffect, useState} from 'react'
-import {useMonthlyQueryRequest} from '../core/QueryRequestProvider'
-import {FilterDropdownBrand} from './FilterDropdownBrand'
-import {FilterDropdownEmployee} from './FilterDropdownEmployee'
-import {FilterDropdownOutlet} from './FilterDropdownOutlet'
-import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { optionsMonth } from '@/app/utils'
+import { useEffect, useState } from 'react'
+import { useMonthlyQueryRequest } from '../core/QueryRequestProvider'
+import { FilterDropdownBrand } from './FilterDropdownBrand'
+import { FilterDropdownEmployee } from './FilterDropdownEmployee'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
 
 const FilterMonthly = () => {
   const {updateState, state, updateStateBrand} = useMonthlyQueryRequest()
@@ -22,7 +22,7 @@ const FilterMonthly = () => {
     updateState({
       filter: {
         ...state.filter,
-        brand_name: selectedBrand.label ? [selectedBrand.label] : [],
+        brand_name: selectedBrand.label ? [selectedBrand.label] : ['Alaya'],
         set_sub_brand: Boolean(selectedSubBrand),
         sub_brand_name: selectedSubBrand ? [selectedSubBrand.label] : [],
         set_outlet: Boolean(selectedOutlet),
@@ -96,10 +96,10 @@ const FilterMonthly = () => {
                     ...updateStateBrand,
                   })
                 } else {
-                  setSelectedBrand(null)
+                  setSelectedBrand({label: 'Alaya', value: 'Alaya'})
                   setSelectedSubBrand(null)
                   updateStateBrand({
-                    value: '',
+                    value: 'Alaya',
                     ...updateStateBrand,
                   })
                 }

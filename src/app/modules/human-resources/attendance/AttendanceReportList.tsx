@@ -1,12 +1,11 @@
-import {FC} from 'react'
-import {AttendanceContent} from './components/AttendanceContent'
-import {AttendanceHeader} from './components/AttendanceHeader'
-import {ListViewProvider} from './core/ListViewProvider'
-import {DailyQueryRequestProvider, MonthlyQueryRequestProvider} from './core/QueryRequestProvider'
-import {
-  DailyQueryResponseProvider,
-  MonthlyQueryResponseProvider,
-} from './core/QueryResponseProvider'
+import { FC } from 'react'
+import { AttendanceContent } from './components/AttendanceContent'
+import { AttendanceHeader } from './components/AttendanceHeader'
+import { DailyQueryRequestProvider } from './core/DailyQueryRequestProvider'
+import { DailyQueryResponseProvider } from './core/DailyQueryResponseProvider'
+import { ListViewProvider } from './core/ListViewProvider'
+import { MonthlyQueryRequestProvider } from './core/QueryRequestProvider'
+import { MonthlyQueryResponseProvider } from './core/QueryResponseProvider'
 import { TabProvider } from './core/TabProvider'
 
 const AttendanceReportListPage: FC = () => {
