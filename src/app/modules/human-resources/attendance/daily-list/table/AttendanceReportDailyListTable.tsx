@@ -6,9 +6,9 @@ import {
   useDailyQueryResponseData,
   useDailyQueryResponseLoading,
   useDailyQueryResponsePagination,
-} from '../../core/QueryResponseProvider'
+} from '../../core/DailyQueryResponseProvider'
 import { AttendanceReport } from '../../core/_models'
-import { AttendanceReportListPagination } from '../components/pagination/AttendanceReportListPagination'
+import { AttendanceDailyReportListPagination } from '../components/pagination/AttendanceDailyReportListPagination'
 import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { attendanceReportColumns } from './columns/_columns'
@@ -63,7 +63,7 @@ const AttendanceReportDailyTable = () => {
           </tbody>
         </table>
       </div>
-      <AttendanceReportListPagination />
+      <AttendanceDailyReportListPagination />
       {isLoading && <TableLoading />}
     </KTCardBody>
   )
