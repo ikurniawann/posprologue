@@ -6,12 +6,14 @@ import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
 import moment from 'moment'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { FilterDropdownCoa } from './FilterDropdownCoa'
+import { useAuth } from '@/app/modules/auth'
+import { useQueryClient } from 'react-query'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -23,6 +25,7 @@ const GeneralLedgerListToolbar = () => {
   const [filterValue, setFilterValue] = useState(initialFilter)
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
   const [selectedCoa, setSelectedCoa] = useState<any>(null)
+  const {currentUser} = useAuth()
 
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
@@ -38,9 +41,12 @@ const GeneralLedgerListToolbar = () => {
   const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
+  const queryClient = useQueryClient()
+
   const filterData = () => {
+    queryClient.invalidateQueries()
     const formattedFromDateTime = moment(state.start).format('YYYY-MM-DD') + 'T00:00:00.000Z'
-    const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T23:59:00.000Z'
     filterValue!.journal_date_from = formattedFromDateTime
     filterValue!.journal_date_to = formattedEndDateTime
     filterValue!.set_journal_date_range = true
@@ -90,6 +96,20 @@ const GeneralLedgerListToolbar = () => {
       return []
     }
   }
+
+  useEffect(() => {
+    
+    const outlet = currentUser?.detail_data?.outlet
+
+    if(outlet){
+      setSelectedOutlet({label: outlet.outlet_name, value: outlet.outlet_id})
+      filterValue.outlet_id = outlet.outlet_id
+      filterValue.outlet_name = outlet.outlet_name
+      updateState(filterValue)
+    }
+    
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser])
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>

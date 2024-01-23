@@ -1,5 +1,6 @@
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import moment from 'moment';
 
 export interface GeneralLedger {
   account_code?: string;
@@ -74,7 +75,7 @@ export const initialFilter: FilterGeneralLedger = {
   outlet_name: '',
   set_journal_type: false,
   journal_type: '',
-  set_journal_date_range: false,
-  journal_date_from: '0001-01-01T00:00:00Z',
-  journal_date_to: '0001-01-01T00:00:00Z'
+  set_journal_date_range: true,
+  journal_date_from: moment().local().format('yyyy-MM-DD[T]00:00:00[Z]'),
+  journal_date_to: moment().local().format('yyyy-MM-DD[T]23:59:00[Z]')
 }

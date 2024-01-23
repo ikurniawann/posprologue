@@ -6,11 +6,12 @@ import { FilterReportTransaction, ReportTransaction, initialFilter } from '../co
 import { getReportTransactions } from '../core/_requests'
 import moment from 'moment'
 import { FormattedNumber, IntlProvider } from 'react-intl'
+import { useQueryClient } from 'react-query'
 
 const TransactionReportInvoice = () => {
 
   const { currentUser } = useAuth()
-  const { setContentRef, start, end, isDetail, setDetail, setReportTransactionResponse } = useReportTransaction()
+  const { setContentRef, start, end, isDetail, setDetail, setReportTransactionResponse, reportTransactionResponse } = useReportTransaction()
   const [reportTransaction, setReportTransaction] = useState<ReportTransaction>()
   const [filterReportTransaction] = useState<FilterReportTransaction>(initialFilter)
 
@@ -21,8 +22,10 @@ const TransactionReportInvoice = () => {
   ))
 
   const uniqueEmployeeGuidList = Array.from(new Set(guidEmployeeList));
+  // const queryClient = useQueryClient()
 
   const getTransactionReport = async () => {
+    // queryClient.invalidateQueries()
     filterReportTransaction!.outlet_guid = currentUser?.detail_data?.outlet?.outlet_id!
     try {
       const res = await getReportTransactions(
@@ -36,18 +39,9 @@ const TransactionReportInvoice = () => {
   }
 
   useEffect(() => {
-
-    if (start && end) {
-      filterReportTransaction!.start_date = start.toDate()
-      filterReportTransaction!.end_date = end.toDate()
-      getTransactionReport()
-
-    }
-
-    console.log(start)
-
+    setReportTransaction(reportTransactionResponse!)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [start, end])
+  }, [reportTransactionResponse])
 
   useEffect(() => {
     if (contentRef?.current) {

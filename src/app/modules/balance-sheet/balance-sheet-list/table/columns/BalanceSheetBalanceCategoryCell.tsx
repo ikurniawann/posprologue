@@ -25,12 +25,12 @@ const BalanceSheetBalanceCategoryCell: FC<Props> = ({ balanceSheet }) => {
               <BalanceSheetCell datum={detail} />
               <div
                 key={detail.category?.guid}
-                className='border-bottom-dashed w-100 py-3 d-flex align-items-center fw-bold'
+                className={`border-bottom-dashed w-100 py-3 d-flex align-items-center fw-bold ${detail?.total_balance_category! < 0? 'text-danger' : ''}`}
                 style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1, paddingLeft: '0.75rem' }}
               >
                 <IntlProvider locale='id'>
                   <FormattedNumber
-                    value={
+                    value={ 
                       detail.total_balance_category || 0
                     }
                   />
@@ -47,7 +47,7 @@ const BalanceSheetBalanceCategoryCell: FC<Props> = ({ balanceSheet }) => {
             <BalanceSheetCell datum={detail} />
             <div
               key={detail.category?.guid}
-              className='border-bottom-dashed w-100 py-3 d-flex align-items-center fw-bold'
+              className={`border-bottom-dashed w-100 py-3 d-flex align-items-center fw-bold ${detail?.total_balance_category! < 0? 'text-danger' : ''}`}
               style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 , paddingLeft: '0.75rem' }}
             >
               <IntlProvider locale='id'>

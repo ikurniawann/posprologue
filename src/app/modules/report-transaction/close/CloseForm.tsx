@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import * as Yup from 'yup'
 import { FormikProvider, useFormik } from 'formik'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
@@ -52,6 +52,7 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
 
   const { start, setStart, end, setEnd, reportTransactionResponse } = useReportTransaction()
   const { swal } = useSwal()
+  const [isLoading, setLoading] = useState(false)
 
   const formik = useFormik({
     validationSchema: paymentInvoiceScheme,
@@ -59,7 +60,7 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
     validateOnBlur: false,
     validateOnChange: false,
     onSubmit: async (values) => {
-      setSubmitting(true)
+      setLoading(true)
       values!.outlet_guid = reportTransactionResponse?.outlet?.outlet_guid!
       values!.start_date = start?.toDate()!
       values!.end_date = end?.toDate()!
@@ -107,7 +108,7 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
         })
         .catch((err) => console.error(err))
         .finally(() => {
-          setSubmitting(false)
+          setLoading(false)
         })
     },
   })
@@ -120,8 +121,6 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
     handleSubmit,
     setValues,
     setFieldValue,
-    isSubmitting,
-    setSubmitting,
   } = formik
 
 
@@ -166,8 +165,8 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
                 <div className='col-6' />
                 <div className='col-6'>
                   <div className='d-flex justify-content-end gap-3'>
-                    <button className='btn btn-primary' type='submit' disabled={isSubmitting}>
-                      {isSubmitting ? (
+                    <button className='btn btn-primary' type='submit' disabled={isLoading}>
+                      {isLoading ? (
                         <Spinner animation='border' color='white' size='sm' />
                       ) : (
                         'Ok'
