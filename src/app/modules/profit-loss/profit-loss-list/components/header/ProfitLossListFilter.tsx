@@ -18,6 +18,8 @@ import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { useAuth } from '@/app/modules/auth'
+import { useQueryClient } from 'react-query'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -35,8 +37,9 @@ const ProfitLossListFilter = () => {
   const { updateState } = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter)
   const [viewBy, setViewBy] = useState<string>('outlet')
+  const {currentUser} = useAuth()
   const [state, setState] = useState<DatePickerProps>({
-    start: moment().subtract(29, 'days'),
+    start: moment(),
     end: moment(),
   })
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
@@ -63,7 +66,10 @@ const ProfitLossListFilter = () => {
     updateState(initialFilter)
   }
 
+  const queryClient = useQueryClient()
+  
   const filterData = () => {
+    queryClient.invalidateQueries()
     updateState(({
       ...filterValue,
       brand_id_array: filterValue.brand_id_array?.map((item) => item.value),
@@ -332,6 +338,20 @@ const ProfitLossListFilter = () => {
       [field]: e
     }))
   }
+
+  useEffect(() => {
+    
+    const outlet = currentUser?.detail_data?.outlet
+
+    if(outlet){
+      const updatedItems = [{label: outlet.outlet_name, value: outlet.outlet_id}];
+      filterValue.outlet_id_array = updatedItems
+      filterValue.set_outlet = (updatedItems ?? []).length > 0
+      setFilterValue({ ...filterValue, outlet_id_array: filterValue.outlet_id_array, set_outlet: filterValue.set_outlet })
+    }
+    
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser])
 
   return (
     <>

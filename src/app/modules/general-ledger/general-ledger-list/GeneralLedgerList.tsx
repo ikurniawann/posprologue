@@ -70,9 +70,12 @@ const GeneralLedgerListPage: FC = () => {
                       const generalLedger = generalLedgers[i];
                       const last = (i === (generalLedgers || []).length - 1)
 
-                      const sumDebit = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_debit!, 0);
-                      const sumCredit = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_credit!, 0);
-                      const sumBalance = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_balance!, 0);
+                      const categoryData = generalLedger.category_data?.normal_balance
+                      const sumDebit = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_debit!, 0)
+                      const sumCredit = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_credit!, 0)
+                      // const sumBalance = !last? 0 : generalLedgers?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_balance!, 0)
+
+                      const sumBalance =  categoryData === 1? generalLedger?.total_debit! - generalLedger?.total_credit! : generalLedger?.total_credit! - generalLedger?.total_debit!
 
                       return <>
                         <td className='fw-bold'>
@@ -110,11 +113,11 @@ const GeneralLedgerListPage: FC = () => {
                             </span>
                           </td>
                           <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                            <span className={(generalLedger.total_balance || 0) < 0?'h5 text-danger' : 'h5'}>
+                            <span className={(sumBalance || 0) < 0?'h5 text-danger' : 'h5'}>
                               <IntlProvider locale='id'>
                                 <FormattedNumber
                                   value={
-                                    generalLedger.total_balance || 0
+                                    sumBalance || 0
                                   }
                                 />
                               </IntlProvider>

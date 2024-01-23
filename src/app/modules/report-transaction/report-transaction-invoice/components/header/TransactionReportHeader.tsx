@@ -3,18 +3,25 @@ import clsx from "clsx"
 import { Moment } from 'moment'
 import { FC, useState } from "react"
 import { CloseModal } from "../../../close/CloseModal"
-import { Dropdown, DropdownButton } from 'react-bootstrap'
+import { Dropdown, DropdownButton, Spinner } from 'react-bootstrap'
 import { useReportTransaction } from "../../../core/RequestProvider"
 import moment from "moment"
 import html2canvas from "html2canvas"
 // eslint-disable-next-line import/no-extraneous-dependencies
 import jsPDF from "jspdf"
+import { start } from "@popperjs/core"
+import { FilterReportTransaction, initialFilter } from "../../../core/_models"
+import { useAuth } from "@/app/modules/auth"
+import { getReportTransactions } from "../../../core/_requests"
 
 const TransactionReportHeader = () => {
 
-  const { contentRef, start, end, setStart, setEnd, setDetail } = useReportTransaction()
+  const { currentUser } = useAuth()
+  const { contentRef, start, end, setStart, setEnd, setDetail, setReportTransactionResponse } = useReportTransaction()
   const [fromDate, setFromDate] = useState<Moment>()
   const [toDate, setToDate] = useState<Moment>()
+  const [isLoading, setLoading] = useState(false)
+  const [filterReportTransaction] = useState<FilterReportTransaction>(initialFilter)
 
   const [showCloseModal, setShowCloseModal] = useState<boolean>(false)
 
@@ -35,6 +42,20 @@ const TransactionReportHeader = () => {
   	pdf.save('page.pdf');
     }, 1000);
   };
+
+  const getTransactionReport = async (start: Moment, end: Moment) => {
+    // queryClient.invalidateQueries()
+    filterReportTransaction!.outlet_guid = currentUser?.detail_data?.outlet?.outlet_id!
+    setLoading(true)
+    try {
+      const res = await getReportTransactions(
+          {...filterReportTransaction, 
+            start_date: start?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+            end_date: end?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+          }!).finally(()=> setLoading(false))
+      setReportTransactionResponse(res?.response?.data!)
+    } catch (error) {}
+  }
 
   return <>
     <div className='card-header border-0 pt-6'>
@@ -115,12 +136,15 @@ const TransactionReportHeader = () => {
             <button
               className='btn btn-outline btn-outline-primary btn-outline-default me-5'
               type='button'
-              disabled={!fromDate! || !toDate!}
+              disabled={isLoading && (!fromDate! || !toDate!)}
               onClick={() => {
                 setStart(fromDate!)
                 setEnd(toDate!)
+                getTransactionReport(fromDate!, toDate!)
               }}>
-              Search
+                {isLoading ? (
+                  <Spinner animation='border' color='white' size='sm' />
+                ) : 'Search'}
             </button>
           </div>
         </div>
