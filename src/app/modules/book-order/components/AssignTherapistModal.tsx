@@ -169,16 +169,16 @@ const AssignTherapistModal: FC<Props> = ({
 
   useEffect(() => {
     // if (selectedOutlet) {
-    if (outlet && bookingDetail) {
+    if (selectedOutlet || outlet || bookingDetail) {
       fetchEmployees()
     }
     // }
-  }, [outlet, bookingDetail])
+  }, [outlet, selectedOutlet, bookingDetail])
 
   const fetchEmployees = async (limit = 10) => {
     try {
       const body: FilterEmployeeWithAvailability = {
-        outlet_id: outlet?.outlet_guid,
+        outlet_id: selectedOutlet?.value || bookingDetail?.outlet?.guid,
         job_id: [EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID],
         total_duration: bookingDetail?.duration?.toString(),
         booking_date: moment(bookingDetail?.booking_date).format('YYYY-MM-DD'),
@@ -201,9 +201,9 @@ const AssignTherapistModal: FC<Props> = ({
       )
     }
 
-    if (outlet) {
-      return currentTherapist?.filter((x) => x.employee?.outlet?.outlet_id === outlet?.outlet_guid)
-    }
+    // if (outlet) {
+    //   return currentTherapist?.filter((x) => x.employee?.outlet?.outlet_id === outlet?.outlet_guid)
+    // }
 
     if (help) {
       return []
@@ -748,6 +748,7 @@ const AssignTherapistModal: FC<Props> = ({
                           label: `${tr.employee?.fullname} (${tr.employee?.nickname})`,
                           value: tr.employee?.guid,
                           isAvailable: tr.is_available,
+                          data: tr,
                         })) as any
                       }
                       placeholder='Search'
