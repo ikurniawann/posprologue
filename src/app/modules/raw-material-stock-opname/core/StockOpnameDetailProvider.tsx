@@ -5,7 +5,8 @@ import { RawMaterialStock } from '@/app/modules/raw-material-stock/core/_models'
 
 type StockOpnameDetailContextProps = {
   stockOpnameData: RawMaterialStockOpnameDetail[] | undefined
-  mapStockOpnameData: (detail: RawMaterialStockOpnameDetail[] | undefined) => void
+  mapStockOpnameData: (detail: RawMaterialStockOpnameDetail[] | undefined) => void,
+  mapStockOpnameDataForEdit: (detail: RawMaterialStockOpnameDetail[] | undefined) => void
   updateStockOpnameDetail: (detail: any, field: string, value: any, type: string) => void
   setInitialUnitForEdit: () => void
   readOnly: boolean,
@@ -20,6 +21,7 @@ const StockOpnameDetailContext = createContext<StockOpnameDetailContextProps>({
   stockOpnameData: undefined,
   updateStockOpnameDetail: () => {},
   mapStockOpnameData: () => {},
+  mapStockOpnameDataForEdit: () => {},
   setInitialUnitForEdit: () => {},
   readOnly: false,
   updateReadOnly: () => {},
@@ -42,7 +44,7 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
     } else {
       existData = detail
     }
-
+    
     if (!existData) {
       const currentStock = detail?.current_stock ? detail?.current_stock : 0
       setStockOpnameData((prevState: any) => ([
@@ -59,7 +61,7 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
           unit_type: field === "unit_type" ? value.type : "small",
           qty_after: field === 'qty_after' ? parseFloat(value) : null,
           qty_difference: field === 'qty_after' ? parseFloat(value) - currentStock : detail?.qty_difference,
-          reason: field === "reason" ? value : "reason"
+          reason: field === "reason" ? value : ""
         }
       ]))
     } else {
@@ -100,6 +102,19 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
     setStockOpnameData(detail)
   }
 
+  const mapStockOpnameDataForEdit = (detail: RawMaterialStockOpnameDetail[] | undefined) => {
+    let updatedStockData: RawMaterialStockOpnameDetail[] = []
+    detail?.map((item: RawMaterialStockOpnameDetail) => {
+      const qtyAfter = item.qty_after ? item.qty_after : 0
+      const conversion = item.conversion ? item.conversion : 0
+      updatedStockData.push({
+        ...item,
+        qty_after: item.unit_type_selected === "large" ? qtyAfter / conversion : item.qty_after
+      })
+    })
+    setStockOpnameData(updatedStockData)
+  }
+
   const updateReadOnly = (readOnly: boolean) => {
     setReadOnly(readOnly)
   }
@@ -118,6 +133,7 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
         stockOpnameData,
         updateStockOpnameDetail,
         mapStockOpnameData,
+        mapStockOpnameDataForEdit,
         setInitialUnitForEdit,
         readOnly,
         updateReadOnly,
