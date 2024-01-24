@@ -1,3 +1,4 @@
+import { capitalizeEachWord } from '@/app/utils'
 import { FC } from 'react'
 import { TransactionHistory } from '../../core/_models'
 
@@ -6,7 +7,11 @@ type Props = {
 }
 
 const FacilityCell: FC<Props> = ({data}) => {
-  return <div className='d-flex align-data-center'>{data?.booking_data?.type_facility || '-'}</div>
+  return (
+    <div className='d-flex align-data-center'>
+      {capitalizeEachWord(data?.booking_data?.type_facility || '-')}
+    </div>
+  )
 }
 
 export { FacilityCell }
