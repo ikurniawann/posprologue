@@ -2,7 +2,7 @@ import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
 import {FC, createContext, useContext} from 'react'
 import {useQuery} from 'react-query'
 import {useParams} from 'react-router-dom'
-import {RawMaterialStockOpname} from './_models'
+import {RawMaterialStockOpname, RawMaterialStockOpnameDetail} from './_models'
 import {getRawMaterialStockOpnameById} from './_requests'
 
 type DetailResponseContextProps = {
