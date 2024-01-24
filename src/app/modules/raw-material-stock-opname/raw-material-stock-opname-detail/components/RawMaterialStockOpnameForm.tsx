@@ -81,7 +81,7 @@ const RawMaterialStockOpnameForm = () => {
         conversion: item.conversion,
         qty_before_so: item.qty_before,
         qty_after_so: item.qty_after,
-        qty_difference: parseFloat(item.qty_difference?.toString().replace("-", "") as string),
+        qty_difference: parseFloat(item.qty_difference?.toString() as string),
         reason: item.reason
       }
     })
