@@ -1,18 +1,19 @@
 // @ts-nocheck
 import { Column } from 'react-table'
 import { User } from '../../core/_models'
+import { ClosedShiftCell } from './ClosedShiftCell'
 import { CustomerCell } from './CustomerCell'
 import { EmployeeCell } from './EmployeeCell'
 import { FacilityCell } from './FacilityCell'
 import { GrandTotalCell } from './GrandTotalCell'
 import { IdTransactionCell } from './IdTransactionCell'
+import { PaymentCell } from './PaymentCell'
 import { StatusCell } from './StatusCell'
 import { TherapistCell } from './TherapistCell'
 import { UserActionsCell } from './TransactionHistoryActionsCell'
 import { UserCustomHeader } from './TransactionHistoryCustomHeader'
 import { OrderDateCell } from './TransactionHistoryTwoStepsCell'
 import { TypeCell } from './TypeCell'
-import { PaymentCell } from './PaymentCell'
 
 const transactionHistoryColumns: ReadonlyArray<Column<User>> = [
   {
@@ -78,7 +79,7 @@ const transactionHistoryColumns: ReadonlyArray<Column<User>> = [
   },
   {
     Header: (props) => (
-      <UserCustomHeader tableProps={props} title='Payment' className='min-w-125px' />
+      <UserCustomHeader tableProps={props} title='Payment Name' className='min-w-125px' />
     ),
     id: 'payment',
     Cell: ({...props}) => <PaymentCell data={props.data[props.row.index]} />,
@@ -89,6 +90,13 @@ const transactionHistoryColumns: ReadonlyArray<Column<User>> = [
     ),
     id: 'status',
     Cell: ({...props}) => <StatusCell data={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <UserCustomHeader tableProps={props} title='Status Closed Shift' className='min-w-125px' />
+    ),
+    id: 'closed_shift',
+    Cell: ({...props}) => <ClosedShiftCell data={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

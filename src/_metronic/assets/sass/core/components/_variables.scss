@@ -86,6 +86,10 @@ $dark-active: darken($gray-900, 3%) !default;
 $dark-light: $gray-200 !default;
 $dark-inverse: $white !default;
 
+// Muted colors
+$muted: #99a1b7 !default;
+$muted-inverse: $white !default;
+
 // Contextual colors
 $theme-colors: (
   'light': $light,
@@ -95,6 +99,7 @@ $theme-colors: (
   'info': $info,
   'warning': $warning,
   'danger': $danger,
+  'muted': $muted,
   'dark': $dark,
 ) !default;
 

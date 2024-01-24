@@ -33,6 +33,8 @@ export interface FilterTransactionHistory {
   param_end_payment_date?: string | null
   set_status?: boolean
   param_status?: string[]
+  set_is_closed?: boolean
+  is_closed?: boolean
 }
 
 export interface TransactionHistory {
@@ -42,7 +44,7 @@ export interface TransactionHistory {
   rounding?: number
   total_qty?: number
   created_at?: Date
-  created_by?: string
+  created_by?: CreatedBy
   grandtotal?: number
   total_cogs?: number
   updated_at?: null
@@ -67,13 +69,19 @@ export interface TransactionHistory {
   total_transaction_item?: number
   additional_amount_service?: number
   revenue_exlcude_tax_service?: number
-  payment?: Payment
+  is_closed_shift?: boolean
+  payment?: Payment[]
 }
 
 export interface BookingData {
   type_order?: string
   type_facility?: string
   therapist_name?: string
+}
+
+export interface CreatedBy {
+  guid?: string
+  name?: string
 }
 
 export interface Payment {
@@ -248,6 +256,8 @@ export const initialFilter: BaseRequest<FilterTransactionHistory> = {
     param_end_payment_date: null,
     set_status: false,
     param_status: [],
+    set_is_closed: false,
+    is_closed: false,
   },
   limit: 25,
   page: 1,
