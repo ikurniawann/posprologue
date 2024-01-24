@@ -79,6 +79,7 @@ const TransactionHistoryListFilter = () => {
     }
     setSelectedOutletSource(null)
     setSelectedStatus([])
+    setSelectedClosedShift(null)
     setStartDateRequest(moment().startOf('month'))
     setEndDateRequest(moment().endOf('month'))
     setStartDateTransfer(moment().startOf('month'))
