@@ -59,7 +59,7 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
           unit_type: field === "unit_type" ? value.type : "small",
           qty_after: field === 'qty_after' ? parseFloat(value) : null,
           qty_difference: field === 'qty_after' ? parseFloat(value) - currentStock : detail?.qty_difference,
-          reason: field === "reason" ? value : "reason"
+          reason: field === "reason" ? value : ""
         }
       ]))
     } else {
