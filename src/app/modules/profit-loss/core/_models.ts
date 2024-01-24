@@ -5,6 +5,13 @@ export interface ProfitLoss {
   category?: Category;
   accounts?: Account[];
   total_balance_category?: number;
+  label_total?: string;
+}
+
+export interface ProfitLossParsed {
+  assets_liability?: string;
+  data?: ProfitLoss[];
+  total_liability?: number;
 }
 
 export interface Account {
@@ -21,6 +28,11 @@ export interface Name {
   id?: string;
 }
 
+export interface ParentData {
+  parent_id?: string;
+  parent_name?: Name;
+}
+
 export interface Brand {
   id?: string;
   brand?: string;
@@ -33,6 +45,7 @@ export interface Category {
   is_child_category?: boolean;
   order_point?: string;
   category_name?: Name;
+  parent_data?: ParentData;
   normal_balance?: number;
   created_at?: Date;
 }

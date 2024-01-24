@@ -1,11 +1,11 @@
 // @ts-nocheck
 import { Column } from 'react-table'
 import { ProfitLossCustomHeader } from './ProfitLossCustomHeader'
-import { ProfitLoss } from '../../../core/_models'
+import { ProfitLossParsed } from '../../../core/_models'
 import { ProfitLossDateCell } from './ProfitLossDateCell'
 import { ProfitLossBalanceCell } from './ProfitLossBalanceCell'
 
-const profitLossColumns: ReadonlyArray<Column<ProfitLoss>> = [
+const profitLossColumns: ReadonlyArray<Column<ProfitLossParsed>> = [
   {
     Header: (props) => <ProfitLossCustomHeader tableProps={props} title='' className='min-w-125px' />,
     id: 'account_name',
