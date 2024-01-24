@@ -38,7 +38,7 @@ const RawMaterialStockOpnameForm = () => {
   const { auth } = useAuth()
   const outletId = auth?.employee_detail?.outlet?.outlet_id
   const details = useQueryResponseData()
-  const { readOnly, confirm, updateConfirm, updateReadOnly, stockOpnameData, mapStockOpnameData, showAlert, updateShowAlert } = useStockOpnameDetail()
+  const { readOnly, confirm, updateConfirm, updateReadOnly, stockOpnameData, mapStockOpnameData, showAlert, updateShowAlert, mapStockOpnameDataForEdit } = useStockOpnameDetail()
   const {state, updateState} = useStockOpnameDetailRequest()
 
   const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
@@ -46,13 +46,27 @@ const RawMaterialStockOpnameForm = () => {
     initialValues: rawMaterialCategoryInitialValue,
     onSubmit: (values) => {
       let nullStockData = 0
+      let updatedStockOpnameData: RawMaterialStockOpnameDetail[] = []
       if (stockOpnameData && stockOpnameData?.length > 0) {
         stockOpnameData?.map((item: RawMaterialStockOpnameDetail) => {
-          if (!item.qty_after) {
+          const qtyAfter = item?.qty_after ? item.qty_after : 0
+          const conversionData = item?.conversion ? item.conversion : 0
+          const currentStock = item.qty_before ? item.qty_before : 0
+          const qtyConversion = qtyAfter * conversionData
+          const updatedData = {
+            ...item,
+            qty_conversion: item.unit_type === "large" ? qtyConversion : qtyAfter,
+            qty_difference: item.unit_type === "large" ? qtyConversion - currentStock : item.qty_difference
+          }
+
+          updatedStockOpnameData.push(updatedData)
+
+          if (item.qty_after === null || item.qty_after === undefined || Number.isNaN(item.qty_after)) {
             nullStockData += 1
           }
         })
       }
+      mapStockOpnameData(updatedStockOpnameData)
 
       if (id) {
         if (nullStockData === 0) {
@@ -80,7 +94,7 @@ const RawMaterialStockOpnameForm = () => {
         unit_type: item.unit_type,
         conversion: item.conversion,
         qty_before_so: item.qty_before,
-        qty_after_so: item.qty_after,
+        qty_after_so: item.unit_type === "large" ? item.qty_conversion : item.qty_after,
         qty_difference: parseFloat(item.qty_difference?.toString() as string),
         reason: item.reason
       }
@@ -93,7 +107,8 @@ const RawMaterialStockOpnameForm = () => {
       stock_opname_status: status,
       stock_opname_detail: !id ? stockOpnameDetail : undefined
     }
-
+    console.log(status)
+    console.log(data?.stock_opname_status)
     if (!id) {
       createRawMaterialStockOpname(body).then(({response}) => {
         if (response?.data?.stock_opname_status !== "Draft") {
@@ -120,6 +135,18 @@ const RawMaterialStockOpnameForm = () => {
       updateRawMaterialStockOpnameDetail(detailBody).then(({response}) => {
         if (outletId) {
           updateRawMaterialStockOpname(body).then(({response}) => {
+            if (data?.stock_opname_status === "Draft" && status === "Waiting For Approval") {
+              createApprovalLogUser({
+                outlet_id: outletId,
+                workflow_id: "85f76356-4489-46ec-a616-f53e862e6349", // Workflow ID (hardcoded)
+                request_value_id: response?.data?.guid, // RAW MATERIAL SO GUID
+                request_value_data: response?.data,
+                reference_document: response?.data?.stock_opname_number, // SO Number
+                remarks: response?.data?.remark, // SO Remarks
+                status: response?.data?.stock_opname_status?.toLowerCase() // waiting for approval (status) [hardcoded]
+              })
+            }
+            
             navigate("/raw-material/stock-raw-material/stock-opname")
           })
         } else {
@@ -139,7 +166,7 @@ const RawMaterialStockOpnameForm = () => {
         stock_opname_date: moment(data?.stock_opname_date).format("YYYY-MM-DD"),
         remark: data?.remark as string
       })
-      mapStockOpnameData(data?.detail)
+      mapStockOpnameDataForEdit(data?.detail)
     }
   }, [data])
 

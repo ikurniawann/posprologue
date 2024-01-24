@@ -56,6 +56,7 @@ export type RawMaterialStockOpnameDetail = {
   price?: number
   reason?: string
   qty_after?: number
+  qty_conversion?: number
   unit_id?: string
   unit_name?: string
   unit_type?: string
