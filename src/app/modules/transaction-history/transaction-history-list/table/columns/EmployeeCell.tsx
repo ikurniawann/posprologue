@@ -6,8 +6,7 @@ type Props = {
 }
 
 const EmployeeCell: FC<Props> = ({data}) => {
-  // return <div className='d-flex align-data-center'>{data?.employee_name || '-'}</div>
-  return <div className='d-flex align-data-center'>-</div>
+  return <div className='d-flex align-data-center'>{data?.created_by?.name || '-'}</div>
 }
 
 export { EmployeeCell }

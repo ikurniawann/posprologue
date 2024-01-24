@@ -18,12 +18,18 @@ const optionsStatus = [
   {value: 'Partialy Paid', label: 'Partialy Paid'},
 ]
 
+const optionsClosedShift = [
+  {value: false, label: 'Open'},
+  {value: true, label: 'Closed'},
+]
+
 const TransactionHistoryListFilter = () => {
   const {updateState, state} = useQueryRequest()
   const {currentUser} = useAuth()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const {isLoading} = useQueryResponse()
   const [selectedStatus, setSelectedStatus] = useState<any>([])
+  const [selectedClosedShift, setSelectedClosedShift] = useState<any>(null)
   const [selectedOutletRequest, setSelectedOutletRequest] = useState<any>(null)
   const [selectedOutletSource, setSelectedOutletSource] = useState<any>(null)
   const [startDateRequest, setStartDateRequest] = useState<moment.Moment>(moment().startOf('month'))
@@ -123,6 +129,14 @@ const TransactionHistoryListFilter = () => {
         set_status: Boolean(statusList.length > 0),
         param_status: statusList,
       })
+    } else if (name === 'closedShift') {
+      setSelectedClosedShift(value)
+
+      setFilterValue({
+        ...filterValue,
+        set_is_closed: Boolean(value),
+        is_closed: value ? value.value : false,
+      })
     }
   }
 
@@ -201,6 +215,19 @@ const TransactionHistoryListFilter = () => {
                     value={selectedStatus}
                     onChange={onChangeSelected('status')}
                     placeholder='Select Status'
+                  />
+                </div>
+              </div>
+
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Closed Shift:</label>
+                  <DropdownSelect
+                    options={optionsClosedShift}
+                    value={selectedClosedShift}
+                    onChange={onChangeSelected('closedShift')}
+                    placeholder='Select Closed Shift'
+                    isClearable
                   />
                 </div>
               </div>
