@@ -19,13 +19,9 @@ const TransactionReport = () => {
 
 const TransactionReportWrapper = () => (
   <ReportTransactionProvider>
-    <QueryRequestProvider>
-      <QueryResponseProvider>
-        <ListViewProvider>
-          <TransactionReport />
-        </ListViewProvider>
-      </QueryResponseProvider>
-    </QueryRequestProvider>
+    <ListViewProvider>
+      <TransactionReport />
+    </ListViewProvider>
   </ReportTransactionProvider>
 )
 

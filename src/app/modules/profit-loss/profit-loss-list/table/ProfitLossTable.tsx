@@ -41,8 +41,6 @@ const ProfitLossTable = () => {
                 const profitLoss = profitLosss[i];
                 const last = (i === (profitLosss || []).length - 1)
 
-                const sumBalance = !last ? 0 : profitLoss.accounts?.reduce((accumulator, currentValue) => accumulator + currentValue?.balance!, 0);
-
                 return <>
                   <td className='fw-bold'>
                     <span className='col-12'>{`${profitLoss.category?.category_name?.en ?? ''}`}</span>
@@ -54,11 +52,11 @@ const ProfitLossTable = () => {
                       </span>
                     </td>
                     <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                      <span className='h5'>
+                      <span className={profitLoss?.total_balance_category! < 0? 'h5 text-danger' : 'h5'}>
                         <IntlProvider locale='id'>
                           <FormattedNumber
                             value={
-                              sumBalance || 0
+                              profitLoss?.total_balance_category || 0
                             }
                           />
                         </IntlProvider>

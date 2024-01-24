@@ -71,7 +71,7 @@ export const initialFilter: FilterProfitLoss = {
   outlet_area_array: [],
   set_outlet: false,
   outlet_id_array: [],
-  set_journal_date_range: false,
-  journal_date_from: moment().toDate(),
-  journal_date_to: moment().toDate()
+  set_journal_date_range: true,
+  journal_date_from: moment(moment().local().format('yyyy-MM-DD[T]00:00:00[Z]')).toDate(),
+  journal_date_to: moment(moment().local().format('yyyy-MM-DD[T]23:59:00[Z]')).toDate()
 }

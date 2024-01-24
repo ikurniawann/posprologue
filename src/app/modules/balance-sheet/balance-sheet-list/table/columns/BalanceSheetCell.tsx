@@ -15,7 +15,7 @@ const BalanceSheetCell: FC<Props> = ({ datum }) => {
           return (
             <div
               key={detail?.id}
-              className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
+              className={`border-bottom-dashed w-100 py-3 d-flex align-items-center ${detail.balance! < 0 ? 'text-danger' : ''}`}
               style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}
             >
               <IntlProvider locale='id'>
@@ -29,7 +29,8 @@ const BalanceSheetCell: FC<Props> = ({ datum }) => {
           )
         }
         return (
-          <div key={detail?.id} className='w-100 py-3 d-flex align-items-center' style={{ flex: 1 }}>
+          <div key={detail?.id} className={`w-100 py-3 d-flex align-items-center ${detail.balance! < 0 ? 'text-danger' : ''}`} 
+            style={{ flex: 1 }}>
             <IntlProvider locale='id'>
                 <FormattedNumber
                   value={

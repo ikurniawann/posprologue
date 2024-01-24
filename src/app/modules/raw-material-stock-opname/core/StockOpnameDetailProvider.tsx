@@ -44,6 +44,7 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
     }
 
     if (!existData) {
+      const currentStock = detail?.current_stock ? detail?.current_stock : 0
       setStockOpnameData((prevState: any) => ([
         ...prevState,
         {
@@ -54,23 +55,24 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
           unit_id: field === "unit_type" ? value.value : detail?.small_unit_id,
           unit_name: field === "unit_type" ? value.label : detail?.small_unit_name,
           conversion: detail?.conversion,
-          qty_before: detail?.current_stock,
+          qty_before: currentStock,
           unit_type: field === "unit_type" ? value.type : "small",
           qty_after: field === 'qty_after' ? parseFloat(value) : null,
-          qty_difference: field === 'qty_after' && detail?.current_stock ? parseFloat(value) - detail?.current_stock : 0,
+          qty_difference: field === 'qty_after' ? parseFloat(value) - currentStock : detail?.qty_difference,
           reason: field === "reason" ? value : "reason"
         }
       ]))
     } else {
       const updatedData = stockOpnameData?.map((item: RawMaterialStockOpnameDetail, index: number) => {
         if (item === existData) {
+          const currentStock = item?.qty_before ? item?.qty_before : 0
           return {
             ...item,
             unit_id: field === "unit_type" ? value.value : item?.unit_id,
             unit_name: field === "unit_type" ? value.label : item?.unit_name,
             unit_type: field === "unit_type" ? value.type : item?.unit_type,
             qty_after: field === 'qty_after' ? parseFloat(value) : item?.qty_after,
-            qty_difference: field === 'qty_after' && item?.qty_before ? value - item?.qty_before : item.qty_difference,
+            qty_difference: field === 'qty_after' ? value - currentStock : item.qty_difference,
             reason: field === "reason" ? value : item?.reason
           }
         } else {
