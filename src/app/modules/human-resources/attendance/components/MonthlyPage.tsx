@@ -53,7 +53,7 @@ const MonthlyPage = () => {
         </div>
       </div> */}
 
-      <div className='row g-5 g-xl-8'>
+      {/* <div className='row g-5 g-xl-8'>
         <div className='col-xl-12'>
           <RevenueSharingChart
             className='area-wib shadow-wit mb-5'
@@ -73,7 +73,7 @@ const MonthlyPage = () => {
             total={622}
           />
         </div>
-      </div>
+      </div> */}
 
       {/* <div className='row g-5 g-xl-8 pt-10'>
         <div className='col-xl-12'>
@@ -81,7 +81,7 @@ const MonthlyPage = () => {
         </div>
       </div> */}
 
-      <div className='row g-5 g-xl-8 pt-10'>
+      <div className='row g-5 g-xl-8'>
         <div className='col-xl-12'>
           <KTCard>
             <div className='card-header border-0 pt-6'>
