@@ -1,4 +1,5 @@
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { useAuth } from '@/app/modules/auth'
 import { optionsMonth } from '@/app/utils'
 import { useEffect, useState } from 'react'
 import { useDailyQueryRequest } from '../core/DailyQueryRequestProvider'
@@ -17,12 +18,15 @@ const FilterDaily = () => {
   const [optionsYear, setOptionsYear] = useState<any>(null)
   const [selectedYear, setSelectedYear] = useState<any>(null)
   const currentDate = new Date()
+  const {currentUser} = useAuth()
 
   const filterData = () => {
     updateDailyState({
       filter: {
         ...state.filter,
-        brand_name: selectedBrand.label ? [selectedBrand.label] : ['Alaya'],
+        brand_name: selectedBrand.label
+          ? [selectedBrand.label]
+          : [currentUser?.detail_data?.outlet?.brand_name || 'Alaya'],
         set_sub_brand: Boolean(selectedSubBrand),
         sub_brand_name: selectedSubBrand ? [selectedSubBrand.label] : [],
         set_outlet: Boolean(selectedOutlet),
@@ -68,6 +72,10 @@ const FilterDaily = () => {
     )
 
     if (state.filter?.brand_name && selectedBrand) {
+      updateStateBrand({
+        value: currentUser?.detail_data?.outlet?.brand_id || 'Alaya',
+        ...updateStateBrand,
+      })
       updateDailyState({
         filter: {
           ...state.filter,
@@ -96,10 +104,13 @@ const FilterDaily = () => {
                     ...updateDailyState,
                   })
                 } else {
-                  setSelectedBrand({label: 'Alaya', value: 'Alaya'})
+                  setSelectedBrand({
+                    label: currentUser?.detail_data?.outlet?.brand_name || 'Alaya',
+                    value: currentUser?.detail_data?.outlet?.brand_id || 'Alaya',
+                  })
                   setSelectedSubBrand(null)
                   updateStateBrand({
-                    value: 'Alaya',
+                    value: currentUser?.detail_data?.outlet?.brand_id || 'Alaya',
                     ...updateDailyState,
                   })
                 }
