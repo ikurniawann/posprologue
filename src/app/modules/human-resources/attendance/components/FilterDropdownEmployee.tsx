@@ -1,14 +1,12 @@
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {FilterOutlet} from '@/app/modules/outlet/core/_models'
-import {getOutlets} from '@/app/modules/outlet/core/_requests'
-import {FC, useEffect, useState} from 'react'
-import {MultiValue} from 'react-select'
-import {FilterEmployee} from '../../employee/core/_models'
-import {getEmployees} from '../../employee/core/_requests'
+import { FC, useEffect, useState } from 'react'
+import { MultiValue } from 'react-select'
+import { FilterEmployee } from '../../employee/core/_models'
+import { getEmployees } from '../../employee/core/_requests'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -23,6 +21,7 @@ const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange}) => {
       const body = {
         filter: {
           set_fullname: search?.length > 0,
+          fullname: search,
           set_guid: false,
           guid: '',
           set_nickname: false,
@@ -109,4 +108,5 @@ const FilterDropdownEmployee: FC<Props> = ({currentValue, onValueChange}) => {
   )
 }
 
-export {FilterDropdownEmployee}
+export { FilterDropdownEmployee }
+
