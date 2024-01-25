@@ -41,7 +41,7 @@ const attendanceReportColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
     Cell: (props) => (
       <label>
         {props.data[props.row.index].check_in_time !== null
-          ? moment(props.data[props.row.index].check_in_time).format('HH:mm:ss')
+          ? moment(props.data[props.row.index].check_in_time).utc().format('HH:mm:ss')
           : ''}
       </label>
     ),
@@ -54,7 +54,7 @@ const attendanceReportColumns: ReadonlyArray<Column<AssistanceTherapist>> = [
     Cell: (props) => (
       <label>
         {props.data[props.row.index].check_out_time
-          ? moment(props.data[props.row.index].check_out_time).format('HH:mm:ss')
+          ? moment(props.data[props.row.index].check_out_time).utc().format('HH:mm:ss')
           : ''}
       </label>
     ),
