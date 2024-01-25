@@ -5,7 +5,7 @@ import { Row } from 'react-table'
 import { ProfitLoss } from '../../../core/_models'
 
 type Props = {
-  row: Row<ProfitLoss>
+  row: Row<ProfitLossParsed>
 }
 
 const absoluteTdContents = ['debit', 'credit', 'balance']

@@ -4,7 +4,7 @@ import { ColumnInstance } from 'react-table'
 import { ProfitLoss } from '../../../core/_models'
 
 type Props = {
-  column: ColumnInstance<ProfitLoss>
+  column: ColumnInstance<ProfitLossParsed>
 }
 
 const CustomHeaderColumn: FC<Props> = ({column}) => (

@@ -343,7 +343,7 @@ const ProfitLossListFilter = () => {
     
     const outlet = currentUser?.detail_data?.outlet
 
-    if(outlet){
+    if(outlet?.outlet_id){
       const updatedItems = [{label: outlet.outlet_name, value: outlet.outlet_id}];
       filterValue.outlet_id_array = updatedItems
       filterValue.set_outlet = (updatedItems ?? []).length > 0
