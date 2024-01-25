@@ -6,7 +6,7 @@ import {
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
 import {RawMaterialStockOpname, RawMaterialStockOpnameDetail} from '../../core/_models'
-import {rawMaterialStockOpnameConfirmationColumns} from './columns/_columns'
+import {rawMaterialStockOpnameConfirmationColumns, rawMaterialStockOpnameViewColumns} from './columns/_columns'
 import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
@@ -16,10 +16,10 @@ import { useStockOpnameDetail } from '@/app/modules/raw-material-stock-opname/co
 const RawMaterialStockOpnameConfirmationList = () => {
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  const {stockOpnameData} = useStockOpnameDetail()
+  const {stockOpnameData, readOnly} = useStockOpnameDetail()
   const {page, totalCount} = useQueryResponsePagination()
   const data = useMemo(() => stockOpnameData ? stockOpnameData : [], [stockOpnameData]) as RawMaterialStockOpnameDetail[]
-  const columns = useMemo(() => rawMaterialStockOpnameConfirmationColumns, [])
+  const columns = useMemo(() => readOnly ? rawMaterialStockOpnameViewColumns : rawMaterialStockOpnameConfirmationColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {
       columns,

@@ -18,13 +18,13 @@ const RawMaterialStockOpnameDetailEditList = () => {
   const { auth } = useAuth()
   const {id} = useParams()
   const {updateState, state} = useStockOpnameDetailRequest()
-  const {updateStockOpnameDetail, stockOpnameData, mapStockOpnameData} = useStockOpnameDetail()
-  const {data: stockOpname} = useDetailResponse()
+  const {updateStockOpnameDetail, stockOpnameData, mapStockOpnameData, mapStockOpnameDataForEdit} = useStockOpnameDetail()
+  // const {data: stockOpname} = useDetailResponse()
   const outletId = auth?.employee_detail?.outlet?.outlet_id
 
-  useEffect(() => {
-    mapStockOpnameData(stockOpname?.detail)
-  }, [id])
+  // useEffect(() => {
+  //   mapStockOpnameDataForEdit(stockOpname?.detail)
+  // }, [id])
 
   // const details = useQueryResponseData()
   // const isLoading = useQueryResponseLoading()
@@ -90,7 +90,7 @@ const RawMaterialStockOpnameDetailEditList = () => {
           </div>
         </div>
       </div>
-      {!stockOpname?.detail && <TableLoading />}
+      {!data && <TableLoading />}
     </div>
   )
 }

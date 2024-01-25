@@ -2,13 +2,13 @@ import clsx from 'clsx'
 import {FC, PropsWithChildren, useMemo} from 'react'
 import {HeaderProps} from 'react-table'
 import { initialQueryState } from '../../../../../../_metronic/helpers'
-import { ProfitLoss } from '../../../core/_models'
+import { ProfitLossParsed } from '../../../core/_models'
 import { useQueryRequest } from '@/app/modules/apps/user-management/users-list/core/QueryRequestProvider'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<ProfitLoss>>
+  tableProps: PropsWithChildren<HeaderProps<ProfitLossParsed>>
 }
 const ProfitLossCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id
