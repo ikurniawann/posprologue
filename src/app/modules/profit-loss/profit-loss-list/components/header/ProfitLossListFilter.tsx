@@ -39,8 +39,8 @@ const ProfitLossListFilter = () => {
   const [viewBy, setViewBy] = useState<string>('outlet')
   const {currentUser} = useAuth()
   const [state, setState] = useState<DatePickerProps>({
-    start: moment(),
-    end: moment(),
+    start: moment().local(),
+    end: moment().local(),
   })
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
 
@@ -62,14 +62,14 @@ const ProfitLossListFilter = () => {
   }, [])
 
   const resetData = () => {
-    setFilterValue(initialFilter)
-    updateState(initialFilter)
+    const reset_value = {...initialFilter, outlet_id_array: [], set_outlet: false}
+    setFilterValue(reset_value)
+    updateState(reset_value)
   }
 
   const queryClient = useQueryClient()
   
   const filterData = () => {
-    queryClient.invalidateQueries()
     updateState(({
       ...filterValue,
       brand_id_array: filterValue.brand_id_array?.map((item) => item.value),
@@ -78,9 +78,12 @@ const ProfitLossListFilter = () => {
       region_id_array: filterValue.region_id_array?.map((item) => item.value),
       city_id_array: filterValue.city_id_array?.map((item) => item.value),
       outlet_id_array: filterValue.outlet_id_array?.map((item) => item.value),
+      journal_date_from: moment(moment(filterValue?.journal_date_from)?.local().format('yyyy-MM-DD[T]00:00:00[Z]')).toDate(),
+      journal_date_to: moment(moment(filterValue?.journal_date_to).format('yyyy-MM-DD[T]23:59:00[Z]')).toDate()
       // view_by: viewBy
     }))
-
+    
+    queryClient.invalidateQueries()
     if (closeModalRef.current) {
       closeModalRef.current.click()
     }

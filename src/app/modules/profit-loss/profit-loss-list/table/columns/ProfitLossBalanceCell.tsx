@@ -15,13 +15,15 @@ const ProfitLossBalanceCell: FC<Props> = ({ profitLoss }) => {
   return <div className='left-0 right-0 top-0 bottom-0 w-100 h-100'>
     <div className='d-flex flex-column align-items-center h-100'>
       {profitLoss.data?.map((data, i) => {
-        const totalPercentCategory = (data?.total_balance_category! / income!) * 100
+        let totalPercentCategory = (data?.total_balance_category! / income!) * 100
+        totalPercentCategory = isNaN(totalPercentCategory)? 0 : totalPercentCategory
         return <div className='w-100'>
           <td className='fw-bold'>
             <span className='col-12' style={{ opacity: 0, zIndex: 2 }}>{`${data?.category?.category_name?.en ?? ''}`}</span>
           </td>
           {data.accounts?.map((detail, i) => {
-            const totalPercent = (detail?.balance! / income!) * 100
+            let totalPercent = (detail?.balance! / income!) * 100
+            totalPercent = isNaN(totalPercent)? 0 : totalPercent
             return (
               <div
                 key={detail.id}
