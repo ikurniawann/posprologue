@@ -54,7 +54,7 @@ const CashFlowCustomHeader: FC<Props> = ({className, title, tableProps}) => {
       onClick={sortColumn}
     >
       {title === '3'? <div>Weeks</div> : ''}
-      <div>{title}</div>
+      <div className='mt-7'>{title}</div>
     </th>
   )
 }

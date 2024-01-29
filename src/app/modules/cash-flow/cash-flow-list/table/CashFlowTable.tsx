@@ -1,7 +1,7 @@
-import {useMemo} from 'react'
-import {useTable, ColumnInstance, Row} from 'react-table'
-import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
-import {CustomRow} from './columns/CustomRow'
+import { useMemo } from 'react'
+import { useTable, ColumnInstance, Row } from 'react-table'
+import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
+import { CustomRow } from './columns/CustomRow'
 import { cashFlowColumns } from './columns/_columns'
 import { KTCardBody } from '@/_metronic/helpers'
 import { CashFlowListLoading } from '../components/loading/CashFlowListLoading'
@@ -14,140 +14,301 @@ const CashFlowTable = () => {
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => cashFlows, [cashFlows])
   const columns = useMemo(() => cashFlowColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
+  const { getTableProps, getTableBodyProps, headers, rows, prepareRow } = useTable({
     columns,
     data,
   })
+  const labelTotal = ['OPERATING CASH INFLOW', 'CASH OUTFLOW OPERATING', 'CASH OUTFLOW NON OPERATING CAPITAL EXPENDITURE']
+
+  const sumHeader = (headers: string[]) => {
+
+    let sumHeaderWeek1 = 0
+    let sumHeaderWeek2 = 0
+    let sumHeaderWeek3 = 0
+    let sumHeaderWeek4 = 0
+    let sumHeaderWeek5 = 0
+    let sumHeaderWeekTotal = 0
+
+    const headerFilters = cashFlows.filter((parent) => headers.filter((x) => x === parent.header)?.length > 0)
+    for(const header of headerFilters){
+      for (const tag of header?.tag ?? []) {
+        if (tag?.account) {
+          for (const account of tag?.account!) {
+            sumHeaderWeek1 += account?.value![0]?.value ?? 0
+            sumHeaderWeek2 += account?.value![1]?.value ?? 0
+            sumHeaderWeek3 += account?.value![2]?.value ?? 0
+            sumHeaderWeek4 += account?.value![3]?.value ?? 0
+            sumHeaderWeek5 += account?.value![4]?.value ?? 0
+  
+            if (account?.value) {
+              sumHeaderWeekTotal += account?.value?.reduce((accumulator, currentValue) => accumulator + currentValue?.value! ?? 0, 0)
+            }
+  
+          }
+        }
+      }
+    }
+
+    return {
+      week1: sumHeaderWeek1,
+      week2: sumHeaderWeek2,
+      week3: sumHeaderWeek3,
+      week4: sumHeaderWeek4,
+      week5: sumHeaderWeek5,
+      sumHeaderWeekTotal: sumHeaderWeekTotal,
+    }
+
+  }
+
 
   return (
     <KTCardBody className='py-4'>
       <div className='table-responsive'>
-      <table
-                id='kt_table_transaction_history'
-                className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
-                {...getTableProps()}
-              >
-                <thead>
-                  <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                    {headers.map((column: ColumnInstance<CashFlow>) => (
-                      <>
-                      <CustomHeaderColumn key={column.id} column={column} />
-                      </>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
-                  {rows.length > 0 ? (
-                    rows.map((row: Row<CashFlow>, i) => {
-                      prepareRow(row)
-                      const cashFlow = cashFlows[i];
-                      const last = (i === (cashFlows || []).length - 1)
+        <table
+          id='kt_table_transaction_history'
+          className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+          {...getTableProps()}
+        >
+          <thead>
+            <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+              {headers.map((column: ColumnInstance<CashFlow>) => (
+                <>
+                  <CustomHeaderColumn key={column.id} column={column} />
+                </>
+              ))}
+            </tr>
+          </thead>
+          <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
+            {rows.length > 0 ? (
+              rows.map((row: Row<CashFlow>, i) => {
+                prepareRow(row)
+                const cashFlow = cashFlows[i];
+                const last = (i === (cashFlows || []).length - 1)
 
-                      const sumDebit = !last? 0 : cashFlows?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_debit!, 0);
-                      const sumCredit = !last? 0 : cashFlows?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_credit!, 0);
-                      const sumBalance = !last? 0 : cashFlows?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_balance!, 0);
+                let sumWeek1 = 0
+                let sumWeek2 = 0
+                let sumWeek3 = 0
+                let sumWeek4 = 0
+                let sumWeek5 = 0
+                let sumWeekTotal = 0
 
-                      return <>
-                        <td className='fw-bold'>
-                          <span className='h5'>{`(${cashFlow.account_code}) ${cashFlow.name?.en}`}</span>
-                        </td>
-                        <CustomRow row={row} key={`row-${i}-${row.id}`} />
-                        <tr>
-                          <td style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>{`TOTAL ${cashFlow.name?.en?.toUpperCase()}`} 
-                            </span>
-                          </td>
-                          <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>
-                              <IntlProvider locale='id'>
-                                <FormattedNumber
-                                  value={
-                                    cashFlow.total_debit || 0
-                                  }
-                                />
-                              </IntlProvider>
-                            </span>
-                          </td>
-                          <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>
-                              <IntlProvider locale='id'>
-                                <FormattedNumber
-                                  value={
-                                    cashFlow.total_credit || 0
-                                  }
-                                />
-                              </IntlProvider>
-                            </span>
-                          </td>
-                          <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                            <span className='h5'>
-                              <IntlProvider locale='id'>
-                                <FormattedNumber
-                                  value={
-                                    cashFlow.total_balance || 0
-                                  }
-                                />
-                              </IntlProvider>
-                            </span>
-                          </td>
-                        </tr>
-                        {last &&
-                          <tr>
-                            <td style={{ paddingLeft: '0.75rem' }}>
-                              <span className='h5'>{`ENDING BALANCE AFTER DEDUCTION NON OPR`}
-                              </span>
-                            </td>
-                            <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                              <span className='h5'>
-                                <IntlProvider locale='id'>
-                                  <FormattedNumber
-                                    value={
-                                      sumDebit || 0
-                                    }
-                                  />
-                                </IntlProvider>
-                              </span>
-                            </td>
-                            <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                              <span className='h5'>
-                                <IntlProvider locale='id'>
-                                  <FormattedNumber
-                                    value={
-                                      sumCredit || 0
-                                    }
-                                  />
-                                </IntlProvider>
-                              </span>
-                            </td>
-                            <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                              {/* <span className='h5'>
-                                <IntlProvider locale='id'>
-                                  <FormattedNumber
-                                    value={
-                                      sumBalance || 0
-                                    }
-                                  />
-                                </IntlProvider>
-                              </span> */}
-                            </td>
-                          </tr>}
-                      </>
-                    })
-                  ) : (
+                
+                const totalHeader = sumHeader([cashFlow?.header ?? ''])
+                sumWeek1 = totalHeader.week1
+                sumWeek2 = totalHeader.week2
+                sumWeek3 = totalHeader.week3
+                sumWeek4 = totalHeader.week4
+                sumWeek5 = totalHeader.week5
+                sumWeekTotal = totalHeader.sumHeaderWeekTotal
+
+                if(cashFlow?.header === 'ENDING CASH FLOW BALANCE'){
+                  const totalHeader = sumHeader(['OPENING BALANCE', 'OPERATING CASH INFLOW'])
+                  const totalHeaderCashFlowOperating = sumHeader(['CASH OUTFLOW OPERATING'])
+                  totalHeader.week1 = totalHeader.week1 - totalHeaderCashFlowOperating.week1
+                  totalHeader.week2 = totalHeader.week2 - totalHeaderCashFlowOperating.week2
+                  totalHeader.week3 = totalHeader.week3 - totalHeaderCashFlowOperating.week3
+                  totalHeader.week4 = totalHeader.week4 - totalHeaderCashFlowOperating.week4
+                  totalHeader.week5 = totalHeader.week5 - totalHeaderCashFlowOperating.week5
+                  totalHeader.sumHeaderWeekTotal = totalHeader.sumHeaderWeekTotal - totalHeaderCashFlowOperating.sumHeaderWeekTotal
+
+                  sumWeek1 = totalHeader.week1
+                  sumWeek2 = totalHeader.week2
+                  sumWeek3 = totalHeader.week3
+                  sumWeek4 = totalHeader.week4
+                  sumWeek5 = totalHeader.week5
+                  sumWeekTotal = totalHeader.sumHeaderWeekTotal
+
+                }else if(cashFlow?.header === 'ENDING BALANCE AFTER DEDUCTION NON OPR'){
+                  const totalHeader = sumHeader(['OPENING BALANCE', 'OPERATING CASH INFLOW'])
+                  const totalHeaderCashFlowOperating = sumHeader(['CASH OUTFLOW OPERATING'])
+                  const totalHeaderCashFlowNonOperatingCapital = sumHeader(['CASH OUTFLOW NON OPERATING CAPITAL EXPENDITURE'])
+                  totalHeader.week1 = (totalHeader.week1 - totalHeaderCashFlowOperating.week1) - totalHeaderCashFlowNonOperatingCapital.week1
+                  totalHeader.week2 = (totalHeader.week2 - totalHeaderCashFlowOperating.week2) - totalHeaderCashFlowNonOperatingCapital.week2
+                  totalHeader.week3 = (totalHeader.week3 - totalHeaderCashFlowOperating.week3) - totalHeaderCashFlowNonOperatingCapital.week3
+                  totalHeader.week4 = (totalHeader.week4 - totalHeaderCashFlowOperating.week4) - totalHeaderCashFlowNonOperatingCapital.week4
+                  totalHeader.week5 = (totalHeader.week5 - totalHeaderCashFlowOperating.week5) - totalHeaderCashFlowNonOperatingCapital.week5
+                  totalHeader.sumHeaderWeekTotal = (totalHeader.sumHeaderWeekTotal - totalHeaderCashFlowOperating.sumHeaderWeekTotal) - totalHeaderCashFlowNonOperatingCapital.sumHeaderWeekTotal
+
+                  sumWeek1 = totalHeader.week1
+                  sumWeek2 = totalHeader.week2
+                  sumWeek3 = totalHeader.week3
+                  sumWeek4 = totalHeader.week4
+                  sumWeek5 = totalHeader.week5
+                  sumWeekTotal = totalHeader.sumHeaderWeekTotal
+
+                }
+                
+                return <>
+                  <td className='fw-bold'>
+                    <span className='h5'>{`${cashFlow.header}`}</span>
+                  </td>
+                  <td></td>
+                  <td></td>
+                  {
+                    (cashFlow.header !== 'OPERATING CASH INFLOW' &&
+                      cashFlow.header !== 'CASH OUTFLOW OPERATING' &&
+                      cashFlow?.header?.toLowerCase() !== 'CASH OUTFLOW NON OPERATING CAPITAL EXPENDITURE'.toLocaleLowerCase()) &&
+                    <>
+                      <td className='fw-bold'>
+                        <span className={sumWeek1! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek1 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold'>
+                        <span className={sumWeek2! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek2 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold'>
+                        <span className={sumWeek3! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek3 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold'>
+                        <span className={sumWeek4! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek4 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold'>
+                        <span className={sumWeek5! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek5 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold'>
+                        <span className={sumWeekTotal! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeekTotal || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                    </>}
+                  <CustomRow row={row} key={`row-${i}-${row.id}`} />
+                  {labelTotal.find((x) => x === cashFlow.header) &&
                     <tr>
-                      <td colSpan={8}>
-                        <div className='d-flex text-center w-100 align-content-center justify-content-center'>
-                          No matching records found
-                        </div>
+                      <td style={{ paddingLeft: '1.9rem' }}>
+                        <span className='h4 text-primary'>TOTAL {cashFlow.header}</span>
+                      </td>
+                      <td></td>
+                      <td></td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumWeek1! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek1 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumWeek2! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek2 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumWeek3! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek3 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumWeek4! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek4 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumWeek5! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeek5 || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumWeekTotal! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumWeekTotal || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
                       </td>
                     </tr>
-                  )}
-                </tbody>
-              </table>
+                  }
+                </>
+              })
+            ) : (
+              <tr>
+                <td colSpan={8}>
+                  <div className='d-flex text-center w-100 align-content-center justify-content-center'>
+                    No matching records found
+                  </div>
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
       </div>
       {isLoading && <CashFlowListLoading />}
     </KTCardBody>
   )
 }
 
-export {CashFlowTable}
+export { CashFlowTable }
