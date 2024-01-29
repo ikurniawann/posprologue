@@ -4,7 +4,7 @@ import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 
 const ACCOUNTING_API_URL = '/accounting-services'
-const GET_CASH_FLOW = '/transaction-journal/general-ledger'
+const GET_CASH_FLOW = '/cash-flow'
 
 const getCashFlows = (
   body: FilterCashFlow

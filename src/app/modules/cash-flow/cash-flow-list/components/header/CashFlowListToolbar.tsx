@@ -42,8 +42,8 @@ const CashFlowListToolbar = () => {
   const filterData = () => {
     const formattedFromDateTime = moment(state.start).format('YYYY-MM-DD') + 'T00:00:00.000Z'
     const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T00:00:00.000Z'
-    filterValue!.journal_date_from = formattedFromDateTime
-    filterValue!.journal_date_to = formattedEndDateTime
+    // filterValue!.journal_date_from = formattedFromDateTime
+    // filterValue!.journal_date_to = formattedEndDateTime
     filterValue!.set_journal_date_range = true
     updateState(filterValue)
   }
@@ -94,7 +94,7 @@ const CashFlowListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <div className='min-w-200px me-5'>
+      {/* <div className='min-w-200px me-5'>
         <FilterDropdownOutlet
           placeholder='Select Outlet'
           currentValue={selectedOutlet || null}
@@ -125,7 +125,7 @@ const CashFlowListToolbar = () => {
           }}
           isDisabled={false}
         />
-      </div>
+      </div> */}
       <DateRangePicker
         initialSettings={{
           startDate: state.start.toDate(),
