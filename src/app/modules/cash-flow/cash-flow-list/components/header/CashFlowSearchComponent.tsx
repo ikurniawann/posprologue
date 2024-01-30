@@ -17,7 +17,7 @@ const CashFlowSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-           ...initialFilter, account_id: searchTerm, set_account_id: Boolean(searchTerm) ,
+          //  ...initialFilter, account_id: searchTerm, set_account_id: Boolean(searchTerm) ,
           ...updateState,
         })
       }

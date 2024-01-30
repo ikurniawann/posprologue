@@ -78,6 +78,10 @@ const ProfitLossTable = () => {
     e.assets_liability === 'Labor Cost and Related Expense'
   )?.total_liability ?? 0;
 
+  const totalOperatingExpense = parsingList?.find(e =>
+    e.assets_liability === 'Operating Expense'
+  )?.total_liability ?? 0;
+
   const totalNonOperatingIncome = parsingList?.find(e =>
     e.assets_liability === 'Non Operating Income'
   )?.total_liability ?? 0;
@@ -86,12 +90,20 @@ const ProfitLossTable = () => {
     e.assets_liability === 'Non Operating Expenses'
   )?.total_liability ?? 0;
 
-  const grossMargin = totalIncome - totalCost
-  const percentGrossMargin = (grossMargin / totalIncome) * 100
-  const grossOperatingProfit = grossMargin - totalLaborCostandRelatedExpense
-  const percentGrossOperatingProfit = (grossOperatingProfit / totalIncome) * 100
-  const netProfitLoss = (grossOperatingProfit + totalNonOperatingIncome) - totalNonOperatingExpenses
-  const percentNetProfitLoss = (netProfitLoss / totalIncome) * 100
+  let grossMargin = totalIncome - totalCost
+  let percentGrossMargin = (grossMargin / totalIncome) * 100
+  let grossOperatingProfit = grossMargin - totalLaborCostandRelatedExpense - totalOperatingExpense
+  let percentGrossOperatingProfit = (grossOperatingProfit / totalIncome) * 100
+  let netProfitLoss = (grossOperatingProfit + totalNonOperatingIncome) - totalNonOperatingExpenses
+  let percentNetProfitLoss = (netProfitLoss / totalIncome) * 100
+
+  grossMargin = isNaN(grossMargin)? 0 : grossMargin
+  percentGrossMargin = isNaN(percentGrossMargin)? 0 : percentGrossMargin
+  grossOperatingProfit = isNaN(grossOperatingProfit)? 0 : grossOperatingProfit
+  percentGrossOperatingProfit = isNaN(percentGrossOperatingProfit)? 0 : percentGrossOperatingProfit
+  netProfitLoss = isNaN(netProfitLoss)? 0 : netProfitLoss
+  percentNetProfitLoss = isNaN(percentNetProfitLoss)? 0 : percentNetProfitLoss
+
 
   useEffect(
     () => {
@@ -138,10 +150,10 @@ const ProfitLossTable = () => {
                 }
 
                 return <>
-                  <td className='fw-bold'>
+                  <td className={`fw-bold ${assets_liability !== 'INCOME'? 'pt-15' : ''}`}>
                     <span className='col-12 h4'>{`${assets_liability ?? ''}`}</span>
                   </td>
-                  <td className='fw-bold'>
+                  <td className={`fw-bold ${assets_liability !== 'INCOME'? 'pt-15' : ''}`}>
                     <span className={profitLoss?.total_liability! < 0 ? 'h4 text-danger' : 'h4'}>
                       <IntlProvider locale='id'>
                         <FormattedNumber
