@@ -1,24 +1,25 @@
-import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {initialFilterCity} from '@/app/core/commons/city/_models'
-import {getCity} from '@/app/core/commons/city/_requests'
-import {initialFilterProvince} from '@/app/core/commons/province/_models'
-import {getProvince} from '@/app/core/commons/province/_requests'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {useFormik} from 'formik'
+import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { initialFilterCity } from '@/app/core/commons/city/_models'
+import { getCity } from '@/app/core/commons/city/_requests'
+import { initialFilterProvince } from '@/app/core/commons/province/_models'
+import { getProvince } from '@/app/core/commons/province/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { useFormik } from 'formik'
 import moment from 'moment'
-import {useCallback, useEffect, useState} from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import {useDropzone} from 'react-dropzone'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { useDropzone } from 'react-dropzone'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import {createCustomer, getCustomerById, updateCustomer} from '../../core/_requests'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { createCustomer, getCustomerById, updateCustomer } from '../../core/_requests'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { initialCustomerHistory } from '../../core/_models'
 
 const customerScheme = Yup.object().shape({
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
@@ -45,24 +46,42 @@ const customerInitialValue = {
   ],
   province: '',
   city: '',
+  membership_status: 'Non Active',
+  membership_level: 'Gold',
+  referal_code: 'EXAMPLE001',
+  downline: 'jhon doe',
+  point: 0,
 }
 
 const optionsGender = [
-  {value: 'laki-laki', label: 'Laki-laki'},
-  {value: 'perempuan', label: 'Perempuan'},
+  { value: 'laki-laki', label: 'Laki-laki' },
+  { value: 'perempuan', label: 'Perempuan' },
+]
+
+const optionsMembershipStatus = [
+  { value: 'Regular Member', label: 'Regular Member' },
+  { value: 'Exclusive Member', label: 'Exclusive Member' },
+  { value: 'Non Active', label: 'Non Active' },
+]
+
+const optionsMembershipLevel = [
+  { value: 'Silver', label: 'Silver' },
+  { value: 'Gold', label: 'Gold' },
+  { value: 'Platinum', label: 'Platinum' },
+  { value: 'Diamond', label: 'Diamond' },
 ]
 
 const CustomerForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const {id} = useParams()
+  const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [genders] = useState(optionsGender)
   const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-  const {data: response} = useQuery(
+  const { data: response } = useQuery(
     `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
     () => {
       return getCustomerById(id)
@@ -105,8 +124,8 @@ const CustomerForm = () => {
   }
 
   const loadOptionsOutlet: any = async (q, _, additional) => {
-    const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadOutlet(q, page)
+    const { page } = additional!
+    const { options: responseOptions, hasMore } = await loadOutlet(q, page)
 
     return {
       options: responseOptions,
@@ -150,8 +169,8 @@ const CustomerForm = () => {
   }
 
   const loadOptionsProvince: any = async (q, _, additional) => {
-    const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadProvince(q, page)
+    const { page } = additional!
+    const { options: responseOptions, hasMore } = await loadProvince(q, page)
 
     return {
       options: responseOptions,
@@ -195,8 +214,8 @@ const CustomerForm = () => {
   }
 
   const loadOptionsCity: any = async (q, _, additional) => {
-    const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadCity(q, page)
+    const { page } = additional!
+    const { options: responseOptions, hasMore } = await loadCity(q, page)
 
     return {
       options: responseOptions,
@@ -214,7 +233,7 @@ const CustomerForm = () => {
     if (file) {
       const reader = new FileReader()
       reader.onload = (e) => {
-        setSelectedFile({file, preview: e?.target?.result})
+        setSelectedFile({ file, preview: e?.target?.result })
       }
       reader.readAsDataURL(file)
     } else {
@@ -222,7 +241,7 @@ const CustomerForm = () => {
     }
   }
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
     validationSchema: customerScheme,
     initialValues: customerInitialValue,
     onSubmit: async (values) => {
@@ -270,6 +289,11 @@ const CustomerForm = () => {
         additional_address: data?.additional_address || [],
         province: data?.province || '',
         city: data?.city || '',
+        membership_status: 'Non Active',
+        membership_level: 'silver',
+        referal_code: 'EXAMPLE001',
+        downline: '',
+        point: 0,
       })
     }
   }, [response])
@@ -284,7 +308,7 @@ const CustomerForm = () => {
     processFile(acceptedFiles)
   }, [])
 
-  const {getInputProps} = useDropzone({onDrop})
+  const { getInputProps } = useDropzone({ onDrop })
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -408,11 +432,11 @@ const CustomerForm = () => {
                         isDisabled={isReadOnly}
                         value={
                           values.outlet_name
-                            ? {label: values.outlet_name, value: values.outlet_guid}
+                            ? { label: values.outlet_name, value: values.outlet_guid }
                             : null
                         }
                         onChange={(e: any) =>
-                          setValues({...values, outlet_guid: e.value, outlet_name: e.label})
+                          setValues({ ...values, outlet_guid: e.value, outlet_name: e.label })
                         }
                       />
                       {Boolean(errors?.outlet_guid) && (
@@ -461,8 +485,8 @@ const CustomerForm = () => {
                       isValid={!Boolean(errors?.gender)}
                       errorMessage={errors?.gender}
                       isDisabled={isReadOnly}
-                      value={values.gender ? {label: values.gender, value: values.gender} : null}
-                      onChange={(e: any) => setValues({...values, gender: e.label})}
+                      value={values.gender ? { label: values.gender, value: values.gender } : null}
+                      onChange={(e: any) => setValues({ ...values, gender: e.label })}
                     />
                   </div>
                   <div className='col-6 mb-10'>
@@ -500,9 +524,9 @@ const CustomerForm = () => {
                       placeholder='Select Province'
                       isDisabled={isReadOnly}
                       value={
-                        values.province ? {label: values.province, value: values.province} : null
+                        values.province ? { label: values.province, value: values.province } : null
                       }
-                      onChange={(e: any) => setValues({...values, province: e.label})}
+                      onChange={(e: any) => setValues({ ...values, province: e.label })}
                     />
                   </div>
                   <div className='col-6 mb-10'>
@@ -511,13 +535,105 @@ const CustomerForm = () => {
                       loadOptions={loadOptionsCity}
                       placeholder='Select City'
                       isDisabled={isReadOnly}
-                      value={values.city ? {label: values.city, value: values.city} : null}
-                      onChange={(e: any) => setValues({...values, city: e.label})}
+                      value={values.city ? { label: values.city, value: values.city } : null}
+                      onChange={(e: any) => setValues({ ...values, city: e.label })}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <label className='required form-label'>Membership Status</label>
+                    <DropdownSelect
+                      options={optionsMembershipStatus}
+                      placeholder='Membership Status'
+                      isValid={!Boolean(errors?.membership_status)}
+                      errorMessage={errors?.membership_status}
+                      isDisabled={isReadOnly}
+                      value={values.membership_status ? { label: values.membership_status, value: values.membership_status } : null}
+                      onChange={(e: any) => setValues({ ...values, membership_status: e.label })}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <label className='required form-label'>Membership Level</label>
+                    <DropdownSelect
+                      options={optionsMembershipLevel}
+                      placeholder='Membership Level'
+                      isValid={!Boolean(errors?.membership_level)}
+                      errorMessage={errors?.membership_level}
+                      isDisabled={isReadOnly}
+                      value={values.membership_level ? { label: values.membership_level, value: values.membership_level } : null}
+                      onChange={(e: any) => setValues({ ...values, membership_level: e.label })}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Referral Code'
+                      value={values.referal_code}
+                      onChange={handleChange('referal_code')}
+                      onBlur={handleBlur('referal_code')}
+                      readOnly
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Downline'
+                      value={values.downline}
+                      onChange={handleChange('downline')}
+                      onBlur={handleBlur('downline')}
+                      readOnly
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Point'
+                      value={values.point}
+                      onChange={handleChange('point')}
+                      onBlur={handleBlur('point')}
+                      readOnly
+                      required={false}
                     />
                   </div>
                 </div>
               </div>
             </div>
+            {enabledQuery && <div className='card card-flush py-4'>
+              <div className='card-header'>
+                <div className='card-title'>
+                  <h2>Membership History</h2>
+                </div>
+              </div>
+              <div className='card-body pt-0'>
+                <div className='table-responsive'>
+                  <table
+                    id='kt_table_history'
+                    className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+                  >
+                    <thead>
+                      <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+                        <th>No</th>
+                        <th>Tanggal Daftar</th>
+                        <th>Tanggal Berakhir</th>
+                        <th>Membership Status</th>
+                        <th>Billing Information</th>
+                      </tr>
+                    </thead>
+                    <tbody className='text-dark mb-1 fs-6'>
+                      {
+                        initialCustomerHistory.map((item, index) => (
+                          <tr>
+                            <td>{index + 1}</td>
+                            <td>{item.tanggal_daftar}</td>
+                            <td>{item.tanggal_berakhir}</td>
+                            <td>{item.membership_status}</td>
+                            <td>{item.billing_information}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>}
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
                 <Link to='/sales-marketing/customer/list'>
@@ -537,4 +653,4 @@ const CustomerForm = () => {
   )
 }
 
-export {CustomerForm}
+export { CustomerForm }
