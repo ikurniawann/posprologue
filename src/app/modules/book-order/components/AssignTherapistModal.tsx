@@ -546,6 +546,23 @@ const AssignTherapistModal: FC<Props> = ({
                       </div>
                     </div>
                   </div>
+                  <div className='col-4'>
+                    <div className='mb-5'>
+                      <label htmlFor='customer_name' className='form-label'>
+                        Outlet
+                      </label>
+
+                      <div className='d-flex align-items-center position-relative w-100'>
+                        <input
+                          type='text'
+                          id='customer_name'
+                          className='form-control form-control-solid w-100'
+                          value={bookingDetail?.outlet?.name || ''}
+                          disabled
+                        />
+                      </div>
+                    </div>
+                  </div>
                   <div className='col-12'>
                     {form.treatment?.length > 0 && (
                       <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
