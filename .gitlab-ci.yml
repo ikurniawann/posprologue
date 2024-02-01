@@ -42,10 +42,10 @@ Deploy DEV Env:
     # Connecting to the server using SSH and executing commands like pulling updates to the cloned repo
     #- ssh -o StrictHostKeyChecking=no blade@192.53.175.254 "cd /project && git pull"
     # -o StrictHostKeyCheking=no is to disable strict host key checking in SSH
-    - ssh -o StrictHostKeyChecking=no blade@34.101.139.187 "docker pull $IMAGE_TAG"
-    - ssh -o StrictHostKeyChecking=no blade@34.101.139.187 "docker stop alaya-dashboard || true && docker rm alaya-dashboard || true"
-    - ssh -o StrictHostKeyChecking=no blade@34.101.139.187 "docker run -p 3000:3000 -d --name alaya-dashboard --restart=always registry.gitlab.com/wit-id/alaya/web/alaya-dashboard-react:development"
-    - ssh -o StrictHostKeyChecking=no blade@34.101.139.187 "docker system prune -f"
+    - ssh -o StrictHostKeyChecking=no blade@34.128.110.139 "docker pull $IMAGE_TAG"
+    - ssh -o StrictHostKeyChecking=no blade@34.128.110.139 "docker stop alaya-dashboard || true && docker rm alaya-dashboard || true"
+    - ssh -o StrictHostKeyChecking=no blade@34.128.110.139 "docker run -p 3000:3000 -d --name alaya-dashboard --restart=always registry.gitlab.com/wit-id/alaya/web/alaya-dashboard-react:development"
+    - ssh -o StrictHostKeyChecking=no blade@34.128.110.139 "docker system prune -f"
   only:
     - development
 
