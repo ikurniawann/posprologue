@@ -137,6 +137,8 @@ const PrivateRoutes = () => {
   )
   const EmployeePage = lazy(() => import('../modules/human-resources/employee/EmployeePage'))
   const SidebarPage = lazy(() => import('../modules/sidebar/SidebarPage'))
+  const MembershipLevelPage = lazy(() => import('../modules/membership-level/MembershipLevelPage'))
+  const RedeemPointPage = lazy(() => import('../modules/redeem-point/RedeemPointPage'))
 
   return (
     <Routes>
@@ -282,14 +284,6 @@ const PrivateRoutes = () => {
             </SuspensedView>
           }
         />
-        {/* <Route
-          path='report/*'
-          element={
-            <SuspensedView>
-              <SalesByProductPage />
-            </SuspensedView>
-          }
-        /> */}
         <Route
           path='apps/store/*'
           element={
@@ -380,6 +374,15 @@ const PrivateRoutes = () => {
           element={
             <SuspensedView>
               <KpiEmployeeDetail />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='crm/*'
+          element={
+            <SuspensedView>
+              <MembershipLevelPage />
+              <RedeemPointPage />
             </SuspensedView>
           }
         />
