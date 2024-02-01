@@ -203,7 +203,7 @@ const TransferForm = () => {
             transfer_date: statusRef.current === 'Rejected'? null : values?.transfer_date,
             received_date: '',
             param_subtotal: sumConversion,
-            remarks: values?.remark,
+            remark: values?.remark,
             status_transfer: statusRef.current,
           }
 
@@ -228,7 +228,7 @@ const TransferForm = () => {
           transfer_date: values?.transfer_date,
           received_date: '',
           param_subtotal: sumConversion,
-          remarks: values?.remark,
+          remark: values?.remark,
           status_transfer: statusRef.current,
           transfer_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
@@ -618,7 +618,7 @@ const TransferForm = () => {
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)
                     }}
-                    readOnly={Boolean(data?.status_transfer === 'Request') || isReadOnly}
+                    readOnly={(data?.status_transfer && Boolean(data?.status_transfer !== 'Request') && Boolean(data?.status_transfer !== 'Draft Transfer') && Boolean(data?.status_transfer !== 'draft')) || isReadOnly}
                   />
                 </div>
                 <div className='col-1'></div>
