@@ -254,6 +254,7 @@ const StoreRequestReceiveForm = () => {
       }
     },
   })
+
   const {
     values,
     handleChange,
@@ -287,6 +288,19 @@ const StoreRequestReceiveForm = () => {
       setIsReadOnly(true)
     }
   }, [window?.location])
+
+  const sumConversion = useMemo(() => {
+    let conversion = 0
+    values?.details?.forEach((x) => {
+      const price = parseInt(removeDots(x?.price?.toString()) || '0')
+      const qty = parseInt(removeDots(x?.quantity_transfer?.toString()) || '0')
+
+      const conv = price * qty
+      conversion += conv
+    })
+
+    return conversion
+  }, [values?.details])
 
   const sumQuantity = useMemo(() => {
     let quantity = 0
@@ -424,7 +438,7 @@ const StoreRequestReceiveForm = () => {
       request_date: values?.request_date,
       transfer_date: values?.transfer_date,
       received_date: values?.receive_date,
-      subtotal: sumQuantity,
+      subtotal: sumConversion,
       remarks: values?.remarks,
       status_store_request: statusRef.current
     }
