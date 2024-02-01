@@ -528,7 +528,7 @@ const StoreRequestApprovalAdd = () => {
                     </tbody>
                   </table>
                 </div>
-                {!isReadOnly && (
+                {/* {!isReadOnly && (
                   <button
                     className='btn btn-primary mt-3'
                     type='button'
@@ -545,7 +545,7 @@ const StoreRequestApprovalAdd = () => {
                   >
                     Add Raw Material
                   </button>
-                )}
+                )} */}
 
                 <div className='row mt-10'>
                   <div className='col-6'>

@@ -557,7 +557,7 @@ const StoreRequestTransferForm = () => {
                       </tbody>
                     </table>
                   </div>
-                  {data?.status_store_request !== 'Request' && !isReadOnly && (
+                  {/* {data?.status_store_request !== 'Request' && !isReadOnly && (
                     <button
                       className='btn btn-primary mt-3'
                       type='button'
@@ -576,7 +576,7 @@ const StoreRequestTransferForm = () => {
                     >
                       Add Raw Material
                     </button>
-                  )}
+                  )} */}
                 </div>
               )}
             />
