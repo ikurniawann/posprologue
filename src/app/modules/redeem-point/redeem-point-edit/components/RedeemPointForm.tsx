@@ -21,6 +21,9 @@ import { createRedeemPoint, getRedeemPointById, updateRedeemPoint } from '../../
 import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { initialRedeemPointHistory } from '../../core/_models'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { DropdownRegion } from './DropdownRegion'
+import { DropdownCity } from './DropdownCity'
+import { DropdownOutlet } from './DropdownOutlet'
 
 const customerScheme = Yup.object().shape({
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
@@ -57,19 +60,6 @@ const customerInitialValue = {
 const optionsGender = [
   { value: 'laki-laki', label: 'Laki-laki' },
   { value: 'perempuan', label: 'Perempuan' },
-]
-
-const optionsMembershipStatus = [
-  { value: 'Regular Member', label: 'Regular Member' },
-  { value: 'Exclusive Member', label: 'Exclusive Member' },
-  { value: 'Non Active', label: 'Non Active' },
-]
-
-const optionsRedeemPoint = [
-  { value: 'Silver', label: 'Silver' },
-  { value: 'Gold', label: 'Gold' },
-  { value: 'Platinum', label: 'Platinum' },
-  { value: 'Diamond', label: 'Diamond' },
 ]
 
 const RedeemPointForm = () => {
@@ -342,8 +332,56 @@ const RedeemPointForm = () => {
                 </div>
               </div>
               <div className='card-body pt-0'>
-                <div className='row'>
-                  <div className='col-6 mb-10'>
+                <div className='row'> 
+                  <div className='col-4 mb-10'>
+                  <label className={`required form-label`}>Region</label>
+                    <DropdownRegion
+                      placeholder='All Region'
+                      currentValue={null}
+                      onValueChange={(newValue) => {
+                        // setSelectedRegion(newValue)
+                        // setFilterValue({
+                        //   ...filterValue,
+                        //   region_id_array: newValue,
+                        //   set_region: Boolean(newValue),
+                        // })
+                      }}
+                      isDisabled={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                  <label className={`required form-label`}>City</label>
+                    <DropdownCity
+                      placeholder='All City'
+                      currentValue={null}
+                      onValueChange={(newValue) => {
+                        // setSelectedRegion(newValue)
+                        // setFilterValue({
+                        //   ...filterValue,
+                        //   region_id_array: newValue,
+                        //   set_region: Boolean(newValue),
+                        // })
+                      }}
+                      isDisabled={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                  <label className={`required form-label`}>Outlet</label>
+                    <DropdownOutlet
+                      placeholder='All Outlet'
+                      currentValue={null}
+                      onValueChange={(newValue) => {
+                        // setSelectedRegion(newValue)
+                        // setFilterValue({
+                        //   ...filterValue,
+                        //   region_id_array: newValue,
+                        //   set_region: Boolean(newValue),
+                        // })
+                      }}
+                      isDisabled={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       label='Name'
                       isValid={!Boolean(errors?.full_name)}
@@ -354,12 +392,12 @@ const RedeemPointForm = () => {
                       readOnly={isReadOnly}
                     />
                   </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       label='Code'
                       readOnly={isReadOnly} />
                   </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       type='number'
                       label='Redeem Point Amount'
@@ -370,7 +408,7 @@ const RedeemPointForm = () => {
                       onBlur={handleBlur('full_name')}
                       readOnly={isReadOnly} />
                   </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       type='number'
                       label='Minimum Transaction'
@@ -381,7 +419,7 @@ const RedeemPointForm = () => {
                       onBlur={handleBlur('full_name')}
                       readOnly={isReadOnly} />
                   </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       type='number'
                       label='Minimum Discount'
@@ -392,16 +430,6 @@ const RedeemPointForm = () => {
                       onBlur={handleBlur('full_name')}
                       readOnly={isReadOnly} />
                   </div>
-                  <div className='col-6 mb-10'>
-                    <InputTextAreaGroup
-                      label='Description'
-                      required={false}
-                      disabled={isReadOnly}
-                    // value={values.remarks}
-                    // onChange={(e: any) => setValues({ ...values, remarks: e.target.value })}
-                    />
-                  </div>
-
                 </div>
               </div>
             </div>
