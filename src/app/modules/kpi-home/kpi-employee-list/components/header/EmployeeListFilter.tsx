@@ -29,7 +29,7 @@ const optionsArea = [
   {value: 'WIT', label: 'WIT'},
 ]
 
-const optionsMonth = [
+const optionsMonth: any[] = [
   {value: 1, label: 'Januari'},
   {value: 2, label: 'Februari'},
   {value: 3, label: 'Maret'},
@@ -46,8 +46,11 @@ const optionsMonth = [
 
 const years = moment().diff('2019-01-01', 'years')
 const arrYears = Array.from({length: years})
+const initialYear = moment().get('year').toString()
+const currentMonth = moment().get('month') + 1
+const initialMonth = optionsMonth.find((x) => x.value === currentMonth)
 
-const optionsYear = arrYears.map((x, i) => ({
+const optionsYear: any[] = arrYears.map((x, i) => ({
   label: 2019 + (arrYears.length - i),
   value: 2019 + (arrYears.length - i),
 }))
@@ -62,10 +65,12 @@ const EmployeeListFilter = () => {
     end: moment(),
   })
 
-  const brandSubBrandRef = useRef<any>({brand: '', subBrand: ''})
+  const brandSubBrandRef = useRef<any>({brand: '', brandName: '', subBrand: '', subBrandName: ''})
   const [filterBrandSubBrand, setFilterBrandSubBrand] = useState<any>({
     brand: '',
+    brandName: '',
     subBrand: '',
+    subBrandName: '',
   })
 
   useEffect(() => {
@@ -98,6 +103,21 @@ const EmployeeListFilter = () => {
 
   useEffect(() => {
     if (filterBrandSubBrand.brand && filterBrandSubBrand.subBrand) {
+      console.log(filterBrandSubBrand.current)
+      setFilterValue({
+        ...filterValue,
+        brand_id: [
+          {label: brandSubBrandRef.current.brandName, value: brandSubBrandRef.current.brand},
+        ],
+        set_brand_id: true,
+        sub_brand_id: [
+          {
+            label: brandSubBrandRef.current.subBrandName,
+            value: brandSubBrandRef.current.subBrand,
+          },
+        ],
+        set_sub_brand_id: true,
+      })
       updateState({
         ...filterValue,
         brand_id: [filterBrandSubBrand.brand],
@@ -148,6 +168,7 @@ const EmployeeListFilter = () => {
         brandSubBrandRef.current = {
           ...brandSubBrandRef.current,
           brand: options?.[0]?.value || '',
+          brandName: options?.[0]?.label || '',
         }
         setFilterBrandSubBrand(brandSubBrandRef.current)
       }
@@ -201,6 +222,7 @@ const EmployeeListFilter = () => {
           brandSubBrandRef.current = {
             ...brandSubBrandRef.current,
             subBrand: options?.[0]?.value || '',
+            subBrandName: options?.[0]?.label || '',
           }
           setFilterBrandSubBrand(brandSubBrandRef.current)
         }
@@ -474,6 +496,7 @@ const EmployeeListFilter = () => {
                     }}
                     className='w-full'
                     options={optionsMonth}
+                    defaultValue={initialMonth}
                     onChange={handleChangeFilter('month')}
                     placeholder='Month'
                     isMulti
@@ -515,6 +538,7 @@ const EmployeeListFilter = () => {
                       ),
                       Input: (props) => <components.Input {...props} />,
                     }}
+                    defaultValue={{label: initialYear, value: initialYear}}
                     onChange={handleChangeFilter('year')}
                     options={optionsYear}
                     placeholder='Year'
