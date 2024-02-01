@@ -62,7 +62,13 @@ const ProfitLossListFilter = () => {
   }, [])
 
   const resetData = () => {
-    const reset_value = {...initialFilter, outlet_id_array: [], set_outlet: false}
+    const reset_value = {
+      ...initialFilter, 
+      outlet_id_array: [], 
+      set_outlet_id_array: false,
+      journal_date_from: start.toDate(),
+      journal_date_to: end.toDate(),
+    }
     setFilterValue(reset_value)
     updateState(reset_value)
   }
@@ -73,11 +79,17 @@ const ProfitLossListFilter = () => {
     updateState(({
       ...filterValue,
       brand_id_array: filterValue.brand_id_array?.map((item) => item.value),
+      set_brand_id: (filterValue.brand_id_array?.map((item) => item.value) ?? [])?.length > 0,
       sub_brand_id_array: filterValue.sub_brand_id_array?.map((item) => item.value),
+      set_sub_brand: (filterValue.sub_brand_id_array?.map((item) => item.value) ?? [])?.length > 0,
       outlet_area_array: filterValue.outlet_area_array?.map((item) => item.value),
+      set_outlet_area: (filterValue.outlet_area_array?.map((item) => item.value) ?? [])?.length > 0,
       region_id_array: filterValue.region_id_array?.map((item) => item.value),
+      set_region: (filterValue.region_id_array?.map((item) => item.value) ?? [])?.length > 0,
       city_id_array: filterValue.city_id_array?.map((item) => item.value),
+      set_city: (filterValue.city_id_array?.map((item) => item.value) ?? [])?.length > 0,
       outlet_id_array: filterValue.outlet_id_array?.map((item) => item.value),
+      set_outlet: (filterValue.outlet_id_array?.map((item) => item.value) ?? [])?.length > 0,
       journal_date_from: moment(moment(filterValue?.journal_date_from)?.local().format('yyyy-MM-DD[T]00:00:00[Z]')).toDate(),
       journal_date_to: moment(moment(filterValue?.journal_date_to).format('yyyy-MM-DD[T]23:59:00[Z]')).toDate()
       // view_by: viewBy
@@ -337,7 +349,7 @@ const ProfitLossListFilter = () => {
   const handleChangeFilter = (field: string) => (e: any) => {
     setFilterValue((prevState) => ({
       ...prevState,
-      [`set_${field}`]: e.length > 0 ? true : false,
+      // [`set_${field}`]: e.length > 0 ? true : false,
       [field]: e
     }))
   }
@@ -349,8 +361,7 @@ const ProfitLossListFilter = () => {
     if(outlet?.outlet_id){
       const updatedItems = [{label: outlet.outlet_name, value: outlet.outlet_id}];
       filterValue.outlet_id_array = updatedItems
-      filterValue.set_outlet = (updatedItems ?? []).length > 0
-      setFilterValue({ ...filterValue, outlet_id_array: filterValue.outlet_id_array, set_outlet: filterValue.set_outlet })
+      setFilterValue({ ...filterValue, outlet_id_array: filterValue.outlet_id_array})
     }
     
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -368,8 +379,7 @@ const ProfitLossListFilter = () => {
                 onClick={() => {
                   const updatedItems = filterValue?.brand_id_array?.slice(0, index).concat(filterValue?.brand_id_array.slice(index + 1));
                   filterValue.brand_id_array = updatedItems
-                  filterValue.set_brand = (updatedItems ?? []).length > 0
-                  setFilterValue({ ...filterValue, brand_id_array: filterValue.brand_id_array, set_brand: filterValue.set_brand })
+                  setFilterValue({ ...filterValue, brand_id_array: filterValue.brand_id_array })
                   filterData()
                 }}>
                 <span className="ki-solid ki-cross fs-2x" />
@@ -384,8 +394,7 @@ const ProfitLossListFilter = () => {
                 onClick={() => {
                   const updatedItems = filterValue?.sub_brand_id_array?.slice(0, index).concat(filterValue?.sub_brand_id_array.slice(index + 1));
                   filterValue.sub_brand_id_array = updatedItems
-                  filterValue.set_sub_brand = (updatedItems ?? []).length > 0
-                  setFilterValue({ ...filterValue, sub_brand_id_array: filterValue.sub_brand_id_array, set_sub_brand: filterValue.set_sub_brand })
+                  setFilterValue({ ...filterValue, sub_brand_id_array: filterValue.sub_brand_id_array })
                   filterData()
                 }}>
                 <span className="ki-solid ki-cross fs-2x" />
@@ -400,8 +409,7 @@ const ProfitLossListFilter = () => {
                 onClick={() => {
                   const updatedItems = filterValue?.outlet_area_array?.slice(0, index).concat(filterValue?.outlet_area_array.slice(index + 1));
                   filterValue.outlet_area_array = updatedItems
-                  filterValue.set_outlet_area = (updatedItems ?? []).length > 0
-                  setFilterValue({ ...filterValue, outlet_area_array: filterValue.outlet_area_array, set_outlet_area: filterValue.set_outlet_area })
+                  setFilterValue({ ...filterValue, outlet_area_array: filterValue.outlet_area_array })
                   filterData()
                 }}>
                 <span className="ki-solid ki-cross fs-2x" />
@@ -416,8 +424,7 @@ const ProfitLossListFilter = () => {
                 onClick={() => {
                   const updatedItems = filterValue?.region_id_array?.slice(0, index).concat(filterValue?.region_id_array.slice(index + 1));
                   filterValue.region_id_array = updatedItems
-                  filterValue.set_region = (updatedItems ?? []).length > 0
-                  setFilterValue({ ...filterValue, region_id_array: filterValue.region_id_array, set_region: filterValue.set_region })
+                  setFilterValue({ ...filterValue, region_id_array: filterValue.region_id_array })
                   filterData()
                 }}>
                 <span className="ki-solid ki-cross fs-2x" />
@@ -432,8 +439,7 @@ const ProfitLossListFilter = () => {
                 onClick={() => {
                   const updatedItems = filterValue?.city_id_array?.slice(0, index).concat(filterValue?.city_id_array.slice(index + 1));
                   filterValue.city_id_array = updatedItems
-                  filterValue.set_city = (updatedItems ?? []).length > 0
-                  setFilterValue({ ...filterValue, city_id_array: filterValue.city_id_array, set_city: filterValue.set_city })
+                  setFilterValue({ ...filterValue, city_id_array: filterValue.city_id_array })
                   filterData()
                 }}>
                 <span className="ki-solid ki-cross fs-2x" />
@@ -448,8 +454,7 @@ const ProfitLossListFilter = () => {
                 onClick={() => {
                   const updatedItems = filterValue?.outlet_id_array?.slice(0, index).concat(filterValue?.outlet_id_array.slice(index + 1));
                   filterValue.outlet_id_array = updatedItems
-                  filterValue.set_outlet = (updatedItems ?? []).length > 0
-                  setFilterValue({ ...filterValue, outlet_id_array: filterValue.outlet_id_array, set_outlet: filterValue.set_outlet })
+                  setFilterValue({ ...filterValue, outlet_id_array: filterValue.outlet_id_array })
                   filterData()
                 }}>
                 <span className="ki-solid ki-cross fs-2x" />
@@ -625,7 +630,7 @@ const ProfitLossListFilter = () => {
                       loadOptions={loadOutletOptions}
                       value={filterValue.outlet_id_array}
                       onChange={handleChangeFilter("outlet_id_array")}
-                      placeholder='Select Outlets'
+                      placeholder='All Outlets'
                       isMulti
                     />
                   </div>
