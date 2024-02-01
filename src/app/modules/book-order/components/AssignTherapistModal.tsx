@@ -14,11 +14,7 @@ import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import Select, {components} from 'react-select'
 import {toast} from 'react-toastify'
-import {
-  Employee,
-  initialFilter as initialFilterEmployee,
-} from '../../human-resources/employee/core/_models'
-import {getEmployees} from '../../human-resources/employee/core/_requests'
+import {Employee} from '../../human-resources/employee/core/_models'
 import {BookingOrder} from '../../order-list/core/_models'
 import DropdownFacility from '../../order/components/DropdownFacility'
 import {SelectTreatmentModal} from '../../order/components/SelectTreatmentModal'
@@ -252,6 +248,8 @@ const AssignTherapistModal: FC<Props> = ({
     const statuses = ['complete', 'canceled']
     return statuses.includes(order?.status_booking?.toLowerCase() || '')
   }, [order])
+
+  console.log({bookingDetail})
 
   const renderStatus = () => {
     let statusBadge
@@ -507,7 +505,7 @@ const AssignTherapistModal: FC<Props> = ({
                         Jenis Kamar
                       </label>
 
-                      {form.cabin === 'cabin' ? (
+                      {form.cabin?.toLowerCase() !== 'cabin' ? (
                         <h2>In Room / {order?.room_number}</h2>
                       ) : (
                         <h2>Cabin</h2>
@@ -827,6 +825,26 @@ const AssignTherapistModal: FC<Props> = ({
                       </textarea>
                     </div>
                   </div>
+                  {order?.status_booking?.toLowerCase() === 'complete' && (
+                    <div className='col-12'>
+                      <div className='mb-5'>
+                        <label htmlFor='name' className='form-label'>
+                          Tipe Pembayaran
+                        </label>
+                        <div>
+                          <textarea
+                            id='name'
+                            className='form-control form-control-solid'
+                            placeholder='Type here'
+                            onChange={(e) => setForm({...form, note: e.target.value})}
+                            disabled={isComplete}
+                          >
+                            {bookingDetail?.transaction?.payment?.payment_channel_name || '-'}
+                          </textarea>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   <hr />
                   <div className='col-12'>
                     <div className='row'>
