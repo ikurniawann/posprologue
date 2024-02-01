@@ -332,9 +332,9 @@ const RedeemPointForm = () => {
                 </div>
               </div>
               <div className='card-body pt-0'>
-                <div className='row'> 
+                <div className='row'>
                   <div className='col-4 mb-10'>
-                  <label className={`required form-label`}>Region</label>
+                    <label className={`required form-label`}>Region</label>
                     <DropdownRegion
                       placeholder='All Region'
                       currentValue={null}
@@ -350,7 +350,7 @@ const RedeemPointForm = () => {
                     />
                   </div>
                   <div className='col-4 mb-10'>
-                  <label className={`required form-label`}>City</label>
+                    <label className={`required form-label`}>City</label>
                     <DropdownCity
                       placeholder='All City'
                       currentValue={null}
@@ -366,7 +366,7 @@ const RedeemPointForm = () => {
                     />
                   </div>
                   <div className='col-4 mb-10'>
-                  <label className={`required form-label`}>Outlet</label>
+                    <label className={`required form-label`}>Outlet</label>
                     <DropdownOutlet
                       placeholder='All Outlet'
                       currentValue={null}
@@ -395,7 +395,24 @@ const RedeemPointForm = () => {
                   <div className='col-4 mb-10'>
                     <InputGroup
                       label='Code'
+                      required={false}
                       readOnly={isReadOnly} />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className={`required form-label`}>Redeem Point Type</label>
+                    <div className="radio-inline">
+                      <label className="radio">
+                        <input type="radio" name="radios3" />
+                        <span>{' '}</span>
+                        %
+                      </label>
+                      {'  '}
+                      <label className="radio">
+                        <input type="radio" name="radios3" />
+                        <span>{' '}</span>
+                        Money
+                      </label>
+                    </div>
                   </div>
                   <div className='col-4 mb-10'>
                     <InputGroup
