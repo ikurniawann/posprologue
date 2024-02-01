@@ -155,7 +155,7 @@ const TransferForm = () => {
               request: parseInt(removeDots(x.quantity_request?.toString())),
               subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
               transfer: statusRef.current === 'Rejected'? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
-              subtotal_transfer: statusRef.current === 'Draft Transfer'? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
+              subtotal_transfer: statusRef.current === 'Draft Transfer'? 0 : 0,
               receive: 0,
               subtotal_receive: 0,
             })
@@ -240,7 +240,7 @@ const TransferForm = () => {
             request: 0,
             subtotal_request: 0,
             transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-            subtotal_transfer: statusRef.current === 'Draft Transfer'? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
+            subtotal_transfer: statusRef.current === 'Draft Transfer'? 0 : 0,
             receive: 0,
             subtotal_receive: 0,
           })),
