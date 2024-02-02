@@ -366,6 +366,7 @@ const TransferForm = () => {
           label: currentUser?.detail_data?.fullname,
           value: currentUser?.detail_data?.guid,
         })
+        updateTransferDropdownSourceFormValue(selected)
       }
     }
   }, [data])
@@ -471,6 +472,7 @@ const TransferForm = () => {
                           })
                       } else {
                         setFieldValue('outlet_source', newValue)
+                        updateTransferDropdownSourceFormValue(newValue)
                       }
                     }}
                     onBlur={handleBlur('outlet_source')}
