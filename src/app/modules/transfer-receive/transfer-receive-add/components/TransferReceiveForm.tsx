@@ -675,6 +675,7 @@ const TransferReceiveForm = () => {
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)
                     }}
+                    disabled
                     readOnly={true}
                   />
                 </div>
