@@ -414,12 +414,6 @@ const JournalEntryForm: FC = () => {
               disabled={isLoading && !validationSum}
               type='button'
               onClick={() => {
-
-                if (validationSum) {
-                  handleSubmit()
-                  return
-                }
-
                 swal
                   ?.fire({
                     titleText: 'Confirmation',
