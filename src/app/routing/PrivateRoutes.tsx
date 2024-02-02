@@ -139,6 +139,7 @@ const PrivateRoutes = () => {
   const SidebarPage = lazy(() => import('../modules/sidebar/SidebarPage'))
   const MembershipLevelPage = lazy(() => import('../modules/membership-level/MembershipLevelPage'))
   const RedeemPointPage = lazy(() => import('../modules/redeem-point/RedeemPointPage'))
+  const VoucherPage = lazy(() => import('../modules/voucher/VoucherPage'))
 
   return (
     <Routes>
@@ -383,6 +384,7 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <MembershipLevelPage />
               <RedeemPointPage />
+              <VoucherPage />
             </SuspensedView>
           }
         />
