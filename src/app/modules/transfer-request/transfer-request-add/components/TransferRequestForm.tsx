@@ -339,6 +339,7 @@ const TransferRequestForm = () => {
           label: currentUser?.detail_data?.fullname,
           value: currentUser?.detail_data?.guid,
         })
+        updateTransferDropdownRequestFormValue(selected)
       }
     }
   }, [data])

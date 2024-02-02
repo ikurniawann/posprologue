@@ -44,7 +44,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
         }
 
         if (obj.price && obj.conversion) {
-          obj.price = obj.price * obj.conversion
+          obj.price = Math.round(obj.price * obj.conversion)
         }
 
         forms.push(obj)

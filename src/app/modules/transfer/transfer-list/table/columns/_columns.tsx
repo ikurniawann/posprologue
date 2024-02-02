@@ -8,6 +8,7 @@ import { TransferOutletRequestCell } from './TransferOutletRequestCell'
 import { TransferOutletSourceCell } from './TransferOutletSourceCell'
 import { TransferRequestDateCell } from './TransferRequestDateCell'
 import { TransferStatusCell } from './TransferStatusCell'
+import { TransferOutletDestinationCell } from './TransferOutletDestinationCell'
 
 const transferColumns: ReadonlyArray<Column<Supplier>> = [
   {
@@ -42,6 +43,11 @@ const transferColumns: ReadonlyArray<Column<Supplier>> = [
     Header: (props) => <TransferCustomHeader tableProps={props} title='Transfer Date' />,
     id: 'transferDate',
     Cell: ({...props}) => <TransferDateCell data={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => <TransferCustomHeader tableProps={props} title='Outlet Destination' />,
+    id: 'outletDestination',
+    Cell: ({...props}) => <TransferOutletDestinationCell data={props.data[props.row.index]} />,
   },
   {
     Header: (props) => <TransferCustomHeader tableProps={props} title='Status' />,

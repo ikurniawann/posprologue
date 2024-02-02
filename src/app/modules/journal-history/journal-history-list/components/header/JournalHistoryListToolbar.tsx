@@ -51,53 +51,9 @@ const JournalHistoryListToolbar = () => {
     })
   }
 
-  const loadOutlet = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterOutlet
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10000
-      const data = await getOutletDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadCoa = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterCOA
-      requestBody!.filter!.set_account_name = inputValue !== ''
-      requestBody!.filter!.account_name = inputValue
-      requestBody!.filter!.set_account_code = inputValue !== ''
-      requestBody!.filter!.account_code = inputValue
-      requestBody!.limit = 10000
-      const data = await getCoaDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.id,
-        label: '(' + item?.account_code + ') ' + item?.account_name?.en,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
   useEffect(() => {
 
-    if(currentUser?.detail_data?.outlet){
+    if(currentUser?.detail_data?.outlet?.outlet_id){
       setSelectedOutlet({value: currentUser?.detail_data?.outlet.outlet_id, label: currentUser?.detail_data?.outlet.outlet_name})
       updateState({
         filter: {
@@ -117,7 +73,7 @@ const JournalHistoryListToolbar = () => {
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
       <div className='min-w-200px me-5'>
         <FilterDropdownOutlet
-          placeholder='Select Outlet'
+          placeholder='All Outlets'
           currentValue={selectedOutlet}
           onValueChange={(newValue) => {
             setSelectedOutlet(newValue)
@@ -133,7 +89,7 @@ const JournalHistoryListToolbar = () => {
       </div>
       <div className='min-w-200px me-5'>
         <FilterDropdownCoa
-          placeholder='Select Account'
+          placeholder='All Accounts'
           currentValue={selectedCoa}
           onValueChange={(newValue) => {
             setSelectedCoa(newValue)

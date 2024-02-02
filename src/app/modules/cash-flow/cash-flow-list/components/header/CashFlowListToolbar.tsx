@@ -40,10 +40,10 @@ const CashFlowListToolbar = () => {
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   const filterData = () => {
-    const formattedFromDateTime = moment(state.start).format('YYYY-MM-DD') + 'T00:00:00.000Z'
-    const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T00:00:00.000Z'
-    // filterValue!.journal_date_from = formattedFromDateTime
-    // filterValue!.journal_date_to = formattedEndDateTime
+    const formattedFromDateTime = moment(moment(state.start).local()?.format('yyyy-MM-DD[T]00:00:00[Z]')).toDate()
+    const formattedEndDateTime = moment(moment(state.end).local()?.format('yyyy-MM-DD[T]23:59:00[Z]')).toDate()
+    filterValue!.journal_date_from = formattedFromDateTime
+    filterValue!.journal_date_to = formattedEndDateTime
     filterValue!.set_journal_date_range = true
     updateState(filterValue)
   }

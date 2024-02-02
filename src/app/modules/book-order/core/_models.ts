@@ -1,6 +1,6 @@
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import moment from 'moment'
-import {Treatment} from '../../order/core/_Mocks'
+import { Treatment } from '../../order/core/_Mocks'
 
 export interface Appoinment {
   id: number
@@ -188,7 +188,17 @@ export type Transaction = {
   transaction_id?: null
   subtotal?: number
   payment_method_guid?: null
+  payment?: Payment
 }
+
+export type Payment = {
+    payment_method_id?:    string;
+    payment_method?:       string;
+    payment_channel_id?:   string;
+    payment_channel_name?: string;
+    payment_channel_logo?: string;
+}
+
 
 export type Rating = {
   guid?: string

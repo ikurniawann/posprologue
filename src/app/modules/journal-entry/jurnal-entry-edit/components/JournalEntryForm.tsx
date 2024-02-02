@@ -172,8 +172,7 @@ const JournalEntryForm: FC = () => {
     (accumulator, currentValue) => accumulator + currentValue.credit,
     0
   )
-  const validationSum = sumCredit === sumDebit 
-
+  const validationSum = sumCredit === sumDebit || values.journal_type === 'Beginning Balance'
   const onDrop = useCallback((acceptedFiles) => {
     processFile(acceptedFiles)
   }, [])
@@ -326,7 +325,7 @@ const JournalEntryForm: FC = () => {
                 </div>
                 {!validationSum && (
                   <span className='text-danger mt-2'>
-                    {'Harap periksa kembali inputan Anda, nilai debit dan credit belum seimbang'}
+                    {'Please review the debit and credit values to ensure proper balancing'}
                   </span>
                 )}
               </div>
@@ -414,7 +413,27 @@ const JournalEntryForm: FC = () => {
               className='btn btn-primary'
               disabled={isLoading && !validationSum}
               type='button'
-              onClick={() => handleSubmit()}
+              onClick={() => {
+                swal
+                  ?.fire({
+                    titleText: 'Confirmation',
+                    html: 'Kindly review and confirm your data entry ,please ensure meticulous attention to detail and confidence in the accuracy of the information submitted into the system',
+                    icon: 'warning',
+                    buttonsStyling: false,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    showCancelButton: true,
+                    customClass: {
+                      confirmButton: 'btn fw-bold btn-danger',
+                      cancelButton: 'btn fw-bold btn-active-light-primary',
+                    },
+                  })
+                  .then(async (value) => {
+                    if (value.isConfirmed) {
+                      handleSubmit()
+                    }
+                  })
+              }}
             >
               Save
             </button>
