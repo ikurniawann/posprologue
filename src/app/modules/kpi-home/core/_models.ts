@@ -1,5 +1,5 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type ReportKpiSummary = {
   summary_sales_achievement?: SummarySalesAchievement
@@ -138,10 +138,10 @@ export const initialFilter: FilterKpiEmployee = {
   city_id: [],
   set_area: false,
   area: [],
-  set_month: false,
-  month: [],
-  set_year: false,
-  year: ''
+  set_month: true,
+  month: [(moment().get('month') + 1).toString()],
+  set_year: true,
+  year: moment().get('year')?.toString()
 }
 
 export interface KpiRevenueStream {

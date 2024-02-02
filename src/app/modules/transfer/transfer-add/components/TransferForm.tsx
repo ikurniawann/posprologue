@@ -155,7 +155,7 @@ const TransferForm = () => {
               request: parseInt(removeDots(x.quantity_request?.toString())),
               subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
               transfer: statusRef.current === 'Rejected'? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
-              subtotal_transfer: statusRef.current === 'Draft Transfer'? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
+              subtotal_transfer: statusRef.current === 'Draft Transfer'? 0 : 0,
               receive: 0,
               subtotal_receive: 0,
             })
@@ -203,7 +203,7 @@ const TransferForm = () => {
             transfer_date: statusRef.current === 'Rejected'? null : values?.transfer_date,
             received_date: '',
             param_subtotal: sumConversion,
-            remarks: values?.remark,
+            remark: values?.remark,
             status_transfer: statusRef.current,
           }
 
@@ -228,7 +228,7 @@ const TransferForm = () => {
           transfer_date: values?.transfer_date,
           received_date: '',
           param_subtotal: sumConversion,
-          remarks: values?.remark,
+          remark: values?.remark,
           status_transfer: statusRef.current,
           transfer_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
@@ -240,7 +240,7 @@ const TransferForm = () => {
             request: 0,
             subtotal_request: 0,
             transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-            subtotal_transfer: statusRef.current === 'Draft Transfer'? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
+            subtotal_transfer: statusRef.current === 'Draft Transfer'? 0 : 0,
             receive: 0,
             subtotal_receive: 0,
           })),
@@ -366,6 +366,7 @@ const TransferForm = () => {
           label: currentUser?.detail_data?.fullname,
           value: currentUser?.detail_data?.guid,
         })
+        updateTransferDropdownSourceFormValue(selected)
       }
     }
   }, [data])
@@ -471,6 +472,7 @@ const TransferForm = () => {
                           })
                       } else {
                         setFieldValue('outlet_source', newValue)
+                        updateTransferDropdownSourceFormValue(newValue)
                       }
                     }}
                     onBlur={handleBlur('outlet_source')}
@@ -618,7 +620,7 @@ const TransferForm = () => {
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)
                     }}
-                    readOnly={Boolean(data?.status_transfer === 'Request') || isReadOnly}
+                    readOnly={(data?.status_transfer && Boolean(data?.status_transfer !== 'Request') && Boolean(data?.status_transfer !== 'Draft Transfer') && Boolean(data?.status_transfer !== 'draft')) || isReadOnly}
                   />
                 </div>
                 <div className='col-1'></div>

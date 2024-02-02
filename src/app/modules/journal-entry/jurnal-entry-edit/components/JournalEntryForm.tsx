@@ -23,7 +23,6 @@ import { createMasterData } from '@/app/core/master-data/_requests'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
 
-
 const optionsJournalType = [
   { value: 'Beginning Balance', label: 'Beginning Balance' },
   { value: 'Journal Entry', label: 'Journal Entry' },
@@ -59,27 +58,6 @@ const journalInitialValue = {
       file_extension: '', // JPEG, PNG, SVG, GIF, PDF, MOV, etc
     },
   ],
-}
-
-const loadOutlet = async (inputValue: any) => {
-  try {
-    const requestBody = initialFilterOutlet
-    requestBody!.filter!.set_name = inputValue !== ''
-    requestBody!.filter!.name = inputValue
-    requestBody!.limit = 10000
-    const data = await getOutletDropdown(requestBody)
-
-    // Transform data to options format expected by react-select
-    const options = data.response?.data?.map((item) => ({
-      value: item.guid,
-      label: item.name,
-    }))
-
-    return options
-  } catch (error) {
-    console.error(error)
-    return []
-  }
 }
 
 const JournalEntryForm: FC = () => {
@@ -143,7 +121,7 @@ const JournalEntryForm: FC = () => {
             setThumbnailImages([])
             setThumbnailPreviewImages([])
 
-            swal!.fire({
+            swal?.fire({
               title: 'Congratulations, the transaction was successfully made!',
               icon: 'success',
               buttonsStyling: false,
@@ -151,6 +129,9 @@ const JournalEntryForm: FC = () => {
               customClass: {
                 confirmButton: 'btn fw-bold btn-success',
               },
+            })
+            .then(async () => {
+              navigate(0)
             })
             return
           }
@@ -172,8 +153,7 @@ const JournalEntryForm: FC = () => {
     (accumulator, currentValue) => accumulator + currentValue.credit,
     0
   )
-  const validationSum = sumCredit === sumDebit 
-
+  const validationSum = sumCredit === sumDebit || values.journal_type === 'Beginning Balance'
   const onDrop = useCallback((acceptedFiles) => {
     processFile(acceptedFiles)
   }, [])
@@ -326,7 +306,7 @@ const JournalEntryForm: FC = () => {
                 </div>
                 {!validationSum && (
                   <span className='text-danger mt-2'>
-                    {'Harap periksa kembali inputan Anda, nilai debit dan credit belum seimbang'}
+                    {'Please review the debit and credit values to ensure proper balancing'}
                   </span>
                 )}
               </div>
@@ -414,7 +394,27 @@ const JournalEntryForm: FC = () => {
               className='btn btn-primary'
               disabled={isLoading && !validationSum}
               type='button'
-              onClick={() => handleSubmit()}
+              onClick={() => {
+                swal
+                  ?.fire({
+                    titleText: 'Confirmation',
+                    html: 'Kindly review and confirm your data entry ,please ensure meticulous attention to detail and confidence in the accuracy of the information submitted into the system',
+                    icon: 'warning',
+                    buttonsStyling: false,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    showCancelButton: true,
+                    customClass: {
+                      confirmButton: 'btn fw-bold btn-danger',
+                      cancelButton: 'btn fw-bold btn-active-light-primary',
+                    },
+                  })
+                  .then(async (value) => {
+                    if (value.isConfirmed) {
+                      handleSubmit()
+                    }
+                  })
+              }}
             >
               Save
             </button>

@@ -52,7 +52,7 @@ export interface Category {
 
 
 export interface FilterProfitLoss {
-  set_brand?: boolean;
+  set_brand_id?: boolean;
   brand_id_array?: any[];
   set_region?: boolean;
   region_id_array?: any[];
@@ -62,8 +62,8 @@ export interface FilterProfitLoss {
   sub_brand_id_array?: any[];
   set_outlet_area?: boolean;
   outlet_area_array?: any[];
-  set_outlet?: boolean;
   outlet_id_array?: any[];
+  set_outlet?: boolean;
   set_journal_date_range?: boolean;
   journal_date_from?: Date;
   journal_date_to?: Date;
@@ -72,7 +72,7 @@ export interface FilterProfitLoss {
 export type ProfitLossQueryResponse = BaseResponse<Array<ProfitLoss>>
 
 export const initialFilter: FilterProfitLoss = {
-  set_brand: false,
+  set_brand_id: false,
   brand_id_array: [],
   set_region: false,
   region_id_array: [],
