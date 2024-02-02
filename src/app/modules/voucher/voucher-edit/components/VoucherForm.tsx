@@ -1,4 +1,4 @@
-import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { isNotEmpty, KTIcon, QUERIES } from '@/_metronic/helpers'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
@@ -21,6 +21,7 @@ import { createVoucher, getVoucherById, updateVoucher } from '../../core/_reques
 import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { initialVoucherHistory } from '../../core/_models'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import clsx from 'clsx'
 
 const customerScheme = Yup.object().shape({
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
@@ -54,33 +55,43 @@ const customerInitialValue = {
   point: 0,
 }
 
-const optionsGender = [
-  { value: 'laki-laki', label: 'Laki-laki' },
-  { value: 'perempuan', label: 'Perempuan' },
+const optionsVoucherType = [
+  { value: 'Discount', label: 'Discount' },
+  { value: 'Buy X Get X', label: 'Buy X Get X' },
+  { value: 'Complimentary', label: 'Complimentary' },
 ]
 
-const optionsMembershipStatus = [
-  { value: 'Regular Member', label: 'Regular Member' },
-  { value: 'Exclusive Member', label: 'Exclusive Member' },
-  { value: 'Non Active', label: 'Non Active' },
+const optionsVoucherCategory = [
+  { value: 'Category 1', label: 'Category 1' },
+  { value: 'Category 2', label: 'Category 2' },
+  { value: 'Category 3', label: 'Category 3' },
 ]
 
-const optionsVoucher = [
-  { value: 'Silver', label: 'Silver' },
-  { value: 'Gold', label: 'Gold' },
-  { value: 'Platinum', label: 'Platinum' },
-  { value: 'Diamond', label: 'Diamond' },
-]
+type DatePickerProps = {
+  start: moment.Moment
+  end: moment.Moment
+}
 
 const VoucherForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const [genders] = useState(optionsGender)
   const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+
+  const [state, setState] = useState<DatePickerProps>({
+    start: moment().subtract(5, 'days'),
+    end: moment(),
+  })
+  const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
+
+  const handleCallback = (start: moment.Moment, end: moment.Moment) => {
+    setState({start, end})
+  }
+  const {start, end} = state
+  const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   const { data: response } = useQuery(
     `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
@@ -417,11 +428,36 @@ const VoucherForm = () => {
             <div className='card card-flush py-4'>
               <div className='card-header'>
                 <div className='card-title'>
-                  <h2>General</h2>
+                  <h2>General</h2> 
                 </div>
               </div>
               <div className='card-body pt-0'>
                 <div className='row'>
+                <div className='col-6 mb-10'>
+                    <label className='required form-label'>Voucher Type</label>
+                    <DropdownSelect
+                      options={optionsVoucherType}
+                      placeholder='Voucher Type'
+                      // isValid={!Boolean(errors?.membership_level)}
+                      // errorMessage={errors?.membership_level}
+                      // isDisabled={isReadOnly}
+                      // value={values.membership_level ? { label: values.membership_level, value: values.membership_level } : null}
+                      // onChange={(e: any) => setValues({ ...values, membership_level: e.label })}
+                    />
+                  </div>
+                <div className='col-6 mb-10'>
+                    <label className='required form-label'>Voucher Category</label>
+                    <DropdownSelect
+                      options={optionsVoucherCategory}
+                      isMulti
+                      placeholder='Voucher Category'
+                      // isValid={!Boolean(errors?.membership_level)}
+                      // errorMessage={errors?.membership_level}
+                      // isDisabled={isReadOnly}
+                      // value={values.membership_level ? { label: values.membership_level, value: values.membership_level } : null}
+                      // onChange={(e: any) => setValues({ ...values, membership_level: e.label })}
+                    />
+                  </div>
                   <div className='col-6 mb-10'>
                     <InputGroup
                       label='Name'
@@ -434,10 +470,52 @@ const VoucherForm = () => {
                     />
                   </div>
                   <div className='col-6 mb-10'>
-                    <InputGroup label='Target Transaksi' />
+                  <label className='form-label fs-6 fw-bold'>Periode</label>
+              <DateRangePicker
+                initialSettings={{
+                  startDate: new Date(),
+                  endDate: new Date(),
+                  ranges: {
+                    Today: [moment().toDate(), moment().toDate()],
+                    Yesterday: [
+                      moment().subtract(1, 'days').toDate(),
+                      moment().subtract(1, 'days').toDate(),
+                    ],
+                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                    'This Month': [
+                      moment().startOf('month').toDate(),
+                      moment().endOf('month').toDate(),
+                    ],
+                    'Last Month': [
+                      moment().subtract(1, 'month').startOf('month').toDate(),
+                      moment().subtract(1, 'month').endOf('month').toDate(),
+                    ],
+                  },
+                }}
+                onCallback={handleCallback}
+              >
+                <div
+                  data-kt-daterangepicker='true'
+                  data-kt-daterangepicker-opens='left'
+                  className={clsx(
+                    'btn btn-sm fw-bold  d-flex align-items-center px-4',
+                    daterangepickerButtonClass
+                  )}
+                >
+                  <div className='text-gray-600 fw-bold'>{label}</div>
+                  <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
+                </div>
+              </DateRangePicker>
                   </div>
                   <div className='col-6 mb-10'>
-                    <InputGroup label='Target Quantity' />
+                    <InputGroup 
+                    type='number'
+                    label='Quota' 
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup label='Status' />
                   </div>
                   <div className='col-6 mb-10'>
                     <InputTextAreaGroup

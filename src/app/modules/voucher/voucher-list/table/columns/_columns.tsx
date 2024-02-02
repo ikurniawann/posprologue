@@ -21,37 +21,30 @@ const membershipLevelColumns: ReadonlyArray<Column<Voucher>> = [
     ),
   },
   {
+    Header: (props) => <VoucherCustomHeader tableProps={props} title='Voucher Type' className='min-w-150px' />,
+    accessor: 'voucher_type',
+  },
+  {
+    Header: (props) => <VoucherCustomHeader tableProps={props} title='Voucher Category' className='min-w-150px' />,
+    accessor: 'voucher_category',
+  },
+  {
     Header: (props) => <VoucherCustomHeader tableProps={props} title='Name' className='min-w-150px' />,
     accessor: 'full_name',
   },
   {
-    Header: (props) => <VoucherCustomHeader tableProps={props} title='Target Transaksi' className='min-w-125px' />,
+    Header: (props) => <VoucherCustomHeader tableProps={props} title='Periode' className='min-w-125px' />,
     id: 'target_transaksi',
     Cell: ({...props}) => <label>{'100.000'}</label>,
   },
   {
-    Header: (props) => <VoucherCustomHeader tableProps={props} title='Target Quantity' className='min-w-150px' />,
+    Header: (props) => <VoucherCustomHeader tableProps={props} title='Quota' className='min-w-150px' />,
     id: 'target_qty',
     Cell: ({...props}) => <label>{'10.000'}</label>,
   },
   {
-    Header: (props) => <VoucherCustomHeader tableProps={props} title='Created At' className='min-w-50px' />,
+    Header: (props) => <VoucherCustomHeader tableProps={props} title='Status' className='min-w-50px' />,
     id: 'created_at',
-    Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
-  },
-  {
-    Header: (props) => <VoucherCustomHeader tableProps={props} title='Created By' className='min-w-50px' />,
-    id: 'created_by',
-    Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
-  },
-  {
-    Header: (props) => <VoucherCustomHeader tableProps={props} title='Updated At' className='min-w-50px' />,
-    id: 'updated_at',
-    Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
-  },
-  {
-    Header: (props) => <VoucherCustomHeader tableProps={props} title='Updated By' className='min-w-50px' />,
-    id: 'updated_by',
     Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
   },
   {
