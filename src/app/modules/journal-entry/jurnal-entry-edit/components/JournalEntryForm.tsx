@@ -23,7 +23,6 @@ import { createMasterData } from '@/app/core/master-data/_requests'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
 
-
 const optionsJournalType = [
   { value: 'Beginning Balance', label: 'Beginning Balance' },
   { value: 'Journal Entry', label: 'Journal Entry' },
@@ -59,27 +58,6 @@ const journalInitialValue = {
       file_extension: '', // JPEG, PNG, SVG, GIF, PDF, MOV, etc
     },
   ],
-}
-
-const loadOutlet = async (inputValue: any) => {
-  try {
-    const requestBody = initialFilterOutlet
-    requestBody!.filter!.set_name = inputValue !== ''
-    requestBody!.filter!.name = inputValue
-    requestBody!.limit = 10000
-    const data = await getOutletDropdown(requestBody)
-
-    // Transform data to options format expected by react-select
-    const options = data.response?.data?.map((item) => ({
-      value: item.guid,
-      label: item.name,
-    }))
-
-    return options
-  } catch (error) {
-    console.error(error)
-    return []
-  }
 }
 
 const JournalEntryForm: FC = () => {
@@ -143,7 +121,7 @@ const JournalEntryForm: FC = () => {
             setThumbnailImages([])
             setThumbnailPreviewImages([])
 
-            swal!.fire({
+            swal?.fire({
               title: 'Congratulations, the transaction was successfully made!',
               icon: 'success',
               buttonsStyling: false,
@@ -151,6 +129,9 @@ const JournalEntryForm: FC = () => {
               customClass: {
                 confirmButton: 'btn fw-bold btn-success',
               },
+            })
+            .then(async () => {
+              navigate(0)
             })
             return
           }
