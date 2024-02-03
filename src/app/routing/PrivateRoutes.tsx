@@ -140,6 +140,8 @@ const PrivateRoutes = () => {
   const MembershipLevelPage = lazy(() => import('../modules/membership-level/MembershipLevelPage'))
   const RedeemPointPage = lazy(() => import('../modules/redeem-point/RedeemPointPage'))
   const VoucherPage = lazy(() => import('../modules/voucher/VoucherPage'))
+  const RedeemPointHistoryPage = lazy(() => import('../modules/redeem-point-history/RedeemPointHistoryPage'))
+  const VoucherCategoryPage = lazy(() => import('../modules/voucher-category/VoucherCategoryPage'))
 
   return (
     <Routes>
@@ -170,6 +172,7 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <RatingByOrderPage />
               <RatingByTherapistPage />
+              <RedeemPointHistoryPage />
             </SuspensedView>
           }
         />
@@ -385,6 +388,7 @@ const PrivateRoutes = () => {
               <MembershipLevelPage />
               <RedeemPointPage />
               <VoucherPage />
+              <VoucherCategoryPage />
             </SuspensedView>
           }
         />
