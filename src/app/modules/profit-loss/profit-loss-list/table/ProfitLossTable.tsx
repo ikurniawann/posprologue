@@ -79,7 +79,7 @@ const ProfitLossTable = () => {
   )?.total_liability ?? 0;
 
   const totalOperatingExpense = parsingList?.find(e =>
-    e.assets_liability === 'Operating Expense'
+    e.assets_liability === 'Operating Expenses'
   )?.total_liability ?? 0;
 
   const totalNonOperatingIncome = parsingList?.find(e =>

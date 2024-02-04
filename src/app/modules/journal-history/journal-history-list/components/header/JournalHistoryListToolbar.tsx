@@ -90,7 +90,7 @@ const JournalHistoryListToolbar = () => {
           isDisabled={false}
         />
       </div>
-      <div className='min-w-200px me-5'>
+      {/* <div className='min-w-200px me-5'>
         <FilterDropdownCoa
           placeholder='All Accounts'
           currentValue={selectedCoa}
@@ -106,7 +106,7 @@ const JournalHistoryListToolbar = () => {
           }}
           isDisabled={false}
         />
-      </div>
+      </div> */}
       <DateRangePicker
         initialSettings={{
           startDate: state.start.toDate(),
