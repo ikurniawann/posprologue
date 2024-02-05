@@ -16,7 +16,7 @@ const EmployeeListPagination = () => {
       return
     }
 
-    // updateState({page})
+    updateState({page})
   }
 
   return (

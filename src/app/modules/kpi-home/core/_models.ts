@@ -1,4 +1,4 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import moment from 'moment'
 
 export type ReportKpiSummary = {
@@ -60,7 +60,7 @@ export const initialFilterReportKpiSummary: FilterReportKpiSummary = {
   set_month: false,
   month: [],
   set_year: false,
-  year: ''
+  year: '',
 }
 
 export interface KpiEmployee {
@@ -119,6 +119,8 @@ export interface FilterKpiEmployee {
   month?: any[]
   set_year?: boolean
   year?: any
+  limit?: number
+  page?: number
 }
 
 export type KpiEmployeeQueryResponse = BaseResponse<Array<KpiEmployee>>
@@ -141,7 +143,9 @@ export const initialFilter: FilterKpiEmployee = {
   set_month: true,
   month: [(moment().get('month') + 1).toString()],
   set_year: true,
-  year: moment().get('year')?.toString()
+  year: moment().get('year')?.toString(),
+  limit: 10,
+  page: 1,
 }
 
 export interface KpiRevenueStream {
@@ -180,7 +184,7 @@ export interface FilterKpiRevenueStream {
 
 export const initialFilterRevenueStream: FilterKpiRevenueStream = {
   set_employee_id: false,
-  employee_id: "",
+  employee_id: '',
   set_job_id: false,
   job_id: '',
   set_outlet_id: false,
@@ -198,7 +202,7 @@ export const initialFilterRevenueStream: FilterKpiRevenueStream = {
   set_month: false,
   month: [],
   set_year: false,
-  year: ''
+  year: '',
 }
 
 export type KpiRevenueStreamQueryResponse = BaseResponse<Array<KpiRevenueStream>>
