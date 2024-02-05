@@ -22,6 +22,7 @@ import { DropdownTags } from './DropdownTags'
 import { createMasterData } from '@/app/core/master-data/_requests'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
+import { JournalEntryFormBeginningBalance } from './JournalEntryFormBeginningBalance'
 
 const optionsJournalType = [
   { value: 'Beginning Balance', label: 'Beginning Balance' },
@@ -264,13 +265,20 @@ const JournalEntryForm: FC = () => {
             </div>
           </div>
         </div>
-        <JournalEntryFormAddtionalData
+        {values.journal_type === 'Beginning Balance' && <JournalEntryFormBeginningBalance
           currents={accounts}
           journalType={values.journal_type}
           onChange={(value: any) => {
             setValues({ ...values, detail: value })
           }}
-        />
+        />}
+        {values.journal_type !== 'Beginning Balance' && <JournalEntryFormAddtionalData
+          currents={accounts}
+          journalType={values.journal_type}
+          onChange={(value: any) => {
+            setValues({ ...values, detail: value })
+          }}
+        />}
         <div className='card card-flush py-4'>
           <div className='card-header'>
             <div className='card-title'>
