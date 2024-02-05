@@ -1,23 +1,34 @@
 import {useMemo} from 'react'
-import {useTable, ColumnInstance, Row} from 'react-table'
+import {useTable, ColumnInstance, Row, usePagination} from 'react-table'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {CustomRow} from './columns/CustomRow'
-import { employeeColumns } from './columns/_columns'
-import { KTCardBody } from '@/_metronic/helpers'
-import { EmployeeListLoading } from '../components/loading/EmployeeListLoading'
-import { EmployeeListPagination } from '../components/pagination/EmployeeListPagination'
-import { useQueryResponseData, useQueryResponseLoading } from '../../core/QueryResponseProvider'
-import { KpiEmployee } from '../../core/_models'
+import {employeeColumns} from './columns/_columns'
+import {KTCardBody} from '@/_metronic/helpers'
+import {EmployeeListLoading} from '../components/loading/EmployeeListLoading'
+import {EmployeeListPagination} from '../components/pagination/EmployeeListPagination'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '../../core/QueryResponseProvider'
+import {KpiEmployee} from '../../core/_models'
 
 const EmployeeTable = () => {
   const users = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => users, [users])
   const columns = useMemo(() => employeeColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
-    columns,
-    data,
-  })
+  const {page, totalCount} = useQueryResponsePagination()
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+    {
+      columns,
+      data,
+      initialState: {pageIndex: page - 1},
+      manualPagination: true,
+      pageCount: totalCount,
+    },
+    usePagination
+  )
 
   return (
     <KTCardBody className='py-4'>
