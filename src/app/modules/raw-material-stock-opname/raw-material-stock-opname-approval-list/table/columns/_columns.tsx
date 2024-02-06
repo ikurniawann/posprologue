@@ -95,7 +95,7 @@ const rawMaterialStockOpnameApprovalColumns: ReadonlyArray<Column<Product>> = [
     ),
     id: 'id',
     Cell: ({ ...props }) => (
-      <RawMaterialStockOpnameApprovalActionsCell id={props.data[props.row.index]?.id} />
+      <RawMaterialStockOpnameApprovalActionsCell id={props.data[props.row.index]?.id} status={props.data[props.row.index]?.status} />
     ),
   },
 ]
