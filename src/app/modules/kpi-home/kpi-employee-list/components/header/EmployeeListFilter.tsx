@@ -29,7 +29,7 @@ const optionsArea = [
   {value: 'WIT', label: 'WIT'},
 ]
 
-const optionsMonth: any[] = [
+export const optionsMonth: any[] = [
   {value: 1, label: 'Januari'},
   {value: 2, label: 'Februari'},
   {value: 3, label: 'Maret'},
@@ -62,8 +62,8 @@ const optionsYear: any[] = arrYears.map((x, i) => ({
 
 const EmployeeListFilter = () => {
   const closeModalRef = useRef<HTMLDivElement>(null)
-  const {updateState} = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(initialFilter)
+  const {updateState, filterValue, setFilterValue} = useQueryRequest()
+  // const [filterValue, setFilterValue] = useState(initialFilter)
   const [viewBy, setViewBy] = useState<string>('outlet')
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
@@ -88,7 +88,6 @@ const EmployeeListFilter = () => {
   }
 
   const filterData = () => {
-    console.log('called')
     updateState({
       ...filterValue,
       brand_id: filterValue.brand_id?.map((item) => item.value),
