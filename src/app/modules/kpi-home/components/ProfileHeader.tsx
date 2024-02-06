@@ -6,10 +6,12 @@ import {useRevenueStreamRequest} from '@/app/modules/kpi-home/core/RevenueStream
 import {initialFilterReportKpiSummary} from '@/app/modules/kpi-home/core/_models'
 import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {formatRupiah} from '@/app/utils'
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import Select from 'react-select'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {useSearchParams} from 'react-router-dom'
+import moment from 'moment'
 
 type Props = {
   jabatan?: string
@@ -54,12 +56,15 @@ const ProfileHeader: React.FC<Props> = ({
     {value: 12, label: 'Desember'},
   ]
 
-  const optionsYear = [
-    {value: '2023', label: '2023'},
-    {value: '2022', label: '2022'},
-    {value: '2021', label: '2021'},
-    {value: '2020', label: '2020'},
-  ]
+  const years = moment().diff('2019-01-01', 'years')
+  const arrYears = Array.from({length: years})
+
+  const optionsYear: any[] = arrYears.map((x, i) => ({
+    label: 2019 + (arrYears.length - i),
+    value: 2019 + (arrYears.length - i),
+  }))
+  const [searchParam] = useSearchParams()
+  // console.log({searchParam})
   const [filterValue, setFilterValue] = useState(initialFilterReportKpiSummary)
   const {updateState} = useDetailRequest()
   const {updateState: updateRevenueState} = useRevenueStreamRequest()
@@ -141,6 +146,76 @@ const ProfileHeader: React.FC<Props> = ({
     })
   }
 
+  useEffect(() => {
+    /**
+     * local state filterValue, for set the select
+     */
+    let copyFilter = {...filterValue}
+    /**
+     * for updateState, reload the fetching service
+     */
+    let copyRevenueFilter = {...filterValue}
+    /**
+     * flag for checking whether url has query string or not
+     */
+    let hasValue = false
+
+    const months = searchParam.get('month')
+    if (months) {
+      const arrMonth = months.split(',')
+      const arrMonthName = searchParam.get('month_name')?.split(',') || []
+      copyFilter = {
+        ...copyFilter,
+        month: arrMonth?.map((x, i) => ({
+          label: arrMonthName[i],
+          value: x,
+        })),
+      }
+      copyRevenueFilter = {
+        ...copyRevenueFilter,
+        month: arrMonth?.map((x) => x?.toString()),
+      }
+      hasValue = true
+    }
+
+    const year = searchParam.get('year')
+    if (year) {
+      copyFilter = {
+        ...copyFilter,
+        year: {label: year, value: year},
+      }
+      copyRevenueFilter = {
+        ...copyRevenueFilter,
+        year,
+      }
+      hasValue = true
+    }
+
+    const outletIds = searchParam.get('outlet_id')
+    if (outletIds) {
+      const arrOutlet = outletIds.split(',')
+      const arrOutletName = searchParam.get('outlet_name')?.split(',') || []
+      copyFilter = {
+        ...copyFilter,
+        outlet_id: arrOutlet?.map((x, i) => ({
+          label: arrOutletName[i],
+          value: x,
+        })),
+      }
+      copyRevenueFilter = {
+        ...copyRevenueFilter,
+        outlet_id: arrOutlet?.map((x) => x?.toString()),
+      }
+      hasValue = true
+    }
+
+    if (hasValue) {
+      setFilterValue(copyFilter)
+      updateState(copyRevenueFilter)
+      updateRevenueState(copyRevenueFilter)
+    }
+  }, [searchParam])
+
   return (
     <div className='card mb-5 mb-xl-10'>
       <div className='card-body pt-9 pb-0'>
@@ -213,6 +288,7 @@ const ProfileHeader: React.FC<Props> = ({
                     options={optionsMonth}
                     onChange={handleChangeFilter('month')}
                     placeholder='Month'
+                    value={filterValue.month}
                     isMulti
                   />
                 </div>
@@ -220,6 +296,7 @@ const ProfileHeader: React.FC<Props> = ({
                   <Select
                     onChange={handleChangeFilter('year')}
                     options={optionsYear}
+                    value={filterValue.year}
                     placeholder='Year'
                   />
                 </div>
