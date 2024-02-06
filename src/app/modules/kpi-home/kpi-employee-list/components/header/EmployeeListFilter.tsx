@@ -88,6 +88,7 @@ const EmployeeListFilter = () => {
   }
 
   const filterData = () => {
+    console.log('called')
     updateState({
       ...filterValue,
       brand_id: filterValue.brand_id?.map((item) => item.value),
@@ -129,6 +130,7 @@ const EmployeeListFilter = () => {
         set_brand_id: true,
         sub_brand_id: [filterBrandSubBrand.subBrand],
         set_sub_brand_id: true,
+        month: filterValue?.month?.map((x) => x.value?.toString()),
       })
     }
   }, [filterBrandSubBrand])
