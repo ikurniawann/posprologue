@@ -1,3 +1,4 @@
+import { BeginningBalanceProvider } from "../core/BeginningBalanceProvider"
 import { JournalEntryForm } from "./components/JournalEntryForm"
 
 const JournalEntry = () => {
@@ -10,9 +11,9 @@ const JournalEntry = () => {
   
   const JournalEntryWrapper = () => {
     return (
-    //   <DetailResponseProvider>
+      <BeginningBalanceProvider>
         <JournalEntry />
-    //  </DetailResponseProvider> 
+      </BeginningBalanceProvider> 
     )
   }
   

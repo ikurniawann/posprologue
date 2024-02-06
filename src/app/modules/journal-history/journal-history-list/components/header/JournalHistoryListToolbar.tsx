@@ -12,6 +12,7 @@ import { initialFilter } from '../../../core/_models'
 import { FilterDropdownCoa } from './FilterDropdownCoa'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { useAuth } from '@/app/modules/auth'
+import { useQueryClient } from 'react-query'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -22,6 +23,7 @@ const JournalHistoryListToolbar = () => {
   const {updateState} = useQueryRequest()
   const {currentUser} = useAuth()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const queryClient = useQueryClient()
 
   const [state, setState] = useState<DatePickerProps>({
     start: moment(),
@@ -38,8 +40,9 @@ const JournalHistoryListToolbar = () => {
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
   const [selectedCoa, setSelectedCoa] = useState<any>(null)
-
+ 
   const filterData = () => {
+    queryClient.invalidateQueries()
     const formattedFromDateTime = moment(state.start).format('YYYY-MM-DD') + 'T00:00:00.000Z'
     const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T23:59:00.000Z'
     filterValue!.journal_date_from = formattedFromDateTime
@@ -87,7 +90,7 @@ const JournalHistoryListToolbar = () => {
           isDisabled={false}
         />
       </div>
-      <div className='min-w-200px me-5'>
+      {/* <div className='min-w-200px me-5'>
         <FilterDropdownCoa
           placeholder='All Accounts'
           currentValue={selectedCoa}
@@ -103,7 +106,7 @@ const JournalHistoryListToolbar = () => {
           }}
           isDisabled={false}
         />
-      </div>
+      </div> */}
       <DateRangePicker
         initialSettings={{
           startDate: state.start.toDate(),

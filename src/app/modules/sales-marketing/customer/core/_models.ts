@@ -126,3 +126,20 @@ export const initialCustomer: Customer = {
   city: '',
   status: 'Active',
 }
+
+export const initialCustomerHistory = [
+  {
+    guid: '',
+    tanggal_daftar: '1 January 2024',
+    tanggal_berakhir: '6 Juni 2024',
+    membership_status: 'Gold Member',
+    billing_information: 'Information',
+  },
+  {
+    guid: '',
+    tanggal_daftar: '1 January 2024',
+    tanggal_berakhir: '31 December 2026',
+    membership_status: 'Exclusive Member',
+    billing_information: 'Information',
+  },
+]

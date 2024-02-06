@@ -9,7 +9,7 @@ import { useAuth } from '@/app/modules/auth'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { useFormik } from 'formik'
 import moment from 'moment'
-import { FC, useCallback, useState } from 'react'
+import { FC, useCallback, useEffect, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -22,7 +22,8 @@ import { DropdownTags } from './DropdownTags'
 import { createMasterData } from '@/app/core/master-data/_requests'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
-
+import { JournalEntryFormBeginningBalance } from './JournalEntryFormBeginningBalance'
+import { useBeginningBalance } from '../../core/BeginningBalanceProvider'
 
 const optionsJournalType = [
   { value: 'Beginning Balance', label: 'Beginning Balance' },
@@ -61,29 +62,9 @@ const journalInitialValue = {
   ],
 }
 
-const loadOutlet = async (inputValue: any) => {
-  try {
-    const requestBody = initialFilterOutlet
-    requestBody!.filter!.set_name = inputValue !== ''
-    requestBody!.filter!.name = inputValue
-    requestBody!.limit = 10000
-    const data = await getOutletDropdown(requestBody)
-
-    // Transform data to options format expected by react-select
-    const options = data.response?.data?.map((item) => ({
-      value: item.guid,
-      label: item.name,
-    }))
-
-    return options
-  } catch (error) {
-    console.error(error)
-    return []
-  }
-}
-
 const JournalEntryForm: FC = () => {
   const { isView } = useParams() // Access the user ID from the URL
+  const {accountCurrents, setAccountCurrents} = useBeginningBalance()
   const date = new Date()
   const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
   const [thumbnailImages, setThumbnailImages] = useState<any>([])
@@ -132,7 +113,6 @@ const JournalEntryForm: FC = () => {
       values.journal_tag_id = (values?.journal_tag_id as any)?.value
       values.journal_date = formattedDateTime
       values.detail = values.detail.filter((detail) => detail.account_id)
-
       createJournal(values)
         .then((data) => {
           setLoading(false)
@@ -143,7 +123,7 @@ const JournalEntryForm: FC = () => {
             setThumbnailImages([])
             setThumbnailPreviewImages([])
 
-            swal!.fire({
+            swal?.fire({
               title: 'Congratulations, the transaction was successfully made!',
               icon: 'success',
               buttonsStyling: false,
@@ -151,6 +131,9 @@ const JournalEntryForm: FC = () => {
               customClass: {
                 confirmButton: 'btn fw-bold btn-success',
               },
+            })
+            .then(async () => {
+              navigate(0)
             })
             return
           }
@@ -200,6 +183,11 @@ const JournalEntryForm: FC = () => {
     setThumbnailPreviewImages(arrFiles)
     setThumbnailImages(acceptedFiles)
   }
+
+  useEffect(() => {
+    setValues({ ...values, detail: accountCurrents })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accountCurrents])
 
   return (
     <form className='form d-flex flex-column flex-lg-row'>
@@ -260,7 +248,10 @@ const JournalEntryForm: FC = () => {
                       }
                       : null
                   }
-                  onChange={(e: any) => setValues({ ...values, journal_type: e.value })}
+                  onChange={(e: any) => {
+                    setAccountCurrents([])
+                    setValues({ ...values, journal_type: e.value })
+                  }}
                 />
               </div>
               <div className='col-6 mb-10'>
@@ -283,13 +274,20 @@ const JournalEntryForm: FC = () => {
             </div>
           </div>
         </div>
-        <JournalEntryFormAddtionalData
+        {values.journal_type === 'Beginning Balance' && <JournalEntryFormBeginningBalance
           currents={accounts}
           journalType={values.journal_type}
           onChange={(value: any) => {
             setValues({ ...values, detail: value })
           }}
-        />
+        />}
+        {values.journal_type !== 'Beginning Balance' && <JournalEntryFormAddtionalData
+          currents={accounts}
+          journalType={values.journal_type}
+          onChange={(value: any) => {
+            setValues({ ...values, detail: value })
+          }}
+        />}
         <div className='card card-flush py-4'>
           <div className='card-header'>
             <div className='card-title'>

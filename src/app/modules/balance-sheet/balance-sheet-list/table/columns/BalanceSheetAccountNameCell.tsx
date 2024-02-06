@@ -17,13 +17,13 @@ const BalanceSheetAccountNameCell: FC<Props> = ({ datum }) => {
               className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
               style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}
             >
-              {detail?.account_name?.en}
+              {'(' + detail.account_code + ') ' + detail?.account_name?.en}
             </div>
           )
         }
         return (
           <div key={detail?.id} className='w-100 py-3 d-flex align-items-center' style={{ flex: 1 }}>
-            {detail?.account_name?.en}
+            {'(' + detail.account_code + ') ' + detail?.account_name?.en}
           </div>
         )
       })}

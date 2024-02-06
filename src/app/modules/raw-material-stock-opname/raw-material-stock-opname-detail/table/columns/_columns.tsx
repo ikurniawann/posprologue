@@ -48,7 +48,7 @@ const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<Product>> = [
     ),
     id: 'current_stock',
     Cell: ({ ...props }) => (
-      <label>{props.data[props.row.index]?.current_stock}</label>
+      <label>{props.data[props.row.index]?.current_stock} ({parseInt(props.data[props.row.index]?.current_stock / props.data[props.row.index]?.conversion)}&nbsp;{props.data[props.row.index]?.large_unit_name})</label>
     ),
   },
   {
@@ -110,9 +110,11 @@ const rawMaterialStockOpnameDetailEditColumns: ReadonlyArray<Column<Product>> = 
       <RawMaterialStockOpnameDetailCustomHeader tableProps={props} title='Stock System' className='min-w-30px pb-3' />
     ),
     id: 'current_stock',
-    Cell: ({ ...props }) => (
-      <label>{props.data[props.row.index]?.qty_before}</label>
-    ),
+    Cell: ({ ...props }) => {
+      console.log(props.data[props.row.index]?.qty_before, props.data[props.row.index]?.unit_type_selected, props.data[props.row.index]?.unit_name_selected)
+      return (
+      <label>{props.data[props.row.index]?.qty_before} ({parseInt(props.data[props.row.index]?.qty_before / props.data[props.row.index]?.conversion)}&nbsp;{props.data[props.row.index]?.unit_wording})</label>
+    )},
   },
   {
     Header: (props) => (
@@ -173,7 +175,9 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
     ),
     id: 'qty_before',
     Cell: ({ ...props }) => (
-      <label>{props.data[props.row.index]?.qty_before}</label>
+      <label>
+        {props.data[props.row.index]?.qty_before}
+      </label>
     ),
   },
   {

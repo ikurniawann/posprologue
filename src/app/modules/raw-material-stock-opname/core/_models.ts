@@ -80,6 +80,7 @@ export type RawMaterialStockOpnameDetail = {
   sku?: string
   raw_material_category?: string
   raw_category_name?: string
+  unit_wording?: string
 }
 
 export type RawMaterialQueryResponse = BaseResponse<Array<RawMaterialStockOpname>>
