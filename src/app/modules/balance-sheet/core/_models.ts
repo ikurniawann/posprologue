@@ -17,9 +17,11 @@ export interface Datum {
 export interface Account {
   id?: string;
   brand?: BrandClass;
+  assets_liability?: string;
   account_code?: string;
   account_name?: Name;
   is_looked?: boolean;
+  normal_balance?: number;
   balance?: number;
 }
 

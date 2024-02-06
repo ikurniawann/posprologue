@@ -31,9 +31,6 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
   let [accounts, setAccounts] = useState<Coa[]>([])
 
   let [beginningBalances, setBeginningBalances] = useState<BalanceSheet[]>([])
-  const headers = ['ASSETS', 'LIABILITIES', 'EQUITY']
-
-  // console.log(beginningBalances)
 
   const loadAllCoa = async (page?: number) => {
     try {
@@ -168,13 +165,13 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
   }, [])
 
   useEffect(() => {
-    const categoryAssets = accounts.filter((item) =>
+    const categoryAssets = accounts?.filter((item) =>
       item.account_category?.assets_liabilities === 1
     ).map((item) => item.account_category?.guid)
-    const categoryLiabilities = accounts.filter((item) =>
+    const categoryLiabilities = accounts?.filter((item) =>
       item.account_category?.assets_liabilities === 2
     ).map((item) => item.account_category?.guid)
-    const categoryEqualities = accounts.filter((item) =>
+    const categoryEqualities = accounts?.filter((item) =>
       item.account_category?.assets_liabilities === 3
     ).map((item) => item.account_category?.guid)
 
@@ -187,10 +184,10 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
         assets_liability_number: 1,
         assets_liability: 'ASSETS',
         data: uniqueCategoryAssests?.map((itemCategory) => {
-          const category = accounts.find((item) =>
+          const category = accounts?.find((item) =>
             item?.account_category?.guid! === itemCategory
           )?.account_category
-          const account_data = accounts.filter((item) =>
+          const account_data = accounts?.filter((item) =>
             item?.account_category?.guid! === itemCategory
           )
 
@@ -203,10 +200,11 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
                   id: '',
                   brand: ''
                 },
+                assets_liability: 'ASSETS',
                 account_code: item.account_code,
                 account_name: item.account_name,
                 is_looked: item.is_looked,
-                balance: 0
+                normal_balance: category?.normal_balance ?? 1
               }
             }),
             total_balance_category: 0
@@ -217,10 +215,10 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
         assets_liability_number: 2,
         assets_liability: 'LIABILITIES',
         data: uniqueCategoryLiabilities?.map((itemCategory) => {
-          const category = accounts.find((item) =>
+          const category = accounts?.find((item) =>
             item?.account_category?.guid! === itemCategory
           )?.account_category
-          const account_data = accounts.filter((item) =>
+          const account_data = accounts?.filter((item) =>
             item?.account_category?.guid! === itemCategory
           )
 
@@ -233,10 +231,10 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
                   id: '',
                   brand: ''
                 },
+                assets_liability: 'LIABILITIES',
                 account_code: item.account_code,
                 account_name: item.account_name,
                 is_looked: item.is_looked,
-                balance: 0
               }
             }),
             total_balance_category: 0
@@ -247,10 +245,10 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
         assets_liability_number: 3,
         assets_liability: 'EQUITY',
         data: uniqueCategoryEqualities?.map((itemCategory) => {
-          const category = accounts.find((item) =>
+          const category = accounts?.find((item) =>
             item?.account_category?.guid! === itemCategory
           )?.account_category
-          const account_data = accounts.filter((item) =>
+          const account_data = accounts?.filter((item) =>
             item?.account_category?.guid! === itemCategory
           )
 
@@ -263,10 +261,10 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
                   id: '',
                   brand: ''
                 },
+                assets_liability: 'EQUITY',
                 account_code: item.account_code,
                 account_name: item.account_name,
                 is_looked: item.is_looked,
-                balance: 0
               }
             }),
             total_balance_category: 0

@@ -9,7 +9,7 @@ import { useAuth } from '@/app/modules/auth'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { useFormik } from 'formik'
 import moment from 'moment'
-import { FC, useCallback, useState } from 'react'
+import { FC, useCallback, useEffect, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -23,6 +23,7 @@ import { createMasterData } from '@/app/core/master-data/_requests'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
 import { JournalEntryFormBeginningBalance } from './JournalEntryFormBeginningBalance'
+import { useBeginningBalance } from '../../core/BeginningBalanceProvider'
 
 const optionsJournalType = [
   { value: 'Beginning Balance', label: 'Beginning Balance' },
@@ -63,6 +64,7 @@ const journalInitialValue = {
 
 const JournalEntryForm: FC = () => {
   const { isView } = useParams() // Access the user ID from the URL
+  const {accountCurrents, setAccountCurrents} = useBeginningBalance()
   const date = new Date()
   const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
   const [thumbnailImages, setThumbnailImages] = useState<any>([])
@@ -111,7 +113,6 @@ const JournalEntryForm: FC = () => {
       values.journal_tag_id = (values?.journal_tag_id as any)?.value
       values.journal_date = formattedDateTime
       values.detail = values.detail.filter((detail) => detail.account_id)
-
       createJournal(values)
         .then((data) => {
           setLoading(false)
@@ -183,6 +184,11 @@ const JournalEntryForm: FC = () => {
     setThumbnailImages(acceptedFiles)
   }
 
+  useEffect(() => {
+    setValues({ ...values, detail: accountCurrents })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accountCurrents])
+
   return (
     <form className='form d-flex flex-column flex-lg-row'>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
@@ -242,7 +248,10 @@ const JournalEntryForm: FC = () => {
                       }
                       : null
                   }
-                  onChange={(e: any) => setValues({ ...values, journal_type: e.value })}
+                  onChange={(e: any) => {
+                    setAccountCurrents([])
+                    setValues({ ...values, journal_type: e.value })
+                  }}
                 />
               </div>
               <div className='col-6 mb-10'>

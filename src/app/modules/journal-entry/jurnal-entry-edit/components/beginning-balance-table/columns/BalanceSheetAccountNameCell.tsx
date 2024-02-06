@@ -13,7 +13,7 @@ const BalanceSheetAccountNameCell: FC<Props> = ({ datum }) => {
         if (i < (datum.accounts || []).length - 1) {
           return (
             <div
-              key={detail?.id}
+              key={detail?.id+'-name'}
               className='border-bottom-dashed w-100 py-3 d-flex align-items-center'
               style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}
             >
@@ -24,7 +24,7 @@ const BalanceSheetAccountNameCell: FC<Props> = ({ datum }) => {
           )
         }
         return (
-          <div key={detail?.id} className='w-100 py-3 d-flex align-items-center' style={{ flex: 1 }}>
+          <div key={detail?.id+'-name-last'} className='w-100 py-3 d-flex align-items-center' style={{ flex: 1 }}>
             <span className='d-flex align-items-center' style={{ minHeight: '40px' }}>
               {'(' + detail.account_code + ') ' + detail?.account_name?.en}
             </span>

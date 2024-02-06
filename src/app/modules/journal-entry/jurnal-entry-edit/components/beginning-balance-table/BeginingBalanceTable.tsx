@@ -6,22 +6,24 @@ import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { balanceSheetColumns } from './columns/_columns'
 import { BalanceSheet } from '@/app/modules/balance-sheet/core/_models'
+import { useBeginningBalance } from '../../../core/BeginningBalanceProvider'
 
 type Props = {
   beginningBalances: BalanceSheet[]
 }
 
-const BeginingBalanceTable: FC<Props> = ({beginningBalances}) => {
+const BeginingBalanceTable: FC<Props> = ({ beginningBalances }) => {
+  const { accountCurrents } = useBeginningBalance()
   const assetsFilter = beginningBalances.filter(e => e.assets_liability === 'ASSETS')
   const liabilityFilter = beginningBalances.filter(e => e.assets_liability !== 'ASSETS')
   const dataAssets = useMemo(() => assetsFilter, [assetsFilter])
   const dataLiability = useMemo(() => liabilityFilter, [liabilityFilter])
   const columns = useMemo(() => balanceSheetColumns, [])
-  const { getTableProps : getTablePropsAsset, getTableBodyProps: getTableBodyPropsAsset, headers: headersAsset, rows: rowsAsset, prepareRow: prepareRowAsset } = useTable({
+  const { getTableProps: getTablePropsAsset, getTableBodyProps: getTableBodyPropsAsset, headers: headersAsset, rows: rowsAsset, prepareRow: prepareRowAsset } = useTable({
     columns,
     data: dataAssets,
   })
-  const { getTableProps : getTablePropsLiability, getTableBodyProps: getTableBodyPropsLiability, headers: headersLiability, rows: rowsLiability, prepareRow: prepareRowLiability } = useTable({
+  const { getTableProps: getTablePropsLiability, getTableBodyProps: getTableBodyPropsLiability, headers: headersLiability, rows: rowsLiability, prepareRow: prepareRowLiability } = useTable({
     columns,
     data: dataLiability,
   })
@@ -49,23 +51,32 @@ const BeginingBalanceTable: FC<Props> = ({beginningBalances}) => {
                   const balanceSheet = assetsFilter[i];
                   const last = (i === (assetsFilter || []).length - 1)
 
+                  const filteredList = accountCurrents?.filter((item) =>
+                    item.assets_liability === balanceSheet.assets_liability
+                  )
+
+                  const sumTotal = filteredList?.reduce(
+                    (accumulator, currentValue) => accumulator + currentValue.debit + currentValue.credit,
+                    0
+                  )
+
                   return <>
-                    <td className='fw-bold'>
+                    <td key={i + '-header'} className='fw-bold'>
                       <span className='col-12'>{`${balanceSheet.assets_liability ?? ''}`}</span>
                     </td>
                     <CustomRow row={row} key={`row-${i}-${row.id}`} />
                     {last &&
-                      <tr>
+                      <tr key={i + '-total'}>
                         <td style={{ paddingLeft: '0.75rem' }}>
                           <span className='h5'>Total {balanceSheet.assets_liability ?? ''}
                           </span>
                         </td>
                         <td className='fw-bold' style={{ paddingLeft: '1.25rem' }}>
-                          <span className={balanceSheet.total_assets_liability! < 0 ? 'h5 text-danger' : 'h5'}>
+                          <span className={sumTotal! < 0 ? 'h5 text-danger' : 'h5'}>
                             <IntlProvider locale='id'>
                               <FormattedNumber
                                 value={
-                                  balanceSheet.total_assets_liability || 0
+                                  sumTotal || 0
                                 }
                               />
                             </IntlProvider>
@@ -106,6 +117,15 @@ const BeginingBalanceTable: FC<Props> = ({beginningBalances}) => {
                   const balanceSheet = liabilityFilter[i];
                   const last = (i === (liabilityFilter || []).length - 1)
 
+                  const filteredList = accountCurrents?.filter((item) =>
+                    item.assets_liability === balanceSheet.assets_liability
+                  )
+
+                  const sumTotal = filteredList?.reduce(
+                    (accumulator, currentValue) => accumulator + currentValue.debit + currentValue.credit,
+                    0
+                  )
+
                   return <>
                     <td className='fw-bold'>
                       <span className='col-12'>{`${balanceSheet.assets_liability ?? ''}`}</span>
@@ -117,12 +137,12 @@ const BeginingBalanceTable: FC<Props> = ({beginningBalances}) => {
                           <span className='h5'>Total {balanceSheet.assets_liability ?? ''}
                           </span>
                         </td>
-                        <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                          <span className={balanceSheet.total_assets_liability! < 0 ? 'h5 text-danger' : 'h5'}>
+                        <td className='fw-bold' style={{ paddingLeft: '1.25rem' }}>
+                          <span className={sumTotal! < 0 ? 'h5 text-danger' : 'h5'}>
                             <IntlProvider locale='id'>
                               <FormattedNumber
                                 value={
-                                  balanceSheet.total_assets_liability || 0
+                                  sumTotal || 0
                                 }
                               />
                             </IntlProvider>
