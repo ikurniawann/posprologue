@@ -1,27 +1,28 @@
-import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroupFilled} from '@/_metronic/partials/content/input-group/InputGroup'
+import { CreatableDropdownSelect } from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroupFilled } from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import {useEffect, useState} from 'react'
-import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
-import {KTIcon} from '../../../../../../_metronic/helpers'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {initialFilterOutlet} from '../../../core/_models'
-import {FilterDropdownBrand} from './FilterDropdownBrand'
-import {FilterDropdownCity} from './FilterDropdownCity'
-import {FilterDropdownProvince} from './FilterDropdownProvince'
-import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
+import { useEffect, useState } from 'react'
+import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
+import { KTIcon } from '../../../../../../_metronic/helpers'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilterOutlet } from '../../../core/_models'
+import { FilterDropdownBrand } from './FilterDropdownBrand'
+import { FilterDropdownCity } from './FilterDropdownCity'
+import { FilterDropdownProvince } from './FilterDropdownProvince'
+import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
+import { OutletListExport } from './OutletListExport'
 
 const optionsArea = [
-  {value: 'WIB', label: 'WIB'},
-  {value: 'WITA', label: 'WITA'},
-  {value: 'WIT', label: 'WIT'},
+  { value: 'WIB', label: 'WIB' },
+  { value: 'WITA', label: 'WITA' },
+  { value: 'WIT', label: 'WIT' },
 ]
 
 const OutletListFilter = () => {
-  const {updateState, updateStateBrand, updateStateProvince} = useQueryRequest()
-  const {isLoading} = useQueryResponse()
+  const { updateState, updateStateBrand, updateStateProvince } = useQueryRequest()
+  const { isLoading } = useQueryResponse()
 
   const [outletName, setOutletName] = useState<string>('')
   const [area, setArea] = useState<string>('')
@@ -251,8 +252,21 @@ const OutletListFilter = () => {
           </div>
         </div>
       </div>
+      <OutletListExport filter={{
+        ...initialFilterOutlet.filter,
+        name: outletName,
+        set_name: Boolean(outletName),
+        set_brand_id: Boolean(selectedBrand),
+        brand_id: selectedBrand && selectedBrand.value,
+        set_sub_brand_id: Boolean(selectedSubBrand),
+        sub_brand_id: selectedSubBrand && selectedSubBrand.value,
+        set_region_id: Boolean(selectedRegion),
+        region_id: selectedRegion && selectedRegion.value,
+        set_city_id: Boolean(selectedCity),
+        city_id: selectedCity && selectedCity.value,
+      }} />
     </>
   )
 }
 
-export {OutletListFilter}
+export { OutletListFilter }

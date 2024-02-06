@@ -57,14 +57,16 @@ const BalanceSheetListFilter = () => {
     MenuComponent.reinitialization()
   }, [])
 
-  const resetData = () => {
+  const resetData = (reset?: boolean) => {
     setSelectedBrand(null)
     setSelectedSubBrand(null)
     setSelectedRegion(null)
     setSelectedCity(null)
     setSelectedOutlet(null)
-    setFilterValue(initialFilter)
-    updateState(initialFilter)
+    if(reset){
+      setFilterValue(initialFilter)
+      updateState(initialFilter)
+    }
   }
 
   const filterData = () => {
@@ -278,7 +280,7 @@ const BalanceSheetListFilter = () => {
           (filterValue.outlet_id_array! ?? []).length > 0) && (
           <div
             className='col-auto me-5 d-flex align-items-center h6 text-muted cursor-pointer'
-            onClick={() => resetData()}
+            onClick={() => resetData(true)}
           >
             <u>Clear All</u>
           </div>
@@ -518,7 +520,7 @@ const BalanceSheetListFilter = () => {
                   type='button'
                   className='btn btn-light'
                   data-bs-dismiss='modal'
-                  onClick={() => resetData()}
+                  onClick={() => resetData(false)}
                 >
                   Cancel
                 </button>

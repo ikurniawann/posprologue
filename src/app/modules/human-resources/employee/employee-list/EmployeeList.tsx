@@ -9,6 +9,7 @@ import {ListViewProvider} from '../core/ListViewProvider'
 import {QueryRequestProvider} from '../core/QueryRequestProvider'
 import {QueryResponseProvider} from '../core/QueryResponseProvider'
 import {EmployeeTable} from './table/EmployeeTable'
+import { EmployeeListExport } from './components/header/EmployeeListExport'
 
 const EmployeeListPage: FC = () => {
   return (

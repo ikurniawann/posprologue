@@ -28,7 +28,7 @@ import { useBeginningBalance } from '../../core/BeginningBalanceProvider'
 const optionsJournalType = [
   { value: 'Beginning Balance', label: 'Beginning Balance' },
   { value: 'Journal Entry', label: 'Journal Entry' },
-  { value: 'Expenses', label: 'Expenses' },
+  // { value: 'Expenses', label: 'Expenses' },
 ]
 
 const journalScheme = Yup.object().shape({
@@ -249,14 +249,17 @@ const JournalEntryForm: FC = () => {
                       : null
                   }
                   onChange={(e: any) => {
-                    setAccountCurrents([])
+                    if(values.journal_type === 'Beginning Balance'){
+                      setAccountCurrents([])
+                    }
+                    
                     setValues({ ...values, journal_type: e.value })
                   }}
                 />
               </div>
               <div className='col-6 mb-10'>
                 <DropdownTags
-                  label='Journal Tag'
+                  label='Cash Flow Tag'
                   currentValue={values?.journal_tag_id}
                   onValueChange={(newValue) => setFieldValue('journal_tag_id', newValue)}
                   onCreateOption={(inputValue) => {
@@ -409,7 +412,7 @@ const JournalEntryForm: FC = () => {
           <div className='d-flex justify-content-end'>
             <button
               className='btn btn-primary'
-              disabled={isLoading && !validationSum}
+              disabled={(isLoading && !validationSum) || (sumDebit === 0 && sumCredit === 0)}
               type='button'
               onClick={() => {
                 swal
