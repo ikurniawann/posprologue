@@ -50,6 +50,11 @@ const initialYear = moment().get('year').toString()
 const currentMonth = moment().get('month') + 1
 const initialMonth = optionsMonth.find((x) => x.value === currentMonth)
 
+const initialFilter: typeof initialFilterKpiEmployee = {
+  ...initialFilterKpiEmployee,
+  month: [initialMonth],
+}
+
 const optionsYear: any[] = arrYears.map((x, i) => ({
   label: 2019 + (arrYears.length - i),
   value: 2019 + (arrYears.length - i),
@@ -58,7 +63,7 @@ const optionsYear: any[] = arrYears.map((x, i) => ({
 const EmployeeListFilter = () => {
   const closeModalRef = useRef<HTMLDivElement>(null)
   const {updateState} = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(initialFilterKpiEmployee)
+  const [filterValue, setFilterValue] = useState(initialFilter)
   const [viewBy, setViewBy] = useState<string>('outlet')
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
@@ -91,7 +96,7 @@ const EmployeeListFilter = () => {
       region_id: filterValue.region_id?.map((item) => item.value),
       city_id: filterValue.city_id?.map((item) => item.value),
       outlet_id: filterValue.outlet_id?.map((item) => item.value),
-      month: filterValue.month?.map((item) => item.value.toString()),
+      month: filterValue.month?.map((item) => item.value?.toString()),
       year: filterValue.year?.value,
       job_id: filterValue.job_id?.value,
     })
