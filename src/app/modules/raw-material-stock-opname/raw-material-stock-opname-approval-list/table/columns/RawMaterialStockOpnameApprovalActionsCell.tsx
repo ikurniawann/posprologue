@@ -12,10 +12,11 @@ import { useQueryResponse } from '@/app/modules/approval-user/core/QueryResponse
 // import {deleteUser} from '../../core/_requests'
 
 type Props = {
-  id: string
+  id: string,
+  status: string
 }
 
-const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id}) => {
+const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id, status}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
@@ -46,78 +47,82 @@ const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id}) => {
 
   return (
     <>
-      <div className='d-flex justify-content-end flex-shrink-0'>
-        <button
-          className='btn btn-bg-light btn-active-color-primary btn-sm me-5'
-          type='button'
-          onClick={() => {
-            swal
-              ?.fire({
-                html: 'Apakah anda yakin ingin menerima data ini?',
-                icon: 'success',
-                buttonsStyling: false,
-                confirmButtonText: 'Ya, terima!',
-                cancelButtonText: 'Tidak, batal',
-                showCancelButton: true,
-                customClass: {
-                  confirmButton: 'btn fw-bold btn-success',
-                  cancelButton: 'btn fw-bold btn-active-light-primary',
-                },
-              })
-              .then(async (value) => {
-                if (value.isConfirmed) {
-                  await approveItem.mutateAsync()
-                  swal.fire({
-                    title: 'Data berhasil diterima',
+      {
+        status.toLowerCase() === "waiting for approval" ? (
+          <div className='d-flex justify-content-end flex-shrink-0'>
+            <button
+              className='btn btn-bg-light btn-active-color-primary btn-sm me-5'
+              type='button'
+              onClick={() => {
+                swal
+                  ?.fire({
+                    html: 'Apakah anda yakin ingin menerima data ini?',
                     icon: 'success',
                     buttonsStyling: false,
-                    confirmButtonText: 'Ok, mengerti!',
+                    confirmButtonText: 'Ya, terima!',
+                    cancelButtonText: 'Tidak, batal',
+                    showCancelButton: true,
                     customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
+                      confirmButton: 'btn fw-bold btn-success',
+                      cancelButton: 'btn fw-bold btn-active-light-primary',
                     },
                   })
-                }
-              })
-          }}
-        >
-          <label className='text-success cursor-pointer'>Approve</label>
-        </button>
-        <button
-          className='btn btn-bg-light btn-active-color-primary btn-sm'
-          type='button'
-          onClick={() => {
-            swal
-              ?.fire({
-                html: 'Apakah anda yakin ingin menolak data ini?',
-                icon: 'warning',
-                buttonsStyling: false,
-                confirmButtonText: 'Ya, hapus!',
-                cancelButtonText: 'Tidak, batal',
-                showCancelButton: true,
-                customClass: {
-                  confirmButton: 'btn fw-bold btn-danger',
-                  cancelButton: 'btn fw-bold btn-active-light-primary',
-                },
-              })
-              .then(async (value) => {
-                if (value.isConfirmed) {
-                  await deleteItem.mutateAsync()
-                  swal.fire({
-                    title: 'Data berhasil ditolak',
-                    icon: 'success',
+                  .then(async (value) => {
+                    if (value.isConfirmed) {
+                      await approveItem.mutateAsync()
+                      swal.fire({
+                        title: 'Data berhasil diterima',
+                        icon: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'Ok, mengerti!',
+                        customClass: {
+                          confirmButton: 'btn fw-bold btn-primary',
+                        },
+                      })
+                    }
+                  })
+              }}
+            >
+              <label className='text-success cursor-pointer'>Approve</label>
+            </button>
+            <button
+              className='btn btn-bg-light btn-active-color-primary btn-sm'
+              type='button'
+              onClick={() => {
+                swal
+                  ?.fire({
+                    html: 'Apakah anda yakin ingin menolak data ini?',
+                    icon: 'warning',
                     buttonsStyling: false,
-                    confirmButtonText: 'Ok, mengerti!',
+                    confirmButtonText: 'Ya, hapus!',
+                    cancelButtonText: 'Tidak, batal',
+                    showCancelButton: true,
                     customClass: {
-                      confirmButton: 'btn fw-bold btn-primary',
+                      confirmButton: 'btn fw-bold btn-danger',
+                      cancelButton: 'btn fw-bold btn-active-light-primary',
                     },
                   })
-                }
-              })
-          }}
-        >
-          <label className='text-danger cursor-pointer'>Reject</label>
-        </button>
-      </div>
+                  .then(async (value) => {
+                    if (value.isConfirmed) {
+                      await deleteItem.mutateAsync()
+                      swal.fire({
+                        title: 'Data berhasil ditolak',
+                        icon: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'Ok, mengerti!',
+                        customClass: {
+                          confirmButton: 'btn fw-bold btn-primary',
+                        },
+                      })
+                    }
+                  })
+              }}
+            >
+              <label className='text-danger cursor-pointer'>Reject</label>
+            </button>
+          </div>
+        ) : ''
+      }
       {/* end::Menu */}
     </>
   )

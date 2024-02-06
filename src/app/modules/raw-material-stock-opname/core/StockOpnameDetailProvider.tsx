@@ -109,9 +109,11 @@ const StockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
       const conversion = item.conversion ? item.conversion : 0
       updatedStockData.push({
         ...item,
-        qty_after: item.unit_type_selected === "large" ? qtyAfter / conversion : item.qty_after
+        qty_after: item.unit_type_selected === "large" ? qtyAfter / conversion : item.qty_after,
+        unit_wording: item.unit_type_selected === "large" ? item.unit_name_selected : item.unit_name
       })
     })
+    console.log(updatedStockData)
     setStockOpnameData(updatedStockData)
   }
 
