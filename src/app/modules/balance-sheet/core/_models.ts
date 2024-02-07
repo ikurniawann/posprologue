@@ -58,8 +58,8 @@ export interface FilterBalanceSheet {
   set_outlet?: boolean;
   outlet_id_array?: any[];
   set_journal_date_range?: boolean;
-  journal_date_from?: Date;
-  journal_date_to?: Date;
+  journal_date_from?: any;
+  journal_date_to?: any;
 }
 
 export type BalanceSheetQueryResponse = BaseResponse<Array<BalanceSheet>>

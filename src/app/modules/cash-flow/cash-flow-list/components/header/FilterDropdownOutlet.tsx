@@ -79,6 +79,7 @@ const FilterDropdownOutlet: FC<Props> = ({
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
       isClearable
+      isMulti
       isDisabled={isDisabled}
     />
   )
