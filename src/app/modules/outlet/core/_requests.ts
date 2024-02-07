@@ -25,6 +25,7 @@ const GET_OUTLET_CONFIGURATION_URL = '/outlet/configuration'
 const GET_OUTLET_ORGANIZATION_LIST = '/outlet-organization/list'
 const GET_PARTNER_ORGANIZATION_LIST = '/partner-organization/list'
 const PARTNERSHIP_CONTRACT = '/outlet/partner-organization-contract'
+const GET_OUTLET_EXPORT_URL = '/excel/export'+GET_OUTLET_BY_ID_URL
 
 const getOutlets = (body: BaseRequest<FilterOutlet>): Promise<OutletResponse> => {
   return axios
@@ -119,6 +120,14 @@ const getPartnerOrganizations = (
     .then((d: AxiosResponse<PartnerOrganizationResponse>) => d.data)
 }
 
+const exportOutlet = (body: any): Promise<any> => {
+  return axios
+    .post(`${OUTLET_API_URL}${GET_OUTLET_EXPORT_URL}`, body, {
+			responseType: 'blob',
+		  })
+    .then((d: AxiosResponse<any>) => d)
+}
+
 export {
   createJoinOutletAndOrganization, createOutlet,
   createOutletConfiguration,
@@ -129,6 +138,7 @@ export {
   getOutlets,
   getPartnerOrganizations, updateJoinOutletAndOrganization, updateOutlet,
   updateOutletConfiguration,
-  updateOutletOrganization
+  updateOutletOrganization,
+  exportOutlet
 }
 

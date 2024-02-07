@@ -65,8 +65,8 @@ export interface FilterProfitLoss {
   outlet_id_array?: any[];
   set_outlet?: boolean;
   set_journal_date_range?: boolean;
-  journal_date_from?: Date;
-  journal_date_to?: Date;
+  journal_date_from?: any;
+  journal_date_to?: any;
 }
 
 export type ProfitLossQueryResponse = BaseResponse<Array<ProfitLoss>>

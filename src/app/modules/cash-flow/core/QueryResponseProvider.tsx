@@ -53,7 +53,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.EMPLOYEE_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getCashFlows(request)
+      return getCashFlows({...request, outlet_id_array: request?.outlet_id_array?.map((item) => item.value ?? item)})
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

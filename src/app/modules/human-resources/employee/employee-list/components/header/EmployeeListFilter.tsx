@@ -10,6 +10,7 @@ import { MenuComponent } from '../../../../../../../_metronic/assets/ts/componen
 import { KTIcon } from '../../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
+import { EmployeeListExport } from './EmployeeListExport'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -88,6 +89,8 @@ const EmployeeListFilter = () => {
         Filter
       </button>
       {/* end::Filter Button */}
+      {/* Export Button */}
+        <EmployeeListExport filter={filterValue!}/>
       {/* begin::SubMenu */}
       <div
         className='menu menu-sub menu-sub-dropdown w-300px w-md-325px h-500px h-lg-auto w-lg-600px scroll '

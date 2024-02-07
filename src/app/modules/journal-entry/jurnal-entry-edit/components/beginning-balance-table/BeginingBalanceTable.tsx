@@ -114,11 +114,16 @@ const BeginingBalanceTable: FC<Props> = ({ beginningBalances }) => {
               {rowsLiability.length > 0 ? (
                 rowsLiability.map((row: Row<BalanceSheet>, i) => {
                   prepareRowLiability(row)
-                  const balanceSheet = liabilityFilter[i];
+                  const balanceSheet = liabilityFilter[i]
+                  const balanceSheetPrev = liabilityFilter[i-1]
                   const last = (i === (liabilityFilter || []).length - 1)
 
                   const filteredList = accountCurrents?.filter((item) =>
                     item.assets_liability === balanceSheet.assets_liability
+                  )
+
+                  const filteredPrevList = accountCurrents?.filter((item) =>
+                    item.assets_liability === balanceSheetPrev?.assets_liability
                   )
 
                   const sumTotal = filteredList?.reduce(
@@ -126,7 +131,30 @@ const BeginingBalanceTable: FC<Props> = ({ beginningBalances }) => {
                     0
                   )
 
+                  const sumPrevTotal = filteredPrevList?.reduce(
+                    (accumulator, currentValue) => accumulator + currentValue.debit + currentValue.credit,
+                    0
+                  )
+
                   return <>
+                  {last &&
+                      <tr>
+                        <td style={{ paddingLeft: '0.75rem' }}>
+                          <span className='h5'>Total {balanceSheetPrev?.assets_liability ?? ''}
+                          </span>
+                        </td>
+                        <td className='fw-bold' style={{ paddingLeft: '1.25rem' }}>
+                          <span className={(sumPrevTotal ?? 0) < 0 ? 'h5 text-danger' : 'h5'}>
+                            <IntlProvider locale='id'>
+                              <FormattedNumber
+                                value={
+                                  sumPrevTotal || 0
+                                }
+                              />
+                            </IntlProvider>
+                          </span>
+                        </td>
+                      </tr>}
                     <td className='fw-bold'>
                       <span className='col-12'>{`${balanceSheet.assets_liability ?? ''}`}</span>
                     </td>
