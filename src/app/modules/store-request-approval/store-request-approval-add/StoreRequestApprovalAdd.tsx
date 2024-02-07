@@ -423,7 +423,7 @@ const StoreRequestApprovalAdd = () => {
               status_store_request: 'Rejected',
             }
             await updateStoreRequest(body)
-            navigate('/raw-material/purchase-order/approval/list')
+            navigate('/raw-material/store-request/approval/list')
             return
           }
 

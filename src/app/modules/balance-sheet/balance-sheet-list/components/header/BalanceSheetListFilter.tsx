@@ -12,6 +12,7 @@ import { FilterDropdownCity } from './FilterDropdownCity'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { FilterDropdownRegion } from './FilterDropdownRegion'
 import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
+import { useQueryClient } from 'react-query'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -57,25 +58,52 @@ const BalanceSheetListFilter = () => {
     MenuComponent.reinitialization()
   }, [])
 
-  const resetData = () => {
+  const resetData = (reset?: boolean) => {
     setSelectedBrand(null)
     setSelectedSubBrand(null)
     setSelectedRegion(null)
     setSelectedCity(null)
     setSelectedOutlet(null)
-    setFilterValue(initialFilter)
-    updateState(initialFilter)
+    if(reset){
+      setFilterValue({
+        ...initialFilter, 
+        set_outlet: false,
+        journal_date_from: start.toDate(),
+        journal_date_to: end.toDate(),
+      })
+      updateState({
+        ...initialFilter, 
+        set_outlet: false,
+        journal_date_from: start.toDate(),
+        journal_date_to: end.toDate(),
+      })
+    }
   }
 
+  const queryClient = useQueryClient()
+
   const filterData = () => {
+    queryClient.invalidateQueries()
+    const formattedFromDateTime = moment(state.start).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T23:59:00.000Z'
+
     updateState({
       ...filterValue,
       brand_id_array: filterValue.brand_id_array?.map((item) => item.value),
+      set_brand: (filterValue?.brand_id_array?.map((item) => item.value) ?? []).length > 0,
       sub_brand_id_array: filterValue.sub_brand_id_array?.map((item) => item.value),
+      set_sub_brand: (filterValue.sub_brand_id_array?.map((item) => item.value) ?? []).length > 0,
       outlet_area_array: filterValue.outlet_area_array?.map((item) => item.value),
+      set_outlet_area: (filterValue.outlet_area_array?.map((item) => item.value) ?? []).length > 0,
       region_id_array: filterValue.region_id_array?.map((item) => item.value),
+      set_region: (filterValue.region_id_array?.map((item) => item.value) ?? []).length > 0,
       city_id_array: filterValue.city_id_array?.map((item) => item.value),
+      set_city: (filterValue.city_id_array?.map((item) => item.value) ?? []).length > 0,
       outlet_id_array: filterValue.outlet_id_array?.map((item) => item.value),
+      set_outlet: (filterValue.outlet_id_array?.map((item) => item.value) ?? []).length > 0,
+      journal_date_from: formattedFromDateTime,
+      journal_date_to: formattedEndDateTime,
+      set_journal_date_range: true,
       // view_by: viewBy
     })
 
@@ -278,7 +306,7 @@ const BalanceSheetListFilter = () => {
           (filterValue.outlet_id_array! ?? []).length > 0) && (
           <div
             className='col-auto me-5 d-flex align-items-center h6 text-muted cursor-pointer'
-            onClick={() => resetData()}
+            onClick={() => resetData(true)}
           >
             <u>Clear All</u>
           </div>
@@ -518,7 +546,7 @@ const BalanceSheetListFilter = () => {
                   type='button'
                   className='btn btn-light'
                   data-bs-dismiss='modal'
-                  onClick={() => resetData()}
+                  onClick={() => resetData(false)}
                 >
                   Cancel
                 </button>

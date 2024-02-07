@@ -9,6 +9,7 @@ import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { profitLossColumns } from './columns/_columns'
 import { useProfitLoss } from '../../core/RequestProvider'
+import { isFinite } from 'lodash'
 
 const ProfitLossTable = () => {
   const { setIncome } = useProfitLoss()
@@ -97,13 +98,12 @@ const ProfitLossTable = () => {
   let netProfitLoss = (grossOperatingProfit + totalNonOperatingIncome) - totalNonOperatingExpenses
   let percentNetProfitLoss = (netProfitLoss / totalIncome) * 100
 
-  grossMargin = isNaN(grossMargin)? 0 : grossMargin
+  grossMargin = isNaN(grossMargin)? 0 : 0
   percentGrossMargin = isNaN(percentGrossMargin)? 0 : percentGrossMargin
   grossOperatingProfit = isNaN(grossOperatingProfit)? 0 : grossOperatingProfit
   percentGrossOperatingProfit = isNaN(percentGrossOperatingProfit)? 0 : percentGrossOperatingProfit
   netProfitLoss = isNaN(netProfitLoss)? 0 : netProfitLoss
   percentNetProfitLoss = isNaN(percentNetProfitLoss)? 0 : percentNetProfitLoss
-
 
   useEffect(
     () => {
@@ -183,7 +183,7 @@ const ProfitLossTable = () => {
                         <span
                           className={total! < 0 ? 'h4 text-danger' : 'h4 text-primary'}
                           style={{ paddingLeft: '0.75rem' }}>
-                          {Number(totalPercent).toFixed(2)}%
+                          {Number(isFinite(totalPercent)? 0 : totalPercent).toFixed(2)}%
                         </span>
                       </td>
                     </tr>

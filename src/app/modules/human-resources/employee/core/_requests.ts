@@ -7,6 +7,7 @@ import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response
 const HR_API_URL = '/hr-services'
 const GET_EMPLOYEE = '/employee/list'
 const GET_EMPLOYEE_BY_ID_URL = '/employee'
+const GET_EMPLOYEE_EXPORT_URL = '/excel/export'+GET_EMPLOYEE_BY_ID_URL
 
 const getEmployees = (
   body: BaseRequest<FilterEmployee>
@@ -40,4 +41,12 @@ const deleteEmployee = (id: string): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-export {getEmployees, createEmployee, getEmployeeById, updateEmployee, deleteEmployee}
+const exportEmployee = (body: any): Promise<any> => {
+  return axios
+    .post(`${HR_API_URL}${GET_EMPLOYEE_EXPORT_URL}`, body, {
+			responseType: 'blob',
+		  })
+    .then((d: AxiosResponse<any>) => d)
+}
+
+export {getEmployees, createEmployee, getEmployeeById, updateEmployee, deleteEmployee, exportEmployee}

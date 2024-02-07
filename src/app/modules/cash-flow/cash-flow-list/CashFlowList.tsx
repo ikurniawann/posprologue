@@ -14,6 +14,7 @@ import { QueryRequestProvider } from '../core/QueryRequestProvider'
 import { ListViewProvider } from '../core/ListViewProvider'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import { CashFlowTable } from './table/CashFlowTable'
+import { CashFlowListFilter } from './components/header/CashFlowListFilter'
 
 const CashFlowListPage: FC = () => {
 
@@ -21,14 +22,13 @@ const CashFlowListPage: FC = () => {
     <>
       <ModalProvider>
         <KTCard className='py-4 shadow-wit-2'>
-          <div className='card-header border-0'>
+          <div className='card-header border-0 justify-content-end'>
             {/* <CashFlowSearchComponent /> */}
             {/* begin::Card toolbar */}
             <div className='card-toolbar'>
               {/* begin::Group actions */}
               {/* {selected.length > 0 ? <TransactionHistoryListGrouping /> : <TransactionHistoryListToolbar />} */}
-              {<CashFlowListToolbar />}
-              {/* {<CashFlowListFilter />} */}
+              {<CashFlowListFilter />}
               {/* end::Group actions */}
               {/* begin::Add user */}
               {/* end::Add user */}
