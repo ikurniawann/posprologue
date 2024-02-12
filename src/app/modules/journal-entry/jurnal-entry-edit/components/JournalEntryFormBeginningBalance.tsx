@@ -75,7 +75,7 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
       // Transform data to options format expected by react-select
       const options =
         data.response?.data?.map((item) => ({
-          value: item.id,
+          value: item?.id,
           label: '(' + item?.account_code + ') ' + item?.account_name?.en,
         })) || []
 
@@ -195,7 +195,7 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
             category: category,
             accounts: account_data.map((item) => {
               return {
-                id: item.id,
+                id: item?.id,
                 brand: {
                   id: '',
                   brand: ''
@@ -226,7 +226,7 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
             category: category,
             accounts: account_data.map((item) => {
               return {
-                id: item.id,
+                id: item?.id,
                 brand: {
                   id: '',
                   brand: ''
@@ -256,7 +256,7 @@ const JournalEntryFormBeginningBalance: React.FC<Props> = ({ readOnly, currents,
             category: category,
             accounts: account_data.map((item) => {
               return {
-                id: item.id,
+                id: item?.id,
                 brand: {
                   id: '',
                   brand: ''

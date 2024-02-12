@@ -410,11 +410,11 @@ const StoreRequestReceiveForm = () => {
         raw_material_unit: x.unit?.other,
         conversion: x.raw_material?.conversion,
         request: x.quantity_request,
-        subtotal_request: x.price * x.quantity_request,
+        subtotal_request: parseFloat(Number(x.price * x.quantity_request).toFixed(2)),
         transfer: x.quantity_transfer,
-        subtotal_transfer: x.price * x.quantity_request,
+        subtotal_transfer: parseFloat(Number(x.price * x.quantity_request).toFixed(2)),
         receive: x.quantity_transfer,
-        subtotal_receive: x.price * x.quantity_transfer,
+        subtotal_receive: parseFloat(Number(x.price * x.quantity_transfer).toFixed(2)),
       }
     ))
 
