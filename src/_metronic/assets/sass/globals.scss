@@ -302,3 +302,10 @@ $prefix: bs- !default;
 input[type='time']::-webkit-calendar-picker-indicator {
   background: none;
 }
+
+// bs dropdown
+#sales-invoice-actions {
+  & .dropdown {
+    position: unset;
+  }
+}
