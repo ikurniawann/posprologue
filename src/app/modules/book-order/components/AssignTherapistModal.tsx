@@ -35,6 +35,7 @@ import {
   getBookingDetail,
   getEmployeeWithAvailability,
   updateBooking,
+  updateTherapist,
 } from '../core/_requests'
 
 type Props = {
@@ -249,8 +250,6 @@ const AssignTherapistModal: FC<Props> = ({
     return statuses.includes(order?.status_booking?.toLowerCase() || '')
   }, [order])
 
-  console.log({bookingDetail})
-
   const renderStatus = () => {
     let statusBadge
     switch (order?.status_booking?.toLowerCase()) {
@@ -374,7 +373,9 @@ const AssignTherapistModal: FC<Props> = ({
           is_assistance: help,
         }
 
-        const res = await assignTherapist(order?.guid || '', body)
+        const res = !order?.teraphist?.guid
+          ? await assignTherapist(order?.guid || '', body)
+          : await updateTherapist(order?.guid || '', body)
         if (res?.response?.code === RESP.SUCCESS) {
           // if (order?.status_booking?.toLowerCase() === 'unassign') {
           //   toast.success('Berhasil assign terapis')

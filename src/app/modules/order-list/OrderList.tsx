@@ -375,6 +375,9 @@ const OrderListPage: FC = () => {
           show={showAssignTherapist}
           closeModal={() => setShowAssignTherapist(false)}
           order={selectedOrder}
+          onSuccessAssign={() => {
+            setShowAssignTherapist(false)
+          }}
         />
       </ModalProvider>
     </>
