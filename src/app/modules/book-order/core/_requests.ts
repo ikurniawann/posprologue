@@ -31,6 +31,12 @@ export const assignTherapist = (id: string, body: any): Promise<UpdateBookingRes
     .then((d: AxiosResponse<UpdateBookingResponse>) => d.data)
 }
 
+export const updateTherapist = (id: string, body: any): Promise<UpdateBookingResponse> => {
+  return axios
+    .put<UpdateBookingResponse>(`${BOOKING_ID_URL}/${id}/assigned/update`, body)
+    .then((d: AxiosResponse<UpdateBookingResponse>) => d.data)
+}
+
 export const addTreatment = (id: string, body: any): Promise<UpdateBookingResponse> => {
   return axios
     .post<UpdateBookingResponse>(`${BOOKING_ID_URL}/${id}/product`, body)
