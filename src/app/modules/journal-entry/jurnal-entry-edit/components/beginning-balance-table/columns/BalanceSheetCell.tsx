@@ -21,7 +21,7 @@ const BalanceSheetCell: FC<Props> = ({ datum }) => {
 
     if(!detail?.id){
       return
-    }
+    } 
     
     if (!e) {
       const newValues = accountCurrents?.filter((item) =>
@@ -32,6 +32,7 @@ const BalanceSheetCell: FC<Props> = ({ datum }) => {
 
       return
     }
+
 
     const value = parseInt(e)
 
@@ -98,9 +99,11 @@ const BalanceSheetCell: FC<Props> = ({ datum }) => {
                 placeholder='Balance'
                 value={detail.balance}
                 onChange={(e) => {
+                  detail!.balance = e.target.value? parseInt(e.target.value) : null!
                   accountDetail = detail
-                  setAccountDetail(detail)
-                  setBalanceTerm(e.target.value)
+                  handleChange(detail, e.target.value)
+                  // setAccountDetail(accountDetail)
+                  // setBalanceTerm(e.target.value)
                 }}
                 style={{ minHeight: '40px' }}
               />
@@ -125,9 +128,11 @@ const BalanceSheetCell: FC<Props> = ({ datum }) => {
               placeholder='Balance'
               value={detail.balance}
               onChange={(e) => {
+                detail!.balance = e.target.value? parseInt(e.target.value) : null!
                 accountDetail = detail
-                setAccountDetail(detail)
-                setBalanceTerm(e.target.value)
+                handleChange(detail, e.target.value)
+                // setAccountDetail(accountDetail)
+                // setBalanceTerm(e.target.value)
               }}
               style={{ minHeight: '40px' }}
             />
