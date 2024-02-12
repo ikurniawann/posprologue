@@ -362,7 +362,7 @@ const StoreRequestReceiveForm = () => {
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
           },
-          price: Math.round(x.price || 0),
+          price: x.price,
           category: '',
           quantity_request: Math.round(x.request || 0),
           quantity_transfer: Math.round(x.transfer || 0),
@@ -409,12 +409,12 @@ const StoreRequestReceiveForm = () => {
         unit_type: x.unit?.other,
         raw_material_unit: x.unit?.other,
         conversion: x.raw_material?.conversion,
-        request: parseInt(removeDots(x.quantity_request?.toString())),
-        subtotal_request: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity_request?.toString())),
-        transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-        subtotal_transfer: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity_request?.toString())),
-        receive: parseInt(removeDots(x.quantity_transfer?.toString())),
-        subtotal_receive: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity_transfer?.toString())),
+        request: x.quantity_request,
+        subtotal_request: x.price * x.quantity_request,
+        transfer: x.quantity_transfer,
+        subtotal_transfer: x.price * x.quantity_request,
+        receive: x.quantity_transfer,
+        subtotal_receive: x.price * x.quantity_transfer,
       }
     ))
 
