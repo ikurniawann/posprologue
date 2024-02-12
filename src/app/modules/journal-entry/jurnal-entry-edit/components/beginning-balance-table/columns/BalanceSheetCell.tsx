@@ -19,7 +19,7 @@ const BalanceSheetCell: FC<Props> = ({ datum }) => {
 
   const handleChange = async (detail: Account, e: any) => {
 
-    if(!detail.id){
+    if(!detail?.id){
       return
     } 
     
