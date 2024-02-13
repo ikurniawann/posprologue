@@ -114,6 +114,7 @@ export interface PartnerClass {
   id?: string;
   name?: string;
   address?: string;
+  organization?: Organization;
 }
 
 export interface UGrid {
@@ -126,6 +127,12 @@ export interface UGrid {
 export interface Invoices {
   total_amount?: number;
   qty?: number;
+}
+
+export interface Organization {
+  name?: string;
+  bank_name?: string;
+  bank_account?: string;
 }
 
 export interface FilterSalesInvoice {

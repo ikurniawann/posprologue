@@ -70,12 +70,6 @@ const SalesInvoiceForm: FC = () => {
         start_date: moment(salesInvoice.invoice_date).toDate(),
         end_date: moment(salesInvoice.invoice_due_date).toDate()
       })
-      // const res = await getReportTransactionCloseds({
-      //   set_outlet_guid: false,
-      //   outlet_guid: [salesInvoice?.outlet?.id!],
-      //   start_date: moment('2023-12-01T08:00:00Z').toDate(),
-      //   end_date: moment('2023-12-28T23:00:00Z').toDate()
-      // })
 
       setSummary(res?.response?.data?.summary ? res?.response?.data?.summary[0] : null!)
 
@@ -383,6 +377,30 @@ const SalesInvoiceForm: FC = () => {
                     </div>
                     <div className='fw-bold text-gray-800 fs-6'>
                       {salesInvoice?.outlet?.address ?? '-'}
+                    </div>
+                  </div>
+                  <div className='mb-6'>
+                    <div className='fw-semibold text-gray-600 fs-7'>
+                      Organization Name:
+                    </div>
+                    <div className='fw-bold text-gray-800 fs-6'>
+                      {salesInvoice?.outlet?.organization?.name ?? '-'}
+                    </div>
+                  </div>
+                  <div className='mb-6'>
+                    <div className='fw-semibold text-gray-600 fs-7'>
+                      Bank:
+                    </div>
+                    <div className='fw-bold text-gray-800 fs-6'>
+                      {salesInvoice?.outlet?.organization?.bank_name ?? '-'}
+                    </div>
+                  </div>
+                  <div className='mb-6'>
+                    <div className='fw-semibold text-gray-600 fs-7'>
+                      Bank Account:
+                    </div>
+                    <div className='fw-bold text-gray-800 fs-6'>
+                      {salesInvoice?.outlet?.organization?.bank_account ?? '-'}
                     </div>
                   </div>
                   {/*end::Item*/}

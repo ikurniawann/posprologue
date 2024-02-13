@@ -15,6 +15,11 @@ const salesInvoiceColumns: ReadonlyArray<Column<SalesInvoice>> = [
     Cell: (props) => <IndexCell index={props.row.index + 1} />,
   },
   {
+    Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />,
+    id: 'outlet',
+    Cell: (props) => <label>{props.data[props.row.index]?.outlet?.name}</label>
+  },
+  {
     Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Invoice Number' className='min-w-125px' />,
     accessor: 'invoice_number',
   },
