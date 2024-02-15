@@ -2,6 +2,7 @@ import { FC, useEffect, useLayoutEffect, useState } from 'react'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { KTIcon } from '@/_metronic/helpers'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 
 type Props = {
     readOnly?: boolean,
@@ -18,6 +19,13 @@ const initialForm = {
     description: '',
 }
 
+const optionsItem = [
+    { value: 'Revenue Share to Outlet', label: 'Revenue Share to Outlet' },
+    { value: 'Revenue Share to Hotel', label: 'Revenue Share to Hotel' },
+    { value: 'Service Charge to Outlet', label: 'Service Charge to Outlet' },
+    { value: 'Service Charge to Hotel', label: 'Service Charge to Hotel' },
+]
+
 const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, onChange }) => {
 
     const [formData, setFormData] = useState({
@@ -28,13 +36,31 @@ const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, on
 
     const handleInputChange = (index, value, name: string) => {
         const updatedItems = [...formData.items];
-        const current = updatedItems[index];
+        let current = updatedItems[index];
 
-        let vat = name === 'tax' ? parseInt(value?.target?.value ?? 0) + parseInt(current.amount.toString()) : parseInt(value?.target?.value ?? 0) + parseInt(current.tax.toString());
+        let vat = name === 'tax' ? parseInt(value?.target?.value ?? '0') + parseInt(current?.amount?.toString() ?? '0') : name === 'amount' ? parseInt(value?.target?.value ?? '0') + parseInt(current?.tax?.toString() ?? '0') : parseInt(current?.amount?.toString() ?? '0') + parseInt(current?.tax?.toString() ?? '0');
         if (isNaN(vat)) {
             vat = 0
         }
-        updatedItems[index] = { ...current, [name]: value.target.value, vat: vat }; // Update the value at the specified index
+
+        if (name === 'item' && current.item !== 'Revenue Share to Outlet' && value === 'Revenue Share to Outlet') {
+            updatedItems[index] = { ...current, amount: current.amount * 2 };
+            current = updatedItems[index];
+            vat = parseInt(current?.amount?.toString() ?? '0') + parseInt(current?.tax?.toString() ?? '0');
+            if (isNaN(vat)) {
+                vat = 0
+            }
+        }
+
+        if (name === 'amount' && current.item === 'Revenue Share to Outlet') {
+            updatedItems[index] = { ...current, item: '' };
+            current = updatedItems[index];
+        }
+
+        updatedItems[index] = {
+            ...current, [name]: name === 'item' ? value :
+                name === 'tax' ? parseInt(value?.target?.value ?? '0') : value.target.value, vat: vat
+        }; // Update the value at the specified index
         setFormData({
             ...formData,
             items: updatedItems,
@@ -60,7 +86,6 @@ const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, on
 
 
     useEffect(() => {
-        console.log(currents)
         if (currents && currents.length > 0) {
             setFormData({ items: currents })
         } else {
@@ -83,14 +108,24 @@ const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, on
                             <div className='col-10'>
                                 <div className='row'>
                                     <div className='col-3 mb-2'>
-                                        <InputGroup
-                                            type='text'
-                                            label={index === 0 ? 'Item' : null!}
-                                            value={item.item}
-                                            required={false}
-                                            readOnly={readOnly}
-                                            disabled={readOnly}
-                                            onChange={(value) => handleInputChange(index, value, 'item')}
+                                        {index === 0 && <label className='form-label'>Item</label>}
+                                        <DropdownSelect
+                                            options={optionsItem}
+                                            placeholder='Select Item'
+                                            isDisabled={readOnly}
+                                            value={
+                                                item.item
+                                                    ? {
+                                                        label:
+                                                            item.item?.charAt(0)?.toUpperCase() +
+                                                            item.item?.slice(1),
+                                                        value: item.item,
+                                                    }
+                                                    : null
+                                            }
+                                            onChange={(e: any) => {
+                                                handleInputChange(index, e.value, 'item')
+                                            }}
                                         />
                                     </div>
                                     <div className='col-2 mb-2'>
@@ -123,7 +158,7 @@ const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, on
                                             required={false}
                                             readOnly
                                             disabled={readOnly}
-                                            onChange={(value) => handleInputChange(index, value, 'vat')}
+                                        // onChange={(value) => handleInputChange(index, value, 'vat')}
                                         />
                                     </div>
                                     <div className='col-3 mb-2'>

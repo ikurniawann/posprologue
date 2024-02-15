@@ -414,8 +414,8 @@ const SalesInvoiceForm: FC = () => {
       values.total_additional = sumAdditional
       values.total_discount = sumDiscount
 
-      // values.invoice_additional = values.invoice_additional.filter((detail) => detail.item)
-      // values.invoice_discount = values.invoice_discount.filter((detail) => detail.item)
+      values.invoice_additional = values.invoice_additional.filter((detail) => detail?.item)
+      values.invoice_discount = values.invoice_discount.filter((detail) => detail?.item)
 
       if (!id) {
         createSalesInvoice(values)
@@ -510,11 +510,15 @@ const SalesInvoiceForm: FC = () => {
   }, [])
 
   useEffect(() => {
-    const sumAdditional = values?.invoice_additional?.reduce(
+    const sumAdditional = values?.invoice_additional?.filter((item) =>
+      item?.item
+    )?.reduce(
       (accumulator, currentValue) => accumulator + currentValue?.vat!,
       0
     )
-    const sumDiscount = values?.invoice_discount?.reduce(
+    const sumDiscount = values?.invoice_discount?.filter((item) =>
+    item?.item
+    )?.reduce(
       (accumulator, currentValue) => accumulator + currentValue?.vat!,
       0
     )
