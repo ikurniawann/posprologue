@@ -1,89 +1,13 @@
+# You can override the included template(s) by including variable overrides
+# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
+# Secret Detection customization: https://docs.gitlab.com/ee/user/application_security/secret_detection/#customizing-settings
+# Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
+# Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
+# Note that environment variables can be set in several places
+# See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 stages:
-  - build-dev
-  - deploy-dev
-  - build-prod
-  - deploy-prod
-
-variables:
-  IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
-  # Tell 'docker:dind' to enable TLS (recommended)
-  # and generate certificates in the specified directory.
-  DOCKER_TLS_CERTDIR: "/certs"
-
-Build DEV Env:
-  stage: build-dev
-  # Specify a Docker image to run the job in.
-  image: docker:latest
-  # Specify an additional image 'docker:dind' ("Docker-in-Docker") that
-  # will start up the Docker daemon when it is brought up by a runner.
-  services:
-    - docker:dind
-  script:
-    - touch .env
-    - echo "$DEV_ENV" > .env
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $IMAGE_TAG .
-    - docker push $IMAGE_TAG
-  only:
-    - development
-
-Deploy DEV Env:
-  stage: deploy-dev
-  image: alpine:3.7
-  before_script:
-    - apk add openssh-client # Add SSH client for alpine
-    - eval $(ssh-agent -s) # Run the SSH client
-    # Adding environment's variable SSH_PRIVATE_KEY to the SSH client's agent that manages the private keys
-    - echo "$FE_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    # Create the SSH directory and give it the right permissions
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-  script:
-    # Connecting to the server using SSH and executing commands like pulling updates to the cloned repo
-    #- ssh -o StrictHostKeyChecking=no blade@192.53.175.254 "cd /project && git pull"
-    # -o StrictHostKeyCheking=no is to disable strict host key checking in SSH
-    - ssh -o StrictHostKeyChecking=no stealth@34.128.110.139 "docker pull $IMAGE_TAG"
-    - ssh -o StrictHostKeyChecking=no stealth@34.128.110.139 "docker stop alaya-dashboard || true && docker rm alaya-dashboard || true"
-    - ssh -o StrictHostKeyChecking=no stealth@34.128.110.139 "docker run -p 3000:3000 -d --name alaya-dashboard --restart=always registry.gitlab.com/wit-id/alaya/web/alaya-dashboard-react:development"
-    - ssh -o StrictHostKeyChecking=no stealth@34.128.110.139 "docker system prune -f"
-  only:
-    - development
-
-Build PROD Env:
-  stage: build-prod
-  # Specify a Docker image to run the job in.
-  image: docker:latest
-  # Specify an additional image 'docker:dind' ("Docker-in-Docker") that
-  # will start up the Docker daemon when it is brought up by a runner.
-  services:
-    - docker:dind
-  script:
-    - touch .env
-    - echo "$PROD_ENV" > .env
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $IMAGE_TAG .
-    - docker push $IMAGE_TAG
-  only:
-    - production
-
-Deploy PROD Env:
-  stage: deploy-prod
-  image: alpine:3.7
-  before_script:
-    - apk add openssh-client # Add SSH client for alpine
-    - eval $(ssh-agent -s) # Run the SSH client
-    # Adding environment's variable SSH_PRIVATE_KEY to the SSH client's agent that manages the private keys
-    - echo "$FE_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    # Create the SSH directory and give it the right permissions
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-  script:
-    # Connecting to the server using SSH and executing commands like pulling updates to the cloned repo
-    #- ssh -o StrictHostKeyChecking=no blade@192.53.175.254 "cd /project && git pull"
-    # -o StrictHostKeyCheking=no is to disable strict host key checking in SSH
-    - ssh -o StrictHostKeyChecking=no stealth@34.101.55.163 "docker pull $IMAGE_TAG"
-    - ssh -o StrictHostKeyChecking=no stealth@34.101.55.163 "docker stop alaya-dashboard-prod || true && docker rm alaya-dashboard-prod || true"
-    - ssh -o StrictHostKeyChecking=no stealth@34.101.55.163 "docker run -p 3000:3000 -d --name alaya-dashboard-prod --restart=always registry.gitlab.com/wit-id/alaya/web/alaya-dashboard-react:production"
-    - ssh -o StrictHostKeyChecking=no stealth@34.101.55.163 "docker system prune -f"
-  only:
-    - production
+  - test
+sast:
+  stage: test
+include:
+  - template: Security/SAST.gitlab-ci.yml
