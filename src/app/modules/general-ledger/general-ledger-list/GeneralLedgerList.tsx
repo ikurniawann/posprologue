@@ -81,6 +81,27 @@ const GeneralLedgerListPage: FC = () => {
                         <td className='fw-bold'>
                           <span className='h5'>{`(${generalLedger.account_code}) ${generalLedger.name?.en}`}</span>
                         </td>
+                        <tr>
+                          <td />
+                          <td />
+                          <td />
+                          <td style={{ paddingLeft: '0.75rem' }}>
+                            <span className='h5'>Beginning Balance</span>
+                          </td>
+                          <td/>
+                          <td/>
+                          <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                            <span className={(generalLedger?.beginning_balance || 0) < 0?'h5 text-danger' : 'h5'}>
+                              <IntlProvider locale='id'>
+                                <FormattedNumber
+                                  value={
+                                    generalLedger?.beginning_balance || 0
+                                  }
+                                />
+                              </IntlProvider>
+                            </span>
+                          </td>
+                        </tr>
                         <CustomRow row={row} key={`row-${i}-${row.id}`} />
                         <tr>
                           <td />
@@ -113,11 +134,11 @@ const GeneralLedgerListPage: FC = () => {
                             </span>
                           </td>
                           <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
-                            <span className={(sumBalance || 0) < 0?'h5 text-danger' : 'h5'}>
+                            <span className={(generalLedger?.ending_balance || 0) < 0?'h5 text-danger' : 'h5'}>
                               <IntlProvider locale='id'>
                                 <FormattedNumber
                                   value={
-                                    sumBalance || 0
+                                    generalLedger?.ending_balance || 0
                                   }
                                 />
                               </IntlProvider>
