@@ -133,3 +133,12 @@ export const initialFilter: FilterReportTransaction = {
   start_date: moment().toDate(),
   end_date: moment().toDate(),
 }
+
+export const initialFilterClosed: FilterReportTransactionClosed = {
+    set_outlet_guid: false,
+    outlet_guid: [],
+    set_is_invoiced: true,
+    is_invoiced: false,
+    start_date: moment(moment('2024-02-01T00:00:00Z').local().format('yyyy-MM-DD[T]00:00:00[Z]')).toDate(),
+    end_date: moment(moment('2024-02-15T23:00:00Z').local().format('yyyy-MM-DD[T]00:00:00[Z]')).toDate()
+}

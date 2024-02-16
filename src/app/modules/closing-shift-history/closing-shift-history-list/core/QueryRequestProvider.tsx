@@ -1,27 +1,26 @@
 import { WithChildren } from '@/_metronic/helpers'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { createContext, FC, useContext, useState } from 'react'
-import { FilterClosingShiftHistory, initialFilter } from './_models'
+import { FilterReportTransactionClosed, initialFilterClosed } from '@/app/modules/report-transaction/core/_models'
 
 type ProductQueryRequestContextProps = {
-  state: BaseRequest<FilterClosingShiftHistory>
-  updateState: (updates: Partial<BaseRequest<FilterClosingShiftHistory>>) => void
+  state: FilterReportTransactionClosed
+  updateState: (updates: Partial<FilterReportTransactionClosed>) => void
 }
 
 const initialQueryRequest = {
-  state: initialFilter,
+  state: initialFilterClosed,
   updateState: () => {},
 }
 
 const QueryRequestContext = createContext<ProductQueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const [state, setState] = useState<BaseRequest<FilterClosingShiftHistory>>(
+  const [state, setState] = useState<FilterReportTransactionClosed>(
     initialQueryRequest.state
   )
 
-  const updateState = (updates: Partial<BaseRequest<FilterClosingShiftHistory>>) => {
-    const updatedState = {...state, ...updates} as BaseRequest<FilterClosingShiftHistory>
+  const updateState = (updates: Partial<FilterReportTransactionClosed>) => {
+    const updatedState = {...state, ...updates} as FilterReportTransactionClosed
     setState(updatedState)
   }
 

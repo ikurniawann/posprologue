@@ -1,12 +1,12 @@
 import clsx from 'clsx'
 import {FC, PropsWithChildren, useMemo} from 'react'
 import {HeaderProps} from 'react-table'
-import { TransactionItem } from '../../../closing-shift-history-list/core/_models'
+import { ClosingShiftHistory } from '../../../closing-shift-history-list/core/_models'
 
 type Props = {
   className?: string
   title?: string
-  tableProps: PropsWithChildren<HeaderProps<TransactionItem>>
+  tableProps: PropsWithChildren<HeaderProps<ClosingShiftHistory>>
 }
 const HistoryItemCustomHeader: FC<Props> = ({className, title, tableProps}) => {
   const id = tableProps.column.id

@@ -26,7 +26,7 @@ const optionsClosedShift = [
 const ClosingShiftHistoryListFilter = () => {
   const {updateState, state} = useQueryRequest()
   const {currentUser} = useAuth()
-  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [filterValue, setFilterValue] = useState(initialFilter)
   const {isLoading} = useQueryResponse()
   const [selectedStatus, setSelectedStatus] = useState<any>([])
   const [selectedClosedShift, setSelectedClosedShift] = useState<any>(null)
@@ -44,23 +44,23 @@ const ClosingShiftHistoryListFilter = () => {
       currentUser?.detail_data?.outlet?.outlet_id &&
       currentUser?.detail_data?.outlet?.outlet_name
     ) {
-      setFilterValue({
-        ...initialFilter.filter,
-        param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
-          : '',
-        set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-      })
-      updateState({
-        filter: {
-          ...initialFilter.filter,
-          param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
-            ? currentUser?.detail_data?.outlet?.outlet_id
-            : '',
-          set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-        },
-        ...updateState,
-      })
+      // setFilterValue({
+      //   ...initialFilter.filter,
+      //   param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
+      //     ? currentUser?.detail_data?.outlet?.outlet_id
+      //     : '',
+      //   set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      // })
+      // updateState({
+      //   filter: {
+      //     ...initialFilter.filter,
+      //     param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
+      //       ? currentUser?.detail_data?.outlet?.outlet_id
+      //       : '',
+      //     set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      //   },
+      //   ...updateState,
+      // })
       const selected = {
         label: currentUser?.detail_data?.outlet?.outlet_name,
         value: currentUser?.detail_data?.outlet?.outlet_id,
@@ -78,40 +78,40 @@ const ClosingShiftHistoryListFilter = () => {
       setSelectedOutletRequest(null)
     }
     setSelectedOutletSource(null)
-    setSelectedStatus([])
+    setSelectedStatus([]) 
     setSelectedClosedShift(null)
     setStartDateRequest(moment().startOf('month'))
     setEndDateRequest(moment().endOf('month'))
     setStartDateTransfer(moment().startOf('month'))
     setEndDateTransfer(moment().endOf('month'))
 
-    setFilterValue({
-      ...initialFilter.filter,
-      param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
-        ? currentUser?.detail_data?.outlet?.outlet_id
-        : '',
-      set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-    })
+    // setFilterValue({
+    //   ...initialFilter,
+    //   param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
+    //     ? currentUser?.detail_data?.outlet?.outlet_id
+    //     : '',
+    //   set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+    // })
 
-    updateState({
-      filter: {
-        ...initialFilter.filter,
-        param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
-          : '',
-        set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-      },
-      page: 1,
-      ...updateState,
-    })
+    // updateState({
+    //   filter: {
+    //     ...initialFilter.filter,
+    //     param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
+    //       ? currentUser?.detail_data?.outlet?.outlet_id
+    //       : '',
+    //     set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+    //   },
+    //   page: 1,
+    //   ...updateState,
+    // })
   }
 
   const filterData = () => {
-    updateState({
-      filter: filterValue,
-      page: 1,
-      ...updateState,
-    })
+    // updateState({
+    //   filter: filterValue,
+    //   page: 1,
+    //   ...updateState,
+    // })
   }
 
   const onChangeSelected = (name: string) => (value) => {
@@ -125,19 +125,19 @@ const ClosingShiftHistoryListFilter = () => {
         })
       }
 
-      setFilterValue({
-        ...filterValue,
-        set_status: Boolean(statusList.length > 0),
-        param_status: statusList,
-      })
+      // setFilterValue({
+      //   ...filterValue,
+      //   set_status: Boolean(statusList.length > 0),
+      //   param_status: statusList,
+      // })
     } else if (name === 'closedShift') {
       setSelectedClosedShift(value)
 
-      setFilterValue({
-        ...filterValue,
-        set_is_closed: Boolean(value),
-        is_closed: value ? value.value : false,
-      })
+      // setFilterValue({
+      //   ...filterValue,
+      //   set_is_closed: Boolean(value),
+      //   is_closed: value ? value.value : false,
+      // })
     }
   }
 
@@ -146,10 +146,10 @@ const ClosingShiftHistoryListFilter = () => {
     setEndDateRequest(end)
     setFilterValue({
       ...filterValue,
-      set_start_transaction_date: Boolean(start),
-      set_end_transaction_date: Boolean(end),
-      param_start_transaction_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      param_end_transaction_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      // set_start_transaction_date: Boolean(start),
+      // set_end_transaction_date: Boolean(end),
+      // param_start_transaction_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      // param_end_transaction_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
     })
   }
 
@@ -158,10 +158,10 @@ const ClosingShiftHistoryListFilter = () => {
     setEndDateTransfer(end)
     setFilterValue({
       ...filterValue,
-      set_start_payment_date: Boolean(start),
-      set_end_payment_date: Boolean(end),
-      param_start_payment_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      param_end_payment_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      // set_start_payment_date: Boolean(start),
+      // set_end_payment_date: Boolean(end),
+      // param_start_payment_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      // param_end_payment_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
     })
   }
 
@@ -193,7 +193,7 @@ const ClosingShiftHistoryListFilter = () => {
               <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Transfer Number:</label>
-                  <InputGroup
+                  {/* <InputGroup
                     placeholder='ID Transaction'
                     value={filterValue?.param_transaction_number}
                     onChange={(e) =>
@@ -203,7 +203,7 @@ const ClosingShiftHistoryListFilter = () => {
                         set_transaction_number: Boolean(e.target.value),
                       })
                     }
-                  />
+                  /> */}
                 </div>
               </div>
 
