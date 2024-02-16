@@ -48,22 +48,19 @@ const OrderPage: FC = () => {
     <>
       <div className='container z-10'>
         <div className='row justify-content-center my-5 gap-5'>
-          <div className="row col-12 d-flex justify-content-center">
-            <div className="col-auto d-flex align-items-center px-0">
-              <img src={toAbsoluteUrl('/media/logos/logo-annathaya-black-pink.png')} className='img-fluid' />
-            </div>
-            <div className="col-auto d-flex align-items-center px-0">
-              <img src={toAbsoluteUrl('/media/logos/logo-square-fitness.png')} className='img-fluid' />
-            </div>
-            <div className="col-auto d-flex align-items-center px-0">
-              <img src={toAbsoluteUrl('/media/logos/logo-alaya-new.png')} className='img-fluid' />
+          <div className="col-12 col-md-8 col-lg-6">
+            <div className="row">
+              <div className="col">
+                <img src={toAbsoluteUrl('/media/logos/logo-annathaya-black-pink.png')} className='img-fluid' />
+              </div>
+              <div className="col">
+                <img src={toAbsoluteUrl('/media/logos/logo-square-fitness.png')} className='img-fluid' />
+              </div>
+              <div className="col">
+                <img src={toAbsoluteUrl('/media/logos/logo-alaya-new.png')} className='img-fluid' />
+              </div>
             </div>
           </div>
-          {/* <div className='col-12 d-flex justify-content-center'>
-            <img src={toAbsoluteUrl('/media/logos/logo-annathaya-black-pink.png')} className='w-200px img-fluid' />
-            <img src={toAbsoluteUrl('/media/logos/logo-square-fitness.png')} className='w-200px img-fluid me-5 ms-5' />
-            <img src={toAbsoluteUrl('/media/logos/logo-alaya-new.png')} className='w-200px img-fluid' />
-          </div> */}
           <div className='col-12 col-md-8 col-lg-6'>
             <div className='card py-4 px-5 shadow-wit-2 bg-illustration-order'>
               <div className='text-center'>
