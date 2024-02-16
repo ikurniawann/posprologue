@@ -117,10 +117,12 @@ export interface FilterReportTransaction {
 }
 
 export interface FilterReportTransactionClosed {
+  shift_guid?: string
+  set_shift_guid?: boolean
   outlet_guid?: string[]
   set_outlet_guid?: boolean
-  start_date?: Date
-  end_date?: Date
+  start_date?: any
+  end_date?: any
   set_is_invoiced?: boolean
   is_invoiced?: boolean
 }
@@ -132,4 +134,15 @@ export const initialFilter: FilterReportTransaction = {
   outlet_guid: '',
   start_date: moment().toDate(),
   end_date: moment().toDate(),
+}
+
+export const initialFilterClosed: FilterReportTransactionClosed = {
+    set_shift_guid: false,
+    shift_guid: '',
+    set_outlet_guid: false,
+    outlet_guid: [],
+    set_is_invoiced: true,
+    is_invoiced: false,
+    start_date: moment(moment('2024-01-01T00:00:00Z').local().format('yyyy-MM-DD[T]00:00:00[Z]')).toDate(),
+    end_date: moment(moment('2024-02-15T23:00:00Z').local().format('yyyy-MM-DD[T]00:00:00[Z]')).toDate()
 }

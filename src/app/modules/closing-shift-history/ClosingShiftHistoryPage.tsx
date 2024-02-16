@@ -32,7 +32,7 @@ const ClosingShiftHistoryPage = () => {
           }
         />
         <Route
-          path='closing-shift-history/detail/:id'
+          path='closing-shift-history/detail/:id/:start_date/:end_date'
           element={
             <>
               <PageTitle breadcrumbs={transactionHistoryBreadcrumbs}>Transaction Detail</PageTitle>

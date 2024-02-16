@@ -1,10 +1,10 @@
 // @ts-nocheck
 import { FC } from 'react'
 import { ColumnInstance } from 'react-table'
-import { TransactionItem } from '../../core/_models'
+import { ClosingShiftHistory } from '../../../closing-shift-history-list/core/_models'
 
 type Props = {
-  column: ColumnInstance<TransactionItem>
+  column: ColumnInstance<ClosingShiftHistory>
 }
 
 const CustomHeaderColumn: FC<Props> = ({column}) => (

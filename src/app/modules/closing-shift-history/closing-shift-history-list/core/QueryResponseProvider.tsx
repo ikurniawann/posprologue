@@ -1,20 +1,15 @@
 import { QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
 import { useQuery } from 'react-query'
-import {
-  FilterClosingShiftHistory,
-  initialFilter,
-  ClosingShiftHistory
-} from './_models'
-import { getClosingShiftHistory } from './_requests'
 import { useQueryRequest } from './QueryRequestProvider'
+import { FilterReportTransactionClosed, initialFilterClosed, ReportTransactionClosed } from '@/app/modules/report-transaction/core/_models'
+import { getReportTransactionCloseds } from '@/app/modules/report-transaction/core/_requests'
 
 /**
  * Begin: Initial Values
  */
-export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilter}
+export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilterClosed}
 
 /**
  * Begin: Response Context
@@ -23,24 +18,24 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * called everywhere, as long as it wrapped inside the context
  */
 type ProductQueryResponseContextProps = {
-  response?: BaseResponse<Array<ClosingShiftHistory>> | undefined
+  response?: BaseResponse<ReportTransactionClosed> | undefined
   refetch: () => void
   isLoading: boolean
-  request: BaseRequest<FilterClosingShiftHistory>
+  request: FilterReportTransactionClosed
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<ClosingShiftHistory>(initialQueryResponse)
+const QueryResponseContext = createResponseContext<ReportTransactionClosed>(initialQueryResponse)
 
 /**
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
-  const [request, setRequest] = useState<BaseRequest<FilterClosingShiftHistory>>(state)
+  const [request, setRequest] = useState<FilterReportTransactionClosed>(state)
   const updatedQuery = useMemo(() => state, [state])
 
   useEffect(() => {
@@ -57,7 +52,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     `${QUERIES.TRANSACTION_HISTORY_LIST}-${JSON.stringify(request)}`,
     () => {
       // if (request.filter?.set_outlet_request_guid)
-      return getClosingShiftHistory(request)
+      return getReportTransactionCloseds(request)
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )
@@ -74,10 +69,10 @@ const useQueryResponse = () => useContext(QueryResponseContext)
 const useQueryResponseData = () => {
   const {response} = useQueryResponse()
   if (!response) {
-    return []
+    return null
   }
 
-  return response?.response?.data || []
+  return response?.response?.data || null
 }
 
 const useQueryResponsePagination = () => {

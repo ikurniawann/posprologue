@@ -15,14 +15,14 @@ const ClosingShiftHistoryListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        updateState({
-          filter: {
-            ...state.filter,
-            param_transaction_number: searchTerm,
-            set_transaction_number: Boolean(searchTerm),
-          },
-          ...updateState,
-        })
+        // updateState({
+        //   filter: {
+        //     ...state.filter,
+        //     param_transaction_number: searchTerm,
+        //     set_transaction_number: Boolean(searchTerm),
+        //   },
+        //   ...updateState,
+        // })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
@@ -33,14 +33,14 @@ const ClosingShiftHistoryListSearchComponent = () => {
     <div className='card-title'>
       <div className='d-flex align-items-center position-relative my-1'>
         <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
-        <input
+        {/* <input
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14 me-5'
           placeholder='Search ID Transaction'
           value={state.filter?.param_transaction_number}
           onChange={(e) => setSearchTerm(e.target.value)}
-        />
+        /> */}
       </div>
     </div>
   )
