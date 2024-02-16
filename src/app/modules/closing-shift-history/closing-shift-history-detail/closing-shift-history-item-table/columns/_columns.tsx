@@ -2,6 +2,7 @@
 import { Column } from 'react-table'
 import { HistoryItemCustomHeader } from './HistoryItemCustomHeader'
 import { IntlProvider, FormattedNumber } from 'react-intl'
+import moment from 'moment'
 
 const transactionItemColumns: ReadonlyArray<Column<ClosingShiftHistory>> = [
   {
@@ -21,7 +22,8 @@ const transactionItemColumns: ReadonlyArray<Column<ClosingShiftHistory>> = [
     Header: (props) => (
       <HistoryItemCustomHeader tableProps={props} title='Employee Name' className='min-w-125px' />
     ),
-    accessor: 'employee_name',
+    id: 'employee_name',
+    Cell: (props) => <label>{props.data[props.row.index]?.employee?.name ?? '-'}</label>,
   },
   {
     Header: (props) => (
@@ -34,36 +36,40 @@ const transactionItemColumns: ReadonlyArray<Column<ClosingShiftHistory>> = [
     Header: (props) => (
       <HistoryItemCustomHeader tableProps={props} title='Type' className='min-w-125px' />
     ),
-    accessor: 'type_order',
+    id: 'type_order',
+    Cell: (props) => <label>{props.data[props.row.index]?.type_order ?? '-'}</label>,
   },
   {
     Header: (props) => (
       <HistoryItemCustomHeader tableProps={props} title='Teraphist Name' className='min-w-125px' />
     ),
-    accessor: 'teraphist_name',
+    id: 'teraphist_name',
+    Cell: (props) => <label>{props.data[props.row.index]?.teraphist?.name ?? '-'}</label>,
   },
   {
     Header: (props) => (
       <HistoryItemCustomHeader tableProps={props} title='Facility' className='min-w-125px' />
     ),
-    accessor: 'type_facility',
+    id: 'type_facility',
+    Cell: (props) => <label>{props.data[props.row.index]?.type_facility ?? '-'}</label>,
   },
   {
     Header: (props) => (
       <HistoryItemCustomHeader tableProps={props} title='Customer Name' className='min-w-125px' />
     ),
-    accessor: 'customer_name',
+    id: 'customer_name',
+    Cell: (props) => <label>{props.data[props.row.index]?.customer?.name ?? '-'}</label>,
   },
   {
     Header: (props) => (
       <HistoryItemCustomHeader tableProps={props} title='Grand Total' className='min-w-125px' />
     ),
-    id: 'grand_total',
+    id: 'grandtotal',
     Cell: ({ ...props }) => (
       <IntlProvider locale='id'>
         Rp <FormattedNumber
           value={
-            props.data[props.row.index]?.grand_total || 0
+            props.data[props.row.index]?.grandtotal || 0
           }
         />
       </IntlProvider>
@@ -73,7 +79,7 @@ const transactionItemColumns: ReadonlyArray<Column<ClosingShiftHistory>> = [
     Header: (props) => (
       <HistoryItemCustomHeader tableProps={props} title='Payment Name' className='min-w-125px' />
     ),
-    accessor: 'payment_name',
+    accessor: 'payment_channel_name',
   },
   {
     Header: (props) => (
@@ -87,7 +93,7 @@ const transactionItemColumns: ReadonlyArray<Column<ClosingShiftHistory>> = [
       <HistoryItemCustomHeader tableProps={props} title='Status Closed Shift' className='min-w-50px' />
     ),
     id: 'status_close_shift',
-    Cell: (props) => <label className={'badge badge-success'}>{props.data[props.row.index]?.status_close_shift}</label>,
+    Cell: (props) => <label className={props.data[props.row.index]?.status_close_shift? 'badge badge-success' : 'badge badge-secondary'}>{props.data[props.row.index]?.status_close_shift?.toString()}</label>,
   },
 ]
 

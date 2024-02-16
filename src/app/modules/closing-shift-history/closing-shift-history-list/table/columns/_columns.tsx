@@ -174,7 +174,7 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<List>> = [
       <ClosingShiftHistoryCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <ClosingShiftHistoryActionsCell id={props.data[props.row.index].guid} />,
+    Cell: ({...props}) => <ClosingShiftHistoryActionsCell id={props.data[props.row.index].guid} list={props.data[props.row.index]}/>,
   },
 ]
 

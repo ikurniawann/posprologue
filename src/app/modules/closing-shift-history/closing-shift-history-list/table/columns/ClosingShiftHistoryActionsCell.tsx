@@ -6,17 +6,15 @@ import { Link } from 'react-router-dom'
 import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../_metronic/helpers'
 import { useQueryResponse } from '../../core/QueryResponseProvider'
+import { List } from '@/app/modules/report-transaction/core/_models'
+import moment from 'moment'
 
 type Props = {
   id: string
-  status: string
+  list: List
 }
-const actionEditDeleteStatus = ['Draft Request']
 
-const ClosingShiftHistoryActionsCell: FC<Props> = ({id, status}) => {
-  // const {setItemIdForUpdate} = useListView()
-  const {request} = useQueryResponse()
-  const queryClient = useQueryClient()
+const ClosingShiftHistoryActionsCell: FC<Props> = ({id, list}) => {
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -24,69 +22,14 @@ const ClosingShiftHistoryActionsCell: FC<Props> = ({id, status}) => {
 
   const {swal} = useSwal()
 
-  // const deleteItem = useMutation(() => deleteTransferWithChild(id), {
-  //   // 💡 response of the mutation is passed to onSuccess
-  //   onSuccess: () => {
-  //     // ✅ update detail view directly
-  //     queryClient.invalidateQueries([`${QUERIES.TRANSFER_LIST}-${JSON.stringify(request)}`])
-  //   },
-  // })
-
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link to={`/apps/closing-shift-history/detail/${id}`} className='link-primary'>
+        <Link to={`/apps/closing-shift-history/detail/${id}/${moment(list?.start_date_transaction).format('yyyy-MM-DD')}/${moment(list?.end_date_transaction).format('yyyy-MM-DD')}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
         </Link>
-        {actionEditDeleteStatus.includes(status) && (
-          <>
-            <Link to={`#`} className='link-primary'>
-              <a
-                href='#'
-                className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
-              >
-                <KTIcon iconName='pencil' className='fs-3 text-primary' />
-              </a>
-            </Link>
-            {/* <button
-              className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
-              type='button'
-              onClick={() => {
-                swal
-                  ?.fire({
-                    html: 'Apakah anda yakin ingin menghapus data ini?',
-                    icon: 'warning',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ya, hapus!',
-                    cancelButtonText: 'Tidak, batal',
-                    showCancelButton: true,
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-danger',
-                      cancelButton: 'btn fw-bold btn-active-light-primary',
-                    },
-                  })
-                  .then(async (value) => {
-                    if (value.isConfirmed) {
-                      // await deleteItem.mutateAsync()
-                      swal.fire({
-                        title: 'Data berhasil dihapus',
-                        icon: 'success',
-                        buttonsStyling: false,
-                        confirmButtonText: 'Ok, mengerti!',
-                        customClass: {
-                          confirmButton: 'btn fw-bold btn-primary',
-                        },
-                      })
-                    }
-                  })
-              }}
-            >
-              <KTIcon iconName='trash' className='fs-3 text-danger' />
-            </button> */}
-          </>
-        )}
       </div>
       {/* end::Menu */}
     </>
