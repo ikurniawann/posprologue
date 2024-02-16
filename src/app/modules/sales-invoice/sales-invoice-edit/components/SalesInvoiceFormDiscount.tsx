@@ -43,21 +43,6 @@ const SalesInvoiceFormDiscount: React.FC<Props> = ({ readOnly, currents, onChang
             vat = 0
         }
 
-        if (name === 'item' && current.item !== 'Revenue Share to Hotel' && value === 'Revenue Share to Hotel') {
-            updatedItems[index] = { ...current, amount: current.amount - current.amount };
-            current = updatedItems[index];
-            vat = parseInt(current?.amount?.toString() ?? '0') + parseInt(current?.tax?.toString() ?? '0')
-            if (isNaN(vat)) {
-                vat = 0
-            }
-        }
-
-        if (name === 'amount' && current.item === 'Revenue Share to Hotel') {
-            updatedItems[index] = { ...current, item: '' };
-            current = updatedItems[index];
-        }
-
-
         updatedItems[index] = {
             ...current, [name]: name === 'item' ? value :
                 name === 'tax' ? parseInt(value?.target?.value ?? '0') : value.target.value, vat: vat

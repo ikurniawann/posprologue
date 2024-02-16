@@ -37,9 +37,14 @@ const salesInvoiceColumns: ReadonlyArray<Column<SalesInvoice>> = [
     Header: (props) => <SalesInvoiceCustomHeader tableProps={props} title='Invoice Aging' className='min-w-125px' />,
     id: 'invoice_aging',
     Cell: (props) => {
-      const daysBetween = moment(props.data[props.row.index].invoice_due_date).diff(moment(props.data[props.row.index].invoice_date), 'days');
+      const status = props.data[props.row.index]?.status?.toLowerCase()
+      let daysBetween = moment(props.data[props.row.index].invoice_due_date).diff(moment(props.data[props.row.index].invoice_date), 'days');
 
-      return <label>{daysBetween} Day</label>
+      if(status === 'payment completed'){
+        
+      }
+
+      return <label>{status === 'draft' ||  status === 'deleted' ? '-' : (daysBetween + ' Day')}</label>
     }
   },
   {
