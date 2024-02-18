@@ -10,6 +10,8 @@ export interface GeneralLedger {
   total_debit?: number;
   total_credit?: number;
   total_balance?: number;
+  beginning_balance?: number;
+  ending_balance?: number;
 }
 
 export interface CategoryData {

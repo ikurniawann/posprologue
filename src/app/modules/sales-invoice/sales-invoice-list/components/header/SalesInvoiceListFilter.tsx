@@ -9,6 +9,7 @@ import { FilterDropdownOutlet } from '@/app/modules/purchase-order/purchase-orde
 import { initialFilter } from '../../../core/_models'
 import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
 
 const optionsStatusInvoice = [
   { value: 'draft', label: 'Draft' },
@@ -20,13 +21,15 @@ const optionsStatusInvoice = [
 
 const ChartOfAccountListFilter = () => {
 
-  const {updateState} = useQueryRequest()
-  
+  const { updateState } = useQueryRequest()
+
   const startDateRef = useRef<any>()
   const endDateRef = useRef<any>()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [outlet, setOutlet] = useState<any>(null)
-  
+  const [startDateRequest, setStartDateRequest] = useState<moment.Moment>(moment().startOf('month'))
+  const [endDateRequest, setEndDateRequest] = useState<moment.Moment>(moment().endOf('month'))
+
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
@@ -53,6 +56,17 @@ const ChartOfAccountListFilter = () => {
     })
   }
 
+  const handleCallbackTransaction = (start: moment.Moment, end: moment.Moment) => {
+    setStartDateRequest(start)
+    setEndDateRequest(end)
+    setFilterValue({
+      ...filterValue,
+      set_transaction_start_date_range: Boolean(start),
+      transaction_start_date_from: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      transaction_start_date_to: end.local().format('yyyy-MM-DD[T]23:59:59[Z]'),
+    })
+  }
+
   return (
     <>
       {/* begin::Filter Button */}
@@ -62,6 +76,7 @@ const ChartOfAccountListFilter = () => {
         className='btn btn-light-primary'
         data-kt-menu-trigger='click'
         data-kt-menu-placement='bottom-end'
+        data-kt-menu-static='true'
       >
         <KTIcon iconName='filter' className='fs-2' />
         Filter
@@ -102,78 +117,69 @@ const ChartOfAccountListFilter = () => {
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>By Outlet:</label>
                 <FilterDropdownOutlet
-                    currentValue={outlet}
-                    onValueChange={(newValue) => {
-                      setOutlet(newValue)
-                      setFilterValue({
-                        ...filterValue,
-                        outlet_id: newValue?.value,
-                        set_outlet_id: Boolean(newValue),
-                      })
-                    }}
-                  />
+                  currentValue={outlet}
+                  onValueChange={(newValue) => {
+                    setOutlet(newValue)
+                    setFilterValue({
+                      ...filterValue,
+                      outlet_id: newValue?.value ?? '',
+                      set_outlet_id: Boolean(newValue),
+                    })
+                  }}
+                />
               </div>
               {/* end::Input group */}
-              {/* begin::Input group */}
               <div className='mb-10'>
-                <label className='form-label fs-6 fw-bold'>Start Date:</label>
-                <SingleDatePicker
-                    pickerRef={startDateRef}
-                    startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(start_date) => {
-                      setFilterValue({...filterValue, transaction_end_date_to: moment(start_date).format('yyyy-MM-DD')})
-                    }}
-                    placeholder='Select start date'
-                    customInput={
-                      <div className='position-relative w-100'>
-                        <span
-                          className={clsx('form-control w-100 pe-10')}
-                          style={{zIndex: 1}}
-                        >
-                          {filterValue?.transaction_start_date_from
-                            ? moment(filterValue?.transaction_start_date_from).format('DD MMMM yyyy')
-                            : moment().format('DD MMMM yyyy')}
-                        </span>
+                <label className='form-label fs-6 fw-bold'>Transaction Date:</label>
+                <div className='d-flex align-items-center position-relative w-100'>
+                <DateRangePicker
+                      initialSettings={{
+                        startDate: startDateRequest
+                          ? startDateRequest.format('MM/DD/yyyy')
+                          : moment().format('MM/DD/yyyy'),
+                        endDate: endDateRequest
+                          ? endDateRequest.format('MM/DD/yyyy')
+                          : moment().format('MM/DD/yyyy'),
+                        ranges: {
+                          Today: [moment().toDate(), moment().toDate()],
+                          Yesterday: [
+                            moment().subtract(1, 'days').toDate(),
+                            moment().subtract(1, 'days').toDate(),
+                          ],
+                          'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                          'Last 30 Days': [
+                            moment().subtract(29, 'days').toDate(),
+                            moment().toDate(),
+                          ],
+                          'This Month': [
+                            moment().startOf('month').toDate(),
+                            moment().endOf('month').toDate(),
+                          ],
+                          'Last Month': [
+                            moment().subtract(1, 'month').startOf('month').toDate(),
+                            moment().subtract(1, 'month').endOf('month').toDate(),
+                          ],
+                        },
+                      }}
+                      onCallback={handleCallbackTransaction}
+                    >
+                      <div className={clsx('position-relative w-100')}>
+                        <span className='form-control form-control-solid w-100'>{`${startDateRequest.format(
+                          'DD/MM/yyyy'
+                        )} - ${endDateRequest.format('DD/MM/yyyy')}`}</span>
                         <input
                           type='text'
-                          className='position-absolute form-control w-100 h-100 pe-10'
-                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
+                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
                           readOnly={true}
                         />
+                        <i
+                          className='bi bi-calendar fs-3 position-absolute me-5 end-0'
+                          style={{ top: 12 }}
+                        ></i>
                       </div>
-                    }
-                  />
-              </div>
-              {/* end::Input group */}
-              {/* begin::Input group */}
-              <div className='mb-10'>
-                <label className='form-label fs-6 fw-bold'>End Date:</label>
-                <SingleDatePicker
-                    pickerRef={endDateRef}
-                    startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(end_date) => {
-                      setFilterValue({...filterValue, transaction_end_date_to: moment(end_date).format('yyyy-MM-DD')})
-                    }}
-                    placeholder='Select end date'
-                    customInput={
-                      <div className='position-relative w-100'>
-                        <span
-                          className={clsx('form-control w-100 pe-10')}
-                          style={{zIndex: 1}}
-                        >
-                          {filterValue?.transaction_end_date_to
-                            ? moment(filterValue?.transaction_end_date_to).format('DD MMMM yyyy')
-                            : moment().format('DD MMMM yyyy')}
-                        </span>
-                        <input
-                          type='text'
-                          className='position-absolute form-control w-100 h-100 pe-10'
-                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
-                          readOnly={true}
-                        />
-                      </div>
-                    }
-                  />
+                    </DateRangePicker>
+                </div>
               </div>
             </div>
           </PropagateWrapper>

@@ -20,6 +20,9 @@ const PrivateRoutes = () => {
   const TransactionHistoryPage = lazy(
     () => import('../modules/transaction-history/TransactionHistoryPage')
   )
+  const ClosingShiftHistoryPage = lazy(
+    () => import('../modules/closing-shift-history/ClosingShiftHistoryPage')
+  )
   const TransactionReportPage = lazy(
     () => import('../modules/report-transaction/TransactionReportPage')
   )
@@ -311,6 +314,7 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <TransactionReportPage />
               <TransactionHistoryPage />
+              <ClosingShiftHistoryPage />
             </SuspensedView>
           }
         />

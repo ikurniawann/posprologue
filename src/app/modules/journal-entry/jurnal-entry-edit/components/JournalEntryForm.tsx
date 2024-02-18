@@ -222,7 +222,7 @@ const JournalEntryForm: FC = () => {
                 <label className='required form-label'>Journal Date</label>
                 <div className='d-flex align-items-center position-relative w-100'>
                   <SingleDatePicker
-                    startDate={moment().format('MM/dd/yyyy')}
+                    startDate={moment().local().format('MM/DD/yyyy')}
                     onCallback={(start) => {
                       setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })
                     }}

@@ -42,6 +42,10 @@ const paymentInvoiceInitialValue = {
     service_share_partner: 0,
     total_tax: 0,
     total_service: 0,
+    total_walk_in: 0,
+    total_guest_hotel: 0,
+    total_cabin: 0,
+    total_in_room: 0
   },
   transaction_id: [
     '',
@@ -82,6 +86,10 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
         service_share_partner: reportTransactionResponse?.transaction_summary?.service_share_partner || 0,
         total_tax: reportTransactionResponse?.transaction_summary?.total_tax || 0,
         total_service: reportTransactionResponse?.transaction_summary?.total_service || 0,
+        total_walk_in: reportTransactionResponse?.transaction_summary?.total_walk_in || 0,
+        total_guest_hotel: reportTransactionResponse?.transaction_summary?.total_guest_hotel || 0,
+        total_cabin: reportTransactionResponse?.transaction_summary?.total_cabin || 0,
+        total_in_room: reportTransactionResponse?.transaction_summary?.total_in_room || 0,
       }
       
       closingReportTransaction({...values, close_date: (values.close_date? (values.close_date.replaceAll('T00:00:00.000Z', '') + 'T00:00:00.000Z') : (moment().format('YYYY-MM-DD').replaceAll('T00:00:00.000Z', '')+'T00:00:00.000Z'))})

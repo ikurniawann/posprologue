@@ -26,7 +26,7 @@ const SalesInvoiceForm: FC = () => {
   const sumAdditional = salesInvoice?.additional?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
   const sumDiscount = salesInvoice?.discount?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
 
-  const sumGrandTotal = (summary?.total_revenue_share_to_outlet ?? 0) + (summary?.total_service_share_to_outlet ?? 0) + (sumAdditional ?? 0) - (summary?.total_service_share_to_partner ?? 0) - (sumDiscount ?? 0)
+  const sumGrandTotal = (summary?.total_revenue_share_to_outlet ?? 0) + (summary?.total_service_share_to_outlet ?? 0)
 
   const { data: response } = useQuery(
     `${QUERIES.SALES_INVOICE_LIST}-invoice-${id}`,
@@ -57,7 +57,19 @@ const SalesInvoiceForm: FC = () => {
     if (response) {
       const data = response?.response?.data
       setSalesInvoice(data!)
-      getClosedShiftList(data!)
+      const summaryData = {
+        total_tax: data?.tax,
+        total_service: data?.service_fee,
+        total_revenue_onhand: data?.revenue,
+        total_revenue_exclude_tax_service: data?.revenue_excluded_tax_service,
+        total_grandtotal: data?.grand_total,
+        total_revenue_share_to_outlet: data?.revenue_share_outlet,
+        total_revenue_share_to_partner: data?.revenue_share_partner,
+        total_service_share_to_outlet: data?.service_share_outlet,
+        total_service_share_to_partner: data?.service_share_partner
+      }
+      setSummary(summaryData)
+      // getClosedShiftList(data!)
     }
   }, [response])
 
@@ -70,12 +82,6 @@ const SalesInvoiceForm: FC = () => {
         start_date: moment(salesInvoice.invoice_date).toDate(),
         end_date: moment(salesInvoice.invoice_due_date).toDate()
       })
-      // const res = await getReportTransactionCloseds({
-      //   set_outlet_guid: false,
-      //   outlet_guid: [salesInvoice?.outlet?.id!],
-      //   start_date: moment('2023-12-01T08:00:00Z').toDate(),
-      //   end_date: moment('2023-12-28T23:00:00Z').toDate()
-      // })
 
       setSummary(res?.response?.data?.summary ? res?.response?.data?.summary[0] : null!)
 
@@ -385,6 +391,30 @@ const SalesInvoiceForm: FC = () => {
                       {salesInvoice?.outlet?.address ?? '-'}
                     </div>
                   </div>
+                  <div className='mb-6'>
+                    <div className='fw-semibold text-gray-600 fs-7'>
+                      Organization Name:
+                    </div>
+                    <div className='fw-bold text-gray-800 fs-6'>
+                      {salesInvoice?.outlet?.organization?.name ?? '-'}
+                    </div>
+                  </div>
+                  <div className='mb-6'>
+                    <div className='fw-semibold text-gray-600 fs-7'>
+                      Bank:
+                    </div>
+                    <div className='fw-bold text-gray-800 fs-6'>
+                      {salesInvoice?.outlet?.organization?.bank_name ?? '-'}
+                    </div>
+                  </div>
+                  <div className='mb-6'>
+                    <div className='fw-semibold text-gray-600 fs-7'>
+                      Bank Account:
+                    </div>
+                    <div className='fw-bold text-gray-800 fs-6'>
+                      {salesInvoice?.outlet?.organization?.bank_account ?? '-'}
+                    </div>
+                  </div>
                   {/*end::Item*/}
                   {/*begin::Item*/}
                   {/* <div className='mb-6'>
@@ -550,12 +580,12 @@ const SalesInvoiceForm: FC = () => {
                     </div>
                   </div>}
                   {/*begin::Item*/}
-                  <div className='d-flex flex-stack mb-3'>
+                  {/* <div className='d-flex flex-stack mb-3'> */}
                     {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Additional</div>
+                    {/* <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Additional</div> */}
                     {/*end::Code*/}
                     {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                    {/* <div className='text-end fw-bold fs-6 text-gray-800'>
                       Rp. <IntlProvider locale='id'>
                         <FormattedNumber
                           value={
@@ -563,19 +593,19 @@ const SalesInvoiceForm: FC = () => {
                           }
                         />
                       </IntlProvider>
-                    </div>
+                    </div> */}
                     {/*end::Label*/}
-                  </div>
+                  {/* </div> */}
                   {/*end::Item*/}
                   {/*begin::Item*/}
-                  <div
+                  {/* <div
                     className='d-flex flex-stack mb-3 border-bottom-dashed w-100 pb-3'
-                    style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}>
+                    style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}> */}
                     {/*begin::Code*/}
-                    <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Discount</div>
+                    {/* <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Discount</div> */}
                     {/*end::Code*/}
                     {/*begin::Label*/}
-                    <div className='text-end fw-bold fs-6 text-gray-800'>
+                    {/* <div className='text-end fw-bold fs-6 text-gray-800'>
                       Rp. <IntlProvider locale='id'>
                         <FormattedNumber
                           value={
@@ -583,9 +613,9 @@ const SalesInvoiceForm: FC = () => {
                           }
                         />
                       </IntlProvider>
-                    </div>
+                    </div> */}
                     {/*end::Label*/}
-                  </div>
+                  {/* </div> */}
                   {/*end::Item*/}
                   {/*begin::Item*/}
                   <div className='d-flex flex-stack  mb-3'>

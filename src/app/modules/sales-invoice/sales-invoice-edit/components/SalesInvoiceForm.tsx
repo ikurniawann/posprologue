@@ -172,7 +172,7 @@ const loadOutlet = async (inputValue: any, page: number) => {
   }
 }
 
-const loadOptionsOutlet: any = async (q, _, additional) => {
+const loadOptionsOutlet: any = async (q: any, _: any, additional: { page: any }) => {
   const { page } = additional!
   const { options: responseOptions, hasMore } = await loadOutlet(q, page)
 
@@ -217,7 +217,7 @@ const loadPartnerOrganization = async (inputValue: any, page: number) => {
   }
 }
 
-const loadOptionsPartnerOrganization: any = async (q, _, additional) => {
+const loadOptionsPartnerOrganization: any = async (q: any, _: any, additional: { page: any }) => {
   const { page } = additional!
   const { options: responseOptions, hasMore } = await loadPartnerOrganization(q, page)
 
@@ -319,7 +319,7 @@ const loadCoa = async (inputValue: any, page: number) => {
   }
 }
 
-const loadOptionsCoa: any = async (q, _, additional) => {
+const loadOptionsCoa: any = async (q: any, _: any, additional: { page: any }) => {
   const { page } = additional!
   const { options: responseOptions, hasMore } = await loadCoa(q, page)
 
@@ -404,18 +404,18 @@ const SalesInvoiceForm: FC = () => {
       values.service_fee = summary?.total_service || 0
       values.revenue = summary?.total_revenue_onhand || 0
       values.grand_total = sumGrandTotal || 0
-      values.revenue_share_outlet = summary?.total_revenue_share_to_outlet || 0
-      values.revenue_share_partner = summary?.total_revenue_share_to_partner || 0
-      values.service_share_outlet = summary?.total_service_share_to_outlet || 0
-      values.service_share_partner = summary?.total_service_share_to_partner || 0
+      values.revenue_share_outlet = values.status === 'draft'? sumTotalRevenueShareOutletDraft : (sumTotalRevenueShareOutlet || 0)
+      values.revenue_share_partner = values.status === 'draft'? sumTotalRevenueShareHotelDraft :(sumTotalRevenueShareHotel || 0)
+      values.service_share_outlet = values.status === 'draft'? sumTotalServiceShareOutletDraft :(sumTotalServiceShareOutlet || 0)
+      values.service_share_partner = values.status === 'draft'? sumTotalServiceShareHotelDraft :(sumTotalServiceShareHotel || 0)
       values.revenue_excluded_tax_service = summary?.total_revenue_exclude_tax_service || 0
       values.outstanding = sumGrandTotal || 0
       values.invoice_detail = closedShift?.list ?? []
       values.total_additional = sumAdditional
       values.total_discount = sumDiscount
 
-      // values.invoice_additional = values.invoice_additional.filter((detail) => detail.item)
-      // values.invoice_discount = values.invoice_discount.filter((detail) => detail.item)
+      values.invoice_additional = values.invoice_additional.filter((detail: { item: any }) => detail?.item)
+      values.invoice_discount = values.invoice_discount.filter((detail: { item: any }) => detail?.item)
 
       if (!id) {
         createSalesInvoice(values)
@@ -454,21 +454,35 @@ const SalesInvoiceForm: FC = () => {
 
   const { values, errors, handleSubmit, setValues, isSubmitting, setSubmitting } = formik
 
-  const sumGrandTotal =
-    (summary?.total_revenue_share_to_outlet ?? 0) +
-    (summary?.total_service_share_to_outlet ?? 0) +
-    (sumAdditional ?? 0) -
-    (summary?.total_service_share_to_partner ?? 0) -
-    (sumDiscount ?? 0)
+  const sumTotalRevenueShareOutlet = enabledQuery && salesInvoice?.status !== 'draft' ? summary?.total_revenue_share_to_outlet : (((summary?.total_revenue_share_to_outlet ?? 0) +
+    getTotalAdditional('Revenue Share to Outlet')) - getTotalDiscount('Revenue Share to Outlet'))
+  const sumTotalRevenueShareHotel = enabledQuery? summary?.total_revenue_share_to_partner : (((summary?.total_revenue_share_to_partner ?? 0) +
+    getTotalAdditional('Revenue Share to Hotel')) - getTotalDiscount('Revenue Share to Hotel'))
+  const sumTotalServiceShareOutlet = enabledQuery? summary?.total_service_share_to_outlet : (((summary?.total_service_share_to_outlet ?? 0) +
+    getTotalAdditional('Service Charge to Outlet')) - getTotalDiscount('Service Charge to Outlet'))
+  const sumTotalServiceShareHotel = enabledQuery? summary?.total_service_share_to_partner : (((summary?.total_service_share_to_partner ?? 0) +
+    getTotalAdditional('Service Charge to Hotel')) - getTotalDiscount('Service Charge to Hotel'))
 
-  const sumGrandTotalFinal = ((sumGrandTotalFromShift ?? 0) + sumAdditional) - sumDiscount
+  const sumTotalRevenueShareOutletDraft = (sumTotalRevenueShareOutlet || 0) - getTotalAdditional('Revenue Share to Outlet') + getTotalDiscount('Revenue Share to Outlet')
+  const sumTotalRevenueShareHotelDraft = (sumTotalRevenueShareHotel || 0) - getTotalAdditional('Revenue Share to Hotel') + getTotalDiscount('Revenue Share to Hotel')
+  const sumTotalServiceShareOutletDraft = (sumTotalServiceShareOutlet || 0) - getTotalAdditional('Service Charge to Outlet') + getTotalDiscount('Service Charge to Outlet')
+  const sumTotalServiceShareHotelDraft = (sumTotalServiceShareHotel || 0) - getTotalAdditional('Service Charge to Hotel') + getTotalDiscount('Service Charge to Hotel')
+
+  const sumGrandTotal =
+    (sumTotalRevenueShareOutlet ?? 0) +
+    (sumTotalServiceShareOutlet ?? 0)
+    // (sumAdditional ?? 0) -
+    // (sumTotalServiceShareHotel ?? 0)
+    // (sumDiscount ?? 0)
+  const sumGrandTotalFinal = ((sumGrandTotalFromShift ?? 0))
+  // const sumGrandTotalFinal = ((sumGrandTotalFromShift ?? 0) + sumAdditional) - sumDiscount
 
   const getValue = useMemo(() => {
     const inNum = parseFloat(removeDots(valuePayment.Amount?.toString() || '0'))
     return formatRupiah(inNum ?? 0)
   }, [valuePayment.Amount])
 
-  const handleAmount = (event) => {
+  const handleAmount = (event: { target: { value: string } }) => {
     let value = parseFloat(event.target.value?.replaceAll('.', ''))
     if (isNaN(value)) {
       value = 0
@@ -510,12 +524,16 @@ const SalesInvoiceForm: FC = () => {
   }, [])
 
   useEffect(() => {
-    const sumAdditional = values?.invoice_additional?.reduce(
-      (accumulator, currentValue) => accumulator + currentValue?.vat!,
+    const sumAdditional = values?.invoice_additional?.filter((item: { item: any }) =>
+      item?.item
+    )?.reduce(
+      (accumulator: any, currentValue: { vat: any }) => accumulator + currentValue?.vat!,
       0
     )
-    const sumDiscount = values?.invoice_discount?.reduce(
-      (accumulator, currentValue) => accumulator + currentValue?.vat!,
+    const sumDiscount = values?.invoice_discount?.filter((item: { item: any }) =>
+      item?.item
+    )?.reduce(
+      (accumulator: any, currentValue: { vat: any }) => accumulator + currentValue?.vat!,
       0
     )
     setSumAdditional(sumAdditional)
@@ -575,7 +593,7 @@ const SalesInvoiceForm: FC = () => {
         total_service_share_to_outlet: data?.service_share_outlet,
         total_service_share_to_partner: data?.service_share_partner
       }
-      setValuePayment({...valuePayment, Amount: data?.outstanding || 0})
+      setValuePayment({ ...valuePayment, Amount: data?.outstanding || 0 })
       setSummary(summaryData)
 
     }
@@ -631,15 +649,39 @@ const SalesInvoiceForm: FC = () => {
     } catch (error) { }
   }
 
-  const onDrop = useCallback((acceptedFiles) => {
+  function getTotalAdditional(title: string) {
+
+    const total = values?.invoice_additional?.filter((item: { item: any, id: any }) =>
+      item?.item === title
+    )?.reduce(
+      (accumulator: any, currentValue: { vat: any }) => accumulator + currentValue?.vat!,
+      0
+    )
+
+    return total
+  }
+
+  function getTotalDiscount(title: string) {
+
+    const total = values?.invoice_discount?.filter((item: { item: any, id: any }) =>
+      item?.item === title
+    )?.reduce(
+      (accumulator: any, currentValue: { vat: any }) => accumulator + currentValue?.vat!,
+      0
+    )
+
+    return total
+  }
+
+  const onDrop = useCallback((acceptedFiles: any) => {
     processFile(acceptedFiles)
   }, [])
 
   const { getInputProps } = useDropzone({ onDrop })
 
-  const processFile = async (acceptedFiles) => {
+  const processFile = async (acceptedFiles: any[]) => {
     const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
+      acceptedFiles.map((file: Blob) => {
         return new Promise((resolve) => {
           const reader = new FileReader()
 
@@ -891,7 +933,7 @@ const SalesInvoiceForm: FC = () => {
               </div>
             </div>
           </div>
-          <div ref={additionalRef}>
+          <div>
             <SalesInvoiceFormAddtionalData
               currents={additionals}
               readOnly={isReadOnly}
@@ -907,7 +949,7 @@ const SalesInvoiceForm: FC = () => {
               setValues({ ...values, invoice_discount: value })
             }}
           />
-          <div className='card card-flush py-4'>
+          <div className='card card-flush py-4' ref={additionalRef}>
             <div className='card-header'>
               <div className='card-title'>
                 <h2>Summary Invoice</h2>
@@ -1041,7 +1083,7 @@ const SalesInvoiceForm: FC = () => {
                             Rp.{' '}
                             <IntlProvider locale='id'>
                               <FormattedNumber
-                                value={summary?.total_revenue_share_to_outlet || 0}
+                                value={sumTotalRevenueShareOutlet || 0}
                               />
                             </IntlProvider>
                           </div>
@@ -1058,7 +1100,7 @@ const SalesInvoiceForm: FC = () => {
                             Rp.{' '}
                             <IntlProvider locale='id'>
                               <FormattedNumber
-                                value={summary?.total_revenue_share_to_partner || 0}
+                                value={sumTotalRevenueShareHotel || 0}
                               />
                             </IntlProvider>
                           </div>
@@ -1075,7 +1117,7 @@ const SalesInvoiceForm: FC = () => {
                             Rp.{' '}
                             <IntlProvider locale='id'>
                               <FormattedNumber
-                                value={summary?.total_service_share_to_outlet || 0}
+                                value={sumTotalServiceShareOutlet || 0}
                               />
                             </IntlProvider>
                           </div>
@@ -1095,7 +1137,7 @@ const SalesInvoiceForm: FC = () => {
                             Rp.{' '}
                             <IntlProvider locale='id'>
                               <FormattedNumber
-                                value={summary?.total_service_share_to_partner || 0}
+                                value={sumTotalServiceShareHotel || 0}
                               />
                             </IntlProvider>
                           </div>
@@ -1104,37 +1146,37 @@ const SalesInvoiceForm: FC = () => {
                       </div>
                     }
                     {/*begin::Item*/}
-                    <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Additional</div>
-                      {/*end::Code*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                    {/* <div className='d-flex flex-stack mb-3'> */}
+                    {/*begin::Code*/}
+                    {/* <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Additional</div> */}
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    {/* <div className='text-end fw-bold fs-6 text-gray-800'>
                         Rp.{' '}
                         <IntlProvider locale='id'>
                           <FormattedNumber value={sumAdditional || 0} />
                         </IntlProvider>
-                      </div>
-                      {/*end::Label*/}
-                    </div>
+                      </div> */}
+                    {/*end::Label*/}
+                    {/* </div> */}
                     {/*end::Item*/}
                     {/*begin::Item*/}
-                    <div
+                    {/* <div
                       className='d-flex flex-stack mb-3 border-bottom-dashed w-100 pb-3'
                       style={{ borderColor: '#ccc', borderWidth: '1px', flex: 1 }}
-                    >
-                      {/*begin::Code*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Discount</div>
-                      {/*end::Code*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>
+                    > */}
+                    {/*begin::Code*/}
+                    {/* <div className='fw-semibold pe-10 text-gray-600 fs-7'>Total Discount</div> */}
+                    {/*end::Code*/}
+                    {/*begin::Label*/}
+                    {/* <div className='text-end fw-bold fs-6 text-gray-800'>
                         Rp.{' '}
                         <IntlProvider locale='id'>
                           <FormattedNumber value={sumDiscount || 0} />
                         </IntlProvider>
-                      </div>
-                      {/*end::Label*/}
-                    </div>
+                      </div> */}
+                    {/*end::Label*/}
+                    {/* </div> */}
                     {/*end::Item*/}
                     {/*begin::Item*/}
                     <div className='d-flex flex-stack  mb-3'>
