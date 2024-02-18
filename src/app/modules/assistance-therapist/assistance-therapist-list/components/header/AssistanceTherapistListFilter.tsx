@@ -31,18 +31,26 @@ const AssistanceTherapistListFilter = () => {
   useEffect(() => {
     MenuComponent.reinitialization()
 
+    // updateState({
+    //   filter: {
+    //     ...initialFilterAssistanceTherapist.filter,
+    //     set_employee_guid: Boolean(
+    //       currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+    //     ),
+    //     employee_guid_value:
+    //       currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+    //         ? currentUser?.detail_data?.guid
+    //           ? [currentUser?.detail_data?.guid]
+    //           : []
+    //         : [],
+    //   },
     updateState({
       filter: {
         ...initialFilterAssistanceTherapist.filter,
-        set_employee_guid: Boolean(
-          currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-        ),
-        employee_guid_value:
-          currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-            ? currentUser?.detail_data?.guid
-              ? [currentUser?.detail_data?.guid]
-              : []
-            : [],
+        set_employee_guid: true,
+        employee_guid_value: currentUser?.detail_data?.guid
+        ? [currentUser?.detail_data?.guid]
+        : [],
       },
       ...updateState,
     })
@@ -52,30 +60,38 @@ const AssistanceTherapistListFilter = () => {
     setFilterValue(initialFilterAssistanceTherapist.filter)
     setFilterValue({
       ...filterValue,
-      set_employee_guid: Boolean(
-        currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-      ),
-      employee_guid_value:
-        currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-          ? currentUser?.detail_data?.guid
-            ? [currentUser?.detail_data?.guid]
-            : []
-          : [],
+      // set_employee_guid: Boolean(
+      //   currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+      // ),
+      // employee_guid_value:
+      //   currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+      //     ? currentUser?.detail_data?.guid
+      //       ? [currentUser?.detail_data?.guid]
+      //       : []
+      //     : [],
+      set_employee_guid: true,
+      employee_guid_value: currentUser?.detail_data?.guid
+      ? [currentUser?.detail_data?.guid]
+      : [], 
     })
     setOutlet(null)
     setStatus([])
     updateState({
       filter: {
         ...initialFilterAssistanceTherapist.filter,
-        set_employee_guid: Boolean(
-          currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-        ),
-        employee_guid_value:
-          currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-            ? currentUser?.detail_data?.guid
-              ? [currentUser?.detail_data?.guid]
-              : []
-            : [],
+        // set_employee_guid: Boolean(
+        //   currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+        // ),
+        // employee_guid_value:
+        //   currentUser?.detail_data?.job?.job_id === 'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+        //     ? currentUser?.detail_data?.guid
+        //       ? [currentUser?.detail_data?.guid]
+        //       : []
+        //     : [],
+        set_employee_guid: true,
+        employee_guid_value: currentUser?.detail_data?.guid
+        ? [currentUser?.detail_data?.guid]
+        : [],
       },
       page: 1,
       ...updateState,
@@ -121,17 +137,21 @@ const AssistanceTherapistListFilter = () => {
                   setOutlet(newValue)
                   setFilterValue({
                     ...filterValue,
-                    set_employee_guid: Boolean(
-                      currentUser?.detail_data?.job?.job_id ===
-                        'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-                    ),
-                    employee_guid_value:
-                      currentUser?.detail_data?.job?.job_id ===
-                      'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-                        ? currentUser?.detail_data?.guid
-                          ? [currentUser?.detail_data?.guid]
-                          : []
-                        : [],
+                    // set_employee_guid: Boolean(
+                    //   currentUser?.detail_data?.job?.job_id ===
+                    //     'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+                    // ),
+                    // employee_guid_value:
+                    //   currentUser?.detail_data?.job?.job_id ===
+                    //   'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+                    //     ? currentUser?.detail_data?.guid
+                    //       ? [currentUser?.detail_data?.guid]
+                    //       : []
+                    //     : [],
+                    set_employee_guid: true,
+                    employee_guid_value: currentUser?.detail_data?.guid
+                    ? [currentUser?.detail_data?.guid]
+                    : [],
                     set_outlet_guid_before: Boolean(newValue?.length),
                     outlet_guid_before_value: newValue?.map((x) => x.value),
                   })
@@ -150,17 +170,21 @@ const AssistanceTherapistListFilter = () => {
                   setStatus(newValue)
                   setFilterValue({
                     ...filterValue,
-                    set_employee_guid: Boolean(
-                      currentUser?.detail_data?.job?.job_id ===
-                        'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-                    ),
-                    employee_guid_value:
-                      currentUser?.detail_data?.job?.job_id ===
-                      'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
-                        ? currentUser?.detail_data?.guid
-                          ? [currentUser?.detail_data?.guid]
-                          : []
-                        : [],
+                    // set_employee_guid: Boolean(
+                    //   currentUser?.detail_data?.job?.job_id ===
+                    //     'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+                    // ),
+                    // employee_guid_value:
+                    //   currentUser?.detail_data?.job?.job_id ===
+                    //   'b59e8f98-c046-4d69-8afc-8dc3d8cbb265'
+                    //     ? currentUser?.detail_data?.guid
+                    //       ? [currentUser?.detail_data?.guid]
+                    //       : []
+                    //     : [],
+                    set_employee_guid: true,
+                    employee_guid_value: currentUser?.detail_data?.guid
+                    ? [currentUser?.detail_data?.guid]
+                    : [],
                     set_status_perbantuan: Boolean(newValue?.length),
                     status_perbantuan_value: newValue?.map((x) => x.value),
                   })

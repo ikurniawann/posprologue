@@ -53,12 +53,12 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<List>> = [
     Header: (props) => (
       <ClosingShiftHistoryCustomHeader tableProps={props} title='Grand Total' className='min-w-125px' />
     ),
-    id: 'grand_total',
+    id: 'total_grandtotal',
     Cell: ({ ...props }) => (
       <IntlProvider locale='id'>
         Rp <FormattedNumber
           value={
-            props.data[props.row.index]?.total_grand_total || 0
+            props.data[props.row.index]?.total_grandtotal || 0
           }
         />
       </IntlProvider>
