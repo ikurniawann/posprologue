@@ -9,7 +9,6 @@ import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
 import { CustomRow } from './columns/CustomRow'
 import { profitLossColumns } from './columns/_columns'
 import { useProfitLoss } from '../../core/RequestProvider'
-import { isFinite } from 'lodash'
 
 const ProfitLossTable = () => {
   const { setIncome } = useProfitLoss()
@@ -90,20 +89,21 @@ const ProfitLossTable = () => {
   const totalNonOperatingExpenses = parsingList?.find(e =>
     e.assets_liability === 'Non Operating Expenses'
   )?.total_liability ?? 0;
-
+  
+  
   let grossMargin = totalIncome - totalCost
-  let percentGrossMargin = (grossMargin / totalIncome) * 100
+  const percentGrossMarginMain = (grossMargin / totalIncome) * 100
   let grossOperatingProfit = grossMargin - totalLaborCostandRelatedExpense - totalOperatingExpense
-  let percentGrossOperatingProfit = (grossOperatingProfit / totalIncome) * 100
+  const percentGrossOperatingProfitMain = (grossOperatingProfit / totalIncome) * 100
   let netProfitLoss = (grossOperatingProfit + totalNonOperatingIncome) - totalNonOperatingExpenses
-  let percentNetProfitLoss = (netProfitLoss / totalIncome) * 100
-
-  grossMargin = isNaN(grossMargin)? 0 : 0
-  percentGrossMargin = isNaN(percentGrossMargin)? 0 : percentGrossMargin
+  const percentNetProfitLossMain = (netProfitLoss / totalIncome) * 100
+  
+  grossMargin = isNaN(grossMargin)? 0 : grossMargin
+  const percentGrossMargin = isNaN(percentGrossMarginMain)? 0 : percentGrossMarginMain
   grossOperatingProfit = isNaN(grossOperatingProfit)? 0 : grossOperatingProfit
-  percentGrossOperatingProfit = isNaN(percentGrossOperatingProfit)? 0 : percentGrossOperatingProfit
+  const percentGrossOperatingProfit = isNaN(percentGrossOperatingProfitMain)? 0 : percentGrossOperatingProfitMain
   netProfitLoss = isNaN(netProfitLoss)? 0 : netProfitLoss
-  percentNetProfitLoss = isNaN(percentNetProfitLoss)? 0 : percentNetProfitLoss
+  const percentNetProfitLoss = isNaN(percentNetProfitLossMain)? 0 : percentNetProfitLossMain
 
   useEffect(
     () => {
@@ -183,7 +183,7 @@ const ProfitLossTable = () => {
                         <span
                           className={total! < 0 ? 'h4 text-danger' : 'h4 text-primary'}
                           style={{ paddingLeft: '0.75rem' }}>
-                          {Number(isFinite(totalPercent)? 0 : totalPercent).toFixed(2)}%
+                          {Number(totalPercent === Infinity? 0 : totalPercent).toFixed(2)}%
                         </span>
                       </td>
                     </tr>
