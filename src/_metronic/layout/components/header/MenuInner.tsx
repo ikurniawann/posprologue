@@ -10,6 +10,8 @@ export function MenuInner() {
     <>
       <MenuItem title={intl.formatMessage({id: 'MENU.DASHBOARD'})} to='/dashboard' />
       <MenuItem title='Transaction History' to='/apps/transaction-history' />
+      <MenuItem title='Transaction Report' to='/apps/report-transaction' />
+      <MenuItem title='Closing Shift History' to='/apps/closing-shift-history' />
     </>
   )
 }
