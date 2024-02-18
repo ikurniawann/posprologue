@@ -404,10 +404,10 @@ const SalesInvoiceForm: FC = () => {
       values.service_fee = summary?.total_service || 0
       values.revenue = summary?.total_revenue_onhand || 0
       values.grand_total = sumGrandTotal || 0
-      values.revenue_share_outlet = sumTotalRevenueShareOutlet || 0
-      values.revenue_share_partner = sumTotalRevenueShareHotel || 0
-      values.service_share_outlet = sumTotalServiceShareOutlet || 0
-      values.service_share_partner = sumTotalServiceShareHotel || 0
+      values.revenue_share_outlet = values.status === 'draft'? sumTotalRevenueShareOutletDraft : (sumTotalRevenueShareOutlet || 0)
+      values.revenue_share_partner = values.status === 'draft'? sumTotalRevenueShareHotelDraft :(sumTotalRevenueShareHotel || 0)
+      values.service_share_outlet = values.status === 'draft'? sumTotalServiceShareOutletDraft :(sumTotalServiceShareOutlet || 0)
+      values.service_share_partner = values.status === 'draft'? sumTotalServiceShareHotelDraft :(sumTotalServiceShareHotel || 0)
       values.revenue_excluded_tax_service = summary?.total_revenue_exclude_tax_service || 0
       values.outstanding = sumGrandTotal || 0
       values.invoice_detail = closedShift?.list ?? []
@@ -454,22 +454,26 @@ const SalesInvoiceForm: FC = () => {
 
   const { values, errors, handleSubmit, setValues, isSubmitting, setSubmitting } = formik
 
+  const sumTotalRevenueShareOutlet = enabledQuery && salesInvoice?.status !== 'draft' ? summary?.total_revenue_share_to_outlet : (((summary?.total_revenue_share_to_outlet ?? 0) +
+    getTotalAdditional('Revenue Share to Outlet')) - getTotalDiscount('Revenue Share to Outlet'))
+  const sumTotalRevenueShareHotel = enabledQuery? summary?.total_revenue_share_to_partner : (((summary?.total_revenue_share_to_partner ?? 0) +
+    getTotalAdditional('Revenue Share to Hotel')) - getTotalDiscount('Revenue Share to Hotel'))
+  const sumTotalServiceShareOutlet = enabledQuery? summary?.total_service_share_to_outlet : (((summary?.total_service_share_to_outlet ?? 0) +
+    getTotalAdditional('Service Charge to Outlet')) - getTotalDiscount('Service Charge to Outlet'))
+  const sumTotalServiceShareHotel = enabledQuery? summary?.total_service_share_to_partner : (((summary?.total_service_share_to_partner ?? 0) +
+    getTotalAdditional('Service Charge to Hotel')) - getTotalDiscount('Service Charge to Hotel'))
+
+  const sumTotalRevenueShareOutletDraft = (sumTotalRevenueShareOutlet || 0) - getTotalAdditional('Revenue Share to Outlet') + getTotalDiscount('Revenue Share to Outlet')
+  const sumTotalRevenueShareHotelDraft = (sumTotalRevenueShareHotel || 0) - getTotalAdditional('Revenue Share to Hotel') + getTotalDiscount('Revenue Share to Hotel')
+  const sumTotalServiceShareOutletDraft = (sumTotalServiceShareOutlet || 0) - getTotalAdditional('Service Charge to Outlet') + getTotalDiscount('Service Charge to Outlet')
+  const sumTotalServiceShareHotelDraft = (sumTotalServiceShareHotel || 0) - getTotalAdditional('Service Charge to Hotel') + getTotalDiscount('Service Charge to Hotel')
+
   const sumGrandTotal =
-    (summary?.total_revenue_share_to_outlet ?? 0) +
-    (summary?.total_service_share_to_outlet ?? 0) +
+    (sumTotalRevenueShareOutlet ?? 0) +
+    (sumTotalServiceShareOutlet ?? 0)
     // (sumAdditional ?? 0) -
-    (summary?.total_service_share_to_partner ?? 0) -
-    0 // (sumDiscount ?? 0)
-
-  const sumTotalRevenueShareOutlet = ((summary?.total_revenue_share_to_outlet ?? 0) +
-    getTotalAdditional('Revenue Share to Outlet')) - getTotalDiscount('Revenue Share to Outlet')
-  const sumTotalRevenueShareHotel = ((summary?.total_revenue_share_to_partner ?? 0) +
-    getTotalAdditional('Revenue Share to Hotel')) - getTotalDiscount('Revenue Share to Hotel')
-  const sumTotalServiceShareOutlet = ((summary?.total_service_share_to_outlet ?? 0) +
-    getTotalAdditional('Service Charge to Outlet')) - getTotalDiscount('Service Charge to Outlet')
-  const sumTotalServiceShareHotel = ((summary?.total_service_share_to_partner ?? 0) +
-    getTotalAdditional('Service Charge to Hotel')) - getTotalDiscount('Service Charge to Hotel')
-
+    // (sumTotalServiceShareHotel ?? 0)
+    // (sumDiscount ?? 0)
   const sumGrandTotalFinal = ((sumGrandTotalFromShift ?? 0))
   // const sumGrandTotalFinal = ((sumGrandTotalFromShift ?? 0) + sumAdditional) - sumDiscount
 
@@ -647,7 +651,7 @@ const SalesInvoiceForm: FC = () => {
 
   function getTotalAdditional(title: string) {
 
-    const total = values?.invoice_additional?.filter((item: { item: any }) =>
+    const total = values?.invoice_additional?.filter((item: { item: any, id: any }) =>
       item?.item === title
     )?.reduce(
       (accumulator: any, currentValue: { vat: any }) => accumulator + currentValue?.vat!,
@@ -659,7 +663,7 @@ const SalesInvoiceForm: FC = () => {
 
   function getTotalDiscount(title: string) {
 
-    const total = values?.invoice_discount?.filter((item: { item: any }) =>
+    const total = values?.invoice_discount?.filter((item: { item: any, id: any }) =>
       item?.item === title
     )?.reduce(
       (accumulator: any, currentValue: { vat: any }) => accumulator + currentValue?.vat!,
