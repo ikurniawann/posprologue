@@ -128,6 +128,7 @@ const ClosingShiftHistoryListFilter = () => {
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Outlet:</label>
                   <FilterDropdownOutlet
+                    currentUser={currentUser!}
                     placeholder='Select Outlet'
                     currentValue={selectedOutletRequest || null}
                     onValueChange={(newValue) => {
@@ -138,10 +139,7 @@ const ClosingShiftHistoryListFilter = () => {
                         set_outlet_guid: Boolean(newValue),
                       })
                     }}
-                    isDisabled={Boolean(
-                      currentUser?.detail_data?.outlet?.outlet_id &&
-                      currentUser?.detail_data?.outlet?.outlet_name
-                    )}
+                    isDisabled={false}
                   />
                 </div>
               </div>
