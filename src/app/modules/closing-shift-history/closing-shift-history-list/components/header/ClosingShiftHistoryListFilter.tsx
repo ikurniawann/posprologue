@@ -1,5 +1,4 @@
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { useAuth } from '@/app/modules/auth'
 import clsx from 'clsx'
@@ -10,32 +9,25 @@ import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../core/QueryResponseProvider'
-import { initialFilter } from '../../core/_models'
-
-const optionsStatus = [
-  {value: 'Awaiting Payment', label: 'Awaiting Payment'},
-  {value: 'Completed', label: 'Completed'},
-  {value: 'Partialy Paid', label: 'Partialy Paid'},
-]
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { initialFilterClosed } from '@/app/modules/report-transaction/core/_models'
+import { useQueryClient } from 'react-query'
 
 const optionsClosedShift = [
-  {value: false, label: 'Open'},
-  {value: true, label: 'Closed'},
+  { value: true, label: 'Yes' },
+  { value: false, label: 'No' },
 ]
 
 const ClosingShiftHistoryListFilter = () => {
-  const {updateState, state} = useQueryRequest()
-  const {currentUser} = useAuth()
-  const [filterValue, setFilterValue] = useState(initialFilter)
-  const {isLoading} = useQueryResponse()
-  const [selectedStatus, setSelectedStatus] = useState<any>([])
+  const { updateState, state } = useQueryRequest()
+  const { currentUser } = useAuth()
+  const [filterValue, setFilterValue] = useState(initialFilterClosed)
+  const { isLoading } = useQueryResponse()
   const [selectedClosedShift, setSelectedClosedShift] = useState<any>(null)
   const [selectedOutletRequest, setSelectedOutletRequest] = useState<any>(null)
-  const [selectedOutletSource, setSelectedOutletSource] = useState<any>(null)
   const [startDateRequest, setStartDateRequest] = useState<moment.Moment>(moment().startOf('month'))
   const [endDateRequest, setEndDateRequest] = useState<moment.Moment>(moment().endOf('month'))
-  const [startDateTransfer, setStartDateTransfer] = useState<moment.Moment>(moment())
-  const [endDateTransfer, setEndDateTransfer] = useState<moment.Moment>(moment())
+  const queryClient = useQueryClient()
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -44,23 +36,21 @@ const ClosingShiftHistoryListFilter = () => {
       currentUser?.detail_data?.outlet?.outlet_id &&
       currentUser?.detail_data?.outlet?.outlet_name
     ) {
-      // setFilterValue({
-      //   ...initialFilter.filter,
-      //   param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
-      //     ? currentUser?.detail_data?.outlet?.outlet_id
-      //     : '',
-      //   set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-      // })
-      // updateState({
-      //   filter: {
-      //     ...initialFilter.filter,
-      //     param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
-      //       ? currentUser?.detail_data?.outlet?.outlet_id
-      //       : '',
-      //     set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-      //   },
-      //   ...updateState,
-      // })
+      setFilterValue({
+        ...initialFilterClosed,
+        outlet_guid: [currentUser?.detail_data?.outlet?.outlet_id
+          ? currentUser?.detail_data?.outlet?.outlet_id
+          : ''],
+        set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      })
+      updateState({
+          ...initialFilterClosed,
+          outlet_guid: [currentUser?.detail_data?.outlet?.outlet_id
+            ? currentUser?.detail_data?.outlet?.outlet_id
+            : ''],
+          set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        ...updateState,
+      })
       const selected = {
         label: currentUser?.detail_data?.outlet?.outlet_name,
         value: currentUser?.detail_data?.outlet?.outlet_id,
@@ -77,67 +67,25 @@ const ClosingShiftHistoryListFilter = () => {
     ) {
       setSelectedOutletRequest(null)
     }
-    setSelectedOutletSource(null)
-    setSelectedStatus([]) 
     setSelectedClosedShift(null)
     setStartDateRequest(moment().startOf('month'))
     setEndDateRequest(moment().endOf('month'))
-    setStartDateTransfer(moment().startOf('month'))
-    setEndDateTransfer(moment().endOf('month'))
 
-    // setFilterValue({
-    //   ...initialFilter,
-    //   param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
-    //     ? currentUser?.detail_data?.outlet?.outlet_id
-    //     : '',
-    //   set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-    // })
-
-    // updateState({
-    //   filter: {
-    //     ...initialFilter.filter,
-    //     param_outlet_guid: currentUser?.detail_data?.outlet?.outlet_id
-    //       ? currentUser?.detail_data?.outlet?.outlet_id
-    //       : '',
-    //     set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-    //   },
-    //   page: 1,
-    //   ...updateState,
-    // })
+    updateState(initialFilterClosed)
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: filterValue,
-    //   page: 1,
-    //   ...updateState,
-    // })
+    queryClient.invalidateQueries()
+    updateState(filterValue)
   }
 
   const onChangeSelected = (name: string) => (value) => {
-    if (name === 'status') {
-      setSelectedStatus(value)
-
-      let statusList: string[] = []
-      if (value) {
-        value.forEach((element) => {
-          statusList.push(element.value)
-        })
-      }
-
-      // setFilterValue({
-      //   ...filterValue,
-      //   set_status: Boolean(statusList.length > 0),
-      //   param_status: statusList,
-      // })
-    } else if (name === 'closedShift') {
+    if (name === 'isInvoiced') {
       setSelectedClosedShift(value)
-
-      // setFilterValue({
-      //   ...filterValue,
-      //   set_is_closed: Boolean(value),
-      //   is_closed: value ? value.value : false,
-      // })
+      setFilterValue({
+        ...filterValue,
+        is_invoiced: value?.value ?? false,
+      })
     }
   }
 
@@ -146,22 +94,8 @@ const ClosingShiftHistoryListFilter = () => {
     setEndDateRequest(end)
     setFilterValue({
       ...filterValue,
-      // set_start_transaction_date: Boolean(start),
-      // set_end_transaction_date: Boolean(end),
-      // param_start_transaction_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      // param_end_transaction_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-    })
-  }
-
-  const handleCallbackPayment = (start: moment.Moment, end: moment.Moment) => {
-    setStartDateTransfer(start)
-    setEndDateTransfer(end)
-    setFilterValue({
-      ...filterValue,
-      // set_start_payment_date: Boolean(start),
-      // set_end_payment_date: Boolean(end),
-      // param_start_payment_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      // param_end_payment_date: end.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      start_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      end_date: end.local().format('yyyy-MM-DD[T]23:59:59[Z]'),
     })
   }
 
@@ -192,69 +126,37 @@ const ClosingShiftHistoryListFilter = () => {
             <div className='row'>
               <div className='col-6'>
                 <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Transfer Number:</label>
-                  {/* <InputGroup
-                    placeholder='ID Transaction'
-                    value={filterValue?.param_transaction_number}
-                    onChange={(e) =>
-                      setFilterValue({
-                        ...filterValue,
-                        param_transaction_number: e.target.value,
-                        set_transaction_number: Boolean(e.target.value),
-                      })
-                    }
-                  /> */}
-                </div>
-              </div>
-
-              <div className='col-6'>
-                <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Status:</label>
-                  <DropdownSelect
-                    options={optionsStatus}
-                    isMulti
-                    value={selectedStatus}
-                    onChange={onChangeSelected('status')}
-                    placeholder='Select Status'
-                  />
-                </div>
-              </div>
-
-              <div className='col-6'>
-                <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Closed Shift:</label>
-                  <DropdownSelect
-                    options={optionsClosedShift}
-                    value={selectedClosedShift}
-                    onChange={onChangeSelected('closedShift')}
-                    placeholder='Select Closed Shift'
-                    isClearable
-                  />
-                </div>
-              </div>
-
-              {/* <div className='col-6'>
-                <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Outlet Request:</label>
+                  <label className='form-label fs-6 fw-bold'>Outlet:</label>
                   <FilterDropdownOutlet
-                    placeholder='Select Outlet Request'
+                    placeholder='Select Outlet'
                     currentValue={selectedOutletRequest || null}
                     onValueChange={(newValue) => {
                       setSelectedOutletRequest(newValue)
                       setFilterValue({
                         ...filterValue,
-                        outlet_request_guid: newValue ? newValue.value : '',
-                        set_outlet_request_guid: Boolean(newValue),
+                        outlet_guid: [newValue ? newValue.value : ''],
+                        set_outlet_guid: Boolean(newValue),
                       })
                     }}
                     isDisabled={Boolean(
                       currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
+                      currentUser?.detail_data?.outlet?.outlet_name
                     )}
                   />
                 </div>
-              </div> */}
-
+              </div>
+              <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Is Invoiced:</label>
+                  <DropdownSelect
+                    options={optionsClosedShift}
+                    value={selectedClosedShift}
+                    onChange={onChangeSelected('isInvoiced')}
+                    placeholder='Select Is Invoiced'
+                    isClearable
+                  />
+                </div>
+              </div>
               <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Transaction Date:</label>
@@ -263,10 +165,10 @@ const ClosingShiftHistoryListFilter = () => {
                       initialSettings={{
                         startDate: startDateRequest
                           ? startDateRequest.format('MM/DD/yyyy')
-                          : moment().startOf('month').format('MM/DD/yyyy'),
+                          : moment().format('MM/DD/yyyy'),
                         endDate: endDateRequest
                           ? endDateRequest.format('MM/DD/yyyy')
-                          : moment().endOf('month').format('MM/DD/yyyy'),
+                          : moment().format('MM/DD/yyyy'),
                         ranges: {
                           Today: [moment().toDate(), moment().toDate()],
                           Yesterday: [
@@ -297,87 +199,18 @@ const ClosingShiftHistoryListFilter = () => {
                         <input
                           type='text'
                           className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
-                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
                           readOnly={true}
                         />
                         <i
                           className='bi bi-calendar fs-3 position-absolute me-5 end-0'
-                          style={{top: 12}}
+                          style={{ top: 12 }}
                         ></i>
                       </div>
                     </DateRangePicker>
                   </div>
                 </div>
               </div>
-
-              {/* <div className='col-6'>
-                <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Outlet Source:</label>
-                  <FilterDropdownOutlet
-                    placeholder='Select Outlet Source'
-                    currentValue={selectedOutletSource || null}
-                    onValueChange={(newValue) => {
-                      setSelectedOutletSource(newValue)
-                      setFilterValue({
-                        ...filterValue,
-                        outlet_source_guid: newValue ? newValue.value : '',
-                        set_outlet_source_guid: Boolean(newValue),
-                      })
-                    }}
-                    isDisabled={false}
-                  />
-                </div>
-              </div> */}
-
-              {/* <div className='col-6'>
-                <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Payment Date:</label>
-                  <DateRangePicker
-                    initialSettings={{
-                      startDate: startDateTransfer
-                        ? startDateTransfer.format('MM/DD/yyyy')
-                        : moment().format('MM/DD/yyyy'),
-                      endDate: endDateTransfer
-                        ? endDateTransfer.format('MM/DD/yyyy')
-                        : moment().format('MM/DD/yyyy'),
-                      ranges: {
-                        Today: [moment().toDate(), moment().toDate()],
-                        Yesterday: [
-                          moment().subtract(1, 'days').toDate(),
-                          moment().subtract(1, 'days').toDate(),
-                        ],
-                        'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
-                        'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
-                        'This Month': [
-                          moment().startOf('month').toDate(),
-                          moment().endOf('month').toDate(),
-                        ],
-                        'Last Month': [
-                          moment().subtract(1, 'month').startOf('month').toDate(),
-                          moment().subtract(1, 'month').endOf('month').toDate(),
-                        ],
-                      },
-                    }}
-                    onCallback={handleCallbackPayment}
-                  >
-                    <div className={clsx('position-relative w-100')}>
-                      <span className='form-control form-control-solid w-100'>{`${startDateTransfer.format(
-                        'DD/MM/yyyy'
-                      )} - ${endDateTransfer.format('DD/MM/yyyy')}`}</span>
-                      <input
-                        type='text'
-                        className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
-                        style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
-                        readOnly={true}
-                      />
-                      <i
-                        className='bi bi-calendar fs-3 position-absolute me-5 end-0'
-                        style={{top: 12}}
-                      ></i>
-                    </div>
-                  </DateRangePicker>
-                </div>
-              </div> */}
             </div>
           </PropagateWrapper>
           <div className='d-flex justify-content-end'>

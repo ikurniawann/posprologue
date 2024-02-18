@@ -6,7 +6,7 @@ const ClosingShiftHistoryListHeader = () => {
   const {selected} = useListView()
   return (
     <div className='card-header border-0 pt-6'>
-      {/* <ClosingShiftHistoryListSearchComponent /> */} 
+      <ClosingShiftHistoryListSearchComponent /> 
       {/* begin::Card toolbar */}
       <div className='card-toolbar'>
         {/* begin::Group actions */}
