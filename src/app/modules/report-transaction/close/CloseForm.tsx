@@ -141,7 +141,7 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
               <label className='required form-label'>Cashier Closing Date</label>
               <div className='d-flex align-items-center position-relative w-100'>
                 <SingleDatePicker
-                  startDate={moment().format('MM/dd/yyyy')}
+                  startDate={moment().format('MM/DD/yyyy')}
                   placeholder='Select Date From'
                   onCallback={(start) => {
                     setFieldValue('close_date', moment(start).format('yyyy-MM-DD'))

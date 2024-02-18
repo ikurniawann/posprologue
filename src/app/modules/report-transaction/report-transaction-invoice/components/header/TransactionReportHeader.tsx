@@ -66,7 +66,7 @@ const TransactionReportHeader = () => {
             {/* <label className='required form-label'>From</label> */}
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
-                startDate={moment().format('MM/dd/yyyy HH:mm')}
+                startDate={moment().format('MM/DD/yyyy HH:mm')}
                 placeholder='Select Date From'
                 timePicker
                 onCallback={(start) => {
@@ -101,7 +101,7 @@ const TransactionReportHeader = () => {
             {/* <label className='required form-label'>To</label> */}
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
-                startDate={moment().format('MM/dd/yyyy HH:mm')}
+                startDate={moment().format('MM/DD/yyyy HH:mm')}
                 placeholder='Select Date To'
                 timePicker
                 onCallback={(to) => {

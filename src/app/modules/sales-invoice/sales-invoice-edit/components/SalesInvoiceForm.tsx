@@ -746,7 +746,7 @@ const SalesInvoiceForm: FC = () => {
                     initialSettings={{
                       singleDatePicker: !isReadOnly,
                       showDropdowns: !isReadOnly,
-                      startDate: moment().format('MM/dd/yyyy'),
+                      startDate: moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(start) => {
                       if (isReadOnly) {
@@ -778,7 +778,7 @@ const SalesInvoiceForm: FC = () => {
                     initialSettings={{
                       singleDatePicker: !isReadOnly,
                       showDropdowns: !isReadOnly,
-                      startDate: moment().format('MM/dd/yyyy'),
+                      startDate: moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(due_date) => {
                       if (isReadOnly) {
@@ -830,7 +830,7 @@ const SalesInvoiceForm: FC = () => {
                     initialSettings={{
                       singleDatePicker: !isReadOnly,
                       showDropdowns: !isReadOnly,
-                      startDate: moment().format('MM/dd/yyyy'),
+                      startDate: moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(start) => {
                       if (isReadOnly) {
@@ -874,7 +874,7 @@ const SalesInvoiceForm: FC = () => {
                     initialSettings={{
                       singleDatePicker: !isReadOnly,
                       showDropdowns: !isReadOnly,
-                      startDate: moment().format('MM/dd/yyyy'),
+                      startDate: moment().format('MM/DD/yyyy'),
                     }}
                     onCallback={(end) => {
                       if (isReadOnly) {

@@ -122,7 +122,7 @@ const PurchaseOrderInvoiceForm: FC = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
+                    startDate: moment().format('MM/DD/yyyy'),
                   }}
                   onCallback={(start) => {
                     // setForm({...form, booking_date: start})
@@ -147,7 +147,7 @@ const PurchaseOrderInvoiceForm: FC = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
+                    startDate: moment().format('MM/DD/yyyy'),
                   }}
                   onCallback={(start) => {
                     // setForm({...form, booking_date: start})
@@ -180,7 +180,7 @@ const PurchaseOrderInvoiceForm: FC = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
+                    startDate: moment().format('MM/DD/yyyy'),
                   }}
                   onCallback={(start) => {
                     // setForm({...form, booking_date: start})
@@ -205,7 +205,7 @@ const PurchaseOrderInvoiceForm: FC = () => {
                   initialSettings={{
                     singleDatePicker: true,
                     showDropdowns: true,
-                    startDate: moment().format('MM/dd/yyyy'),
+                    startDate: moment().format('MM/DD/yyyy'),
                   }}
                   onCallback={(start) => {
                     // setForm({...form, booking_date: start})

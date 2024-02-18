@@ -774,7 +774,7 @@ const EmployeeForm = () => {
 
                       <div className='d-flex align-items-center position-relative w-100'>
                         <SingleDatePicker
-                          startDate={moment().format('MM/dd/yyyy')}
+                          startDate={moment().format('MM/DD/yyyy')}
                           onCallback={(start) => {
                             setFieldValue('join_date', moment(start).format('yyyy-MM-DD'))
                           }}
@@ -854,7 +854,7 @@ const EmployeeForm = () => {
 
                       <div className='d-flex align-items-center position-relative w-100'>
                         <SingleDatePicker
-                          startDate={moment().format('MM/dd/yyyy')}
+                          startDate={moment().format('MM/DD/yyyy')}
                           onCallback={(date_of_birth) => {
                             setFieldValue(
                               'date_of_birth',
