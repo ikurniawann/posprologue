@@ -79,5 +79,5 @@ export const initialFilter: FilterGeneralLedger = {
   journal_type: '',
   set_journal_date_range: true,
   journal_date_from: moment().local().format('yyyy-MM-DD[T]00:00:00[Z]'),
-  journal_date_to: moment().local().format('yyyy-MM-DD[T]23:59:00[Z]')
+  journal_date_to: moment().local().format('yyyy-MM-DD[T]23:59:59.999999999')+'Z'
 }

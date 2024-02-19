@@ -62,6 +62,7 @@ const SalesInvoiceForm: FC = () => {
         total_service: data?.service_fee,
         total_revenue_onhand: data?.revenue,
         total_revenue_exclude_tax_service: data?.revenue_excluded_tax_service,
+        total_subtotal: data?.revenue,
         total_grandtotal: data?.grand_total,
         total_revenue_share_to_outlet: data?.revenue_share_outlet,
         total_revenue_share_to_partner: data?.revenue_share_partner,

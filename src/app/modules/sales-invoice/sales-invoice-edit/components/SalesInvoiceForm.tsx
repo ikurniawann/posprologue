@@ -44,6 +44,7 @@ import { getCoaCategoryDropdown } from '@/app/core/accounting/coa-category/_requ
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { initialFilterMasterData } from '@/app/core/master-data/_models'
 import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { useSwal } from '@/app/core/SwalProvider'
 
 const optionsStatusInvoice = [
   { value: 'draft', label: 'Draft' },
@@ -351,6 +352,8 @@ const SalesInvoiceForm: FC = () => {
   const [sumDiscount, setSumDiscount] = useState(0)
   const [sumGrandTotalFromShift, setSumGrandTotalFromShift] = useState(0)
 
+  const { swal } = useSwal()
+
   const additionalRef = useRef(null)
 
   const isBrowser = () => typeof window !== 'undefined' //The approach recommended by Next.js
@@ -410,13 +413,13 @@ const SalesInvoiceForm: FC = () => {
       values.service_share_partner = values.status === 'draft'? sumTotalServiceShareHotelDraft :(sumTotalServiceShareHotel || 0)
       values.revenue_excluded_tax_service = summary?.total_revenue_exclude_tax_service || 0
       values.outstanding = sumGrandTotal || 0
-      values.invoice_detail = closedShift?.list ?? []
+      values.invoice_detail = salesInvoice?.status === 'draft' && Boolean(values)? salesInvoice?.detail?.map((item) => item.transaction_data!) : (closedShift?.list ?? [])
       values.total_additional = sumAdditional
       values.total_discount = sumDiscount
 
       values.invoice_additional = values.invoice_additional.filter((detail: { item: any }) => detail?.item)
       values.invoice_discount = values.invoice_discount.filter((detail: { item: any }) => detail?.item)
-
+      
       if (!id) {
         createSalesInvoice(values)
           .then((data) => {
@@ -595,11 +598,11 @@ const SalesInvoiceForm: FC = () => {
       }
       setValuePayment({ ...valuePayment, Amount: data?.outstanding || 0 })
       setSummary(summaryData)
-
+      
     }
   }, [response])
 
-  const getClosedShiftList = async (salesInvoice: SalesInvoice) => {
+  const getClosedShiftList = async (salesInvoice: SalesInvoice, regenerate?: boolean) => {
     try {
       setSubmitting(true)
       const res = await getReportTransactionCloseds({
@@ -615,8 +618,10 @@ const SalesInvoiceForm: FC = () => {
       }
 
       setClosedShift(res?.response?.data)
-      setSumGrandTotalFromShift(res?.response?.data?.list?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_grandtotal!, 0)!)
-      setSummary(res?.response?.data?.summary ? res?.response?.data?.summary[0] : null!)
+      if(!regenerate){
+        setSumGrandTotalFromShift(res?.response?.data?.list?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_grandtotal!, 0)!)
+        setSummary(res?.response?.data?.summary ? res?.response?.data?.summary[0] : null!)
+      }
     } catch (error) { }
   }
 
@@ -1269,8 +1274,26 @@ const SalesInvoiceForm: FC = () => {
                 type='button'
                 disabled={isSubmitting}
                 onClick={() => {
-                  values.status = 'active'
-                  handleSubmit()
+                  swal
+                  ?.fire({
+                    titleText: 'Confirmation',
+                    html: 'Kindly review and confirm your data entry ,please ensure meticulous attention to detail and confidence in the accuracy of the information submitted into the system',
+                    icon: 'warning',
+                    buttonsStyling: false,
+                    confirmButtonText: 'Yes',
+                    cancelButtonText: 'No',
+                    showCancelButton: true,
+                    customClass: {
+                      confirmButton: 'btn fw-bold btn-danger',
+                      cancelButton: 'btn fw-bold btn-active-light-primary',
+                    },
+                  })
+                  .then(async (value) => {
+                    if (value.isConfirmed) {
+                      values.status = 'active'
+                      handleSubmit()
+                    }
+                  })
                 }}
               >
                 {isSubmitting ? (

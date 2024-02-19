@@ -9,7 +9,7 @@ import { useAuth } from '@/app/modules/auth'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { useFormik } from 'formik'
 import moment from 'moment'
-import { FC, useCallback, useEffect, useState } from 'react'
+import { FC, useCallback, useEffect, useRef, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -74,6 +74,7 @@ const JournalEntryForm: FC = () => {
   const [accounts, setAccounts] = useState<any>([])
   const { currentUser } = useAuth()
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const dateRef = useRef<any>()
 
   const { handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue, touched } = useFormik({
     validationSchema: journalScheme,
@@ -222,9 +223,15 @@ const JournalEntryForm: FC = () => {
                 <label className='required form-label'>Journal Date</label>
                 <div className='d-flex align-items-center position-relative w-100'>
                   <SingleDatePicker
-                    startDate={moment().local().format('MM/DD/yyyy')}
+                    pickerRef={dateRef}
+                    // startDate={moment().local().format('MM/DD/yyyy')}
                     onCallback={(start) => {
-                      setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })
+                      if(moment(start).isSame(moment().startOf('month'), 'month')){
+                        setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })  
+                      }else {
+                        dateRef.current.setStartDate(moment(values.journal_date).local().format('MM/DD/yyyy'))
+                        dateRef.current.setEndDate(moment(values.journal_date).local().format('MM/DD/yyyy'))
+                      }
                     }}
                     placeholder='Select Journal Date'
                   />
