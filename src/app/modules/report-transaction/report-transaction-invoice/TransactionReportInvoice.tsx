@@ -11,7 +11,7 @@ import { useQueryClient } from 'react-query'
 const TransactionReportInvoice = () => {
 
   const { currentUser } = useAuth()
-  const { setContentRef, start, end, isDetail, setDetail, setReportTransactionResponse, reportTransactionResponse } = useReportTransaction()
+  const { setContentRef, start, end, isDetail, setDetail, setReportTransactionResponse, reportTransactionResponse, isInit } = useReportTransaction()
   const [reportTransaction, setReportTransaction] = useState<ReportTransaction>()
   const [filterReportTransaction] = useState<FilterReportTransaction>(initialFilter)
 
@@ -29,13 +29,14 @@ const TransactionReportInvoice = () => {
     filterReportTransaction!.outlet_guid = currentUser?.detail_data?.outlet?.outlet_id!
     try {
       const res = await getReportTransactions(
-          {...filterReportTransaction, 
-            start_date: moment(filterReportTransaction.start_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-            end_date: moment(filterReportTransaction!.end_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-          }!)
+        {
+          ...filterReportTransaction,
+          start_date: moment(filterReportTransaction.start_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+          end_date: moment(filterReportTransaction!.end_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+        }!)
       setReportTransaction(res?.response?.data!)
       setReportTransactionResponse(res?.response?.data!)
-    } catch (error) {}
+    } catch (error) { }
   }
 
   useEffect(() => {
@@ -60,7 +61,7 @@ const TransactionReportInvoice = () => {
   return <div
     ref={contentRef}
   >
-    {start && end &&
+    {((start && end) || isInit) &&
       <KTCardBody
         className='py-4'>
         <div className='card'>
@@ -247,6 +248,103 @@ const TransactionReportInvoice = () => {
                       {/*end::Table*/}
                     </div>
                     {/*end::Content*/}
+
+                    {/*begin::Label*/}
+                    <div className='fw-bold fs-3 text-gray-800 mt-12'>Book Order Type</div>
+                    {/*end::Label*/}
+
+                    {/*begin::Content*/}
+                    <div className='flex-grow-1'>
+                      {/*begin::Table*/}
+                      {/*begin::Item*/}
+                      <div className='d-flex flex-stack mt-3 mb-3'>
+                        {/*begin::Accountname*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>
+                          <div className="timeline-badge d-flex align-items-center">
+                            <i className="fa fa-genderless text-primary fs-1 me-3"></i>
+                            Walk In
+                          </div>
+                        </div>
+                        {/*end::Accountname*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_walk_in ?? 0}</div>
+                        {/*end::Label*/}
+                      </div>
+                      {/*end::Item*/}
+                      {/*begin::Item*/}
+                      <div className='d-flex flex-stack mb-3'>
+                        {/*begin::Accountname*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>
+                          <div className="timeline-badge d-flex align-items-center">
+                            <i className="fa fa-genderless text-primary fs-1 me-3"></i>
+                            Cabin
+                          </div>
+                        </div>
+                        {/*end::Accountname*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_cabin ?? 0}</div>
+                        {/*end::Label*/}
+                      </div>
+                      {/*end::Item*/}
+                      {/*begin::Item*/}
+                      <div className='d-flex flex-stack mb-3'>
+                        {/*begin::Accountname*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>
+                          <div className="timeline-badge d-flex align-items-center">
+                            <i className="fa fa-genderless text-primary fs-1 me-3"></i>
+                            In Room
+                          </div>
+                        </div>
+                        {/*end::Accountname*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_in_room ?? 0}</div>
+                        {/*end::Label*/}
+                      </div>
+                      {/*end::Item*/}
+                      {/*end::Table*/}
+                    </div>
+                    {/*end::Content*/}
+
+                    {/*begin::Label*/}
+                    <div className='fw-bold fs-3 text-gray-800 mt-12'>Gender</div>
+                    {/*end::Label*/}
+
+                    {/*begin::Content*/}
+                    <div className='flex-grow-1'>
+                      {/*begin::Table*/}
+                      {/*begin::Item*/}
+                      <div className='d-flex flex-stack mb-3'>
+                        {/*begin::Accountname*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>
+                          <div className="timeline-badge d-flex align-items-center">
+                            <i className="fa fa-genderless text-primary fs-1 me-3"></i>
+                            Male
+                          </div>
+                        </div>
+                        {/*end::Accountname*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_gender_male ?? 0}</div>
+                        {/*end::Label*/}
+                      </div>
+                      {/*end::Item*/}
+                      {/*begin::Item*/}
+                      <div className='d-flex flex-stack mb-3'>
+                        {/*begin::Accountname*/}
+                        <div className='fw-semibold pe-10 text-gray-600 fs-7'>
+                          <div className="timeline-badge d-flex align-items-center">
+                            <i className="fa fa-genderless text-primary fs-1 me-3"></i>
+                            Female
+                          </div>
+                        </div>
+                        {/*end::Accountname*/}
+                        {/*begin::Label*/}
+                        <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_gender_female ?? 0}</div>
+                        {/*end::Label*/}
+                      </div>
+                      {/*end::Item*/}
+                      {/*end::Table*/}
+                    </div>
+                    {/*end::Content*/}
                   </div>
                   {/*end::Wrapper*/}
                 </div>
@@ -305,36 +403,6 @@ const TransactionReportInvoice = () => {
                     {/*begin::Title*/}
                     <h6 className='mb-8 fw-bolder text-gray-600 text-hover-primary'>Summary</h6>
                     {/*end::Title*/}
-                    {/*begin::Item*/}
-                    <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Accountname*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Walk In</div>
-                      {/*end::Accountname*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_walk_in ?? 0}</div>
-                      {/*end::Label*/}
-                    </div>
-                    {/*end::Item*/}
-                    {/*begin::Item*/}
-                    <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Accountname*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>Cabin</div>
-                      {/*end::Accountname*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_cabin ?? 0}</div>
-                      {/*end::Label*/}
-                    </div>
-                    {/*end::Item*/}
-                    {/*begin::Item*/}
-                    <div className='d-flex flex-stack mb-3'>
-                      {/*begin::Accountname*/}
-                      <div className='fw-semibold pe-10 text-gray-600 fs-7'>In Room</div>
-                      {/*end::Accountname*/}
-                      {/*begin::Label*/}
-                      <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_in_room ?? 0}</div>
-                      {/*end::Label*/}
-                    </div>
-                    {/*end::Item*/}
                     {/*begin::Item*/}
                     <div className='d-flex flex-stack mb-3'>
                       {/*begin::Accountname*/}
@@ -420,14 +488,14 @@ const TransactionReportInvoice = () => {
                       {/*end::Code*/}
                       {/*begin::Label*/}
                       <div className='text-end fw-bold fs-6 text-gray-800'>
-                      Rp. <IntlProvider locale='id'>
+                        Rp. <IntlProvider locale='id'>
                           <FormattedNumber
                             value={
                               reportTransaction?.transaction_summary?.total_service || 0
                             }
                           />
                         </IntlProvider>
-                        </div>
+                      </div>
                       {/*end::Label*/}
                     </div>
                     {/*end::Item*/}

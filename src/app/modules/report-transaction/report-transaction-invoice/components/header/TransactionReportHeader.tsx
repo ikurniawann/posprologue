@@ -17,7 +17,7 @@ import { getReportTransactions } from "../../../core/_requests"
 const TransactionReportHeader = () => {
 
   const { currentUser } = useAuth()
-  const { contentRef, start, end, setStart, setEnd, setDetail, setReportTransactionResponse } = useReportTransaction()
+  const { contentRef, start, end, setStart, setEnd, setDetail, setReportTransactionResponse, isInit, setInit } = useReportTransaction()
   const [fromDate, setFromDate] = useState<Moment>()
   const [toDate, setToDate] = useState<Moment>()
   const [isLoading, setLoading] = useState(false)
@@ -47,11 +47,14 @@ const TransactionReportHeader = () => {
     // queryClient.invalidateQueries()
     filterReportTransaction!.outlet_guid = currentUser?.detail_data?.outlet?.outlet_id!
     setLoading(true)
+
+    const start_init = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    const end_init = moment().format('YYYY-MM-DD') + 'T23:59:59.000Z'
     try {
       const res = await getReportTransactions(
           {...filterReportTransaction, 
-            start_date: start?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-            end_date: end?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+            start_date: start? start?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : start_init,
+            end_date: end? end?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
           }!).finally(()=> setLoading(false))
       setReportTransactionResponse(res?.response?.data!)
     } catch (error) {}
@@ -66,7 +69,7 @@ const TransactionReportHeader = () => {
             {/* <label className='required form-label'>From</label> */}
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
-                startDate={moment().format('MM/dd/yyyy HH:mm')}
+                startDate={moment().format('MM/DD/yyyy HH:mm')}
                 placeholder='Select Date From'
                 timePicker
                 onCallback={(start) => {
@@ -80,7 +83,7 @@ const TransactionReportHeader = () => {
                     >
                       {fromDate
                         ? fromDate.format('DD MMMM yyyy HH:mm')
-                        : 'Select Date From'}
+                        : moment().local().format('DD MMMM yyyy 00:00')}
                     </span>
                     <input
                       type='text'
@@ -101,7 +104,7 @@ const TransactionReportHeader = () => {
             {/* <label className='required form-label'>To</label> */}
             <div className='d-flex align-items-center position-relative w-100'>
               <SingleDatePicker
-                startDate={moment().format('MM/dd/yyyy HH:mm')}
+                startDate={moment().format('MM/DD/yyyy HH:mm')}
                 placeholder='Select Date To'
                 timePicker
                 onCallback={(to) => {
@@ -115,7 +118,7 @@ const TransactionReportHeader = () => {
                     >
                       {toDate
                         ? toDate.format('DD MMMM yyyy HH:mm')
-                        : 'Select Date To'}
+                        : moment().local().format('DD MMMM yyyy 23:59')}
                     </span>
                     <input
                       type='text'
@@ -140,6 +143,7 @@ const TransactionReportHeader = () => {
               onClick={() => {
                 setStart(fromDate!)
                 setEnd(toDate!)
+                setInit(true)
                 getTransactionReport(fromDate!, toDate!)
               }}>
                 {isLoading ? (
@@ -152,7 +156,7 @@ const TransactionReportHeader = () => {
           <div className='d-flex justify-content-end'>
             <button
               type='button'
-              disabled={!start! || !end!}
+              disabled={!isInit}
               onClick={() => setShowCloseModal(true)}
               className='btn btn-primary fw-bold px-6 me-3'
               data-kt-menu-dismiss='true'

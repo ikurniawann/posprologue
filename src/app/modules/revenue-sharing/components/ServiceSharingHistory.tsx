@@ -52,7 +52,7 @@ const ServiceSharingHistory: React.FC<Props> = ({ className }) => {
                   initialSettings={{
                       singleDatePicker: true,
                       showDropdowns: true,
-                      startDate: moment().format('MM/dd/yyyy'),
+                      startDate: moment().format('MM/DD/yyyy'),
                   }}
               >
                 <div className='d-flex align-items-center position-relative w-100'>

@@ -365,7 +365,7 @@ const ContractEmployeeForm = () => {
                 <label className='required form-label'>Join Date</label>
                 <div className='d-flex align-items-center position-relative w-100'>
                   <SingleDatePicker
-                    startDate={moment().format('MM/dd/yyyy')}
+                    startDate={moment().format('MM/DD/yyyy')}
                     placeholder='Select Join Date'
                     onCallback={(start) => {
                       setFieldValue('join_date', moment(start).format('yyyy-MM-DD'))
@@ -429,7 +429,7 @@ const ContractEmployeeForm = () => {
                 <label className='required form-label'>Start of Contract</label>
                 <div className='d-flex align-items-center position-relative w-100'>
                   <SingleDatePicker
-                    startDate={moment().format('MM/dd/yyyy')}
+                    startDate={moment().format('MM/DD/yyyy')}
                     placeholder='Select Start of Contract'
                     onCallback={(start) => {
                       setFieldValue('start_of_contract', moment(start).format('yyyy-MM-DD'))
@@ -467,7 +467,7 @@ const ContractEmployeeForm = () => {
                 <label className='required form-label'>End of Contract</label>
                 <div className='d-flex align-items-center position-relative w-100'>
                   <SingleDatePicker
-                    startDate={moment().format('MM/dd/yyyy')}
+                    startDate={moment().format('MM/DD/yyyy')}
                     placeholder='Select End of Contract'
                     onCallback={(start) => {
                       setFieldValue('end_of_contract', moment(start).format('yyyy-MM-DD'))

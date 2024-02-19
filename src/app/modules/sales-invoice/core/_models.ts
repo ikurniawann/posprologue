@@ -171,17 +171,17 @@ export const initialFilterSalesInvoice: FilterSalesInvoice = {
   set_status: false,
   status: '',
   set_invoice_date_range: false,
-  invoice_date_range_from: moment().local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-  invoice_date_range_to: moment().local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+  invoice_date_range_from: '0001-01-01T00:00:00Z',
+  invoice_date_range_to: '0001-01-01T00:00:00Z',
   set_invoice_due_date_range: false,
   invoice_due_date_range_from: '0001-01-01T00:00:00Z',
   invoice_due_date_range_to: '0001-01-01T00:00:00Z',
   set_transaction_start_date_range: false,
   transaction_start_date_from: moment().local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-  transaction_start_date_to: moment().local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+  transaction_start_date_to: moment().local().format('yyyy-MM-DD[T]23:59:59.999999999')+'Z',
   set_transaction_end_date_range: false,
   transaction_end_date_from: '0001-01-01T00:00:00Z',
-  transaction_end_date_to: moment().local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+  transaction_end_date_to: '0001-01-01T00:00:00Z',
 }
 
 export const initialFilter: BaseRequest<FilterSalesInvoice> = {

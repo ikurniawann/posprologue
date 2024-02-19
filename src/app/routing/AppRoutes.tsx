@@ -5,7 +5,7 @@
  * components (e.g: `src/app/modules/Auth/pages/AuthPage`, `src/app/BasePage`).
  */
 
-import {FC} from 'react'
+import {FC, lazy} from 'react'
 import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom'
 import {App} from '../App'
 import {AuthPage, Logout, useAuth} from '../modules/auth'
@@ -16,6 +16,8 @@ import RatingWrapper from '../modules/rating/Rating'
 import {PrivateRoutes} from './PrivateRoutes'
 import OrderSelectOutletWrapper from '../modules/order/OrderSelectOutlet'
 import PrivacyPolicyPage from '../modules/privacy-policy/PrivacyPolicyPage'
+
+const MapsView = lazy(() => import('@/app/modules/maps/Maps'))
 
 /**
  * Base URL of the website.
@@ -36,6 +38,7 @@ const AppRoutes: FC = () => {
           <Route path='order/:id' element={<OrderWrapper />} />
           <Route path='order' element={<OrderSelectOutletWrapper />} />
           <Route path='privacy-policy' element={<PrivacyPolicyPage />} />
+          <Route path='map-view' element={<MapsView />} />
           <Route path='rating/:id' element={<RatingWrapper />} />
           {currentUser && token ? (
             <>

@@ -108,6 +108,9 @@ export interface TransactionSummary {
   total_tax?: number;
   total_service?: number;
   total_revenue_exclude_tax_service?: number;
+  total_gender_male: number,
+  total_gender_female: number,
+  total_gender_not_mentioned: number
 }
 
 export interface FilterReportTransaction {
@@ -144,5 +147,6 @@ export const initialFilterClosed: FilterReportTransactionClosed = {
     set_is_invoiced: true,
     is_invoiced: false,
     start_date: moment().startOf('month').local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-    end_date: moment().endOf('month').local().format('yyyy-MM-DD[T]23:59:00[Z]')
+    end_date: moment().local().format('yyyy-MM-DD[T]23:59:59.999999999')+'Z'
 }
+ 

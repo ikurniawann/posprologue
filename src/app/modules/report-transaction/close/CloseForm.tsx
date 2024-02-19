@@ -45,7 +45,10 @@ const paymentInvoiceInitialValue = {
     total_walk_in: 0,
     total_guest_hotel: 0,
     total_cabin: 0,
-    total_in_room: 0
+    total_in_room: 0,
+    total_gender_male: 0,
+    total_gender_female: 0,
+    total_gender_not_mentioned: 0
   },
   transaction_id: [
     '',
@@ -54,7 +57,7 @@ const paymentInvoiceInitialValue = {
 
 const CloseForm: FC<Props> = ({ id, closeModal }) => {
 
-  const { start, setStart, end, setEnd, reportTransactionResponse } = useReportTransaction()
+  const { start, setStart, end, setEnd, reportTransactionResponse, setInit } = useReportTransaction()
   const { swal } = useSwal()
   const [isLoading, setLoading] = useState(false)
 
@@ -90,6 +93,9 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
         total_guest_hotel: reportTransactionResponse?.transaction_summary?.total_guest_hotel || 0,
         total_cabin: reportTransactionResponse?.transaction_summary?.total_cabin || 0,
         total_in_room: reportTransactionResponse?.transaction_summary?.total_in_room || 0,
+        total_gender_male: reportTransactionResponse?.transaction_summary?.total_gender_male || 0,
+        total_gender_female: reportTransactionResponse?.transaction_summary?.total_gender_female || 0,
+        total_gender_not_mentioned: reportTransactionResponse?.transaction_summary?.total_gender_not_mentioned || 0,
       }
       
       closingReportTransaction({...values, close_date: (values.close_date? (values.close_date.replaceAll('T00:00:00.000Z', '') + 'T00:00:00.000Z') : (moment().format('YYYY-MM-DD').replaceAll('T00:00:00.000Z', '')+'T00:00:00.000Z'))})
@@ -97,6 +103,7 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
           if (data?.response?.code === RESP.SUCCESS) {
             setStart(null)
             setEnd(null)
+            setInit(false)
             closeModal()
             setFieldValue('close_date', '')
             swal!.fire({
@@ -141,7 +148,7 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
               <label className='required form-label'>Cashier Closing Date</label>
               <div className='d-flex align-items-center position-relative w-100'>
                 <SingleDatePicker
-                  startDate={moment().format('MM/dd/yyyy')}
+                  startDate={moment().format('MM/DD/yyyy')}
                   placeholder='Select Date From'
                   onCallback={(start) => {
                     setFieldValue('close_date', moment(start).format('yyyy-MM-DD'))

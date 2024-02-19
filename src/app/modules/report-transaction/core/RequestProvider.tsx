@@ -9,11 +9,13 @@ type ReportTransactionRequestProps = {
   end: Moment | null
   isDetail: Boolean | null
   reportTransactionResponse: ReportTransaction | null
+  isInit: Boolean | null
   setContentRef: (ref: React.LegacyRef<HTMLDivElement> | null) => void
   setStart: (date: Moment | null) => void
   setEnd: (date: Moment | null) => void
   setDetail: (detail: Boolean | null) => void
-  setReportTransactionResponse: (reportTransaction: ReportTransaction | null) => void
+  setReportTransactionResponse: (reportTransaction: ReportTransaction | null) => void,
+  setInit: (init: Boolean | null) => void
 }
 
 const ReportTransactionRequestContext = createContext<ReportTransactionRequestProps>({
@@ -22,11 +24,13 @@ const ReportTransactionRequestContext = createContext<ReportTransactionRequestPr
   end: null,
   isDetail: true,
   reportTransactionResponse: null,
+  isInit: false, 
   setContentRef: () => {},
   setStart: () => {},
   setEnd: () => {},
   setDetail: () => {},
   setReportTransactionResponse: () => {},
+  setInit: () => {},
 })
 
 const ReportTransactionProvider: FC<WithChildren> = ({children}) => {
@@ -34,10 +38,11 @@ const ReportTransactionProvider: FC<WithChildren> = ({children}) => {
   const [start, setStart] = useState<Moment | null>(null)
   const [end, setEnd] = useState<Moment | null>(null)
   const [isDetail, setDetail] = useState<Boolean | null>(null)
+  const [isInit, setInit] = useState<Boolean | null>(null)
   const [reportTransactionResponse, setReportTransactionResponse] = useState<ReportTransaction | null>(null)
 
   return (
-    <ReportTransactionRequestContext.Provider value={{contentRef, setContentRef, start, end, setStart, setEnd, isDetail, setDetail, reportTransactionResponse, setReportTransactionResponse}}>
+    <ReportTransactionRequestContext.Provider value={{contentRef, setContentRef, start, end, setStart, setEnd, isDetail, setDetail, reportTransactionResponse, setReportTransactionResponse, isInit, setInit}}>
       {children}
     </ReportTransactionRequestContext.Provider>
   )
