@@ -77,8 +77,8 @@ const generalInformationScheme = Yup.object().shape({
   url_website: Yup.string().nullable().default(''),
   url_instagram: Yup.string().nullable().default(''),
   url_tiktok: Yup.string().nullable().default(''),
-  latitude: Yup.string().required('Latitude tidak boleh kosong'),
-  longitude: Yup.string().required('Longitude tidak boleh kosong'),
+  latitude: Yup.string().nullable().default(''),
+  longitude: Yup.string().nullable().default(''),
 })
 
 type GeneralInformationInitialValue = {
