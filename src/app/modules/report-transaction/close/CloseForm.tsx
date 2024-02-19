@@ -57,7 +57,7 @@ const paymentInvoiceInitialValue = {
 
 const CloseForm: FC<Props> = ({ id, closeModal }) => {
 
-  const { start, setStart, end, setEnd, reportTransactionResponse } = useReportTransaction()
+  const { start, setStart, end, setEnd, reportTransactionResponse, setInit } = useReportTransaction()
   const { swal } = useSwal()
   const [isLoading, setLoading] = useState(false)
 
@@ -103,6 +103,7 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
           if (data?.response?.code === RESP.SUCCESS) {
             setStart(null)
             setEnd(null)
+            setInit(false)
             closeModal()
             setFieldValue('close_date', '')
             swal!.fire({
