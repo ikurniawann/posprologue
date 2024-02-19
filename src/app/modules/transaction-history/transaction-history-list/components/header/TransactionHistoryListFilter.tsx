@@ -11,6 +11,7 @@ import { KTIcon } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../core/QueryResponseProvider'
 import { initialFilter } from '../../core/_models'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const optionsStatus = [
   {value: 'Awaiting Payment', label: 'Awaiting Payment'},
@@ -190,6 +191,24 @@ const TransactionHistoryListFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
             <div className='row'>
+               <div className='col-6'>
+                <div className='mb-10'>
+                  <label className='form-label fs-6 fw-bold'>Outlet:</label>
+                  <FilterDropdownOutlet
+                    placeholder='Select Outlet'
+                    currentValue={selectedOutletRequest || null}
+                    onValueChange={(newValue) => {
+                      setSelectedOutletRequest(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        param_outlet_guid: newValue ? newValue.value : '',
+                      })
+                    } } 
+                    isDisabled={false}                 
+                     />
+                </div>
+              </div>
+
               <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Transfer Number:</label>
@@ -232,28 +251,6 @@ const TransactionHistoryListFilter = () => {
                   />
                 </div>
               </div>
-
-              {/* <div className='col-6'>
-                <div className='mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Outlet Request:</label>
-                  <FilterDropdownOutlet
-                    placeholder='Select Outlet Request'
-                    currentValue={selectedOutletRequest || null}
-                    onValueChange={(newValue) => {
-                      setSelectedOutletRequest(newValue)
-                      setFilterValue({
-                        ...filterValue,
-                        outlet_request_guid: newValue ? newValue.value : '',
-                        set_outlet_request_guid: Boolean(newValue),
-                      })
-                    }}
-                    isDisabled={Boolean(
-                      currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
-                    )}
-                  />
-                </div>
-              </div> */}
 
               <div className='col-6'>
                 <div className='mb-10'>

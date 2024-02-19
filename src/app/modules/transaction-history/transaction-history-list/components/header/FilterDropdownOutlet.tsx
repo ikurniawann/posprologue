@@ -1,18 +1,24 @@
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { initialFilterMappingOutletPic } from '@/app/modules/assistance-therapist/core/_models'
+import { ProfileModel } from '@/app/modules/auth/core/_models'
+import { OutletDatum } from '@/app/modules/mapping-outlet-pic/core/_models'
+import { getMappingOutletPic } from '@/app/modules/mapping-outlet-pic/core/_requests'
 import { FilterOutlet } from '@/app/modules/outlet/core/_models'
 import { getOutlets } from '@/app/modules/outlet/core/_requests'
 import { FC, useEffect, useState } from 'react'
 import { MultiValue } from 'react-select'
+import {useAuth} from '@/app/modules/auth'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
   onValueChange: any
   placeholder: string
-  isDisabled: boolean
+  isDisabled: boolean,
 }
 
 const FilterDropdownOutlet: FC<Props> = ({
@@ -22,60 +28,46 @@ const FilterDropdownOutlet: FC<Props> = ({
   isDisabled,
 }) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
+  const [outlets, setOutlets] = useState<any[]>([])
+  const {currentUser} = useAuth()
 
-  const loadOptionsOutlets = async (search: string, page: number) => {
-    try {
+  const loadOptionsOutlets = async () => {
       const body = {
+        ...initialFilterMappingOutletPic,
         filter: {
-          name: search,
-          set_name: search?.length > 0,
+          ...initialFilterMappingOutletPic.filter,
+          set_employee_guid: true,
+          employee_guid: currentUser?.detail_data?.guid
+            ? currentUser?.detail_data?.guid
+            : '',
         },
-        page: page,
-        limit: 10,
-        sort: 'ASC',
-        order: 'name',
-      } as BaseRequest<FilterOutlet>
+      }
 
-      const resp = await getOutlets(body)
+      const resp = await getMappingOutletPic(body)
       if (resp?.response?.data) {
-        const {data} = resp.response
-        return {
-          options: data?.map((x) => ({label: x.name, value: x.guid})),
-          hasMore: page < (resp?.response?.total_page || 0),
-        }
+        const values = resp?.response?.data ? resp?.response?.data[0].outlet_data : []
+        const results =  values?.map((x) => ({ label: x.name, value: x.guid }))
+        setOutlets(results!)
+      }else {
+        setOutlets([])
       }
-
-      return {options: [], hasMore: false, additional: page}
-    } catch (error) {
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptions: any = async (q, _, additional) => {
-    const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadOptionsOutlets(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
   }
 
   useEffect(() => {
+    loadOptionsOutlets()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
     onValueChange(currentValue)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentValue])
 
   return (
-    <DropdownSelectAsyncPaginate
+    <DropdownSelect
       key={'outlet'}
       placeholder={placeholder}
-      loadOptions={loadOptions}
+      options={outlets}
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
       isClearable
