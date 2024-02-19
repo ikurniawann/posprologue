@@ -67,6 +67,8 @@ export type Outlet = {
   phone_number?: string
   sub_brand_id?: string
   url_instagram?: string
+  latitude?: string
+  longitude?: string
   outlet_organization?: OutletOrganization
   outlet_configuration?: OutletConfiguration
 }
