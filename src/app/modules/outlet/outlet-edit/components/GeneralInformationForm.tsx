@@ -1,15 +1,15 @@
-import { mediaUpload } from '@/app/core/media/_requests'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { useFormik } from 'formik'
-import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {useFormik} from 'formik'
+import {useEffect, useRef, useState} from 'react'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { KTCard, KTSVG, isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
+import {KTCard, KTSVG, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
 import {
   CreateConfigurationRequest,
   UpdateConfigurationRequest,
@@ -25,12 +25,12 @@ import {
   updateOutletConfiguration,
   updateOutletOrganization,
 } from '../../core/_requests'
-import QRCode from 'qrcode.react';
-import { useOutletForm } from '../core/OutletFormProvider'
-import { DropdownBrand } from './DropdownBrand'
-import { DropdownCity } from './DropdownCity'
-import { DropdownProvince } from './DropdownProvince'
-import { DropdownSubBrand } from './DropdownSubBrand'
+import QRCode from 'qrcode.react'
+import {useOutletForm} from '../core/OutletFormProvider'
+import {DropdownBrand} from './DropdownBrand'
+import {DropdownCity} from './DropdownCity'
+import {DropdownProvince} from './DropdownProvince'
+import {DropdownSubBrand} from './DropdownSubBrand'
 import html2canvas from 'html2canvas'
 
 const generalInformationScheme = Yup.object().shape({
@@ -77,6 +77,8 @@ const generalInformationScheme = Yup.object().shape({
   url_website: Yup.string().nullable().default(''),
   url_instagram: Yup.string().nullable().default(''),
   url_tiktok: Yup.string().nullable().default(''),
+  latitude: Yup.string().required('Latitude tidak boleh kosong'),
+  longitude: Yup.string().required('Longitude tidak boleh kosong'),
 })
 
 type GeneralInformationInitialValue = {
@@ -95,6 +97,8 @@ type GeneralInformationInitialValue = {
   url_instagram: string
   url_tiktok: string
   isUpdated: boolean
+  latitude: string
+  longitude: string
 }
 
 const generalInformationInitialValue: GeneralInformationInitialValue = {
@@ -113,22 +117,24 @@ const generalInformationInitialValue: GeneralInformationInitialValue = {
   url_instagram: '',
   url_tiktok: '',
   isUpdated: false,
+  latitude: '',
+  longitude: '',
 }
 
 const optionsArea = [
-  { value: 'WIB', label: 'WIB' },
-  { value: 'WITA', label: 'WITA' },
-  { value: 'WIT', label: 'WIT' },
+  {value: 'WIB', label: 'WIB'},
+  {value: 'WITA', label: 'WITA'},
+  {value: 'WIT', label: 'WIT'},
 ]
 
 const GeneralInformationFormPage = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams() // Access the user ID from the URL
+  const {id} = useParams() // Access the user ID from the URL
   const enabledQuery: boolean = isNotEmpty(id)
-  const { updateStateBrand, updateStateProvince } = useQueryRequest()
+  const {updateStateBrand, updateStateProvince} = useQueryRequest()
 
-  const contentRef = useRef(null);
+  const contentRef = useRef(null)
 
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
   const [selectedFile, setSelectedFile] = useState<any>()
@@ -150,17 +156,17 @@ const GeneralInformationFormPage = () => {
     configurationFormValue,
     configurationFormValid,
   } = useOutletForm()
-  const { data, refetch } = useDetailResponse()
+  const {data, refetch} = useDetailResponse()
 
-  const qrValue = process.env.REACT_APP_BASE_URL+'/order/' + data?.guid
+  const qrValue = process.env.REACT_APP_BASE_URL + '/order/' + data?.guid
 
   function downloadComponentAsImage() {
     html2canvas(contentRef!.current!).then((canvas) => {
-      const link = document.createElement('a');
-      link.download = data?.guid+'.png'; // Customize filename if needed
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    });
+      const link = document.createElement('a')
+      link.download = data?.guid + '.png' // Customize filename if needed
+      link.href = canvas.toDataURL('image/png')
+      link.click()
+    })
   }
 
   const {
@@ -207,6 +213,8 @@ const GeneralInformationFormPage = () => {
             url_website: values.url_website,
             url_instagram: values.url_instagram,
             url_tiktok: values.url_tiktok,
+            latitude: values.latitude,
+            longitude: values.longitude,
           }
 
           createOutlet(body)
@@ -313,6 +321,8 @@ const GeneralInformationFormPage = () => {
             url_website: generalInformationFormValue.url_website,
             url_instagram: generalInformationFormValue.url_instagram,
             url_tiktok: generalInformationFormValue.url_tiktok,
+            latitude: generalInformationFormValue.latitude,
+            longitude: generalInformationFormValue.longitude,
           }
           updateOutlet(id, body)
             .then((data) => {
@@ -339,7 +349,7 @@ const GeneralInformationFormPage = () => {
                           }
                           //Update Join Organization is Exist
                           updateJoinOutletAndOrganization(data?.response?.data?.guid, req)
-                            .then((data) => { })
+                            .then((data) => {})
                             .catch((err) => console.error(err))
                         }
                       })
@@ -355,7 +365,7 @@ const GeneralInformationFormPage = () => {
                           }
                           //Update Join new Organization
                           updateJoinOutletAndOrganization(data?.response?.data?.guid, req)
-                            .then((data) => { })
+                            .then((data) => {})
                             .catch((err) => console.error(err))
                         }
                       })
@@ -376,7 +386,7 @@ const GeneralInformationFormPage = () => {
                           }
                           // Create new Join Organization
                           createJoinOutletAndOrganization(req)
-                            .then((data) => { })
+                            .then((data) => {})
                             .catch((err) => console.error(err))
                         }
                       })
@@ -391,7 +401,7 @@ const GeneralInformationFormPage = () => {
                             outlet_organization_guid: data?.response?.data?.guid,
                           }
                           createJoinOutletAndOrganization(req)
-                            .then((data) => { })
+                            .then((data) => {})
                             .catch((err) => console.error(err))
                         }
                       })
@@ -433,7 +443,7 @@ const GeneralInformationFormPage = () => {
                   console.log(createRequestBody)
 
                   createOutletConfiguration(createRequestBody)
-                    .then((data) => { })
+                    .then((data) => {})
                     .catch((err) => console.error(err))
                 } else {
                   const updateRequestBody: UpdateConfigurationRequest = {
@@ -467,7 +477,7 @@ const GeneralInformationFormPage = () => {
                     data?.response?.data?.outlet_configuration.guid,
                     updateRequestBody
                   )
-                    .then((data) => { })
+                    .then((data) => {})
                     .catch((err) => console.error(err))
                 }
               }
@@ -524,11 +534,11 @@ const GeneralInformationFormPage = () => {
         setValues({
           outlet_code: data?.outlet_code,
           name: data?.name,
-          brand: { value: data?.brand_id, label: data?.brand_name },
-          sub_brand: { value: data?.sub_brand_id, label: data?.sub_brand_name },
-          area: { value: data?.region?.area, label: data?.region?.area },
-          region: { value: data?.region?.region_id, label: data?.region?.region_name },
-          city: { value: data?.region?.city_id, label: data?.region?.city_name },
+          brand: {value: data?.brand_id, label: data?.brand_name},
+          sub_brand: {value: data?.sub_brand_id, label: data?.sub_brand_name},
+          area: {value: data?.region?.area, label: data?.region?.area},
+          region: {value: data?.region?.region_id, label: data?.region?.region_name},
+          city: {value: data?.region?.city_id, label: data?.region?.city_name},
           image_url: data?.image_url,
           address: data?.region?.address,
           phone_number: data?.phone_number,
@@ -537,6 +547,8 @@ const GeneralInformationFormPage = () => {
           url_instagram: data?.url_instagram,
           url_tiktok: data?.url_tiktok,
           isUpdated: true,
+          latitude: data?.latitude || '',
+          longitude: data?.longitude || '',
         })
       } else {
         if (generalInformationFormValue.region.value) {
@@ -566,6 +578,8 @@ const GeneralInformationFormPage = () => {
           url_website: generalInformationFormValue?.url_website,
           url_instagram: generalInformationFormValue?.url_instagram,
           url_tiktok: generalInformationFormValue?.url_tiktok,
+          latitude: generalInformationFormValue?.latitude || '',
+          longitude: generalInformationFormValue?.longitude || '',
           isUpdated: true,
         })
       }
@@ -596,7 +610,7 @@ const GeneralInformationFormPage = () => {
         const res = await mediaUpload(file)
 
         if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
-          setSelectedFile({ ...selectedFile, preview: res?.data?.url })
+          setSelectedFile({...selectedFile, preview: res?.data?.url})
           setFieldValue('image_url', res?.data?.url)
           // setFileUrl(res?.data?.url)
         }
@@ -735,18 +749,20 @@ const GeneralInformationFormPage = () => {
                   <div className='col-auto pt-2 pb2' ref={contentRef}>
                     {data?.guid && <QRCode value={qrValue} size={150} />}
                   </div>
-                  {data?.guid && <div className='col-auto d-flex align-items-center ms-5'>
-                    <button
-                      className='btn btn-icon btn-active-color-primary btn-sm'
-                      type='button'
-                      onClick={downloadComponentAsImage}
-                    >
-                      <KTSVG
-                        path='/media/icons/duotune/files/fil027.svg'
-                        className='svg-icon-muted svg-icon-3hx me-3'
-                      />
-                    </button>
-                  </div>}
+                  {data?.guid && (
+                    <div className='col-auto d-flex align-items-center ms-5'>
+                      <button
+                        className='btn btn-icon btn-active-color-primary btn-sm'
+                        type='button'
+                        onClick={downloadComponentAsImage}
+                      >
+                        <KTSVG
+                          path='/media/icons/duotune/files/fil027.svg'
+                          className='svg-icon-muted svg-icon-3hx me-3'
+                        />
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className='col-12 mb-10'>
@@ -939,6 +955,28 @@ const GeneralInformationFormPage = () => {
                   />
                 </div>
               </div>
+              <div className='row mt-4'>
+                <div className='col-6'>
+                  <InputGroup
+                    label='Latitude'
+                    placeholder='Latitude'
+                    value={values.latitude}
+                    onChange={handleChange('latitude')}
+                    disabled={isReadOnly}
+                    required={false}
+                  />
+                </div>
+                <div className='col-6'>
+                  <InputGroup
+                    label='Longitude'
+                    placeholder='Longitude'
+                    value={values.longitude}
+                    onChange={handleChange('longitude')}
+                    disabled={isReadOnly}
+                    required={false}
+                  />
+                </div>
+              </div>
             </div>
             {isReadOnly ? (
               <div className='card-footer d-flex justify-content-end py-6 px-9'>
@@ -967,4 +1005,4 @@ const GeneralInformationFormPage = () => {
   )
 }
 
-export { GeneralInformationFormPage }
+export {GeneralInformationFormPage}
