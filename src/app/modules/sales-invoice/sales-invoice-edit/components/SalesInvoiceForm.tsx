@@ -487,13 +487,13 @@ const SalesInvoiceForm: FC = () => {
 
   const handleAmount = (event: { target: { value: string } }) => {
     let value = parseFloat(event.target.value)
-    if (isNaN(value)) {
-      value = 0
-    }
+    // if (isNaN(value)) {
+    //   value = 0
+    // }
     let price = value
-    if (!price) {
-      price = 0
-    }
+    // if (!price) {
+    //   price = 0
+    // }
 
     setValuePayment({ ...valuePayment, Amount: price })
   }
