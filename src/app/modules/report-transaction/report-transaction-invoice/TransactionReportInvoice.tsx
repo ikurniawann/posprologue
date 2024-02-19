@@ -323,7 +323,7 @@ const TransactionReportInvoice = () => {
                         </div>
                         {/*end::Accountname*/}
                         {/*begin::Label*/}
-                        <div className='text-end fw-bold fs-6 text-gray-800'>{0}</div>
+                        <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_gender_male ?? 0}</div>
                         {/*end::Label*/}
                       </div>
                       {/*end::Item*/}
@@ -338,7 +338,7 @@ const TransactionReportInvoice = () => {
                         </div>
                         {/*end::Accountname*/}
                         {/*begin::Label*/}
-                        <div className='text-end fw-bold fs-6 text-gray-800'>{0}</div>
+                        <div className='text-end fw-bold fs-6 text-gray-800'>{reportTransaction?.transaction_summary?.total_gender_female ?? 0}</div>
                         {/*end::Label*/}
                       </div>
                       {/*end::Item*/}
