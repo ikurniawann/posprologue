@@ -108,6 +108,9 @@ export interface TransactionSummary {
   total_tax?: number;
   total_service?: number;
   total_revenue_exclude_tax_service?: number;
+  total_gender_male: number,
+  total_gender_female: number,
+  total_gender_not_mentioned: number
 }
 
 export interface FilterReportTransaction {

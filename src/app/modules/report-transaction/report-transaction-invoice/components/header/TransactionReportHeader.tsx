@@ -17,7 +17,7 @@ import { getReportTransactions } from "../../../core/_requests"
 const TransactionReportHeader = () => {
 
   const { currentUser } = useAuth()
-  const { contentRef, start, end, setStart, setEnd, setDetail, setReportTransactionResponse, setInit } = useReportTransaction()
+  const { contentRef, start, end, setStart, setEnd, setDetail, setReportTransactionResponse, isInit, setInit } = useReportTransaction()
   const [fromDate, setFromDate] = useState<Moment>()
   const [toDate, setToDate] = useState<Moment>()
   const [isLoading, setLoading] = useState(false)
@@ -156,7 +156,7 @@ const TransactionReportHeader = () => {
           <div className='d-flex justify-content-end'>
             <button
               type='button'
-              disabled={!start! || !end!}
+              disabled={!isInit}
               onClick={() => setShowCloseModal(true)}
               className='btn btn-primary fw-bold px-6 me-3'
               data-kt-menu-dismiss='true'
