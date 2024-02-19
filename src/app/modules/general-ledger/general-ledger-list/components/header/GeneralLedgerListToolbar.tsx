@@ -46,7 +46,7 @@ const GeneralLedgerListToolbar = () => {
   const filterData = () => {
     queryClient.invalidateQueries()
     const formattedFromDateTime = moment(state.start).format('YYYY-MM-DD') + 'T00:00:00.000Z'
-    const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T23:59:00.000Z'
+    const formattedEndDateTime = moment(state.end).format('YYYY-MM-DD') + 'T23:59:59.999999999Z'
     filterValue!.journal_date_from = formattedFromDateTime
     filterValue!.journal_date_to = formattedEndDateTime
     filterValue!.set_journal_date_range = true
