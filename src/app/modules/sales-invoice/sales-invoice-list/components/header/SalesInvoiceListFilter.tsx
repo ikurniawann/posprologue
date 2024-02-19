@@ -63,7 +63,7 @@ const ChartOfAccountListFilter = () => {
       ...filterValue,
       set_transaction_start_date_range: Boolean(start),
       transaction_start_date_from: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      transaction_start_date_to: end.local().format('yyyy-MM-DD[T]23:59:59[Z]'),
+      transaction_start_date_to: end.local().format('yyyy-MM-DD[T]23:59:59.999999999')+'Z',
     })
   }
 

@@ -42,7 +42,7 @@ const ProfitLossBalanceCell: FC<Props> = ({ profitLoss }) => {
                   <span
                     className={detail?.balance! < 0 ? 'text-danger' : 'text-primary'}
                     style={{ paddingLeft: '0.75rem' }}>
-                    {Number(isFinite(totalPercent)? 0 : totalPercent).toFixed(2)}%
+                    {(totalPercent === Infinity? 0 : totalPercent).toFixed(2)}%
                   </span>
                 }
               </div>
@@ -65,9 +65,9 @@ const ProfitLossBalanceCell: FC<Props> = ({ profitLoss }) => {
               <span
                 className={data?.total_balance_category! < 0 ? 'text-danger' : 'text-primary'}
                 style={{ paddingLeft: '0.75rem' }}>
-                {Number(isFinite(totalPercentCategory)? 0 : totalPercentCategory).toFixed(2)}%
+              {(totalPercentCategory === Infinity? 0 : totalPercentCategory).toFixed(2)}%
               </span>
-            }
+            }  
           </div>
         </div>
       })}
