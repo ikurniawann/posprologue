@@ -495,7 +495,7 @@ const CustomerForm = () => {
                       initialSettings={{
                         singleDatePicker: true,
                         showDropdowns: true,
-                        startDate: moment().format('MM/dd/yyyy'),
+                        startDate: moment().format('MM/DD/yyyy'),
                       }}
                       onCallback={(date_of_birth) => {
                         setValues({
