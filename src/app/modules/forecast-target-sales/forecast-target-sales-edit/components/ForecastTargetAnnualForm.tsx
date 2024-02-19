@@ -162,6 +162,7 @@ const ForecastTargetAnnualForm: FC<Props> = ({ salesTarget, treatmentTarget, onC
             },
         ]
         setFormData({ items: monthsData })
+        onChange(monthsData)
         setSelectedAll(true);
     }, [salesTarget, treatmentTarget])
     

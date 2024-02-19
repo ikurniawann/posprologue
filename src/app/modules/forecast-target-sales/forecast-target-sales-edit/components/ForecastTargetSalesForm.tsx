@@ -156,7 +156,10 @@ const ForecastTargetSalesForm: FC = () => {
             product_quantity_target: `${values.temp_product_quantity_target}`,
           },
         ]
-      }
+      }else {
+        const parsedDetails = values.details?.map((item) => ({...item, sales_target: `${item.sales_target}`, product_quantity_target: `${item.product_quantity_target}`}))
+        values.details = parsedDetails
+      } 
 
       if (!id) {
         createForecastTargetSales(values)
