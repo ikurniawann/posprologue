@@ -1,5 +1,6 @@
 import {LatLng} from 'leaflet'
 import {MapContainer, SVGOverlay, TileLayer, useMapEvents} from 'react-leaflet'
+import 'leaflet/dist/leaflet.css'
 
 const bounds = [
   new LatLng(-6.937332868878443, 107.55615234375001).toBounds(100000),
