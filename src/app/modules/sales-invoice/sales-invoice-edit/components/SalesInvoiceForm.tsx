@@ -486,7 +486,7 @@ const SalesInvoiceForm: FC = () => {
   }, [valuePayment.Amount])
 
   const handleAmount = (event: { target: { value: string } }) => {
-    let value = parseFloat(event.target.value?.replaceAll('.', ''))
+    let value = parseFloat(event.target.value)
     if (isNaN(value)) {
       value = 0
     }
@@ -503,7 +503,7 @@ const SalesInvoiceForm: FC = () => {
 
   useEffect(() => {
     const formattedStartDate = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
-    const formattedEndDate = moment().add(7, 'days').format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    const formattedEndDate = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
     setFilterTransaction({
       ...filterTransaction,
       filter: {
@@ -1216,7 +1216,7 @@ const SalesInvoiceForm: FC = () => {
                     <div className='row col-8'>
                       <div className='row col-12 mb-5'>
                         <div className='col-6'>
-                          <InputGroup label='Amount' value={getValue} onChange={handleAmount} />
+                          <InputGroup type='number' label='Amount' value={valuePayment.Amount} onChange={handleAmount} />
                         </div>
                         <div className='col-6 mb-10'>
                           <label className='required form-label'>Chart of Account</label>
