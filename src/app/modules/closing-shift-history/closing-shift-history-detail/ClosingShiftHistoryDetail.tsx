@@ -94,8 +94,8 @@ const ClosingShiftHistoryDetail = () => {
                         <div className='fw-bold fs-1 text-gray-800 mb-1 d-flex justify-content-end'>Closing Shift Periode</div>
                         {/*end::Label*/}
                         <div className='fw-semibold fs-5 text-gray-600 d-flex justify-content-end'>Outlet Name : {reportShiftDetail?.outlet_name || ''}</div>
-                        <div className='fw-semibold fs-5 text-gray-600 d-flex justify-content-end'>Start Date : {moment(reportShiftDetail?.start_date_transaction)?.format('D MMMM YYYY HH:mm:ss')}</div>
-                        <div className='fw-semibold fs-5 text-gray-600 d-flex justify-content-end'>End Date : {moment(reportShiftDetail?.end_date_transaction)?.format('D MMMM YYYY HH:mm:ss')}</div>
+                        <div className='fw-semibold fs-5 text-gray-600 d-flex justify-content-end'>Start Date : {moment(reportShiftDetail?.start_date_transaction)?.format('D MMMM YYYY HH:mm')}</div>
+                        <div className='fw-semibold fs-5 text-gray-600 d-flex justify-content-end'>End Date : {moment(reportShiftDetail?.end_date_transaction)?.format('D MMMM YYYY HH:mm')}</div>
                         {/*end::Col*/}
                       </div>
                     </div>
