@@ -104,7 +104,9 @@ const TransactionReportInvoice = () => {
                         <div className='fw-semibold fs-7 text-gray-600 mb-1'>Report Date:</div>
                         {/*end::Label*/}
                         {/*end::Col*/}
-                        <div className='fw-bold fs-6 text-gray-800'>{moment(start).format('DD MMMM yyyy HH:mm')} - {moment(end).format('DD MMMM yyyy HH:mm')}</div>
+                        <div className='fw-bold fs-6 text-gray-800'>
+                          {start? moment(start).format('DD MMMM yyyy HH:mm') : (moment().format('DD MMMM yyyy') + ' 00:00')} - {end? moment(end).format('DD MMMM yyyy HH:mm') : (moment().format('DD MMMM yyyy') + ' 23:59')}
+                          </div>
                         {/*end::Col*/}
                       </div>
                       {/*end::Col*/}
@@ -366,7 +368,7 @@ const TransactionReportInvoice = () => {
                         Outlet Name:
                       </div>
                       <div className='fw-bold text-gray-800 fs-6'>
-                        {currentUser?.detail_data?.outlet?.outlet_name ?? ''}
+                        {reportTransaction?.outlet?.outlet_name ?? '-'}
                       </div>
                     </div>
                     {/*end::Item*/}
@@ -376,7 +378,7 @@ const TransactionReportInvoice = () => {
                         Address Outlet:
                       </div>
                       <div className='fw-bold text-gray-800 fs-6'>
-                        {reportTransaction?.outlet?.outlet_address ?? ''}
+                        {reportTransaction?.outlet?.outlet_address ?? '-'}
                       </div>
                     </div>
                     {/*end::Item*/}
