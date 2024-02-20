@@ -1,4 +1,5 @@
 import {KTIcon} from '@/_metronic/helpers'
+import { CurrencyInput } from '@/_metronic/partials/content/currency-input/CurrencyInput'
 import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
@@ -80,7 +81,6 @@ const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onC
   const handleInputChange = (index, value, name: string) => {
     const updatedItems = [...formData.items]
     const current = updatedItems[index]
-
     if (name === 'account_id') {
       updatedItems[index] = {
         ...current,
@@ -91,7 +91,8 @@ const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onC
       updatedItems[index] = {
         ...current,
         [name]:
-          name === 'debit' || name === 'credit' ? parseInt(value.target.value) : value.target.value,
+          value.target.value,
+          // name === 'debit' || name === 'credit' ? parseFloat(value.target.value) : value.target.value,
       } // Update the value at the specified index
     }
 
@@ -155,8 +156,7 @@ const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onC
                     />
                   </div>
                   <div className={`col-2 ${index === 0 ? 'mb-2' : 'mb-2'}`}>
-                    <InputGroup
-                      type='number'
+                    <CurrencyInput
                       label={index === 0 ? 'Debit' : null!}
                       value={item.debit}
                       required={false}
@@ -164,8 +164,7 @@ const JournalEntryFormAddtionalData: React.FC<Props> = ({readOnly, currents, onC
                     />
                   </div>
                   <div className={`col-2 ${index === 0 ? 'mb-2' : 'mb-2'}`}>
-                    <InputGroup
-                      type='number'
+                    <CurrencyInput
                       label={index === 0 ? 'Credit' : null!}
                       value={item.credit}
                       required={false}

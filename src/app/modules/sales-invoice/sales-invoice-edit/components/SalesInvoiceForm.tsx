@@ -45,6 +45,7 @@ import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { initialFilterMasterData } from '@/app/core/master-data/_models'
 import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
 import { useSwal } from '@/app/core/SwalProvider'
+import { CurrencyInput } from '@/_metronic/partials/content/currency-input/CurrencyInput'
 
 const optionsStatusInvoice = [
   { value: 'draft', label: 'Draft' },
@@ -333,6 +334,13 @@ const loadOptionsCoa: any = async (q: any, _: any, additional: { page: any }) =>
   }
 }
 
+function replaceSymbolsToString(str, parse?: boolean) {
+  // Match any non-alphanumeric character (including spaces)
+  const regex = /\W/g
+  const regexAlfa = /[a-zA-Z]/g
+  return parse ? Number(str.replaceAll('.', 'a').replace(regex, '').replaceAll('a', '.')) : str.replaceAll('.', 'a').replace(regex, '').replaceAll('a', '.').replace(regexAlfa, '');
+}
+
 const SalesInvoiceForm: FC = () => {
   const location = useLocation()
   const navigate = useNavigate()
@@ -351,6 +359,7 @@ const SalesInvoiceForm: FC = () => {
   const [sumAdditional, setSumAdditional] = useState(0)
   const [sumDiscount, setSumDiscount] = useState(0)
   const [sumGrandTotalFromShift, setSumGrandTotalFromShift] = useState(0)
+  const [paymentAmount, setPaymentAmount] = useState('')
 
   const { swal } = useSwal()
 
@@ -407,19 +416,19 @@ const SalesInvoiceForm: FC = () => {
       values.service_fee = summary?.total_service || 0
       values.revenue = summary?.total_revenue_onhand || 0
       values.grand_total = sumGrandTotal || 0
-      values.revenue_share_outlet = values.status === 'draft'? sumTotalRevenueShareOutletDraft : (sumTotalRevenueShareOutlet || 0)
-      values.revenue_share_partner = values.status === 'draft'? sumTotalRevenueShareHotelDraft :(sumTotalRevenueShareHotel || 0)
-      values.service_share_outlet = values.status === 'draft'? sumTotalServiceShareOutletDraft :(sumTotalServiceShareOutlet || 0)
-      values.service_share_partner = values.status === 'draft'? sumTotalServiceShareHotelDraft :(sumTotalServiceShareHotel || 0)
+      values.revenue_share_outlet = values.status === 'draft' ? sumTotalRevenueShareOutletDraft : (sumTotalRevenueShareOutlet || 0)
+      values.revenue_share_partner = values.status === 'draft' ? sumTotalRevenueShareHotelDraft : (sumTotalRevenueShareHotel || 0)
+      values.service_share_outlet = values.status === 'draft' ? sumTotalServiceShareOutletDraft : (sumTotalServiceShareOutlet || 0)
+      values.service_share_partner = values.status === 'draft' ? sumTotalServiceShareHotelDraft : (sumTotalServiceShareHotel || 0)
       values.revenue_excluded_tax_service = summary?.total_revenue_exclude_tax_service || 0
       values.outstanding = sumGrandTotal || 0
-      values.invoice_detail = salesInvoice?.status === 'draft' && Boolean(values)? salesInvoice?.detail?.map((item) => item.transaction_data!) : (closedShift?.list ?? [])
+      values.invoice_detail = salesInvoice?.status === 'draft' && Boolean(values) ? salesInvoice?.detail?.map((item) => item.transaction_data!) : (closedShift?.list ?? [])
       values.total_additional = sumAdditional
       values.total_discount = sumDiscount
 
       values.invoice_additional = values.invoice_additional.filter((detail: { item: any }) => detail?.item)
       values.invoice_discount = values.invoice_discount.filter((detail: { item: any }) => detail?.item)
-      
+
       if (!id) {
         createSalesInvoice(values)
           .then((data) => {
@@ -459,11 +468,11 @@ const SalesInvoiceForm: FC = () => {
 
   const sumTotalRevenueShareOutlet = enabledQuery && salesInvoice?.status !== 'draft' ? summary?.total_revenue_share_to_outlet : (((summary?.total_revenue_share_to_outlet ?? 0) +
     getTotalAdditional('Revenue Share to Outlet')) - getTotalDiscount('Revenue Share to Outlet'))
-  const sumTotalRevenueShareHotel = enabledQuery? summary?.total_revenue_share_to_partner : (((summary?.total_revenue_share_to_partner ?? 0) +
+  const sumTotalRevenueShareHotel = enabledQuery ? summary?.total_revenue_share_to_partner : (((summary?.total_revenue_share_to_partner ?? 0) +
     getTotalAdditional('Revenue Share to Hotel')) - getTotalDiscount('Revenue Share to Hotel'))
-  const sumTotalServiceShareOutlet = enabledQuery? summary?.total_service_share_to_outlet : (((summary?.total_service_share_to_outlet ?? 0) +
+  const sumTotalServiceShareOutlet = enabledQuery ? summary?.total_service_share_to_outlet : (((summary?.total_service_share_to_outlet ?? 0) +
     getTotalAdditional('Service Charge to Outlet')) - getTotalDiscount('Service Charge to Outlet'))
-  const sumTotalServiceShareHotel = enabledQuery? summary?.total_service_share_to_partner : (((summary?.total_service_share_to_partner ?? 0) +
+  const sumTotalServiceShareHotel = enabledQuery ? summary?.total_service_share_to_partner : (((summary?.total_service_share_to_partner ?? 0) +
     getTotalAdditional('Service Charge to Hotel')) - getTotalDiscount('Service Charge to Hotel'))
 
   const sumTotalRevenueShareOutletDraft = (sumTotalRevenueShareOutlet || 0) - getTotalAdditional('Revenue Share to Outlet') + getTotalDiscount('Revenue Share to Outlet')
@@ -474,9 +483,9 @@ const SalesInvoiceForm: FC = () => {
   const sumGrandTotal =
     (sumTotalRevenueShareOutlet ?? 0) +
     (sumTotalServiceShareOutlet ?? 0)
-    // (sumAdditional ?? 0) -
-    // (sumTotalServiceShareHotel ?? 0)
-    // (sumDiscount ?? 0)
+  // (sumAdditional ?? 0) -
+  // (sumTotalServiceShareHotel ?? 0)
+  // (sumDiscount ?? 0)
   const sumGrandTotalFinal = ((sumGrandTotalFromShift ?? 0))
   // const sumGrandTotalFinal = ((sumGrandTotalFromShift ?? 0) + sumAdditional) - sumDiscount
 
@@ -486,7 +495,7 @@ const SalesInvoiceForm: FC = () => {
   }, [valuePayment.Amount])
 
   const handleAmount = (event: { target: { value: string } }) => {
-    let value = parseFloat(event.target.value)
+    let value = event.target.value
     // if (isNaN(value)) {
     //   value = 0
     // }
@@ -495,7 +504,8 @@ const SalesInvoiceForm: FC = () => {
     //   price = 0
     // }
 
-    setValuePayment({ ...valuePayment, Amount: price })
+    setPaymentAmount(value)
+    setValuePayment({ ...valuePayment, Amount: replaceSymbolsToString(price, true)})
   }
 
   // const sumAdditional = values.invoice_additional?.data?.reduce((accumulator, currentValue) => accumulator + currentValue?.vat!, 0)
@@ -575,7 +585,6 @@ const SalesInvoiceForm: FC = () => {
         remarks: data?.remarks || '',
         status: data?.status || '', // awaiting for payment, draft
       })
-
       setAdditionals(data?.additional)
       setDiscounts(data?.discount)
       // const transactionsData = data?.detail?.map((item) => item.transaction_data!)
@@ -596,9 +605,10 @@ const SalesInvoiceForm: FC = () => {
         total_service_share_to_outlet: data?.service_share_outlet,
         total_service_share_to_partner: data?.service_share_partner
       }
+      setPaymentAmount((data?.outstanding || 0)?.toString())
       setValuePayment({ ...valuePayment, Amount: data?.outstanding || 0 })
       setSummary(summaryData)
-      
+
     }
   }, [response])
 
@@ -618,7 +628,7 @@ const SalesInvoiceForm: FC = () => {
       }
 
       setClosedShift(res?.response?.data)
-      if(!regenerate){
+      if (!regenerate) {
         setSumGrandTotalFromShift(res?.response?.data?.list?.reduce((accumulator, currentValue) => accumulator + currentValue?.total_grandtotal!, 0)!)
         setSummary(res?.response?.data?.summary ? res?.response?.data?.summary[0] : null!)
       }
@@ -943,7 +953,24 @@ const SalesInvoiceForm: FC = () => {
               currents={additionals}
               readOnly={isReadOnly}
               onChange={(value: any) => {
-                setValues({ ...values, invoice_additional: value })
+                const parsedList = value?.map((item) => (
+                  {
+                    ...item,
+                    amount: item?.amount ?
+                      Number(replaceSymbolsToString(item.amount)) :
+                      0,
+                    tax: item?.tax ?
+                      Number(replaceSymbolsToString(item.tax)) :
+                      0,
+                    vat: (item?.amount ?
+                      Number(replaceSymbolsToString(item.amount)) :
+                      0) + (item?.tax ?
+                        Number(replaceSymbolsToString(item.tax)) :
+                        0)
+                  }
+                )
+                )
+                setValues({ ...values, invoice_additional: parsedList })
               }}
             />
           </div>
@@ -951,7 +978,24 @@ const SalesInvoiceForm: FC = () => {
             currents={discounts}
             readOnly={isReadOnly}
             onChange={(value: any) => {
-              setValues({ ...values, invoice_discount: value })
+              const parsedList = value?.map((item) => (
+                {
+                  ...item,
+                  amount: item?.amount ?
+                    Number(replaceSymbolsToString(item.amount)) :
+                    0,
+                  tax: item?.tax ?
+                    Number(replaceSymbolsToString(item.tax)) :
+                    0,
+                  vat: (item?.amount ?
+                    Number(replaceSymbolsToString(item.amount)) :
+                    0) + (item?.tax ?
+                      Number(replaceSymbolsToString(item.tax)) :
+                      0)
+                }
+              )
+              )
+              setValues({ ...values, invoice_discount: parsedList })
             }}
           />
           <div className='card card-flush py-4' ref={additionalRef}>
@@ -1216,7 +1260,10 @@ const SalesInvoiceForm: FC = () => {
                     <div className='row col-8'>
                       <div className='row col-12 mb-5'>
                         <div className='col-6'>
-                          <InputGroup type='number' label='Amount' value={valuePayment.Amount} onChange={handleAmount} />
+                          <CurrencyInput 
+                          label='Amount' 
+                          value={paymentAmount} 
+                          onChange={handleAmount} />
                         </div>
                         <div className='col-6 mb-10'>
                           <label className='required form-label'>Chart of Account</label>
@@ -1275,25 +1322,25 @@ const SalesInvoiceForm: FC = () => {
                 disabled={isSubmitting}
                 onClick={() => {
                   swal
-                  ?.fire({
-                    titleText: 'Confirmation',
-                    html: 'Kindly review and confirm your data entry ,please ensure meticulous attention to detail and confidence in the accuracy of the information submitted into the system',
-                    icon: 'warning',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Yes',
-                    cancelButtonText: 'No',
-                    showCancelButton: true,
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-danger',
-                      cancelButton: 'btn fw-bold btn-active-light-primary',
-                    },
-                  })
-                  .then(async (value) => {
-                    if (value.isConfirmed) {
-                      values.status = 'active'
-                      handleSubmit()
-                    }
-                  })
+                    ?.fire({
+                      titleText: 'Confirmation',
+                      html: 'Kindly review and confirm your data entry ,please ensure meticulous attention to detail and confidence in the accuracy of the information submitted into the system',
+                      icon: 'warning',
+                      buttonsStyling: false,
+                      confirmButtonText: 'Yes',
+                      cancelButtonText: 'No',
+                      showCancelButton: true,
+                      customClass: {
+                        confirmButton: 'btn fw-bold btn-danger',
+                        cancelButton: 'btn fw-bold btn-active-light-primary',
+                      },
+                    })
+                    .then(async (value) => {
+                      if (value.isConfirmed) {
+                        values.status = 'active'
+                        handleSubmit()
+                      }
+                    })
                 }}
               >
                 {isSubmitting ? (
