@@ -1,3 +1,4 @@
+import clsx from 'clsx'
 import {ChangeEventHandler, FC, FocusEventHandler, HTMLInputTypeAttribute} from 'react'
 
 type Props = {
@@ -13,6 +14,7 @@ type Props = {
   readOnly?: boolean
   required?: boolean
   disabled?: boolean
+  className?: string
 }
 
 const InputGroup: FC<Props> = ({
@@ -28,6 +30,7 @@ const InputGroup: FC<Props> = ({
   readOnly,
   required = true,
   disabled,
+  className,
 }) => {
   return (
     <>
@@ -35,7 +38,7 @@ const InputGroup: FC<Props> = ({
       <input
         type={type}
         name={name}
-        className='form-control mb-2'
+        className={clsx('form-control mb-2', className)}
         placeholder={placeholder}
         value={value}
         onChange={onChange}

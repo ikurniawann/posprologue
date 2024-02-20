@@ -64,7 +64,7 @@ const journalInitialValue = {
 
 const JournalEntryForm: FC = () => {
   const { isView } = useParams() // Access the user ID from the URL
-  const {accountCurrents, setAccountCurrents} = useBeginningBalance()
+  const { accountCurrents, setAccountCurrents } = useBeginningBalance()
   const date = new Date()
   const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
   const [thumbnailImages, setThumbnailImages] = useState<any>([])
@@ -226,9 +226,9 @@ const JournalEntryForm: FC = () => {
                     pickerRef={dateRef}
                     // startDate={moment().local().format('MM/DD/yyyy')}
                     onCallback={(start) => {
-                      if(moment(start).isSame(moment().startOf('month'), 'month')){
-                        setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })  
-                      }else {
+                      if (moment(start).isSame(moment().startOf('month'), 'month')) {
+                        setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })
+                      } else {
                         dateRef.current.setStartDate(moment(values.journal_date).local().format('MM/DD/yyyy'))
                         dateRef.current.setEndDate(moment(values.journal_date).local().format('MM/DD/yyyy'))
                       }
@@ -256,10 +256,10 @@ const JournalEntryForm: FC = () => {
                       : null
                   }
                   onChange={(e: any) => {
-                    if(values.journal_type === 'Beginning Balance'){
+                    if (values.journal_type === 'Beginning Balance') {
                       setAccountCurrents([])
                     }
-                    
+
                     setValues({ ...values, journal_type: e.value })
                   }}
                 />
@@ -295,7 +295,20 @@ const JournalEntryForm: FC = () => {
           currents={accounts}
           journalType={values.journal_type}
           onChange={(value: any) => {
-            setValues({ ...values, detail: value })
+            const regex = /\W/g
+            const parsedList = value?.map((item) => (
+              {
+                ...item,
+                debit: item?.debit ?
+                  Number(item.debit.replaceAll('.','a').replace(regex, '').replaceAll('a','.')):
+                  0,
+                credit: item?.credit ?
+                  Number(item.credit.replaceAll('.','a').replace(regex, '').replaceAll('a','.')):
+                  0,
+              }
+            )
+            )
+            setValues({ ...values, detail: parsedList })
           }}
         />}
         <div className='card card-flush py-4'>

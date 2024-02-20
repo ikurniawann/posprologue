@@ -71,6 +71,9 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
         case 'unassign':
           statusBadge = <span className='badge badge-danger'>Unassign Order</span>
           break
+        case 'order expired':
+          statusBadge = <span className='badge badge-danger'>Order Expired</span>
+          break
         case 'assigned':
           statusBadge = <span className='badge badge-secondary'>Assigned</span>
           break
@@ -79,6 +82,9 @@ const orderListColumns: ReadonlyArray<Column<BookingOrder>> = [
           break
         case 'canceled':
           statusBadge = <span className='badge badge-secondary'>Canceled</span>
+          break
+        case 'in treatment':
+          statusBadge = <span className='badge badge-warning'>In Treatment</span>
           break
         default:
           statusBadge = <span className='badge badge-warning'>Order Perlu Konfirmasi</span>

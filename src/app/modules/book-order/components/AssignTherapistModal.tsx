@@ -37,6 +37,7 @@ import {
   updateBooking,
   updateTherapist,
 } from '../core/_requests'
+import {TreatmentTable} from './TreatmentTable'
 
 type Props = {
   show: boolean
@@ -84,7 +85,6 @@ const AssignTherapistModal: FC<Props> = ({
   const [bookingDetail, setBookingDetail] = useState<BookingOrderDetail | undefined>(undefined)
   const [currentTherapist, setCurrentTherapist] = useState<Array<EmployeeWithAvailability>>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
-  const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
 
   const {outlet} = useBookOrder()
 
@@ -256,11 +256,17 @@ const AssignTherapistModal: FC<Props> = ({
       case 'unassign':
         statusBadge = <span className='badge badge-danger'>Order Unassign</span>
         break
+      case 'order expired':
+        statusBadge = <span className='badge badge-danger'>Order Expired</span>
+        break
       case 'assigned':
         statusBadge = <span className='badge badge-secondary'>Order Assigned</span>
         break
       case 'complete':
         statusBadge = <span className='badge badge-success'>Complete</span>
+        break
+      case 'in treatment':
+        statusBadge = <span className='badge badge-success'>In Treatment</span>
         break
       case 'canceled':
         statusBadge = <span className='badge badge-secondary'>Canceled</span>
@@ -271,30 +277,6 @@ const AssignTherapistModal: FC<Props> = ({
     }
 
     return statusBadge
-  }
-
-  const handleDeleteTreatment = async (sku: string) => {
-    const tr = form.treatment.find((x) => x.product?.varian_sku === sku)
-    const newTr = form.treatment.filter((x) => x.product?.varian_sku !== sku)
-    const delTr = form.deletedTreatment?.slice(0)
-    if (tr) {
-      delTr.push(tr)
-    }
-    setForm({...form, treatment: newTr, deletedTreatment: delTr})
-    swal?.fire({
-      title: 'Data berhasil dihapus',
-      icon: 'success',
-      buttonsStyling: false,
-      confirmButtonText: 'Ok, mengerti!',
-      customClass: {
-        confirmButton: 'btn fw-bold btn-primary',
-      },
-    })
-    // .then((result) => {
-    //   if (result.isConfirmed) {
-    //     result?.dismiss()
-    //   }
-    // })
   }
 
   const doDeleteTreatment = async (skus: any) => {
@@ -564,148 +546,7 @@ const AssignTherapistModal: FC<Props> = ({
                       </div>
                     </div>
                   </div>
-                  <div className='col-12'>
-                    {form.treatment?.length > 0 && (
-                      <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
-                        {/* begin::Table head */}
-                        <thead>
-                          <tr className='fw-bold text-muted'>
-                            <th className='min-w-150px'>Treatment</th>
-                            <th className='min-w-140px'>Durasi</th>
-                            <th className='min-w-120px'>Quantity</th>
-                            <th className='min-w-120px'>Harga</th>
-                            <th className='min-w-120px'>Subtotal</th>
-                            {!isComplete && <th className='min-w-120px'></th>}
-                          </tr>
-                        </thead>
-                        {/* end::Table head */}
-                        {/* begin::Table body */}
-                        <tbody>
-                          {form.treatment.map((treat: any) => (
-                            <tr key={treat.book_detail_guid}>
-                              <td>{treat.product?.name}</td>
-                              <td>{treat.product?.varian_name}</td>
-                              <td>
-                                <div className='d-flex flex-row gap-3 align-items-center'>
-                                  {!isComplete && (
-                                    <i
-                                      className='bi bi-plus-circle-fill fs-1'
-                                      style={{cursor: 'pointer'}}
-                                      onClick={(event) => {
-                                        const qty = (treat.product?.qty || 0) + 1
-                                        if (qty < 1) return
-                                        const treatment = form.treatment.map((x) => {
-                                          if (x.product?.varian_sku === treat.product?.varian_sku) {
-                                            return {...x, product: {...x.product, qty}}
-                                          }
-
-                                          return x
-                                        })
-                                        setForm({...form, treatment})
-                                      }}
-                                    ></i>
-                                  )}
-                                  <span className='fs-3'>{treat.product?.qty || '0'}</span>
-                                  {!isComplete && (
-                                    <i
-                                      className='bi bi-dash-circle-fill fs-1'
-                                      style={{cursor: 'pointer'}}
-                                      onClick={(event) => {
-                                        const qty = (treat.product?.qty || 0) - 1
-                                        if (qty < 1) return
-                                        const treatment = form.treatment.map((x) => {
-                                          if (x.book_detail_guid === treat.book_detail_guid) {
-                                            return {...x, product: {...x.product, qty}}
-                                          }
-
-                                          return x
-                                        })
-                                        setForm({...form, treatment})
-                                      }}
-                                    ></i>
-                                  )}
-                                </div>
-                              </td>
-                              {/* <td>{treat.product?.qty || 1}</td> */}
-                              <td>
-                                <IntlProvider locale='id'>
-                                  Rp. <FormattedNumber value={treat.product?.sell_price || 0} />
-                                </IntlProvider>
-                              </td>
-                              <td>
-                                <IntlProvider locale='id'>
-                                  Rp.{' '}
-                                  <FormattedNumber
-                                    value={
-                                      (treat.product?.sell_price || 0) * (treat.product?.qty || 0)
-                                    }
-                                  />
-                                </IntlProvider>
-                              </td>
-                              {!isComplete && (
-                                <td>
-                                  <button
-                                    className='btn btn-sm'
-                                    // disabled={form.treatment?.length === 1}
-                                    onClick={() => {
-                                      swal
-                                        ?.fire({
-                                          html: 'Apakah anda yakin ingin menghapus treatment ini?',
-                                          icon: 'warning',
-                                          buttonsStyling: false,
-                                          confirmButtonText: 'Ya, hapus!',
-                                          cancelButtonText: 'Tidak, batal',
-                                          showCancelButton: true,
-                                          customClass: {
-                                            confirmButton: 'btn fw-bold btn-danger',
-                                            cancelButton: 'btn fw-bold btn-active-light-primary',
-                                          },
-                                        })
-                                        .then(async (value) => {
-                                          if (value.isConfirmed) {
-                                            handleDeleteTreatment(treat.product?.varian_sku || '')
-                                          }
-                                        })
-                                    }}
-                                  >
-                                    <i className='fa fa-close fs-4 text-danger'></i>
-                                  </button>
-                                </td>
-                              )}
-                            </tr>
-                          ))}
-                          <tr>
-                            <td colSpan={4} className='text-end fw-bold'>
-                              Total
-                            </td>
-                            <td className='fw-bold'>
-                              <IntlProvider locale='id'>
-                                Rp.{' '}
-                                <FormattedNumber
-                                  value={
-                                    form.treatment.reduce(
-                                      (partialSum, a) =>
-                                        partialSum +
-                                        (a.product?.sell_price || 0) * (a.product?.qty || 0),
-                                      0
-                                    ) || 0
-                                  }
-                                />
-                              </IntlProvider>
-                            </td>
-                          </tr>
-                        </tbody>
-                        {/* end::Table body */}
-                      </table>
-                    )}
-                    {!isComplete && (
-                      <div className='d-flex justify-content-center mt-5'>
-                        <button className='btn btn-primary w-25 btn-sm' onClick={() => showModal()}>
-                          Tambah Treatment
-                        </button>
-                      </div>
-                    )}
-                  </div>
+                  <TreatmentTable order={order} show={show} />
                   <div className='col-12'>
                     <div className='form-check form-switch form-check-custom form-check-solid d-flex flex-column align-items-start'>
                       <label htmlFor='name' className='form-label mt-5'>
@@ -918,45 +759,6 @@ const AssignTherapistModal: FC<Props> = ({
           </div>
         </div>
       </Modal>
-      {show && (
-        <SelectTreatmentModal
-          outlet_id={order?.outlet?.guid || ''}
-          ids='assign'
-          prevData={form.treatment?.map(
-            (x) =>
-              ({
-                product: {...x.product},
-                sku: x.product?.varian_sku,
-                price: [
-                  {
-                    sell_price: x.product?.sell_price,
-                  },
-                ],
-                // sell_price: x.product?.sell_price,
-                qty: x.product?.qty,
-              } as ProductPrice)
-          )}
-          onSave={(data: Array<ProductPrice>) => {
-            setForm({
-              ...form,
-              treatment: data.map((x) => {
-                const obj = {
-                  book_detail_guid: null,
-                  product: {
-                    ...x.product,
-                    sell_price: x.price?.[0]?.sell_price,
-                    varian_sku: x.sku,
-                    qty: x.qty,
-                  },
-                }
-
-                return obj as any
-              }),
-            })
-            closeSelectTreatment()
-          }}
-        />
-      )}
     </>
   )
 }

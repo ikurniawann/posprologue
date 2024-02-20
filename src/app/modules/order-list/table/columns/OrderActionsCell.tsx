@@ -19,12 +19,13 @@ const OrderActionsCell: FC<Props> = ({data}) => {
       case 'assigned':
       case 'in treatment':
       case 'confirmed':
+      case 'order expired':
         return 'Edit'
       case 'complete':
       case 'canceled':
         return 'View'
       default:
-        break
+        return 'View'
     }
   }, [isComplete])
 
