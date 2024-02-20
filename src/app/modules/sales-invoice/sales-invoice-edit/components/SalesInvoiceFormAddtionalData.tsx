@@ -3,6 +3,7 @@ import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { CurrencyInput } from '@/_metronic/partials/content/currency-input/CurrencyInput'
 
 type Props = {
     readOnly?: boolean,
@@ -26,6 +27,13 @@ const optionsItem = [
     { value: 'Service Charge to Hotel', label: 'Service Charge to Hotel' },
 ]
 
+function replaceSymbolsToString(str, parse?: boolean) {
+    // Match any non-alphanumeric character (including spaces)
+    const regex = /\W/g
+    const regexAlfa = /[a-zA-Z]/g
+    return parse ? Number(str.replaceAll('.', 'a').replace(regex, '').replaceAll('a', '.')) : str.replaceAll('.', 'a').replace(regex, '').replaceAll('a', '.').replace(regexAlfa, '');
+}
+
 const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, onChange }) => {
 
     const [formData, setFormData] = useState({
@@ -38,14 +46,16 @@ const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, on
         const updatedItems = [...formData.items];
         let current = updatedItems[index];
 
-        let vat = name === 'tax' ? parseInt(value?.target?.value ?? '0') + parseInt(current?.amount?.toString() ?? '0') : name === 'amount' ? parseInt(value?.target?.value ?? '0') + parseInt(current?.tax?.toString() ?? '0') : parseInt(current?.amount?.toString() ?? '0') + parseInt(current?.tax?.toString() ?? '0');
-        if (isNaN(vat)) {
-            vat = 0
-        }
+        // let vat = name === 'tax' ? replaceSymbolsToString(value?.target?.value ?? '0') + replaceSymbolsToString(current?.amount?.toString() ?? '0', true) : name === 'amount' ? replaceSymbolsToString(value?.target?.value ?? '0', true) + replaceSymbolsToString(current?.tax?.toString() ?? '0', true) : replaceSymbolsToString(current?.amount?.toString() ?? '0', true) + replaceSymbolsToString(current?.tax?.toString() ?? '0', true);
+        // if (isNaN(vat)) {
+        //     vat = 0
+        // }
+        const vat = 0
 
         updatedItems[index] = {
             ...current, [name]: name === 'item' ? value :
-                name === 'tax' ? parseInt(value?.target?.value ?? '0') : value.target.value, vat: vat
+                value.target.value, vat: vat
+            // name === 'tax' ? parseInt(value?.target?.value ?? '0') : value.target.value, vat: vat
         }; // Update the value at the specified index
         setFormData({
             ...formData,
@@ -115,8 +125,7 @@ const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, on
                                         />
                                     </div>
                                     <div className='col-2 mb-2'>
-                                        <InputGroup
-                                            type='number'
+                                        <CurrencyInput
                                             label={index === 0 ? 'Item Amount' : null!}
                                             value={item.amount}
                                             readOnly={readOnly}
@@ -126,8 +135,7 @@ const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, on
                                         />
                                     </div>
                                     <div className='col-2 mb-2'>
-                                        <InputGroup
-                                            type='number'
+                                        <CurrencyInput
                                             label={index === 0 ? 'Tax' : null!}
                                             value={item.tax}
                                             readOnly={readOnly}
@@ -137,10 +145,9 @@ const SalesInvoiceFormAddtionalData: React.FC<Props> = ({ readOnly, currents, on
                                         />
                                     </div>
                                     <div className='col-2 mb-2'>
-                                        <InputGroup
-                                            type='number'
+                                        <CurrencyInput
                                             label={index === 0 ? 'Subtotal' : null!}
-                                            value={parseInt((item?.amount ?? 0).toString()) + parseInt((item?.tax ?? 0).toString())}
+                                            value={replaceSymbolsToString((item?.amount ?? 0).toString(), true) + replaceSymbolsToString((item?.tax ?? 0).toString(), true)}
                                             required={false}
                                             readOnly
                                             disabled={readOnly}
