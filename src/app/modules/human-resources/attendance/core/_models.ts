@@ -1,5 +1,6 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type FilterAttendanceReport = {
   set_months?: boolean
@@ -13,6 +14,9 @@ export type FilterAttendanceReport = {
   sub_brand_name?: string[]
   set_outlet?: boolean
   outlet_name?: string[]
+  set_date_range?: boolean,
+  date_range_from?: any,
+  date_range_to?: any
 }
 
 export const initialFilterAttendanceReportMonthly: BaseRequest<FilterAttendanceReport> = {
@@ -28,6 +32,9 @@ export const initialFilterAttendanceReportMonthly: BaseRequest<FilterAttendanceR
     sub_brand_name: [],
     set_outlet: false,
     outlet_name: [],
+    set_date_range: false,
+    date_range_from: moment().local().format('yyyy-MM-DD[T]00:00:00[Z]'),
+    date_range_to: moment().local().format('yyyy-MM-DD[T]23:59:59.999999999')+'Z'
   },
   limit: 10,
   page: 1,
@@ -48,6 +55,9 @@ export const initialFilterAttendanceReportDaily: BaseRequest<FilterAttendanceRep
     sub_brand_name: [],
     set_outlet: false,
     outlet_name: [],
+    set_date_range: false,
+    date_range_from: moment().local().format('yyyy-MM-DD[T]00:00:00[Z]'),
+    date_range_to: moment().local().format('yyyy-MM-DD[T]23:59:59.999999999')+'Z'
   },
   limit: 10,
   page: 1,

@@ -147,7 +147,7 @@ const AttendanceReportListFilter = () => {
           </PropagateWrapper>
           <div className='d-flex justify-content-end'>
             <button
-              type='button'
+              type='button' 
               disabled={isLoading}
               onClick={resetData}
               className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'

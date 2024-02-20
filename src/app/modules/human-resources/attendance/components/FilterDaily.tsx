@@ -7,9 +7,18 @@ import { FilterDropdownBrand } from './FilterDropdownBrand'
 import { FilterDropdownEmployee } from './FilterDropdownEmployee'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
+import moment from 'moment'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import clsx from 'clsx'
+import { KTIcon } from '@/_metronic/helpers'
+
+type DatePickerProps = {
+  start: moment.Moment
+  end: moment.Moment
+}
 
 const FilterDaily = () => {
-  const {updateDailyState, state, updateStateBrand} = useDailyQueryRequest()
+  const { updateDailyState, state, updateStateBrand } = useDailyQueryRequest()
   const [selectedBrand, setSelectedBrand] = useState<any>(null)
   const [selectedSubBrand, setSelectedSubBrand] = useState<any>(null)
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
@@ -18,9 +27,27 @@ const FilterDaily = () => {
   const [optionsYear, setOptionsYear] = useState<any>(null)
   const [selectedYear, setSelectedYear] = useState<any>(null)
   const currentDate = new Date()
-  const {currentUser} = useAuth()
+  const { currentUser } = useAuth()
+  const [stateDate, setStateDate] = useState<DatePickerProps>({
+    start: moment(),
+    end: moment(),
+  })
+
+  const { start, end } = stateDate
+  const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
+
+  const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
+
+  const handleCallback = (start: moment.Moment, end: moment.Moment) => {
+    setStateDate({ start, end })
+    setSelectedMonth(null!)
+    setSelectedYear(null!)
+  }
 
   const filterData = () => {
+    const formattedFromDateTime = moment(stateDate.start).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+    const formattedEndDateTime = moment(stateDate.end).format('YYYY-MM-DD') + 'T23:59:59.999999999Z'
+    
     updateDailyState({
       filter: {
         ...state.filter,
@@ -32,9 +59,14 @@ const FilterDaily = () => {
         set_outlet: Boolean(selectedOutlet),
         outlet_name: selectedOutlet ? [selectedOutlet.label] : [],
         months: selectedMonth ? [Number(selectedMonth.value)] : [],
+        set_months: Boolean(selectedMonth?.value),
         years: selectedYear ? [Number(selectedYear.value)] : [],
+        set_years: Boolean(selectedYear?.value), 
         set_employee_id: Boolean(selectedEmployee),
         employee_id: selectedEmployee ? [selectedEmployee.value] : [],
+        set_date_range: !selectedYear && !selectedMonth,
+        date_range_from: formattedFromDateTime,
+        date_range_to: formattedEndDateTime,
       },
       page: 1,
       ...updateDailyState,
@@ -63,9 +95,9 @@ const FilterDaily = () => {
 
   useEffect(() => {
     const currentYear = new Date().getFullYear()
-    const years = Array.from({length: 7}, (_, index) => currentYear - 3 + index)
-    setOptionsYear(years?.map((x) => ({label: x, value: x})))
-    setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
+    const years = Array.from({ length: 7 }, (_, index) => currentYear - 3 + index)
+    setOptionsYear(years?.map((x) => ({ label: x, value: x })))
+    setSelectedYear({ value: currentDate.getFullYear(), label: currentDate.getFullYear() })
 
     setSelectedMonth(
       optionsMonth.find((item) => item.value === (currentDate.getMonth() + 1).toString())
@@ -148,6 +180,7 @@ const FilterDaily = () => {
               value={selectedMonth}
               onChange={onChangeSelected('month')}
               placeholder='Select Month'
+              isClearable
             />
           </div>
           <div className='me-4'>
@@ -156,19 +189,46 @@ const FilterDaily = () => {
               placeholder='Select Year'
               value={selectedYear}
               onChange={onChangeSelected('year')}
+              isClearable
             />
           </div>
           <div className='me-4'>
-            <FilterDropdownEmployee
-              currentValue={selectedEmployee || null}
-              onValueChange={(newValue) => {
-                if (newValue) {
-                  setSelectedEmployee(newValue)
-                } else {
-                  setSelectedEmployee(null)
-                }
+            <DateRangePicker
+              initialSettings={{
+                startDate: new Date(),
+                endDate: new Date(),
+                ranges: {
+                  Today: [moment().toDate(), moment().toDate()],
+                  Yesterday: [
+                    moment().subtract(1, 'days').toDate(),
+                    moment().subtract(1, 'days').toDate(),
+                  ],
+                  'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                  'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                  'This Month': [
+                    moment().startOf('month').toDate(),
+                    moment().endOf('month').toDate(),
+                  ],
+                  'Last Month': [
+                    moment().subtract(1, 'month').startOf('month').toDate(),
+                    moment().subtract(1, 'month').endOf('month').toDate(),
+                  ],
+                },
               }}
-            />
+              onCallback={handleCallback}
+            >
+              <div
+                data-kt-daterangepicker='true'
+                data-kt-daterangepicker-opens='left'
+                className={clsx(
+                  'btn btn-sm fw-bold  d-flex align-items-center px-4',
+                  daterangepickerButtonClass
+                )}
+              >
+                <div className='text-gray-600 fw-bold'>{label}</div>
+                <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
+              </div>
+            </DateRangePicker>
           </div>
           <div className='me-4'>
             <button type='button' className='btn btn-primary' onClick={filterData}>
