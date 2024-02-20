@@ -1,5 +1,5 @@
 import {Modal, Spinner} from 'react-bootstrap'
-import {FC, useEffect, useState} from 'react'
+import {FC, useEffect, useRef, useState} from 'react'
 import {useSelectTreatmentModal} from '../core/_ModalProvider'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import clsx from 'clsx'
@@ -12,9 +12,10 @@ type Props = {
   onSave: (treatments: Array<ProductVariantMobile>) => void
   outlet_id: string
   ids?: string
+  fetchLoading?: boolean
 }
 
-const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => {
+const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids, fetchLoading}) => {
   const {show, closeModal} = useSelectTreatmentModal()
 
   const [keyword, setKeyword] = useState<string>('')
@@ -23,7 +24,10 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => 
   const [treatments, setTreatments] = useState<Array<ProductVariantMobile>>([])
 
   useEffect(() => {
-    if (prevData && prevData?.length) setSelectedTreatment(prevData)
+    if (prevData && prevData?.length) {
+      setSelectedTreatment(prevData)
+      treatmentRef.current = prevData
+    }
   }, [prevData])
 
   const getProductList = async (limit = 10) => {
@@ -55,10 +59,14 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => 
     if (outlet_id) getProductList()
   }, [outlet_id])
 
+  const treatmentRef = useRef<any>([])
+
   const selectTreatment = (x: ProductVariantMobile) => () => {
-    const copyTreatments = selectedTreatment.slice(0) as Array<any>
+    if (fetchLoading) return
+    const copyTreatments = treatmentRef.current.slice(0) as Array<any>
     let newTreatment: Array<any> = []
-    if (copyTreatments.includes(x)) {
+    console.log({copyTreatments, x})
+    if (copyTreatments.find((v) => v.sku === x.sku)) {
       newTreatment = copyTreatments.filter((v) => v.sku !== x.sku)
     } else {
       copyTreatments.push({
@@ -72,6 +80,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => 
     }
 
     setSelectedTreatment(newTreatment)
+    treatmentRef.current = newTreatment
   }
 
   const filterTreatment = () => {
@@ -115,16 +124,19 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => 
     }
 
     setSelectedTreatment(copySelected)
+    treatmentRef.current = copySelected
   }
 
   return (
     <Modal
       show={show}
       role='dialog'
-      onHide={closeModal}
+      // onHide={closeModal}
       className='modal fade'
       dialogClassName='h-200px'
       id={`modal-dialog-select-treatment${ids ? `-${ids}` : ''}`}
+      keyboard={false}
+      data-bs-backdrop='static'
     >
       <div className='modal-content'>
         <div className='modal-body'>
@@ -163,7 +175,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => 
                     return (
                       <div
                         key={x.sku}
-                        className='d-flex flex-row gap-3 justify-content-between align-items-center border-bottom py-3 pe-3 cursor-pointer'
+                        className='d-flex flex-row gap-3 justify-content-between align-items-center border-bottom py-3 pe-3 cursor-pointer prevent-select'
                         onClick={selectTreatment(x)}
                       >
                         <div className='d-flex flex-column' style={{flex: 1}}>
@@ -217,7 +229,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => 
                     'btn-secondary': !isSelectTreatmentValid(),
                     'btn-primary': isSelectTreatmentValid(),
                   })}
-                  disabled={selectedTreatment?.length === 0}
+                  disabled={selectedTreatment?.length === 0 || fetchLoading}
                   onClick={() =>
                     onSave(
                       selectedTreatment.map((x) => {
@@ -233,6 +245,9 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids}) => 
                   Simpan
                 </button>
               )}
+              <button className='btn btn-light-danger mt-3 w-100' onClick={closeModal}>
+                Cancel
+              </button>
             </div>
           </div>
         </div>
