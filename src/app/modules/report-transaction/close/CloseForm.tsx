@@ -23,8 +23,8 @@ const paymentInvoiceScheme = Yup.object().shape({
 
 const paymentInvoiceInitialValue = {
   outlet_guid: '',
-  start_date: moment().toDate(),
-  end_date: moment().toDate(),
+  start_date: moment().local().format('yyyy-MM-DD[T]00:00:00.000')+'Z',
+  end_date: moment().local().format('yyyy-MM-DD[T]23:59:00.000')+'Z',
   close_date: '',
   transaction_summary: {
     total_transaction: 0,
@@ -69,8 +69,8 @@ const CloseForm: FC<Props> = ({ id, closeModal }) => {
     onSubmit: async (values) => {
       setLoading(true)
       values!.outlet_guid = reportTransactionResponse?.outlet?.outlet_guid!
-      values!.start_date = start?.toDate()!
-      values!.end_date = end?.toDate()!
+      values!.start_date =  moment(start).format('YYYY-MM-DD') + `T${start? (moment(start).format('HH:mm')) : '00:00'}:00.000Z`
+      values!.end_date = moment(end).format('YYYY-MM-DD') + `T${end? (moment(end).format('HH:mm')) : '23:59'}:00.000Z`
       // values!.close_date = (values.close_date? (values.close_date.replaceAll('T00:00:00.000Z', '') + 'T00:00:00.000Z') : (moment().format('YYYY-MM-DD').replaceAll('T00:00:00.000Z', '')+'T00:00:00.000Z')) 
       values!.transaction_id = reportTransactionResponse?.transaction_id!
       values!.transaction_summary = {
