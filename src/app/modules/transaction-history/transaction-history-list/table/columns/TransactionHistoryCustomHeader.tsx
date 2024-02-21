@@ -26,19 +26,19 @@ const UserCustomHeader: FC<Props> = ({className, title, tableProps}) => {
 
     if (!isSelectedForSorting) {
       // enable sort asc
-      updateState({order: id, sort: 'ASC', ...initialFilter})
+      // updateState({order: id, sort: 'ASC', ...initialFilter})
       return
     }
 
     if (isSelectedForSorting && sort !== undefined) {
       if (sort === 'ASC') {
         // enable sort desc
-        updateState({order: id, sort: 'DESC', ...initialFilter})
+        // updateState({order: id, sort: 'DESC', ...initialFilter})
         return
       }
 
       // disable sort
-      updateState({sort: undefined, order: undefined, ...initialFilter})
+      // updateState({sort: undefined, order: undefined, ...initialFilter})
     }
   }
 

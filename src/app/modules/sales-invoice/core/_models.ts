@@ -35,6 +35,7 @@ export interface SalesInvoice {
   service_share_partner?: number;
   transaction_start_date?: string;
   revenue_excluded_tax_service?: number;
+  completed_at?: string;
 }
 
 export interface Additional {
