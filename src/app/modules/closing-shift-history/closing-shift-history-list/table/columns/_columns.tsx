@@ -26,14 +26,14 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<List>> = [
       <ClosingShiftHistoryCustomHeader tableProps={props} title='Start Date' className='min-w-125px' />
     ),
     id: 'start_date',
-    Cell: ({...props}) => <label>{moment(props.data[props.row.index]?.start_date_transaction).format('DD MMMM yyyy') || '-'}</label>,
+    Cell: ({...props}) => <label>{moment(props.data[props.row.index]?.start_date_transaction).format('DD MMMM yyyy hh:mm A') || '-'}</label>,
   },
   {
     Header: (props) => (
       <ClosingShiftHistoryCustomHeader tableProps={props} title='End Date' className='min-w-125px' />
     ),
     id: 'end_date',
-    Cell: ({...props}) => <label>{moment(props.data[props.row.index]?.end_date_transaction).format('DD MMMM yyyy') || '-'}</label>,
+    Cell: ({...props}) => <label>{moment(props.data[props.row.index]?.end_date_transaction).format('DD MMMM yyyy hh:mm A') || '-'}</label>,
   },
   {
     Header: (props) => (
