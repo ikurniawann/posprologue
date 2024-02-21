@@ -1,6 +1,18 @@
-import {LatLng} from 'leaflet'
-import {MapContainer, SVGOverlay, TileLayer, useMapEvents} from 'react-leaflet'
+import {LatLng, divIcon} from 'leaflet'
+import {
+  Circle,
+  FeatureGroup,
+  LayersControl,
+  MapContainer,
+  Marker,
+  Popup,
+  SVGOverlay,
+  TileLayer,
+  useMapEvents,
+} from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
+import {QueryResponseProvider, useQueryResponse} from './core/MapQueryResponseProvider'
+import {useMemo} from 'react'
 
 const bounds = [
   new LatLng(-6.937332868878443, 107.55615234375001).toBounds(100000),
@@ -9,16 +21,42 @@ const bounds = [
   new LatLng(3.5572827265412794, 98.61328125).toBounds(100000),
 ]
 
+const svgIcon = ({color}) =>
+  divIcon({
+    html: `<svg
+    width="10"
+    height="10"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle
+        r='5'
+        cx='5'
+        cy='5'
+        fill='${color}'
+      />
+    </svg>`,
+    iconSize: [10, 10],
+    iconAnchor: [0, 0],
+  })
+
 const Clicker = () => {
   const map = useMapEvents({
     click(e) {
-      console.log(`${e.latlng.lat}, ${e.latlng.lng}`)
+      console.log(e)
+      // console.log(`${e.latlng.lat}, ${e.latlng.lng}`)
     },
   })
   return null
 }
 
 const Maps = () => {
+  const {response} = useQueryResponse()
+
+  const data = useMemo(() => {
+    return response?.response?.data
+  }, [response])
+  console.log({data})
   return (
     <>
       <div className='row'>
@@ -34,18 +72,31 @@ const Maps = () => {
               url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
             />
             <Clicker />
-            {bounds.map((bound) => (
-              <SVGOverlay attributes={{stroke: 'red'}} bounds={bound}>
-                <circle
-                  r='5'
-                  cx='10'
-                  cy='10'
-                  fill='red'
-                  stroke='green'
-                  strokeOpacity={0.4}
-                  strokeWidth={4}
-                />
-              </SVGOverlay>
+            {(data || []).map((bound) => (
+              <Marker
+                key={bound.outlet_guid}
+                position={[
+                  parseFloat(bound.outlet_latitude ?? '0.0'),
+                  parseFloat(bound.outlet_longitude ?? ''),
+                ]}
+                icon={svgIcon({color: bound.quantity_rate?.color?.hex ?? ''}) as any}
+              >
+                <Popup>
+                  <div
+                    className='row text-start'
+                    style={{minWidth: '400px', position: 'relative', overflow: 'hidden'}}
+                  >
+                    <span className='col-4'>Total Sales</span>
+                    <span className='col-8'>{bound.total_sales}</span>
+                    <span className='col-4'>Total Quantity</span>
+                    <span className='col-8'>{bound.total_quantity}</span>
+                    <span className='col-4'>Sales Target</span>
+                    <span className='col-8'>{bound.sales_target}</span>
+                    <span className='col-4'>Quantity Target</span>
+                    <span className='col-8'>{bound.quantity_target}</span>
+                  </div>
+                </Popup>
+              </Marker>
             ))}
           </MapContainer>
         </div>
@@ -54,4 +105,12 @@ const Maps = () => {
   )
 }
 
-export default Maps
+const MapsWrapper = () => {
+  return (
+    <QueryResponseProvider>
+      <Maps />
+    </QueryResponseProvider>
+  )
+}
+
+export default MapsWrapper

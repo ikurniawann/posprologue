@@ -1,7 +1,8 @@
-import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
-import { useEffect, useState } from 'react'
-import { AchievementProgress } from './components/AchievementProgress'
-import { useQueryResponseData } from './core/QueryResponseProvider'
+import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import {useEffect, useState} from 'react'
+import {AchievementProgress} from './components/AchievementProgress'
+import {useQueryResponseData} from './core/QueryResponseProvider'
+import Maps from '../maps/Maps'
 
 const ForecastOverview = () => {
   const data = useQueryResponseData()
@@ -93,7 +94,9 @@ const ForecastOverview = () => {
         </div>
       </div> */}
 
-      <div className='row g-5 g-xl-8'>
+      <Maps />
+
+      <div className='row g-5 g-xl-8 mt-5'>
         <div className='col-xl-6 mb-5'>
           <AchievementProgress
             className='primary shadow-wit'
