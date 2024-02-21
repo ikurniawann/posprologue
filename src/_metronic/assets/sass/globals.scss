@@ -320,3 +320,8 @@ input[type='time']::-webkit-calendar-picker-indicator {
 .leaflet-container {
   height: 500px;
 }
+
+.leaflet-div-icon {
+  border: unset !important;
+  background-color: transparent !important;
+}

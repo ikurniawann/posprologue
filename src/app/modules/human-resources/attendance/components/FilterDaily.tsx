@@ -180,7 +180,7 @@ const FilterDaily = () => {
               value={selectedMonth}
               onChange={onChangeSelected('month')}
               placeholder='Select Month'
-              // isClearable
+              isClearable
             />
           </div>
           <div className='me-4'>
@@ -189,10 +189,10 @@ const FilterDaily = () => {
               placeholder='Select Year'
               value={selectedYear}
               onChange={onChangeSelected('year')}
-              // isClearable
+              isClearable
             />
           </div>
-          {/* <div className='me-4'>
+          <div className='me-4'>
             <DateRangePicker
               initialSettings={{
                 startDate: new Date(),
@@ -229,7 +229,7 @@ const FilterDaily = () => {
                 <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
               </div>
             </DateRangePicker>
-          </div> */}
+          </div>
           <div className='me-4'>
             <button type='button' className='btn btn-primary' onClick={filterData}>
               Search
