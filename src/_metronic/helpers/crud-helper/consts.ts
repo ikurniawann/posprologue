@@ -4,6 +4,7 @@ const QUERIES = {
   SUPPLIER_LIST: 'supplier-list',
   REPORT_TREND_ANALYSIS: 'report-trend-analysis-list',
   REPORT_SALES_VS_BUDGET: 'report-sales-vs-budget-list',
+  REPORT_SALES_VS_BUDGET_MAP: 'report-sales-vs-budget-map',
   REVENUE_STREAM_OUTLET: 'revenue-stream-outlet-list',
   REVENUE_STREAM_CITY: 'revenue-stream-city-list',
   REVENUE_STREAM_AREA: 'revenue-stream-area-list',
