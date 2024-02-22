@@ -1,12 +1,12 @@
-import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
-import { useEffect, useState } from 'react'
-import { TopEmployees } from './components/TopEmployee'
-import { TopTreatment } from './components/TopTreatment'
-import { CategoryAnalysisPieChart } from './components/chart/CategoryAnalysisPieChart'
-import { TreatmentAnalysisPieChart } from './components/chart/TreatmentAnalysisPieChart'
-import { FilterReportTrendAnalysisModal } from './components/filter/FilterReportTrendAnalysisModal'
-import { useFilterReportTrendAnalysis } from './core/FilterReportTrendAnalysisProvider'
-import { useQueryResponseData } from './core/QueryResponseProvider'
+import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import {useEffect, useState} from 'react'
+import {TopEmployees} from './components/TopEmployee'
+import {TopTreatment} from './components/TopTreatment'
+import {CategoryAnalysisPieChart} from './components/chart/CategoryAnalysisPieChart'
+import {TreatmentAnalysisPieChart} from './components/chart/TreatmentAnalysisPieChart'
+import {FilterReportTrendAnalysisModal} from './components/filter/FilterReportTrendAnalysisModal'
+import {useFilterReportTrendAnalysis} from './core/FilterReportTrendAnalysisProvider'
+import {useQueryResponseData} from './core/QueryResponseProvider'
 
 const TrendAnalysisOverview = () => {
   const data = useQueryResponseData()
@@ -72,7 +72,7 @@ const TrendAnalysisOverview = () => {
           <BarChart
             className='shadow-wit'
             color='info'
-            title='Sales'
+            title='Revenue'
             subtitle=''
             height='400px'
             series={[
@@ -83,6 +83,13 @@ const TrendAnalysisOverview = () => {
             ]}
             categories={arrayOfLabelsSales}
             total={data && data.summary_trend?.sales ? data.summary_trend?.sales : 0}
+            data={data?.trend_transaction?.map((x) => ({
+              month: x.month,
+              total_sales: x.total_sales,
+            }))}
+            headers={['Bulan', 'Total Revenue']}
+            formatCurrency={['total_sales']}
+            layout='horizontal'
           />
         </div>
         <div className='col-md-12 mb-12'>
@@ -101,6 +108,13 @@ const TrendAnalysisOverview = () => {
             categories={arrayOfLabelsTransaction}
             total={data && data.summary_trend?.transaction ? data.summary_trend?.transaction : 0}
             isCurrency={false}
+            data={data?.trend_transaction?.map((x) => ({
+              month: x.month,
+              total_transaction: x.total_transaction,
+            }))}
+            headers={['Bulan', 'Total Transaction']}
+            formatCurrency={['total_transaction']}
+            layout='horizontal'
           />
         </div>
         <div className='col-md-12 mb-12'>
@@ -119,6 +133,13 @@ const TrendAnalysisOverview = () => {
             categories={arrayOfLabelsTreatment}
             total={data && data.summary_trend?.product ? data.summary_trend?.product : 0}
             isCurrency={false}
+            data={data?.trend_product?.map((x) => ({
+              month: x.month,
+              total_qty: x.total_qty,
+            }))}
+            headers={['Bulan', 'Total Treatment']}
+            formatCurrency={['total_qty']}
+            layout='horizontal'
           />
         </div>
         <div className='row'>
@@ -162,5 +183,4 @@ const TrendAnalysisOverview = () => {
   )
 }
 
-export { TrendAnalysisOverview }
-
+export {TrendAnalysisOverview}

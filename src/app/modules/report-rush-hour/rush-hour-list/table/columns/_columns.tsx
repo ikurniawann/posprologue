@@ -43,14 +43,14 @@ const rushHourColumns: ReadonlyArray<Column<any>> = [
   },
   {
     Header: (props) => (
-      <RushHourCustomHeader tableProps={props} title='Sales' className='min-w-125px' />
+      <RushHourCustomHeader tableProps={props} title='Revenue' className='min-w-125px' />
     ),
     id: 'sales',
     Cell: ({...props}) => <SalesCell total={props.data[props.row.index].total_sales} />,
   },
   {
     Header: (props) => (
-      <RushHourCustomHeader tableProps={props} title='Sales %' className='min-w-125px' />
+      <RushHourCustomHeader tableProps={props} title='Revenue %' className='min-w-125px' />
     ),
     id: 'sales_perc',
     Cell: ({...props}) => <SalesCell total={props.data[props.row.index].percentage_total_sales} />,
