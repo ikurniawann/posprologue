@@ -1,8 +1,9 @@
-import ApexCharts, { ApexOptions } from 'apexcharts'
-import React, { useEffect, useRef } from 'react'
-import { FormattedNumber } from 'react-intl'
-import { getCSS, getCSSVariableValue } from '../../../../_metronic/assets/ts/_utils'
-import { useThemeMode } from '../../../../_metronic/partials/layout/theme-mode/ThemeModeProvider'
+import ApexCharts, {ApexOptions} from 'apexcharts'
+import React, {useEffect, useRef} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {getCSS, getCSSVariableValue} from '../../../../_metronic/assets/ts/_utils'
+import {useThemeMode} from '../../../../_metronic/partials/layout/theme-mode/ThemeModeProvider'
+import {TrendTransaction} from '@/app/modules/report-trend-analysis/core/_models'
 
 type Props = {
   className: string
@@ -17,6 +18,8 @@ type Props = {
   total?: number
   isCurrency?: boolean
   isTotal?: boolean
+  data?: any[]
+  headers?: any[]
 }
 
 function numberWithCommas(x) {
@@ -34,6 +37,8 @@ const BarChart: React.FC<Props> = ({
   total = 0,
   isCurrency = true,
   isTotal = true,
+  data = [],
+  headers = [],
 }) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
@@ -84,12 +89,92 @@ const BarChart: React.FC<Props> = ({
       </div>
       <div className='card-body'>
         <div ref={chartRef} id='kt_charts_widget_1_chart' style={{height: height}} />
+        <div className='table-responsive'>
+          {/* begin::Table */}
+          <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
+            {/* begin::Table head */}
+            <thead>
+              <tr className='fw-bold text-muted'>
+                <th className='min-w-30px'>No</th>
+                {headers.map((x) => (
+                  <th className='min-w-30px' key={x}>
+                    {x}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {/* end::Table head */}
+            {/* begin::Table body */}
+            <tbody className='text-dark mb-1 fs-6'>
+              {data &&
+                data?.map((item, index) => (
+                  <tr key={index}>
+                    <td>
+                      <a href='#' className='text-dark fw-semibold text-hover-primary d-block fs-6'>
+                        {index + 1}
+                      </a>
+                    </td>
+                    {Object.keys(item).map((key) => {
+                      let useFormatter = false
+                      console.log({key})
+                      if (key === 'total_sales') {
+                        useFormatter = true
+                      }
+                      return (
+                        <td key={item[key]}>
+                          <div className='d-flex align-items-center'>
+                            <div className='d-flex justify-content-start flex-column'>
+                              <span className='text-dark fw-bold fs-6'>
+                                {!useFormatter ? (
+                                  item[key]
+                                ) : (
+                                  <>
+                                    Rp.{' '}
+                                    <IntlProvider locale='id'>
+                                      <FormattedNumber value={item.total_sales || 0} />
+                                    </IntlProvider>{' '}
+                                  </>
+                                )}
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+                      )
+                    })}
+                    {/* <td className='text-end'>
+                      <div className='d-flex flex-column w-100 me-2'>
+                        <div className='d-flex flex-stack mb-2'>
+                          <span className='text-dark me-2 fs-7 fw-semibold'>
+                            {item.total_transaction || 0}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                    <td className='text-end'>
+                      <div className='d-flex flex-column w-100 me-2'>
+                        <div className='d-flex flex-stack mb-2'>
+                          <span className='text-dark me-2 fs-7 fw-semibold'>
+                            Rp.{' '}
+                            <IntlProvider locale='id'>
+                              <FormattedNumber value={item.total_sales || 0} />
+                            </IntlProvider>{' '}
+                          </span>
+                        </div>
+                      </div>
+                    </td> */}
+                  </tr>
+                ))}
+            </tbody>
+            {/* end::Table body */}
+          </table>
+          {/* end::Table */}
+        </div>
       </div>
     </div>
   )
 }
 
-export { BarChart }
+export {BarChart}
 
 function getChartOptions(
   height: number,
