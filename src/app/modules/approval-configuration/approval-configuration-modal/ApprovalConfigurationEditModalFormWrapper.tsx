@@ -2,8 +2,7 @@ import {useQuery} from 'react-query'
 import {useListView} from '../core/ListViewProvider'
 import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
 import { getApprovalConfigurationById } from '../core/_requests'
-import ApprovalConfigurationForm from '../approval-configuration-edit/ApprovalConfigurationForm'
-// import {getUserById} from '../core/_requests'
+import { ApprovalConfigurationForm } from '../approval-configuration-edit/ApprovalConfigurationForm'
 
 const ApprovalConfigurationEditModalFormWrapper = () => {
   const {itemId, setItemId} = useListView()
