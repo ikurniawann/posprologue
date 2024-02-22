@@ -134,7 +134,6 @@ const BarChart: React.FC<Props> = ({
                           </td>
                           {Object.keys(item).map((key) => {
                             let useFormatter = false
-                            console.log({key})
                             if (formatCurrency.includes(key)) {
                               useFormatter = true
                             }
