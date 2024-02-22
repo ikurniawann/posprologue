@@ -13,6 +13,7 @@ import {
 import 'leaflet/dist/leaflet.css'
 import {QueryResponseProvider, useQueryResponse} from './core/MapQueryResponseProvider'
 import {useMemo} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
 
 const bounds = [
   new LatLng(-6.937332868878443, 107.55615234375001).toBounds(100000),
@@ -37,7 +38,7 @@ const svgIcon = ({color}) =>
       />
     </svg>`,
     iconSize: [10, 10],
-    iconAnchor: [0, 0],
+    // iconAnchor: [0, 0],
   })
 
 const Clicker = () => {
@@ -56,7 +57,7 @@ const Maps = () => {
   const data = useMemo(() => {
     return response?.response?.data
   }, [response])
-  console.log({data})
+
   return (
     <>
       <div className='row'>
@@ -79,19 +80,36 @@ const Maps = () => {
                   parseFloat(bound.outlet_latitude ?? '0.0'),
                   parseFloat(bound.outlet_longitude ?? ''),
                 ]}
-                icon={svgIcon({color: bound.quantity_rate?.color?.hex ?? ''}) as any}
+                icon={svgIcon({color: bound.sales_rate?.color?.hex ?? ''}) as any}
               >
                 <Popup>
                   <div
                     className='row text-start'
                     style={{minWidth: '400px', position: 'relative', overflow: 'hidden'}}
                   >
+                    <div className='col-12 mb-3'>
+                      <h3>{bound?.outlet_name}</h3>
+                    </div>
                     <span className='col-4'>Total Sales</span>
-                    <span className='col-8'>{bound.total_sales}</span>
+                    <span className='col-8'>
+                      <>
+                        Rp.{' '}
+                        <IntlProvider locale='id'>
+                          <FormattedNumber value={bound?.total_sales || 0} />
+                        </IntlProvider>{' '}
+                      </>
+                    </span>
                     <span className='col-4'>Total Quantity</span>
                     <span className='col-8'>{bound.total_quantity}</span>
                     <span className='col-4'>Sales Target</span>
-                    <span className='col-8'>{bound.sales_target}</span>
+                    <span className='col-8'>
+                      <>
+                        Rp.{' '}
+                        <IntlProvider locale='id'>
+                          <FormattedNumber value={bound?.sales_target || 0} />
+                        </IntlProvider>{' '}
+                      </>
+                    </span>
                     <span className='col-4'>Quantity Target</span>
                     <span className='col-8'>{bound.quantity_target}</span>
                   </div>
