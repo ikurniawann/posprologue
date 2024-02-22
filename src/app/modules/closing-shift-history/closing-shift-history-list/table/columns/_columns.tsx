@@ -37,6 +37,13 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<List>> = [
   },
   {
     Header: (props) => (
+      <ClosingShiftHistoryCustomHeader tableProps={props} title='Closing Shift Date' className='min-w-125px' />
+    ),
+    id: 'closing_shift_date',
+    Cell: ({...props}) => <label>{moment(props.data[props.row.index]?.created_at).format('DD MMMM yyyy') || '-'}</label>,
+  },
+  {
+    Header: (props) => (
       <ClosingShiftHistoryCustomHeader tableProps={props} title='Transactions' className='min-w-125px' />
     ),
     id: 'transactions',
