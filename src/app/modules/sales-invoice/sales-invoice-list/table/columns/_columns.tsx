@@ -38,10 +38,10 @@ const salesInvoiceColumns: ReadonlyArray<Column<SalesInvoice>> = [
     id: 'invoice_aging',
     Cell: (props) => {
       const status = props.data[props.row.index]?.status?.toLowerCase()
-      let daysBetween = moment(props.data[props.row.index].invoice_due_date).diff(moment(props.data[props.row.index].invoice_date), 'days');
+      let daysBetween = moment().diff(moment(props.data[props.row.index]?.invoice_date), 'days');
 
       if(status === 'payment completed'){
-        
+        daysBetween = moment(props.data[props.row.index]?.completed_at).diff(moment(props.data[props.row.index]?.invoice_date), 'days');
       }
 
       return <label>{status === 'draft' ||  status === 'deleted' ? '-' : (daysBetween + ' Day')}</label>
