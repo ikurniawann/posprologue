@@ -61,6 +61,7 @@ const DashboardPage: FC = () => {
             title='Revenue'
             data={data?.trend_transaction}
             headers={['Bulan', 'Total Transaksi', 'Total Sales']}
+            formatCurrency={['total_sales']}
             series={[
               {
                 name: 'Revenue',

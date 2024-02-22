@@ -154,7 +154,7 @@ const ForecastOverview = () => {
         <BarChart
           className='shadow-wit'
           color='primary'
-          title='Actual vs Target (Sales)'
+          title='Actual vs Target (Revenue)'
           subtitle=''
           height='260px'
           series={[
@@ -170,6 +170,14 @@ const ForecastOverview = () => {
           categories={arrayOfLabelsRecentStatistics}
           total={0}
           isTotal={false}
+          data={data?.monthly_sales_vs_budget?.map((x) => ({
+            month: `${x.month_value} ${x.year}`,
+            actual_sales: x.actual_sales,
+            sales_target: x.sales_target,
+          }))}
+          headers={['Bulan', 'Revenue', 'Revenue Target']}
+          formatCurrency={['actual_sales', 'sales_target']}
+          layout='horizontal'
         />
       </div>
 
@@ -194,6 +202,14 @@ const ForecastOverview = () => {
           total={0}
           isCurrency={false}
           isTotal={false}
+          data={data?.monthly_sales_vs_budget?.map((x) => ({
+            month: `${x.month_value} ${x.year}`,
+            actual_treatment: x.actual_treatment,
+            treatment_target: x.treatment_target,
+          }))}
+          headers={['Bulan', 'Treatment', 'Treatment Target']}
+          formatCurrency={['treatment_target']}
+          layout='horizontal'
         />
       </div>
     </>
