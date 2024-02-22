@@ -126,8 +126,8 @@ const TransactionReportHeader = () => {
                       style={{ zIndex: 1 }}
                     >
                       {fromDate
-                        ? fromDate.format('DD MMMM yyyy HH:mm')
-                        : moment().local().format('DD MMMM yyyy 00:00')}
+                        ? fromDate.format('DD MMMM yyyy hh:mm A')
+                        : moment().local().format('DD MMMM yyyy 00:00')+' AM'}
                     </span>
                     <input
                       type='text'
@@ -161,8 +161,8 @@ const TransactionReportHeader = () => {
                       style={{ zIndex: 1 }}
                     >
                       {toDate
-                        ? toDate.format('DD MMMM yyyy HH:mm')
-                        : moment().local().format('DD MMMM yyyy 23:59')}
+                        ? toDate.format('DD MMMM yyyy hh:mm A')
+                        : moment().local().format('DD MMMM yyyy 23:59')+' PM'}
                     </span>
                     <input
                       type='text'
@@ -210,7 +210,7 @@ const TransactionReportHeader = () => {
             </button>
             <Dropdown>
               <DropdownButton
-                disabled={!start! || !end!}
+                disabled={!isInit}
                 variant="secondary"
                 id="dropdown-basic-button"
                 title="Print">
