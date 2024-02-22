@@ -160,11 +160,15 @@ const ForecastOverview = () => {
           series={[
             {
               name: 'Actual',
-              data: arrayOfSeriesRecentStatisticsSales,
+              data: data?.monthly_sales_vs_budget?.map((obj) =>
+                obj.actual_sales ? obj.actual_sales : 0
+              ),
             },
             {
               name: 'Target',
-              data: arrayOfSeriesRecentStatisticsSalesTarget,
+              data: data?.monthly_sales_vs_budget?.map((obj) =>
+                obj.sales_target ? obj.sales_target : 0
+              ),
             },
           ]}
           categories={arrayOfLabelsRecentStatistics}
@@ -191,11 +195,15 @@ const ForecastOverview = () => {
           series={[
             {
               name: 'Actual',
-              data: arrayOfSeriesRecentStatisticsTreatment,
+              data: data?.monthly_sales_vs_budget?.map((obj) =>
+                obj.actual_treatment ? obj.actual_treatment : 0
+              ),
             },
             {
               name: 'Target',
-              data: arrayOfSeriesRecentStatisticsTreatmentTarget,
+              data: data?.monthly_sales_vs_budget?.map((obj) =>
+                obj.treatment_target ? obj.treatment_target : 0
+              ),
             },
           ]}
           categories={arrayOfLabelsRecentStatistics}
