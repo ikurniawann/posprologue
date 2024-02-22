@@ -7,6 +7,7 @@ import {useSwal} from '@/app/core/SwalProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {useMutation, useQueryClient} from 'react-query'
 import {deleteApprovalConfiguration} from '../../../core/_requests'
+import { useListView } from '../../../core/ListViewProvider'
 
 type Props = {
   id: string
@@ -15,6 +16,7 @@ type Props = {
 const ApprovalConfigurationActionsCell: FC<Props> = ({id}) => {
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
+  const { setItemId, setItemIdForUpdate } = useListView()
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -35,7 +37,29 @@ const ApprovalConfigurationActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link
+      <div onClick={() => {
+          // localStorage.setItem('id_mapping_outlet_pic', id)
+          setItemId!(id!)
+          setItemIdForUpdate(1)
+
+        }}
+          className='link-primary'>
+          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+            <KTIcon iconName='eye' className='fs-3 text-info' />
+          </a>
+        </div>
+        <div onClick={() => {
+          // localStorage.setItem('id_mapping_outlet_pic', id)
+          setItemId!(id)
+          setItemIdForUpdate(2)
+
+        }}
+          className='link-primary'>
+          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+            <KTIcon iconName='pencil' className='fs-3 text-primary' />
+          </a>
+        </div>
+        {/* <Link
           to={`/apps/user-management/approval-configuration/detail/${id}`}
           className='link-primary'
         >
@@ -50,7 +74,7 @@ const ApprovalConfigurationActionsCell: FC<Props> = ({id}) => {
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='pencil' className='fs-3 text-primary' />
           </a>
-        </Link>
+        </Link> */}
         {/* <button
         className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
         type='button'

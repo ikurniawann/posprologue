@@ -8,6 +8,7 @@ import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown
 type Props = {
   readOnly?: boolean
   currents?: any
+  currentDatas?: any
   onChange?: any
 }
 
@@ -17,7 +18,7 @@ const initialForm = {
   full_name: '',
 }
 
-const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, onChange}) => {
+const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, currentDatas, onChange}) => {
   const [selectedEmployee, setSelectedEmployee] = useState<any>(null)
   const [formData, setFormData] = useState({
     // Initialize formData with an empty list
@@ -57,9 +58,13 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, on
   const loadOptionsEmployee: any = async (q, _, additional) => {
     const {page} = additional!
     const {options: responseOptions, hasMore} = await loadEmployee(q, page)
-
+    const filteredList = responseOptions.filter(itemParent =>
+      !Boolean(formData.items.find(item =>
+          itemParent.value === item.approval_user_id
+        ))
+      )
     return {
-      options: responseOptions,
+      options: filteredList,
       hasMore,
       additional: {
         page: page + 1,
@@ -71,7 +76,6 @@ const ApprovalConfigurationFormLevel: React.FC<Props> = ({readOnly, currents, on
     setSelectedEmployee(value)
     const updatedItems = [...formData.items]
     const current = updatedItems[index]
-    console.log(value)
     updatedItems[index] = {
       ...current,
       full_name: value && value.label,

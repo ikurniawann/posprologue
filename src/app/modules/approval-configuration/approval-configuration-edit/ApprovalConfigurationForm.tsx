@@ -12,20 +12,14 @@ import {
 } from '../core/_requests'
 import * as Yup from 'yup'
 import {useFormik} from 'formik'
-const outletBreadcrumbs: Array<PageLink> = [
-  {
-    title: 'Approval Configuration',
-    path: '/apps/user-management/approval-configuration/list',
-    isSeparator: false,
-    isActive: false,
-  },
-  {
-    title: '',
-    path: '',
-    isSeparator: true,
-    isActive: false,
-  },
-]
+import { ApprovalConfiguration } from '../core/_models'
+import { useListView } from '../core/ListViewProvider'
+import { useQueryResponse } from '../core/QueryResponseProvider'
+
+type Props = {
+  isLoading?: boolean
+  data?: ApprovalConfiguration
+}
 
 const approvalConfigurationScheme = Yup.object().shape({
   activity_type: Yup.string().required('Transaction type tidak boleh kosong'),
@@ -51,55 +45,57 @@ const optionsTransactionType = [
   {value: 'Purchase Order', label: 'Purchase Order'},
 ]
 
-const ApprovalConfigurationForm: FC = () => {
+const ApprovalConfigurationForm: React.FC<Props> = ({data}) => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const location = useLocation()
-  const {id} = useParams()
   const navigate = useNavigate()
-  const enabledQuery: boolean = isNotEmpty(id)
+  const {itemIdForUpdate, itemId, setItemId} = useListView()
   const [approvaUsers, setApprovaUsers] = useState<any>([])
+  const {refetch} = useQueryResponse()
 
-  const {data: response} = useQuery(
-    `${QUERIES.APPROVAL_CONFIGURATION_LIST}-approval-configuration-${id}`,
-    () => {
-      return getApprovalConfigurationById(id)
-    },
-    {
-      cacheTime: 0,
-      enabled: enabledQuery,
-    }
-  )
+  // const {data: response} = useQuery(
+  //   `${QUERIES.APPROVAL_CONFIGURATION_LIST}-approval-configuration-${id}`,
+  //   () => {
+  //     return getApprovalConfigurationById(id)
+  //   },
+  //   {
+  //     cacheTime: 0,
+  //     enabled: enabledQuery,
+  //   }
+  // )
 
   const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
     validationSchema: approvalConfigurationScheme,
     initialValues: initialApprovalConfiguration,
     onSubmit: async (values) => {
-      if (!id) {
+      if (!itemId) {
         createApprovalConfiguration(values)
           .then((data) => {
-            navigate('/apps/user-management/approval-configuration/list')
+            // setItemId!(undefined!)
+            refetch()
+            // navigate('/apps/user-management/approval-configuration/list')
           })
           .catch((err) => console.error(err))
         return
       }
 
-      updateApprovalConfiguration(id, values)
+      updateApprovalConfiguration(itemId, values)
         .then((data) => {
-          navigate('/apps/user-management/approval-configuration/list')
+          // setItemId!(undefined!)
+          refetch()
+          // navigate('/apps/user-management/approval-configuration/list')
         })
         .catch((err) => console.error(err))
     },
   })
 
   useEffect(() => {
-    if (location?.pathname?.includes('/detail')) {
-      setIsReadOnly(true)
-    }
-  }, [location])
+    setIsReadOnly(itemIdForUpdate === 1)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
-    if (response) {
-      const data = response?.response?.data
+    if (data) {
       const approval_users = data?.approval_users
         ? data?.approval_users?.map((item, index) => ({
             approval_order_number: item.approval_order_number || 0,
@@ -117,7 +113,7 @@ const ApprovalConfigurationForm: FC = () => {
       setValues(value)
       setApprovaUsers(approval_users)
     }
-  }, [response])
+  }, [data])
 
   return (
     <>
@@ -136,7 +132,7 @@ const ApprovalConfigurationForm: FC = () => {
                   <DropdownSelect
                     options={optionsTransactionType}
                     placeholder='Select Transaction Type'
-                    isDisabled={isReadOnly}
+                    isDisabled={itemId !== null}
                     value={
                       values.activity_type
                         ? {label: values.activity_type, value: values.activity_type}
@@ -149,42 +145,48 @@ const ApprovalConfigurationForm: FC = () => {
                   <ApprovalConfigurationFormLevel
                     readOnly={isReadOnly}
                     currents={approvaUsers}
+                    currentDatas={values.approval_user}
                     onChange={(value: any) => {
                       setValues({...values, approval_user: value})
+                      values.approval_user = value
+                      handleSubmit()
                     }}
                   />
                 </div>
               </div>
             </div>
           </div>
-          {!isReadOnly && (
-            <div className='d-flex justify-content-end'>
-              <Link to='/apps/user-management/approval-configuration/list'>
-                <a href='#' className='btn btn-light me-5'>
-                  Cancel
-                </a>
-              </Link>
-              <button className='btn btn-primary' type='button' onClick={() => handleSubmit()}>
-                Save Changes
-              </button>
-            </div>
-          )}
+          {/* {!isReadOnly && (
+          <div className='d-flex justify-content-end'>
+            <button
+              type='reset'
+              onClick={() => setItemId!(undefined!)}
+              className='btn btn-light me-3'
+              data-kt-users-modal-action='cancel'
+            >
+              Cancel
+            </button>
+            <button type='submit' className='btn btn-primary'>
+              Save
+            </button>
+          </div>
+        )} */}
         </div>
       </form>
     </>
   )
 }
 
-const ApprovalConfigurationWrapper: FC = () => {
-  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [isEdit, setIsEdit] = useState<boolean>(false)
-  const location = useLocation()
+// const ApprovalConfigurationWrapper: FC = () => {
+//   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+//   const [isEdit, setIsEdit] = useState<boolean>(false)
+//   const location = useLocation()
 
-  return (
-    <>
-      <ApprovalConfigurationForm />
-    </>
-  )
-}
+//   return (
+//     <>
+//       <ApprovalConfigurationForm />
+//     </>
+//   )
+// }
 
-export default ApprovalConfigurationWrapper
+export default ApprovalConfigurationForm
