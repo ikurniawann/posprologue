@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { useOutletQueryResponseData } from '../core/QueryResponseOutletProvider'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {useOutletQueryResponseData} from '../core/QueryResponseOutletProvider'
 
 type Props = {
   className: string
@@ -9,7 +9,7 @@ type Props = {
 
 const TopOutlet: React.FC<Props> = ({className}) => {
   const data = useOutletQueryResponseData()
-  const firstFiveData = data && data.slice(0, 5)
+  const firstFiveData = data && data.slice(0, 20)
 
   return (
     <div className={`card ${className}`}>
@@ -56,9 +56,7 @@ const TopOutlet: React.FC<Props> = ({className}) => {
                     <td>
                       <div className='d-flex align-items-center'>
                         <div className='d-flex justify-content-start flex-column'>
-                          <span className='text-dark fw-bold fs-6'>
-                            {item.outlet_name}
-                          </span>
+                          <span className='text-dark fw-bold fs-6'>{item.outlet_name}</span>
                         </div>
                       </div>
                     </td>
@@ -97,5 +95,4 @@ const TopOutlet: React.FC<Props> = ({className}) => {
   )
 }
 
-export { TopOutlet }
-
+export {TopOutlet}

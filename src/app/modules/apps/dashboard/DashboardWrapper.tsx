@@ -1,10 +1,10 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { FC, useEffect } from 'react'
-import { useIntl } from 'react-intl'
+import {FC, useEffect} from 'react'
+import {FormattedNumber, IntlProvider, useIntl} from 'react-intl'
 
-import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
-import { QueryRequestProvider as RatingQueryRequestProvider } from '@/app/modules/rating-by-therapist/core/QueryRequestProvider'
-import { QueryResponseProvider as RatingQueryResponseProvider } from '@/app/modules/rating-by-therapist/core/QueryResponseProvider'
+import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import {QueryRequestProvider as RatingQueryRequestProvider} from '@/app/modules/rating-by-therapist/core/QueryRequestProvider'
+import {QueryResponseProvider as RatingQueryResponseProvider} from '@/app/modules/rating-by-therapist/core/QueryResponseProvider'
 import {
   QueryRequestProvider,
   useQueryRequest,
@@ -13,14 +13,14 @@ import {
   QueryResponseProvider,
   useQueryResponseData,
 } from '@/app/modules/report-trend-analysis/core/QueryResponseProvider'
-import { PageTitle } from '../../../../_metronic/layout/core'
-import { TopArea } from './components/TopArea'
-import { TopCity } from './components/TopCity'
-import { TopEmployees } from './components/TopEmployee'
-import { TopOutlet } from './components/TopOutlet'
-import { TopQueryRequestProvider } from './core/QueryRequestTopProvider'
-import { AreaQueryResponseProvider, useAreaQueryResponseData } from './core/QueryResponseAreaProvider'
-import { CityQueryResponseProvider, useCityQueryResponseData } from './core/QueryResponseCityProvider'
+import {PageTitle} from '../../../../_metronic/layout/core'
+import {TopArea} from './components/TopArea'
+import {TopCity} from './components/TopCity'
+import {TopEmployees} from './components/TopEmployee'
+import {TopOutlet} from './components/TopOutlet'
+import {TopQueryRequestProvider} from './core/QueryRequestTopProvider'
+import {AreaQueryResponseProvider, useAreaQueryResponseData} from './core/QueryResponseAreaProvider'
+import {CityQueryResponseProvider, useCityQueryResponseData} from './core/QueryResponseCityProvider'
 import {
   OutletQueryResponseProvider,
   useOutletQueryResponseData,
@@ -47,6 +47,8 @@ const DashboardPage: FC = () => {
     })
   }, [])
 
+  console.log({data})
+
   return (
     <>
       {/* begin::Row */}
@@ -56,10 +58,13 @@ const DashboardPage: FC = () => {
           <BarChart
             className='area-wib shadow-wit'
             color='primary'
-            title='Sales'
+            title='Revenue'
+            data={data?.trend_transaction}
+            headers={['Bulan', 'Total Transaksi', 'Total Sales']}
+            formatCurrency={['total_sales']}
             series={[
               {
-                name: 'Sales',
+                name: 'Revenue',
                 data: data?.trend_transaction?.map((item) => item.total_sales),
               },
             ]}
@@ -77,6 +82,8 @@ const DashboardPage: FC = () => {
             className='area-wib shadow-wit'
             color='success'
             title='Treatments'
+            data={data?.trend_product}
+            headers={['Bulan', 'Total Quantity']}
             series={[
               {
                 name: 'Quantity',
@@ -165,5 +172,4 @@ const DashboardWrapper: FC = () => {
   )
 }
 
-export { DashboardWrapper }
-
+export {DashboardWrapper}

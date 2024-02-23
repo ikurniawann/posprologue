@@ -23,6 +23,17 @@ const ForecastOverview = () => {
     return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, '.')
   }
 
+  function numberFormatWithCommas(x) {
+    return Intl.NumberFormat('in-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 2,
+    })
+      .format(parseFloat(x || '0'))
+      .replace('Rp', '')
+      .trim()
+  }
+
   useEffect(() => {
     if (data) {
       setArrayOfSeriesRecentStatisticsSales([])
@@ -112,12 +123,12 @@ const ForecastOverview = () => {
             }
             actual={
               data && data.sales_achievement && data?.sales_achievement?.actual_sales
-                ? 'Rp. ' + numberWithCommas(data?.sales_achievement?.actual_sales)
+                ? 'Rp. ' + numberFormatWithCommas(data?.sales_achievement?.actual_sales)
                 : 'Rp. 0'
             }
             target={
               data && data.sales_achievement && data?.sales_achievement?.sales_target
-                ? 'Rp. ' + numberWithCommas(data?.sales_achievement?.sales_target)
+                ? 'Rp. ' + numberFormatWithCommas(data?.sales_achievement?.sales_target)
                 : 'Rp. 0'
             }
           />
@@ -143,7 +154,7 @@ const ForecastOverview = () => {
             }
             target={
               data && data.treatment_achievement && data?.treatment_achievement?.treatment_target
-                ? numberWithCommas(data?.treatment_achievement?.treatment_target)
+                ? numberFormatWithCommas(data?.treatment_achievement?.treatment_target)
                 : '0'
             }
           />
@@ -154,22 +165,33 @@ const ForecastOverview = () => {
         <BarChart
           className='shadow-wit'
           color='primary'
-          title='Actual vs Target (Sales)'
+          title='Actual vs Target (Revenue)'
           subtitle=''
           height='260px'
           series={[
             {
               name: 'Actual',
-              data: arrayOfSeriesRecentStatisticsSales,
+              data: data?.monthly_sales_vs_budget?.map((obj) =>
+                obj.actual_sales ? obj.actual_sales : 0
+              ),
             },
             {
               name: 'Target',
-              data: arrayOfSeriesRecentStatisticsSalesTarget,
+              data: data?.monthly_sales_vs_budget?.map((obj) =>
+                obj.sales_target ? obj.sales_target : 0
+              ),
             },
           ]}
           categories={arrayOfLabelsRecentStatistics}
           total={0}
           isTotal={false}
+          data={data?.monthly_sales_vs_budget?.map((x) => ({
+            month: `${x.month_value} ${x.year}`,
+            actual_sales: x.actual_sales,
+            sales_target: x.sales_target,
+          }))}
+          headers={['Bulan', 'Revenue', 'Revenue Target']}
+          formatCurrency={['actual_sales', 'sales_target']}
         />
       </div>
 
@@ -183,17 +205,28 @@ const ForecastOverview = () => {
           series={[
             {
               name: 'Actual',
-              data: arrayOfSeriesRecentStatisticsTreatment,
+              data: data?.monthly_sales_vs_budget?.map((obj) =>
+                obj.actual_treatment ? obj.actual_treatment : 0
+              ),
             },
             {
               name: 'Target',
-              data: arrayOfSeriesRecentStatisticsTreatmentTarget,
+              data: data?.monthly_sales_vs_budget?.map((obj) =>
+                obj.treatment_target ? obj.treatment_target : 0
+              ),
             },
           ]}
           categories={arrayOfLabelsRecentStatistics}
           total={0}
           isCurrency={false}
           isTotal={false}
+          data={data?.monthly_sales_vs_budget?.map((x) => ({
+            month: `${x.month_value} ${x.year}`,
+            actual_treatment: x.actual_treatment,
+            treatment_target: x.treatment_target,
+          }))}
+          headers={['Bulan', 'Treatment', 'Treatment Target']}
+          formatCurrency={['treatment_target']}
         />
       </div>
     </>

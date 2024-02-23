@@ -1,7 +1,6 @@
 import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import ApprovalConfigurationListWrapper from './approval-configuration-list/ApprovalConfigurationList'
-import ApprovalConfigurationWrapper from './approval-configuration-edit/ApprovalConfigurationForm'
 
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
@@ -60,7 +59,7 @@ const ApprovalConfigurationPage = () => {
             </>
           }
         />
-        <Route
+        {/* <Route
           path='/approval-configuration/add'
           element={
             <>
@@ -93,7 +92,7 @@ const ApprovalConfigurationPage = () => {
               <ApprovalConfigurationWrapper />
             </>
           }
-        />
+        /> */}
         <Route
           index
           element={<Navigate to='/apps/user-management/approval-configuration/list' />}

@@ -1,9 +1,9 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import React, { useState } from 'react'
-import { Modal } from 'react-bootstrap'
-import { FormattedNumber } from 'react-intl'
+import React, {useState} from 'react'
+import {Modal} from 'react-bootstrap'
+import {FormattedNumber} from 'react-intl'
 import IntlProvider from 'react-intl/src/components/provider'
-import { TopFiveTherapist } from '../core/_models'
+import {TopFiveTherapist} from '../core/_models'
 
 type Props = {
   className: string
@@ -52,7 +52,7 @@ const TopEmployees: React.FC<Props> = ({className, data}) => {
                 <th className='min-w-150px'>Name</th>
                 <th className='min-w-150px'>Outlet</th>
                 <th className='min-w-100px'>Quantity</th>
-                <th className='min-w-150px'>Sales</th>
+                <th className='min-w-150px'>Revenue</th>
               </tr>
             </thead>
             {/* end::Table head */}
@@ -158,5 +158,4 @@ const TopEmployees: React.FC<Props> = ({className, data}) => {
   )
 }
 
-export { TopEmployees }
-
+export {TopEmployees}

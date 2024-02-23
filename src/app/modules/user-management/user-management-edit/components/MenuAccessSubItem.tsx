@@ -136,20 +136,12 @@ const MenuAccessSubItem: FC<Props> = ({sub}) => {
                     name='Has Access'
                     id={`has_access_${snakeCase(sub?.text)}`}
                     checked={
-                      sub?.has_access?.is_create &&
-                      //   sub?.has_access?.is_read &&
-                      sub?.has_access?.is_update &&
-                      sub?.has_access?.is_delete
-                      //   && sub?.has_access?.is_change_project
+                        sub?.has_access?.is_read
                     }
                     onChange={(e) => {
                       onCheckedChange(sub, {
                         ...sub.has_access,
-                        is_create: e.target.checked,
                         is_read: e.target.checked,
-                        is_update: e.target.checked,
-                        is_delete: e.target.checked,
-                        is_change_project: e.target.checked,
                       })
                     }}
                   />

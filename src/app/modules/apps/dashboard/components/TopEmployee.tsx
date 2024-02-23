@@ -1,9 +1,9 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useQueryRequest } from '@/app/modules/rating-by-therapist/core/QueryRequestProvider'
-import { useQueryResponseData } from '@/app/modules/rating-by-therapist/core/QueryResponseProvider'
-import { formatRupiah } from '@/app/utils'
-import React, { useEffect } from 'react'
-import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import {useQueryRequest} from '@/app/modules/rating-by-therapist/core/QueryRequestProvider'
+import {useQueryResponseData} from '@/app/modules/rating-by-therapist/core/QueryResponseProvider'
+import {formatRupiah} from '@/app/utils'
+import React, {useEffect} from 'react'
+import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 
 const topTherapist = [
   {
@@ -83,7 +83,7 @@ const TopEmployees: React.FC<Props> = ({className}) => {
                 <th className='min-w-150px'>Name</th>
                 <th className='min-w-100px'>Outlet</th>
                 <th className='min-w-100px'>Total Treatment</th>
-                <th className='min-w-100px'>Sales</th>
+                <th className='min-w-100px'>Revenue</th>
                 <th className='min-w-100px text-end'>Rating</th>
               </tr>
             </thead>
@@ -187,5 +187,4 @@ const TopEmployees: React.FC<Props> = ({className}) => {
   )
 }
 
-export { TopEmployees }
-
+export {TopEmployees}
