@@ -76,10 +76,7 @@ const BarChart: React.FC<Props> = ({
     return chart
   }
 
-  const columnLayout = useMemo(
-    () => clsx({col: layout === 'horizontal', 'col-12': layout === 'vertical'}),
-    [layout]
-  )
+  const columnLayout = useMemo(() => clsx('col-12'), [layout])
 
   return (
     <div className={`card ${className}`}>
