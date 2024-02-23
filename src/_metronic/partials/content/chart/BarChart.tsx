@@ -147,7 +147,7 @@ const BarChart: React.FC<Props> = ({
                                           <IntlProvider locale='id'>
                                             <FormattedNumber
                                               value={item[key] || 0}
-                                              maximumFractionDigits={8}
+                                              maximumFractionDigits={2}
                                             />
                                           </IntlProvider>{' '}
                                         </>
