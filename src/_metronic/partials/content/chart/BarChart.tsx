@@ -104,7 +104,7 @@ const BarChart: React.FC<Props> = ({
           </div>
           {data && headers && (
             <div className={columnLayout}>
-              <div className='table-responsive'>
+              <div className='table-responsive mt-5 px-5'>
                 {/* begin::Table */}
                 <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
                   {/* begin::Table head */}
@@ -150,7 +150,7 @@ const BarChart: React.FC<Props> = ({
                                           <IntlProvider locale='id'>
                                             <FormattedNumber
                                               value={item[key] || 0}
-                                              maximumFractionDigits={8}
+                                              maximumFractionDigits={2}
                                             />
                                           </IntlProvider>{' '}
                                         </>
