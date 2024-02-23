@@ -8,6 +8,7 @@ import { KTIcon } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { ForecastTargetSalesImport } from './ForecastTargetSalesImport'
 
 const ForecastTargetSalesListFilter = () => {
   const {updateState} = useQueryRequest()
