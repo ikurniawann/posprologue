@@ -322,7 +322,7 @@ const Overview = () => {
           }))}
           headers={['Periode', 'Revenue Sharing Outlet', 'Revenue Sharing Partner']}
           formatCurrency={['revenue_share_outlet', 'revenue_share_partner']}
-          layout='horizontal'
+          // layout='horizontal'
         />
         <BarChart
           className='mt-10 area-wib shadow-wit'
@@ -350,7 +350,7 @@ const Overview = () => {
           }))}
           headers={['Periode', 'Service Sharing Outlet', 'Service Sharing Partner']}
           formatCurrency={['service_share_outlet', 'service_share_partner']}
-          layout='horizontal'
+          // layout='horizontal'
         />
         <BarChart
           className='mt-10 area-wib shadow-wit'
@@ -391,7 +391,7 @@ const Overview = () => {
             'service_share_outlet',
             'service_share_partner',
           ]}
-          layout='horizontal'
+          // layout='horizontal'
         />
         <BarChart
           className='area-wib mt-10 shadow-wit'
@@ -432,7 +432,7 @@ const Overview = () => {
             'service_share_outlet',
             'service_share_partner',
           ]}
-          layout='horizontal'
+          // layout='horizontal'
         />
         <BarChart
           className='area-wib mt-10 shadow-wit'
@@ -473,7 +473,7 @@ const Overview = () => {
             'service_share_outlet',
             'service_share_partner',
           ]}
-          layout='horizontal'
+          // layout='horizontal'
         />
       </div>
 

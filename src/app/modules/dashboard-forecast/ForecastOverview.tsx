@@ -181,7 +181,6 @@ const ForecastOverview = () => {
           }))}
           headers={['Bulan', 'Revenue', 'Revenue Target']}
           formatCurrency={['actual_sales', 'sales_target']}
-          layout='horizontal'
         />
       </div>
 
@@ -217,7 +216,6 @@ const ForecastOverview = () => {
           }))}
           headers={['Bulan', 'Treatment', 'Treatment Target']}
           formatCurrency={['treatment_target']}
-          layout='horizontal'
         />
       </div>
     </>
