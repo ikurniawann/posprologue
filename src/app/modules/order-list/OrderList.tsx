@@ -3,7 +3,7 @@ import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import moment from 'moment'
-import {FC, useEffect, useState} from 'react'
+import {FC, useEffect, useRef, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import {useAuth} from '../auth'
 import {AssignTherapistModal} from '../book-order/components/AssignTherapistModal'
@@ -33,6 +33,10 @@ const OrderListPage: FC = () => {
   const {updateState, state} = useQueryRequest()
   const {refetch} = useQueryResponse()
   const {currentUser} = useAuth()
+
+  const [outletForm, setOutletForm] = useState<any>(outlet)
+
+  const addOrSelect = useRef<string>('')
 
   // useEffect(() => {
   //   if (selectedDate) {
@@ -141,6 +145,10 @@ const OrderListPage: FC = () => {
     initOutletSelected()
   }, [])
 
+  useEffect(() => {
+    if (!showSelectOutlet) addOrSelect.current = ''
+  }, [showSelectOutlet])
+
   return (
     <>
       <ModalProvider>
@@ -149,7 +157,10 @@ const OrderListPage: FC = () => {
             <button
               className='btn btn-primary btn-sm'
               style={{height: 'max-content'}}
-              onClick={() => setShowSelectOutlet(true)}
+              onClick={() => {
+                setShowSelectOutlet(true)
+                addOrSelect.current = 'add'
+              }}
             >
               Tambah Reservasi
             </button>
@@ -189,9 +200,10 @@ const OrderListPage: FC = () => {
                       // }
 
                       setShowSelectOutlet(true)
+                      addOrSelect.current = 'select'
                     }}
                   >
-                    <span>{outlet?.outlet_name}</span>
+                    <span>{outletForm?.outlet_name || outlet?.outlet_name || ''}</span>
                     <i style={{fontSize: '14px'}} className='fa fa-location-dot mx-1 my-1'></i>
                   </div>
                 </div>
@@ -348,15 +360,23 @@ const OrderListPage: FC = () => {
           closeModal={() => setShowSelectOutlet(false)}
           onSelect={(data) => {
             setShowSelectOutlet(false)
+            if (addOrSelect.current === 'select') {
+              // updateOutlet(data)
+              setOutletForm(data)
+              updateState({
+                filter: {
+                  ...state.filter,
+                  outlet_guid: data.outlet_guid,
+                  set_outlet_guid: Boolean(data.outlet_guid),
+                },
+                ...updateState,
+              })
+              return
+            }
+
+            // setOutletForm(data)
             updateOutlet(data)
-            updateState({
-              filter: {
-                ...state.filter,
-                outlet_guid: data.outlet_guid,
-                set_outlet_guid: Boolean(data.outlet_guid),
-              },
-              ...updateState,
-            })
+            setShowNewReservation(true)
           }}
         />
 

@@ -336,6 +336,7 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                 <button
                   className='btn btn-icon bg-info btn-sm text-white'
                   onClick={onClickShowTreatment}
+                  type='button'
                   disabled={!outlet_id}
                 >
                   <i className='bi-plus fs-3'></i>
@@ -457,7 +458,11 @@ const GuestForm: FC<Props> = ({outlet_id, handleSubmit}) => {
             </div>
           </div>
           <div className='col-12'>
-            <button className='btn btn-md btn-info w-100' disabled={isFormInvalid || !outlet_id}>
+            <button
+              className='btn btn-md btn-info w-100'
+              type='submit'
+              disabled={isFormInvalid || !outlet_id}
+            >
               {isLoading ? <Spinner animation='border' color='white' size='sm' /> : 'Book'}
             </button>
           </div>
