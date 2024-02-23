@@ -23,6 +23,17 @@ const ForecastOverview = () => {
     return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, '.')
   }
 
+  function numberFormatWithCommas(x) {
+    return Intl.NumberFormat('in-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 2,
+    })
+      .format(parseFloat(x || '0'))
+      .replace('Rp', '')
+      .trim()
+  }
+
   useEffect(() => {
     if (data) {
       setArrayOfSeriesRecentStatisticsSales([])
@@ -112,12 +123,12 @@ const ForecastOverview = () => {
             }
             actual={
               data && data.sales_achievement && data?.sales_achievement?.actual_sales
-                ? 'Rp. ' + numberWithCommas(data?.sales_achievement?.actual_sales)
+                ? 'Rp. ' + numberFormatWithCommas(data?.sales_achievement?.actual_sales)
                 : 'Rp. 0'
             }
             target={
               data && data.sales_achievement && data?.sales_achievement?.sales_target
-                ? 'Rp. ' + numberWithCommas(data?.sales_achievement?.sales_target)
+                ? 'Rp. ' + numberFormatWithCommas(data?.sales_achievement?.sales_target)
                 : 'Rp. 0'
             }
           />
@@ -143,7 +154,7 @@ const ForecastOverview = () => {
             }
             target={
               data && data.treatment_achievement && data?.treatment_achievement?.treatment_target
-                ? numberWithCommas(data?.treatment_achievement?.treatment_target)
+                ? numberFormatWithCommas(data?.treatment_achievement?.treatment_target)
                 : '0'
             }
           />
