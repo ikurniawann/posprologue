@@ -146,7 +146,7 @@ const ApprovalConfigurationForm: React.FC<Props> = ({ data }) => {
         workflow_id: data?.id,
         data: filteredList.map((item, index) => (
           {
-            approval_order_number: values.approval_user.length + (index + 1),
+            approval_order_number: 1,
             approval_user_id: item?.value
           }
         ))
@@ -159,7 +159,7 @@ const ApprovalConfigurationForm: React.FC<Props> = ({ data }) => {
             const new_approval_level = selectedApprovalLevel?.map((item, index) => (
               {
                 id: '',
-                approval_order_number: values.approval_user.length + (index + 1),
+                approval_order_number: 1,
                 approval_user_id: item.value,
                 full_name: item.label,
               }
