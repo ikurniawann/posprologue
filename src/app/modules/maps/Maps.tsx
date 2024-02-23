@@ -55,26 +55,26 @@ const Maps = () => {
       <div className='row'>
         <div className='col-12' style={{height: '500px'}}>
           <MapContainer center={[-1.143, 118.318]} zoom={5} className='w-100'>
-            {/* <LayersControl position='topright'>
-              <LayersControl.BaseLayer checked name='OpenStreetMap'> */}
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
-            />
-            {/* </LayersControl.BaseLayer>
+            <LayersControl position='topright'>
+              <LayersControl.BaseLayer checked name='OpenStreetMap'>
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+                />
+              </LayersControl.BaseLayer>
               <LayersControl.BaseLayer name='Stadia Maps Smooth'>
                 <TileLayer
-                  attribution='&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                  url='https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}{r}.png'
+                  attribution='Google'
+                  url='https://mt1.google.com/vt/lyrs=r&x={x}&y={y}&z={z}'
                 />
               </LayersControl.BaseLayer>
               <LayersControl.BaseLayer name='Stadia Maps Smooth Dark'>
                 <TileLayer
-                  attribution='&copy; <a href="https://www.stadiamaps.com/" target="_blank">Stadia Maps</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                  url='https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png'
+                  attribution='Google'
+                  url='http://www.google.cn/maps/vt?lyrs=s@189&gl=cn&x={x}&y={y}&z={z}'
                 />
               </LayersControl.BaseLayer>
-            </LayersControl> */}
+            </LayersControl>
 
             {/* <Clicker /> */}
             {(data || []).map((bound) => (
