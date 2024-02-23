@@ -62,13 +62,13 @@ const Maps = () => {
                   url='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
                 />
               </LayersControl.BaseLayer>
-              <LayersControl.BaseLayer name='Stadia Maps Smooth'>
+              <LayersControl.BaseLayer name='Google Maps'>
                 <TileLayer
                   attribution='Google'
                   url='https://mt1.google.com/vt/lyrs=r&x={x}&y={y}&z={z}'
                 />
               </LayersControl.BaseLayer>
-              <LayersControl.BaseLayer name='Stadia Maps Smooth Dark'>
+              <LayersControl.BaseLayer name='Google Earth'>
                 <TileLayer
                   attribution='Google'
                   url='http://www.google.cn/maps/vt?lyrs=s@189&gl=cn&x={x}&y={y}&z={z}'
