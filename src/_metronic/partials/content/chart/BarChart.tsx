@@ -76,7 +76,10 @@ const BarChart: React.FC<Props> = ({
     return chart
   }
 
-  const columnLayout = useMemo(() => clsx('col-12'), [layout])
+  const columnLayout = useMemo(
+    () => clsx({col: layout === 'horizontal', 'col-12': layout === 'vertical'}),
+    [layout]
+  )
 
   return (
     <div className={`card ${className}`}>
@@ -147,7 +150,7 @@ const BarChart: React.FC<Props> = ({
                                           <IntlProvider locale='id'>
                                             <FormattedNumber
                                               value={item[key] || 0}
-                                              maximumFractionDigits={2}
+                                              maximumFractionDigits={8}
                                             />
                                           </IntlProvider>{' '}
                                         </>
