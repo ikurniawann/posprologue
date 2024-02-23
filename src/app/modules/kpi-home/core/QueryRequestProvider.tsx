@@ -33,6 +33,7 @@ const initialMonth = optionsMonth.find((x) => x.value === currentMonth)
 const initialFilterEmployee: typeof initialFilterKpiEmployee = {
   ...initialFilterKpiEmployee,
   month: [initialMonth],
+  year: {label: moment().get('year')?.toString(), value: moment().get('year')?.toString()},
 }
 
 const initialQueryRequest = {

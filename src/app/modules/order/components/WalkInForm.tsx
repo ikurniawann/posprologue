@@ -318,6 +318,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
                 <button
                   className='btn btn-icon bg-info btn-sm text-white'
                   onClick={onClickShowTreatment}
+                  type='button'
                   disabled={!outlet_id}
                 >
                   <i className='bi-plus fs-3'></i>
@@ -441,6 +442,7 @@ const WalkInForm: FC<Props> = ({outlet_id, handleSubmit}) => {
             <button
               className='btn btn-md btn-info w-100'
               disabled={!isValid || !treatments.length || isLoading || !outlet_id}
+              type='submit'
             >
               {isLoading ? <Spinner color='white' size='sm' animation='border' /> : 'Book'}
             </button>
