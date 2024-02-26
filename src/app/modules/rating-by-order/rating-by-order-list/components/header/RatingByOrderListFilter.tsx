@@ -260,7 +260,7 @@ const RatingByOrderListFilter = () => {
                       setOutlet(newValue)
                       setFilterValue({
                         ...filterValue,
-                        outlet_guid_value: newValue?.value,
+                        outlet_guid_value: [newValue?.value],
                         set_outlet_guid: Boolean(newValue),
                       })
                     }}
