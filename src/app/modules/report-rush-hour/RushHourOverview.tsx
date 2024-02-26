@@ -25,9 +25,9 @@ const RushHourOverview = ({data}) => {
         //   obj.times ? 'Top ' + index+1 + ' ' + obj.times : ''
         // )
         const arrayOfLabelsTransactionString = data?.bar_summary?.map((obj, index) => {
-          const formattedIndex = (index + 1)
+          const formattedIndex = index + 1
           return obj.times ? 'Top ' + formattedIndex + ' (' + obj.times + ')' : ''
-        });
+        })
         setArrayOfLabelsTransaction(arrayOfLabelsTransactionString)
       }
     }
@@ -68,7 +68,7 @@ const RushHourOverview = ({data}) => {
               <AverageCard
                 className='card-xl mb-xl-5 mt-10 shadow-wit'
                 color='white'
-                title='Sales'
+                title='Revenue'
                 description={
                   data && data?.summary && data?.summary?.total_sales
                     ? 'Rp. ' + numberWithCommas(data?.summary?.total_sales)

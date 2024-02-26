@@ -315,6 +315,14 @@ const Overview = () => {
           categories={arrayOfLabelsRevenueSharing}
           total={0}
           isTotal={false}
+          data={data?.revenue_sharing?.map((x) => ({
+            month: x.periode,
+            revenue_share_outlet: x.revenue_share_outlet,
+            revenue_share_partner: x.revenue_share_partner,
+          }))}
+          headers={['Periode', 'Revenue Sharing Outlet', 'Revenue Sharing Partner']}
+          formatCurrency={['revenue_share_outlet', 'revenue_share_partner']}
+          // layout='horizontal'
         />
         <BarChart
           className='mt-10 area-wib shadow-wit'
@@ -335,6 +343,14 @@ const Overview = () => {
           categories={arrayOfLabelsRevenueSharing}
           total={0}
           isTotal={false}
+          data={data?.revenue_sharing?.map((x) => ({
+            month: x.periode,
+            service_share_outlet: x.service_share_outlet,
+            service_share_partner: x.service_share_partner,
+          }))}
+          headers={['Periode', 'Service Sharing Outlet', 'Service Sharing Partner']}
+          formatCurrency={['service_share_outlet', 'service_share_partner']}
+          // layout='horizontal'
         />
         <BarChart
           className='mt-10 area-wib shadow-wit'
@@ -355,6 +371,27 @@ const Overview = () => {
           categories={arrayOfLabelsWib}
           total={0}
           isTotal={false}
+          data={data?.revenue_sharing_wib?.map((x) => ({
+            month: x.periode,
+            revenue_share_outlet: x.revenue_share_outlet,
+            revenue_share_partner: x.revenue_share_partner,
+            service_share_outlet: x.service_share_outlet,
+            service_share_partner: x.service_share_partner,
+          }))}
+          headers={[
+            'Periode',
+            'Revenue Sharing Outlet',
+            'Revenue Sharing Partner',
+            'Service Sharing Outlet',
+            'Service Sharing Partner',
+          ]}
+          formatCurrency={[
+            'revenue_share_outlet',
+            'revenue_share_partner',
+            'service_share_outlet',
+            'service_share_partner',
+          ]}
+          // layout='horizontal'
         />
         <BarChart
           className='area-wib mt-10 shadow-wit'
@@ -375,6 +412,27 @@ const Overview = () => {
           categories={arrayOfLabelsWita}
           total={0}
           isTotal={false}
+          data={data?.revenue_sharing_wita?.map((x) => ({
+            month: x.periode,
+            revenue_share_outlet: x.revenue_share_outlet,
+            revenue_share_partner: x.revenue_share_partner,
+            service_share_outlet: x.service_share_outlet,
+            service_share_partner: x.service_share_partner,
+          }))}
+          headers={[
+            'Periode',
+            'Revenue Sharing Outlet',
+            'Revenue Sharing Partner',
+            'Service Sharing Outlet',
+            'Service Sharing Partner',
+          ]}
+          formatCurrency={[
+            'revenue_share_outlet',
+            'revenue_share_partner',
+            'service_share_outlet',
+            'service_share_partner',
+          ]}
+          // layout='horizontal'
         />
         <BarChart
           className='area-wib mt-10 shadow-wit'
@@ -395,6 +453,27 @@ const Overview = () => {
           categories={arrayOfLabelsWit}
           total={0}
           isTotal={false}
+          data={data?.revenue_sharing_wit?.map((x) => ({
+            month: x.periode,
+            revenue_share_outlet: x.revenue_share_outlet,
+            revenue_share_partner: x.revenue_share_partner,
+            service_share_outlet: x.service_share_outlet,
+            service_share_partner: x.service_share_partner,
+          }))}
+          headers={[
+            'Periode',
+            'Revenue Sharing Outlet',
+            'Revenue Sharing Partner',
+            'Service Sharing Outlet',
+            'Service Sharing Partner',
+          ]}
+          formatCurrency={[
+            'revenue_share_outlet',
+            'revenue_share_partner',
+            'service_share_outlet',
+            'service_share_partner',
+          ]}
+          // layout='horizontal'
         />
       </div>
 

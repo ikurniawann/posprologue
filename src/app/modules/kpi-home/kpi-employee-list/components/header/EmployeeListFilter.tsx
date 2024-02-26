@@ -15,7 +15,7 @@ import {initialFilter as initialFilterKpiEmployee} from '@/app/modules/kpi-home/
 import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
 import moment from 'moment'
-import {useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import Select, {components} from 'react-select'
 
 type DatePickerProps = {
@@ -46,7 +46,11 @@ export const optionsMonth: any[] = [
 
 const years = moment().diff('2019-01-01', 'years')
 const arrYears = Array.from({length: years})
-const initialYear = moment().get('year').toString()
+const optionsYear: any[] = arrYears.map((x, i) => ({
+  label: 2019 + (arrYears.length - i),
+  value: 2019 + (arrYears.length - i),
+}))
+const initialYear = {label: moment().get('year').toString(), value: moment().get('year').toString()}
 const currentMonth = moment().get('month') + 1
 const initialMonth = optionsMonth.find((x) => x.value === currentMonth)
 
@@ -55,14 +59,10 @@ const initialFilter: typeof initialFilterKpiEmployee = {
   month: [initialMonth],
 }
 
-const optionsYear: any[] = arrYears.map((x, i) => ({
-  label: 2019 + (arrYears.length - i),
-  value: 2019 + (arrYears.length - i),
-}))
-
 const EmployeeListFilter = () => {
   const closeModalRef = useRef<HTMLDivElement>(null)
   const {updateState, filterValue, setFilterValue} = useQueryRequest()
+  console.log({filterValue})
   // const [filterValue, setFilterValue] = useState(initialFilter)
   const [viewBy, setViewBy] = useState<string>('outlet')
   const [state, setState] = useState<DatePickerProps>({
@@ -97,7 +97,7 @@ const EmployeeListFilter = () => {
       city_id: filterValue.city_id?.map((item) => item.value),
       outlet_id: filterValue.outlet_id?.map((item) => item.value),
       month: filterValue.month?.map((item) => item.value?.toString()),
-      year: filterValue.year?.value,
+      year: filterValue.year?.value?.toString(),
       job_id: filterValue.job_id?.value,
     })
 
@@ -130,6 +130,7 @@ const EmployeeListFilter = () => {
         sub_brand_id: [filterBrandSubBrand.subBrand],
         set_sub_brand_id: true,
         month: filterValue?.month?.map((x) => x.value?.toString()),
+        year: filterValue?.year?.value?.toString(),
       })
     }
   }, [filterBrandSubBrand])
@@ -283,21 +284,30 @@ const EmployeeListFilter = () => {
     }
   }
 
-  const handleChangeFilter = (field: string) => (e: any) => {
-    if (field === 'job_id' || field === 'year') {
-      setFilterValue((prevState) => ({
-        ...prevState,
-        [`set_${field}`]: e.value !== '' ? true : false,
-        [field]: e,
-      }))
-    } else {
-      setFilterValue((prevState) => ({
-        ...prevState,
-        [`set_${field}`]: e.length > 0 ? true : false,
-        [field]: e,
-      }))
-    }
-  }
+  const handleChangeFilter = useCallback(
+    (field: string) => (e: any) => {
+      if (field === 'job_id') {
+        setFilterValue((prevState) => ({
+          ...prevState,
+          [`set_${field}`]: e.value !== '' ? true : false,
+          [field]: e,
+        }))
+      } else if (field === 'year') {
+        setFilterValue((prevState) => ({
+          ...prevState,
+          [`set_${field}`]: Boolean(e) ? true : false,
+          [field]: e,
+        }))
+      } else {
+        setFilterValue((prevState) => ({
+          ...prevState,
+          [`set_${field}`]: e.length > 0 ? true : false,
+          [field]: e,
+        }))
+      }
+    },
+    [filterValue]
+  )
 
   return (
     <>
@@ -544,7 +554,7 @@ const EmployeeListFilter = () => {
                       ),
                       Input: (props) => <components.Input {...props} />,
                     }}
-                    defaultValue={{label: initialYear, value: initialYear}}
+                    defaultValue={initialYear}
                     onChange={handleChangeFilter('year')}
                     options={optionsYear}
                     placeholder='Year'
