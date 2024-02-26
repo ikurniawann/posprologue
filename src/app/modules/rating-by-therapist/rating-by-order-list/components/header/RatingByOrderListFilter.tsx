@@ -1,20 +1,20 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { FilterDropdownOutlet } from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
-import { FilterDropdownArea } from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownArea'
-import { FilterDropdownBrand } from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
-import { FilterDropdownCity } from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownCity'
-import { FilterDropdownEmployee } from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownEmployee'
-import { FilterDropdownProvince } from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownProvince'
-import { FilterDropdownSubBrand } from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownSubBrand'
+import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
+import {FilterDropdownArea} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownArea'
+import {FilterDropdownBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
+import {FilterDropdownCity} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownCity'
+import {FilterDropdownEmployee} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownEmployee'
+import {FilterDropdownProvince} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownProvince'
+import {FilterDropdownSubBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownSubBrand'
 import clsx from 'clsx'
-import moment, { Moment } from 'moment'
-import { useEffect, useState } from 'react'
+import moment, {Moment} from 'moment'
+import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { initialFilterRatingByTherapist } from '../../../core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilterRatingByTherapist} from '../../../core/_models'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -259,7 +259,7 @@ const RatingByOrderListFilter = () => {
                       setOutlet(newValue)
                       setFilterValue({
                         ...filterValue,
-                        outlet_guid_value: newValue?.value,
+                        outlet_guid_value: [newValue?.value],
                         set_outlet_guid: Boolean(newValue),
                       })
                     }}
@@ -332,5 +332,4 @@ const RatingByOrderListFilter = () => {
   )
 }
 
-export { RatingByOrderListFilter }
-
+export {RatingByOrderListFilter}
