@@ -259,7 +259,7 @@ export const initialFilter: BaseRequest<FilterTransactionHistory> = {
     set_is_closed: false,
     is_closed: false,
   },
-  limit: 25,
+  limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'DESC',
