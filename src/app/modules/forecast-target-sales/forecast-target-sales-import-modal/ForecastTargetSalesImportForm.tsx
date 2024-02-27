@@ -30,7 +30,7 @@ const ForecastTargetSalesImportForm: React.FC<Props> = ({ data }) => {
     onDrop,
     multiple: false,
     accept: {
-      'application/csv': ['.csv'],
+      'application/xlsx': ['.xlsx'],
     },
   })
 
@@ -43,6 +43,7 @@ const ForecastTargetSalesImportForm: React.FC<Props> = ({ data }) => {
     importForecastTargetSales(file)
       .then((data) => {
         if (data?.response?.code === RESP.SUCCESS) {
+          toast.success(data?.response?.message_en)
           setItemId!(undefined!)
           refetch()
           return
@@ -50,7 +51,11 @@ const ForecastTargetSalesImportForm: React.FC<Props> = ({ data }) => {
 
         toast.error(data?.response?.message_en)
       })
-      .catch((err) => console.error(err))
+      .catch((err) => {
+        console.error(err)
+        toast.error(err?.response?.data?.message)
+      }
+      )
       .finally(() => {
         setLoading(false)
       })
@@ -112,7 +117,7 @@ const ForecastTargetSalesImportForm: React.FC<Props> = ({ data }) => {
           </div>
         </div>
         <div className='text-muted fs-7'>
-          Only *.csv image files are accepted.
+          Only *.xlsx image files are accepted.
         </div>
       </div>
       <div className='d-flex justify-content-end'>
