@@ -25,16 +25,18 @@ const InventoryAsset: React.FC<Props> = ({
 }) => {
   return (
     <a href='#' className={`card shadow-wit bg-${color} hoverable ${className}`}>
-      <div className='card-body'>
-        <KTIcon iconName={svgIcon} className={`text-${iconColor} fs-3x ms-n1`} />
+      <div className='card-body d-flex flex-row gap-3'>
+        <KTIcon iconName={svgIcon} className={`text-${iconColor} fs-2x ms-n1`} />
 
-        <div className={`text-${titleColor} fw-bold fs-2 mb-2 mt-5`}>{title}</div>
+        <div>
+          <div className={`text-${titleColor} fw-bold fs-3 mb-2`}>{title}</div>
 
-        <div className={`fw-semibold text-${descriptionColor}`}>
-          {description}
-          {/* <span className='ms-4 badge badge-light-success fs-base'>
+          <div className={`fw-semibold text-${descriptionColor}`}>
+            {description}
+            {/* <span className='ms-4 badge badge-light-success fs-base'>
             <i className='ki-duotone ki-black-up fs-7 text-success ms-n1'></i> 4.5%
           </span> */}
+          </div>
         </div>
       </div>
     </a>
