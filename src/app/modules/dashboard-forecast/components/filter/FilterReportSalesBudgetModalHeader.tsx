@@ -3,18 +3,29 @@ import { FC, useState } from 'react'
 import { useFilterReportSalesBudget } from '../../core/FilterReportSalesBudgetProvider'
 
 type Props = {
+  monthly: boolean
   closeModal: () => void
 }
 
-const FilterReportSalesBudgetModalHeader: FC<Props> = ({closeModal}) => {
-  const {updateFilterReportSalesBudgetFormValue, filterReportSalesBudgetFormValue} =
+const FilterReportSalesBudgetModalHeader: FC<Props> = ({closeModal, monthly}) => {
+  const {updateFilterReportSalesBudgetFormMonthlyValue, updateFilterReportSalesBudgetFormDailyValue, filterReportSalesBudgetFormMonthlyValue, filterReportSalesBudgetFormDailyValue} =
     useFilterReportSalesBudget()
-  const [filterValueTemp, setFilterValueTemp] = useState(filterReportSalesBudgetFormValue)
+  const [filterValueTemp, setFilterValueTemp] = useState(monthly? filterReportSalesBudgetFormMonthlyValue : filterReportSalesBudgetFormDailyValue)
 
   const cancelModal = () => {
-    updateFilterReportSalesBudgetFormValue(filterValueTemp)
+    if(monthly){
+      updateFilterReportSalesBudgetFormMonthlyValue(filterValueTemp)
+    }else {
+      updateFilterReportSalesBudgetFormDailyValue(filterValueTemp)
+    }
     closeModal()
+    
   }
+
+  // const cancelModalDaily = () => {
+  //   updateFilterReportSalesBudgetFormDailyValue(filterValueTemp)
+  //   closeModalDaily()
+  // }
 
   return (
     <div className='modal-header'>
