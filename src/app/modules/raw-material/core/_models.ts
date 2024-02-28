@@ -41,6 +41,7 @@ export type RawMaterial = {
   large_unit_name?: string
   small_unit_name?: string
   status_raw_material?: string
+  coa?: Coa
 }
 
 export type Category = {
@@ -53,6 +54,12 @@ export type Category = {
   description?: string
   order_number?: number
   code_category?: string
+}
+
+export type Coa = {
+  id?: string
+  account_code?: string
+  account_name?: string
 }
 
 export type FilterRawMaterialUnit = {

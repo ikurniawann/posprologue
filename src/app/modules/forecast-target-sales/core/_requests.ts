@@ -7,6 +7,7 @@ import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response
 const OUTET_API_URL = '/outlet-services'
 const GET_FORECAST_TARGET_SALES = '/outlet/forecast-sm-config/list'
 const GET_FORECAST_TARGET_SALES_BY_ID_URL = '/outlet/forecast-sm-config'
+const GET_FORECAST_TARGET_SALES_IMPORT_URL = '/outlet/forecast-sm-config/excel'
 
 const getForecastTargetSales = (
   body: BaseRequest<FilterForecastTargetSales>
@@ -40,4 +41,16 @@ const deleteForecastTargetSales = (id: string): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-export {getForecastTargetSales, createForecastTargetSales, getForecastTargetSalesById, updateForecastTargetSales, deleteForecastTargetSales}
+const importForecastTargetSales = (file: File) => {
+  const body = new FormData()
+  body.append('file', file)
+  return axios
+    .post(`${OUTET_API_URL}${GET_FORECAST_TARGET_SALES_IMPORT_URL}`, body, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    })
+    .then((d: any) => d.data)
+}
+
+export {getForecastTargetSales, createForecastTargetSales, getForecastTargetSalesById, updateForecastTargetSales, deleteForecastTargetSales, importForecastTargetSales}

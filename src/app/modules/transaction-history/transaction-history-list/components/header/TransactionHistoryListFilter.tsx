@@ -12,6 +12,7 @@ import { useQueryRequest } from '../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../core/QueryResponseProvider'
 import { initialFilter } from '../../core/_models'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { TransactionHistoryListExport } from './TransactionHistoryListExport'
 
 const optionsStatus = [
   {value: 'Awaiting Payment', label: 'Awaiting Payment'},
@@ -179,6 +180,8 @@ const TransactionHistoryListFilter = () => {
         <KTIcon iconName='filter' className='fs-2' />
         Filter
       </button>
+      {/* Export Button */}
+      <TransactionHistoryListExport filter={filterValue!}/>
       <div
         className='menu menu-sub menu-sub-dropdown w-300px w-md-325px w-lg-600px'
         data-kt-menu='true'

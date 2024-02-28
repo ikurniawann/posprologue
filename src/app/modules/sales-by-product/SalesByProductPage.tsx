@@ -15,7 +15,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: 'Sales',
+    title: 'Revenue',
     path: '',
     isSeparator: false,
     isActive: false,
@@ -28,7 +28,6 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
   },
 ]
 
-
 const JournalHistoryPage = () => {
   return (
     <Routes>
@@ -37,9 +36,7 @@ const JournalHistoryPage = () => {
           path='/sales-by-product/list'
           element={
             <>
-              <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>
-                Journal History
-              </PageTitle>
+              <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>Journal History</PageTitle>
               <JournalHistoryListWrapper />
             </>
           }

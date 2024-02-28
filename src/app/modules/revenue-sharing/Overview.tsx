@@ -140,8 +140,8 @@ const Overview = () => {
     <>
       <div className='mt-8'>
         <h4>Summary Information</h4>
-        <div className='d-flex flex-row gap-4'>
-          <div className='flex-fill'>
+        <div className='row'>
+          <div className='col'>
             <InventoryAsset
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
@@ -156,77 +156,54 @@ const Overview = () => {
               description='Revenue'
             />
           </div>
-          <div className='flex-fill'>
+          <div className='col'>
             <InventoryAsset
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
               svgIcon='bank'
-              color='dark'
-              iconColor='white'
+              color='white'
+              iconColor='primary'
               title={
                 data && data?.card && data?.card?.tax
                   ? 'Rp ' + numberWithCommas(data?.card?.tax)
                   : 'Rp. 0'
               }
-              titleColor='white'
-              descriptionColor='white'
               description='Taxes'
             />
           </div>
-          <div className='flex-fill'>
+          <div className='col'>
             <InventoryAsset
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
               svgIcon='briefcase'
-              color='success'
-              iconColor='white'
+              color='white'
+              iconColor='primary'
               title={
                 data && data?.card && data?.card?.service
                   ? 'Rp ' + numberWithCommas(data?.card?.service)
                   : 'Rp. 0'
               }
-              titleColor='white'
-              descriptionColor='white'
               description='Services'
             />
           </div>
-          <div className='flex-fill'>
+          <div className='col'>
             <InventoryAsset
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
               svgIcon='chart-pie-simple'
-              color='warning'
-              iconColor='white'
+              color='white'
+              iconColor='primary'
               title={
                 data && data?.card && data?.card?.revenue_after_tax_service
                   ? 'Rp ' + numberWithCommas(data?.card?.revenue_after_tax_service)
                   : 'Rp. 0'
               }
-              titleColor='white'
-              descriptionColor='white'
               description='Revenue After Taxes Services'
             />
           </div>
-          <div className='flex-fill'>
-            <InventoryAsset
-              className='card-xl mb-xl-8'
-              // className='card-xl-stretch mb-xl-8'
-              svgIcon='chart-pie-simple'
-              color='primary'
-              iconColor='white'
-              title={
-                data && data?.card && data?.card?.grandtotal
-                  ? 'Rp ' + numberWithCommas(data?.card?.grandtotal)
-                  : 'Rp. 0'
-              }
-              titleColor='white'
-              descriptionColor='white'
-              description='Grandtotal'
-            />
-          </div>
         </div>
-        <div className='d-flex flex-row gap-4 mt-5'>
-          <div className='flex-fill'>
+        <div className='d-flex row mt-5'>
+          <div className='col'>
             <InventoryAsset
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
@@ -241,54 +218,48 @@ const Overview = () => {
               description='Revenue Sharing to Outlet'
             />
           </div>
-          <div className='flex-fill'>
+          <div className='col'>
             <InventoryAsset
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
               svgIcon='bank'
-              color='dark'
-              iconColor='white'
+              color='white'
+              iconColor='primary'
               title={
                 data && data?.card && data?.card_share?.revenue_share_partner
                   ? 'Rp ' + numberWithCommas(data?.card_share?.revenue_share_partner)
                   : 'Rp. 0'
               }
-              titleColor='white'
-              descriptionColor='white'
               description='Revenue Sharing to Hotel'
             />
           </div>
-          <div className='flex-fill'>
+          <div className='col'>
             <InventoryAsset
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
               svgIcon='briefcase'
-              color='success'
-              iconColor='white'
+              color='white'
+              iconColor='primary'
               title={
                 data && data?.card && data?.card_share?.service_share_outlet
                   ? 'Rp ' + numberWithCommas(data?.card_share?.service_share_outlet)
                   : 'Rp. 0'
               }
-              titleColor='white'
-              descriptionColor='white'
               description='Service Charge to Outlet'
             />
           </div>
-          <div className='flex-fill'>
+          <div className='col'>
             <InventoryAsset
               className='card-xl mb-xl-8'
               // className='card-xl-stretch mb-xl-8'
               svgIcon='chart-pie-simple'
-              color='warning'
-              iconColor='white'
+              color='white'
+              iconColor='primary'
               title={
                 data && data?.card && data?.card_share?.service_share_partner
                   ? 'Rp ' + numberWithCommas(data?.card_share?.service_share_partner)
                   : 'Rp. 0'
               }
-              titleColor='white'
-              descriptionColor='white'
               description='Service Charge to Hotel'
             />
           </div>

@@ -16,7 +16,7 @@ const paymentChannelBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: 'Sales',
+    title: 'Revenue',
     path: '',
     isSeparator: false,
     isActive: false,
@@ -38,7 +38,7 @@ const SalesPaymentChannelPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={paymentChannelBreadcrumbs}>
-                Sales by Payment Channel
+                Revenue by Payment Channel
               </PageTitle>
               <SalesPaymentChannelListWrapper />
             </>

@@ -310,24 +310,24 @@ const AssignTherapistModal: FC<Props> = ({
   }
 
   const handleAssignTherapist = async () => {
-    const treatmentCrud = async () => {
-      if (form.treatment && form.treatment?.length) {
-        const treatments: any[] = []
-        form.treatment?.forEach((tr) => {
-          treatments.push({sku: tr.product?.varian_sku, qty: tr.product?.qty})
-        })
-
-        if (treatments?.length) {
-          const body = {
-            product: treatments,
-          }
-          await addTreatment(order?.guid || '', body)
-        }
-      }
-      if (form.deletedTreatment && form.deletedTreatment?.length) {
-        doDeleteTreatment(form.deletedTreatment?.map((x) => x.product?.varian_sku))
-      }
-    }
+    // const treatmentCrud = async () => {
+    //   if (form.treatment && form.treatment?.length) {
+    //     const treatments: any[] = []
+    //     form.treatment?.forEach((tr) => {
+    //       treatments.push({sku: tr.product?.varian_sku, qty: tr.product?.qty})
+    //     })
+    //
+    //     if (treatments?.length) {
+    //       const body = {
+    //         product: treatments,
+    //       }
+    //       await addTreatment(order?.guid || '', body)
+    //     }
+    //   }
+    //   if (form.deletedTreatment && form.deletedTreatment?.length) {
+    //     doDeleteTreatment(form.deletedTreatment?.map((x) => x.product?.varian_sku))
+    //   }
+    // }
     try {
       const body = {
         type_facility: form.cabin,
@@ -339,7 +339,7 @@ const AssignTherapistModal: FC<Props> = ({
       const res = await updateBooking(order?.guid || '', body)
       if (res?.response?.code === RESP.SUCCESS) {
         toast.success('Order berhasil diubah')
-        treatmentCrud()
+        // treatmentCrud()
       }
       if (form.therapist.value === order?.teraphist?.guid) {
         onSuccessAssign?.()
