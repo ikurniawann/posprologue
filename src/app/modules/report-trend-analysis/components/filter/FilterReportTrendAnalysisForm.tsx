@@ -10,6 +10,7 @@ import {FilterDropdownBrand} from './FilterDropdownBrand'
 import {FilterDropdownCity} from './FilterDropdownCity'
 import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 import {FilterDropdownRegion} from './FilterDropdownRegion'
+import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
 
 type Props = {
   closeModal: () => void
@@ -269,7 +270,7 @@ const FilterReportTrendAnalysisForm = ({closeModal}) => {
             <div className='col-6'>
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-                <FilterDropdownBrand
+                <FilterDropdownSubBrand
                   currentValue={selectedSubBrand || null}
                   onValueChange={(value) => {
                     setSelectedSubBrand(value)

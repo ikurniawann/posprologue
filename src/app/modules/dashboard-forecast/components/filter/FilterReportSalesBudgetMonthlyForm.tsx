@@ -1,14 +1,15 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useEffect, useState } from 'react'
-import { useFilterReportSalesBudget } from '../../core/FilterReportSalesBudgetProvider'
-import { useQueryRequestMonthly } from '../../core/QueryRequestMonthlyProvider'
-import { initialFilter } from '../../core/_models'
-import { FilterDropdownBrand } from './FilterDropdownBrand'
-import { FilterDropdownCity } from './FilterDropdownCity'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { FilterDropdownRegion } from './FilterDropdownRegion'
+import {useEffect, useState} from 'react'
+import {useFilterReportSalesBudget} from '../../core/FilterReportSalesBudgetProvider'
+import {useQueryRequestMonthly} from '../../core/QueryRequestMonthlyProvider'
+import {initialFilter} from '../../core/_models'
+import {FilterDropdownBrand} from './FilterDropdownBrand'
+import {FilterDropdownCity} from './FilterDropdownCity'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {FilterDropdownRegion} from './FilterDropdownRegion'
+import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -267,7 +268,7 @@ const FilterReportSalesBudgetMonthlyForm = ({closeModal}) => {
             <div className='col-6'>
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-                <FilterDropdownBrand
+                <FilterDropdownSubBrand
                   currentValue={selectedSubBrand || null}
                   onValueChange={(value) => {
                     setSelectedSubBrand(value)
@@ -437,5 +438,4 @@ const FilterReportSalesBudgetMonthlyForm = ({closeModal}) => {
   )
 }
 
-export { FilterReportSalesBudgetMonthlyForm }
-
+export {FilterReportSalesBudgetMonthlyForm}
