@@ -11,6 +11,7 @@ import {FilterDropdownBrand} from './FilterDropdownBrand'
 import {FilterDropdownCity} from './FilterDropdownCity'
 import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 import {FilterDropdownRegion} from './FilterDropdownRegion'
+import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -133,12 +134,12 @@ const FilterReportRushHourForm = ({closeModal}) => {
   }
 
   const filterData = () => {
-    filterValue.set_brand_id = filterValue.brand_id && filterValue.brand_id.length > 0 
-    filterValue.set_sub_brand_id = filterValue.sub_brand_id && filterValue.sub_brand_id.length > 0 
-    filterValue.set_region_id = filterValue.region_id && filterValue.region_id.length > 0 
-    filterValue.set_city_id = filterValue.city_id && filterValue.city_id.length > 0 
-    filterValue.set_area = filterValue.area && filterValue.area.length > 0 
-    filterValue.set_outlet_id = filterValue.outlet_id && filterValue.outlet_id.length > 0 
+    filterValue.set_brand_id = filterValue.brand_id && filterValue.brand_id.length > 0
+    filterValue.set_sub_brand_id = filterValue.sub_brand_id && filterValue.sub_brand_id.length > 0
+    filterValue.set_region_id = filterValue.region_id && filterValue.region_id.length > 0
+    filterValue.set_city_id = filterValue.city_id && filterValue.city_id.length > 0
+    filterValue.set_area = filterValue.area && filterValue.area.length > 0
+    filterValue.set_outlet_id = filterValue.outlet_id && filterValue.outlet_id.length > 0
     updateState(filterValue)
     closeModal()
   }
@@ -199,7 +200,7 @@ const FilterReportRushHourForm = ({closeModal}) => {
             <div className='col-6'>
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-                <FilterDropdownBrand
+                <FilterDropdownSubBrand
                   currentValue={selectedSubBrand || null}
                   onValueChange={(value) => {
                     setSelectedSubBrand(value)

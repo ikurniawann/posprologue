@@ -1,4 +1,4 @@
-import {createPopper, VirtualElement} from '@popperjs/core'
+import { createPopper, VirtualElement } from '@popperjs/core'
 import {
   DataUtil,
   DOMEventHandlerUtil,
@@ -605,7 +605,7 @@ class MenuComponent {
   }
 
   // TODO: not done
-  private _destroy = () => {}
+  private _destroy = () => { }
 
   // Update all item state classes if item sub type changed
   private _update = () => {
@@ -969,6 +969,21 @@ class MenuComponent {
             if (sub && (sub === e.target || sub.contains(e.target as HTMLElement))) {
               continue
             }
+
+            // if datepicker
+            const daterangepicker = document.getElementsByClassName('daterangepicker')
+            if (daterangepicker?.length) {
+              let isDatePickerChild = false
+              for (let j = 0; j < daterangepicker.length; j++) {
+                if (daterangepicker[j] && daterangepicker[j].contains(e.target as HTMLElement)) {
+                  isDatePickerChild = true
+                  continue
+                }
+              }
+              if (isDatePickerChild) {
+                continue
+              }
+            }
             menuObj.hide(item)
           }
         }
@@ -980,7 +995,7 @@ class MenuComponent {
       document.body,
       '.menu-item[data-kt-menu-trigger] > .menu-link, [data-kt-menu-trigger]:not(.menu-item):not([data-kt-menu-trigger="auto"])',
       'click',
-      function (this: HTMLElement, e: Event) {
+      function(this: HTMLElement, e: Event) {
         const menu = MenuComponent.getInstance(this) as MenuComponent
         if (menu) {
           return menu.click(this, e)
@@ -993,7 +1008,7 @@ class MenuComponent {
       document.body,
       '.menu-item:not([data-kt-menu-trigger]) > .menu-link',
       'click',
-      function (this: HTMLElement, e: Event) {
+      function(this: HTMLElement, e: Event) {
         e.stopPropagation()
         const menu = MenuComponent.getInstance(this)
         if (menu && menu.link) {
@@ -1007,7 +1022,7 @@ class MenuComponent {
       document.body,
       '[data-kt-menu-dismiss="true"]',
       'click',
-      function (this: HTMLElement, e: Event) {
+      function(this: HTMLElement, e: Event) {
         const menu = MenuComponent.getInstance(this) as MenuComponent
         if (menu) {
           return menu.dismiss(this, e)
@@ -1020,7 +1035,7 @@ class MenuComponent {
       document.body,
       '[data-kt-menu-trigger], .menu-sub',
       'mouseover',
-      function (this: HTMLElement, e: Event) {
+      function(this: HTMLElement, e: Event) {
         const menu = MenuComponent.getInstance(this) as MenuComponent
         if (menu && menu.getItemSubType(this) === 'dropdown') {
           return menu.mouseover(this, e)
@@ -1033,7 +1048,7 @@ class MenuComponent {
       document.body,
       '[data-kt-menu-trigger], .menu-sub',
       'mouseout',
-      function (this: HTMLElement, e: Event) {
+      function(this: HTMLElement, e: Event) {
         const menu = MenuComponent.getInstance(this) as MenuComponent
         if (menu && menu.getItemSubType(this) === 'dropdown') {
           return menu.mouseout(this, e)
@@ -1087,4 +1102,4 @@ class MenuComponent {
   }
 }
 
-export {MenuComponent, defaultMenuOptions}
+export { MenuComponent, defaultMenuOptions }

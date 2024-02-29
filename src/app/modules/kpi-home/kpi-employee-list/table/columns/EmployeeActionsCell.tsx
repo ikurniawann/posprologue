@@ -39,9 +39,9 @@ const EmployeeActionCell: FC<Props> = ({id}) => {
       })
     },
   })
-  console.log({filterValue})
 
   const url = useMemo(() => {
+    console.log({id})
     let url = `/apps/KPI/kpi-employee/detail/${id}`
     if (filterValue?.outlet_id) {
       const outletName = filterValue?.outlet_id?.map((x) => x?.label) || []
@@ -77,7 +77,7 @@ const EmployeeActionCell: FC<Props> = ({id}) => {
       }
     }
     return url
-  }, [filterValue])
+  }, [filterValue, id])
 
   return (
     <>

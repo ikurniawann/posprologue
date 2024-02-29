@@ -12,7 +12,7 @@ import {MultiValue} from 'react-select'
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
   onValueChange: any
-  key: any
+  key?: any
 }
 
 const FilterDropdownSubBrand: FC<Props> = ({currentValue, onValueChange, key}) => {

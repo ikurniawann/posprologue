@@ -1,6 +1,7 @@
-import {Response} from '@/_metronic/helpers'
+import {DATE_FORMAT, Response} from '@/_metronic/helpers'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type FilterRating = {
   set_book_order_guid?: boolean
@@ -75,6 +76,7 @@ export type BookOrder = {
   status_booking?: string
   customer_gender?: string
   book_order_number?: string
+  transaction_number?: string
 }
 
 /**
@@ -184,10 +186,10 @@ const initialFilterRating: BaseRequest<FilterRating> = {
     book_order_guid_value: '',
     set_outlet_guid: false,
     outlet_guid_value: [],
-    set_start_date: false,
-    start_date_value: '',
-    set_end_date: false,
-    end_date_value: '',
+    set_start_date: true,
+    start_date_value: moment().startOf('month').local().format(DATE_FORMAT.BASE),
+    set_end_date: true,
+    end_date_value: moment().endOf('month').local().format(DATE_FORMAT.BASE),
     set_rating: false,
     rating_value: 1,
     set_employee_guid: false,
