@@ -2,19 +2,33 @@ import { WithChildren } from '@/_metronic/helpers'
 import { createContext, FC, useContext, useState } from 'react'
 
 type FilterReportSalesBudgetContextProps = {
-  showFilterReportSalesBudgetModal: boolean
-  filterReportSalesBudgetFormValue: any
-  updateFilterReportSalesBudgetFormValue: (formValue: any) => void
-  handleShowModal: () => void
-  closeModal: () => void
+  showFilterReportSalesBudgetMonthlyModal: boolean
+  showFilterReportSalesBudgetDailyModal: boolean
+  isMonthly: boolean
+  filterReportSalesBudgetFormMonthlyValue: any
+  filterReportSalesBudgetFormDailyValue: any
+  updateFilterReportSalesBudgetFormMonthlyValue: (formValue: any) => void
+  updateFilterReportSalesBudgetFormDailyValue: (formValue: any) => void
+  handleShowMonthlyModal: () => void
+  handleShowDailyModal: () => void
+  closeModalMonthly: () => void
+  closeModalDaily: () => void
+  setMonthly: (monthly: boolean) => void
 }
 
 const filterReportSalesBudgetContextInitial: FilterReportSalesBudgetContextProps = {
-  showFilterReportSalesBudgetModal: false,
-  filterReportSalesBudgetFormValue: null,
-  updateFilterReportSalesBudgetFormValue: () => {},
-  handleShowModal: () => {},
-  closeModal: () => {},
+  showFilterReportSalesBudgetMonthlyModal: false,
+  showFilterReportSalesBudgetDailyModal: false,
+  isMonthly: false,
+  filterReportSalesBudgetFormMonthlyValue: null,
+  filterReportSalesBudgetFormDailyValue: null,
+  updateFilterReportSalesBudgetFormMonthlyValue: () => {},
+  updateFilterReportSalesBudgetFormDailyValue: () => {},
+  handleShowMonthlyModal: () => {},
+  handleShowDailyModal: () => {},
+  closeModalMonthly: () => {},
+  closeModalDaily: () => {},
+  setMonthly: () => {},
 }
 
 const FilterReportSalesBudgetContext = createContext<FilterReportSalesBudgetContextProps>(
@@ -22,31 +36,56 @@ const FilterReportSalesBudgetContext = createContext<FilterReportSalesBudgetCont
 )
 
 const FilterReportSalesBudgetProvider: FC<WithChildren> = ({children}) => {
-  const [showFilterReportSalesBudgetModal, setShowFilterReportSalesBudgetModal] =
+  const [showFilterReportSalesBudgetMonthlyModal, setShowFilterReportSalesBudgetMonthlyModal] =
     useState<boolean>(false)
-  const [filterReportSalesBudgetFormValue, setFilterReportSalesBudgetFormValue] =
+  const [showFilterReportSalesBudgetDailyModal, setShowFilterReportSalesBudgetDailyModal] =
+    useState<boolean>(false)
+  const [isMonthly, setMonthly] =
+    useState<boolean>(false)
+  const [filterReportSalesBudgetFormMonthlyValue, setFilterReportSalesBudgetFormMonthlyValue] =
+    useState<any>(null)
+  const [filterReportSalesBudgetFormDailyValue, setFilterReportSalesBudgetFormDailyValue] =
     useState<any>(null)
 
-  const updateFilterReportSalesBudgetFormValue = (newValue) => {
-    setFilterReportSalesBudgetFormValue(newValue)
+  const updateFilterReportSalesBudgetFormMonthlyValue = (newValue) => {
+    setFilterReportSalesBudgetFormMonthlyValue(newValue)
   }
 
-  const handleShowModal = () => {
-    setShowFilterReportSalesBudgetModal(true)
+  const updateFilterReportSalesBudgetFormDailyValue = (newValue) => {
+    setFilterReportSalesBudgetFormDailyValue(newValue)
   }
 
-  const closeModal = () => {
-    setShowFilterReportSalesBudgetModal(false)
+  const handleShowMonthlyModal = () => {
+    setShowFilterReportSalesBudgetMonthlyModal(true)
+  }
+
+  const handleShowDailyModal = () => {
+    setShowFilterReportSalesBudgetDailyModal(true)
+  }
+
+  const closeModalMonthly = () => {
+    setShowFilterReportSalesBudgetMonthlyModal(false)
+  }
+
+  const closeModalDaily = () => {
+    setShowFilterReportSalesBudgetDailyModal(false)
   }
 
   return (
     <FilterReportSalesBudgetContext.Provider
       value={{
-        showFilterReportSalesBudgetModal,
-        filterReportSalesBudgetFormValue,
-        updateFilterReportSalesBudgetFormValue,
-        handleShowModal,
-        closeModal,
+        showFilterReportSalesBudgetMonthlyModal,
+        showFilterReportSalesBudgetDailyModal,
+        isMonthly,
+        filterReportSalesBudgetFormMonthlyValue,
+        filterReportSalesBudgetFormDailyValue,
+        updateFilterReportSalesBudgetFormMonthlyValue,
+        updateFilterReportSalesBudgetFormDailyValue,
+        handleShowMonthlyModal,
+        handleShowDailyModal,
+        closeModalMonthly,
+        closeModalDaily,
+        setMonthly,
       }}
     >
       {children}

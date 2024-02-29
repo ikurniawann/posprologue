@@ -1,14 +1,14 @@
 import { KTIcon } from '@/_metronic/helpers/components/KTIcon'
 import { useEffect, useState } from 'react'
 import { useFilterReportSalesBudget } from '../../core/FilterReportSalesBudgetProvider'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
+import { useQueryRequestMonthly } from '../../core/QueryRequestMonthlyProvider'
 import { initialFilter } from '../../core/_models'
 
-const ReportSalesBudgetListToolbar = () => {
-  const {handleShowModal} = useFilterReportSalesBudget()
-  const {updateFilterReportSalesBudgetFormValue, filterReportSalesBudgetFormValue} =
+const ReportSalesBudgetMonthlyListToolbar = () => {
+  const {handleShowMonthlyModal} = useFilterReportSalesBudget()
+  const {updateFilterReportSalesBudgetFormMonthlyValue, filterReportSalesBudgetFormMonthlyValue} =
     useFilterReportSalesBudget()
-  const {updateState, state} = useQueryRequest()
+  const {updateState, state} = useQueryRequestMonthly()
   const [filterValue, setFilterValue] = useState(initialFilter)
   const currentDate = new Date()
 
@@ -21,27 +21,27 @@ const ReportSalesBudgetListToolbar = () => {
     state.set_outlet_id = state.outlet_id && state.outlet_id.length > 0
 
     updateState(state)
-    updateFilterReportSalesBudgetFormValue({
-      ...filterReportSalesBudgetFormValue,
-      brand: filterReportSalesBudgetFormValue?.brand?.filter((brand) =>
+    updateFilterReportSalesBudgetFormMonthlyValue({
+      ...filterReportSalesBudgetFormMonthlyValue,
+      brand: filterReportSalesBudgetFormMonthlyValue?.brand?.filter((brand) =>
         Boolean(state?.brand_id?.find((item) => item === brand.value))
       ),
-      sub_brand: filterReportSalesBudgetFormValue?.sub_brand?.filter((sub_brand) =>
+      sub_brand: filterReportSalesBudgetFormMonthlyValue?.sub_brand?.filter((sub_brand) =>
         Boolean(state?.sub_brand_id?.find((item) => item === sub_brand.value))
       ),
-      outlet: filterReportSalesBudgetFormValue?.outlet?.filter((outlet) =>
+      outlet: filterReportSalesBudgetFormMonthlyValue?.outlet?.filter((outlet) =>
         Boolean(state?.outlet_id?.find((item) => item === outlet.value))
       ),
-      area: filterReportSalesBudgetFormValue?.area?.filter((area) =>
+      area: filterReportSalesBudgetFormMonthlyValue?.area?.filter((area) =>
         Boolean(state?.area?.find((item) => item === area.value))
       ),
-      region: filterReportSalesBudgetFormValue?.region?.filter((region) =>
+      region: filterReportSalesBudgetFormMonthlyValue?.region?.filter((region) =>
         Boolean(state?.region_id?.find((item) => item === region.value))
       ),
-      city: filterReportSalesBudgetFormValue?.city?.filter((city) =>
+      city: filterReportSalesBudgetFormMonthlyValue?.city?.filter((city) =>
         Boolean(state?.city_id?.find((item) => item === city.value))
       ),
-      month: filterReportSalesBudgetFormValue?.month?.filter((month) =>
+      month: filterReportSalesBudgetFormMonthlyValue?.month?.filter((month) =>
         Boolean(state?.month?.find((item) => item === month.value))
       ),
     })
@@ -52,8 +52,8 @@ const ReportSalesBudgetListToolbar = () => {
       ...filterValue,
       year: currentDate.getFullYear().toString(),
     })
-    updateFilterReportSalesBudgetFormValue(null)
-    updateFilterReportSalesBudgetFormValue({
+    updateFilterReportSalesBudgetFormMonthlyValue(null)
+    updateFilterReportSalesBudgetFormMonthlyValue({
       year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
     })
     updateState(initialFilter)
@@ -61,69 +61,69 @@ const ReportSalesBudgetListToolbar = () => {
 
   useEffect(() => {
     let monthList: string[] = []
-    if (filterReportSalesBudgetFormValue?.month) {
-      filterReportSalesBudgetFormValue.month.forEach((element) => {
+    if (filterReportSalesBudgetFormMonthlyValue?.month) {
+      filterReportSalesBudgetFormMonthlyValue.month.forEach((element) => {
         monthList.push(element.value)
       })
     }
     let areaList: string[] = []
-    if (filterReportSalesBudgetFormValue?.area) {
-      filterReportSalesBudgetFormValue.area.forEach((element) => {
+    if (filterReportSalesBudgetFormMonthlyValue?.area) {
+      filterReportSalesBudgetFormMonthlyValue.area.forEach((element) => {
         areaList.push(element.value)
       })
     }
     let outletList: string[] = []
-    if (filterReportSalesBudgetFormValue?.outlet) {
-      filterReportSalesBudgetFormValue.outlet.forEach((element) => {
+    if (filterReportSalesBudgetFormMonthlyValue?.outlet) {
+      filterReportSalesBudgetFormMonthlyValue.outlet.forEach((element) => {
         outletList.push(element.value)
       })
     }
     let brandList: string[] = []
-    if (filterReportSalesBudgetFormValue?.brand) {
-      filterReportSalesBudgetFormValue.brand.forEach((element) => {
+    if (filterReportSalesBudgetFormMonthlyValue?.brand) {
+      filterReportSalesBudgetFormMonthlyValue.brand.forEach((element) => {
         brandList.push(element.value)
       })
     }
     let subBrandList: string[] = []
-    if (filterReportSalesBudgetFormValue?.sub_brand) {
-      filterReportSalesBudgetFormValue.sub_brand.forEach((element) => {
+    if (filterReportSalesBudgetFormMonthlyValue?.sub_brand) {
+      filterReportSalesBudgetFormMonthlyValue.sub_brand.forEach((element) => {
         subBrandList.push(element.value)
       })
     }
     let regionList: string[] = []
-    if (filterReportSalesBudgetFormValue?.region) {
-      filterReportSalesBudgetFormValue.region.forEach((element) => {
+    if (filterReportSalesBudgetFormMonthlyValue?.region) {
+      filterReportSalesBudgetFormMonthlyValue.region.forEach((element) => {
         regionList.push(element.value)
       })
     }
     let cityList: string[] = []
-    if (filterReportSalesBudgetFormValue?.city) {
-      filterReportSalesBudgetFormValue.city.forEach((element) => {
+    if (filterReportSalesBudgetFormMonthlyValue?.city) {
+      filterReportSalesBudgetFormMonthlyValue.city.forEach((element) => {
         cityList.push(element.value)
       })
     }
 
     setFilterValue({
       ...filterValue,
-      set_area: Boolean(filterReportSalesBudgetFormValue?.area),
+      set_area: Boolean(filterReportSalesBudgetFormMonthlyValue?.area),
       area: areaList,
-      set_outlet_id: Boolean(filterReportSalesBudgetFormValue?.outlet),
+      set_outlet_id: Boolean(filterReportSalesBudgetFormMonthlyValue?.outlet),
       outlet_id: outletList,
-      set_brand_id: Boolean(filterReportSalesBudgetFormValue?.brand),
+      set_brand_id: Boolean(filterReportSalesBudgetFormMonthlyValue?.brand),
       brand_id: brandList,
-      set_sub_brand_id: Boolean(filterReportSalesBudgetFormValue?.sub_brand),
+      set_sub_brand_id: Boolean(filterReportSalesBudgetFormMonthlyValue?.sub_brand),
       sub_brand_id: subBrandList,
-      set_region_id: Boolean(filterReportSalesBudgetFormValue?.region),
+      set_region_id: Boolean(filterReportSalesBudgetFormMonthlyValue?.region),
       region_id: regionList,
-      set_city_id: Boolean(filterReportSalesBudgetFormValue?.city),
+      set_city_id: Boolean(filterReportSalesBudgetFormMonthlyValue?.city),
       city_id: cityList,
       month: monthList,
-      year: filterReportSalesBudgetFormValue?.year
-        ? filterReportSalesBudgetFormValue?.year?.value?.toString()
+      year: filterReportSalesBudgetFormMonthlyValue?.year
+        ? filterReportSalesBudgetFormMonthlyValue?.year?.value?.toString()
         : currentDate.getFullYear().toString(),
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filterReportSalesBudgetFormValue])
+  }, [filterReportSalesBudgetFormMonthlyValue])
 
   return (
     <div className='d-flex justify-content-end py-3 me-8'>
@@ -134,7 +134,7 @@ const ReportSalesBudgetListToolbar = () => {
               <span className='badge badge-pill badge-light mx-3 my-2'>
                 Brand :{' '}
                 {
-                  filterReportSalesBudgetFormValue?.brand?.find((item) => item.value === brand_id)
+                  filterReportSalesBudgetFormMonthlyValue?.brand?.find((item) => item.value === brand_id)
                     ?.label
                 }
                 <div
@@ -163,7 +163,7 @@ const ReportSalesBudgetListToolbar = () => {
               <span className='badge badge-pill badge-light mx-3 my-2'>
                 Sub Brand :{' '}
                 {
-                  filterReportSalesBudgetFormValue?.sub_brand?.find(
+                  filterReportSalesBudgetFormMonthlyValue?.sub_brand?.find(
                     (item) => item.value === sub_brand
                   )?.label
                 }
@@ -192,7 +192,7 @@ const ReportSalesBudgetListToolbar = () => {
             return (
               <span className='badge badge-pill badge-light mx-3 my-2'>
                 Area :{' '}
-                {filterReportSalesBudgetFormValue?.area?.find((item) => item.value === area)?.label}
+                {filterReportSalesBudgetFormMonthlyValue?.area?.find((item) => item.value === area)?.label}
                 <div
                   className='cursor-pointer'
                   onClick={() => {
@@ -215,7 +215,7 @@ const ReportSalesBudgetListToolbar = () => {
               <span className='badge badge-pill badge-light mx-3 my-2'>
                 Region :{' '}
                 {
-                  filterReportSalesBudgetFormValue?.region?.find((item) => item.value === region)
+                  filterReportSalesBudgetFormMonthlyValue?.region?.find((item) => item.value === region)
                     ?.label
                 }
                 <div
@@ -243,7 +243,7 @@ const ReportSalesBudgetListToolbar = () => {
             return (
               <span className='badge badge-pill badge-light mx-3 my-2'>
                 City :{' '}
-                {filterReportSalesBudgetFormValue?.city?.find((item) => item.value === city)?.label}
+                {filterReportSalesBudgetFormMonthlyValue?.city?.find((item) => item.value === city)?.label}
                 <div
                   className='cursor-pointer'
                   onClick={() => {
@@ -270,7 +270,7 @@ const ReportSalesBudgetListToolbar = () => {
               <span className='badge badge-pill badge-light mx-3 my-2'>
                 Outlet :{' '}
                 {
-                  filterReportSalesBudgetFormValue?.outlet?.find((item) => item.value === outlet)
+                  filterReportSalesBudgetFormMonthlyValue?.outlet?.find((item) => item.value === outlet)
                     ?.label
                 }
                 <div
@@ -299,7 +299,7 @@ const ReportSalesBudgetListToolbar = () => {
               <span className='badge badge-pill badge-light mx-3 my-2'>
                 Month :{' '}
                 {
-                  filterReportSalesBudgetFormValue?.month?.find((item) => item.value === month)
+                  filterReportSalesBudgetFormMonthlyValue?.month?.find((item) => item.value === month)
                     ?.label
                 }
                 <div
@@ -342,7 +342,7 @@ const ReportSalesBudgetListToolbar = () => {
             className='btn btn-light-primary'
             data-kt-menu-trigger='click'
             data-kt-menu-placement='bottom-end'
-            onClick={() => handleShowModal()}
+            onClick={() => handleShowMonthlyModal()}
           >
             <KTIcon iconName='filter' className='fs-2' />
             Filter
@@ -353,5 +353,5 @@ const ReportSalesBudgetListToolbar = () => {
   )
 }
 
-export { ReportSalesBudgetListToolbar }
+export { ReportSalesBudgetMonthlyListToolbar }
 

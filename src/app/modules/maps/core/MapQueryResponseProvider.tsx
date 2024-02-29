@@ -3,7 +3,7 @@ import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
 import {useQuery} from 'react-query'
 import {FilterReportSalesBudget, initialFilter} from '../../dashboard-forecast/core/_models'
-import {useQueryRequest} from '../../dashboard-forecast/core/QueryRequestProvider'
+import {useQueryRequestMonthly} from '../../dashboard-forecast/core/QueryRequestMonthlyProvider'
 import {DashboardSalesBudgetMap} from './_model'
 import {getReportSalesBudgetMap} from './_requests'
 
@@ -36,7 +36,7 @@ const QueryResponseContext =
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state} = useQueryRequest()
+  const {state} = useQueryRequestMonthly()
   const [request, setRequest] = useState<FilterReportSalesBudget>(state)
   const updatedQuery = useMemo(() => state, [state])
 

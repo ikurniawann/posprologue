@@ -6,10 +6,12 @@ import {initialFilter} from '../../../core/_models'
 import {ProductPriceListOutlet} from './ProductPriceListOutlet'
 import {useProductStock} from '../../../core/StockProvider'
 import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import { useAuth } from '@/app/modules/auth'
 
 const ProductPriceListSearchComponent = () => {
   const {updateState, keyword, setKeyword} = useQueryRequest()
   const {selectedOutlet, setSelectedOutlet} = useProductStock()
+  const {currentUser} = useAuth()
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
@@ -26,6 +28,21 @@ const ProductPriceListSearchComponent = () => {
     [debouncedSearchTerm] // Only call effect if debounced search term changes
     // More details about useDebounce: https://usehooks.com/useDebounce/
   )
+
+  const initOutletSelected = () => {
+
+    const outlet = currentUser?.detail_data?.outlet!
+    if(outlet?.outlet_id){
+      setSelectedOutlet({ value: outlet.outlet_id, label: outlet.outlet_name })
+    }
+
+    return Boolean(outlet?.outlet_id)
+
+  }
+
+  useEffect(() => {
+    initOutletSelected()
+  }, [])
 
   return (
     <div className='card-title'>

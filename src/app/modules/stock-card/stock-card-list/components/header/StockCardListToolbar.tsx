@@ -7,6 +7,9 @@ import { initialFilterRawMaterialPriceHasMapping } from '@/app/modules/store-req
 import { getRawMaterialPriceHasMapping } from '@/app/modules/store-request/core/_requests'
 import { useEffect, useState } from 'react'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { getMappingOutletPic } from '@/app/modules/mapping-outlet-pic/core/_requests'
+import { initialFilterMappingOutletPic } from '@/app/modules/assistance-therapist/core/_models'
 
 const optionsMonth = [
   {value: '1', label: 'January'},
@@ -29,13 +32,13 @@ const StockCardListToolbar = () => {
   const [selectedMonth, setSelectedMonth] = useState<any>([])
   const [optionsYear, setOptionsYear] = useState<any>(null)
   const [selectedYear, setSelectedYear] = useState<any>(null)
+  const [outlets, setOutlets] = useState<Array<any>>([])
   const {currentUser} = useAuth()
 
   const filterData = () => {
     filterValue!.view_type = 'Stock Card'
-    filterValue!.set_outlet_id = Boolean(currentUser?.detail_data?.outlet?.outlet_id)
-    filterValue!.outlet_id = currentUser?.detail_data?.outlet?.outlet_id
-    filterValue!.set_outlet_id = Boolean(currentUser?.detail_data?.outlet?.outlet_id)
+    filterValue!.set_outlet_id = Boolean(filterValue?.outlet_id)
+    filterValue!.outlet_id = filterValue?.outlet_id
     if (filterValue!.set_month) {
       filterValue!.month = parseInt(filterValue!.month)
     }
@@ -44,6 +47,54 @@ const StockCardListToolbar = () => {
     }
 
     updateState(filterValue)
+  }
+
+  const loadOutlets = async () => {
+    try {
+      // const res = await getOutlets(initialFilterOutlet)
+      const requestBody = {
+        ...initialFilterMappingOutletPic,
+        filter: {
+          ...initialFilterMappingOutletPic.filter,
+          set_employee_guid: true,
+          employee_guid: currentUser?.detail_data?.guid
+            ? currentUser?.detail_data?.guid
+            : '',
+        },
+      }
+
+      const res = await getMappingOutletPic(requestBody)
+
+      const values = res?.response?.data ? res?.response?.data[0].outlet_data : []
+      // Transform data to options format expected by react-select
+      const options = values?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }))
+      if (res.response?.code === RESP.SUCCESS) {
+        setOutlets(options!)
+        if(!initOutletSelected()){
+          // setFilterValue({ 
+          //   ...filterValue, 
+          //   outlet_id: res?.response?.data![0]?.guid ?? '', 
+          //   outlet_name: res?.response?.data![0]?.name ?? '' 
+          // })
+        }
+      }
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  const initOutletSelected = () => {
+
+    const outlet = currentUser?.detail_data?.outlet!
+    if(outlet?.outlet_id){
+      setFilterValue({ ...filterValue, outlet_id: outlet.outlet_id, outlet_name: outlet.outlet_name })
+    }
+
+    return Boolean(outlet?.outlet_id)
+
   }
 
   const loadRawMaterialPrice = async (inputValue: any, page: number) => {
@@ -139,6 +190,7 @@ const StockCardListToolbar = () => {
   }
 
   useEffect(() => {
+    loadOutlets()
     const currentYear = new Date().getFullYear()
     const years = Array.from({length: 5}, (_, index) => currentYear - 4 + index)
     setOptionsYear(years?.map((x) => ({label: x, value: x})))
@@ -169,13 +221,26 @@ const StockCardListToolbar = () => {
       year: newYear && newYear.value,
       set_month: Boolean(newMonth),
       month: newMonth && parseInt(newMonth.value),
-      set_outlet_id: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-      outlet_id: currentUser?.detail_data?.outlet?.outlet_id,
+      set_outlet_id: Boolean(filterValue?.outlet_id),
+      outlet_id: filterValue?.outlet_id,
     })
   }, [optionsYear, optionsMonth])
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
+      <DropdownSelect
+        className='min-w-250px me-5'
+        key={'outlet'} 
+        options={outlets}
+        value={{ label: filterValue?.outlet_name, value: filterValue?.outlet_id }}
+        onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label })}
+        placeholder='Select Outlets'
+        // isDisabled={Boolean(
+        //   currentUser?.detail_data?.outlet?.outlet_id &&
+        //     currentUser?.detail_data?.outlet?.outlet_name
+        // )}
+        type='filled'
+      />
       <div className='min-w-200px me-5'>
         <DropdownSelect
           options={optionsMonth}
