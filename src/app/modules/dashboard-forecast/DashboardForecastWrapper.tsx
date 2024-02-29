@@ -2,16 +2,19 @@
 import { KTCard } from '@/_metronic/helpers/components/KTCard'
 import { FC, useState } from 'react'
 import { PageLink, PageTitle } from '../../../_metronic/layout/core'
-import ForecastOverview from './ForecastOverview'
+import ForecastOverviewMonthly from './ForecastOverviewMonthly'
 import { FilterReportSalesBudgetModal } from './components/filter/FilterReportSalesBudgetModal'
 import { ReportSalesBudgetListHeader } from './components/filter/ReportSalesBudgetListHeader'
 import {
   FilterReportSalesBudgetProvider,
   useFilterReportSalesBudget,
 } from './core/FilterReportSalesBudgetProvider'
-import { QueryRequestProvider } from './core/QueryRequestProvider'
-import { QueryResponseProvider } from './core/QueryResponseProvider'
 import { ForecastListWrapper } from './forecast-list/ForecastList'
+import { DashboardForecastBody } from './components/body/DashboardForecastBody'
+import { QueryRequestMonthlyProvider } from './core/QueryRequestMonthlyProvider'
+import { QueryRequestDailyProvider } from './core/QueryRequestDailyProvider'
+import { QueryResponseMonthlyProvider } from './core/QueryResponseMonthlyProvider'
+import { QueryResponseDailyProvider } from './core/QueryResponseDailyProvider'
 
 const usersBreadcrumbs: Array<PageLink> = [
   {
@@ -41,12 +44,9 @@ const usersBreadcrumbs: Array<PageLink> = [
 ]
 
 const DashboardForecastPage: FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('overview')
-  const {closeModal, showFilterReportSalesBudgetModal} = useFilterReportSalesBudget()
-
   return (
     <>
-      <PageTitle breadcrumbs={[]}>Dashboard Sales vs Budget</PageTitle>
+      <PageTitle breadcrumbs={[]}>Dashboard Revenue vs Budget</PageTitle>
       {/* <div className="bg-white px-8">
         <ul className="nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bold">
           <li className="nav-item mt-2">
@@ -62,15 +62,13 @@ const DashboardForecastPage: FC = () => {
         </ul>
       </div> */}
 
-      <KTCard className='py-4 shadow-wit-2 mb-10'>
-        <ReportSalesBudgetListHeader />
-      </KTCard>
-
-      {activeTab === 'overview' ? <ForecastOverview /> : <ForecastListWrapper />}
-      <FilterReportSalesBudgetModal
+      {/* {activeTab === 'overview' ? <ForecastOverview /> : <ForecastListWrapper />} */}
+      {/* <FilterReportSalesBudgetModal
         show={showFilterReportSalesBudgetModal}
         closeModal={() => closeModal()}
-      />
+      /> */}
+
+      <DashboardForecastBody />
     </>
   )
 }
@@ -78,13 +76,17 @@ const DashboardForecastPage: FC = () => {
 const DashboardForecastWrapper: FC = () => {
   return (
     <>
-      <QueryRequestProvider>
-        <QueryResponseProvider>
-          <FilterReportSalesBudgetProvider>
-            <DashboardForecastPage />
-          </FilterReportSalesBudgetProvider>
-        </QueryResponseProvider>
-      </QueryRequestProvider>
+      <QueryRequestMonthlyProvider>
+        <QueryRequestDailyProvider>
+          <QueryResponseMonthlyProvider>
+            <QueryResponseDailyProvider>
+              <FilterReportSalesBudgetProvider>
+                <DashboardForecastPage />
+              </FilterReportSalesBudgetProvider>
+            </QueryResponseDailyProvider>
+          </QueryResponseMonthlyProvider>
+        </QueryRequestDailyProvider>
+      </QueryRequestMonthlyProvider>
     </>
   )
 }

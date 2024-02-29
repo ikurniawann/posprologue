@@ -9,7 +9,7 @@ type Props = {
 const RatingByOrderOrderIdCell: FC<Props> = ({order, name}) => {
   return (
     <div className='d-flex align-items-center min-w-125px'>
-      {order?.book_order?.book_order_number || ''}
+      {order?.book_order?.transaction_number || ''}
     </div>
   )
 }

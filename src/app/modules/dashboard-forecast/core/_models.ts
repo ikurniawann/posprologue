@@ -1,4 +1,5 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import moment from 'moment'
 
 export interface FilterReportSalesBudget {
   set_sub_brand_id?: boolean
@@ -17,12 +18,16 @@ export interface FilterReportSalesBudget {
   month?: string[]
   set_year?: boolean
   year?: string | null
+  set_date?: boolean
+  start_date?: string | null
+  end_date?: string | null
 }
 
 export interface ReportSalesBudget {
   sales_achievement?: SalesAchievement
   treatment_achievement?: TreatmentAchievement
   monthly_sales_vs_budget?: MonthlySalesVsBudget[]
+  daily_sales_vs_budget?: DailySalesVsBudget[]
 }
 
 export interface MonthlySalesVsBudget {
@@ -33,6 +38,17 @@ export interface MonthlySalesVsBudget {
   sales_target?: number
   actual_treatment?: number
   treatment_target?: number
+}
+
+export interface DailySalesVsBudget {
+  day?: number;
+  day_value?: string;
+  month?: number;
+  month_value?: string;
+  actual_sales?: number;
+  sales_target?: number;
+  actual_treatment?: number;
+  treatment_target?: number;
 }
 
 export interface SalesAchievement {
@@ -72,4 +88,28 @@ export const initialFilter: FilterReportSalesBudget = {
   year: currentDate.getFullYear().toString(),
   set_month: false,
   month: [],
+  set_date: false,
+  start_date: '',
+  end_date: ''
+}
+export const initialFilterDaily: FilterReportSalesBudget = {
+  set_sub_brand_id: false,
+  sub_brand_id: [],
+  set_brand_id: false,
+  brand_id: [],
+  set_area: false,
+  area: [],
+  set_region_id: false,
+  region_id: [],
+  set_city_id: false,
+  city_id: [],
+  set_outlet_id: false,
+  outlet_id: [],
+  set_year: false,
+  year: currentDate.getFullYear().toString(),
+  set_month: false,
+  month: [],
+  set_date: true,
+  start_date: moment().startOf("month").format('yyyy-MM-DD'),
+  end_date: moment().endOf("month").format('yyyy-MM-DD')
 }

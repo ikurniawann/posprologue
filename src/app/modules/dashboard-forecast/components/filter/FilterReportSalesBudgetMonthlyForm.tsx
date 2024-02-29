@@ -1,14 +1,15 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useEffect, useState } from 'react'
-import { useFilterReportSalesBudget } from '../../core/FilterReportSalesBudgetProvider'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
-import { initialFilter } from '../../core/_models'
-import { FilterDropdownBrand } from './FilterDropdownBrand'
-import { FilterDropdownCity } from './FilterDropdownCity'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { FilterDropdownRegion } from './FilterDropdownRegion'
+import {useEffect, useState} from 'react'
+import {useFilterReportSalesBudget} from '../../core/FilterReportSalesBudgetProvider'
+import {useQueryRequestMonthly} from '../../core/QueryRequestMonthlyProvider'
+import {initialFilter} from '../../core/_models'
+import {FilterDropdownBrand} from './FilterDropdownBrand'
+import {FilterDropdownCity} from './FilterDropdownCity'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {FilterDropdownRegion} from './FilterDropdownRegion'
+import {FilterDropdownSubBrand} from './FilterDropdownSubBrand'
 
 const optionsArea = [
   {value: 'WIB', label: 'WIB'},
@@ -31,10 +32,10 @@ const optionsMonth = [
   {value: '12', label: 'December'},
 ]
 
-const FilterReportSalesBudgetForm = ({closeModal}) => {
-  const {updateFilterReportSalesBudgetFormValue, filterReportSalesBudgetFormValue} =
+const FilterReportSalesBudgetMonthlyForm = ({closeModal}) => {
+  const {updateFilterReportSalesBudgetFormMonthlyValue, filterReportSalesBudgetFormMonthlyValue} =
     useFilterReportSalesBudget()
-  const {updateState} = useQueryRequest()
+  const {updateState} = useQueryRequestMonthly()
   const [filterValue, setFilterValue] = useState(initialFilter)
   const [selectedArea, setSelectedArea] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
@@ -61,83 +62,83 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
       set_year: true,
       year: currentDate.getFullYear().toString(),
     })
-    updateFilterReportSalesBudgetFormValue({
-      ...filterReportSalesBudgetFormValue,
+    updateFilterReportSalesBudgetFormMonthlyValue({
+      ...filterReportSalesBudgetFormMonthlyValue,
       year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
     })
 
-    if (filterReportSalesBudgetFormValue) {
-      setSelectedArea(filterReportSalesBudgetFormValue.area)
-      setSelectedMonth(filterReportSalesBudgetFormValue.month)
-      setSelectedOutlet(filterReportSalesBudgetFormValue.outlet)
-      setSelectedBrand(filterReportSalesBudgetFormValue.brand)
-      setSelectedSubBrand(filterReportSalesBudgetFormValue.sub_brand)
-      setSelectedYear(filterReportSalesBudgetFormValue.year)
-      setSelectedRegion(filterReportSalesBudgetFormValue.region)
-      setSelectedCity(filterReportSalesBudgetFormValue.city)
+    if (filterReportSalesBudgetFormMonthlyValue) {
+      setSelectedArea(filterReportSalesBudgetFormMonthlyValue.area)
+      setSelectedMonth(filterReportSalesBudgetFormMonthlyValue.month)
+      setSelectedOutlet(filterReportSalesBudgetFormMonthlyValue.outlet)
+      setSelectedBrand(filterReportSalesBudgetFormMonthlyValue.brand)
+      setSelectedSubBrand(filterReportSalesBudgetFormMonthlyValue.sub_brand)
+      setSelectedYear(filterReportSalesBudgetFormMonthlyValue.year)
+      setSelectedRegion(filterReportSalesBudgetFormMonthlyValue.region)
+      setSelectedCity(filterReportSalesBudgetFormMonthlyValue.city)
 
       let monthList: string[] = []
-      if (filterReportSalesBudgetFormValue.month) {
-        filterReportSalesBudgetFormValue.month.forEach((element) => {
+      if (filterReportSalesBudgetFormMonthlyValue.month) {
+        filterReportSalesBudgetFormMonthlyValue.month.forEach((element) => {
           monthList.push(element.value)
         })
       }
       let areaList: string[] = []
-      if (filterReportSalesBudgetFormValue.area) {
-        filterReportSalesBudgetFormValue.area.forEach((element) => {
+      if (filterReportSalesBudgetFormMonthlyValue.area) {
+        filterReportSalesBudgetFormMonthlyValue.area.forEach((element) => {
           areaList.push(element.value)
         })
       }
       let outletList: string[] = []
-      if (filterReportSalesBudgetFormValue.outlet) {
-        filterReportSalesBudgetFormValue.outlet.forEach((element) => {
+      if (filterReportSalesBudgetFormMonthlyValue.outlet) {
+        filterReportSalesBudgetFormMonthlyValue.outlet.forEach((element) => {
           outletList.push(element.value)
         })
       }
       let brandList: string[] = []
-      if (filterReportSalesBudgetFormValue.brand) {
-        filterReportSalesBudgetFormValue.brand.forEach((element) => {
+      if (filterReportSalesBudgetFormMonthlyValue.brand) {
+        filterReportSalesBudgetFormMonthlyValue.brand.forEach((element) => {
           brandList.push(element.value)
         })
       }
       let subBrandList: string[] = []
-      if (filterReportSalesBudgetFormValue.sub_brand) {
-        filterReportSalesBudgetFormValue.sub_brand.forEach((element) => {
+      if (filterReportSalesBudgetFormMonthlyValue.sub_brand) {
+        filterReportSalesBudgetFormMonthlyValue.sub_brand.forEach((element) => {
           subBrandList.push(element.value)
         })
       }
       let regionList: string[] = []
-      if (filterReportSalesBudgetFormValue.region) {
-        filterReportSalesBudgetFormValue.region.forEach((element) => {
+      if (filterReportSalesBudgetFormMonthlyValue.region) {
+        filterReportSalesBudgetFormMonthlyValue.region.forEach((element) => {
           regionList.push(element.value)
         })
       }
       let cityList: string[] = []
-      if (filterReportSalesBudgetFormValue.city) {
-        filterReportSalesBudgetFormValue.city.forEach((element) => {
+      if (filterReportSalesBudgetFormMonthlyValue.city) {
+        filterReportSalesBudgetFormMonthlyValue.city.forEach((element) => {
           cityList.push(element.value)
         })
       }
 
       setFilterValue({
         ...filterValue,
-        set_area: Boolean(filterReportSalesBudgetFormValue.area),
+        set_area: Boolean(filterReportSalesBudgetFormMonthlyValue.area),
         area: areaList,
-        set_outlet_id: Boolean(filterReportSalesBudgetFormValue.outlet),
+        set_outlet_id: Boolean(filterReportSalesBudgetFormMonthlyValue.outlet),
         outlet_id: outletList,
-        set_brand_id: Boolean(filterReportSalesBudgetFormValue.brand),
+        set_brand_id: Boolean(filterReportSalesBudgetFormMonthlyValue.brand),
         brand_id: brandList,
-        set_sub_brand_id: Boolean(filterReportSalesBudgetFormValue.sub_brand),
+        set_sub_brand_id: Boolean(filterReportSalesBudgetFormMonthlyValue.sub_brand),
         sub_brand_id: subBrandList,
-        set_region_id: Boolean(filterReportSalesBudgetFormValue.region),
+        set_region_id: Boolean(filterReportSalesBudgetFormMonthlyValue.region),
         region_id: regionList,
-        set_city_id: Boolean(filterReportSalesBudgetFormValue.city),
+        set_city_id: Boolean(filterReportSalesBudgetFormMonthlyValue.city),
         city_id: cityList,
-        set_month: Boolean(filterReportSalesBudgetFormValue.month),
+        set_month: Boolean(filterReportSalesBudgetFormMonthlyValue.month),
         month: monthList,
-        set_year: Boolean(filterReportSalesBudgetFormValue.year),
-        year: filterReportSalesBudgetFormValue.year
-          ? filterReportSalesBudgetFormValue.year.value.toString()
+        set_year: Boolean(filterReportSalesBudgetFormMonthlyValue.year),
+        year: filterReportSalesBudgetFormMonthlyValue.year
+          ? filterReportSalesBudgetFormMonthlyValue.year.value.toString()
           : currentDate.getFullYear().toString(),
       })
     }
@@ -157,8 +158,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
       set_year: true,
       year: currentDate.getFullYear().toString(),
     })
-    updateFilterReportSalesBudgetFormValue(null)
-    updateFilterReportSalesBudgetFormValue({
+    updateFilterReportSalesBudgetFormMonthlyValue(null)
+    updateFilterReportSalesBudgetFormMonthlyValue({
       year: {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
     })
     updateState(initialFilter)
@@ -192,8 +193,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
         set_area: Boolean(areaList),
         area: areaList,
       })
-      updateFilterReportSalesBudgetFormValue({
-        ...filterReportSalesBudgetFormValue,
+      updateFilterReportSalesBudgetFormMonthlyValue({
+        ...filterReportSalesBudgetFormMonthlyValue,
         area: value,
       })
     } else if (name === 'month') {
@@ -211,8 +212,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
         set_month: Boolean(monthList),
         month: monthList,
       })
-      updateFilterReportSalesBudgetFormValue({
-        ...filterReportSalesBudgetFormValue,
+      updateFilterReportSalesBudgetFormMonthlyValue({
+        ...filterReportSalesBudgetFormMonthlyValue,
         month: value,
       })
     } else if (name === 'year') {
@@ -226,8 +227,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
         set_year: true,
         year: value && value.value.toString(),
       })
-      updateFilterReportSalesBudgetFormValue({
-        ...filterReportSalesBudgetFormValue,
+      updateFilterReportSalesBudgetFormMonthlyValue({
+        ...filterReportSalesBudgetFormMonthlyValue,
         year: value ? value : {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
       })
     }
@@ -256,8 +257,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
                       set_brand_id: Boolean(brandList),
                       brand_id: brandList,
                     })
-                    updateFilterReportSalesBudgetFormValue({
-                      ...filterReportSalesBudgetFormValue,
+                    updateFilterReportSalesBudgetFormMonthlyValue({
+                      ...filterReportSalesBudgetFormMonthlyValue,
                       brand: selectedBrand,
                     })
                   }}
@@ -267,7 +268,7 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
             <div className='col-6'>
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>Sub Brand:</label>
-                <FilterDropdownBrand
+                <FilterDropdownSubBrand
                   currentValue={selectedSubBrand || null}
                   onValueChange={(value) => {
                     setSelectedSubBrand(value)
@@ -282,8 +283,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
                       set_sub_brand_id: Boolean(subBrandList),
                       sub_brand_id: subBrandList,
                     })
-                    updateFilterReportSalesBudgetFormValue({
-                      ...filterReportSalesBudgetFormValue,
+                    updateFilterReportSalesBudgetFormMonthlyValue({
+                      ...filterReportSalesBudgetFormMonthlyValue,
                       sub_brand: selectedSubBrand,
                     })
                   }}
@@ -308,8 +309,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
                       set_region_id: Boolean(regionList),
                       region_id: regionList,
                     })
-                    updateFilterReportSalesBudgetFormValue({
-                      ...filterReportSalesBudgetFormValue,
+                    updateFilterReportSalesBudgetFormMonthlyValue({
+                      ...filterReportSalesBudgetFormMonthlyValue,
                       region: selectedRegion,
                     })
                   }}
@@ -334,8 +335,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
                       set_city_id: Boolean(cityList),
                       city_id: cityList,
                     })
-                    updateFilterReportSalesBudgetFormValue({
-                      ...filterReportSalesBudgetFormValue,
+                    updateFilterReportSalesBudgetFormMonthlyValue({
+                      ...filterReportSalesBudgetFormMonthlyValue,
                       city: selectedCity,
                     })
                   }}
@@ -374,8 +375,8 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
                       set_outlet_id: Boolean(outletList),
                       outlet_id: outletList,
                     })
-                    updateFilterReportSalesBudgetFormValue({
-                      ...filterReportSalesBudgetFormValue,
+                    updateFilterReportSalesBudgetFormMonthlyValue({
+                      ...filterReportSalesBudgetFormMonthlyValue,
                       outlet: selectedOutlet,
                     })
                   }}
@@ -437,5 +438,4 @@ const FilterReportSalesBudgetForm = ({closeModal}) => {
   )
 }
 
-export { FilterReportSalesBudgetForm }
-
+export {FilterReportSalesBudgetMonthlyForm}

@@ -1,11 +1,11 @@
 import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
 import {useEffect, useState} from 'react'
 import {AchievementProgress} from './components/AchievementProgress'
-import {useQueryResponseData} from './core/QueryResponseProvider'
+import {useQueryResponseMonthlyData} from './core/QueryResponseMonthlyProvider'
 import Maps from '../maps/Maps'
 
-const ForecastOverview = () => {
-  const data = useQueryResponseData()
+const ForecastOverviewMonthly = () => {
+  const data = useQueryResponseMonthlyData()
   const [arrayOfSeriesRecentStatisticsSales, setArrayOfSeriesRecentStatisticsSales] = useState<
     number[]
   >([])
@@ -113,7 +113,7 @@ const ForecastOverview = () => {
             className='primary shadow-wit'
             chartColor='primary'
             chartHeight='250'
-            title='Sales Achievement'
+            title='Revenue Achievement'
             subTitle='Compared to your target'
             bar={
               data &&
@@ -233,4 +233,4 @@ const ForecastOverview = () => {
   )
 }
 
-export default ForecastOverview
+export default ForecastOverviewMonthly

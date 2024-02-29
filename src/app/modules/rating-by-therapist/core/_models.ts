@@ -1,5 +1,7 @@
+import {DATE_FORMAT} from '@/_metronic/helpers'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type RatingByTherapist = {
   outlet?: Outlet
@@ -50,9 +52,9 @@ export type FilterRatingByTherapistRequest = BaseRequest<FilterRatingByTherapist
 
 const initialFilterRatingByTherapist: FilterRatingByTherapistRequest = {
   filter: {
-    set_date: false,
-    end_date_value: '',
-    start_date_value: '',
+    set_date: true,
+    end_date_value: moment().endOf('month').format(DATE_FORMAT.BASE),
+    start_date_value: moment().startOf('month').format(DATE_FORMAT.BASE),
     outlet_guid_value: [],
     set_outlet_guid: false,
     employee_name_value: '',

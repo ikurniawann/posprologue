@@ -12,6 +12,9 @@ import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { initialFilterMappingOutletPic } from '@/app/modules/assistance-therapist/core/_models'
+import { getMappingOutletPic } from '@/app/modules/mapping-outlet-pic/core/_requests'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 
 const RawMaterialStockListToolbar = () => {
 
@@ -23,20 +26,34 @@ const RawMaterialStockListToolbar = () => {
 
   const loadOutlets = async () => {
     try {
-      const res = await getOutlets(initialFilterOutlet)
+      // const res = await getOutlets(initialFilterOutlet)
+      const requestBody = {
+        ...initialFilterMappingOutletPic,
+        filter: {
+          ...initialFilterMappingOutletPic.filter,
+          set_employee_guid: true,
+          employee_guid: currentUser?.detail_data?.guid
+            ? currentUser?.detail_data?.guid
+            : '',
+        },
+      }
+
+      const res = await getMappingOutletPic(requestBody)
+
+      const values = res?.response?.data ? res?.response?.data[0].outlet_data : []
+      // Transform data to options format expected by react-select
+      const options = values?.map((item) => ({
+        value: item.guid,
+        label: item.name,
+      }))
       if (res.response?.code === RESP.SUCCESS) {
-        setOutlets(
-          (res?.response?.data || []).map((x) => ({
-            label: x.name,
-            value: x.guid,
-          }))
-        )
+        setOutlets(options!)
         if(!initOutletSelected()){
-          setFilterValue({ 
-            ...filterValue, 
-            outlet_id: res?.response?.data![0]?.guid ?? '', 
-            outlet_name: res?.response?.data![0]?.name ?? '' 
-          })
+          // setFilterValue({ 
+          //   ...filterValue, 
+          //   outlet_id: res?.response?.data![0]?.guid ?? '', 
+          //   outlet_name: res?.response?.data![0]?.name ?? '' 
+          // })
         }
       }
     } catch (error) {
@@ -46,26 +63,39 @@ const RawMaterialStockListToolbar = () => {
 
   const fetchOutlets = async (search: string, page: number) => {
     try {
+      // const requestBody = {
+      //   filter: {
+      //     ...initialFilterOutlet.filter,
+      //     name: search,
+      //     set_name: search?.length > 0,
+      //   },
+      //   page: page,
+      //   limit: 10,
+      //   sort: 'ASC',
+      //   order: 'name',
+      // } as BaseRequest<FilterOutlet>
+
       const requestBody = {
+        ...initialFilterMappingOutletPic,
         filter: {
-          ...initialFilterOutlet.filter,
-          name: search,
-          set_name: search?.length > 0,
+          ...initialFilterMappingOutletPic.filter,
+          set_employee_guid: true,
+          employee_guid: currentUser?.detail_data?.guid
+            ? currentUser?.detail_data?.guid
+            : '',
         },
-        page: page,
-        limit: 10,
-        sort: 'ASC',
-        order: 'name',
-      } as BaseRequest<FilterOutlet>
+      }
 
-      const res = await getOutlets(requestBody)
+      const res = await getMappingOutletPic(requestBody)
 
+      const values = res?.response?.data ? res?.response?.data[0].outlet_data : []
       // Transform data to options format expected by react-select
-      const options = res.response?.data?.map((item) => ({
+      const options = values?.map((item) => ({
         value: item.guid,
         label: item.name,
       }))
 
+    
       return {
         options: options,
         hasMore: page < (res?.response?.total_page || 0),
@@ -152,17 +182,18 @@ const RawMaterialStockListToolbar = () => {
         value={filterValue?.outlet_id ? { label: filterValue?.outlet_name, value: filterValue?.outlet_id } : null}
         onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label })}
       /> */}
-      <DropdownSelectAsyncPaginate
+      <DropdownSelect
         className='min-w-250px me-5'
-        key={'outlets'}
-        loadOptions={loadOptions}
+        key={'outlet'} 
+        options={outlets}
         value={{ label: filterValue?.outlet_name, value: filterValue?.outlet_id }}
         onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label })}
         placeholder='Select Outlets'
-        isDisabled={Boolean(
-          currentUser?.detail_data?.outlet?.outlet_id &&
-            currentUser?.detail_data?.outlet?.outlet_name
-        )}
+        // isDisabled={Boolean(
+        //   currentUser?.detail_data?.outlet?.outlet_id &&
+        //     currentUser?.detail_data?.outlet?.outlet_name
+        // )}
+        type='filled'
       />
     </div>
   )

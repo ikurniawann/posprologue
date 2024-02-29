@@ -4,12 +4,12 @@ import { createContext, FC, useContext, useEffect, useMemo, useState } from 'rea
 import { useQuery } from 'react-query'
 import { FilterReportSalesBudget, initialFilter, ReportSalesBudget } from './_models'
 import { getReportSalesBudget } from './_requests'
-import { useQueryRequest } from './QueryRequestProvider'
+import { useQueryRequestMonthly } from './QueryRequestMonthlyProvider'
 
 /**
  * Begin: Initial Values
  */
-export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilter}
+export const initialQueryResponseMonthly = {refetch: () => {}, isLoading: false, request: initialFilter}
 
 /**
  * Begin: Response Context
@@ -17,24 +17,24 @@ export const initialQueryResponse = {refetch: () => {}, isLoading: false, reques
  * It used for context response wrapper, so the response can
  * called everywhere, as long as it wrapped inside the context
  */
-type ProductQueryResponseContextProps = {
+type ProductQueryResponseMonthlyContextProps = {
   response?: BaseResponse<ReportSalesBudget> | undefined
   refetch: () => void
   isLoading: boolean
   request: FilterReportSalesBudget
 }
 
-function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
+function createResponseContext<T>(initialState: ProductQueryResponseMonthlyContextProps) {
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<ReportSalesBudget>(initialQueryResponse)
+const QueryResponseMonthlyContext = createResponseContext<ReportSalesBudget>(initialQueryResponseMonthly)
 
 /**
  * Begin: The Provider
  */
-const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state} = useQueryRequest()
+const QueryResponseMonthlyProvider: FC<WithChildren> = ({children}) => {
+  const {state} = useQueryRequestMonthly()
   const [request, setRequest] = useState<FilterReportSalesBudget>(state)
   const updatedQuery = useMemo(() => state, [state])
 
@@ -57,16 +57,16 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   )
 
   return (
-    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+    <QueryResponseMonthlyContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
       {children}
-    </QueryResponseContext.Provider>
+    </QueryResponseMonthlyContext.Provider>
   )
 }
 
-const useQueryResponse = () => useContext(QueryResponseContext)
+const useQueryResponseMonthly = () => useContext(QueryResponseMonthlyContext)
 
-const useQueryResponseData = () => {
-  const {response} = useQueryResponse()
+const useQueryResponseMonthlyData = () => {
+  const {response} = useQueryResponseMonthly()
   if (!response) {
     return null
   }
@@ -74,14 +74,14 @@ const useQueryResponseData = () => {
   return response?.response?.data || null
 }
 
-const useQueryResponsePagination = () => {
+const useQueryResponseMonthlyPagination = () => {
   const defaultPaginationState: WITPaginationState = {
     page: 1,
     pageSize: 10,
     totalCount: 1,
   }
 
-  const {response} = useQueryResponse()
+  const {response} = useQueryResponseMonthly()
   if (!response || !response.response) {
     return defaultPaginationState
   }
@@ -93,16 +93,16 @@ const useQueryResponsePagination = () => {
   } as WITPaginationState
 }
 
-const useQueryResponseLoading = (): boolean => {
-  const {isLoading} = useQueryResponse()
+const useQueryResponseMonthlyLoading = (): boolean => {
+  const {isLoading} = useQueryResponseMonthly()
   return isLoading
 }
 
 export {
-  QueryResponseProvider,
-  useQueryResponse,
-  useQueryResponseData,
-  useQueryResponseLoading,
-  useQueryResponsePagination
+  QueryResponseMonthlyProvider,
+  useQueryResponseMonthly,
+  useQueryResponseMonthlyData,
+  useQueryResponseMonthlyLoading,
+  useQueryResponseMonthlyPagination
 }
 

@@ -6,12 +6,14 @@ import {initialFilter, initialFilterProductByVariant} from '../../../core/_model
 import {useProductPrice} from '../../../core/PriceProvider'
 import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 import {useSwal} from '@/app/core/SwalProvider'
+import { useAuth } from '@/app/modules/auth'
 
 const ProductPriceListSearchComponent = () => {
   const {setKeyword, updateState, state} = useQueryRequest()
   const {selectedOutlet, setSelectedOutlet, setForm} = useProductPrice()
   const [searchTerm, setSearchTerm] = useState<string>('')
   const {swal} = useSwal()
+  const {currentUser} = useAuth()
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
@@ -35,6 +37,21 @@ const ProductPriceListSearchComponent = () => {
     [debouncedSearchTerm] // Only call effect if debounced search term changes
     // More details about useDebounce: https://usehooks.com/useDebounce/
   )
+
+  const initOutletSelected = () => {
+
+    const outlet = currentUser?.detail_data?.outlet!
+    if(outlet?.outlet_id){
+      setSelectedOutlet({ value: outlet.outlet_id, label: outlet.outlet_name })
+    }
+
+    return Boolean(outlet?.outlet_id)
+
+  }
+
+  useEffect(() => {
+    initOutletSelected()
+  }, [])
 
   return (
     <>
