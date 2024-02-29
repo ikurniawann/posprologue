@@ -11,6 +11,7 @@ import { FilterDropdownRegion } from './FilterDropdownRegion'
 import { useQueryRequestDaily } from '../../core/QueryRequestDailyProvider'
 import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import moment from 'moment'
+import { Console } from 'console'
 
 const optionsArea = [
   { value: 'WIB', label: 'WIB' },
@@ -50,6 +51,7 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
   const currentDate = new Date()
   const requestDateRef = useRef<any>()
   const requestEndDateRef = useRef<any>()
+  const [key, setKey] = useState(Date.now())
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -244,6 +246,8 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
     }
   }
 
+  console.log(moment(filterValue?.start_date + 'T00:00:00.000Z').add(29, 'd'))
+
   return (
     <>
       <div className='px-7 py-5' data-kt-user-table-filter='form'>
@@ -407,11 +411,15 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
                   onCallback={(start_date) => {
                     const outputDateString = moment(start_date).format('yyyy-MM-DD')
                     const diffDay = moment(filterValue.end_date).diff(start_date, 'days') + 1
-                    
+
                     if (isNaN(diffDay) || diffDay < 1 || diffDay > 31) {
 
-                      const outputEndDateString = moment(start_date).add(29, 'day')
+                      const outputEndDateString = moment(start_date).add(30, 'day')
                       const formattedEndDateString = outputEndDateString.format('yyyy-MM-DD')
+                      const formattedEndDateRefString = outputEndDateString.format('MM/DD/yyyy')
+
+                      requestEndDateRef.current.setStartDate(formattedEndDateRefString)
+                      requestEndDateRef.current.setEndDate(formattedEndDateRefString)
 
                       setFilterValue({
                         ...filterValue,
@@ -420,14 +428,11 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
                       })
                       updateFilterReportSalesBudgetFormDailyValue({
                         ...filterReportSalesBudgetFormDailyValue,
-                        end_date: formattedEndDateString,
                         start_date: outputDateString,
-                      }) 
+                        end_date: formattedEndDateString,
+                      })
 
-                      requestEndDateRef.current.setStartDate(moment(formattedEndDateString).local().format('MM/DD/yyyy'))
-                      requestEndDateRef.current.setEndDate(moment(formattedEndDateString).local().format('MM/DD/yyyy'))
-
-                    }else {
+                    } else {
 
                       setFilterValue({
                         ...filterValue,
@@ -440,6 +445,8 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
 
                     }
 
+                    setKey(Date.now())
+
                   }}
                   disabled={false}
                   placeholder='Select end date'
@@ -450,9 +457,10 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>End Date:</label>
                 {filterValue?.start_date && <SingleDatePicker
+                  key={key}
                   pickerRef={requestEndDateRef}
                   minDate={moment(filterValue.start_date + 'T00:00:00.000Z')}
-                  maxDate={moment(filterValue.start_date + 'T00:00:00.000Z').add(30, 'day')}
+                  maxDate={moment(filterValue.start_date + 'T00:00:00.000Z').add(29, 'd')}
                   startDate={
                     filterReportSalesBudgetFormDailyValue && filterReportSalesBudgetFormDailyValue.end_date
                       ? moment(filterReportSalesBudgetFormDailyValue.end_date).format('MM/DD/yyyy')
