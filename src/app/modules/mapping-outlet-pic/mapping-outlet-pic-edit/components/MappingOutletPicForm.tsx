@@ -202,6 +202,8 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
       const requestBody = initialFilterOutlet
       requestBody!.limit = 10
       requestBody!.page = page ?? 1
+      requestBody!.order = 'name'
+      requestBody!.sort = 'ASC'
       const data = await getOutletDropdown(requestBody).finally(() => setLoading(false))
 
       // Transform data to options format expected by react-select
@@ -241,7 +243,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                   city: item.region?.city_name || '',
                   address: item.region?.address || '',
                 })) || []
-              selectedOutlets = selectedOutlets.concat(options)
+              selectedOutlets = [...selectedOutlets, ...options]
               return options
             } catch (error) {
               return []
@@ -284,8 +286,12 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
     validationSchema: forecastScheme,
     initialValues: initialForecast,
     onSubmit: (values) => {
-      values.outlet_guid = values?.outlet_current?.map((item) => item.outlet_guid)
-      values.remove_outlet_guid = values.remove_outlet_guid.filter((item) => item !== '')
+      const unique_add_outlet_guids = Array.from(new Set(values?.add_outlet_guid?.map((item) => item)));
+      const unique_remove_outlet_guids = Array.from(new Set(values?.remove_outlet_guid?.map((item) => item)));
+
+      values.outlet_guid =  values?.outlet_current?.map((item) => item.outlet_guid)
+      values.add_outlet_guid = unique_add_outlet_guids
+      values.remove_outlet_guid = unique_remove_outlet_guids.filter((item) => item !== '' && (values.add_outlet_guid.length === 0 || values.add_outlet_guid.find((itemAdd) => itemAdd !== item)))
 
       setLoadingSubmit(true)
 
