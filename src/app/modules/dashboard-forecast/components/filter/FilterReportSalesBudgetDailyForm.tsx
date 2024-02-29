@@ -13,30 +13,30 @@ import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker
 import moment from 'moment'
 
 const optionsArea = [
-  {value: 'WIB', label: 'WIB'},
-  {value: 'WITA', label: 'WITA'},
-  {value: 'WIT', label: 'WIT'},
+  { value: 'WIB', label: 'WIB' },
+  { value: 'WITA', label: 'WITA' },
+  { value: 'WIT', label: 'WIT' },
 ]
 
 const optionsMonth = [
-  {value: '1', label: 'January'},
-  {value: '2', label: 'February'},
-  {value: '3', label: 'March'},
-  {value: '4', label: 'April'},
-  {value: '5', label: 'May'},
-  {value: '6', label: 'June'},
-  {value: '7', label: 'July'},
-  {value: '8', label: 'August'},
-  {value: '9', label: 'September'},
-  {value: '10', label: 'October'},
-  {value: '11', label: 'November'},
-  {value: '12', label: 'December'},
+  { value: '1', label: 'January' },
+  { value: '2', label: 'February' },
+  { value: '3', label: 'March' },
+  { value: '4', label: 'April' },
+  { value: '5', label: 'May' },
+  { value: '6', label: 'June' },
+  { value: '7', label: 'July' },
+  { value: '8', label: 'August' },
+  { value: '9', label: 'September' },
+  { value: '10', label: 'October' },
+  { value: '11', label: 'November' },
+  { value: '12', label: 'December' },
 ]
 
-const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
-  const {updateFilterReportSalesBudgetFormDailyValue, filterReportSalesBudgetFormDailyValue} =
+const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
+  const { updateFilterReportSalesBudgetFormDailyValue, filterReportSalesBudgetFormDailyValue } =
     useFilterReportSalesBudget()
-  const {updateState} = useQueryRequestDaily()
+  const { updateState } = useQueryRequestDaily()
   const [filterValue, setFilterValue] = useState(initialFilter)
   const [selectedArea, setSelectedArea] = useState<any>([])
   const [selectedMonth, setSelectedMonth] = useState<any>([])
@@ -49,6 +49,7 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
   const [selectedYear, setSelectedYear] = useState<any>(null)
   const currentDate = new Date()
   const requestDateRef = useRef<any>()
+  const requestEndDateRef = useRef<any>()
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -56,15 +57,15 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
 
   useEffect(() => {
     const currentYear = new Date().getFullYear()
-    const years = Array.from({length: 5}, (_, index) => currentYear - 4 + index)
-    setOptionsYear(years?.map((x) => ({label: x, value: x})))
-    setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
+    const years = Array.from({ length: 5 }, (_, index) => currentYear - 4 + index)
+    setOptionsYear(years?.map((x) => ({ label: x, value: x })))
+    setSelectedYear({ value: currentDate.getFullYear(), label: currentDate.getFullYear() })
     setFilterValue({
       ...filterValue,
-      start_date: moment().local().format('yyyy-MM-DD'),
+      start_date: moment().startOf("month").local().format('yyyy-MM-DD'),
       end_date: moment().local().format('yyyy-MM-DD'),
     })
-    
+
 
     if (filterReportSalesBudgetFormDailyValue) {
       setSelectedArea(filterReportSalesBudgetFormDailyValue.area)
@@ -140,18 +141,18 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
           ? filterReportSalesBudgetFormDailyValue.year.value.toString()
           : currentDate.getFullYear().toString(),
       })
-    }else {
+    } else {
       updateFilterReportSalesBudgetFormDailyValue({
-      ...filterReportSalesBudgetFormDailyValue,
-      start_date: moment().local().format('yyyy-MM-DD'),
-      end_date: moment().local().format('yyyy-MM-DD'),
-    })
+        ...filterReportSalesBudgetFormDailyValue,
+        start_date: moment().local().format('yyyy-MM-DD'),
+        end_date: moment().local().format('yyyy-MM-DD'),
+      })
     }
   }, [])
 
   const resetData = () => {
     setSelectedOutlet([])
-    setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
+    setSelectedYear({ value: currentDate.getFullYear(), label: currentDate.getFullYear() })
     setSelectedArea([])
     setSelectedBrand([])
     setSelectedSubBrand([])
@@ -160,11 +161,11 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
     setSelectedMonth([])
     setFilterValue({
       ...filterValue,
-      start_date: moment().local().format('yyyy-MM-DD'),
+      start_date: moment().startOf('month').local().format('yyyy-MM-DD'),
       end_date: moment().local().format('yyyy-MM-DD'),
     })
     updateFilterReportSalesBudgetFormDailyValue({
-      start_date: moment().local().format('yyyy-MM-DD'),
+      start_date: moment().startOf('month').local().format('yyyy-MM-DD'),
       end_date: moment().local().format('yyyy-MM-DD'),
     })
     // updateFilterReportSalesBudgetFormDailyValue(null)
@@ -182,7 +183,7 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
     filterValue.set_city_id = filterValue.city_id && filterValue.city_id.length > 0
     filterValue.set_area = filterValue.area && filterValue.area.length > 0
     filterValue.set_outlet_id = filterValue.outlet_id && filterValue.outlet_id.length > 0
-    filterValue.set_month = filterValue.month && filterValue.month.length > 0
+    filterValue.set_date = true
     updateState(filterValue)
     closeModal()
   }
@@ -229,7 +230,7 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
       if (value) {
         setSelectedYear(value)
       } else {
-        setSelectedYear({value: currentDate.getFullYear(), label: currentDate.getFullYear()})
+        setSelectedYear({ value: currentDate.getFullYear(), label: currentDate.getFullYear() })
       }
       setFilterValue({
         ...filterValue,
@@ -238,7 +239,7 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
       })
       updateFilterReportSalesBudgetFormDailyValue({
         ...filterReportSalesBudgetFormDailyValue,
-        year: value ? value : {value: currentDate.getFullYear(), label: currentDate.getFullYear()},
+        year: value ? value : { value: currentDate.getFullYear(), label: currentDate.getFullYear() },
       })
     }
   }
@@ -401,18 +402,44 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
                   startDate={
                     filterReportSalesBudgetFormDailyValue && filterReportSalesBudgetFormDailyValue.start_date
                       ? moment(filterReportSalesBudgetFormDailyValue.start_date).format('MM/DD/yyyy')
-                      : moment().format('MM/DD/yyyy')
+                      : moment().startOf('month').format('MM/DD/yyyy')
                   }
                   onCallback={(start_date) => {
                     const outputDateString = moment(start_date).format('yyyy-MM-DD')
-                    setFilterValue({
-                      ...filterValue,
-                      start_date: outputDateString,
-                    })
-                    updateFilterReportSalesBudgetFormDailyValue({
-                      ...filterReportSalesBudgetFormDailyValue,
-                      start_date: outputDateString,
-                    })
+                    const diffDay = moment(filterValue.end_date).diff(start_date, 'days') + 1
+                    
+                    if (isNaN(diffDay) || diffDay < 1 || diffDay > 31) {
+
+                      const outputEndDateString = moment(start_date).add(29, 'day')
+                      const formattedEndDateString = outputEndDateString.format('yyyy-MM-DD')
+
+                      setFilterValue({
+                        ...filterValue,
+                        start_date: outputDateString,
+                        end_date: formattedEndDateString,
+                      })
+                      updateFilterReportSalesBudgetFormDailyValue({
+                        ...filterReportSalesBudgetFormDailyValue,
+                        end_date: formattedEndDateString,
+                        start_date: outputDateString,
+                      }) 
+
+                      requestEndDateRef.current.setStartDate(moment(formattedEndDateString).local().format('MM/DD/yyyy'))
+                      requestEndDateRef.current.setEndDate(moment(formattedEndDateString).local().format('MM/DD/yyyy'))
+
+                    }else {
+
+                      setFilterValue({
+                        ...filterValue,
+                        start_date: outputDateString,
+                      })
+                      updateFilterReportSalesBudgetFormDailyValue({
+                        ...filterReportSalesBudgetFormDailyValue,
+                        start_date: outputDateString,
+                      })
+
+                    }
+
                   }}
                   disabled={false}
                   placeholder='Select end date'
@@ -422,8 +449,10 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
             <div className='col-6'>
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>End Date:</label>
-                <SingleDatePicker
-                  pickerRef={requestDateRef}
+                {filterValue?.start_date && <SingleDatePicker
+                  pickerRef={requestEndDateRef}
+                  minDate={moment(filterValue.start_date + 'T00:00:00.000Z')}
+                  maxDate={moment(filterValue.start_date + 'T00:00:00.000Z').add(30, 'day')}
                   startDate={
                     filterReportSalesBudgetFormDailyValue && filterReportSalesBudgetFormDailyValue.end_date
                       ? moment(filterReportSalesBudgetFormDailyValue.end_date).format('MM/DD/yyyy')
@@ -442,7 +471,7 @@ const FilterReportSalesBudgetDailyForm = ({closeModal}) => {
                   }}
                   disabled={false}
                   placeholder='Select end date'
-                />
+                />}
               </div>
             </div>
           </div>
