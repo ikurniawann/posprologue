@@ -1,7 +1,7 @@
-import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
-import {useEffect, useState} from 'react'
-import {AchievementProgress} from './components/AchievementProgress'
-import {useQueryResponseDailyData} from './core/QueryResponseDailyProvider'
+import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
+import { useEffect, useState } from 'react'
+import { AchievementProgress } from './components/AchievementProgress'
+import { useQueryResponseDailyData } from './core/QueryResponseDailyProvider'
 import Maps from '../maps/Maps'
 
 const ForecastOverviewDaily = () => {
@@ -60,7 +60,7 @@ const ForecastOverviewDaily = () => {
         setArrayOfSeriesRecentStatisticsTreatmentTarget(arrayOfSeriesTreatmetnTargetString ?? [])
 
         const arrayOfLabelsString = data?.daily_sales_vs_budget?.map((obj, index) => {
-          return obj.day_value ? (obj?.day + ' ' + obj?.month_value) : ''
+          return obj.day ? obj?.day.toString() : ''
         })
         setArrayOfLabelsRecentStatistics(arrayOfLabelsString ?? [])
       }
@@ -94,7 +94,7 @@ const ForecastOverviewDaily = () => {
           total={0}
           isTotal={false}
           data={data?.daily_sales_vs_budget?.map((x) => ({
-            month: `${x.day} ${x.month_value}`,
+            month: `${x.day} ${x.month_value} ${(data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month).length > 0 ? data?.monthly_sales_vs_budget![0]?.year : ''}`,
             actual_sales: x.actual_sales,
             sales_target: x.sales_target,
           }))}
@@ -129,7 +129,7 @@ const ForecastOverviewDaily = () => {
           isCurrency={false}
           isTotal={false}
           data={data?.daily_sales_vs_budget?.map((x) => ({
-            month: `${x.day} ${x.month_value}`, 
+            month: `${x.day} ${x.month_value} ${(data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month).length > 0 ? data?.monthly_sales_vs_budget![0]?.year : ''}`,
             actual_treatment: x.actual_treatment,
             treatment_target: x.treatment_target,
           }))}
