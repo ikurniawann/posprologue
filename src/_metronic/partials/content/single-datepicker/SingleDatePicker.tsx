@@ -1,3 +1,4 @@
+import moment from 'moment'
 import {FC, ReactNode} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 
@@ -10,6 +11,8 @@ type Props = {
   readOnly?: boolean
   timePicker?: boolean
   customInput?: ReactNode
+  minDate?: any
+  maxDate?: any
 }
 
 const SingleDatePicker: FC<Props> = ({
@@ -21,6 +24,8 @@ const SingleDatePicker: FC<Props> = ({
   readOnly,
   timePicker,
   customInput,
+  minDate,
+  maxDate,
 }) => {
   return (
     <DateRangePicker
@@ -29,7 +34,9 @@ const SingleDatePicker: FC<Props> = ({
         singleDatePicker: true,
         showDropdowns: true,
         startDate,
-        timePicker: timePicker ?? false
+        timePicker: timePicker ?? false,
+        minDate: minDate,
+        maxDate: maxDate
       }}
       onCallback={onCallback}
     >
