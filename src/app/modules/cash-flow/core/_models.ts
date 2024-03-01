@@ -15,12 +15,17 @@ export interface Tag {
 export interface Account {
   account_code?: string;
   account_name?: string;
-  value?:  Value[];
+  value?:  Value;
+  // value?:  Value[];
 }
 
 export interface Value {
   week?:  number;
   value?: number;
+  beginning_balance?: number;
+  total_debit?: number;
+  total_credit?: number;
+  ending_balance?: number;
 }
 
 export interface FilterCashFlow {
