@@ -65,7 +65,7 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
     setFilterValue({
       ...filterValue,
       start_date: moment().startOf("month").local().format('yyyy-MM-DD'),
-      end_date: moment().local().format('yyyy-MM-DD'),
+      end_date: moment().endOf('month').local().format('yyyy-MM-DD'),
     })
 
 
@@ -143,12 +143,14 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
           ? filterReportSalesBudgetFormDailyValue.year.value.toString()
           : currentDate.getFullYear().toString(),
       })
+      setKey(Date.now())
     } else {
       updateFilterReportSalesBudgetFormDailyValue({
         ...filterReportSalesBudgetFormDailyValue,
         start_date: moment().local().format('yyyy-MM-DD'),
-        end_date: moment().local().format('yyyy-MM-DD'),
+        end_date: moment().endOf('month').local().format('yyyy-MM-DD'),
       })
+      setKey(Date.now())
     }
   }, [])
 
@@ -164,11 +166,11 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
     setFilterValue({
       ...filterValue,
       start_date: moment().startOf('month').local().format('yyyy-MM-DD'),
-      end_date: moment().local().format('yyyy-MM-DD'),
+      end_date: moment().endOf('month').local().format('yyyy-MM-DD'),
     })
     updateFilterReportSalesBudgetFormDailyValue({
       start_date: moment().startOf('month').local().format('yyyy-MM-DD'),
-      end_date: moment().local().format('yyyy-MM-DD'),
+      end_date: moment().endOf('month').local().format('yyyy-MM-DD'),
     })
     // updateFilterReportSalesBudgetFormDailyValue(null)
     // updateFilterReportSalesBudgetFormDailyValue({
@@ -418,8 +420,10 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
                       const formattedEndDateString = outputEndDateString.format('yyyy-MM-DD')
                       const formattedEndDateRefString = outputEndDateString.format('MM/DD/yyyy')
 
-                      requestEndDateRef.current.setStartDate(formattedEndDateRefString)
-                      requestEndDateRef.current.setEndDate(formattedEndDateRefString)
+                      if(requestEndDateRef.current){
+                        requestEndDateRef.current.setStartDate(formattedEndDateRefString)
+                        requestEndDateRef.current.setEndDate(formattedEndDateRefString)
+                      }
 
                       setFilterValue({
                         ...filterValue,
@@ -456,15 +460,15 @@ const FilterReportSalesBudgetDailyForm = ({ closeModal }) => {
             <div className='col-6'>
               <div className='mb-10'>
                 <label className='form-label fs-6 fw-bold'>End Date:</label>
-                {filterValue?.start_date && <SingleDatePicker
+                {<SingleDatePicker
                   key={key}
                   pickerRef={requestEndDateRef}
                   minDate={moment(filterValue.start_date + 'T00:00:00.000Z')}
-                  maxDate={moment(filterValue.start_date + 'T00:00:00.000Z').add(29, 'd')}
+                  maxDate={moment(filterValue.start_date + 'T00:00:00.000Z').add(30, 'd')}
                   startDate={
                     filterReportSalesBudgetFormDailyValue && filterReportSalesBudgetFormDailyValue.end_date
                       ? moment(filterReportSalesBudgetFormDailyValue.end_date).format('MM/DD/yyyy')
-                      : moment().format('MM/DD/yyyy')
+                      : moment().endOf('month').format('MM/DD/yyyy')
                   }
                   onCallback={(end_date) => {
                     const outputDateString = moment(end_date).format('yyyy-MM-DD')
