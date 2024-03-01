@@ -12,7 +12,7 @@ const CashFlowTotalCell: FC<Props> = ({ cashFlow }) => {
     <div className='d-flex flex-column align-items-center h-100'>
       {cashFlow?.tag?.map((data, i) => {
         return <div className='w-100'>
-          {data?.account?.map((detail, i) => {
+          {/* {data?.account?.map((detail, i) => {
 
             const total = detail?.value?.reduce((accumulator, currentValue) => accumulator + currentValue?.value! ?? 0, 0);
 
@@ -33,7 +33,7 @@ const CashFlowTotalCell: FC<Props> = ({ cashFlow }) => {
                 </label>
               </div>
             )
-          })}
+          })} */}
         </div>
       })}
     </div>

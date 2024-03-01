@@ -143,17 +143,23 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
       // Transform data to options format expected by react-select
       let options =
         data.response?.data?.map((item) => ({
-          value: item.guid,
-          label: item.name,
-          outlet_guid: item.guid,
-          outlet: item?.name,
-          area: item.region?.area,
-          region: item.region?.region_name,
-          city: item.region?.city_name,
-          address: item.region?.address,
+          value: item.guid || '',
+          label: item.name || '',
+          outlet_guid: item.guid || '',
+          outlet: item?.name || '',
+          area: item.region?.area || '',
+          region: item.region?.region_name || '',
+          city: item.region?.city_name || '',
+          address: item.region?.address || '',
         })) || []
 
-      if (page === 1) {
+        options = options.filter(itemParent =>
+          !Boolean(values.outlet_current.find(item =>
+            itemParent.value === item.outlet_guid
+          ))
+        )
+
+      if (page === 1 && options.length > 1 && !requestBody!.filter!.set_name) {
         options = [
           {
             value: 'all_outlets',
@@ -181,7 +187,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
 
       return {
         options,
-        hasMore: page < (data?.response?.total_page || 1),
+        hasMore: options.length > 9 && page < (data?.response?.total_page || 1),
         additional: {
           page: page + 1,
         },
@@ -262,8 +268,14 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
     const { page } = additional!
     const { options: responseOptions, hasMore } = await loadOutlet(q, page)
 
+    const filteredList = responseOptions?.filter(itemParent =>
+      !Boolean(values.outlet_current.find(item =>
+        itemParent.value === item.outlet_guid
+      ))
+    )
+
     return {
-      options: responseOptions,
+      options: filteredList,
       hasMore,
       additional: {
         page: page + 1,
@@ -410,7 +422,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                         onChange={(e: any) => setValues({ ...values, role: e.label })}
                       />
                     </div>
-                    <div className='col'>
+                    {<div className='col'>
                       <label className='form-label'>Select Outlet</label>
                       <DropdownSelectAsyncPaginate
                         loadOptions={loadOptionsOutlet}
@@ -418,12 +430,13 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                         isMulti
                         isDisabled={enabledQuery || isReadOnly}
                         value={values?.temp_outlet}
+                        cacheUniqs={[values?.outlet_current]}
                         onChange={(e: any) => {
                           // const all_outlet = e.find((item) => 'all_outlets' === item.value)
                           setFieldValue('temp_outlet', e)
                         }}
                       />
-                    </div>
+                    </div>}
                     <div className='d-flex col-auto justify-content-center align-items-end'>
                       {!isReadOnly && (
                         <button
@@ -448,6 +461,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                                   ...values.add_outlet_guid,
                                   ...selectedOutlets.map((item) => item.value!),
                                 ],
+                                temp_outlet: []
                               })
 
                               return
@@ -460,6 +474,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                                 ...values.add_outlet_guid,
                                 ...values.temp_outlet.map((item) => item.value!),
                               ],
+                              temp_outlet: []
                             })
                           }}
                         >
@@ -475,6 +490,7 @@ const MappingOutletPicForm: React.FC<Props> = ({ data }) => {
                           className='btn btn-secondary align-items-center'
                           type='button'
                           onClick={async () => {
+                            setFieldValue('remove_outlet_guid', values?.outlet_current?.map((item) => item.outlet_guid))
                             setFieldValue('outlet_current', [])
                           }}
                         >
