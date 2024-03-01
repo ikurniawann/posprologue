@@ -30,7 +30,7 @@ const CashFlowTable = () => {
     let sumHeaderWeekTotal = 0
 
     const headerFilters = cashFlows.filter((parent) => headers.filter((x) => x === parent.header)?.length > 0)
-    for(const header of headerFilters){
+    for (const header of headerFilters) {
       for (const tag of header?.tag ?? []) {
         if (tag?.account) {
           for (const account of tag?.account!) {
@@ -39,11 +39,11 @@ const CashFlowTable = () => {
             sumHeaderWeek3 += account?.value![2]?.value ?? 0
             sumHeaderWeek4 += account?.value![3]?.value ?? 0
             sumHeaderWeek5 += account?.value![4]?.value ?? 0
-  
+
             if (account?.value) {
-              sumHeaderWeekTotal += account?.value?.reduce((accumulator, currentValue) => accumulator + currentValue?.value! ?? 0, 0)
+              // sumHeaderWeekTotal += account?.value?.reduce((accumulator, currentValue) => accumulator + currentValue?.value! ?? 0, 0)
             }
-  
+
           }
         }
       }
@@ -55,6 +55,43 @@ const CashFlowTable = () => {
       week3: sumHeaderWeek3,
       week4: sumHeaderWeek4,
       week5: sumHeaderWeek5,
+      sumHeaderWeekTotal: sumHeaderWeekTotal,
+    }
+
+  }
+
+  const sumHeaderBalance = (headers: string[]) => {
+
+    let sumHeaderBeginingBalance = 0
+    let sumHeaderDebit = 0
+    let sumHeaderCredit = 0
+    let sumHeaderEndingBalance = 0
+    let sumHeaderWeekTotal = 0
+
+    const headerFilters = cashFlows.filter((parent) => headers.filter((x) => x === parent.header)?.length > 0)
+    for (const header of headerFilters) {
+      for (const tag of header?.tag ?? []) {
+        if (tag?.account) {
+          for (const account of tag?.account!) {
+            sumHeaderBeginingBalance += account?.value?.beginning_balance ?? 0
+            sumHeaderDebit += account?.value?.total_debit ?? 0
+            sumHeaderCredit += account?.value?.total_credit ?? 0
+            sumHeaderEndingBalance += account?.value?.ending_balance ?? 0
+
+            if (account?.value) {
+              // sumHeaderWeekTotal += account?.value?.reduce((accumulator, currentValue) => accumulator + currentValue?.value! ?? 0, 0)
+            }
+
+          }
+        }
+      }
+    }
+
+    return {
+      begining_balance: sumHeaderBeginingBalance,
+      debit: sumHeaderDebit,
+      credit: sumHeaderCredit,
+      ending_balance: sumHeaderEndingBalance,
       sumHeaderWeekTotal: sumHeaderWeekTotal,
     }
 
@@ -92,8 +129,14 @@ const CashFlowTable = () => {
                 let sumWeek5 = 0
                 let sumWeekTotal = 0
 
-                
+                let sumBeginingBalance = 0
+                let sumDebit = 0
+                let sumCredit = 0
+                let sumEndingBalance = 0
+
+
                 const totalHeader = sumHeader([cashFlow?.header ?? ''])
+                const totalHeaderBalance = sumHeaderBalance([cashFlow?.header ?? ''])
                 sumWeek1 = totalHeader.week1
                 sumWeek2 = totalHeader.week2
                 sumWeek3 = totalHeader.week3
@@ -101,9 +144,16 @@ const CashFlowTable = () => {
                 sumWeek5 = totalHeader.week5
                 sumWeekTotal = totalHeader.sumHeaderWeekTotal
 
-                if(cashFlow?.header === 'ENDING CASH FLOW BALANCE'){
+                sumBeginingBalance = totalHeaderBalance.begining_balance
+                sumDebit = totalHeaderBalance.debit
+                sumCredit = totalHeaderBalance.credit
+                sumEndingBalance = totalHeaderBalance.ending_balance
+
+                if (cashFlow?.header === 'ENDING CASH FLOW BALANCE') {
                   const totalHeader = sumHeader(['OPENING BALANCE', 'OPERATING CASH INFLOW'])
+                  const totalHeaderBalance = sumHeaderBalance(['OPENING BALANCE', 'OPERATING CASH INFLOW'])
                   const totalHeaderCashFlowOperating = sumHeader(['CASH OUTFLOW OPERATING'])
+                  const totalHeaderCashFlowOperatingBalance = sumHeaderBalance(['CASH OUTFLOW OPERATING'])
                   totalHeader.week1 = totalHeader.week1 - totalHeaderCashFlowOperating.week1
                   totalHeader.week2 = totalHeader.week2 - totalHeaderCashFlowOperating.week2
                   totalHeader.week3 = totalHeader.week3 - totalHeaderCashFlowOperating.week3
@@ -111,6 +161,11 @@ const CashFlowTable = () => {
                   totalHeader.week5 = totalHeader.week5 - totalHeaderCashFlowOperating.week5
                   totalHeader.sumHeaderWeekTotal = totalHeader.sumHeaderWeekTotal - totalHeaderCashFlowOperating.sumHeaderWeekTotal
 
+                  totalHeaderBalance.begining_balance = totalHeaderBalance.begining_balance - totalHeaderCashFlowOperatingBalance.begining_balance
+                  totalHeaderBalance.debit = totalHeaderBalance.debit - totalHeaderCashFlowOperatingBalance.debit
+                  totalHeaderBalance.credit = totalHeaderBalance.credit - totalHeaderCashFlowOperatingBalance.credit
+                  totalHeaderBalance.ending_balance = totalHeaderBalance.ending_balance - totalHeaderCashFlowOperatingBalance.ending_balance
+
                   sumWeek1 = totalHeader.week1
                   sumWeek2 = totalHeader.week2
                   sumWeek3 = totalHeader.week3
@@ -118,10 +173,19 @@ const CashFlowTable = () => {
                   sumWeek5 = totalHeader.week5
                   sumWeekTotal = totalHeader.sumHeaderWeekTotal
 
-                }else if(cashFlow?.header === 'ENDING BALANCE AFTER DEDUCTION NON OPR'){
+                  sumBeginingBalance = totalHeaderBalance.begining_balance
+                  sumDebit = totalHeaderBalance.debit
+                  sumCredit = totalHeaderBalance.credit
+                  sumEndingBalance = totalHeaderBalance.ending_balance
+
+                } else if (cashFlow?.header === 'ENDING BALANCE AFTER DEDUCTION NON OPR') {
                   const totalHeader = sumHeader(['OPENING BALANCE', 'OPERATING CASH INFLOW'])
+                  const totalHeaderBalance = sumHeaderBalance(['OPENING BALANCE', 'OPERATING CASH INFLOW'])
                   const totalHeaderCashFlowOperating = sumHeader(['CASH OUTFLOW OPERATING'])
+                  const totalHeaderCashFlowOperatingBalance = sumHeaderBalance(['CASH OUTFLOW OPERATING'])
                   const totalHeaderCashFlowNonOperatingCapital = sumHeader(['CASH OUTFLOW NON OPERATING CAPITAL EXPENDITURE'])
+                  const totalHeaderCashFlowNonOperatingCapitalBalance = sumHeaderBalance(['CASH OUTFLOW NON OPERATING CAPITAL EXPENDITURE'])
+
                   totalHeader.week1 = (totalHeader.week1 - totalHeaderCashFlowOperating.week1) - totalHeaderCashFlowNonOperatingCapital.week1
                   totalHeader.week2 = (totalHeader.week2 - totalHeaderCashFlowOperating.week2) - totalHeaderCashFlowNonOperatingCapital.week2
                   totalHeader.week3 = (totalHeader.week3 - totalHeaderCashFlowOperating.week3) - totalHeaderCashFlowNonOperatingCapital.week3
@@ -129,6 +193,11 @@ const CashFlowTable = () => {
                   totalHeader.week5 = (totalHeader.week5 - totalHeaderCashFlowOperating.week5) - totalHeaderCashFlowNonOperatingCapital.week5
                   totalHeader.sumHeaderWeekTotal = (totalHeader.sumHeaderWeekTotal - totalHeaderCashFlowOperating.sumHeaderWeekTotal) - totalHeaderCashFlowNonOperatingCapital.sumHeaderWeekTotal
 
+                  totalHeaderBalance.begining_balance = (totalHeaderBalance.begining_balance - totalHeaderCashFlowOperatingBalance.begining_balance) - totalHeaderCashFlowNonOperatingCapitalBalance.begining_balance
+                  totalHeaderBalance.debit = (totalHeaderBalance.debit - totalHeaderCashFlowOperatingBalance.debit) - totalHeaderCashFlowNonOperatingCapitalBalance.debit
+                  totalHeaderBalance.credit = (totalHeaderBalance.credit - totalHeaderCashFlowOperatingBalance.credit) - totalHeaderCashFlowNonOperatingCapitalBalance.credit
+                  totalHeaderBalance.ending_balance = (totalHeaderBalance.ending_balance - totalHeaderCashFlowOperatingBalance.ending_balance) - totalHeaderCashFlowNonOperatingCapitalBalance.ending_balance
+
                   sumWeek1 = totalHeader.week1
                   sumWeek2 = totalHeader.week2
                   sumWeek3 = totalHeader.week3
@@ -136,8 +205,13 @@ const CashFlowTable = () => {
                   sumWeek5 = totalHeader.week5
                   sumWeekTotal = totalHeader.sumHeaderWeekTotal
 
+                  sumBeginingBalance = totalHeaderBalance.begining_balance
+                  sumDebit = totalHeaderBalance.debit
+                  sumCredit = totalHeaderBalance.credit
+                  sumEndingBalance = totalHeaderBalance.ending_balance
+
                 }
-                
+
                 return <>
                   <td className='fw-bold'>
                     <span className='h5'>{`${cashFlow.header}`}</span>
@@ -150,6 +224,51 @@ const CashFlowTable = () => {
                       cashFlow?.header?.toLowerCase() !== 'CASH OUTFLOW NON OPERATING CAPITAL EXPENDITURE'.toLocaleLowerCase()) &&
                     <>
                       <td className='fw-bold'>
+                        <span className={sumBeginingBalance! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumBeginingBalance || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold'>
+                        <span className={sumDebit! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumDebit || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold'>
+                        <span className={sumCredit! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumCredit || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold'>
+                        <span className={sumEndingBalance! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumEndingBalance || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+
+                      {/* <td className='fw-bold'>
                         <span className={sumWeek1! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
                           <IntlProvider locale='id'>
                             <FormattedNumber
@@ -215,6 +334,7 @@ const CashFlowTable = () => {
                           </IntlProvider>
                         </span>
                       </td>
+                      */}
                     </>}
                   <CustomRow row={row} key={`row-${i}-${row.id}`} />
                   {labelTotal.find((x) => x === cashFlow.header) &&
@@ -225,6 +345,51 @@ const CashFlowTable = () => {
                       <td></td>
                       <td></td>
                       <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumBeginingBalance! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumBeginingBalance || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumDebit! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumDebit || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumCredit! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumCredit || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+                      <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
+                        <span className={sumEndingBalance! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
+                          <IntlProvider locale='id'>
+                            <FormattedNumber
+                              value={
+                                sumEndingBalance || 0
+                              }
+                            />
+                          </IntlProvider>
+                        </span>
+                      </td>
+
+                      {/* <td className='fw-bold' style={{ paddingLeft: '0.75rem' }}>
                         <span className={sumWeek1! < 0 ? 'h4 text-danger' : 'h4 text-primary'}>
                           <IntlProvider locale='id'>
                             <FormattedNumber
@@ -289,7 +454,8 @@ const CashFlowTable = () => {
                             />
                           </IntlProvider>
                         </span>
-                      </td>
+                      </td> 
+                      */}
                     </tr>
                   }
                 </>
