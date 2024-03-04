@@ -12,6 +12,7 @@ import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {useQueryRequest} from './QueryRequestProvider'
 import {FilterProduct, initialFilter, Product} from './_models'
 import {getProducts} from './_requests'
+import { useAuth } from '@/app/modules/auth/core/Auth'
 
 /**
  * Begin: Initial Values
@@ -44,6 +45,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const {state} = useQueryRequest()
   const [request, setRequest] = useState<BaseRequest<FilterProduct>>(state)
   const updatedQuery = useMemo(() => state, [state])
+  const { currentUser } = useAuth()
 
   useEffect(() => {
     if (request !== updatedQuery) {
@@ -56,9 +58,27 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.PRODUCT_LIST}-${JSON.stringify({
+      ...request, 
+      filter: {
+        ...request.filter, 
+        outlet_id: request?.filter?.outlet_id? request?.filter?.outlet_id : currentUser?.detail_data?.guid,
+      }
+    })}`,
     () => {
-      return getProducts(request)
+
+      const outlet_id = request?.filter?.outlet_id? request?.filter?.outlet_id : currentUser?.detail_data?.guid
+
+      return getProducts(
+        {
+          ...request, 
+          filter: {
+            ...request.filter, 
+            outlet_id: outlet_id,
+            set_outlet_id: Boolean(outlet_id)
+          }
+        }
+      )
     },
     {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
   )

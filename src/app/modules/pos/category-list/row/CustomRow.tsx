@@ -7,9 +7,10 @@ import { KTSVG, toAbsoluteUrl } from '@/_metronic/helpers'
 type Props = {
     row: any,
     index: number,
+    handleClickCategory: () => void;
 }
 
-const CustomRow: FC<Props> = ({ row, index }) => {
+const CustomRow: FC<Props> = ({ row, index, handleClickCategory }) => {
 
     const { updateState } = useQueryRequest()
     const { currentUser } = useAuth()
@@ -27,18 +28,19 @@ const CustomRow: FC<Props> = ({ row, index }) => {
             data-bs-toggle='pill'
             href={'#' + row.id}
             style={{ height: 150, width: 130 }}
-            onClick={() => {
-                updateState({
-                    filter: {
-                        ...initialFilter.filter,
-                        set_category_id: Boolean(row.id),
-                        category_id: row.id,
-                        outlet_id: currentUser?.detail_data?.outlet?.outlet_id,
-                        set_outlet_id: true
-                    },
-                    ...updateState,
-                })
-            }}
+            onClick={handleClickCategory}
+            // onClick={() => {
+            //     updateState({
+            //         filter: {
+            //             ...initialFilter.filter,
+            //             set_category_id: Boolean(row.id),
+            //             category_id: row.id,
+            //             outlet_id: currentUser?.detail_data?.outlet?.outlet_id,
+            //             set_outlet_id: true
+            //         },
+            //         ...updateState,
+            //     })
+            // }}
         >
             <div className='nav-icon me-2'>
                 {row.id ? <img

@@ -24,10 +24,11 @@ import { toast } from 'react-toastify'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { Spinner } from 'react-bootstrap'
 import { useSwal } from '@/app/core/SwalProvider'
+import { FilterDropdownOutlet } from './component/FilterDropdownOutlet'
 
 const PosList = () => {
   const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction, remarks, set_remarks } = useCartContext()
-  const { set_payment, set_transaction } = usePaymentContext()
+  const { set_payment, set_transaction, setOutletSelected } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
   const [showNoteModal, setShowNoteModal] = useState<boolean>(false)
@@ -37,6 +38,7 @@ const PosList = () => {
   const [isLoadingOrder, setLoadingOrder] = useState<boolean>(false)
   const [isLoadingPayment, setLoadingPayment] = useState<boolean>(false)
   const { showModal, closeModal } = useSelectCustomerModal()
+  const [selectedOutletRequest, setSelectedOutletRequest] = useState<any>(null)
 
   const [config, setConfig] = useState<ILayout>(getLayout())
 
@@ -84,9 +86,9 @@ const PosList = () => {
         remarks: cart?.remarks ?? ''
       }
     })
-    
+
     const body = {
-      outlet_guid: currentUser?.detail_data?.outlet?.outlet_id,
+      outlet_guid: selectedOutletRequest?.value,
       customer_guid: customer.guid,
       customer_name: customer.full_name,
       transaction_type: 'Point of Sales',
@@ -206,13 +208,36 @@ const PosList = () => {
       const customerParseds = JSON.parse(localCustomer);
       set_customer(customerParseds)
     }
-    
+
     if (localRemarks) {
       set_remarks(localRemarks)
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+
+    if (!currentUser) {
+      return
+    }
+
+    setSelectedOutletRequest(
+      {
+        label: currentUser.detail_data?.outlet?.outlet_name,
+        value: currentUser.detail_data?.outlet?.outlet_id
+      }
+    )
+
+    setOutletSelected(
+      {
+        name: currentUser.detail_data?.outlet?.outlet_name,
+        guid: currentUser.detail_data?.outlet?.outlet_id
+      }
+    )
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser])
 
 
 
@@ -225,7 +250,20 @@ const PosList = () => {
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
                 <span className='text-muted text-hover-primary'>Nama Outlet</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  {currentUser?.detail_data?.outlet?.outlet_name!}
+                  {/* {currentUser?.detail_data?.outlet?.outlet_name!} */}
+                  <FilterDropdownOutlet
+                    currentValue={selectedOutletRequest || null}
+                    onValueChange={(newValue) => {
+                      setSelectedOutletRequest(newValue)
+                      if (newValue) {
+                        setOutletSelected(
+                          { 
+                            guid: newValue.value, 
+                            name: newValue?.label 
+                          })
+                      }
+                    }}
+                  />
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
