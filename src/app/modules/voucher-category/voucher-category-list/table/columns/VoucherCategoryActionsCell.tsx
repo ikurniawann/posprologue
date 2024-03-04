@@ -26,19 +26,19 @@ const VoucherCategoryActionsCell: FC<Props> = ({id}) => {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.CUSTOMER_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.VOUCHER_CATEGORY_LIST}-${JSON.stringify(request)}`])
     },
   })
 
   return (
     <>
        <div className='d-flex justify-content-end flex-shrink-0'>
-      <Link to={`/crm/voucher/detail/${id}`} className='link-primary'>
+      <Link to={`/crm/voucher/category/detail/${id}`} className='link-primary'>
         <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
           <KTIcon iconName='eye' className='fs-3 text-info'/>
         </a>
       </Link>
-      <Link to={`/crm/voucher/edit/${id}`} className='link-primary'>
+      <Link to={`/crm/voucher/category/edit/${id}`} className='link-primary'>
         <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
           <KTIcon iconName='pencil' className='fs-3 text-primary' />
         </a>

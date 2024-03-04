@@ -19,8 +19,8 @@ const VoucherCategorySearchComponent = () => {
         updateState({
           filter: {
             ...initialFilter.filter,
-            full_name: searchTerm,
-            set_full_name: Boolean(searchTerm),
+            name: searchTerm,
+            set_name: Boolean(searchTerm),
           },
           page: 1,
           ...updateState,
