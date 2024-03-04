@@ -26,19 +26,19 @@ const MembershipLevelActionsCell: FC<Props> = ({id}) => {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.CUSTOMER_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.MEMBERSHIP_LIST}-${JSON.stringify(request)}`])
     },
   })
 
   return (
     <>
        <div className='d-flex justify-content-end flex-shrink-0'>
-      <Link to={`/sales-marketing/customer/detail/${id}`} className='link-primary'>
+      <Link to={`/crm/membership-level/detail/${id}`} className='link-primary'>
         <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
           <KTIcon iconName='eye' className='fs-3 text-info'/>
         </a>
       </Link>
-      <Link to={`/sales-marketing/customer/edit/${id}`} className='link-primary'>
+      <Link to={`/crm/membership-level/edit/${id}`} className='link-primary'>
         <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
           <KTIcon iconName='pencil' className='fs-3 text-primary' />
         </a>

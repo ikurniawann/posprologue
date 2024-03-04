@@ -18,40 +18,22 @@ import { useQuery } from 'react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { createMembershipLevel, getMembershipLevelById, updateMembershipLevel } from '../../core/_requests'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { initialMembershipLevelHistory } from '../../core/_models'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { toast } from 'react-toastify'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 
 const customerScheme = Yup.object().shape({
-  outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
-  full_name: Yup.string().required('Fullname tidak boleh kosong'),
-  gender: Yup.string().required('Gender tidak boleh kosong'),
+  level_name: Yup.string().required('Name tidak boleh kosong'),
+  level_description: Yup.string().required('Description tidak boleh kosong'),
 })
 
 const customerInitialValue = {
-  outlet_guid: '',
-  outlet_name: '',
-  customer_type_guid: '62574c19-c2aa-41c7-886d-83264aed70cf',
-  // customer_type_guid: '1',
-  full_name: '',
-  phone_number: '',
-  email: '',
-  profile_picture: '',
-  date_of_birth: '',
-  gender: '',
-  main_address: '',
-  additional_address: [
-    {
-      address: '',
-    },
-  ],
-  province: '',
-  city: '',
-  membership_status: 'Non Active',
-  membership_level: 'Gold',
-  referal_code: 'EXAMPLE001',
-  downline: 'jhon doe',
-  point: 0,
+  level_name: '',
+  level_description: '',
+  target_amount: 0,
+  target_transaction: 0,
+  image_url: '',
+  level_membership_order: 1
 }
 
 const optionsGender = [
@@ -83,7 +65,7 @@ const MembershipLevelForm = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
   const { data: response } = useQuery(
-    `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
+    `${QUERIES.MEMBERSHIP_LIST}-membership-${id}`,
     () => {
       return getMembershipLevelById(id)
     },
@@ -250,7 +232,7 @@ const MembershipLevelForm = () => {
         try {
           const preview = selectedFile.file
           const data = await mediaUpload(preview)
-          values.profile_picture = data.data.url!
+          values.image_url = data.data.url!
         } catch (error) {
           console.log(error)
         }
@@ -259,17 +241,35 @@ const MembershipLevelForm = () => {
       if (!id) {
         createMembershipLevel(values)
           .then((data) => {
-            navigate('/sales-marketing/customer/list')
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/crm/membership-level/list')
+              return
+            }
+
+            toast.error(data?.response?.message_en)
+
           })
-          .catch((err) => console.error(err))
+          .catch((err) => {
+            console.error(err)
+            toast.error(err?.response?.data?.message)
+          })
         return
       }
 
       updateMembershipLevel(id, values)
         .then((data) => {
-          navigate('/sales-marketing/customer/list')
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/crm/membership-level/list')
+            return
+          }
+
+          toast.error(data?.response?.message_en)
         })
-        .catch((err) => console.error(err))
+        .catch((err) => {
+          console.error(err)
+          toast.error(err?.response?.data?.message)
+        }
+        )
     },
   })
 
@@ -277,24 +277,12 @@ const MembershipLevelForm = () => {
     if (response) {
       const data = response?.response?.data
       setValues({
-        outlet_guid: data?.outlet_guid || '',
-        outlet_name: data?.outlet_data?.name || '',
-        customer_type_guid: data?.customer_type_guid || '1',
-        full_name: data?.full_name || '',
-        phone_number: data?.phone_number || '',
-        email: data?.email || '',
-        profile_picture: data?.profile_picture || '',
-        date_of_birth: data?.date_of_birth || '',
-        gender: data?.gender || '',
-        main_address: data?.main_address || '',
-        additional_address: data?.additional_address || [],
-        province: data?.province || '',
-        city: data?.city || '',
-        membership_status: 'Non Active',
-        membership_level: 'silver',
-        referal_code: 'EXAMPLE001',
-        downline: '',
-        point: 0,
+        level_name: data?.level_name || '',
+        level_description: data?.level_description || '',
+        target_amount: data?.target_amount || 0,
+        target_transaction: data?.target_transaction || 0,
+        image_url: data?.image_url || '',
+        level_membership_order: data?.level_membership_order || 1
       })
     }
   }, [response])
@@ -338,7 +326,7 @@ const MembershipLevelForm = () => {
             <div className='card card-flush py-4'>
               <div className='card-header'>
                 <div className='card-title'>
-                  <h2>Profile Picture</h2>
+                  <h2>Membership Picture</h2>
                 </div>
               </div>
               <div className='card-body text-center pt-0'>
@@ -353,10 +341,10 @@ const MembershipLevelForm = () => {
                   data-kt-image-input='true'
                 >
                   <div className='image-input-wrapper w-150px h-150px'>
-                    {(selectedFile || values.profile_picture) && (
+                    {(selectedFile || values.image_url) && (
                       <div>
                         <img
-                          src={selectedFile?.preview ?? values.profile_picture}
+                          src={selectedFile?.preview ?? values.image_url}
                           alt='Preview'
                           className=' w-150px h-150px'
                         />
@@ -425,41 +413,58 @@ const MembershipLevelForm = () => {
                   <div className='col-6 mb-10'>
                     <InputGroup
                       label='Name'
-                      isValid={!Boolean(errors?.full_name)}
-                      errorMessage={errors?.full_name}
-                      value={values.full_name}
-                      onChange={handleChange('full_name')}
-                      onBlur={handleBlur('full_name')}
+                      isValid={!Boolean(errors?.level_name)}
+                      errorMessage={errors?.level_name}
+                      value={values.level_name}
+                      onChange={handleChange('level_name')}
+                      onBlur={handleBlur('level_name')}
                       readOnly={isReadOnly}
                     />
                   </div>
                   <div className='col-6 mb-10'>
-                    <InputGroup label='Target Transaksi' />
-                  </div>
-                  <div className='col-6 mb-10'>
-                    <InputGroup label='Target Quantity' />
-                  </div>
-                  <div className='col-6 mb-10'>
                     <InputTextAreaGroup
                       label='Description'
-                      required={false}
+                      isValid={!Boolean(errors?.level_description)}
+                      errorMessage={errors?.level_description}
                       disabled={isReadOnly}
-                    // value={values.remarks}
-                    // onChange={(e: any) => setValues({ ...values, remarks: e.target.value })}
+                      value={values.level_description}
+                      onBlur={handleBlur('level_description')}
+                      onChange={(e: any) => setValues({ ...values, level_description: e.target.value })}
                     />
                   </div>
-
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Target Transaksi'
+                      type='number'
+                      isValid={!Boolean(errors?.target_amount)}
+                      value={values.target_amount}
+                      onChange={handleChange('target_amount')}
+                      readOnly={isReadOnly}
+                      required={false} />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Target Quantity'
+                      type='number'
+                      isValid={!Boolean(errors?.target_transaction)}
+                      value={values.target_transaction}
+                      onChange={handleChange('target_transaction')}
+                      readOnly={isReadOnly}
+                      required={false} />
+                  </div>
                 </div>
               </div>
             </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
-                <Link to='/sales-marketing/customer/list'>
+                <Link to='/crm/membership-level/list'>
                   <a href='#' className='btn btn-light me-5'>
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary' type='submit'>
+                <button
+                  className='btn btn-primary'
+                  type='submit'>
                   Save Changes
                 </button>
               </div>

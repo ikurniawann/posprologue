@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { Column } from 'react-table'
 import { VoucherCategoryActionsCell } from './VoucherCategoryActionsCell'
+import { VoucherCategoryStatusCell } from './VoucherCategoryStatusCell'
 import { VoucherCategoryCustomHeader } from './VoucherCategoryCustomHeader'
 import { VoucherCategoryImageCell } from './VoucherCategoryImageCell'
 import { VoucherCategory } from '../../../core/_models'
@@ -16,25 +17,25 @@ const voucherCategoryColumns: ReadonlyArray<Column<VoucherCategory>> = [
       <VoucherCategoryCustomHeader tableProps={props} title='Image' className='min-w-125px' />
     ),
     id: 'url_image',
-    Cell: ({...props}) => (
-      <VoucherCategoryImageCell data={'https://upload.wikimedia.org/wikipedia/commons/d/d1/Image_not_available.png'} />
+    Cell: ({ ...props }) => (
+      <VoucherCategoryImageCell data={props.data[props.row.index].image_url ?? ''} />
     ),
   },
   {
     Header: (props) => <VoucherCategoryCustomHeader tableProps={props} title='Name' className='min-w-150px' />,
-    accessor: 'full_name',
+    accessor: 'name',
   },
   {
     Header: (props) => <VoucherCategoryCustomHeader tableProps={props} title='Status' className='min-w-50px' />,
-    id: 'created_at',
-    Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
+    id: 'status',
+    Cell: ({ ...props }) => <VoucherCategoryStatusCell data={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
       <VoucherCategoryCustomHeader tableProps={props} title='Actions' className='text-end min-w-50px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => <VoucherCategoryActionsCell id={props.data[props.row.index].guid} />,
+    Cell: ({ ...props }) => <VoucherCategoryActionsCell id={props.data[props.row.index].guid} />,
   },
 ]
 

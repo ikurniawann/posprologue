@@ -74,7 +74,7 @@ const VoucherCategoryListFilter = () => {
               // onChange={(e: any) => setValues({ ...values, membership_status: e.label })}
               />
             </div>
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Name:</label>
               <input
                 type='text'
@@ -90,7 +90,7 @@ const VoucherCategoryListFilter = () => {
                   })
                 }
               />
-            </div>
+            </div> */}
           </PropagateWrapper>
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
