@@ -1,16 +1,16 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {useDetailRequest} from '@/app/modules/kpi-home/core/DetailRequestProvider'
-import {useRevenueStreamRequest} from '@/app/modules/kpi-home/core/RevenueStreamRequestProvider'
-import {initialFilterReportKpiSummary} from '@/app/modules/kpi-home/core/_models'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {formatRupiah} from '@/app/utils'
-import React, {useEffect, useState} from 'react'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { useDetailRequest } from '@/app/modules/kpi-home/core/DetailRequestProvider'
+import { useRevenueStreamRequest } from '@/app/modules/kpi-home/core/RevenueStreamRequestProvider'
+import { initialFilterReportKpiSummary } from '@/app/modules/kpi-home/core/_models'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { formatRupiah } from '@/app/utils'
+import React, { useEffect, useState } from 'react'
 import Select from 'react-select'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {useSearchParams} from 'react-router-dom'
+import { toAbsoluteUrl } from '../../../../_metronic/helpers'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { useSearchParams } from 'react-router-dom'
 import moment from 'moment'
 
 type Props = {
@@ -42,32 +42,32 @@ const ProfileHeader: React.FC<Props> = ({
   }
 
   const optionsMonth = [
-    {value: 1, label: 'Januari'},
-    {value: 2, label: 'Februari'},
-    {value: 3, label: 'Maret'},
-    {value: 4, label: 'April'},
-    {value: 5, label: 'Mei'},
-    {value: 6, label: 'Juni'},
-    {value: 7, label: 'Juli'},
-    {value: 8, label: 'Agustus'},
-    {value: 9, label: 'September'},
-    {value: 10, label: 'Oktober'},
-    {value: 11, label: 'November'},
-    {value: 12, label: 'Desember'},
+    { value: 1, label: 'Januari' },
+    { value: 2, label: 'Februari' },
+    { value: 3, label: 'Maret' },
+    { value: 4, label: 'April' },
+    { value: 5, label: 'Mei' },
+    { value: 6, label: 'Juni' },
+    { value: 7, label: 'Juli' },
+    { value: 8, label: 'Agustus' },
+    { value: 9, label: 'September' },
+    { value: 10, label: 'Oktober' },
+    { value: 11, label: 'November' },
+    { value: 12, label: 'Desember' },
   ]
 
   const years = moment().diff('2019-01-01', 'years')
-  const arrYears = Array.from({length: years})
+  const arrYears = Array.from({ length: years })
 
   const optionsYear: any[] = arrYears.map((x, i) => ({
     label: 2019 + (arrYears.length - i),
-    value: 2019 + (arrYears.length - i),
+    value: (2019 + (arrYears.length - i)).toString(),
   }))
   const [searchParam] = useSearchParams()
   // console.log({searchParam})
   const [filterValue, setFilterValue] = useState(initialFilterReportKpiSummary)
-  const {updateState} = useDetailRequest()
-  const {updateState: updateRevenueState} = useRevenueStreamRequest()
+  const { updateState } = useDetailRequest()
+  const { updateState: updateRevenueState } = useRevenueStreamRequest()
 
   const handleChangeFilter = (field: string) => (e: any) => {
     if (field === 'year') {
@@ -118,8 +118,8 @@ const ProfileHeader: React.FC<Props> = ({
   }
 
   const loadOptionsOutlet: any = async (q, _, additional) => {
-    const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadOutlet(q, page)
+    const { page } = additional!
+    const { options: responseOptions, hasMore } = await loadOutlet(q, page)
 
     return {
       options: responseOptions,
@@ -150,11 +150,11 @@ const ProfileHeader: React.FC<Props> = ({
     /**
      * local state filterValue, for set the select
      */
-    let copyFilter = {...filterValue}
+    let copyFilter = { ...filterValue }
     /**
      * for updateState, reload the fetching service
      */
-    let copyRevenueFilter = {...filterValue}
+    let copyRevenueFilter = { ...filterValue }
     /**
      * flag for checking whether url has query string or not
      */
@@ -173,6 +173,7 @@ const ProfileHeader: React.FC<Props> = ({
       }
       copyRevenueFilter = {
         ...copyRevenueFilter,
+        set_month: true,
         month: arrMonth?.map((x) => x?.toString()),
       }
       hasValue = true
@@ -182,10 +183,11 @@ const ProfileHeader: React.FC<Props> = ({
     if (year) {
       copyFilter = {
         ...copyFilter,
-        year: {label: year, value: year},
+        year: { label: year, value: year },
       }
       copyRevenueFilter = {
         ...copyRevenueFilter,
+        set_year: true,
         year,
       }
       hasValue = true
@@ -274,15 +276,6 @@ const ProfileHeader: React.FC<Props> = ({
               </div>
 
               <div className='d-flex my-4'>
-                <div className='me-2'>
-                  <DropdownSelectAsyncPaginate
-                    loadOptions={loadOptionsOutlet}
-                    value={filterValue.outlet_id}
-                    onChange={handleChangeFilter('outlet_id')}
-                    placeholder='All Outlet'
-                    isMulti
-                  />
-                </div>
                 <div className='me-2'>
                   <Select
                     options={optionsMonth}
@@ -406,4 +399,4 @@ const ProfileHeader: React.FC<Props> = ({
   )
 }
 
-export {ProfileHeader}
+export { ProfileHeader }
