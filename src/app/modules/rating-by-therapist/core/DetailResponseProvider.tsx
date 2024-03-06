@@ -1,18 +1,18 @@
-import {FilterRating, initialFilterRating, Rating} from '@/app/modules/rating-by-order/core/_models'
-import {getRatings} from '@/app/modules/rating-by-order/core/_requests'
-import {isNotEmpty, QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
-import {useQuery} from 'react-query'
-import {useParams} from 'react-router-dom'
-import {useQueryRequest} from '@/app/modules/rating-by-order/core/QueryRequestProvider'
+import { FilterRating, initialFilterRating, Rating } from '@/app/modules/rating-by-order/core/_models'
+import { getRatings } from '@/app/modules/rating-by-order/core/_requests'
+import { isNotEmpty, QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
+import { useQuery } from 'react-query'
+import { useParams, useSearchParams } from 'react-router-dom'
+import { useQueryRequest } from '@/app/modules/rating-by-order/core/QueryRequestProvider'
 
 /**
  * Begin: Initial Values
  */
 export const initialQueryResponse = {
-  refetch: () => {},
+  refetch: () => { },
   isLoading: false,
   request: initialFilterRating,
 }
@@ -39,12 +39,23 @@ const QueryResponseContext = createResponseContext<Rating>(initialQueryResponse)
 /**
  * Begin: The Provider
  */
-const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {id} = useParams()
-  const {state} = useQueryRequest()
+const QueryResponseProvider: FC<WithChildren> = ({ children }) => {
+  const { id } = useParams()
+  const { state } = useQueryRequest()
+  const [searchParam] = useSearchParams()
   const [request, setRequest] = useState<BaseRequest<FilterRating>>(state)
   const updatedQuery = useMemo(() => state, [state])
   const enabledQuery = useMemo(() => isNotEmpty(id), [id])
+
+  const req = useMemo(() => {
+    const reqParam = searchParam.get('req')
+    if (reqParam) {
+      const parsedReq = JSON.parse(atob(reqParam))
+      return parsedReq
+      // setRequest({ ...request, filter: parsedReq })
+    }
+    return undefined
+  }, [searchParam])
 
   useEffect(() => {
     if (request !== updatedQuery) {
@@ -57,29 +68,38 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.RATING_LIST}-${JSON.stringify({
-      ...request,
-      filter: {
-        ...request.filter,
-        set_employee_guid: Boolean(id),
-        employee_guid_value: id,
-      },
-    })}-${id}`,
-    () => {
-      return getRatings({
+    [
+      `${QUERIES.RATING_LIST}-${JSON.stringify({
         ...request,
+        ...req,
         filter: {
           ...request.filter,
           set_employee_guid: Boolean(id),
           employee_guid_value: id,
         },
+      })}-${id}`,
+    ],
+    () => {
+      return getRatings({
+        ...request,
+        filter: {
+          ...request.filter,
+          ...req,
+          set_employee_guid: Boolean(id),
+          employee_guid_value: id,
+        },
       })
     },
-    {enabled: enabledQuery, cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {
+      enabled: enabledQuery && Boolean(req),
+      cacheTime: 0,
+      keepPreviousData: true,
+      refetchOnWindowFocus: false,
+    }
   )
 
   return (
-    <QueryResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+    <QueryResponseContext.Provider value={{ isLoading: isFetching, refetch, response, request }}>
       {children}
     </QueryResponseContext.Provider>
   )
@@ -88,7 +108,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
 const useQueryResponse = () => useContext(QueryResponseContext)
 
 const useQueryResponseData = () => {
-  const {response} = useQueryResponse()
+  const { response } = useQueryResponse()
   if (!response) {
     return []
   }
@@ -114,7 +134,7 @@ const useQueryResponsePagination = () => {
 }
 
 const useQueryResponseLoading = (): boolean => {
-  const {isLoading} = useQueryResponse()
+  const { isLoading } = useQueryResponse()
   return isLoading
 }
 
