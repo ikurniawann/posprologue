@@ -11,7 +11,7 @@ import { mediaUpload } from '@/app/core/media/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { useFormik } from 'formik'
 import moment from 'moment'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useDropzone } from 'react-dropzone'
 import { useQuery } from 'react-query'
@@ -21,10 +21,12 @@ import { createMembershipLevel, getMembershipLevelById, updateMembershipLevel } 
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { toast } from 'react-toastify'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { formatRupiah, removeDots } from '@/app/utils'
 
 const customerScheme = Yup.object().shape({
   level_name: Yup.string().required('Name tidak boleh kosong'),
   level_description: Yup.string().required('Description tidak boleh kosong'),
+  level_membership_order: Yup.string().required('Level membership order tidak boleh kosong'),
 })
 
 const customerInitialValue = {
@@ -36,30 +38,11 @@ const customerInitialValue = {
   level_membership_order: 1
 }
 
-const optionsGender = [
-  { value: 'laki-laki', label: 'Laki-laki' },
-  { value: 'perempuan', label: 'Perempuan' },
-]
-
-const optionsMembershipStatus = [
-  { value: 'Regular Member', label: 'Regular Member' },
-  { value: 'Exclusive Member', label: 'Exclusive Member' },
-  { value: 'Non Active', label: 'Non Active' },
-]
-
-const optionsMembershipLevel = [
-  { value: 'Silver', label: 'Silver' },
-  { value: 'Gold', label: 'Gold' },
-  { value: 'Platinum', label: 'Platinum' },
-  { value: 'Diamond', label: 'Diamond' },
-]
-
 const MembershipLevelForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const [genders] = useState(optionsGender)
   const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
@@ -273,6 +256,24 @@ const MembershipLevelForm = () => {
     },
   })
 
+  const getValue = useMemo(() => {
+    const inNum = parseInt(removeDots(values.target_amount?.toString() || '0'))
+    return formatRupiah(inNum ?? 0)
+  }, [values.target_amount])
+
+  const handleAmount = (event) => {
+    let value = parseFloat(event.target.value?.replaceAll('.', ''))
+    if (isNaN(value)) {
+      value = 0
+    }
+    let price = value
+    if (!price) {
+      price = 0
+    }
+
+    setValues({ ...values, target_amount: price })
+  }
+
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
@@ -435,10 +436,9 @@ const MembershipLevelForm = () => {
                   <div className='col-6 mb-10'>
                     <InputGroup
                       label='Target Transaksi'
-                      type='number'
                       isValid={!Boolean(errors?.target_amount)}
-                      value={values.target_amount}
-                      onChange={handleChange('target_amount')}
+                      value={getValue}
+                      onChange={handleAmount}
                       readOnly={isReadOnly}
                       required={false} />
                   </div>
@@ -451,6 +451,17 @@ const MembershipLevelForm = () => {
                       onChange={handleChange('target_transaction')}
                       readOnly={isReadOnly}
                       required={false} />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputGroup
+                      label='Level Membership Order'
+                      type='number'
+                      errorMessage={errors?.level_membership_order}
+                      isValid={!Boolean(errors?.level_membership_order)}
+                      value={values.level_membership_order}
+                      onChange={handleChange('level_membership_order')}
+                      onBlur={handleBlur('level_membership_order')}
+                      readOnly={isReadOnly}/>
                   </div>
                 </div>
               </div>

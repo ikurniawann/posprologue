@@ -3,10 +3,18 @@ import { useEffect, useState } from 'react'
 import { KTIcon, useDebounce } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+
+const optionsMembershipStatus = [
+  { value: true, label: 'Published' },
+  { value: false, label: 'Draft' },
+]
 
 const VoucherCategorySearchComponent = () => {
-  const {updateState} = useQueryRequest()
+  const { updateState } = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
+  const [selectedStatus, setSelectedStatus] = useState<OptionType>()
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
@@ -21,6 +29,8 @@ const VoucherCategorySearchComponent = () => {
             ...initialFilter.filter,
             name: searchTerm,
             set_name: Boolean(searchTerm),
+            status: selectedStatus?.value ?? false,
+            set_status: Boolean(selectedStatus)
           },
           page: 1,
           ...updateState,
@@ -30,6 +40,23 @@ const VoucherCategorySearchComponent = () => {
     [debouncedSearchTerm] // Only call effect if debounced search term changes
     // More details about useDebounce: https://usehooks.com/useDebounce/
   )
+
+  const handleFilterStatus = (e: OptionType) => {
+
+    setSelectedStatus(e)
+    updateState({
+      filter: {
+        ...initialFilter.filter,
+        name: searchTerm,
+        set_name: Boolean(searchTerm),
+        status: e?.value ?? false,
+        set_status: Boolean(e)
+      },
+      page: 1,
+      ...updateState,
+    })
+
+  }
 
   return (
     <div className='card-title'>
@@ -46,6 +73,16 @@ const VoucherCategorySearchComponent = () => {
         />
       </div>
       {/* end::Search */}
+      <div className='ms-8'>
+        <DropdownSelect
+          options={optionsMembershipStatus}
+          placeholder='Status'
+          isClearable
+          value={selectedStatus ? selectedStatus : null}
+          onChange={handleFilterStatus}
+          type='filled'
+        />
+      </div>
     </div>
   )
 }
