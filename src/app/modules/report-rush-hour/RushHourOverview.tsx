@@ -83,6 +83,8 @@ const RushHourOverview = ({data}) => {
               className='shadow-wit'
               color='primary'
               title='Transaction'
+              data={data?.bar_summary}
+              headers={['Time', 'Quantity', 'Revenue', 'Transaction']}
               subtitle=''
               height='260px'
               series={[
