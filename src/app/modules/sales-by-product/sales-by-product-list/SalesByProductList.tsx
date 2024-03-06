@@ -20,6 +20,7 @@ import {
 } from '@/app/modules/sales-by-product/sales-by-product-list/core/QueryResponseProvider'
 import {ListViewProvider} from '@/app/modules/sales-by-product/sales-by-product-list/core/ListViewProvider'
 import {formatRupiah} from '@/app/utils'
+import { SalesByProductListLoading } from './components/loading/SalesByProductListLoading'
 
 const SalesByProductListPage: FC = () => {
   const products = useQueryResponseData()
@@ -30,7 +31,7 @@ const SalesByProductListPage: FC = () => {
     columns,
     data: data as ListReportByProduct[],
   })
-
+ 
   return (
     <>
       <ModalProvider>
@@ -99,6 +100,7 @@ const SalesByProductListPage: FC = () => {
               </table>
             </div>
             {/* <SalesByProductListPagination /> */}
+            {isLoading && <SalesByProductListLoading />}
           </KTCardBody>
         </KTCard>
       </ModalProvider>
