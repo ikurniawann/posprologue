@@ -1,12 +1,12 @@
-import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
-import {useEffect, useState} from 'react'
-import {TopEmployees} from './components/TopEmployee'
-import {TopTreatment} from './components/TopTreatment'
-import {CategoryAnalysisPieChart} from './components/chart/CategoryAnalysisPieChart'
-import {TreatmentAnalysisPieChart} from './components/chart/TreatmentAnalysisPieChart'
-import {FilterReportTrendAnalysisModal} from './components/filter/FilterReportTrendAnalysisModal'
-import {useFilterReportTrendAnalysis} from './core/FilterReportTrendAnalysisProvider'
-import {useQueryResponseData} from './core/QueryResponseProvider'
+import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
+import { useEffect, useState } from 'react'
+import { TopEmployees } from './components/TopEmployee'
+import { TopTreatment } from './components/TopTreatment'
+import { CategoryAnalysisPieChart } from './components/chart/CategoryAnalysisPieChart'
+import { TreatmentAnalysisPieChart } from './components/chart/TreatmentAnalysisPieChart'
+import { FilterReportTrendAnalysisModal } from './components/filter/FilterReportTrendAnalysisModal'
+import { useFilterReportTrendAnalysis } from './core/FilterReportTrendAnalysisProvider'
+import { useQueryResponseData } from './core/QueryResponseProvider'
 
 const TrendAnalysisOverview = () => {
   const data = useQueryResponseData()
@@ -16,7 +16,7 @@ const TrendAnalysisOverview = () => {
   const [arrayOfLabelsTransaction, setArrayOfLabelsTransaction] = useState<string[]>([])
   const [arrayOfSeriesTreatment, setArrayOfSeriesTreatment] = useState<number[]>([])
   const [arrayOfLabelsTreatment, setArrayOfLabelsTreatment] = useState<string[]>([])
-  const {closeModal, showFilterReportTrendAnalysisModal} = useFilterReportTrendAnalysis()
+  const { closeModal, showFilterReportTrendAnalysisModal } = useFilterReportTrendAnalysis()
 
   useEffect(() => {
     if (data) {
@@ -113,7 +113,6 @@ const TrendAnalysisOverview = () => {
               total_transaction: x.total_transaction,
             }))}
             headers={['Bulan', 'Total Transaction']}
-            formatCurrency={['total_transaction']}
             layout='horizontal'
           />
         </div>
@@ -138,7 +137,6 @@ const TrendAnalysisOverview = () => {
               total_qty: x.total_qty,
             }))}
             headers={['Bulan', 'Total Treatment']}
-            formatCurrency={['total_qty']}
             layout='horizontal'
           />
         </div>
@@ -183,4 +181,4 @@ const TrendAnalysisOverview = () => {
   )
 }
 
-export {TrendAnalysisOverview}
+export { TrendAnalysisOverview }
