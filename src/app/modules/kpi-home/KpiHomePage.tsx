@@ -1,7 +1,7 @@
-import {PageLink, PageTitle} from '@/_metronic/layout/core'
+import { PageLink, PageTitle } from '@/_metronic/layout/core'
 import KpiDetailTherapistWrapper from '@/app/modules/kpi-home/kpi-employee-detail/KpiDetailTherapist'
 import KpiEmployeeListWrapper from '@/app/modules/kpi-home/kpi-employee-list/KpiEmployeeList'
-import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 const productCategoriesBreadcrumbs: Array<PageLink> = [
   {
     title: 'Report',
@@ -31,8 +31,8 @@ const addProductCategoriesBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: ' KPI Employee Detail',
-    path: '/apps/KPI/kpi-employee/detail',
+    title: ' KPI Employee List',
+    path: '/apps/KPI/kpi-employee/list',
     isSeparator: false,
     isActive: false,
   },
