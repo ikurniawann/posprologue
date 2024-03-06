@@ -11,16 +11,16 @@ const TabProduct: FC = () => {
   const { state, updateState } = useQueryRequest()
   const { currentUser } = useAuth()
 
-  useEffect(() => {
-    updateState({
-      filter: {
-        ...state.filter,
-        outlet_id: currentUser?.detail_data?.outlet?.outlet_id,
-        set_outlet_id: true
-      },
-      ...updateState,
-    })
-  }, [])
+  // useEffect(() => {
+  //   updateState({
+  //     filter: {
+  //       ...state.filter,
+  //       outlet_id: currentUser?.detail_data?.outlet?.outlet_id,
+  //       set_outlet_id: true
+  //     },
+  //     ...updateState,
+  //   })
+  // }, [])
 
   return (
     <div className={`tab-pane fade show`}>

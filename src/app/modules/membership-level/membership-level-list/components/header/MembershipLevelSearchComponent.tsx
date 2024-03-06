@@ -19,8 +19,8 @@ const MembershipLevelSearchComponent = () => {
         updateState({
           filter: {
             ...initialFilter.filter,
-            full_name: searchTerm,
-            set_full_name: Boolean(searchTerm),
+            level_name: searchTerm,
+            set_level_name: Boolean(searchTerm),
           },
           page: 1,
           ...updateState,

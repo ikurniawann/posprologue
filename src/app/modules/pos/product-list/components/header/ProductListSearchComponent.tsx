@@ -1,11 +1,13 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {useEffect, useState} from 'react'
-import {KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
+import { useEffect, useState } from 'react'
+import { KTIcon, useDebounce } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../core/QueryRequestProvider'
 import { initialFilter } from '../../core/_models'
+import { usePaymentContext } from '../../../core/PaymentProvider'
 
 const ProductListSearchComponent = () => {
   const { updateState } = useQueryRequest()
+  const { outletSelected } = usePaymentContext()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -17,7 +19,13 @@ const ProductListSearchComponent = () => {
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
-          filter: { ...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm) },
+          filter: {
+            ...initialFilter.filter,
+            name: searchTerm,
+            set_name: Boolean(searchTerm),
+            outlet_id: outletSelected?.guid,
+            set_outlet_id: Boolean(outletSelected?.guid)
+          },
           // filter: { ...initialFilter.filter, fullname: searchTerm, set_fullname: Boolean(searchTerm), nickname: searchTerm, set_nickname: Boolean(searchTerm), email: searchTerm, set_email: Boolean(searchTerm), phone_number: searchTerm, set_phone_number: Boolean(searchTerm) },
           ...updateState,
         })
@@ -46,4 +54,4 @@ const ProductListSearchComponent = () => {
   )
 }
 
-export {ProductListSearchComponent}
+export { ProductListSearchComponent }

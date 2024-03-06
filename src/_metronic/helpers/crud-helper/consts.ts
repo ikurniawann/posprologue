@@ -50,6 +50,8 @@ const QUERIES = {
   REPORT_BY_PAYMENT_CHANNEL: 'report-by-payment-channel',
   REPORT_KPI_EMPLOYEE: 'report-kpi-employee',
   KPI_REVENUE_STREAM: 'kpi-revenue-stream',
+  MEMBERSHIP_LIST: 'membership-list',
+  VOUCHER_CATEGORY_LIST: 'voucher-category-list',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'

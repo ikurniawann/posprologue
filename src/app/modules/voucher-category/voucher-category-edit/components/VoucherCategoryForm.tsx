@@ -18,58 +18,19 @@ import { useQuery } from 'react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { createVoucherCategory, getVoucherCategoryById, updateVoucherCategory } from '../../core/_requests'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { initialVoucherCategoryHistory } from '../../core/_models'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import clsx from 'clsx'
+import { toast } from 'react-toastify'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 
-const customerScheme = Yup.object().shape({
-  outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
-  full_name: Yup.string().required('Fullname tidak boleh kosong'),
-  gender: Yup.string().required('Gender tidak boleh kosong'),
+const voucherCategoryScheme = Yup.object().shape({
+  name: Yup.string().required('Name tidak boleh kosong'),
 })
 
-const customerInitialValue = {
-  outlet_guid: '',
-  outlet_name: '',
-  customer_type_guid: '62574c19-c2aa-41c7-886d-83264aed70cf',
-  // customer_type_guid: '1',
-  full_name: '',
-  phone_number: '',
-  email: '',
-  profile_picture: '',
-  date_of_birth: '',
-  gender: '',
-  main_address: '',
-  additional_address: [
-    {
-      address: '',
-    },
-  ],
-  province: '',
-  city: '',
-  membership_status: 'Non Active',
-  membership_level: 'Gold',
-  referal_code: 'EXAMPLE001',
-  downline: 'jhon doe',
-  point: 0,
-}
-
-const optionsVoucherCategoryType = [
-  { value: 'Discount', label: 'Discount' },
-  { value: 'Buy X Get X', label: 'Buy X Get X' },
-  { value: 'Complimentary', label: 'Complimentary' },
-]
-
-const optionsVoucherCategoryCategory = [
-  { value: 'Category 1', label: 'Category 1' },
-  { value: 'Category 2', label: 'Category 2' },
-  { value: 'Category 3', label: 'Category 3' },
-]
-
-type DatePickerProps = {
-  start: moment.Moment
-  end: moment.Moment
+const voucherCategoryInitialValue = {
+  name: '',
+  description: '',
+  image_url: '',
+  status: true
 }
 
 const VoucherCategoryForm = () => {
@@ -81,20 +42,8 @@ const VoucherCategoryForm = () => {
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-  const [state, setState] = useState<DatePickerProps>({
-    start: moment().subtract(5, 'days'),
-    end: moment(),
-  })
-  const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
-
-  const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({ start, end })
-  }
-  const { start, end } = state
-  const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
-
   const { data: response } = useQuery(
-    `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
+    `${QUERIES.VOUCHER_CATEGORY_LIST}-voucher-category-${id}`,
     () => {
       return getVoucherCategoryById(id)
     },
@@ -103,140 +52,6 @@ const VoucherCategoryForm = () => {
       enabled: enabledQuery,
     }
   )
-
-  const loadOutlet = async (inputValue: any, page: number) => {
-    try {
-      const requestBody = initialFilterOutlet
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      const data = await getOutletDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.guid,
-          label: item.name,
-        })) || []
-
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsOutlet: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadOutlet(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
-
-  const loadProvince = async (inputValue: any, page: number) => {
-    try {
-      const requestBody = initialFilterProvince
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      requestBody!.page = page
-      const data = await getProvince(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.provinsi_id,
-          label: item.name,
-        })) || []
-
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsProvince: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadProvince(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
-
-  const loadCity = async (inputValue: any, page: number) => {
-    try {
-      const requestBody = initialFilterCity
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      requestBody!.page = page
-      const data = await getCity(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.city_id,
-          label: item.name,
-        })) || []
-
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsCity: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadCity(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
 
   const [selectedFile, setSelectedFile] = useState<any>()
 
@@ -254,14 +69,14 @@ const VoucherCategoryForm = () => {
   }
 
   const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
-    validationSchema: customerScheme,
-    initialValues: customerInitialValue,
+    validationSchema: voucherCategoryScheme,
+    initialValues: voucherCategoryInitialValue,
     onSubmit: async (values) => {
       if (selectedFile) {
         try {
           const preview = selectedFile.file
           const data = await mediaUpload(preview)
-          values.profile_picture = data.data.url!
+          values.image_url = data.data.url!
         } catch (error) {
           console.log(error)
         }
@@ -270,17 +85,33 @@ const VoucherCategoryForm = () => {
       if (!id) {
         createVoucherCategory(values)
           .then((data) => {
-            navigate('/sales-marketing/customer/list')
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/crm/voucher/category/list')
+              return
+            }
+
+            toast.error(data?.response?.message_en)
           })
-          .catch((err) => console.error(err))
+          .catch((err) => {
+            console.error(err)
+            toast.error(err?.response?.data?.message)
+          })
         return
       }
 
       updateVoucherCategory(id, values)
         .then((data) => {
-          navigate('/sales-marketing/customer/list')
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/crm/voucher/category/list')
+            return
+          }
+
+          toast.error(data?.response?.message_en)
         })
-        .catch((err) => console.error(err))
+        .catch((err) => {
+          console.error(err)
+          toast.error(err?.response?.data?.message)
+        })
     },
   })
 
@@ -288,24 +119,10 @@ const VoucherCategoryForm = () => {
     if (response) {
       const data = response?.response?.data
       setValues({
-        outlet_guid: data?.outlet_guid || '',
-        outlet_name: data?.outlet_data?.name || '',
-        customer_type_guid: data?.customer_type_guid || '1',
-        full_name: data?.full_name || '',
-        phone_number: data?.phone_number || '',
-        email: data?.email || '',
-        profile_picture: data?.profile_picture || '',
-        date_of_birth: data?.date_of_birth || '',
-        gender: data?.gender || '',
-        main_address: data?.main_address || '',
-        additional_address: data?.additional_address || [],
-        province: data?.province || '',
-        city: data?.city || '',
-        membership_status: 'Non Active',
-        membership_level: 'silver',
-        referal_code: 'EXAMPLE001',
-        downline: '',
-        point: 0,
+        name: data?.name || '',
+        description: data?.description || '',
+        image_url: data?.image_url || '',
+        status: data?.status || true
       })
     }
   }, [response])
@@ -349,7 +166,7 @@ const VoucherCategoryForm = () => {
             <div className='card card-flush py-4'>
               <div className='card-header'>
                 <div className='card-title'>
-                  <h2>Profile Picture</h2>
+                  <h2>Category Picture</h2>
                 </div>
               </div>
               <div className='card-body text-center pt-0'>
@@ -364,10 +181,10 @@ const VoucherCategoryForm = () => {
                   data-kt-image-input='true'
                 >
                   <div className='image-input-wrapper w-150px h-150px'>
-                    {(selectedFile || values.profile_picture) && (
+                    {(selectedFile || values.image_url) && (
                       <div>
                         <img
-                          src={selectedFile?.preview ?? values.profile_picture}
+                          src={selectedFile?.preview ?? values.image_url}
                           alt='Preview'
                           className=' w-150px h-150px'
                         />
@@ -436,33 +253,44 @@ const VoucherCategoryForm = () => {
                   <div className='col-6 mb-10'>
                     <InputGroup
                       label='Name'
-                      isValid={!Boolean(errors?.full_name)}
-                      errorMessage={errors?.full_name}
-                      value={values.full_name}
-                      onChange={handleChange('full_name')}
-                      onBlur={handleBlur('full_name')}
+                      isValid={!Boolean(errors?.name)}
+                      errorMessage={errors?.name}
+                      value={values.name}
+                      onChange={handleChange('name')}
+                      onBlur={handleBlur('name')}
                       readOnly={isReadOnly}
                     />
                   </div>
                   <div className='col-6 mb-10'>
-                    <InputGroup label='Status' />
+                    <label className={'required form-label'}>Status</label>
+                    <div className='switch switch-icon'>
+                      <div className='form-check form-check-custom form-check-solid form-switch mb-2'>
+                        <input
+                          className='form-check-input'
+                          type='checkbox'
+                          name='layout-builder[layout][aside][minimize]'
+                          checked={values.status}
+                          onChange={() => setValues({ ...values, status: !values.status })}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <div className='col-6 mb-10'>
+                  {/* <div className='col-6 mb-10'>
                     <InputTextAreaGroup
                       label='Description'
                       required={false}
                       disabled={isReadOnly}
-                    // value={values.remarks}
-                    // onChange={(e: any) => setValues({ ...values, remarks: e.target.value })}
+                    value={values.description}
+                    onChange={(e: any) => setValues({ ...values, description: e.target.value })}
                     />
-                  </div>
+                  </div> */}
 
                 </div>
               </div>
             </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
-                <Link to='/sales-marketing/customer/list'>
+                <Link to='/sales-marketing/voucherCategory/list'>
                   <a href='#' className='btn btn-light me-5'>
                     Cancel
                   </a>
