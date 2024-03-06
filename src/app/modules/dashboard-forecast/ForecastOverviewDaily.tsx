@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { AchievementProgress } from './components/AchievementProgress'
 import { useQueryResponseDailyData } from './core/QueryResponseDailyProvider'
 import Maps from '../maps/Maps'
+import { FormattedNumber, IntlProvider } from 'react-intl'
 
 const ForecastOverviewDaily = () => {
   const data = useQueryResponseDailyData()
@@ -94,7 +95,11 @@ const ForecastOverviewDaily = () => {
           total={0}
           isTotal={false}
           data={data?.daily_sales_vs_budget?.map((x) => ({
-            month: `${x.day} ${x.month_value} ${(data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month).length > 0 ? data?.monthly_sales_vs_budget![0]?.year : ''}`,
+            month: `${x.day} ${x.month_value} ${(data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month)
+                .length > 0
+                ? data?.monthly_sales_vs_budget![0]?.year
+                : ''
+              }`,
             actual_sales: x.actual_sales,
             sales_target: x.sales_target,
           }))}
@@ -129,12 +134,19 @@ const ForecastOverviewDaily = () => {
           isCurrency={false}
           isTotal={false}
           data={data?.daily_sales_vs_budget?.map((x) => ({
-            month: `${x.day} ${x.month_value} ${(data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month).length > 0 ? data?.monthly_sales_vs_budget![0]?.year : ''}`,
+            month: `${x.day} ${x.month_value} ${(data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month)
+                .length > 0
+                ? data?.monthly_sales_vs_budget![0]?.year
+                : ''
+              }`,
             actual_treatment: x.actual_treatment,
-            treatment_target: x.treatment_target,
+            treatment_target: (
+              <IntlProvider locale='id'>
+                <FormattedNumber value={x.treatment_target ?? 0} maximumFractionDigits={2} />
+              </IntlProvider>
+            ),
           }))}
           headers={['Bulan', 'Treatment', 'Treatment Target']}
-          formatCurrency={['treatment_target']}
         />
       </div>
     </>

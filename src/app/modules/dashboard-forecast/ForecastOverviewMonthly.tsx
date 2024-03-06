@@ -1,8 +1,9 @@
-import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
-import {useEffect, useState} from 'react'
-import {AchievementProgress} from './components/AchievementProgress'
-import {useQueryResponseMonthlyData} from './core/QueryResponseMonthlyProvider'
+import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
+import { useEffect, useState } from 'react'
+import { AchievementProgress } from './components/AchievementProgress'
+import { useQueryResponseMonthlyData } from './core/QueryResponseMonthlyProvider'
 import Maps from '../maps/Maps'
+import { FormattedNumber, IntlProvider } from 'react-intl'
 
 const ForecastOverviewMonthly = () => {
   const data = useQueryResponseMonthlyData()
@@ -223,10 +224,13 @@ const ForecastOverviewMonthly = () => {
           data={data?.monthly_sales_vs_budget?.map((x) => ({
             month: `${x.month_value} ${x.year}`,
             actual_treatment: x.actual_treatment,
-            treatment_target: x.treatment_target,
+            treatment_target: (
+              <IntlProvider locale='id'>
+                <FormattedNumber value={x.treatment_target ?? 0} maximumFractionDigits={2} />
+              </IntlProvider>
+            ),
           }))}
           headers={['Bulan', 'Treatment', 'Treatment Target']}
-          formatCurrency={['treatment_target']}
         />
       </div>
     </>
