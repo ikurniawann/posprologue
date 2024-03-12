@@ -52,6 +52,7 @@ const QUERIES = {
   KPI_REVENUE_STREAM: 'kpi-revenue-stream',
   MEMBERSHIP_LIST: 'membership-list',
   VOUCHER_CATEGORY_LIST: 'voucher-category-list',
+  RESET_POINT_LIST: 'reset-point-list',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'
