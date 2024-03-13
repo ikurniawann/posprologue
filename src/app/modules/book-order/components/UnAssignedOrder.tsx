@@ -2,6 +2,7 @@ import {KTIcon} from '@/_metronic/helpers/components/KTIcon'
 import moment from 'moment'
 import {FC, useEffect, useMemo} from 'react'
 import {useInView} from 'react-intersection-observer'
+import {useAuth} from '../../auth'
 import {BookingOrder} from '../../order-list/core/_models'
 import {useUnassignedOrder} from '../core/UnAssignedOrderProvider'
 import {OutletWithStatus} from '../core/_models'
@@ -14,6 +15,7 @@ type Props = {
 const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
   const {ref, inView} = useInView()
   const {data, hasNextPage, fetchNextPage} = useUnassignedOrder()
+  const {hasAccess} = useAuth()
 
   const orders = useMemo(() => data?.pages?.flatMap((x) => x.response?.data || []), [data])
 
@@ -90,7 +92,7 @@ const UnAssignedOrder: FC<Props> = ({onSelectOrder, outlet}) => {
                     onSelectOrder(x)
                   }}
                 >
-                  Assign
+                  {hasAccess?.is_update ? 'Assign' : 'View'}
                 </button>
               </div>
             )

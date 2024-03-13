@@ -8,6 +8,7 @@ import {useSwal} from '@/app/core/SwalProvider'
 import {SelectTreatmentModal} from '../../order/components/SelectTreatmentModal'
 import {ProductPrice} from '../../order/core/_models'
 import {useSelectTreatmentModal} from '../../order/core/_ModalProvider'
+import {useAuth} from '../../auth'
 
 type Props = {
   order?: BookingOrder
@@ -20,6 +21,8 @@ const TreatmentTable: FC<Props> = ({order, show}) => {
   const [treatments, setTreatments] = useState<any[]>([])
   const {swal} = useSwal()
   const {showModal, closeModal: closeSelectTreatment} = useSelectTreatmentModal()
+
+  const {hasAccess} = useAuth()
 
   const fetchBookingOrderDetail = async () => {
     try {
@@ -165,9 +168,20 @@ const TreatmentTable: FC<Props> = ({order, show}) => {
     }
   }, [order])
 
+  const checkAccess = () => {
+    let access = true
+    if (!hasAccess) return false
+    Object.keys(hasAccess).forEach((key) => {
+      if (hasAccess[key] === false) {
+        access = false
+      }
+    })
+    return access
+  }
+
   const isComplete = useMemo(() => {
     const statuses = ['complete', 'canceled']
-    return statuses.includes(order?.status_booking?.toLowerCase() || '')
+    return statuses.includes(order?.status_booking?.toLowerCase() || '') || !checkAccess()
   }, [order])
 
   const prevData = useMemo(() => {

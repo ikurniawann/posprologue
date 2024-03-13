@@ -38,6 +38,7 @@ import {
   updateTherapist,
 } from '../core/_requests'
 import {TreatmentTable} from './TreatmentTable'
+import {useAuth} from '../../auth'
 
 type Props = {
   show: boolean
@@ -85,6 +86,7 @@ const AssignTherapistModal: FC<Props> = ({
   const [bookingDetail, setBookingDetail] = useState<BookingOrderDetail | undefined>(undefined)
   const [currentTherapist, setCurrentTherapist] = useState<Array<EmployeeWithAvailability>>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const {hasAccess} = useAuth()
 
   const {outlet} = useBookOrder()
 
@@ -245,9 +247,20 @@ const AssignTherapistModal: FC<Props> = ({
     }
   }
 
+  const checkAccess = () => {
+    let access = true
+    if (!hasAccess) return false
+    Object.keys(hasAccess).forEach((key) => {
+      if (hasAccess[key] === false) {
+        access = false
+      }
+    })
+    return access
+  }
+
   const isComplete = useMemo(() => {
     const statuses = ['complete', 'canceled']
-    return statuses.includes(order?.status_booking?.toLowerCase() || '')
+    return statuses.includes(order?.status_booking?.toLowerCase() || '') || !checkAccess()
   }, [order])
 
   const renderStatus = () => {
