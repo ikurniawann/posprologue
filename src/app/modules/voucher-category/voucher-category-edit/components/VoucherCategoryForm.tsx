@@ -122,7 +122,7 @@ const VoucherCategoryForm = () => {
         name: data?.name || '',
         description: data?.description || '',
         image_url: data?.image_url || '',
-        status: data?.status || true
+        status: data?.status || false
       })
     }
   }, [response])
@@ -275,15 +275,15 @@ const VoucherCategoryForm = () => {
                       </div>
                     </div>
                   </div>
-                  {/* <div className='col-6 mb-10'>
+                  <div className='col-6 mb-10'>
                     <InputTextAreaGroup
                       label='Description'
                       required={false}
                       disabled={isReadOnly}
-                    value={values.description}
-                    onChange={(e: any) => setValues({ ...values, description: e.target.value })}
+                      value={values.description}
+                      onChange={(e: any) => setValues({ ...values, description: e.target.value })}
                     />
-                  </div> */}
+                  </div>
 
                 </div>
               </div>
