@@ -1,19 +1,21 @@
-import { ResetPointForm } from "./components/ResetPointForm"
+import { FC} from 'react'
+import { ResetPointForm } from './components/ResetPointForm'
+import { DetailResponseProvider } from '../core/DetailResponseProvider'
 
-const ResetPoint = () => {
-    return (
-      <>
-        <ResetPointForm />
-      </>
-    )
-  }
-  
-  const ResetPointWrapper = () => {
-    return (
-    //   <DetailResponseProvider>
-        <ResetPoint />
-    //  </DetailResponseProvider> 
-    )
-  }
-  
-  export default ResetPointWrapper
+const ResetPointEdit = () => {
+  return (
+    <>
+      <ResetPointForm />
+    </>
+  )
+}
+
+const ResetPointEditWrapper = () => {
+  return (
+    <DetailResponseProvider>
+      <ResetPointEdit />
+    </DetailResponseProvider>
+  )
+}
+
+export default ResetPointEditWrapper
