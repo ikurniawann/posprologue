@@ -472,6 +472,20 @@ const RewardPointForm = () => {
                       required={false}
                     />
                   </div>
+                  <div className='col-6 mb-10'>
+                    <label className={'required form-label'}>Status</label>
+                    <div className='switch switch-icon'>
+                      <div className='form-check form-check-custom form-check-solid form-switch mb-2'>
+                        <input
+                          className='form-check-input'
+                          type='checkbox'
+                          name='layout-builder[layout][aside][minimize]'
+                          checked={values.status}
+                          onChange={() => setValues({ ...values, status: !values.status })}
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

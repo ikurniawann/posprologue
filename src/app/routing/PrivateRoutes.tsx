@@ -140,6 +140,7 @@ const PrivateRoutes = () => {
   )
   const EmployeePage = lazy(() => import('../modules/human-resources/employee/EmployeePage'))
   const SidebarPage = lazy(() => import('../modules/sidebar/SidebarPage'))
+
   const MembershipLevelPage = lazy(() => import('../modules/membership-level/MembershipLevelPage'))
   const RedeemPointPage = lazy(() => import('../modules/redeem-point/RedeemPointPage'))
   const VoucherPage = lazy(() => import('../modules/voucher/VoucherPage'))
@@ -147,6 +148,7 @@ const PrivateRoutes = () => {
   const VoucherCategoryPage = lazy(() => import('../modules/voucher-category/VoucherCategoryPage'))
   const ResetPointPage = lazy(() => import('../modules/reset-point/ResetPointPage'))
   const RewardPointPage = lazy(() => import('../modules/reward-point/RewardPointPage'))
+  const MembershipTypePage = lazy(() => import('../modules/membership_type/MembershipTypePage'))
 
   return (
     <Routes>
@@ -397,6 +399,7 @@ const PrivateRoutes = () => {
               <VoucherCategoryPage />
               <ResetPointPage />
               <RewardPointPage />
+              <MembershipTypePage />
             </SuspensedView>
           }
         />
