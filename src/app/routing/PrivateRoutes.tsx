@@ -146,6 +146,7 @@ const PrivateRoutes = () => {
   const RedeemPointHistoryPage = lazy(() => import('../modules/redeem-point-history/RedeemPointHistoryPage'))
   const VoucherCategoryPage = lazy(() => import('../modules/voucher-category/VoucherCategoryPage'))
   const ResetPointPage = lazy(() => import('../modules/reset-point/ResetPointPage'))
+  const RewardPointPage = lazy(() => import('../modules/reward-point/RewardPointPage'))
 
   return (
     <Routes>
@@ -395,6 +396,7 @@ const PrivateRoutes = () => {
               <VoucherPage />
               <VoucherCategoryPage />
               <ResetPointPage />
+              <RewardPointPage />
             </SuspensedView>
           }
         />
