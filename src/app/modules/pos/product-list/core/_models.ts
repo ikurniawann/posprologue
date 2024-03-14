@@ -1,5 +1,5 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
 export type FilterProduct = {
   set_brand_partnership_id?: boolean
@@ -18,6 +18,8 @@ export type FilterProduct = {
   description?: string
   set_order_number?: boolean
   order_number?: number
+  set_is_online?: boolean
+  is_online?: boolean
 }
 
 export type Product = {
@@ -36,9 +38,8 @@ export type Product = {
   brand_partnership_id?: string
   variant?: Variant[]
   collection?: Collection[]
-  combination?: Combination[];
+  combination?: Combination[]
 }
-
 
 export type Variant = {
   id?: string
@@ -119,6 +120,8 @@ export const initialFilter: BaseRequest<FilterProduct> = {
     description: '',
     set_order_number: false,
     order_number: 0,
+    set_is_online: true,
+    is_online: true,
   },
   limit: 10,
   page: 1,
