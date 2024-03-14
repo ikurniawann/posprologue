@@ -78,6 +78,8 @@ const ProductPriceListToolbar = () => {
                   discount_type: x.discount_type?.value,
                   sell_price: getPriceSell(x.price || 0, x.discount || 0, x.discount_type),
                   minimal_stock: parseInt(x.minimal_stock || 0),
+                  is_online: x.is_online,
+                  is_offline: x.is_offline,
                 },
               ],
             }
@@ -103,6 +105,8 @@ const ProductPriceListToolbar = () => {
               discount_type: x.discount_type?.value,
               sell_price: getPriceSell(x.price, x.discount, x.discount_type),
               minimal_stock: parseInt(x.minimal_stock),
+              is_online: x.is_online,
+              is_offline: x.is_offline,
             }
           }),
         }

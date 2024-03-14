@@ -1,4 +1,5 @@
 import {formatRupiah, removeDots} from '@/app/utils'
+import clsx from 'clsx'
 import {FC, useMemo} from 'react'
 import {useProductPrice} from '../../../core/PriceProvider'
 import {ProductByVariant} from '../../../core/_models'
@@ -33,13 +34,13 @@ const ProductSellPriceCell: FC<Props> = ({product}) => {
   const renderPriceSet = () => {
     if (currentCombination?.price_guid) {
       return (
-        <span className='text-success' style={{fontSize: 10}}>
+        <span className='text-success max-single-lines' style={{fontSize: 10}}>
           Harga Jual sudah diset
         </span>
       )
     }
     return (
-      <span className='text-danger' style={{fontSize: 10}}>
+      <span className='text-danger max-single-lines' style={{fontSize: 10}}>
         Harga Jual belum diset
       </span>
     )
@@ -73,18 +74,11 @@ const ProductSellPriceCell: FC<Props> = ({product}) => {
   }, [currentCombination])
 
   return (
-    <div className='w-100 h-100 min-w-200px'>
-      {/* <div className='d-flex flex-column align-items-center h-100'>
-        {product.combination?.map((comb, i) => (
-          <ProductSellPriceCellItem
-            isEnd={i < (product.combination || []).length - 1}
-            combination={comb}
-          />
-        ))}
-      </div> */}
+    <div className='w-100 h-100 min-w-100px'>
       <input
-        className='form-control py-2'
-        // value={currentCombination?.sell_price}
+        className={clsx('form-control py-2', {
+          // 'is-invalid': !isValueValid,
+        })}
         value={getValue}
         onChange={onChange}
         readOnly

@@ -9,9 +9,10 @@ const ProductVariantCell: FC<Props> = ({product}) => {
   const combination = product.combination.find((x) => x.sku === product.alt_combination?.sku)
   return (
     // <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
-    <div>
+    <div className='d-flex flex-column'>
       {/* {JSON.stringify(product.combination)} */}
       {combination?.variant?.map((x) => x.variant).join(' - ')}
+      <span className='text-muted'>{combination?.barcode}</span>
       {/* {product.combination?.variant?.map((comb, i) => {
           if (i < (product.combination || []).length - 1) {
             return (

@@ -18,6 +18,7 @@ import {ProductHppCell} from './ProductHppCell'
 import {ProductDiscountCell} from './ProductDiscountCell'
 import {ProductSellPriceCell} from './ProductSellPriceCell'
 import {ProductMinimalStockCell} from './ProductMinimalStockCell'
+import {ProductShowCell} from './ProductShowCell'
 
 const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   {
@@ -35,14 +36,6 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Category' className='min-w-125px pb-3' />
-    ),
-    accessor: 'category',
-    enableRowSpan: true,
-    Cell: ({...props}) => <ProductCategoryCell product={props.data[props.row.index]} />,
-  },
-  {
-    Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Variant' className='min-w-125px pb-3' />
     ),
     id: 'variant',
@@ -53,10 +46,14 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Barcode' className='min-w-125px pb-3' />
+      <ProductCustomHeader
+        tableProps={props}
+        title='Show Product'
+        className='min-w-125px pb-3 ps-3'
+      />
     ),
-    id: 'barcode',
-    Cell: ({...props}) => <ProductBarcodeCell product={props.data[props.row.index]} />,
+    id: 'show_product',
+    Cell: ({...props}) => <ProductShowCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

@@ -74,7 +74,7 @@ const ProductPriceCell: FC<Props> = ({product}) => {
   }, [getValue])
 
   return (
-    <div className='w-100 h-100 min-w-200px'>
+    <div className='w-100 h-100 min-w-100px'>
       {/* <div className='d-flex flex-column align-items-center h-100'>
         {product.combination?.map((comb, i) => (
           <ProductPriceCellItem

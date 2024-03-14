@@ -1,5 +1,6 @@
 import {capitalizeFirst} from '@/app/utils'
 import {WithChildren} from '@/_metronic/helpers'
+import {FormikProvider, useFormik} from 'formik'
 import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
 import {FilterProductTreatment, ProductTreatmentRequest} from '../../order/core/_models'
 import {useQueryResponse} from './QueryResponseProvider'
@@ -31,6 +32,17 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
   const [form, setForm] = useState<any[]>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>()
 
+  const formikPriceForm = useFormik({
+    initialValues: {
+      data: [],
+    },
+    onSubmit: (values: any) => {
+      //
+    },
+    validateOnChange: false,
+    validateOnBlur: true,
+  })
+
   useEffect(() => {
     if (response && form.length === 0) {
       const data = response?.response?.data
@@ -48,6 +60,8 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
             discount: '',
             discount_type: {value: 'decimal', label: 'Decimal'},
             minimal_stock: '',
+            is_online: false,
+            is_offline: false,
           }
 
           if (v.price?.length) {
@@ -62,6 +76,8 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
               value: price?.discount_type,
             }
             obj.minimal_stock = price?.minimal_stock
+            obj.is_online = price?.is_online
+            obj.is_offline = price?.is_offline
           }
 
           forms.push(obj)
@@ -69,6 +85,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
       })
 
       setForm(forms)
+      formikPriceForm.setFieldValue('data', forms)
     }
   }, [response])
 
@@ -80,7 +97,6 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
        * jika sudah ada yang diisi, tapi yang lain tidak diisi, maka form tidak valid
        */
       if (x.price || x.hpp || x.discount || x.minimal_stock) {
-        console.log({x})
         if (
           !x.hpp?.toString().length ||
           !x.discount?.toString().length ||
@@ -122,7 +138,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
         isFormValid,
       }}
     >
-      {children}
+      <FormikProvider value={formikPriceForm}>{children}</FormikProvider>
     </PriceContext.Provider>
   )
 }
