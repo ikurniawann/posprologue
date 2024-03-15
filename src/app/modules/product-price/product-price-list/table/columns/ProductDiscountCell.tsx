@@ -11,7 +11,7 @@ type Props = {
 
 const discountOpts = [
   {
-    label: 'Decimal',
+    label: 'Nominal',
     value: 'decimal',
   },
   {
@@ -72,14 +72,14 @@ const ProductDiscountCell: FC<Props> = ({product}) => {
 
   const renderInput = () => (
     <div className='d-flex flex-row gap-3'>
-      <div className='min-w-200px'>
+      <div className='min-w-100px'>
         <input
           className='form-control py-2'
           value={currentCombination?.discount}
           onChange={onChange}
         />
       </div>
-      <div className='min-w-200px'>
+      <div className='min-w-125px'>
         <Select
           styles={{
             control: (provided) => ({
