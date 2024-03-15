@@ -16,15 +16,15 @@ const RewardPointSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({
-        //   filter: {
-        //     ...initialFilter.filter,
-        //     full_name: searchTerm,
-        //     set_full_name: Boolean(searchTerm),
-        //   },
-        //   page: 1,
-        //   ...updateState,
-        // })
+        updateState({
+          filter: {
+            ...initialFilter.filter,
+            name: searchTerm,
+            set_name: Boolean(searchTerm),
+          },
+          page: 1,
+          ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

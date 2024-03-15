@@ -1,65 +1,57 @@
 import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { useFormik } from 'formik'
-import moment from 'moment'
-import { useCallback, useEffect, useState } from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { useDropzone } from 'react-dropzone'
-import { useQuery } from 'react-query'
+import { Moment } from 'moment'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { createRedeemPoint, getRedeemPointById, updateRedeemPoint } from '../../core/_requests'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { initialRedeemPointHistory } from '../../core/_models'
+import { RedeemPoint } from '../../core/_models'
+import { RedeemPointTermConditionForm } from './RedeemPointTermConditionForm'
+import { useEffect, useMemo, useState } from 'react'
+import { useQuery } from 'react-query'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { DropdownRegion } from './DropdownRegion'
-import { DropdownCity } from './DropdownCity'
-import { DropdownOutlet } from './DropdownOutlet'
+import { formatRupiah, removeDots } from '@/app/utils'
 
-const customerScheme = Yup.object().shape({
-  outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
-  full_name: Yup.string().required('Fullname tidak boleh kosong'),
-  gender: Yup.string().required('Gender tidak boleh kosong'),
+const rewardPointScheme = Yup.object().shape({
+  type_rule: Yup.string().required('Type Rule tidak boleh kosong'),
+  code_rule: Yup.string().required('Code Rule tidak boleh kosong'),
+  name: Yup.string().required('Name tidak boleh kosong'),
+  description: Yup.string().required('Description tidak boleh kosong'),
 })
 
-const customerInitialValue = {
-  outlet_guid: '',
-  outlet_name: '',
-  customer_type_guid: '62574c19-c2aa-41c7-886d-83264aed70cf',
-  // customer_type_guid: '1',
-  full_name: '',
-  phone_number: '',
-  email: '',
-  profile_picture: '',
-  date_of_birth: '',
-  gender: '',
-  main_address: '',
-  additional_address: [
-    {
-      address: '',
-    },
-  ],
-  province: '',
-  city: '',
-  membership_status: 'Non Active',
-  membership_level: 'Gold',
-  referal_code: 'EXAMPLE001',
-  downline: 'jhon doe',
-  point: 0,
+const rewardPointInitialValue: RedeemPoint = {
+  type_rule: '', // transaction, registration, survey, referral
+  code_rule: '',
+  name: '',
+  description: '',
+  exchange_type: '',
+  exchange_point: 0,
+  exchange_amount: 0,
+  rule_days: [],
+  terms_and_condition: [],
+  rule_terms_condition: [],
+  status: true
 }
 
-const optionsGender = [
-  { value: 'laki-laki', label: 'Laki-laki' },
-  { value: 'perempuan', label: 'Perempuan' },
+const optionsRuleType = [
+  { value: 'Transaction', label: 'Transaction' },
+  { value: 'Redeem voucher', label: 'Redeem Voucher' },
+]
+
+const optionsRedeemType = [
+  { value: 'Nominal', label: 'Nominal' },
+  { value: 'Percentage', label: 'Percentage' },
+]
+
+const optionsRuleDays = [
+  { value: 'Monday', label: 'Senin' },
+  { value: 'Tuesday', label: 'Selasa' },
+  { value: 'Wednesday', label: 'Rabu' },
+  { value: 'Thursday', label: 'Kamis' },
+  { value: 'Friday', label: "Jum'at" },
+  { value: 'Saturday', label: 'Sabtu' },
+  { value: 'Sunday', label: 'Minggu' },
 ]
 
 const RedeemPointForm = () => {
@@ -67,13 +59,13 @@ const RedeemPointForm = () => {
   const navigate = useNavigate()
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const [genders] = useState(optionsGender)
-  const [files, setFiles] = useState([])
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
+  const [ruleTermsCondition, setRuleTermsCondition] = useState<any>([])
+
   const { data: response } = useQuery(
-    `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
+    `${QUERIES.REDEEM_POINT_LIST}-redeem-point-${id}`,
     () => {
       return getRedeemPointById(id)
     },
@@ -83,173 +75,22 @@ const RedeemPointForm = () => {
     }
   )
 
-  const loadOutlet = async (inputValue: any, page: number) => {
-    try {
-      const requestBody = initialFilterOutlet
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      const data = await getOutletDropdown(requestBody)
+  const isAllSelected = () => {
 
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.guid,
-          label: item.name,
-        })) || []
+    const all_selected = (values.rule_days ?? []).length === 7
 
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsOutlet: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadOutlet(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
-
-  const loadProvince = async (inputValue: any, page: number) => {
-    try {
-      const requestBody = initialFilterProvince
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      requestBody!.page = page
-      const data = await getProvince(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.provinsi_id,
-          label: item.name,
-        })) || []
-
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsProvince: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadProvince(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
-
-  const loadCity = async (inputValue: any, page: number) => {
-    try {
-      const requestBody = initialFilterCity
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      requestBody!.page = page
-      const data = await getCity(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.city_id,
-          label: item.name,
-        })) || []
-
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsCity: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadCity(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
-
-  const [selectedFile, setSelectedFile] = useState<any>()
-
-  const handleFileChange = (event) => {
-    const file = event.target.files[0]
-    if (file) {
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        setSelectedFile({ file, preview: e?.target?.result })
-      }
-      reader.readAsDataURL(file)
-    } else {
-      setSelectedFile(null)
-    }
+    return all_selected
   }
 
   const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
-    validationSchema: customerScheme,
-    initialValues: customerInitialValue,
+    validationSchema: rewardPointScheme,
+    initialValues: rewardPointInitialValue,
     onSubmit: async (values) => {
-      if (selectedFile) {
-        try {
-          const preview = selectedFile.file
-          const data = await mediaUpload(preview)
-          values.profile_picture = data.data.url!
-        } catch (error) {
-          console.log(error)
-        }
-      }
 
       if (!id) {
         createRedeemPoint(values)
           .then((data) => {
-            navigate('/sales-marketing/customer/list')
+            navigate('/crm/rule/redeem-point/list')
           })
           .catch((err) => console.error(err))
         return
@@ -257,35 +98,47 @@ const RedeemPointForm = () => {
 
       updateRedeemPoint(id, values)
         .then((data) => {
-          navigate('/sales-marketing/customer/list')
+          navigate('/crm/rule/redeem-point/list')
         })
         .catch((err) => console.error(err))
     },
   })
 
+  const getValue = useMemo(() => {
+    const inNum = parseInt(removeDots(values.exchange_amount?.toString() || '0'))
+    return formatRupiah(inNum ?? 0)
+  }, [values.exchange_amount])
+
+  const handleAmount = (event) => {
+    let value = parseFloat(event.target.value?.replaceAll('.', ''))
+    if (isNaN(value)) {
+      value = 0
+    }
+    let price = value
+    if (!price) {
+      price = 0
+    }
+
+    setValues({ ...values, exchange_amount: price })
+  }
+
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
       setValues({
-        outlet_guid: data?.outlet_guid || '',
-        outlet_name: data?.outlet_data?.name || '',
-        customer_type_guid: data?.customer_type_guid || '1',
-        full_name: data?.full_name || '',
-        phone_number: data?.phone_number || '',
-        email: data?.email || '',
-        profile_picture: data?.profile_picture || '',
-        date_of_birth: data?.date_of_birth || '',
-        gender: data?.gender || '',
-        main_address: data?.main_address || '',
-        additional_address: data?.additional_address || [],
-        province: data?.province || '',
-        city: data?.city || '',
-        membership_status: 'Non Active',
-        membership_level: 'silver',
-        referal_code: 'EXAMPLE001',
-        downline: '',
-        point: 0,
+        type_rule: data?.type_rule || '',
+        code_rule: data?.code_rule || '',
+        name: data?.name || '',
+        description: data?.description || '',
+        exchange_type: data?.exchange_type || '',
+        exchange_point: data?.exchange_point || 0,
+        exchange_amount: data?.exchange_amount || 0,
+        rule_days: data?.rule_days || [],
+        terms_and_condition: data?.rule_terms_condition || [],
+        status: data?.status!
       })
+
+      setRuleTermsCondition(data?.rule_terms_condition || [])
     }
   }, [response])
 
@@ -294,31 +147,6 @@ const RedeemPointForm = () => {
       setIsReadOnly(true)
     }
   }, [location])
-
-  const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
-  }, [])
-
-  const { getInputProps } = useDropzone({ onDrop })
-
-  const processFile = async (acceptedFiles) => {
-    const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
-
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
-          }
-          reader.readAsDataURL(file)
-        })
-      })
-    )
-    setFiles(arrFiles)
-  }
 
   return (
     <div className='row'>
@@ -334,122 +162,160 @@ const RedeemPointForm = () => {
               <div className='card-body pt-0'>
                 <div className='row'>
                   <div className='col-4 mb-10'>
-                    <label className={`required form-label`}>Region</label>
-                    <DropdownRegion
-                      placeholder='All Region'
-                      currentValue={null}
-                      onValueChange={(newValue) => {
-                        // setSelectedRegion(newValue)
-                        // setFilterValue({
-                        //   ...filterValue,
-                        //   region_id_array: newValue,
-                        //   set_region: Boolean(newValue),
-                        // })
-                      }}
+                    <label className='required form-label'>Rule Type</label>
+                    <DropdownSelect
+                      options={optionsRuleType}
+                      placeholder='Rule Type'
+                      isValid={!Boolean(errors?.type_rule)}
+                      errorMessage={errors?.type_rule}
                       isDisabled={isReadOnly}
-                    />
-                  </div>
-                  <div className='col-4 mb-10'>
-                    <label className={`required form-label`}>City</label>
-                    <DropdownCity
-                      placeholder='All City'
-                      currentValue={null}
-                      onValueChange={(newValue) => {
-                        // setSelectedRegion(newValue)
-                        // setFilterValue({
-                        //   ...filterValue,
-                        //   region_id_array: newValue,
-                        //   set_region: Boolean(newValue),
-                        // })
-                      }}
-                      isDisabled={isReadOnly}
-                    />
-                  </div>
-                  <div className='col-4 mb-10'>
-                    <label className={`required form-label`}>Outlet</label>
-                    <DropdownOutlet
-                      placeholder='All Outlet'
-                      currentValue={null}
-                      onValueChange={(newValue) => {
-                        // setSelectedRegion(newValue)
-                        // setFilterValue({
-                        //   ...filterValue,
-                        //   region_id_array: newValue,
-                        //   set_region: Boolean(newValue),
-                        // })
-                      }}
-                      isDisabled={isReadOnly}
+                      value={values.type_rule ? { label: values.type_rule, value: values.type_rule } : null}
+                      onChange={(e: any) => setValues({ ...values, type_rule: e.label })}
                     />
                   </div>
                   <div className='col-4 mb-10'>
                     <InputGroup
-                      label='Name'
-                      isValid={!Boolean(errors?.full_name)}
-                      errorMessage={errors?.full_name}
-                      value={values.full_name}
-                      onChange={handleChange('full_name')}
-                      onBlur={handleBlur('full_name')}
+                      label='Code Rule'
+                      isValid={!Boolean(errors?.code_rule)}
+                      errorMessage={errors?.code_rule}
+                      value={values.code_rule}
+                      onChange={handleChange('code_rule')}
+                      onBlur={handleBlur('code_rule')}
                       readOnly={isReadOnly}
                     />
                   </div>
                   <div className='col-4 mb-10'>
                     <InputGroup
-                      label='Code'
-                      required={false}
-                      readOnly={isReadOnly} />
+                      label='Name'
+                      isValid={!Boolean(errors?.name)}
+                      errorMessage={errors?.name}
+                      value={values.name}
+                      onChange={handleChange('name')}
+                      onBlur={handleBlur('name')}
+                      readOnly={isReadOnly}
+                    />
                   </div>
                   <div className='col-4 mb-10'>
-                    <label className={`required form-label`}>Redeem Point Type</label>
-                    <div className="radio-inline">
-                      <label className="radio">
-                        <input type="radio" name="radios3" />
-                        <span>{' '}</span>
-                        %
-                      </label>
-                      {'  '}
-                      <label className="radio">
-                        <input type="radio" name="radios3" />
-                        <span>{' '}</span>
-                        Money
-                      </label>
+                    <InputTextAreaGroup
+                      label='Description'
+                      isValid={!Boolean(errors?.description)}
+                      errorMessage={errors?.description}
+                      disabled={isReadOnly}
+                      value={values.description}
+                      onBlur={handleBlur('description')}
+                      onChange={(e: any) => setValues({ ...values, description: e.target.value })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='form-label'>Exchange Type</label>
+                    <DropdownSelect
+                      options={optionsRedeemType}
+                      placeholder='Exchange Type'
+                      isDisabled={isReadOnly}
+                      value={values.exchange_type ? { label: values.exchange_type, value: values.exchange_type } : null}
+                      onChange={(e: any) => setValues({ ...values, exchange_type: e.label })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      label='Exchange Point'
+                      type='number'
+                      value={values.exchange_point}
+                      onChange={handleChange('exchange_point')}
+                      onBlur={handleBlur('exchange_point')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      label='Exchange Amount'
+                      type='number'
+                      value={getValue}
+                      onChange={handleAmount}
+                      onBlur={handleBlur('exchange_amount')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <label className='form-label'>Rule Days</label>
+                    <div className='form-check form-check-custom form-check-solid me-5'>
+                      <>
+                        <input
+                          disabled={isReadOnly}
+                          className='form-check-input'
+                          type='checkbox'
+                          checked={isAllSelected()}
+                          onChange={
+                            () =>
+                              isAllSelected() ?
+                                setValues({ ...values, rule_days: [] }) :
+                                setValues({
+                                  ...values, rule_days: optionsRuleDays.map((item) => ({
+                                    day: item.value,
+                                  }))
+                                })}
+                        />
+                        <label className='form-check-label fw-bold me-3' htmlFor='inlineCheckbox1'>
+                          All
+                        </label>
+                      </>
+                      {optionsRuleDays.map((item) => {
+
+                        const is_checked = Boolean(values?.rule_days?.find((itemRule) => itemRule.day === item.value))
+
+                        return <>
+                          <input
+                            disabled={isReadOnly}
+                            className='form-check-input'
+                            type='checkbox'
+                            checked={is_checked}
+                            onChange={
+                              () => setValues(
+                                {
+                                  ...values,
+                                  // jika is checked true maka hapus checklist, jika is checked false maka add to checklist
+                                  rule_days: is_checked ?
+                                    values.rule_days?.filter((itemRule) => itemRule.day !== item.value) :
+                                    [...values.rule_days!, { day: item.value }]
+                                }
+                              )
+                            }
+                          />
+                          <label className='form-check-label fw-bold me-3' htmlFor='inlineCheckbox1'>
+                            {item.label}
+                          </label>
+                        </>
+                      })}
                     </div>
                   </div>
-                  <div className='col-4 mb-10'>
-                    <InputGroup
-                      type='number'
-                      label='Redeem Point Amount'
-                      isValid={!Boolean(errors?.full_name)}
-                      errorMessage={errors?.full_name}
-                      // value={values.full_name}
-                      // onChange={handleChange('full_name')}
-                      onBlur={handleBlur('full_name')}
-                      readOnly={isReadOnly} />
-                  </div>
-                  <div className='col-4 mb-10'>
-                    <InputGroup
-                      type='number'
-                      label='Minimum Transaction'
-                      isValid={!Boolean(errors?.full_name)}
-                      errorMessage={errors?.full_name}
-                      // value={values.full_name}
-                      // onChange={handleChange('full_name')}
-                      onBlur={handleBlur('full_name')}
-                      readOnly={isReadOnly} />
-                  </div>
-                  <div className='col-4 mb-10'>
-                    <InputGroup
-                      type='number'
-                      label='Minimum Discount'
-                      isValid={!Boolean(errors?.full_name)}
-                      errorMessage={errors?.full_name}
-                      // value={values.full_name}
-                      // onChange={handleChange('full_name')}
-                      onBlur={handleBlur('full_name')}
-                      readOnly={isReadOnly} />
+                  <div className='col-4'>
+                    <label className={'required form-label'}>Status</label>
+                    <div className='switch switch-icon'>
+                      <div className='form-check form-check-custom form-check-solid form-switch mb-2'>
+                        <input
+                          disabled={isReadOnly}
+                          className='form-check-input'
+                          type='checkbox'
+                          name='layout-builder[layout][aside][minimize]'
+                          checked={values.status}
+                          onChange={() => setValues({ ...values, status: !values.status })}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+            <div className='col-12 mb-10'>
+                    <RedeemPointTermConditionForm
+                      currents={ruleTermsCondition}
+                      onChange={(value: any) => {
+                        setValues({ ...values, rule_terms_condition: value })
+                      }}
+                    />
+                  </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
                 <Link to='/sales-marketing/customer/list'>
