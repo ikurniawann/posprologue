@@ -73,6 +73,7 @@ export type StoreRequestDetail = {
   status_store_request?: string;
   remark?: string;
   detail?: Detail[];
+  upload_file_url?: string;
   created_at?: Date;
   created_by?: string;
   updated_at?: null;

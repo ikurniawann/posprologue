@@ -1,4 +1,4 @@
-import { isNotEmpty } from '@/_metronic/helpers'
+import { KTIcon, isNotEmpty } from '@/_metronic/helpers'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import { useSwal } from '@/app/core/SwalProvider'
@@ -7,7 +7,7 @@ import { removeDots } from '@/app/utils'
 import { FieldArray, FormikProvider, useFormik } from 'formik'
 import { uniqueId } from 'lodash'
 import moment from 'moment'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
@@ -24,6 +24,10 @@ import {
 import { DropdownEmployee } from './DropdownEmployee'
 import { DropdownOutlet } from './DropdownOutlet'
 import { RowDetails } from './RowDetails'
+import { CvSection } from './CvSection'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { useDropzone } from 'react-dropzone'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 
 const requestScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -70,7 +74,7 @@ const requestScheme = Yup.object().shape({
         price: Yup.number().notRequired(),
         quantity_request: Yup.number().notRequired(),
         quantity_transfer: Yup.number().required('Quantity Transfer tidak boleh kosong'),
-        unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
+        unit: Yup.object().shape({ value: Yup.string(), label: Yup.string() }).required(),
         type: Yup.string().notRequired(),
       })
     )
@@ -83,6 +87,7 @@ const requestInitialValue: any = {
   outlet_destination: undefined,
   transfer_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
   remark: '',
+  upload_file_url: '',
   details: [
     {
       id: uniqueId(),
@@ -99,20 +104,22 @@ const requestInitialValue: any = {
 }
 
 const TransferForm = () => {
-  const {swal} = useSwal()
+  const { swal } = useSwal()
   const location = useLocation()
   const navigate = useNavigate()
-  const {id} = useParams()
+  const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const {currentUser} = useAuth()
-  const {toDelete} = useRawMaterialForm()
+  const { currentUser } = useAuth()
+  const { toDelete } = useRawMaterialForm()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const {data, refetch} = useDetailResponse()
-  const {updateTransferDropdownDestinationFormValue, updateTransferDropdownSourceFormValue} =
+  const { data, refetch } = useDetailResponse()
+  const { updateTransferDropdownDestinationFormValue, updateTransferDropdownSourceFormValue } =
     useTransferForm()
   const transferDateRef = useRef<any>()
   const statusRef = useRef<string>('draft')
+
+  const [files, setFiles] = useState([])
 
   const formik = useFormik({
     validationSchema: requestScheme,
@@ -136,8 +143,8 @@ const TransferForm = () => {
                 conversion: x.raw_material?.conversion,
                 request: parseInt(removeDots(x.quantity_request?.toString())),
                 subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
-                transfer: statusRef.current === 'Rejected'? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
-                subtotal_transfer: statusRef.current === 'Draft Transfer'? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
+                transfer: statusRef.current === 'Rejected' ? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
+                subtotal_transfer: statusRef.current === 'Draft Transfer' ? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
                 receive: 0,
                 subtotal_receive: 0,
               })
@@ -154,8 +161,8 @@ const TransferForm = () => {
               conversion: x.raw_material?.conversion,
               request: parseInt(removeDots(x.quantity_request?.toString())),
               subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
-              transfer: statusRef.current === 'Rejected'? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
-              subtotal_transfer: statusRef.current === 'Draft Transfer'? 0 : 0,
+              transfer: statusRef.current === 'Rejected' ? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
+              subtotal_transfer: statusRef.current === 'Draft Transfer' ? 0 : 0,
               receive: 0,
               subtotal_receive: 0,
             })
@@ -197,10 +204,10 @@ const TransferForm = () => {
             outlet_source_id: values?.outlet_source?.value,
             outlet_source_name: values?.outlet_source?.label,
             pic_source_id: values?.pic?.value,
-            outlet_destination_id: statusRef.current === 'Rejected'? null : values?.outlet_destination?.value,
+            outlet_destination_id: statusRef.current === 'Rejected' ? null : values?.outlet_destination?.value,
             pic_destination_id: '',
             request_date: data?.request_date || '',
-            transfer_date: statusRef.current === 'Rejected'? null : values?.transfer_date,
+            transfer_date: statusRef.current === 'Rejected' ? null : values?.transfer_date,
             received_date: '',
             param_subtotal: sumConversion,
             remark: values?.remark,
@@ -240,7 +247,7 @@ const TransferForm = () => {
             request: 0,
             subtotal_request: 0,
             transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-            subtotal_transfer: statusRef.current === 'Draft Transfer'? 0 : 0,
+            subtotal_transfer: statusRef.current === 'Draft Transfer' ? 0 : 0,
             receive: 0,
             subtotal_receive: 0,
           })),
@@ -339,7 +346,7 @@ const TransferForm = () => {
             type: x.unit_type,
           },
           price: Math.round(x.price || 0),
-          category: '', 
+          category: '',
           quantity_request: Math.round(x.request || 0),
           subtotal_request: Math.round(x.subtotal_request || 0),
           quantity_transfer: Math.round(x.transfer || 0),
@@ -418,6 +425,33 @@ const TransferForm = () => {
     return taxes
   }, [values?.details])
 
+  const onDrop = useCallback((acceptedFiles) => {
+    if (acceptedFiles?.length) {
+      processFile(acceptedFiles)
+    }
+  }, [])
+
+  const { getInputProps } = useDropzone({ onDrop, multiple: false, disabled: isReadOnly })
+
+  const processFile = async (acceptedFiles) => {
+    const arrFiles: any = await Promise.all(
+      acceptedFiles.map(async (file) => {
+        try {
+          const res = await mediaUpload(file)
+          if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+            return res?.data?.url
+          }
+
+          return ''
+        } catch (error) {
+          return ''
+        }
+      })
+    )
+    setFiles(arrFiles)
+    setFieldValue('upload_file_url', arrFiles?.[0])
+  }
+
   return (
     <>
       <FormikProvider value={formik}>
@@ -481,10 +515,10 @@ const TransferForm = () => {
                     isDisabled={
                       Boolean(
                         currentUser?.detail_data?.outlet?.outlet_id &&
-                          currentUser?.detail_data?.outlet?.outlet_name
+                        currentUser?.detail_data?.outlet?.outlet_name
                       ) || Boolean(
                         data
-                      ) 
+                      )
                     }
                   />
                 </div>
@@ -545,6 +579,84 @@ const TransferForm = () => {
                   {!Boolean(values.transfer_date) && touched?.transfer_date && (
                     <span className='text-danger mt-2'>{errors?.transfer_date?.toString()}</span>
                   )}
+                </div>
+              </div>
+              <div className='col-6'>
+                <label className='form-label'>CV</label>
+
+                <div className='pt-0'>
+                  <div className='fv-row mb-2 position-relative'>
+                    <input
+                      {...getInputProps()}
+                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                      style={{ display: 'block' }}
+                      disabled={isReadOnly}
+                    />
+                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                      {files?.length === 0 && !Boolean(values?.upload_file_url) && (
+                        <div className='dz-message needsclick'>
+                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>
+                          <div className='ms-4'>
+                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                              Drop files here or click to upload.
+                            </h3>
+                            <span className='fs-7 fw-semibold text-gray-400'>
+                              Upload up to 1 file
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <div className='row'>
+                        {Boolean(values?.upload_file_url) && files.length === 0 && (
+                          <CvSection cv_file_url={values?.upload_file_url} />
+                        )}
+                        {files.length > 0 &&
+                          files?.map((file: string, index: number) => {
+                            const isImage = !file?.endsWith('.pdf')
+                            return (
+                              <div className='col-3' key={`file-${index}`}>
+                                <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
+                                  <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
+                                    {isImage ? (
+                                      <img src={file} className='object-fit-cover' />
+                                    ) : (
+                                      <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
+                                        <i className='bi bi-file-earmark-pdf pb-0' />
+                                      </div>
+                                    )}
+                                  </div>
+                                  <button
+                                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                    data-kt-image-input-action='change'
+                                    data-bs-toggle='tooltip'
+                                    title='Change avatar'
+                                    onClick={() => {
+                                      const copyFiles = [...files]
+                                      setFiles(copyFiles.filter((_, i) => i !== index))
+
+                                      if (data) {
+                                        setFieldValue(
+                                          'upload_file_url',
+                                          data?.upload_file_url
+                                        )
+                                      }
+                                    }}
+                                  >
+                                    <KTIcon iconName='abstract-11' />
+                                  </button>
+                                </div>
+                              </div>
+                            )
+                          })}
+                      </div>
+                    </div>
+                  </div>
+                  <div className='text-muted fs-7'>
+                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                  </div>
                 </div>
               </div>
             </div>

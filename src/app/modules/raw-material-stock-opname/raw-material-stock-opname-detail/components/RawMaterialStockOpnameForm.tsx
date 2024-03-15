@@ -14,11 +14,16 @@ import { RawMaterialStockOpnameDetailList } from '@/app/modules/raw-material-sto
 import { useQueryResponseData } from '@/app/modules/raw-material-stock/core/QueryResponseProvider'
 import { useFormik } from 'formik'
 import moment from 'moment'
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Toast } from 'react-bootstrap'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import * as Yup from 'yup'
+import { CvSection } from './CvSection'
+import { useDropzone } from 'react-dropzone'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { KTIcon } from '@/_metronic/helpers'
 
 const rawMaterialCategoryScheme = Yup.object().shape({
   stock_opname_date: Yup.string().required('Date tidak boleh kosong'),
@@ -28,6 +33,7 @@ const rawMaterialCategoryScheme = Yup.object().shape({
 const rawMaterialCategoryInitialValue = {
   stock_opname_date: moment().format("YYYY-MM-DD"),
   remark: '',
+  upload_file_url: '',
 }
 
 const RawMaterialStockOpnameForm = () => {
@@ -40,8 +46,9 @@ const RawMaterialStockOpnameForm = () => {
   const details = useQueryResponseData()
   const { readOnly, confirm, updateConfirm, updateReadOnly, stockOpnameData, mapStockOpnameData, showAlert, updateShowAlert, mapStockOpnameDataForEdit } = useStockOpnameDetail()
   const {state, updateState} = useStockOpnameDetailRequest()
+  const [files, setFiles] = useState([])
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues} = useFormik({
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue} = useFormik({
     validationSchema: rawMaterialCategoryScheme,
     initialValues: rawMaterialCategoryInitialValue,
     onSubmit: (values) => {
@@ -164,11 +171,39 @@ const RawMaterialStockOpnameForm = () => {
     if (data) {
       setValues({
         stock_opname_date: moment(data?.stock_opname_date).format("YYYY-MM-DD"),
-        remark: data?.remark as string
+        remark: data?.remark as string,
+        upload_file_url: data?.upload_file_url || ''
       })
       mapStockOpnameDataForEdit(data?.detail)
     }
   }, [data])
+
+  const onDrop = useCallback((acceptedFiles) => {
+    if (acceptedFiles?.length) {
+      processFile(acceptedFiles)
+    }
+  }, [])
+
+  const { getInputProps } = useDropzone({ onDrop, multiple: false, disabled: readOnly })
+
+  const processFile = async (acceptedFiles) => {
+    const arrFiles: any = await Promise.all(
+      acceptedFiles.map(async (file) => {
+        try {
+          const res = await mediaUpload(file)
+          if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+            return res?.data?.url
+          }
+
+          return ''
+        } catch (error) {
+          return ''
+        }
+      })
+    )
+    setFiles(arrFiles)
+    setFieldValue('upload_file_url', arrFiles?.[0])
+  }
 
   return (
     <div className='row'>
@@ -210,6 +245,84 @@ const RawMaterialStockOpnameForm = () => {
                       readOnly={readOnly}
                     />
                   </div>
+                  <div className='col-6'>
+                <label className='form-label'>CV</label>
+
+                <div className='pt-0'>
+                  <div className='fv-row mb-2 position-relative'>
+                    <input
+                      {...getInputProps()}
+                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                      style={{ display: 'block' }}
+                      disabled={readOnly}
+                    />
+                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                      {files?.length === 0 && !Boolean(values?.upload_file_url) && (
+                        <div className='dz-message needsclick'>
+                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>
+                          <div className='ms-4'>
+                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                              Drop files here or click to upload.
+                            </h3>
+                            <span className='fs-7 fw-semibold text-gray-400'>
+                              Upload up to 1 file
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <div className='row'>
+                        {Boolean(values?.upload_file_url) && files.length === 0 && (
+                          <CvSection cv_file_url={values?.upload_file_url} />
+                        )}
+                        {files.length > 0 &&
+                          files?.map((file: string, index: number) => {
+                            const isImage = !file?.endsWith('.pdf')
+                            return (
+                              <div className='col-3' key={`file-${index}`}>
+                                <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
+                                  <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
+                                    {isImage ? (
+                                      <img src={file} className='object-fit-cover' />
+                                    ) : (
+                                      <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
+                                        <i className='bi bi-file-earmark-pdf pb-0' />
+                                      </div>
+                                    )}
+                                  </div>
+                                  <button
+                                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                    data-kt-image-input-action='change'
+                                    data-bs-toggle='tooltip'
+                                    title='Change avatar'
+                                    onClick={() => {
+                                      const copyFiles = [...files]
+                                      setFiles(copyFiles.filter((_, i) => i !== index))
+
+                                      if (data) {
+                                        setFieldValue(
+                                          'upload_file_url',
+                                          data?.upload_file_url
+                                        )
+                                      }
+                                    }}
+                                  >
+                                    <KTIcon iconName='abstract-11' />
+                                  </button>
+                                </div>
+                              </div>
+                            )
+                          })}
+                      </div>
+                    </div>
+                  </div>
+                  <div className='text-muted fs-7'>
+                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                  </div>
+                </div>
+              </div>
                 </div>
               </div>
             </div>
