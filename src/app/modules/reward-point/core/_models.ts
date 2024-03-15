@@ -23,20 +23,27 @@ export interface RewardPoint {
   name?: string;
   description?: string;
   reward_type?: string;
-  reward_value?: null;
+  reward_value?: number;
   reward_transaction_point?: number;
   reward_member_point?: number;
   rule_start_date?: any;
   rule_end_date?: any;
   rule_days?: RuleDay[];
-  rule_terms_condition?: null;
+  terms_and_condition?: RuleTermCondition[];
+  rule_terms_condition?: RuleTermCondition[];
   rule_limit_periode?: string;
   rule_limit_use?: number;
+  limit_user?: number;
   status?: boolean;
 }
 
 export interface RuleDay {
   day?: string;
+}
+
+export interface RuleTermCondition {
+  type?: string;
+  value?: string;
 }
 
 

@@ -57,7 +57,7 @@ const rewardPointColumns: ReadonlyArray<Column<RewardPoint>> = [
   {
     Header: (props) => (
       <RewardPointCustomHeader tableProps={props} title='Actions' className='text-end min-w-50px' />
-    ),
+    ), 
     id: 'actions',
     Cell: ({...props}) => <RewardPointActionsCell id={props.data[props.row.index].guid} />,
   },
