@@ -52,32 +52,32 @@ const rewardPointInitialValue: RewardPoint = {
 }
 
 const optionsRuleType = [
-  { value: 'transaction', label: 'Transaction' },
-  { value: 'registration', label: 'Registration' },
-  { value: 'survey', label: 'Survey' },
-  { value: 'referral', label: 'Referral' },
+  { value: 'Transaction', label: 'Transaction' },
+  { value: 'Registration', label: 'Registration' },
+  { value: 'Survey', label: 'Survey' },
+  { value: 'Referral', label: 'Referral' },
 ]
 
 const optionsRewardType = [
-  { value: 'fixed', label: 'Fixed' },
-  { value: 'multiplier', label: 'Multiplier' },
-  { value: 'percentage', label: 'Percentage' },
+  { value: 'Fixed', label: 'Fixed' },
+  { value: 'Multiplier', label: 'Multiplier' },
+  { value: 'Percentage', label: 'Percentage' },
 ]
 
 const optionsLimitPeriode = [
-  { value: 'harian', label: 'Hari' },
-  { value: 'minggu', label: 'Minggu' },
-  { value: 'bulan', label: 'Bulan' },
+  { value: 'Harian', label: 'Hari' },
+  { value: 'Minggu', label: 'Minggu' },
+  { value: 'Bulan', label: 'Bulan' },
 ]
 
 const optionsRuleDays = [
-  { value: 'monday', label: 'Senin' },
-  { value: 'tuesday', label: 'Selasa' },
-  { value: 'wednesday', label: 'Rabu' },
-  { value: 'thursday', label: 'Kamis' },
-  { value: 'friday', label: "Jum'at" },
-  { value: 'saturday', label: 'Sabtu' },
-  { value: 'sunday', label: 'Minggu' },
+  { value: 'Monday', label: 'Senin' },
+  { value: 'Tuesday', label: 'Selasa' },
+  { value: 'Wednesday', label: 'Rabu' },
+  { value: 'Thursday', label: 'Kamis' },
+  { value: 'Friday', label: "Jum'at" },
+  { value: 'Saturday', label: 'Sabtu' },
+  { value: 'Sunday', label: 'Minggu' },
 ]
 
 const RewardPointForm = () => {
@@ -94,7 +94,7 @@ const RewardPointForm = () => {
   const [ruleTermsCondition, setRuleTermsCondition] = useState<any>([])
 
   const { data: response } = useQuery(
-    `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
+    `${QUERIES.REWARD_POINT_LIST}-reward-point-${id}`,
     () => {
       return getRewardPointById(id)
     },
@@ -151,7 +151,7 @@ const RewardPointForm = () => {
         terms_and_condition: data?.rule_terms_condition || [],
         rule_limit_periode: data?.rule_limit_periode || 'bulan',
         limit_user: data?.rule_limit_use || 1,
-        status: data?.status || true
+        status: data?.status!
       })
 
       setFromDate(moment(data?.rule_start_date))
@@ -410,7 +410,10 @@ const RewardPointForm = () => {
                       </div>
                     </div>
                   </div>
-                  <div className='col-12 mb-10'>
+                </div>
+              </div>
+            </div>
+            <div className='col-12 mb-10'>
                     <RewardPointTermConditionForm
                       currents={ruleTermsCondition}
                       onChange={(value: any) => {
@@ -418,9 +421,6 @@ const RewardPointForm = () => {
                       }}
                     />
                   </div>
-                </div>
-              </div>
-            </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
                 <Link to='/sales-marketing/customer/list'>

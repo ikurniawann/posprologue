@@ -25,6 +25,7 @@ const RewardPointStatusCell: FC<Props> = ({ data }) => {
     {
       ...data,
       status: !data.status,
+      terms_and_condition: data.rule_terms_condition,
       rule_start_date: data?.rule_start_date ? (data?.rule_start_date + '.000Z') : null,
       rule_end_date: data?.rule_end_date ? (data?.rule_end_date + '.000Z') : null,
     }

@@ -55,6 +55,7 @@ const QUERIES = {
   RESET_POINT_LIST: 'reset-point-list',
   REWARD_POINT_LIST: 'reward-point-list',
   MEMBERSHIP_TYPE_LIST: 'membership-type-list',
+  REDEEM_POINT_LIST: 'redeem-point-list',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'
