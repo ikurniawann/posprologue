@@ -48,6 +48,7 @@ const QUERIES = {
   IAM_LIST: 'iam-list',
   REPORT_BY_PRODUCT_LIST: 'report-by-product',
   REPORT_BY_PAYMENT_CHANNEL: 'report-by-payment-channel',
+  REPORT_BY_OUTLET: 'report-by-outlet',
   REPORT_KPI_EMPLOYEE: 'report-kpi-employee',
   KPI_REVENUE_STREAM: 'kpi-revenue-stream',
   MEMBERSHIP_LIST: 'membership-list',
@@ -66,4 +67,4 @@ const DATE_FORMAT = {
   BASE: 'yyyy-MM-DD[T]HH:mm:ss[Z]',
 }
 
-export {QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT}
+export { QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT }
