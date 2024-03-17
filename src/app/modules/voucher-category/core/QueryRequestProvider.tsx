@@ -3,7 +3,7 @@ import {
   WithChildren,
 } from '../../../../_metronic/helpers'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { FilterVoucherCategory, initialFilter } from './_models'
+import { FilterVoucherCategory, initialFilterVoucherCategory } from './_models'
 
 type ProductQueryRequestContextProps = {
   state: BaseRequest<FilterVoucherCategory>
@@ -11,7 +11,7 @@ type ProductQueryRequestContextProps = {
 }
 
 const initialQueryRequest = {
-  state: initialFilter,
+  state: initialFilterVoucherCategory,
   updateState: () => {},
 }
 
