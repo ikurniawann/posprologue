@@ -1,10 +1,19 @@
-import {capitalizeFirst} from '@/app/utils'
-import {WithChildren} from '@/_metronic/helpers'
-import {FormikProvider, useFormik} from 'formik'
-import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
-import {FilterProductTreatment, ProductTreatmentRequest} from '../../order/core/_models'
-import {useQueryResponse} from './QueryResponseProvider'
-import {initialFilterProductByVariant, ProductByVariant} from './_models'
+import { capitalizeFirst } from '@/app/utils'
+import { WithChildren } from '@/_metronic/helpers'
+import { FormikProvider, useFormik } from 'formik'
+import {
+  createContext,
+  FC,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { FilterProductTreatment, ProductTreatmentRequest } from '../../order/core/_models'
+import { useQueryResponse } from './QueryResponseProvider'
+import { initialFilterProductByVariant, ProductByVariant } from './_models'
 
 type PriceContextProps = {
   selectedProduct: ProductByVariant | undefined
@@ -14,23 +23,32 @@ type PriceContextProps = {
   form: any[]
   setForm: (form: any[]) => void
   isFormValid: boolean
+  ref: any
+  priceSellRef: any
+  checkForm: () => void
 }
 
 const PriceContext = createContext<PriceContextProps>({
   selectedProduct: undefined,
-  selectProduct: () => {},
+  selectProduct: () => { },
   form: [],
-  setForm: () => {},
+  setForm: () => { },
   isFormValid: false,
   selectedOutlet: undefined,
-  setSelectedOutlet: () => {},
+  setSelectedOutlet: () => { },
+  ref: null,
+  priceSellRef: null,
+  checkForm: () => { },
 })
 
-const PriceProvider: FC<WithChildren> = ({children}) => {
-  const {response} = useQueryResponse()
+const PriceProvider: FC<WithChildren> = ({ children }) => {
+  const { response } = useQueryResponse()
   const [selectedProduct, setSelectedProduct] = useState<ProductByVariant | undefined>(undefined)
   const [form, setForm] = useState<any[]>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>()
+
+  const formRef = useRef<any>()
+  const priceSellRef = useRef<any>()
 
   const formikPriceForm = useFormik({
     initialValues: {
@@ -58,7 +76,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
             sell_price: '',
             hpp: '',
             discount: '',
-            discount_type: {value: 'decimal', label: 'Decimal'},
+            discount_type: { value: 'decimal', label: 'Decimal' },
             minimal_stock: '',
             is_online: false,
             is_offline: false,
@@ -72,7 +90,10 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
             obj.sell_price = price?.sell_price
             obj.discount = price?.discount
             obj.discount_type = {
-              label: capitalizeFirst(price?.discount_type || ''),
+              label:
+                price?.discount_type === 'decimal'
+                  ? 'Nominal'
+                  : capitalizeFirst(price?.discount_type || ''),
               value: price?.discount_type,
             }
             obj.minimal_stock = price?.minimal_stock
@@ -85,6 +106,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
       })
 
       setForm(forms)
+      formRef.current = forms
       formikPriceForm.setFieldValue('data', forms)
     }
   }, [response])
@@ -122,6 +144,39 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
     return !isAllEmpty && isValid
   }, [form])
 
+  const checkForm = () => {
+    let isValid = true
+    let isAllEmpty = true
+    formRef.current.forEach((x) => {
+      /**
+       * jika sudah ada yang diisi, tapi yang lain tidak diisi, maka form tidak valid
+       */
+      if (x.price || x.hpp || x.discount || x.minimal_stock) {
+        if (
+          !x.hpp?.toString().length ||
+          !x.discount?.toString().length ||
+          !x.minimal_stock?.toString().length
+        ) {
+          isValid = false
+        } else {
+          isAllEmpty = false
+        }
+      }
+      // if (x.price || x.sell_price || x.hpp || x.discount || x.minimal_stock) {
+      //   isAllEmpty = false
+      // }
+      // if (!x.price) {
+      //   isValid = false
+      // }
+
+      /**
+       * jika form masih kosong, tidak create/update apapun, button submit didisable
+       */
+    })
+
+    return !isAllEmpty && isValid
+  }
+
   const selectProduct = (product: ProductByVariant | undefined) => {
     setSelectedProduct(product)
   }
@@ -136,6 +191,9 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
         form,
         setForm,
         isFormValid,
+        ref: formRef,
+        checkForm,
+        priceSellRef,
       }}
     >
       <FormikProvider value={formikPriceForm}>{children}</FormikProvider>
@@ -145,4 +203,4 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
 
 const useProductPrice = () => useContext(PriceContext)
 
-export {PriceProvider, useProductPrice}
+export { PriceProvider, useProductPrice }

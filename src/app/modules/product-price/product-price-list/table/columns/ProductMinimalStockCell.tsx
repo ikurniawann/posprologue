@@ -1,14 +1,14 @@
-import {FC, useMemo} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
-import {ProductByVariant} from '../../../core/_models'
-import {ProductMinimalStockCellItem} from '../../components/price/ProductMinimalStockCellItem'
+import { FC, useMemo } from 'react'
+import { useProductPrice } from '../../../core/PriceProvider'
+import { ProductByVariant } from '../../../core/_models'
+import { ProductMinimalStockCellItem } from '../../components/price/ProductMinimalStockCellItem'
 
 type Props = {
   product: any
 }
 
-const ProductMinimalStockCell: FC<Props> = ({product}) => {
-  const {form, setForm} = useProductPrice()
+const ProductMinimalStockCell: FC<Props> = ({ product }) => {
+  const { form, setForm, ref } = useProductPrice()
   const combination = product.combination.find((x) => x.sku === product.alt_combination?.sku)
 
   const currentCombination = useMemo(() => {
@@ -18,27 +18,34 @@ const ProductMinimalStockCell: FC<Props> = ({product}) => {
 
   const onChange = (e) => {
     const copyForm = form.slice(0)
-    setForm(
-      copyForm.map((x) => {
-        if (x.product_variant_sku === combination.sku) {
-          return {...x, minimal_stock: e.target.value}
-        }
+    ref.current = copyForm.map((x) => {
+      if (x.product_variant_sku === combination.sku) {
+        return { ...x, minimal_stock: e.target.value }
+      }
 
-        return x
-      })
-    )
+      return x
+    })
+    // setForm(
+    //   copyForm.map((x) => {
+    //     if (x.product_variant_sku === combination.sku) {
+    //       return { ...x, minimal_stock: e.target.value }
+    //     }
+    //
+    //     return x
+    //   })
+    // )
   }
 
   const renderPriceSet = () => {
     if (currentCombination?.price_guid) {
       return (
-        <span className='text-success' style={{fontSize: 10}}>
+        <span className='text-success' style={{ fontSize: 10 }}>
           Minimal stock sudah diset
         </span>
       )
     }
     return (
-      <span className='text-danger' style={{fontSize: 10}}>
+      <span className='text-danger' style={{ fontSize: 10 }}>
         Minimal stock belum diset
       </span>
     )
@@ -55,7 +62,7 @@ const ProductMinimalStockCell: FC<Props> = ({product}) => {
         ))}
       </div> */}
       <input
-        className='form-control py-2'
+        className='form-control py-3'
         value={currentCombination?.minimal_stock}
         onChange={onChange}
       />
@@ -64,4 +71,4 @@ const ProductMinimalStockCell: FC<Props> = ({product}) => {
   )
 }
 
-export {ProductMinimalStockCell}
+export { ProductMinimalStockCell }

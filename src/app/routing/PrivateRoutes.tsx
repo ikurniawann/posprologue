@@ -107,9 +107,7 @@ const PrivateRoutes = () => {
   const RawMaterialPricePage = lazy(
     () => import('../modules/raw-material-price/RawMaterialPricePage')
   )
-  const StockCardPage = lazy(
-    () => import('../modules/stock-card/StockCardPage')
-  )
+  const StockCardPage = lazy(() => import('../modules/stock-card/StockCardPage'))
   const PurchaseOrderPage = lazy(() => import('../modules/purchase-order/PurchaseOrderPage'))
   const StoreRequestPage = lazy(() => import('../modules/store-request/StoreRequestPage'))
   const StoreRequestApprovalPage = lazy(
@@ -144,11 +142,14 @@ const PrivateRoutes = () => {
   const MembershipLevelPage = lazy(() => import('../modules/membership-level/MembershipLevelPage'))
   const RedeemPointPage = lazy(() => import('../modules/redeem-point/RedeemPointPage'))
   const VoucherPage = lazy(() => import('../modules/voucher/VoucherPage'))
-  const RedeemPointHistoryPage = lazy(() => import('../modules/redeem-point-history/RedeemPointHistoryPage'))
+  const RedeemPointHistoryPage = lazy(
+    () => import('../modules/redeem-point-history/RedeemPointHistoryPage')
+  )
   const VoucherCategoryPage = lazy(() => import('../modules/voucher-category/VoucherCategoryPage'))
   const ResetPointPage = lazy(() => import('../modules/reset-point/ResetPointPage'))
   const RewardPointPage = lazy(() => import('../modules/reward-point/RewardPointPage'))
   const MembershipTypePage = lazy(() => import('../modules/membership_type/MembershipTypePage'))
+  const SalesByOutletPage = lazy(() => import('../modules/sales-by-outlet/SalesByOutletPage'))
 
   return (
     <Routes>
@@ -170,6 +171,7 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <SalesPaymentChannelPage />
               <SalesByProductPage />
+              <SalesByOutletPage />
             </SuspensedView>
           }
         />
@@ -410,7 +412,7 @@ const PrivateRoutes = () => {
   )
 }
 
-const SuspensedView: FC<WithChildren> = ({children}) => {
+const SuspensedView: FC<WithChildren> = ({ children }) => {
   const baseColor = getCSSVariableValue('--bs-primary')
   TopBarProgress.config({
     barColors: {
@@ -423,4 +425,3 @@ const SuspensedView: FC<WithChildren> = ({children}) => {
 }
 
 export { PrivateRoutes }
-
