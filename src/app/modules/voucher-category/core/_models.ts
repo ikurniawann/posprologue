@@ -24,7 +24,7 @@ export interface VoucherCategory {
 
 export type VoucherCategoryQueryResponse = BaseResponse<Array<VoucherCategory>>
 
-export const initialFilter: BaseRequest<FilterVoucherCategory> = {
+export const initialFilterVoucherCategory: BaseRequest<FilterVoucherCategory> = {
   filter: {
     set_voucher_category_id: false,
     guid: "",

@@ -12,6 +12,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useQuery } from 'react-query'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { formatRupiah, removeDots } from '@/app/utils'
+import { toast } from 'react-toastify'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 
 const rewardPointScheme = Yup.object().shape({
   type_rule: Yup.string().required('Type Rule tidak boleh kosong'),
@@ -90,17 +92,33 @@ const RedeemPointForm = () => {
       if (!id) {
         createRedeemPoint(values)
           .then((data) => {
-            navigate('/crm/rule/redeem-point/list')
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/crm/rule/redeem-point/list')
+              return
+            }
+
+            toast.error(data?.response?.message_en)
           })
-          .catch((err) => console.error(err))
+          .catch((err) => {
+            console.error(err)
+            toast.error(err?.response?.data?.message)
+          })
         return
       }
 
       updateRedeemPoint(id, values)
         .then((data) => {
-          navigate('/crm/rule/redeem-point/list')
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/crm/rule/redeem-point/list')
+            return
+          }
+
+          toast.error(data?.response?.message_en)
         })
-        .catch((err) => console.error(err))
+        .catch((err) => {
+          console.error(err)
+          toast.error(err?.response?.data?.message)
+        })
     },
   })
 
