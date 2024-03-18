@@ -23,6 +23,8 @@ import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker
 import clsx from 'clsx'
 import { RewardPoint } from '../../core/_models'
 import { RewardPointTermConditionForm } from './RewardPointTermConditionForm'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { toast } from 'react-toastify'
 
 const rewardPointScheme = Yup.object().shape({
   type_rule: Yup.string().required('Type Rule tidak boleh kosong'),
@@ -119,17 +121,33 @@ const RewardPointForm = () => {
       if (!id) {
         createRewardPoint(values)
           .then((data) => {
-            navigate('/crm/rule/reward-point/list')
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/crm/rule/reward-point/list')
+              return
+            }
+  
+            toast.error(data?.response?.message_en)
           })
-          .catch((err) => console.error(err))
+          .catch((err) => {
+            console.error(err)
+            toast.error(err?.response?.data?.message)
+          })
         return
       }
 
       updateRewardPoint(id, values)
         .then((data) => {
-          navigate('/crm/rule/reward-point/list')
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/crm/rule/reward-point/list')
+            return
+          }
+
+          toast.error(data?.response?.message_en)
         })
-        .catch((err) => console.error(err))
+        .catch((err) => {
+          console.error(err)
+          toast.error(err?.response?.data?.message)
+        })
     },
   })
 

@@ -9,7 +9,7 @@ import {
   WITPaginationState,
 } from '@/_metronic/helpers'
 import {useQueryRequest} from './QueryRequestProvider'
-import {VoucherCategory, FilterVoucherCategory, initialFilter} from './_models'
+import {VoucherCategory, FilterVoucherCategory, initialFilterVoucherCategory} from './_models'
 import {getVoucherCategorys} from './_requests'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
@@ -17,7 +17,7 @@ import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 /**
  * Begin: Initial Values
  */
-export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilter}
+export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilterVoucherCategory}
 
 /**
  * Begin: Response Context

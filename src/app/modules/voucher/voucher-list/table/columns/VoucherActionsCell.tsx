@@ -26,7 +26,7 @@ const VoucherActionsCell: FC<Props> = ({id}) => {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.CUSTOMER_LIST}-${JSON.stringify(request)}`])
+      queryClient.invalidateQueries([`${QUERIES.VOUCHER_LIST}-${JSON.stringify(request)}`])
     },
   })
 
