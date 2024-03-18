@@ -47,7 +47,7 @@ const PriceProvider: FC<WithChildren> = ({ children }) => {
   const [form, setForm] = useState<any[]>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>()
 
-  const formRef = useRef<any>()
+  const formRef = useRef<any>(null)
   const priceSellRef = useRef<any>()
 
   const formikPriceForm = useFormik({
@@ -106,7 +106,9 @@ const PriceProvider: FC<WithChildren> = ({ children }) => {
       })
 
       setForm(forms)
-      formRef.current = forms
+      if (!formRef.current) {
+        formRef.current = forms
+      }
       formikPriceForm.setFieldValue('data', forms)
     }
   }, [response])
