@@ -59,6 +59,7 @@
     "socicon": "3.0.5",
     "sweetalert2": "^11.7.31",
     "sweetalert2-react-content": "^5.0.7",
+    "xlsx": "^0.18.5",
     "yup": "^1.0.0"
   },
   "devDependencies": {

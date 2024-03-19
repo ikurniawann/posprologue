@@ -1,76 +1,86 @@
 import { isNotEmpty, KTIcon, QUERIES } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
 import { initialFilterProvince } from '@/app/core/commons/province/_models'
 import { getProvince } from '@/app/core/commons/province/_requests'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { mediaUpload } from '@/app/core/media/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { useFormik } from 'formik'
 import moment from 'moment'
 import { useCallback, useEffect, useState } from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useDropzone } from 'react-dropzone'
 import { useQuery } from 'react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { createVoucher, getVoucherById, updateVoucher } from '../../core/_requests'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { initialVoucherHistory } from '../../core/_models'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import clsx from 'clsx'
+import { Voucher } from '../../core/_models'
+import { getVoucherCategorys } from '@/app/modules/voucher-category/core/_requests'
+import { initialFilterVoucherCategory } from '@/app/modules/voucher-category/core/_models'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { VoucherTermConditionForm } from './VoucherTermConditionForm'
+import { toast } from 'react-toastify'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 
 const customerScheme = Yup.object().shape({
-  outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
-  full_name: Yup.string().required('Fullname tidak boleh kosong'),
-  gender: Yup.string().required('Gender tidak boleh kosong'),
+  voucher_category_id: Yup.string().required('Voucher Category tidak boleh kosong'),
+  voucher_type: Yup.string().required('Voucher Type tidak boleh kosong'),
+  name: Yup.string().required('Name tidak boleh kosong'),
+  code_voucher: Yup.string().required('Code Voucher tidak boleh kosong'),
+  description: Yup.string().required('Description tidak boleh kosong'),
+  type_value: Yup.string().required('Type Value tidak boleh kosong'),
+  voucher_value: Yup.string().required('Voucher Value tidak boleh kosong'),
 })
 
-const customerInitialValue = {
-  outlet_guid: '',
-  outlet_name: '',
-  customer_type_guid: '62574c19-c2aa-41c7-886d-83264aed70cf',
-  // customer_type_guid: '1',
-  full_name: '',
-  phone_number: '',
-  email: '',
-  profile_picture: '',
-  date_of_birth: '',
-  gender: '',
-  main_address: '',
-  additional_address: [
-    {
-      address: '',
-    },
-  ],
-  province: '',
-  city: '',
-  membership_status: 'Non Active',
-  membership_level: 'Gold',
-  referal_code: 'EXAMPLE001',
-  downline: 'jhon doe',
-  point: 0,
+const customerInitialValue: Voucher = {
+  voucher_category_id: '',
+  voucher_type: '',
+  name: '',
+  code_master: '',
+  code_voucher: '',
+  exchange_point: 0,
+  image_url: '',
+  description: '',
+  start_claim_date: '2024-03-01T00:00:00Z',
+  end_claim_date: '2024-03-30T23:59:59Z',
+  expired_date: '2024-06-30T23:59:59Z',
+  limit_user: 0,
+  rule_days: [],
+  rule_terms_condition: [],
+  terms_and_condition: [],
+  type_value: '',
+  voucher_value: '',
+  stock: 0,
+  is_show: false,
+  status: true
 }
 
 const optionsVoucherType = [
-  { value: 'Discount', label: 'Discount' },
-  { value: 'Buy X Get X', label: 'Buy X Get X' },
-  { value: 'Complimentary', label: 'Complimentary' },
+  { value: 'Claim', label: 'Claim' },
+  { value: 'Reward', label: 'Reward' },
 ]
 
-const optionsVoucherCategory = [
-  { value: 'Category 1', label: 'Category 1' },
-  { value: 'Category 2', label: 'Category 2' },
-  { value: 'Category 3', label: 'Category 3' },
+const exchangeType = [
+  { value: 'Nominal', label: 'Nominal' },
+  { value: 'Percentage', label: 'Percentage' },
 ]
 
-type DatePickerProps = {
-  start: moment.Moment
-  end: moment.Moment
-}
+const typeValue = [
+  { value: 'Nominal', label: 'Nominal' },
+  { value: 'Percentage', label: 'Percentage' },
+  { value: 'Text', label: 'Text' },
+]
+
+const optionsRuleDays = [
+  { value: 'Monday', label: 'Senin' },
+  { value: 'Tuesday', label: 'Selasa' },
+  { value: 'Wednesday', label: 'Rabu' },
+  { value: 'Thursday', label: 'Kamis' },
+  { value: 'Friday', label: "Jum'at" },
+  { value: 'Saturday', label: 'Sabtu' },
+  { value: 'Sunday', label: 'Minggu' },
+]
 
 const VoucherForm = () => {
   const location = useLocation()
@@ -81,20 +91,14 @@ const VoucherForm = () => {
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-  const [state, setState] = useState<DatePickerProps>({
-    start: moment().subtract(5, 'days'),
-    end: moment(),
-  })
-  const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
+  const [fromDate, setFromDate] = useState<moment.Moment>()
+  const [toDate, setToDate] = useState<moment.Moment>()
+  const [expiredDate, setExpiredDate] = useState<moment.Moment>()
 
-  const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({start, end})
-  }
-  const {start, end} = state
-  const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
+  const [ruleTermsCondition, setRuleTermsCondition] = useState<any>([])
 
   const { data: response } = useQuery(
-    `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
+    `${QUERIES.VOUCHER_LIST}-voucher-${id}`,
     () => {
       return getVoucherById(id)
     },
@@ -104,19 +108,20 @@ const VoucherForm = () => {
     }
   )
 
-  const loadOutlet = async (inputValue: any, page: number) => {
+  const loadVoucherCategory = async (inputValue: any, page: number) => {
     try {
-      const requestBody = initialFilterOutlet
+      const requestBody = initialFilterVoucherCategory
       requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
+      requestBody!.filter!.name = inputValue ? inputValue : ''
       requestBody!.limit = 10
-      const data = await getOutletDropdown(requestBody)
+      requestBody!.page = page
+      const data = await getVoucherCategorys(requestBody)
 
       // Transform data to options format expected by react-select
       const options =
         data.response?.data?.map((item) => ({
           value: item.guid,
-          label: item.name,
+          label: item?.name,
         })) || []
 
       return {
@@ -135,99 +140,9 @@ const VoucherForm = () => {
     }
   }
 
-  const loadOptionsOutlet: any = async (q, _, additional) => {
+  const loadOptionsVoucherCategory: any = async (q, _, additional) => {
     const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadOutlet(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
-
-  const loadProvince = async (inputValue: any, page: number) => {
-    try {
-      const requestBody = initialFilterProvince
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      requestBody!.page = page
-      const data = await getProvince(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.provinsi_id,
-          label: item.name,
-        })) || []
-
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsProvince: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadProvince(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
-
-  const loadCity = async (inputValue: any, page: number) => {
-    try {
-      const requestBody = initialFilterCity
-      requestBody!.filter!.set_name = inputValue !== ''
-      requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      requestBody!.page = page
-      const data = await getCity(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.city_id,
-          label: item.name,
-        })) || []
-
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsCity: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadCity(q, page)
+    const { options: responseOptions, hasMore } = await loadVoucherCategory(q, page)
 
     return {
       options: responseOptions,
@@ -253,6 +168,13 @@ const VoucherForm = () => {
     }
   }
 
+  const isAllSelected = () => {
+
+    const all_selected = (values.rule_days ?? []).length === 7
+
+    return all_selected
+  }
+
   const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
     validationSchema: customerScheme,
     initialValues: customerInitialValue,
@@ -261,26 +183,50 @@ const VoucherForm = () => {
         try {
           const preview = selectedFile.file
           const data = await mediaUpload(preview)
-          values.profile_picture = data.data.url!
+          values.image_url = data.data.url!
         } catch (error) {
           console.log(error)
         }
       }
 
+      const start_init = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
+      const end_init = moment().format('YYYY-MM-DD') + 'T23:59:59.000Z'
+      
+      values.start_claim_date = fromDate ? fromDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : start_init
+      values.end_claim_date =  toDate ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
+      values.expired_date =  expiredDate ? expiredDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
+
       if (!id) {
         createVoucher(values)
           .then((data) => {
-            navigate('/sales-marketing/customer/list')
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/crm/voucher/list')
+              return
+            }
+
+            toast.error(data?.response?.message_en)
+
           })
-          .catch((err) => console.error(err))
+          .catch((err) => {
+            console.error(err)
+            toast.error(err?.response?.data?.message)
+          })
         return
       }
 
       updateVoucher(id, values)
         .then((data) => {
-          navigate('/sales-marketing/customer/list')
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/crm/voucher/list')
+            return
+          }
+
+          toast.error(data?.response?.message_en)
         })
-        .catch((err) => console.error(err))
+        .catch((err) => {
+          console.error(err)
+          toast.error(err?.response?.data?.message)
+        })
     },
   })
 
@@ -288,25 +234,40 @@ const VoucherForm = () => {
     if (response) {
       const data = response?.response?.data
       setValues({
-        outlet_guid: data?.outlet_guid || '',
-        outlet_name: data?.outlet_data?.name || '',
-        customer_type_guid: data?.customer_type_guid || '1',
-        full_name: data?.full_name || '',
-        phone_number: data?.phone_number || '',
-        email: data?.email || '',
-        profile_picture: data?.profile_picture || '',
-        date_of_birth: data?.date_of_birth || '',
-        gender: data?.gender || '',
-        main_address: data?.main_address || '',
-        additional_address: data?.additional_address || [],
-        province: data?.province || '',
-        city: data?.city || '',
-        membership_status: 'Non Active',
-        membership_level: 'silver',
-        referal_code: 'EXAMPLE001',
-        downline: '',
-        point: 0,
+        voucher_category_id: data?.voucher_category_id || '',
+        voucher_category: data?.voucher_category,
+        voucher_type: data?.voucher_type || '',
+        name: data?.name || '',
+        code_master: data?.code_master || '',
+        code_voucher: data?.code_voucher || '',
+        exchange_point: data?.exchange_point || 0,
+        image_url: data?.image_url || '',
+        description: data?.description || '',
+        start_claim_date: data?.start_claim_date || '',
+        end_claim_date: data?.end_claim_date || '',
+        expired_date: data?.expired_date || '',
+        limit_user: data?.limit_user || 0,
+        rule_days: data?.rule_days || [],
+        terms_and_condition: data?.rule_terms_condition || [],
+        type_value: data?.type_value || '',
+        voucher_value: data?.voucher_value || '',
+        stock: data?.stock || 0,
+        is_show: data?.is_show,
+        status: data?.status
       })
+
+      if(data?.start_claim_date){
+        setFromDate(moment(data?.start_claim_date))
+      }
+
+      if(data?.end_claim_date){
+        setToDate(moment(data?.end_claim_date))
+      }
+      
+      if(data?.expired_date){
+        setExpiredDate(moment(data?.expired_date))
+      }
+      
     }
   }, [response])
 
@@ -348,8 +309,8 @@ const VoucherForm = () => {
           <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
             <div className='card card-flush py-4'>
               <div className='card-header'>
-                <div className='card-title'>
-                  <h2>Profile Picture</h2>
+                <div className='card-title required'>
+                  <h2>Picture</h2>
                 </div>
               </div>
               <div className='card-body text-center pt-0'>
@@ -364,10 +325,10 @@ const VoucherForm = () => {
                   data-kt-image-input='true'
                 >
                   <div className='image-input-wrapper w-150px h-150px'>
-                    {(selectedFile || values.profile_picture) && (
+                    {(selectedFile || values.image_url) && (
                       <div>
                         <img
-                          src={selectedFile?.preview ?? values.profile_picture}
+                          src={selectedFile?.preview ?? values.image_url}
                           alt='Preview'
                           className=' w-150px h-150px'
                         />
@@ -428,107 +389,332 @@ const VoucherForm = () => {
             <div className='card card-flush py-4'>
               <div className='card-header'>
                 <div className='card-title'>
-                  <h2>General</h2> 
+                  <h2>General</h2>
                 </div>
               </div>
               <div className='card-body pt-0'>
                 <div className='row'>
-                <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
+                    <label className='required form-label'>Voucher Category</label>
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadOptionsVoucherCategory}
+                      placeholder='Select Voucher Category'
+                      isDisabled={isReadOnly}
+                      value={
+                        values.voucher_category
+                          ? { label: values.voucher_category?.name, value: values.voucher_category?.guid }
+                          : null
+                      }
+                      onChange={(e: any) => setValues({ ...values, voucher_category: { guid: e.value, name: e.label }, voucher_category_id: e.value })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
                     <label className='required form-label'>Voucher Type</label>
                     <DropdownSelect
                       options={optionsVoucherType}
                       placeholder='Voucher Type'
-                      // isValid={!Boolean(errors?.membership_level)}
-                      // errorMessage={errors?.membership_level}
-                      // isDisabled={isReadOnly}
-                      // value={values.membership_level ? { label: values.membership_level, value: values.membership_level } : null}
-                      // onChange={(e: any) => setValues({ ...values, membership_level: e.label })}
+                      isValid={!Boolean(errors?.voucher_type)}
+                      errorMessage={errors?.voucher_type}
+                      isDisabled={isReadOnly}
+                      value={values.voucher_type ? { label: values.voucher_type, value: values.voucher_type } : null}
+                      onChange={(e: any) => setValues({ ...values, voucher_type: e.label })}
                     />
                   </div>
-                <div className='col-6 mb-10'>
-                    <label className='required form-label'>Voucher Category</label>
-                    <DropdownSelect
-                      options={optionsVoucherCategory}
-                      isMulti
-                      placeholder='Voucher Category'
-                      // isValid={!Boolean(errors?.membership_level)}
-                      // errorMessage={errors?.membership_level}
-                      // isDisabled={isReadOnly}
-                      // value={values.membership_level ? { label: values.membership_level, value: values.membership_level } : null}
-                      // onChange={(e: any) => setValues({ ...values, membership_level: e.label })}
-                    />
-                  </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
                     <InputGroup
                       label='Name'
-                      isValid={!Boolean(errors?.full_name)}
-                      errorMessage={errors?.full_name}
-                      value={values.full_name}
-                      onChange={handleChange('full_name')}
-                      onBlur={handleBlur('full_name')}
+                      isValid={!Boolean(errors?.name)}
+                      errorMessage={errors?.name}
+                      value={values.name}
+                      onChange={handleChange('name')}
+                      onBlur={handleBlur('name')}
                       readOnly={isReadOnly}
                     />
                   </div>
-                  <div className='col-6 mb-10'>
-                  <label className='form-label fs-6 fw-bold'>Periode</label>
-              <DateRangePicker
-                initialSettings={{
-                  startDate: new Date(),
-                  endDate: new Date(),
-                  ranges: {
-                    Today: [moment().toDate(), moment().toDate()],
-                    Yesterday: [
-                      moment().subtract(1, 'days').toDate(),
-                      moment().subtract(1, 'days').toDate(),
-                    ],
-                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
-                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
-                    'This Month': [
-                      moment().startOf('month').toDate(),
-                      moment().endOf('month').toDate(),
-                    ],
-                    'Last Month': [
-                      moment().subtract(1, 'month').startOf('month').toDate(),
-                      moment().subtract(1, 'month').endOf('month').toDate(),
-                    ],
-                  },
-                }}
-                onCallback={handleCallback}
-              >
-                <div
-                  data-kt-daterangepicker='true'
-                  data-kt-daterangepicker-opens='left'
-                  className={clsx(
-                    'btn btn-sm fw-bold  d-flex align-items-center px-4',
-                    daterangepickerButtonClass
-                  )}
-                >
-                  <div className='text-gray-600 fw-bold'>{label}</div>
-                  <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
-                </div>
-              </DateRangePicker>
-                  </div>
-                  <div className='col-6 mb-10'>
-                    <InputGroup 
-                    type='number'
-                    label='Quota' 
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      label='Code Master'
+                      value={values.code_master}
+                      onChange={handleChange('code_master')}
+                      readOnly={isReadOnly}
+                      required={false}
                     />
                   </div>
-                  <div className='col-6 mb-10'>
-                    <InputGroup label='Status' />
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      label='Code Voucher'
+                      isValid={!Boolean(errors?.code_voucher)}
+                      errorMessage={errors?.code_voucher}
+                      value={values.code_voucher}
+                      onChange={handleChange('code_voucher')}
+                      onBlur={handleBlur('code_voucher')}
+                      readOnly={isReadOnly}
+                    />
                   </div>
-                  <div className='col-6 mb-10'>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      type='number'
+                      label='Exchange Point'
+                      value={values.exchange_point}
+                      onChange={handleChange('exchange_point')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
                     <InputTextAreaGroup
                       label='Description'
-                      required={false}
+                      isValid={!Boolean(errors?.description)}
+                      errorMessage={errors?.description}
                       disabled={isReadOnly}
-                    // value={values.remarks}
-                    // onChange={(e: any) => setValues({ ...values, remarks: e.target.value })}
+                      value={values.description}
+                      onChange={(e: any) => setValues({ ...values, description: e.target.value })}
                     />
                   </div>
+                  {/* <div className='col-4 mb-10'>
+                    <label className='required form-label'>Exchange Type</label>
+                    <DropdownSelect
+                      options={exchangeType}
+                      placeholder='Exchange Type'
+                      isValid={!Boolean(errors?.type_value)}
+                      errorMessage={errors?.voucher_type}
+                      isDisabled={isReadOnly}
+                      value={values.voucher_type ? { label: values.voucher_type, value: values.voucher_type } : null}
+                      onChange={(e: any) => setValues({ ...values, voucher_type: e.label })}
+                    />
+                  </div> */}
+                  <div className='col-4 mb-10'>
+                    <label className='form-label'>Start Claim Date</label>
+                    <div className='d-flex align-items-center position-relative w-100'>
+                      <SingleDatePicker
+                        startDate={moment().format('MM/DD/yyyy HH:mm')}
+                        placeholder='Select Date From'
+                        timePicker
+                        onCallback={(start) => {
+                          setFromDate(start)
+                        }}
+                        customInput={
+                          <div className='position-relative w-100'>
+                            <span
+                              className={clsx('form-control w-100 pe-10')}
+                              style={{ zIndex: 1 }}
+                            >
+                              {fromDate
+                                ? fromDate.format('DD MMMM yyyy hh:mm A')
+                                : moment().local().format('DD MMMM yyyy 00:00') + ' AM'}
+                            </span>
+                            <input
+                              type='text'
+                              className='position-absolute form-control w-100 h-100 pe-10'
+                              style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                              readOnly={true}
+                            />
+                          </div>
+                        }
+                      />
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                    </div>
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='form-label'>End Claim Date</label>
+                    <div className='d-flex align-items-center position-relative w-100'>
+                      <SingleDatePicker
+                        startDate={moment().format('MM/DD/yyyy HH:mm')}
+                        placeholder='Select Date To'
+                        timePicker
+                        onCallback={(to) => {
+                          setToDate(to)
+                        }}
+                        customInput={
+                          <div className='position-relative w-100'>
+                            <span
+                              className={clsx('form-control w-100 pe-10')}
+                              style={{ zIndex: 1 }}
+                            >
+                              {toDate
+                                ? toDate.format('DD MMMM yyyy hh:mm A')
+                                : moment().local().format('DD MMMM yyyy 23:59') + ' PM'}
+                            </span>
+                            <input
+                              type='text'
+                              className='position-absolute form-control w-100 h-100 pe-10'
+                              style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                              readOnly={true}
+                            />
+                          </div>
+                        }
+                      />
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                    </div>
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='form-label'>Expired Date</label>
+                    <div className='d-flex align-items-center position-relative w-100'>
+                      <SingleDatePicker
+                        startDate={moment().format('MM/DD/yyyy HH:mm')}
+                        placeholder='Select Date To'
+                        timePicker
+                        onCallback={(to) => {
+                          setExpiredDate(to)
+                        }}
+                        customInput={
+                          <div className='position-relative w-100'>
+                            <span
+                              className={clsx('form-control w-100 pe-10')}
+                              style={{ zIndex: 1 }}
+                            >
+                              {expiredDate
+                                ? expiredDate.format('DD MMMM yyyy hh:mm A')
+                                : moment().local().format('DD MMMM yyyy 23:59') + ' PM'}
+                            </span>
+                            <input
+                              type='text'
+                              className='position-absolute form-control w-100 h-100 pe-10'
+                              style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                              readOnly={true}
+                            />
+                          </div>
+                        }
+                      />
+                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                    </div>
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      type='number'
+                      label='Limit User'
+                      value={values.limit_user}
+                      onChange={handleChange('limit_user')}
+                      readOnly={isReadOnly}
+                      required={false}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      type='number'
+                      label='Stock'
+                      isValid={!Boolean(errors?.stock)}
+                      errorMessage={errors?.stock}
+                      value={values.stock}
+                      onChange={handleChange('stock')}
+                      onBlur={handleBlur('stock')}
+                      readOnly={isReadOnly}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <label className='form-label'>Type Value</label>
+                    <DropdownSelect
+                      options={typeValue}
+                      placeholder='Type Value'
+                      isValid={!Boolean(errors?.type_value)}
+                      errorMessage={errors?.type_value}
+                      isDisabled={isReadOnly}
+                      value={values.type_value ? { label: values.type_value, value: values.type_value } : null}
+                      onChange={(e: any) => setValues({ ...values, type_value: e.label })}
+                    />
+                  </div>
+                  <div className='col-4 mb-10'>
+                    <InputGroup
+                      label='Voucher Value'
+                      isValid={!Boolean(errors?.voucher_value)}
+                      errorMessage={errors?.voucher_value}
+                      value={values.voucher_value}
+                      onChange={handleChange('voucher_value')}
+                      onBlur={handleBlur('voucher_value')}
+                    />
+                  </div>
+                  <div className='col-12 mb-10'>
+                    <label className='form-label'>Rule Days</label>
+                    <div className='form-check form-check-custom form-check-solid me-5'>
+                      <>
+                        <input
+                          disabled={isReadOnly}
+                          className='form-check-input'
+                          type='checkbox'
+                          checked={isAllSelected()}
+                          onChange={
+                            () =>
+                              isAllSelected() ?
+                                setValues({ ...values, rule_days: [] }) :
+                                setValues({
+                                  ...values, rule_days: optionsRuleDays.map((item) => ({
+                                    day: item.value,
+                                  }))
+                                })}
+                        />
+                        <label className='form-check-label fw-bold me-3' htmlFor='inlineCheckbox1'>
+                          All
+                        </label>
+                      </>
+                      {optionsRuleDays.map((item) => {
 
+                        const is_checked = Boolean(values?.rule_days?.find((itemRule) => itemRule.day === item.value))
+
+                        return <>
+                          <input
+                            disabled={isReadOnly}
+                            className='form-check-input'
+                            type='checkbox'
+                            checked={is_checked}
+                            onChange={
+                              () => setValues(
+                                {
+                                  ...values,
+                                  // jika is checked true maka hapus checklist, jika is checked false maka add to checklist
+                                  rule_days: is_checked ?
+                                    values.rule_days?.filter((itemRule) => itemRule.day !== item.value) :
+                                    [...values.rule_days!, { day: item.value }]
+                                }
+                              )
+                            }
+                          />
+                          <label className='form-check-label fw-bold me-3' htmlFor='inlineCheckbox1'>
+                            {item.label}
+                          </label>
+                        </>
+                      })}
+                    </div>
+                  </div>
+                  <div className='col-2 mb-10'>
+                    <label className={'required form-label'}>Status</label>
+                    <div className='switch switch-icon'>
+                      <div className='form-check form-check-custom form-check-solid form-switch mb-2'>
+                        <input
+                          disabled={isReadOnly}
+                          className='form-check-input'
+                          type='checkbox'
+                          name='layout-builder[layout][aside][minimize]'
+                          checked={values.status}
+                          onChange={() => setValues({ ...values, status: !values.status })}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className='col-2 mb-10'>
+                    <label className={'required form-label'}>Show</label>
+                    <div className='switch switch-icon'>
+                      <div className='form-check form-check-custom form-check-solid form-switch mb-2'>
+                        <input
+                          disabled={isReadOnly}
+                          className='form-check-input'
+                          type='checkbox'
+                          name='layout-builder[layout][aside][minimize]'
+                          checked={values.is_show}
+                          onChange={() => setValues({ ...values, is_show: !values.is_show })}
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </div>
+            <div className='col-12 mb-10'>
+              <VoucherTermConditionForm
+                currents={ruleTermsCondition}
+                onChange={(value: any) => {
+                  setValues({ ...values, rule_terms_condition: value })
+                }}
+              />
             </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>

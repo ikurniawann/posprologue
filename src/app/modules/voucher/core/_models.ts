@@ -1,145 +1,77 @@
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 
-export interface Voucher {
-  city?: string
-  guid?: string
-  email?: string
-  gender?: string
-  status?: string
-  province?: string
-  full_name?: string
-  outlet_data?: OutletData
-  outlet_guid?: string
-  main_address?: string
-  phone_number?: string
-  date_of_birth?: string
-  profile_picture?: string
-  additional_address?: AdditionalAddress[]
-  customer_type_data?: VoucherTypeData
-  customer_type_guid?: string
-}
-
-export interface AdditionalAddress {
-  address: string
-}
-
-export interface VoucherTypeData {
-  guid?: string
-  name?: string
-  created_at?: string
-  created_by?: string
-  updated_at?: string
-  updated_by?: string
-}
-
-export interface OutletData {
-  area?: string
-  guid?: string
-  name?: string
-  email?: string
-  address?: string
-  city_id?: string
-  brand_id?: string
-  group_id?: string
-  city_name?: string
-  image_url?: null
-  region_id?: string
-  brand_name?: string
-  created_at?: Date
-  created_by?: string
-  group_name?: string
-  updated_at?: Date
-  updated_by?: string
-  url_tiktok?: string
-  description?: string
-  outlet_code?: string
-  region_name?: string
-  url_website?: string
-  phone_number?: string
-  url_instagram?: string
-}
-
 export interface FilterVoucher {
-  set_outlet_guid?: boolean
-  outlet_guid?: any[]
-  set_customer_type_guid?: boolean
-  customer_type_guid?: any[]
-  set_full_name?: boolean
-  full_name?: string
-  set_phone_number?: boolean
-  phone_number?: string
-  set_email?: boolean
-  email?: string
-  set_gender?: boolean
-  gender?: any[]
-  set_date_of_birth?: boolean
-  start_date?: string
-  end_date?: string
-  set_status?: boolean
-  status?: any[]
+  set_voucher_guid?: boolean;
+  guid?: string;
+  set_voucher_category_guid?: boolean;
+  voucher_category_guid?: any[];
+  set_name?: boolean;
+  name?: string;
+  set_code_voucher?: boolean;
+  code_voucher?: string;
+  set_status?: boolean;
+  status?: boolean;
 }
+export interface Voucher {
+  guid?: string;
+  voucher_category_id?: string;
+  voucher_category?: VoucherCategory;
+  voucher_type?: string;
+  name?: string;
+  code_master?: string;
+  code_voucher?: string;
+  exchange_point?: number;
+  image_url?: string;
+  description?: string;
+  start_claim_date?: any;
+  end_claim_date?: any;
+  expired_date?: any;
+  limit_user?: number;
+  rule_days?: RuleDay[];
+  rule_terms_condition?: any;
+  terms_and_condition?: any;
+  type_value?: string;
+  voucher_value?: string;
+  stock?: number;
+  is_show?: boolean;
+  status?: boolean;
+  created_at?: Date;
+  created_by?: string;
+  updated_at?: Date;
+  updated_by?: string;
+}
+
+export interface RuleDay {
+  day?: string;
+}
+
+export interface VoucherCategory {
+  guid?: string;
+  name?: string;
+  description?: string;
+  image_url?: string;
+  status?: boolean;
+}
+
 
 export type VoucherQueryResponse = BaseResponse<Array<Voucher>>
 
 export const initialFilter: BaseRequest<FilterVoucher> = {
   filter: {
-    set_outlet_guid: false,
-    outlet_guid: [], // ARRAY STRING OUTLET GUID
-    set_customer_type_guid: false,
-    customer_type_guid: [], // ARRAY STRING CUSTOMER TYPE GUID
-    set_full_name: false,
-    full_name: '',
-    set_phone_number: false,
-    phone_number: '',
-    set_email: false,
-    email: '',
-    set_gender: false,
-    gender: [], // ARRAY ENUM GENDER: Tidak Spesifik, Laki-laki, Perempuan
-    set_date_of_birth: false,
-    start_date: '', // FORMAT yyyy-mm-dd
-    end_date: '', // FORMAT yyyy-mm-dd
+    set_voucher_guid: false,
+    guid: '',
+    set_voucher_category_guid: false,
+    voucher_category_guid: [],
+    set_name: false,
+    name: '',
+    set_code_voucher: false,
+    code_voucher: '',
     set_status: false,
-    status: [], // ARRAY STATUS Active, Expired
+    status: false
   },
   limit: 10,
   page: 1,
   order: 'created_at',
   sort: 'DESC',
 }
-
-export const initialVoucher: Voucher = {
-  guid: '',
-  outlet_guid: '',
-  outlet_data: null!,
-  customer_type_guid: '62574c19-c2aa-41c7-886d-83264aed70cf',
-  customer_type_data: null!,
-  full_name: 'Guest',
-  phone_number: 'guest-phone-number-2',
-  email: 'guest-email-1',
-  profile_picture: null!,
-  date_of_birth: '',
-  gender: 'Laki-laki',
-  main_address: null!,
-  additional_address: null!,
-  province: '',
-  city: '',
-  status: 'Active',
-}
-
-export const initialVoucherHistory = [
-  {
-    guid: '',
-    tanggal_daftar: '1 January 2024',
-    tanggal_berakhir: '6 Juni 2024',
-    membership_status: 'Gold Member',
-    billing_information: 'Information',
-  },
-  {
-    guid: '',
-    tanggal_daftar: '1 January 2024',
-    tanggal_berakhir: '31 December 2026',
-    membership_status: 'Exclusive Member',
-    billing_information: 'Information',
-  },
-]

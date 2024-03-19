@@ -57,7 +57,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.CUSTOMER_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.REDEEM_POINT_LIST}-${JSON.stringify(request)}`,
     () => {
       return getRedeemPoints(request)
     },

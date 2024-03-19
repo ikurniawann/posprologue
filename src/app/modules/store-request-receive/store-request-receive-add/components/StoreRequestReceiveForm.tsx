@@ -18,6 +18,7 @@ import { RowDetails } from './RowDetails'
 import { updateStoreRequest } from '@/app/modules/store-request/core/_requests'
 import { updateStoreRequestTransferDetail } from '@/app/modules/store-request-transfer/core/_requests'
 import { useSwal } from '@/app/core/SwalProvider'
+import { CvSection } from './CvSection'
 
 const storeReceiveScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -93,6 +94,7 @@ const storeReceiveInitialValue: any = {
   transfer_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
   receive_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
   remark: '',
+  upload_file_url: '',
   details: [
     {
       id: uniqueId(),
@@ -143,6 +145,7 @@ const StoreRequestReceiveForm = () => {
           pic_name: values?.pic?.label,
           request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
           remarks: values?.remarks,
+          upload_file_url: values?.upload_file_url,
           details: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
             unit_large_id: x.raw_material?.unit_large_id,
@@ -350,6 +353,7 @@ const StoreRequestReceiveForm = () => {
         transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         receive_date: outputReceivedDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remark,
+        upload_file_url: data?.upload_file_url,
         details: data?.detail?.map((x) => ({
           id: x.store_request_detail_guid,
           raw_material: {
@@ -440,6 +444,7 @@ const StoreRequestReceiveForm = () => {
       received_date: values?.receive_date,
       subtotal: sumConversion,
       remarks: values?.remarks,
+      upload_file_url: values?.upload_file_url,
       status_store_request: statusRef.current
     }
 
@@ -585,6 +590,45 @@ const StoreRequestReceiveForm = () => {
                 )}
               </div>
             </div>
+            <div className='col-6'>
+                <label className='form-label'>CV</label>
+
+                <div className='pt-0'>
+                  <div className='fv-row mb-2 position-relative'>
+                    <input
+                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                      style={{ display: 'block' }}
+                      disabled={isReadOnly}
+                    />
+                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                      {!Boolean(values?.upload_file_url) && (
+                        <div className='dz-message needsclick'>
+                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>
+                          <div className='ms-4'>
+                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                              Files not available.
+                            </h3>
+                            <span className='fs-7 fw-semibold text-gray-400'>
+                              Empty files
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <div className='row'>
+                        {Boolean(values?.upload_file_url) && (
+                          <CvSection cv_file_url={values?.upload_file_url} />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className='text-muted fs-7'>
+                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                  </div>
+                </div>
+              </div>
             {/* <div className='col-md-12'>
               <label className='form-label'>Approved by</label>
             </div>

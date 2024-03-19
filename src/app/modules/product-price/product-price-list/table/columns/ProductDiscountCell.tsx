@@ -1,9 +1,10 @@
-import {FC, useMemo} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
-import {ProductByVariant} from '../../../core/_models'
-import {ProductDiscountCellItem} from '../../components/price/ProductDiscountCellItem'
-import Select, {components} from 'react-select'
+import { FC, useCallback, useMemo, useRef, useState } from 'react'
+import { useProductPrice } from '../../../core/PriceProvider'
+import { ProductByVariant } from '../../../core/_models'
+import { ProductDiscountCellItem } from '../../components/price/ProductDiscountCellItem'
+import Select, { components } from 'react-select'
 import clsx from 'clsx'
+import { CurrencyInputWithRef } from '@/_metronic/partials/content/currency-input/CurrencyInput'
 
 type Props = {
   product: any
@@ -11,7 +12,7 @@ type Props = {
 
 const discountOpts = [
   {
-    label: 'Decimal',
+    label: 'Nominal',
     value: 'decimal',
   },
   {
@@ -20,51 +21,94 @@ const discountOpts = [
   },
 ]
 
-const ProductDiscountCell: FC<Props> = ({product}) => {
-  const {form, setForm} = useProductPrice()
+const ProductDiscountCell: FC<Props> = ({ product }) => {
+  const { form, setForm, ref } = useProductPrice()
   const combination = product.combination.find((x) => x.sku === product.alt_combination?.sku)
+  const combIndex = product.combination.findIndex((x) => x.sku === product.alt_combination?.sku)
+  const inputRef = useRef<any>(null)
+  const [type, setType] = useState<any>({
+    label: 'Nominal',
+    value: 'decimal',
+  })
+
+  const calculateSellPrice = useCallback(
+    (disc: any) => {
+      let floatPrice = parseFloat(ref.current?.[combIndex]?.price)
+      if (!isNaN(floatPrice)) {
+        const discValue = disc || 0
+        let discount = discValue
+        if (type?.value === 'percent') {
+          discount = floatPrice * (discount / 100)
+        }
+
+        const sellPrice = floatPrice - discount
+        const formatted = Intl.NumberFormat('in-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          maximumFractionDigits: 9,
+        })
+          .format(sellPrice)
+          .replace('Rp', '')
+          .trim()
+        const inputEl: HTMLInputElement | null = document.getElementById(
+          `${product.alt_combination?.sku}`
+        ) as HTMLInputElement
+        if (inputEl) {
+          inputEl?.setAttribute('value', formatted)
+        }
+      }
+    },
+    [combination, combIndex, type]
+  )
 
   const currentCombination = useMemo(() => {
     const comb = form.find((x) => x.product_variant_sku === combination.sku)
+
     return comb
   }, [form])
 
-  const onChange = (e) => {
-    const copyForm = form.slice(0)
-    setForm(
-      copyForm.map((x) => {
+  const onChange = useCallback(
+    (e) => {
+      const copyForm = ref.current.slice(0)
+      ref.current = copyForm.map((x) => {
         if (x.product_variant_sku === combination.sku) {
-          return {...x, discount: e.target.value}
+          return { ...x, discount: e.target.value }
         }
 
         return x
       })
-    )
-  }
+      const disc = parseFloat(e.target.value)
+      console.log({ disc })
+      if (!isNaN(disc)) calculateSellPrice(disc)
+    },
+    [form]
+  )
 
   const onChangeType = (value) => {
-    const copyForm = form.slice(0)
-    setForm(
-      copyForm.map((x) => {
-        if (x.product_variant_sku === combination.sku) {
-          return {...x, discount_type: value}
-        }
+    const copyForm = ref.current.slice(0)
+    ref.current = copyForm.map((x) => {
+      if (x.product_variant_sku === combination.sku) {
+        return { ...x, discount_type: value }
+      }
 
-        return x
-      })
-    )
+      return x
+    })
+    setType(value)
+    inputRef.current.value = '0'
+    const disc = parseFloat(inputRef.current.value)
+    if (!isNaN(disc)) calculateSellPrice(disc)
   }
 
   const renderPriceSet = () => {
     if (currentCombination?.price_guid) {
       return (
-        <span className='text-success' style={{fontSize: 10}}>
+        <span className='text-success' style={{ fontSize: 10 }}>
           Discount sudah diset
         </span>
       )
     }
     return (
-      <span className='text-danger' style={{fontSize: 10}}>
+      <span className='text-danger' style={{ fontSize: 10 }}>
         Discount belum diset
       </span>
     )
@@ -72,20 +116,31 @@ const ProductDiscountCell: FC<Props> = ({product}) => {
 
   const renderInput = () => (
     <div className='d-flex flex-row gap-3'>
-      <div className='min-w-200px'>
-        <input
-          className='form-control py-2'
-          value={currentCombination?.discount}
-          onChange={onChange}
-        />
+      <div className='min-w-100px'>
+        {type?.value === 'decimal' ? (
+          <CurrencyInputWithRef
+            defaultValue={currentCombination?.discount}
+            ref={inputRef}
+            onChange={onChange}
+            className='mb-0'
+          />
+        ) : (
+          <input
+            className='form-control py-3'
+            // value={currentCombination?.discount}
+            ref={inputRef}
+            onChange={onChange}
+            max={100}
+          />
+        )}
       </div>
-      <div className='min-w-200px'>
+      <div className='min-w-125px'>
         <Select
           styles={{
             control: (provided) => ({
               ...provided,
               padding: 0,
-              minHeight: 36,
+              minHeight: 43,
               height: 36,
             }),
             input: (provided) => ({
@@ -117,7 +172,7 @@ const ProductDiscountCell: FC<Props> = ({product}) => {
             ),
           }}
           options={discountOpts}
-          value={currentCombination?.discount_type}
+          value={type}
           onChange={onChangeType}
         />
       </div>
@@ -140,4 +195,4 @@ const ProductDiscountCell: FC<Props> = ({product}) => {
   )
 }
 
-export {ProductDiscountCell}
+export { ProductDiscountCell }

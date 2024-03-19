@@ -31,6 +31,7 @@ export type FilterRawMaterialStockOpnameDetail = {
   raw_material_name?: string
   set_reason?: boolean
   reason?: string
+  upload_file_url?: string
 }
 
 export type RawMaterialStockOpname = {
@@ -49,6 +50,7 @@ export type RawMaterialStockOpname = {
   stock_opname_status?: string
   total_amount_before?: number
   total_amount_difference?: number
+  upload_file_url?: string
 }
 
 export type RawMaterialStockOpnameDetail = {

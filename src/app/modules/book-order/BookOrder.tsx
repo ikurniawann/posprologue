@@ -1,7 +1,7 @@
 'use client'
 
 import {capitalizeEachWord} from '@/app/utils'
-import {EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID} from '@/_metronic/helpers'
+import {EMPLOYEE_JOB_ID, findMenu, findSingleMenu, SUPERVISOR_JOB_ID} from '@/_metronic/helpers'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import moment from 'moment'
 import {FC, useEffect, useMemo, useState} from 'react'
@@ -9,6 +9,7 @@ import {Calendar as BigCalendar, momentLocalizer, Views} from 'react-big-calenda
 import withDragDrop from 'react-big-calendar/lib/addons/dragAndDrop'
 import {Spinner} from 'react-bootstrap'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
+import {useLocation} from 'react-router-dom'
 import {useAuth} from '../auth'
 import {
   Employee,
@@ -176,17 +177,21 @@ const BookOrderPage: FC = () => {
     }
   }, [outlet])
 
+  const {hasAccess} = useAuth()
+
   return (
     <ModalProvider>
       <>
         <div className='row pb-5'>
           <div className='col-3'>
-            <button
-              className='btn btn-primary mb-5 w-100'
-              onClick={() => setShowNewReservation(true)}
-            >
-              Tambah Reservasi
-            </button>
+            {hasAccess?.is_create && (
+              <button
+                className='btn btn-primary mb-5 w-100'
+                onClick={() => setShowNewReservation(true)}
+              >
+                Tambah Reservasi
+              </button>
+            )}
             {outlet && (
               <UnAssignedOrder
                 onSelectOrder={(order) => setSelectedOrder(order)}

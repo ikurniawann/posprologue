@@ -226,6 +226,7 @@ const TransferReceiveForm = () => {
             received_date: values?.receive_date,
             param_subtotal: statusRef.current === 'Finished'? paramSubtotal : 0,
             remarks: values?.remark,
+            upload_file_url: values?.upload_file_url,
             status_transfer: statusRef.current,
           } 
 
