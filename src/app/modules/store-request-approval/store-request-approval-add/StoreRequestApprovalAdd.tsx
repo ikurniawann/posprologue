@@ -23,6 +23,7 @@ const storeRequestApprovalInitialValues = {
   pic_request: null,
   request_date: moment().format('MM/DD/yyyy'),
   remarks: '',
+  upload_file_url: '',
   details: [
     {
       id: uniqueId(),
@@ -104,6 +105,7 @@ const StoreRequestApprovalAdd = () => {
         received_date: null,
         subtotal: sumQuantity.toString(),
         remarks: values?.remarks,
+        upload_file_url: values?.upload_file_url,
         status_store_request: statusRef.current === 'approved' ? 'Approved' : 'Rejected',
       }
 
@@ -271,6 +273,7 @@ const StoreRequestApprovalAdd = () => {
         pic_request: {label: data?.request_value_data?.pic_request_name, value: data?.request_value_data?.pic_request_id},
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remarks,
+        upload_file_url: data?.upload_file_url,
         details: data?.request_value_data?.detail?.map((x) => ({
           id: x.store_request_detail_guid,
           raw_material: {
@@ -372,6 +375,7 @@ const StoreRequestApprovalAdd = () => {
               received_date: null,
               subtotal: sumQuantity,  
               remarks: data?.remarks,
+              upload_file_url: data?.request_value_data?.upload_file_url,
               status_store_request: 'Approved'
             }
             

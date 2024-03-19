@@ -25,6 +25,7 @@ export type PurchaseOrderDummy = {
   created_at: string
   grand_total: number
   status: string
+  upload_file_url: string
 }
 
 export type PurchaseOrderOutletDummy = {
@@ -107,6 +108,7 @@ export type PurchaseOrder = {
   remarks?: null
   po_date?: Date
   po_details?: PoDetail[]
+  upload_file_url?: string
   created_at?: Date
   created_by?: string
   updated_at?: null

@@ -85,6 +85,7 @@ export type TransferDetail = {
   status_transfer?: string
   remark?: string
   detail?: Detail[]
+  upload_file_url?: string
   created_at?: Date
   created_by?: string
   updated_at?: Date
