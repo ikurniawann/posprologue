@@ -211,6 +211,7 @@ const TransferForm = () => {
             received_date: '',
             param_subtotal: sumConversion,
             remark: values?.remark,
+            upload_file_url: values?.upload_file_url,
             status_transfer: statusRef.current,
           }
 
@@ -236,6 +237,7 @@ const TransferForm = () => {
           received_date: '',
           param_subtotal: sumConversion,
           remark: values?.remark,
+          upload_file_url: values?.upload_file_url,
           status_transfer: statusRef.current,
           transfer_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
@@ -333,6 +335,7 @@ const TransferForm = () => {
         pic: tmp_pic_source,
         transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
+        upload_file_url: data.upload_file_url,
         details: data?.detail?.map((x) => ({
           id: x.transfer_detail_guid,
           raw_material: {

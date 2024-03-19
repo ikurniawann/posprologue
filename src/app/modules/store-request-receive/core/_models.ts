@@ -76,6 +76,7 @@ export type StoreRequestReceiveDetail = {
   subtotal?: number;
   status_store_request?: string;
   remark?: string;
+  upload_file_url?: string;
   detail?: Detail[];
   created_at?: Date;
   created_by?: string;

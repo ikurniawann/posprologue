@@ -105,6 +105,7 @@ const StoreRequestAdd = () => {
           received_date: null,
           subtotal: sumQuantity,
           remarks: values?.remarks,
+          upload_file_url: values?.upload_file_url,
           store_request_detail: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
             unit_id: x.unit.value,
@@ -204,6 +205,7 @@ const StoreRequestAdd = () => {
             received_date: null,
             subtotal: sumQuantity,  
             remarks: values?.remarks,
+            upload_file_url: values?.upload_file_url,
             status_store_request: 'Waiting for Approval'
           }
 
@@ -319,6 +321,7 @@ const StoreRequestAdd = () => {
         pic_request: { label: data?.pic_request_name, value: data?.pic_request_id },
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remark,
+        upload_file_url: data?.upload_file_url,
         details: data?.detail?.map((x) => ({
           id: x.store_request_detail_guid,
           raw_material: {

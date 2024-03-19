@@ -124,6 +124,7 @@ const PurchaseOrderAdd = () => {
             .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
           down_payment: values?.down_payment,
           remarks: values?.remarks,
+          upload_file_url: values?.upload_file_url,
           details: values?.details?.map((x) => ({
             raw_material_id: x.raw_material?.value,
             unit_large_id: x.raw_material?.unit_large_id,
@@ -310,6 +311,7 @@ const PurchaseOrderAdd = () => {
         down_payment: data?.down_payment,
         po_date: moment(data?.po_date).format('MM/DD/yyyy'),
         remarks: data?.remarks,
+        upload_file_url: data?.upload_file_url,
         details: data?.po_details?.map((x) => ({
           id: x.guid,
           raw_material: {
