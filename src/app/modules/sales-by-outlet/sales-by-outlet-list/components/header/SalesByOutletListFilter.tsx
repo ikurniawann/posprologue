@@ -1,25 +1,25 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon, KTSVG } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { initialFilterMasterData } from '@/app/core/master-data/_models'
-import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon, KTSVG} from '@/_metronic/helpers'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {initialFilterCity} from '@/app/core/commons/city/_models'
+import {getCity} from '@/app/core/commons/city/_requests'
+import {initialFilterProvince} from '@/app/core/commons/province/_models'
+import {getProvince} from '@/app/core/commons/province/_requests'
+import {initialFilterMasterData} from '@/app/core/master-data/_models'
+import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useRef, useState } from 'react'
+import {useEffect, useRef, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import Select, { components } from 'react-select'
-import { initialFilterSalesByOutlet } from '../../../core/_models'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { getReportByOutlets } from '../../../core/_requests'
-import { API_MESSAGE, RESP } from '@/_metronic/helpers/network/network-consts'
-import { utils, writeFile } from 'xlsx'
-import { capitalizeFirst } from '@/app/utils'
+import Select, {components} from 'react-select'
+import {initialFilterSalesByOutlet} from '../../../core/_models'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {getReportByOutlets} from '../../../core/_requests'
+import {API_MESSAGE, RESP} from '@/_metronic/helpers/network/network-consts'
+import {utils, writeFile} from 'xlsx'
+import {capitalizeFirst} from '@/app/utils'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -27,14 +27,14 @@ type DatePickerProps = {
 }
 
 const optionsArea = [
-  { value: 'WIB', label: 'WIB' },
-  { value: 'WITA', label: 'WITA' },
-  { value: 'WIT', label: 'WIT' },
+  {value: 'WIB', label: 'WIB'},
+  {value: 'WITA', label: 'WITA'},
+  {value: 'WIT', label: 'WIT'},
 ]
 
 const SalesByOutletListFilter = () => {
   const closeModalRef = useRef<HTMLDivElement>(null)
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilterSalesByOutlet)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().startOf('M'),
@@ -43,15 +43,15 @@ const SalesByOutletListFilter = () => {
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({ start, end })
+    setState({start, end})
     setFilterValue((prevState) => ({
       ...prevState,
-      start_date: start.format(moment.HTML5_FMT.DATE),
-      end_date: end.format(moment.HTML5_FMT.DATE),
+      date_from: start.format(moment.HTML5_FMT.DATE),
+      date_to: end.format(moment.HTML5_FMT.DATE),
     }))
   }
 
-  const { start, end } = state
+  const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   useEffect(() => {
@@ -225,7 +225,8 @@ const SalesByOutletListFilter = () => {
           utils.book_append_sheet(wb, wsAos)
           writeFile(
             wb,
-            `SALES BY OUTLET - [${filterValue.date_from} - ${filterValue.date_to
+            `SALES BY OUTLET - [${filterValue.date_from} - ${
+              filterValue.date_to
             }] - ${moment().valueOf()}.xlsx`
           )
         }
@@ -388,13 +389,13 @@ const SalesByOutletListFilter = () => {
           (filterValue.area! ?? []).length > 0 ||
           (filterValue.region_id! ?? []).length > 0 ||
           (filterValue.city_id! ?? []).length > 0) && (
-            <div
-              className='col-auto me-5 d-flex align-items-center h6 text-muted cursor-pointer'
-              onClick={() => resetData()}
-            >
-              <u>Clear All</u>
-            </div>
-          )}
+          <div
+            className='col-auto me-5 d-flex align-items-center h6 text-muted cursor-pointer'
+            onClick={() => resetData()}
+          >
+            <u>Clear All</u>
+          </div>
+        )}
         <div className='col-auto'>
           <button type='button' className='btn btn-secondary me-3 mt-1 fs-6' onClick={handleExport}>
             {/* <KTIcon iconName='filter' className='fs-2' /> */}
@@ -507,7 +508,7 @@ const SalesByOutletListFilter = () => {
                       // isDisabled={isDisabled}
                       // placeholder='Tipe fasilitas'
                       options={optionsArea as any}
-                    // onBlur={onBlur}
+                      // onBlur={onBlur}
                     />
                   </div>
                 </div>
@@ -610,4 +611,4 @@ const SalesByOutletListFilter = () => {
   )
 }
 
-export { SalesByOutletListFilter }
+export {SalesByOutletListFilter}
