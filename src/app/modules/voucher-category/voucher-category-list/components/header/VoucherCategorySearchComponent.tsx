@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { KTIcon, useDebounce } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
+import { initialFilterVoucherCategory } from '../../../core/_models'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
@@ -26,7 +26,7 @@ const VoucherCategorySearchComponent = () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
         updateState({
           filter: {
-            ...initialFilter.filter,
+            ...initialFilterVoucherCategory.filter,
             name: searchTerm,
             set_name: Boolean(searchTerm),
             status: selectedStatus?.value ?? false,
@@ -46,7 +46,7 @@ const VoucherCategorySearchComponent = () => {
     setSelectedStatus(e)
     updateState({
       filter: {
-        ...initialFilter.filter,
+        ...initialFilterVoucherCategory.filter,
         name: searchTerm,
         set_name: Boolean(searchTerm),
         status: e?.value ?? false,

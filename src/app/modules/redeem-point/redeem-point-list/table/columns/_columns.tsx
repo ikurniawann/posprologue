@@ -2,8 +2,9 @@
 import { Column } from 'react-table'
 import { RedeemPointActionsCell } from './RedeemPointActionsCell'
 import { RedeemPointCustomHeader } from './RedeemPointCustomHeader'
-import { RedeemPointImageCell } from './RedeemPointImageCell'
+import { RedeemPointStatusCell } from './RedeemPointStatusCell'
 import { RedeemPoint } from '../../../core/_models'
+import { FormattedNumber, IntlProvider } from 'react-intl'
 
 const redeemPointColumns: ReadonlyArray<Column<RedeemPoint>> = [
   {
@@ -12,38 +13,50 @@ const redeemPointColumns: ReadonlyArray<Column<RedeemPoint>> = [
     Cell: (props) => <label>{props.row.index + 1}</label>
   },
   {
-    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Outlet' className='min-w-150px' />,
-    accessor: 'full_name',
+    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Type Rule' className='min-w-150px' />,
+    accessor: 'type_rule',
   },
   {
-    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Rule Name' className='min-w-125px' />,
-    id: 'target_transaksi',
-    Cell: ({...props}) => <label>{'100.000'}</label>,
+    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Code Rule' className='min-w-125px' />,
+    accessor: 'code_rule',
   },
   {
-    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Code' className='min-w-150px' />,
-    id: 'target_qty',
-    Cell: ({...props}) => <label>{'10.000'}</label>,
+    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Name' className='min-w-150px' />,
+    accessor: 'name',
   },
   {
-    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Created At' className='min-w-50px' />,
-    id: 'created_at',
-    Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
+    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Description' className='min-w-50px' />,
+    id: 'description',
+    accessor: 'description',
   },
   {
-    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Created By' className='min-w-50px' />,
-    id: 'created_by',
-    Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
+    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Exchange Type' className='min-w-50px' />,
+    id: 'type',
+    accessor: 'type_rule',
   },
   {
-    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Updated At' className='min-w-50px' />,
-    id: 'updated_at',
-    Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
+    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Exchange Point' className='min-w-50px' />,
+    id: 'exchange_point',
+    accessor: 'exchange_point',
   },
   {
-    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Updated By' className='min-w-50px' />,
-    id: 'updated_by',
-    Cell: ({...props}) => <label>{props.data[props.row.index].membership_status ?? '-'}</label>,
+    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Exchange Amount' className='min-w-50px' />,
+    id: 'exchange_amount',
+    Cell: ({ ...props }) =>
+      <label>
+        {<IntlProvider locale='id'>
+          <FormattedNumber
+            value={
+              props.data[props.row.index].exchange_amount || 0
+            }
+          />
+        </IntlProvider>}
+      </label>,
+  },
+  {
+    Header: (props) => <RedeemPointCustomHeader tableProps={props} title='Status' className='min-w-50px' />,
+    id: 'status',
+    Cell: ({...props}) => <RedeemPointStatusCell data={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

@@ -48,6 +48,7 @@ const QUERIES = {
   IAM_LIST: 'iam-list',
   REPORT_BY_PRODUCT_LIST: 'report-by-product',
   REPORT_BY_PAYMENT_CHANNEL: 'report-by-payment-channel',
+  REPORT_BY_OUTLET: 'report-by-outlet',
   REPORT_KPI_EMPLOYEE: 'report-kpi-employee',
   KPI_REVENUE_STREAM: 'kpi-revenue-stream',
   MEMBERSHIP_LIST: 'membership-list',
@@ -55,6 +56,8 @@ const QUERIES = {
   RESET_POINT_LIST: 'reset-point-list',
   REWARD_POINT_LIST: 'reward-point-list',
   MEMBERSHIP_TYPE_LIST: 'membership-type-list',
+  REDEEM_POINT_LIST: 'redeem-point-list',
+  VOUCHER_LIST: 'redeem-list',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'
@@ -65,4 +68,4 @@ const DATE_FORMAT = {
   BASE: 'yyyy-MM-DD[T]HH:mm:ss[Z]',
 }
 
-export {QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT}
+export { QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT }

@@ -1,12 +1,12 @@
-import {FC, useCallback, useMemo} from 'react'
-import {useProductPrice} from '../../../core/PriceProvider'
+import { FC, useCallback, useMemo } from 'react'
+import { useProductPrice } from '../../../core/PriceProvider'
 
 type Props = {
   product: any
 }
 
-const ProductShowCell: FC<Props> = ({product}) => {
-  const {form, setForm} = useProductPrice()
+const ProductShowCell: FC<Props> = ({ product }) => {
+  const { form, setForm, ref } = useProductPrice()
   const combination = product.combination.find((x) => x.sku === product.alt_combination?.sku)
 
   const currentCombination = useMemo(() => {
@@ -14,21 +14,10 @@ const ProductShowCell: FC<Props> = ({product}) => {
     return comb
   }, [form])
 
-  const onChange = useCallback(
-    (e) => {
-      const copyForm = form.slice(0)
-      setForm(
-        copyForm.map((x) => {
-          if (x.product_variant_sku === combination.sku) {
-            return {...x, [e.target.name]: e.target.checked}
-          }
-
-          return x
-        })
-      )
-    },
-    [form]
-  )
+  const currentIndex = useMemo(() => {
+    const comb = form.findIndex((x) => x.product_variant_sku === combination.sku)
+    return comb
+  }, [form])
 
   return (
     <>
@@ -36,10 +25,30 @@ const ProductShowCell: FC<Props> = ({product}) => {
         <div className='d-flex flex-row align-items-center'>
           <input
             type='checkbox'
-            defaultChecked={currentCombination?.is_online}
+            // defaultChecked={currentCombination?.is_online}
+            defaultChecked={ref?.current?.[currentIndex]?.is_online}
             name='is_online'
             id={`${currentCombination?.price_guid}--online`}
-            onChange={onChange}
+            onClick={(e) => {
+              // const copyForm = form.slice(0)
+              ref.current = ref.current.map((x) => {
+                if (x.product_variant_sku === combination.sku) {
+                  return { ...x, is_online: !x.is_online }
+                }
+
+                return x
+              })
+              console.log({ ref: ref.current })
+              // setForm(
+              //   copyForm.map((x) => {
+              //     if (x.product_variant_sku === combination.sku) {
+              //       return { ...x, [e.target.name]: e.target.checked }
+              //     }
+              //
+              //     return x
+              //   })
+              // )
+            }}
           />
           <label htmlFor={`${currentCombination?.price_guid}--online`} className='ms-3'>
             Show Online
@@ -51,7 +60,26 @@ const ProductShowCell: FC<Props> = ({product}) => {
             defaultChecked={currentCombination?.is_offline}
             name='is_offline'
             id={`${currentCombination?.price_guid}--offline`}
-            onChange={onChange}
+            onClick={(e) => {
+              // const copyForm = form.slice(0)
+              ref.current = ref.current.map((x) => {
+                if (x.product_variant_sku === combination.sku) {
+                  return { ...x, is_offline: !x.is_offline }
+                }
+
+                return x
+              })
+              console.log({ ref: ref.current })
+              // setForm(
+              //   copyForm.map((x) => {
+              //     if (x.product_variant_sku === combination.sku) {
+              //       return { ...x, [e.target.name]: e.target.checked }
+              //     }
+              //
+              //     return x
+              //   })
+              // )
+            }}
           />
           <label htmlFor={`${currentCombination?.price_guid}--offline`} className='ms-3'>
             Show Offline
@@ -62,4 +90,4 @@ const ProductShowCell: FC<Props> = ({product}) => {
   )
 }
 
-export {ProductShowCell}
+export { ProductShowCell }
