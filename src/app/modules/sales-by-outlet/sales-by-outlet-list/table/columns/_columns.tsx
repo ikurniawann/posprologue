@@ -1,8 +1,8 @@
 // @ts-nocheck
-import { Column } from 'react-table'
-import { formatIntl, formatRupiah } from '@/app/utils'
-import { SalesByOutletCustomHeader } from './SalesByOutletCustomHeader'
-import { SalesByOutletData } from '../../../core/_models'
+import {Column} from 'react-table'
+import {formatIntl, formatRupiah} from '@/app/utils'
+import {SalesByOutletCustomHeader} from './SalesByOutletCustomHeader'
+import {SalesByOutletData} from '../../../core/_models'
 
 export const freezedTableReportSalesByOutlet = ['freezed', 'outlet_name']
 
@@ -67,14 +67,22 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     Header: (props) => (
       <SalesByOutletCustomHeader
         tableProps={props}
-        title='Total Quantity'
+        title='Total Treatment (qty)'
         className='min-w-150px text-nowrap'
       />
     ),
     id: 'total_quantity',
-    Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.total_quantity, fraction: 0 })}</div>
-    ),
+    Cell: (props) => {
+      let color = 'text-danger'
+      if (props.row.original.total_quantity > 0) {
+        color = 'text-success'
+      }
+      return (
+        <div className={color}>
+          {formatIntl({num: props.row.original.total_quantity, fraction: 0})}
+        </div>
+      )
+    },
   },
   {
     Header: (props) => (
@@ -86,7 +94,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     ),
     id: 'target_treatment',
     Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.target_treatment, fraction: 0 })}</div>
+      <div>{formatIntl({num: props.row.original.target_treatment, fraction: 0})}</div>
     ),
   },
   {
@@ -95,7 +103,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     ),
     id: 'gross_revenue',
     Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.gross_revenue, showSign: true })}</div>
+      <div>{formatIntl({num: props.row.original.gross_revenue, showSign: true})}</div>
     ),
   },
   {
@@ -103,7 +111,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
       <SalesByOutletCustomHeader tableProps={props} title='COGS' className='min-w-150px' />
     ),
     id: 'cogs',
-    Cell: (props) => <div>{formatIntl({ num: props.row.original.cogs })}</div>,
+    Cell: (props) => <div>{formatIntl({num: props.row.original.cogs})}</div>,
   },
   {
     Header: (props) => (
@@ -115,7 +123,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     ),
     id: 'gross_profit',
     Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.gross_profit, fraction: 2, showSign: true })}</div>
+      <div>{formatIntl({num: props.row.original.gross_profit, fraction: 2, showSign: true})}</div>
     ),
   },
   {
@@ -139,7 +147,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     ),
     id: 'subtotal',
     Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.subtotal, fraction: 2, showSign: true })}</div>
+      <div>{formatIntl({num: props.row.original.subtotal, fraction: 2, showSign: true})}</div>
     ),
   },
   {
@@ -152,7 +160,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     ),
     id: 'tax',
     Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.tax, showSign: true, fraction: 2 })}</div>
+      <div>{formatIntl({num: props.row.original.tax, showSign: true, fraction: 2})}</div>
     ),
   },
   {
@@ -165,7 +173,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     ),
     id: 'service_charge',
     Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.service_charge, showSign: true, fraction: 2 })}</div>
+      <div>{formatIntl({num: props.row.original.service_charge, showSign: true, fraction: 2})}</div>
     ),
   },
   {
@@ -179,7 +187,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     id: 'discount_transaction',
     Cell: (props) => (
       <div>
-        {formatIntl({ num: props.row.original.discount_transaction, fraction: 2, showSign: true })}
+        {formatIntl({num: props.row.original.discount_transaction, fraction: 2, showSign: true})}
       </div>
     ),
   },
@@ -223,7 +231,20 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     ),
     id: 'grand_total',
     Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.grandtotal, showSign: true, fraction: 2 })}</div>
+      <div>{formatIntl({num: props.row.original.grandtotal, showSign: true, fraction: 2})}</div>
+    ),
+  },
+  {
+    Header: (props) => (
+      <SalesByOutletCustomHeader
+        tableProps={props}
+        title='Total Transaction'
+        className='min-w-150px text-nowrap'
+      />
+    ),
+    id: 'total_transaction',
+    Cell: (props) => (
+      <div>{formatIntl({num: props.row.original.total_transaction, fraction: 0})}</div>
     ),
   },
   {
@@ -236,7 +257,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     ),
     id: 'target_revenue',
     Cell: (props) => (
-      <div>{formatIntl({ num: props.row.original.target_revenue, showSign: true, fraction: 2 })}</div>
+      <div>{formatIntl({num: props.row.original.target_revenue, showSign: true, fraction: 2})}</div>
     ),
   },
   {
@@ -250,7 +271,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     id: 'revenue_share_to_outlet',
     Cell: (props) => (
       <div>
-        {formatIntl({ num: props.row.original.revenue_share_to_outlet, showSign: true, fraction: 2 })}
+        {formatIntl({num: props.row.original.revenue_share_to_outlet, showSign: true, fraction: 2})}
       </div>
     ),
   },
@@ -265,7 +286,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     id: 'revenue_share_to_hotel',
     Cell: (props) => (
       <div>
-        {formatIntl({ num: props.row.original.revenue_share_to_hotel, showSign: true, fraction: 2 })}
+        {formatIntl({num: props.row.original.revenue_share_to_hotel, showSign: true, fraction: 2})}
       </div>
     ),
   },
@@ -280,7 +301,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     id: 'service_share_to_outlet',
     Cell: (props) => (
       <div>
-        {formatIntl({ num: props.row.original.revenue_share_to_outlet, showSign: true, fraction: 2 })}
+        {formatIntl({num: props.row.original.revenue_share_to_outlet, showSign: true, fraction: 2})}
       </div>
     ),
   },
@@ -295,10 +316,10 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     id: 'service_share_to_hotel',
     Cell: (props) => (
       <div>
-        {formatIntl({ num: props.row.original.revenue_share_to_hotel, showSign: true, fraction: 2 })}
+        {formatIntl({num: props.row.original.revenue_share_to_hotel, showSign: true, fraction: 2})}
       </div>
     ),
   },
 ]
 
-export { reportSalesByOutletColumn }
+export {reportSalesByOutletColumn}
