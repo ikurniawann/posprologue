@@ -7,7 +7,7 @@ type Props = {
   data: string
 }
 
-const RedeemPointImageCell: FC<Props> = ({ data }) => {
+const MembershipTypeImageCell: FC<Props> = ({ data }) => {
   const [showProfile, setShowProfile] = useState<boolean>(false);
 
   return (
@@ -34,4 +34,4 @@ const RedeemPointImageCell: FC<Props> = ({ data }) => {
   )
 }
 
-export { RedeemPointImageCell }
+export { MembershipTypeImageCell }

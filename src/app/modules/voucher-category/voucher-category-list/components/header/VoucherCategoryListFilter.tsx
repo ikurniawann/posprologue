@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
 import { KTIcon } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
+import { initialFilterVoucherCategory } from '../../../core/_models'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
@@ -13,15 +13,15 @@ const optionsMembershipStatus = [
 
 const VoucherCategoryListFilter = () => {
   const { updateState } = useQueryRequest()
-  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [filterValue, setFilterValue] = useState(initialFilterVoucherCategory.filter)
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    setFilterValue(initialFilter.filter)
-    updateState({ filter: initialFilter.filter, page: 1 })
+    setFilterValue(initialFilterVoucherCategory.filter)
+    updateState({ filter: initialFilterVoucherCategory.filter, page: 1 })
   }
 
   const filterData = () => {

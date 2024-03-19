@@ -155,6 +155,8 @@ export type FilterProductVariantMobile = {
   type?: string
   set_variant?: boolean
   variant?: string
+  set_is_online?: boolean
+  is_online?: boolean
 }
 
 interface BaseRequestVariantMobile<T> extends BaseRequest<T> {
@@ -192,6 +194,8 @@ export const initialFilterProductVariantMobile: FilterVariantMobile = {
     type: '',
     set_variant: false,
     variant: '',
+    set_is_online: true,
+    is_online: true,
   },
   is_all_data: true,
   is_active_price: true,

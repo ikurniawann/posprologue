@@ -26,7 +26,7 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.CUSTOMER_LIST}-customer-${id}`,
+    `${QUERIES.VOUCHER_LIST}-voucher-${id}`,
     () => {
       return getVoucherById(id)
     },

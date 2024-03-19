@@ -1,6 +1,6 @@
-import {createContext, Dispatch, SetStateAction, useEffect, useState} from 'react'
+import { createContext, Dispatch, SetStateAction, useEffect, useState } from 'react'
 import qs from 'qs'
-import {ID, QueryResponseContextProps, QueryState} from './models'
+import { ID, QueryResponseContextProps, QueryState } from './models'
 
 function createResponseContext<T>(initialState: QueryResponseContextProps<T>) {
   return createContext(initialState)
@@ -12,19 +12,19 @@ function isNotEmpty(obj: unknown) {
 
 // Example: page=1&items_per_page=10&sort=id&order=desc&search=a&filter_name=a&filter_online=false
 function stringifyRequestQuery(state: QueryState): string {
-  const pagination = qs.stringify(state, {filter: ['page', 'items_per_page'], skipNulls: true})
-  const sort = qs.stringify(state, {filter: ['sort', 'order'], skipNulls: true})
+  const pagination = qs.stringify(state, { filter: ['page', 'items_per_page'], skipNulls: true })
+  const sort = qs.stringify(state, { filter: ['sort', 'order'], skipNulls: true })
   const search = isNotEmpty(state.search)
-    ? qs.stringify(state, {filter: ['search'], skipNulls: true})
+    ? qs.stringify(state, { filter: ['search'], skipNulls: true })
     : ''
 
   const filter = state.filter
     ? Object.entries(state.filter as Object)
-        .filter((obj) => isNotEmpty(obj[1]))
-        .map((obj) => {
-          return `filter_${obj[0]}=${obj[1]}`
-        })
-        .join('&')
+      .filter((obj) => isNotEmpty(obj[1]))
+      .map((obj) => {
+        return `filter_${obj[0]}=${obj[1]}`
+      })
+      .join('&')
     : ''
 
   return [pagination, sort, search, filter]
@@ -75,7 +75,7 @@ function groupingOnSelect(
 function groupingOnSelectAll<T>(
   isAllSelected: boolean,
   setSelected: Dispatch<SetStateAction<Array<ID>>>,
-  data?: Array<T & {id?: ID}>
+  data?: Array<T & { id?: ID }>
 ) {
   if (isAllSelected) {
     setSelected([])
@@ -92,7 +92,7 @@ function groupingOnSelectAll<T>(
 function groupingOnSelectAllV2<T>(
   isAllSelected: boolean,
   setSelected: Dispatch<SetStateAction<Array<ID>>>,
-  data?: Array<T & {id: any}>
+  data?: Array<T & { id: any }>
 ) {
   if (isAllSelected) {
     setSelected([])
@@ -138,7 +138,12 @@ function groupMenusByLevelAndOrder(menus: any[]) {
           menu.sub_menu = subMenu
         } else {
           const hasAccess = menu?.has_access
-          if (!hasAccess.is_create && !hasAccess.is_update && !hasAccess.is_delete) {
+          if (
+            !hasAccess.is_create &&
+            !hasAccess.is_update &&
+            !hasAccess.is_delete &&
+            !hasAccess.is_read
+          ) {
             continue
           }
         }
@@ -160,12 +165,12 @@ function groupMenusByLevelAndOrder(menus: any[]) {
 
 // for generate random string
 function generateRandomString(length: number) {
-  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  let result = '';
+  const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+  let result = ''
   for (let i = 0; i < length; i++) {
-    result += characters.charAt(Math.floor(Math.random() * characters.length));
+    result += characters.charAt(Math.floor(Math.random() * characters.length))
   }
-  return result;
+  return result
 }
 
 export {
@@ -180,5 +185,5 @@ export {
   useDebounce,
   isNotEmpty,
   groupMenusByLevelAndOrder,
-  generateRandomString
+  generateRandomString,
 }

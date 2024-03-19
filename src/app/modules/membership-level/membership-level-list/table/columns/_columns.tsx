@@ -55,16 +55,16 @@ const membershipLevelColumns: ReadonlyArray<Column<MembershipLevel>> = [
         </IntlProvider>}
       </label>,
   },
-  {
-    Header: (props) => <MembershipLevelCustomHeader tableProps={props} title='Created At' className='min-w-50px' />,
-    id: 'created_at',
-    Cell: ({ ...props }) => <label>{props.data[props.row.index].created_at ? moment(props.data[props.row.index].created_at).format('yyyy-MM-DD') : '-'}</label>,
-  },
-  {
-    Header: (props) => <MembershipLevelCustomHeader tableProps={props} title='Created By' className='min-w-50px' />,
-    id: 'created_by',
-    Cell: ({ ...props }) => <label>{props.data[props.row.index].created_by ?? '-'}</label>,
-  },
+  // {
+  //   Header: (props) => <MembershipLevelCustomHeader tableProps={props} title='Created At' className='min-w-50px' />,
+  //   id: 'created_at',
+  //   Cell: ({ ...props }) => <label>{props.data[props.row.index].created_at ? moment(props.data[props.row.index].created_at).format('yyyy-MM-DD') : '-'}</label>,
+  // },
+  // {
+  //   Header: (props) => <MembershipLevelCustomHeader tableProps={props} title='Created By' className='min-w-50px' />,
+  //   id: 'created_by',
+  //   Cell: ({ ...props }) => <label>{props.data[props.row.index].created_by ?? '-'}</label>,
+  // },
   {
     Header: (props) => <MembershipLevelCustomHeader tableProps={props} title='Updated At' className='min-w-50px' />,
     id: 'updated_at',

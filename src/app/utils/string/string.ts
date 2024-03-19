@@ -14,4 +14,18 @@ const removeDots = (text: string | undefined) => {
   return text ? text?.replaceAll('.', '') : ''
 }
 
-export {capitalizeFirst, formatRupiah, removeDots, capitalizeEachWord}
+const formatIntl = ({ num, fraction = 9, showSign = false }): string => {
+  let value = Intl.NumberFormat('in-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: fraction,
+  }).format(num)
+
+  if (!showSign) {
+    value = value.replace('Rp', '').trim()
+  }
+
+  return value
+}
+
+export { capitalizeFirst, formatRupiah, removeDots, capitalizeEachWord, formatIntl }

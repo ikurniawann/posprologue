@@ -40,7 +40,13 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids, fetc
     try {
       const res = await getProductVariantMobile({
         ...initialFilterProductVariantMobile,
-        filter: {...initialFilterProductVariantMobile.filter, set_outlet_id: true, outlet_id},
+        filter: {
+          ...initialFilterProductVariantMobile.filter,
+          set_outlet_id: true,
+          outlet_id,
+          set_is_online: true,
+          is_online: true,
+        },
         limit,
       })
       const total = res?.response?.total_data || 10

@@ -1,23 +1,71 @@
 import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
 
-const optionsMembershipStatus = [
-  { value: 'Active', label: 'Active' },
-  { value: 'Non Active', label: 'Non Active' },
+const optionsRedeemStatus = [
+  { value: true, label: 'Published' },
+  { value: false, label: 'Draft' },
+]
+
+const optionsRuleType = [
+  { value: 'Transaction', label: 'Transaction' },
+  { value: 'Redeem voucher', label: 'Redeem Voucher' },
+]
+
+const optionsRedeemType = [
+  { value: 'Nominal', label: 'Nominal' },
+  { value: 'Percentage', label: 'Percentage' },
 ]
 
 const RedeemPointListFilter = () => {
   const { updateState } = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
 
+  const [selectedStatus, setSelectedStatus] = useState<boolean>()
+  const [selectedRuleType, setSelectedRuleType] = useState<any>([])
+  const [selectedExchangeType, setSelectedExchangeType] = useState<any>([])
+
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
+
+  const onChangeSelected = (name: string) => (value) => {
+    if (name === 'rule_type') {
+      setSelectedRuleType(value)
+
+      let ruleTypeList: string[] = []
+      if (value) {
+        value.forEach((element) => {
+          ruleTypeList.push(element.value)
+        })
+      }
+
+      setFilterValue({
+        ...filterValue,
+        set_type_rule: Boolean(ruleTypeList.length > 0),
+        type_rule: ruleTypeList,
+      })
+    } else if (name === 'exchange_type') {
+      setSelectedExchangeType(value)
+
+      let rewardTypeList: string[] = []
+      if (value) {
+        value.forEach((element) => {
+          rewardTypeList.push(element.value)
+        })
+      }
+
+      setFilterValue({
+        ...filterValue,
+        set_exchange_type: Boolean(rewardTypeList.length > 0),
+        exchange_type: rewardTypeList,
+      })
+    }
+  }
 
   const resetData = () => {
     setFilterValue(initialFilter.filter)
@@ -66,12 +114,23 @@ const RedeemPointListFilter = () => {
           {/* begin::Input group */}
           <PropagateWrapper>
             <div className='mb-10'>
-              <label className='required form-label'>Status</label>
+              <label className='form-label fs-6 fw-bold'>Type Rule:</label>
               <DropdownSelect
-                options={optionsMembershipStatus}
-                placeholder='Status'
-              // value={values.membership_status ? { label: values.membership_status, value: values.membership_status } : null}
-              // onChange={(e: any) => setValues({ ...values, membership_status: e.label })}
+                options={optionsRuleType}
+                isMulti
+                value={selectedRuleType}
+                onChange={onChangeSelected('rule_type')}
+                placeholder='Select Type Rule'
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Exchange Type:</label>
+              <DropdownSelect
+                options={optionsRedeemType}
+                isMulti
+                value={selectedExchangeType}
+                onChange={onChangeSelected('exchange_type')}
+                placeholder='Select Exchange Type'
               />
             </div>
             <div className='mb-10'>
@@ -80,15 +139,97 @@ const RedeemPointListFilter = () => {
                 type='text'
                 data-kt-user-table-filter='search'
                 className='form-control form-control-solid'
-                placeholder='Full Name'
-                value={filterValue?.full_name}
+                placeholder='Name'
+                value={filterValue?.name}
                 onChange={(e: any) =>
                   setFilterValue({
                     ...filterValue,
-                    full_name: e.target.value,
-                    set_full_name: e.target.value !== null,
+                    name: e.target.value,
+                    set_name: e.target.value !== null,
                   })
                 }
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Code Rule:</label>
+              <input
+                type='text'
+                data-kt-user-table-filter='search'
+                className='form-control form-control-solid'
+                placeholder='Code Rule'
+                value={filterValue?.code_rule}
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    code_rule: e.target.value,
+                    set_code_rule: e.target.value !== null,
+                  })
+                }
+              />
+            </div>
+            {/* <div className='mb-10'>
+                <label className='form-label fs-6 fw-bold'>Date:</label>
+                <div className='d-flex align-items-center position-relative w-100'>
+                <DateRangePicker
+                      initialSettings={{
+                        startDate: startDateRequest
+                          ? startDateRequest.format('MM/DD/yyyy')
+                          : moment().format('MM/DD/yyyy'),
+                        endDate: endDateRequest
+                          ? endDateRequest.format('MM/DD/yyyy')
+                          : moment().format('MM/DD/yyyy'),
+                        ranges: {
+                          Today: [moment().toDate(), moment().toDate()],
+                          Yesterday: [
+                            moment().subtract(1, 'days').toDate(),
+                            moment().subtract(1, 'days').toDate(),
+                          ],
+                          'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                          'Last 30 Days': [
+                            moment().subtract(29, 'days').toDate(),
+                            moment().toDate(),
+                          ],
+                          'This Month': [
+                            moment().startOf('month').toDate(),
+                            moment().endOf('month').toDate(),
+                          ],
+                          'Last Month': [
+                            moment().subtract(1, 'month').startOf('month').toDate(),
+                            moment().subtract(1, 'month').endOf('month').toDate(),
+                          ],
+                        },
+                      }}
+                      onCallback={handleCallbackTransaction}
+                    >
+                      <div className={clsx('position-relative w-100')}>
+                        <span className='form-control form-control-solid w-100'>{`${startDateRequest.format(
+                          'DD/MM/yyyy'
+                        )} - ${endDateRequest.format('DD/MM/yyyy')}`}</span>
+                        <input
+                          type='text'
+                          className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
+                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                          readOnly={true}
+                        />
+                        <i
+                          className='bi bi-calendar fs-3 position-absolute me-5 end-0'
+                          style={{ top: 12 }}
+                        ></i>
+                      </div>
+                    </DateRangePicker>
+                </div>
+              </div> */}
+            <div className='mb-10'>
+              <label className='form-label'>Status</label>
+              <DropdownSelect
+                options={optionsRedeemStatus}
+                placeholder='Status'
+                value={selectedStatus != null ? { label: filterValue?.status ? 'Published' : 'Draft', value: filterValue?.status } : null}
+                onChange={(e: any) => {
+                  setSelectedStatus(e?.value)
+                  setFilterValue({ ...filterValue, status: e?.value, set_status: e?.value != null })}
+                }
+                isClearable
               />
             </div>
           </PropagateWrapper>

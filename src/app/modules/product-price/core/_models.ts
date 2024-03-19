@@ -132,6 +132,8 @@ export type Price = {
   price_before?: number
   discount_type?: string
   minimal_stock?: number
+  is_online?: boolean
+  is_offline?: boolean
 }
 
 export type Outlet = {

@@ -13,7 +13,7 @@ import {LayoutSplashScreen} from '@/_metronic/layout/core'
 import {AuthModel, GenerateTokenRequest, ProfileModel, UserModel} from './_models'
 import * as authHelper from './AuthHelpers'
 import {doLogout, generateToken, getIamUserAccess, getUserByToken} from './_requests'
-import {groupMenusByLevelAndOrder, WithChildren} from '@/_metronic/helpers'
+import {findSingleMenu, groupMenusByLevelAndOrder, WithChildren} from '@/_metronic/helpers'
 import {useLocation} from 'react-router-dom'
 import {uniqBy} from 'lodash'
 import {MenuAccess} from '../../user-management/user-management-edit/core/_model'
@@ -27,6 +27,7 @@ type AuthContextProps = {
   menuAccess: Array<MenuAccess>
   saveMenuAccess: (accesses: Array<MenuAccess>) => void
   logout: () => void
+  hasAccess: any
 }
 
 const initAuthContextPropsState = {
@@ -38,6 +39,7 @@ const initAuthContextPropsState = {
   logout: () => {},
   menuAccess: [],
   saveMenuAccess: () => {},
+  hasAccess: null,
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -78,6 +80,15 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setToken(accessToken)
   }
 
+  const parent = findSingleMenu(menuAccess, window.location.pathname)
+
+  const hasAccess = useMemo(() => {
+    if (parent?.length) {
+      const menu = parent?.[0]
+      return menu?.has_access
+    }
+  }, [parent])
+
   return (
     <AuthContext.Provider
       value={{
@@ -89,6 +100,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         logout,
         menuAccess,
         saveMenuAccess: setMenuAccess,
+        hasAccess,
       }}
     >
       {children}

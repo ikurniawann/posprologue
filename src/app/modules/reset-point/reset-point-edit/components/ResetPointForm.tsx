@@ -1,214 +1,323 @@
-import { KTIcon } from '@/_metronic/helpers'
+import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { useSwal } from '@/app/core/SwalProvider'
+import { initialFilterCity } from '@/app/core/commons/city/_models'
+import { getCity } from '@/app/core/commons/city/_requests'
+import { initialFilterProvince } from '@/app/core/commons/province/_models'
+import { getProvince } from '@/app/core/commons/province/_requests'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { mediaUpload } from '@/app/core/media/_requests'
-import { useAuth } from '@/app/modules/auth'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { useFormik } from 'formik'
 import moment from 'moment'
-import { FC, useCallback, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useDropzone } from 'react-dropzone'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import { createJournal } from '../../core/_requests'
-import { DropdownOutlet } from './DropdownOutlet'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { DropdownTags } from './DropdownTags'
-import { createMasterData } from '@/app/core/master-data/_requests'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { createResetPoint, getResetPointById, updateResetPoint } from '../../core/_requests'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { toast } from 'react-toastify'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { formatRupiah, removeDots } from '@/app/utils'
+import { useSwal } from '@/app/core/SwalProvider'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import clsx from 'clsx'
+import { Moment } from 'moment'
 
-const optionsJournalType = [
-  { value: 'Beginning Balance', label: 'Beginning Balance' },
-  { value: 'Journal Entry', label: 'Journal Entry' },
-  { value: 'Expenses', label: 'Expenses' },
-]
-
-const journalScheme = Yup.object().shape({
-  outlet_id: Yup.string().required('Outlet tidak boleh kosong'),
-  journal_date: Yup.string().required('Journal date tidak boleh kosong'),
+const resetDateScheme = Yup.object().shape({
+  reset_date: Yup.string().required('Reset Date tidak boleh kosong'),
 })
 
-const journalInitialValue = {
-  brand_id: '',
-  outlet_id: '',
-  outlet_name: '',
-  journal_tag_id: null,
-  journal_type: 'Journal Entry',
-  journal_date: moment().format('yyyy-MM-DD'),
-  document_reference: '',
-  memo: '',
-  detail: [
-    {
-      account_id: '',
-      debit: 0,
-      credit: 0,
-      remarks: '',
-    },
-  ],
-  file_upload: [
-    {
-      file_url: '',
-      file_name: '',
-      file_extension: '', // JPEG, PNG, SVG, GIF, PDF, MOV, etc
-    },
-  ],
+const resetDateInitialValue = {
+  reset_date: moment().format('yyyy-MM-DD HH:mm'),
 }
 
-const ResetPointForm: FC = () => {
-  const { isView } = useParams() // Access the user ID from the URL
-  const date = new Date()
-  const [thumbnailPreviewImages, setThumbnailPreviewImages] = useState<any>([])
-  const [thumbnailImages, setThumbnailImages] = useState<any>([])
+const ResetPointForm = () => {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { id } = useParams()
+  const enabledQuery: boolean = isNotEmpty(id)
   const [isLoading, setLoading] = useState<boolean>(false)
   const { swal } = useSwal()
-  const navigate = useNavigate()
-  const [accounts, setAccounts] = useState<any>([])
-  const { currentUser } = useAuth()
-  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
+  const [resetDate, setResetDate] = useState<Moment>()
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue, touched } = useFormik({
-    validationSchema: journalScheme,
-    initialValues: journalInitialValue,
-    onSubmit: async (values) => {
-      setLoading(true)
-      if (thumbnailImages) {
-        let datas = [
-          {
-            file_url: '',
-            file_name: '',
-            file_extension: '',
-          },
-        ]
-        datas = []
-        // Use for await...of to iterate over the response body
-        for await (const file of thumbnailImages) {
-          const preview = file as File
-          let data = await mediaUpload(preview)
-          const item = data.data.url!
-          const newItem = {
-            file_url: item,
-            file_name: preview.name.replaceAll('.' + preview.name.split('.').pop() ?? '', ''),
-            file_extension: preview.name.split('.').pop() ?? '',
-          }
+  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-          const newDatas = [...datas, newItem]
-          datas = newDatas
-        }
+  const { data: response } = useQuery(
+    `${QUERIES.MEMBERSHIP_LIST}-membership-${id}`,
+    () => {
+      return getResetPointById(id)
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+    }
+  )
 
-        values.file_upload = [...values.file_upload, ...datas]
+  const loadOutlet = async (inputValue: any, page: number) => {
+    try {
+      const requestBody = initialFilterOutlet
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 10
+      const data = await getOutletDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.name,
+        })) || []
+
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
       }
-      values.file_upload = values.file_upload?.filter((file_upload) => file_upload.file_url)
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
 
-      const formattedDateTime = moment(values.journal_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
-      values.brand_id = currentUser?.detail_data?.outlet?.brand_id ?? ''
-      values.journal_tag_id = (values?.journal_tag_id as any)?.value
-      values.journal_date = formattedDateTime
-      values.detail = values.detail.filter((detail) => detail.account_id)
+  const loadOptionsOutlet: any = async (q, _, additional) => {
+    const { page } = additional!
+    const { options: responseOptions, hasMore } = await loadOutlet(q, page)
 
-      createJournal(values)
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadProvince = async (inputValue: any, page: number) => {
+    try {
+      const requestBody = initialFilterProvince
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 10
+      requestBody!.page = page
+      const data = await getProvince(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.provinsi_id,
+          label: item.name,
+        })) || []
+
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsProvince: any = async (q, _, additional) => {
+    const { page } = additional!
+    const { options: responseOptions, hasMore } = await loadProvince(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadCity = async (inputValue: any, page: number) => {
+    try {
+      const requestBody = initialFilterCity
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 10
+      requestBody!.page = page
+      const data = await getCity(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.city_id,
+          label: item.name,
+        })) || []
+
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsCity: any = async (q, _, additional) => {
+    const { page } = additional!
+    const { options: responseOptions, hasMore } = await loadCity(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const [selectedFile, setSelectedFile] = useState<any>()
+
+  const handleFileChange = (event) => {
+    const file = event.target.files[0]
+    if (file) {
+      const reader = new FileReader()
+      reader.onload = (e) => {
+        setSelectedFile({ file, preview: e?.target?.result })
+      }
+      reader.readAsDataURL(file)
+    } else {
+      setSelectedFile(null)
+    }
+  }
+
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
+    validationSchema: resetDateScheme,
+    initialValues: resetDateInitialValue,
+    onSubmit: async (values) => {
+
+      const reset_date_init = moment().format('YYYY-MM-DDTHH:mm') + ':00.000Z'
+
+      const reset_date = resetDate ? resetDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : reset_date_init
+
+      values.reset_date = reset_date
+      
+      if (!id) {
+        createResetPoint(values)
+          .then((data) => {
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/crm/rule/reset-point/list')
+              return
+            }
+
+            toast.error(data?.response?.message_en)
+
+          })
+          .catch((err) => {
+            console.error(err)
+            toast.error(err?.response?.data?.message)
+          })
+        return
+      }
+
+      updateResetPoint(id, values)
         .then((data) => {
-          setLoading(false)
           if (data?.response?.code === RESP.SUCCESS) {
-            // setSelectedOutlet(null)
-            setValues(journalInitialValue)
-            setAccounts([])
-            setThumbnailImages([])
-            setThumbnailPreviewImages([])
-
-            swal?.fire({
-              title: 'Congratulations, the transaction was successfully made!',
-              icon: 'success',
-              buttonsStyling: false,
-              confirmButtonText: 'Ok',
-              customClass: {
-                confirmButton: 'btn fw-bold btn-success',
-              },
-            })
-            .then(async () => {
-              navigate(0)
-            })
+            navigate('/crm/rule/reset-point/list')
             return
           }
+
           toast.error(data?.response?.message_en)
-          // navigate('/finance-of-accounting/journal-history/list')
         })
         .catch((err) => {
-          setLoading(false)
           console.error(err)
-        })
+          toast.error(err?.response?.data?.message)
+        }
+        )
     },
   })
 
-  const sumDebit = values.detail.reduce(
-    (accumulator, currentValue) => accumulator + currentValue.debit,
-    0
-  )
-  const sumCredit = values.detail.reduce(
-    (accumulator, currentValue) => accumulator + currentValue.credit,
-    0
-  )
-  const validationSum = sumCredit === sumDebit || values.journal_type === 'Beginning Balance'
-  const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
-  }, [])
-
-  const { getInputProps } = useDropzone({
-    onDrop,
-  })
-
-  const processFile = async (acceptedFiles) => {
-    const arrFiles: any = await Promise.all(
-      acceptedFiles.map((file) => {
-        return new Promise((resolve) => {
-          const reader = new FileReader()
-
-          reader.onabort = () => console.log('file reading was aborted')
-          reader.onerror = () => console.log('file reading has failed')
-          reader.onload = () => {
-            const binaryStr = reader.result
-            resolve(binaryStr)
-          }
-          reader.readAsDataURL(file)
-        })
+  useEffect(() => {
+    if (response) {
+      const data = response?.response?.data
+      setValues({
+        reset_date: moment(data?.reset_date).format('yyyy-MM-DD HH:mm') || '',
       })
-    )
-    setThumbnailPreviewImages(arrFiles)
-    setThumbnailImages(acceptedFiles)
-  }
+      setResetDate(moment(data?.reset_date))
+    }
+  }, [response])
+
+  useEffect(() => {
+    if (location?.pathname?.includes('/detail')) {
+      setIsReadOnly(true)
+    }
+  }, [location])
 
   return (
-    <form className='form d-flex flex-column flex-lg-row'>
-      <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-        <div className='card card-flush py-4'>
-          <div className='card-header'>
-            <div className='card-title'>
-              <h2>General Information</h2>
-            </div>
-          </div>
-          <div className='card-body pt-0'>
-            <div className='row'>
-              <div className='col-6 mb-10'>
+    <div className='row'>
+      <div className='col-12'>
+        <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
+          <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
+            <div className='card card-flush py-4'>
+              <div className='card-header'>
+                <div className='card-title'>
+                  <h2>General</h2>
+                </div>
+              </div>
+              <div className='card-body pt-0'>
+                <div className='row'>
+                <div className='col-6 mb-10'>
                 <label className='required form-label'>Reset Period Date</label>
                 <div className='d-flex align-items-center position-relative w-100'>
                   <SingleDatePicker
-                    startDate={moment().format('MM/DD/yyyy')}
+                    startDate={moment().format('MM/DD/yyyy HH:mm')}
+                    timePicker
                     onCallback={(start) => {
-                      setValues({ ...values, journal_date: moment(start).format('yyyy-MM-DD') })
+                      setResetDate(start)
+                      setValues({ ...values, reset_date: moment(start).format('yyyy-MM-DD HH:mm')})
                     }}
                     placeholder='Select Journal Date'
+                    customInput={
+                      <div className='position-relative w-100'>
+                        <span
+                          className={clsx('form-control w-100 pe-10')}
+                          style={{ zIndex: 1 }}
+                        >
+                          {resetDate
+                            ? resetDate.format('MM/DD/yyyy HH:mm')
+                            : moment().local().format('MM/DD/yyyy HH:mm')}
+                        </span>
+                        <input
+                          type='text'
+                          className='position-absolute form-control w-100 h-100 pe-10'
+                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                          readOnly={true}
+                        />
+                      </div>
+                    }
                   />
                   <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
                 </div>
               </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        {isView !== 'true' && (
+            {!isReadOnly && (
           <div className='d-flex justify-content-end'>
             <Link to='/'>
                     <a href='#' className='btn btn-light me-5'>
@@ -217,7 +326,7 @@ const ResetPointForm: FC = () => {
                   </Link>
             <button
               className='btn btn-outline btn-outline-danger btn-outline-default me-5'
-              disabled={isLoading && !validationSum}
+              disabled={isLoading}
               type='button'
               onClick={() => {
                 swal
@@ -236,7 +345,7 @@ const ResetPointForm: FC = () => {
                   })
                   .then(async (value) => {
                     if (value.isConfirmed) {
-                      // handleSubmit()
+                      handleSubmit()
                     }
                   })
               }}
@@ -245,7 +354,7 @@ const ResetPointForm: FC = () => {
             </button>
             <button
               className='btn btn-primary'
-              disabled={isLoading && !validationSum}
+              disabled={isLoading}
               type='button'
               onClick={() => {
                 swal
@@ -273,10 +382,11 @@ const ResetPointForm: FC = () => {
             </button>
           </div>
         )}
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   )
 }
 
 export { ResetPointForm }
-
