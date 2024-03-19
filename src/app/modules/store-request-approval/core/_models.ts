@@ -27,6 +27,7 @@ export interface StoreRequestApproval {
   user_requester?: Outlet;
   reference_document?: string;
   remarks?: string;
+  upload_file_url?: string;
   status?: string;
   created_at?: Date;
 }
@@ -49,6 +50,7 @@ export interface RequestValueData {
   subtotal?: number;
   status_store_request?: string;
   remark?: string;
+  upload_file_url?: string;
   detail?: Detail[];
   created_at?: Date;
   created_by?: string;
