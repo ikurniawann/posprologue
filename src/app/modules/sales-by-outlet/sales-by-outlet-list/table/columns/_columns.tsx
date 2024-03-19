@@ -3,6 +3,7 @@ import {Column} from 'react-table'
 import {formatIntl, formatRupiah} from '@/app/utils'
 import {SalesByOutletCustomHeader} from './SalesByOutletCustomHeader'
 import {SalesByOutletData} from '../../../core/_models'
+import clsx from 'clsx'
 
 export const freezedTableReportSalesByOutlet = ['freezed', 'outlet_name']
 
@@ -67,21 +68,34 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     Header: (props) => (
       <SalesByOutletCustomHeader
         tableProps={props}
-        title='Total Treatment (qty)'
+        title='Total Transaction'
         className='min-w-150px text-nowrap'
       />
     ),
-    id: 'total_quantity',
+    id: 'total_transaction',
     Cell: (props) => {
       let color = 'text-danger'
       if (props.row.original.total_quantity > 0) {
         color = 'text-success'
       }
       return (
-        <div className={color}>
-          {formatIntl({num: props.row.original.total_quantity, fraction: 0})}
+        <div className={clsx(color, 'fw-bold')}>
+          {formatIntl({num: props.row.original.total_transaction, fraction: 0})}
         </div>
       )
+    },
+  },
+  {
+    Header: (props) => (
+      <SalesByOutletCustomHeader
+        tableProps={props}
+        title='Total Treatment (qty)'
+        className='min-w-150px text-nowrap'
+      />
+    ),
+    id: 'total_quantity',
+    Cell: (props) => {
+      return <div>{formatIntl({num: props.row.original.total_quantity, fraction: 0})}</div>
     },
   },
   {
@@ -232,19 +246,6 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     id: 'grand_total',
     Cell: (props) => (
       <div>{formatIntl({num: props.row.original.grandtotal, showSign: true, fraction: 2})}</div>
-    ),
-  },
-  {
-    Header: (props) => (
-      <SalesByOutletCustomHeader
-        tableProps={props}
-        title='Total Transaction'
-        className='min-w-150px text-nowrap'
-      />
-    ),
-    id: 'total_transaction',
-    Cell: (props) => (
-      <div>{formatIntl({num: props.row.original.total_transaction, fraction: 0})}</div>
     ),
   },
   {
