@@ -35,6 +35,11 @@ export const initialFilterSalesByOutlet: FilterSalesByOutlet = {
   is_all_data: false,
 }
 
+export type SalesByOutletResponseData = {
+  outlet?: SalesByOutletData[]
+  summary?: SalesByOutletData
+}
+
 export type SalesByOutletData = {
   outlet_name?: string
   area?: string
@@ -60,4 +65,4 @@ export type SalesByOutletData = {
   service_share_to_hotel?: number
 }
 
-export type SalesByOutletResponse = BaseResponse<Array<SalesByOutletData>>
+export type SalesByOutletResponse = BaseResponse<SalesByOutletResponseData>
