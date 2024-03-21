@@ -174,7 +174,7 @@ const StoreRequestAdd = () => {
           if (toUpdate?.length) {
             const toUpdateBody = {
               store_request_guid: id,
-              status_flag: statusRef.current === 'draft'? 'Draft Store Request' : 'Waiting for Approval',
+              status_flag: statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
               store_request_detail: toUpdate,
             }
 
@@ -203,7 +203,7 @@ const StoreRequestAdd = () => {
             request_date: values?.request_date,
             transfer_date: null,
             received_date: null,
-            subtotal: sumQuantity,  
+            subtotal: sumQuantity,
             remarks: values?.remarks,
             upload_file_url: values?.upload_file_url,
             status_store_request: 'Waiting for Approval'
@@ -211,7 +211,7 @@ const StoreRequestAdd = () => {
 
           const res = await updateStoreRequest(bodyUpdate)
           if (res?.response?.code === RESP.SUCCESS) {
-           
+
             const createApprovalLogBody = {
               outlet_id: body.outlet_id,
               workflow_id: WORKFLOW.STORE_REQUEST,
@@ -482,84 +482,6 @@ const StoreRequestAdd = () => {
                   <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
                 )}
               </div>
-              <div className='col-6'>
-                <label className='form-label'>CV</label>
-
-                <div className='pt-0'>
-                  <div className='fv-row mb-2 position-relative'>
-                    <input
-                      {...getInputProps()}
-                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{ display: 'block' }}
-                      disabled={isReadOnly}
-                    />
-                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                      {files?.length === 0 && !Boolean(values?.upload_file_url) && (
-                        <div className='dz-message needsclick'>
-                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                            <span className='path1' />
-                            <span className='path2' />
-                          </i>
-                          <div className='ms-4'>
-                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                              Drop files here or click to upload.
-                            </h3>
-                            <span className='fs-7 fw-semibold text-gray-400'>
-                              Upload up to 1 file
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                      <div className='row'>
-                        {Boolean(values?.upload_file_url) && files.length === 0 && (
-                          <CvSection cv_file_url={values?.upload_file_url} />
-                        )}
-                        {files.length > 0 &&
-                          files?.map((file: string, index: number) => {
-                            const isImage = !file?.endsWith('.pdf')
-                            return (
-                              <div className='col-3' key={`file-${index}`}>
-                                <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
-                                  <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
-                                    {isImage ? (
-                                      <img src={file} className='object-fit-cover' />
-                                    ) : (
-                                      <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
-                                        <i className='bi bi-file-earmark-pdf pb-0' />
-                                      </div>
-                                    )}
-                                  </div>
-                                  <button
-                                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                                    data-kt-image-input-action='change'
-                                    data-bs-toggle='tooltip'
-                                    title='Change avatar'
-                                    onClick={() => {
-                                      const copyFiles = [...files]
-                                      setFiles(copyFiles.filter((_, i) => i !== index))
-
-                                      if (data) {
-                                        setFieldValue(
-                                          'upload_file_url',
-                                          data?.upload_file_url
-                                        )
-                                      }
-                                    }}
-                                  >
-                                    <KTIcon iconName='abstract-11' />
-                                  </button>
-                                </div>
-                              </div>
-                            )
-                          })}
-                      </div>
-                    </div>
-                  </div>
-                  <div className='text-muted fs-7'>
-                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -615,13 +537,95 @@ const StoreRequestAdd = () => {
 
                 <div className='row mt-10'>
                   <div className='col-6'>
-                    <label>Description</label>
-                    <textarea
-                      className='form-control'
-                      value={values.remarks}
-                      onChange={handleChange('remarks')}
-                      disabled={isReadOnly}
-                    />
+                    <div className='row'>
+                      <div className='col-12'>
+                        <label>Description</label>
+                        <textarea
+                          className='form-control'
+                          value={values.remarks}
+                          onChange={handleChange('remarks')}
+                          disabled={isReadOnly}
+                        />
+                      </div>
+                      <div className='col-12 mt-3'>
+                        <label className='form-label'>Attachment File</label>
+
+                        <div className='pt-0'>
+                          <div className='fv-row mb-2 position-relative'>
+                            <input
+                              {...getInputProps()}
+                              className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                              style={{ display: 'block' }}
+                              disabled={isReadOnly}
+                            />
+                            <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                              {files?.length === 0 && !Boolean(values?.upload_file_url) && (
+                                <div className='dz-message needsclick'>
+                                  <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                                    <span className='path1' />
+                                    <span className='path2' />
+                                  </i>
+                                  <div className='ms-4'>
+                                    <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                      Drop files here or click to upload.
+                                    </h3>
+                                    <span className='fs-7 fw-semibold text-gray-400'>
+                                      Upload up to 1 file
+                                    </span>
+                                  </div>
+                                </div>
+                              )}
+                              <div className='row'>
+                                {Boolean(values?.upload_file_url) && files.length === 0 && (
+                                  <CvSection cv_file_url={values?.upload_file_url} />
+                                )}
+                                {files.length > 0 &&
+                                  files?.map((file: string, index: number) => {
+                                    const isImage = !file?.endsWith('.pdf')
+                                    return (
+                                      <div className='col-3' key={`file-${index}`}>
+                                        <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
+                                          <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
+                                            {isImage ? (
+                                              <img src={file} className='object-fit-cover' />
+                                            ) : (
+                                              <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
+                                                <i className='bi bi-file-earmark-pdf pb-0' />
+                                              </div>
+                                            )}
+                                          </div>
+                                          <button
+                                            className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                            data-kt-image-input-action='change'
+                                            data-bs-toggle='tooltip'
+                                            title='Change avatar'
+                                            onClick={() => {
+                                              const copyFiles = [...files]
+                                              setFiles(copyFiles.filter((_, i) => i !== index))
+
+                                              if (data) {
+                                                setFieldValue(
+                                                  'upload_file_url',
+                                                  data?.upload_file_url
+                                                )
+                                              }
+                                            }}
+                                          >
+                                            <KTIcon iconName='abstract-11' />
+                                          </button>
+                                        </div>
+                                      </div>
+                                    )
+                                  })}
+                              </div>
+                            </div>
+                          </div>
+                          <div className='text-muted fs-7'>
+                            Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div className='col-1'></div>
                   <div className='col-5'>

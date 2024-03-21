@@ -69,7 +69,7 @@ const storeTransferScheme = Yup.object().shape({
         price: Yup.number().notRequired(),
         quantity_request: Yup.number().notRequired(),
         quantity_transfer: Yup.number().required('Quantity Transfer tidak boleh kosong'),
-        unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
+        unit: Yup.object().shape({ value: Yup.string(), label: Yup.string() }).required(),
         type: Yup.string().notRequired(),
       })
     )
@@ -101,16 +101,16 @@ const storeTransferInitialValue: any = {
 const approved_by_dummy = ['Sischa', 'Yohana Gewang']
 
 const StoreRequestTransferForm = () => {
-  const {swal} = useSwal()
+  const { swal } = useSwal()
   const location = useLocation()
   const navigate = useNavigate()
-  const {id} = useParams()
+  const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const {currentUser} = useAuth()
-  const {toDelete} = useRawMaterialForm()
+  const { currentUser } = useAuth()
+  const { toDelete } = useRawMaterialForm()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const {data, refetch} = useDetailResponse()
+  const { data, refetch } = useDetailResponse()
   const requestDateRef = useRef<any>()
   const transferDateRef = useRef<any>()
   const statusRef = useRef<string>('draft')
@@ -199,7 +199,7 @@ const StoreRequestTransferForm = () => {
             request_date: values?.request_date,
             transfer_date: values?.transfer_date,
             received_date: null,
-            subtotal: sumQuantity,  
+            subtotal: sumQuantity,
             remarks: values?.remarks,
             upload_file_url: values?.upload_file_url,
             status_store_request: statusRef.current
@@ -208,7 +208,7 @@ const StoreRequestTransferForm = () => {
 
           const res = await updateStoreRequest(bodyUpdate)
           if (res?.response?.code === RESP.SUCCESS) {
-           
+
             navigate('/raw-material/store-request/transfer/list')
             return
           }
@@ -295,7 +295,7 @@ const StoreRequestTransferForm = () => {
         requestDateRef.current.setStartDate(inputEndDate)
         outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
       }
-      
+
       let tmpOutletDestination: any = null
       if (data.outlet_id) {
         tmpOutletDestination = {
@@ -446,7 +446,7 @@ const StoreRequestTransferForm = () => {
                     isDisabled={
                       Boolean(
                         currentUser?.detail_data?.outlet?.outlet_id &&
-                          currentUser?.detail_data?.outlet?.outlet_name
+                        currentUser?.detail_data?.outlet?.outlet_name
                       ) || isReadOnly
                     }
                   />
@@ -511,45 +511,6 @@ const StoreRequestTransferForm = () => {
                   {!Boolean(values.transfer_date) && touched?.transfer_date && (
                     <span className='text-danger mt-2'>{errors?.transfer_date?.toString()}</span>
                   )}
-                </div>
-              </div>
-              <div className='col-6'>
-                <label className='form-label'>CV</label>
-
-                <div className='pt-0'>
-                  <div className='fv-row mb-2 position-relative'>
-                    <input
-                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{ display: 'block' }}
-                      disabled={isReadOnly}
-                    />
-                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                      {!Boolean(values?.upload_file_url) && (
-                        <div className='dz-message needsclick'>
-                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                            <span className='path1' />
-                            <span className='path2' />
-                          </i>
-                          <div className='ms-4'>
-                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                              Files not available.
-                            </h3>
-                            <span className='fs-7 fw-semibold text-gray-400'>
-                              Empty files
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                      <div className='row'>
-                        {Boolean(values?.upload_file_url) && (
-                          <CvSection cv_file_url={values?.upload_file_url} />
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <div className='text-muted fs-7'>
-                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
-                  </div>
                 </div>
               </div>
               {/* <div className='col-md-12 mt-5'>
@@ -626,16 +587,56 @@ const StoreRequestTransferForm = () => {
             <div className='card-body pt-0'>
               <div className='row mt-0'>
                 <div className='col-6'>
-                  <InputTextAreaGroup
-                    value={values.remark}
-                    label='Description'
-                    placeholder='Input description'
-                    required={false}
-                    onChange={(e) => {
-                      setFieldValue('remark', e.target.value)
-                    }}
-                    readOnly={Boolean(data?.status_store_request === 'Request') || isReadOnly}
-                  />
+                  <div className='row'>
+                    <div className='col-12'>
+                      <label>Description</label>
+                      <textarea
+                        className='form-control'
+                        value={values.remarks}
+                        onChange={handleChange('remarks')}
+                        disabled={isReadOnly}
+                      />
+                    </div>
+                    <div className='col-12 mt-3'>
+                      <label className='form-label'>Attachment File</label>
+
+                      <div className='pt-0'>
+                        <div className='fv-row mb-2 position-relative'>
+                          <input
+                            className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                            style={{ display: 'block' }}
+                            disabled={isReadOnly}
+                          />
+                          <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                            {!Boolean(values?.upload_file_url) && (
+                              <div className='dz-message needsclick'>
+                                <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                                  <span className='path1' />
+                                  <span className='path2' />
+                                </i>
+                                <div className='ms-4'>
+                                  <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                    Files not available.
+                                  </h3>
+                                  <span className='fs-7 fw-semibold text-gray-400'>
+                                    Empty files
+                                  </span>
+                                </div>
+                              </div>
+                            )}
+                            <div className='row'>
+                              {Boolean(values?.upload_file_url) && (
+                                <CvSection cv_file_url={values?.upload_file_url} />
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <div className='text-muted fs-7'>
+                          Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div className='col-1'></div>
                 <div className='col-5'>

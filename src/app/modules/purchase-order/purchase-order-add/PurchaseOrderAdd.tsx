@@ -1,19 +1,19 @@
-import {KTCard, KTIcon} from '@/_metronic/helpers'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import {uniqueId} from 'lodash'
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {FormattedNumber, IntlProvider} from 'react-intl'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import {DropdownOutlet} from './components/DropdownOutlet'
-import {DropdownPic} from './components/DropdownPic'
-import {DropdownRawMaterial} from './components/DropdownRawMaterial'
-import {DropdownSupplier} from './components/DropdownSupplier'
+import { KTCard, KTIcon } from '@/_metronic/helpers'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { uniqueId } from 'lodash'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { FormattedNumber, IntlProvider } from 'react-intl'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { DropdownOutlet } from './components/DropdownOutlet'
+import { DropdownPic } from './components/DropdownPic'
+import { DropdownRawMaterial } from './components/DropdownRawMaterial'
+import { DropdownSupplier } from './components/DropdownSupplier'
 import * as Yup from 'yup'
-import {FieldArray, Form, Formik, FormikContext, FormikProvider, useFormik} from 'formik'
+import { FieldArray, Form, Formik, FormikContext, FormikProvider, useFormik } from 'formik'
 import moment from 'moment'
-import {formatRupiah, removeDots} from '@/app/utils'
-import {RowDetails} from './components/RowDetails'
+import { formatRupiah, removeDots } from '@/app/utils'
+import { RowDetails } from './components/RowDetails'
 import {
   createApprovalLog,
   createPurchaseOrder,
@@ -21,13 +21,13 @@ import {
   updateDeletePurchaseOrderDetail,
   updatePurchaseOrder,
 } from '../core/_requests'
-import {RESP, WORKFLOW} from '@/_metronic/helpers/network/network-consts'
-import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
-import {PurchaseOrderFormProvider, usePurchaseOrderForm} from '../core/PurchaseOrderFormProvider'
+import { RESP, WORKFLOW } from '@/_metronic/helpers/network/network-consts'
+import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
+import { PurchaseOrderFormProvider, usePurchaseOrderForm } from '../core/PurchaseOrderFormProvider'
 import clsx from 'clsx'
-import {useAuth} from '../../auth'
-import {useSwal} from '@/app/core/SwalProvider'
-import {toast} from 'react-toastify'
+import { useAuth } from '../../auth'
+import { useSwal } from '@/app/core/SwalProvider'
+import { toast } from 'react-toastify'
 import { useDropzone } from 'react-dropzone'
 import { mediaUpload } from '@/app/core/media/_requests'
 import { CvSection } from './components/CvSection'
@@ -55,13 +55,13 @@ const purchaseOrderInitialValues = {
 
 const purchaseOrderSchemes = Yup.object().shape({
   outlet: Yup.object()
-    .shape({value: Yup.string(), label: Yup.string()})
+    .shape({ value: Yup.string(), label: Yup.string() })
     .required('Outlet tidak boleh kosong'),
   pic: Yup.object()
-    .shape({value: Yup.string(), label: Yup.string()})
+    .shape({ value: Yup.string(), label: Yup.string() })
     .required('PIC tidak boleh kosong'),
   supplier: Yup.object()
-    .shape({value: Yup.string(), label: Yup.string()})
+    .shape({ value: Yup.string(), label: Yup.string() })
     .required('Supplier tidak boleh kosong'),
   due_date_receive: Yup.string().required('Tanggal kirim tidak boleh kosong'),
   down_payment: Yup.string().default('0'),
@@ -93,11 +93,11 @@ const PurchaseOrderAdd = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
 
-  const {id} = useParams()
-  const {data} = useDetailResponse()
-  const {toDelete} = usePurchaseOrderForm()
-  const {currentUser} = useAuth()
-  const {swal} = useSwal()
+  const { id } = useParams()
+  const { data } = useDetailResponse()
+  const { toDelete } = usePurchaseOrderForm()
+  const { currentUser } = useAuth()
+  const { swal } = useSwal()
 
   const navigate = useNavigate()
   const statusRef = useRef<string>('draft')
@@ -241,7 +241,7 @@ const PurchaseOrderAdd = () => {
       }
     },
   })
-  const {values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues} =
+  const { values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues } =
     formik
 
   const hasOutlet = useMemo(
@@ -255,7 +255,7 @@ const PurchaseOrderAdd = () => {
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -304,9 +304,9 @@ const PurchaseOrderAdd = () => {
         return
       }
       const detailData: any = {
-        outlet: {label: data?.outlet_name, value: data?.outlet_id},
-        pic: {label: data?.pic_name, value: data?.pic_id},
-        supplier: {label: data?.supplier_name, value: data?.supplier_id},
+        outlet: { label: data?.outlet_name, value: data?.outlet_id },
+        pic: { label: data?.pic_name, value: data?.pic_id },
+        supplier: { label: data?.supplier_name, value: data?.supplier_id },
         due_date_receive: moment(data?.due_date_receive).format('MM/DD/yyyy'),
         down_payment: data?.down_payment,
         po_date: moment(data?.po_date).format('MM/DD/yyyy'),
@@ -460,7 +460,7 @@ const PurchaseOrderAdd = () => {
                         className={clsx('form-control w-100 pe-10', {
                           'bg-disabled': isReadOnly,
                         })}
-                        style={{zIndex: 1}}
+                        style={{ zIndex: 1 }}
                       >
                         {values.po_date
                           ? moment(values.po_date).format('DD MMMM yyyy')
@@ -470,7 +470,7 @@ const PurchaseOrderAdd = () => {
                         type='text'
                         disabled={isReadOnly}
                         className='position-absolute form-control w-100 h-100 pe-10'
-                        style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                        style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
                         readOnly={true}
                       />
                     </div>
@@ -490,7 +490,7 @@ const PurchaseOrderAdd = () => {
                         className={clsx('form-control w-100 pe-10', {
                           'bg-disabled': isReadOnly,
                         })}
-                        style={{zIndex: 1}}
+                        style={{ zIndex: 1 }}
                       >
                         {values.due_date_receive
                           ? moment(values.due_date_receive).format('DD MMMM yyyy')
@@ -499,90 +499,12 @@ const PurchaseOrderAdd = () => {
                       <input
                         type='text'
                         className='position-absolute form-control w-100 h-100 pe-10'
-                        style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                        style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
                         readOnly={true}
                       />
                     </div>
                   }
                 />
-              </div>
-              <div className='col-6'>
-                <label className='form-label'>CV</label>
-
-                <div className='pt-0'>
-                  <div className='fv-row mb-2 position-relative'>
-                    <input
-                      {...getInputProps()}
-                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{ display: 'block' }}
-                      disabled={isReadOnly}
-                    />
-                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                      {files?.length === 0 && !Boolean(values?.upload_file_url) && (
-                        <div className='dz-message needsclick'>
-                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                            <span className='path1' />
-                            <span className='path2' />
-                          </i>
-                          <div className='ms-4'>
-                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                              Drop files here or click to upload.
-                            </h3>
-                            <span className='fs-7 fw-semibold text-gray-400'>
-                              Upload up to 1 file
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                      <div className='row'>
-                        {Boolean(values?.upload_file_url) && files.length === 0 && (
-                          <CvSection cv_file_url={values?.upload_file_url} />
-                        )}
-                        {files.length > 0 &&
-                          files?.map((file: string, index: number) => {
-                            const isImage = !file?.endsWith('.pdf')
-                            return (
-                              <div className='col-3' key={`file-${index}`}>
-                                <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
-                                  <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
-                                    {isImage ? (
-                                      <img src={file} className='object-fit-cover' />
-                                    ) : (
-                                      <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
-                                        <i className='bi bi-file-earmark-pdf pb-0' />
-                                      </div>
-                                    )}
-                                  </div>
-                                  <button
-                                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                                    data-kt-image-input-action='change'
-                                    data-bs-toggle='tooltip'
-                                    title='Change avatar'
-                                    onClick={() => {
-                                      const copyFiles = [...files]
-                                      setFiles(copyFiles.filter((_, i) => i !== index))
-
-                                      if (data) {
-                                        setFieldValue(
-                                          'upload_file_url',
-                                          data?.upload_file_url
-                                        )
-                                      }
-                                    }}
-                                  >
-                                    <KTIcon iconName='abstract-11' />
-                                  </button>
-                                </div>
-                              </div>
-                            )
-                          })}
-                      </div>
-                    </div>
-                  </div>
-                  <div className='text-muted fs-7'>
-                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -641,13 +563,95 @@ const PurchaseOrderAdd = () => {
 
                 <div className='row mt-10'>
                   <div className='col-6'>
-                    <label>Description</label>
-                    <textarea
-                      className='form-control'
-                      value={values.remarks}
-                      onChange={handleChange('remarks')}
-                      disabled={isReadOnly}
-                    />
+                    <div className='row'>
+                      <div className='col-12'>
+                        <label>Description</label>
+                        <textarea
+                          className='form-control'
+                          value={values.remarks}
+                          onChange={handleChange('remarks')}
+                          disabled={isReadOnly}
+                        />
+                      </div>
+                      <div className='col-12 mt-3'>
+                        <label className='form-label'>Attachment File</label>
+
+                        <div className='pt-0'>
+                          <div className='fv-row mb-2 position-relative'>
+                            <input
+                              {...getInputProps()}
+                              className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                              style={{ display: 'block' }}
+                              disabled={isReadOnly}
+                            />
+                            <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                              {files?.length === 0 && !Boolean(values?.upload_file_url) && (
+                                <div className='dz-message needsclick'>
+                                  <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                                    <span className='path1' />
+                                    <span className='path2' />
+                                  </i>
+                                  <div className='ms-4'>
+                                    <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                      Drop files here or click to upload.
+                                    </h3>
+                                    <span className='fs-7 fw-semibold text-gray-400'>
+                                      Upload up to 1 file
+                                    </span>
+                                  </div>
+                                </div>
+                              )}
+                              <div className='row'>
+                                {Boolean(values?.upload_file_url) && files.length === 0 && (
+                                  <CvSection cv_file_url={values?.upload_file_url} />
+                                )}
+                                {files.length > 0 &&
+                                  files?.map((file: string, index: number) => {
+                                    const isImage = !file?.endsWith('.pdf')
+                                    return (
+                                      <div className='col-3' key={`file-${index}`}>
+                                        <div className='image-input image-input-empty image-input-outline image-input-placeholder w-100'>
+                                          <div className='ratio ratio-1x1 w-100 border rounded overflow-hidden'>
+                                            {isImage ? (
+                                              <img src={file} className='object-fit-cover' />
+                                            ) : (
+                                              <div className='d-flex flex-row justify-content-center align-items-center cv-content'>
+                                                <i className='bi bi-file-earmark-pdf pb-0' />
+                                              </div>
+                                            )}
+                                          </div>
+                                          <button
+                                            className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                                            data-kt-image-input-action='change'
+                                            data-bs-toggle='tooltip'
+                                            title='Change avatar'
+                                            onClick={() => {
+                                              const copyFiles = [...files]
+                                              setFiles(copyFiles.filter((_, i) => i !== index))
+
+                                              if (data) {
+                                                setFieldValue(
+                                                  'upload_file_url',
+                                                  data?.upload_file_url
+                                                )
+                                              }
+                                            }}
+                                          >
+                                            <KTIcon iconName='abstract-11' />
+                                          </button>
+                                        </div>
+                                      </div>
+                                    )
+                                  })}
+                              </div>
+                            </div>
+                          </div>
+                          <div className='text-muted fs-7'>
+                            Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div className='col-1'></div>
                   <div className='col-5'>
@@ -775,4 +779,4 @@ const PurchaseOrderAddWrapper = () => {
   )
 }
 
-export {PurchaseOrderAddWrapper}
+export { PurchaseOrderAddWrapper }

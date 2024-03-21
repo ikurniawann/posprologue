@@ -585,7 +585,7 @@ const TransferForm = () => {
                 </div>
               </div>
               <div className='col-6'>
-                <label className='form-label'>CV</label>
+                <label className='form-label'>Attachment File</label>
 
                 <div className='pt-0'>
                   <div className='fv-row mb-2 position-relative'>

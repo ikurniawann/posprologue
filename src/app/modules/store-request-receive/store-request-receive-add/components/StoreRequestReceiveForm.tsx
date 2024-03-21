@@ -590,45 +590,6 @@ const StoreRequestReceiveForm = () => {
                 )}
               </div>
             </div>
-            <div className='col-6'>
-                <label className='form-label'>CV</label>
-
-                <div className='pt-0'>
-                  <div className='fv-row mb-2 position-relative'>
-                    <input
-                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{ display: 'block' }}
-                      disabled={isReadOnly}
-                    />
-                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                      {!Boolean(values?.upload_file_url) && (
-                        <div className='dz-message needsclick'>
-                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                            <span className='path1' />
-                            <span className='path2' />
-                          </i>
-                          <div className='ms-4'>
-                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                              Files not available.
-                            </h3>
-                            <span className='fs-7 fw-semibold text-gray-400'>
-                              Empty files
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                      <div className='row'>
-                        {Boolean(values?.upload_file_url) && (
-                          <CvSection cv_file_url={values?.upload_file_url} />
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <div className='text-muted fs-7'>
-                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
-                  </div>
-                </div>
-              </div>
             {/* <div className='col-md-12'>
               <label className='form-label'>Approved by</label>
             </div>
@@ -698,13 +659,56 @@ const StoreRequestReceiveForm = () => {
 
                 <div className='row mt-10'>
                   <div className='col-6'>
-                    <label>Description</label>
-                    <textarea
-                      className='form-control'
-                      value={values.remarks}
-                      onChange={handleChange('remarks')}
-                      disabled={isReadOnly}
-                    />
+                  <div className='row'>
+                    <div className='col-12'>
+                      <label>Description</label>
+                      <textarea
+                        className='form-control'
+                        value={values.remarks}
+                        onChange={handleChange('remarks')}
+                        disabled={isReadOnly}
+                      />
+                    </div>
+                    <div className='col-12 mt-3'>
+                      <label className='form-label'>Attachment File</label>
+
+                      <div className='pt-0'>
+                        <div className='fv-row mb-2 position-relative'>
+                          <input
+                            className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                            style={{ display: 'block' }}
+                            disabled={isReadOnly}
+                          />
+                          <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                            {!Boolean(values?.upload_file_url) && (
+                              <div className='dz-message needsclick'>
+                                <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                                  <span className='path1' />
+                                  <span className='path2' />
+                                </i>
+                                <div className='ms-4'>
+                                  <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                    Files not available.
+                                  </h3>
+                                  <span className='fs-7 fw-semibold text-gray-400'>
+                                    Empty files
+                                  </span>
+                                </div>
+                              </div>
+                            )}
+                            <div className='row'>
+                              {Boolean(values?.upload_file_url) && (
+                                <CvSection cv_file_url={values?.upload_file_url} />
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <div className='text-muted fs-7'>
+                          Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                   </div>
                   <div className='col-1'></div>
                   <div className='col-5'>
