@@ -19,6 +19,7 @@ import {DropdownEmployeeSource} from './DropdownEmployeeSource'
 import {DropdownOutlet} from './DropdownOutlet'
 import {RowDetails} from './RowDetails'
 import { createTransferDetail, updateTransferDetail } from '@/app/modules/transfer/core/_requests'
+import { CvSection } from './CvSection'
 
 const receiveScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -107,6 +108,7 @@ const receiveInitialValue: any = {
   transfer_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
   receive_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
   remark: '',
+  upload_file_url: '',
   details: [
     {
       id: uniqueId(),
@@ -330,6 +332,7 @@ const TransferReceiveForm = () => {
         transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         receive_date: outputReceiveDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remark: data.remark,
+        upload_file_url: data.upload_file_url,
         details: data?.detail?.map((x) => ({
           id: x.transfer_detail_guid,
           raw_material: {
@@ -711,6 +714,45 @@ const TransferReceiveForm = () => {
                     </IntlProvider>
                   </div>
                 </div>
+                <div className='col-6 mt-2'>
+                <label className='form-label'>Attachment File</label>
+
+                <div className='pt-0'>
+                  <div className='fv-row mb-2 position-relative'>
+                    <input
+                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                      style={{ display: 'block' }}
+                      disabled={isReadOnly}
+                    />
+                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                      {!Boolean(values?.upload_file_url) && (
+                        <div className='dz-message needsclick'>
+                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                            <span className='path1' />
+                            <span className='path2' />
+                          </i>
+                          <div className='ms-4'>
+                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                              Files not available.
+                            </h3>
+                            <span className='fs-7 fw-semibold text-gray-400'>
+                              Empty files
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                      <div className='row'>
+                        {Boolean(values?.upload_file_url) && (
+                          <CvSection cv_file_url={values?.upload_file_url} />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div className='text-muted fs-7'>
+                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                  </div>
+                </div>
+              </div>
               </div>
             </div>
           </div>

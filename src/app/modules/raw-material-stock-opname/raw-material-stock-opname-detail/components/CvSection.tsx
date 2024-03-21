@@ -5,11 +5,12 @@ import {FC, useMemo} from 'react'
 
 type Props = {
   cv_file_url?: string
+  on_delete?: any
 }
 
-const CvSection: FC<Props> = ({cv_file_url}) => {
+const CvSection: FC<Props> = ({cv_file_url, on_delete}) => {
   const {swal} = useSwal()
-  const {setFieldValue} = useFormikContext()
+  // const {setFieldValue} = useFormikContext()
 
   const isImage = useMemo(() => !cv_file_url?.endsWith('.pdf'), [cv_file_url])
   const isReadOnly = useMemo(() => {
@@ -58,7 +59,8 @@ const CvSection: FC<Props> = ({cv_file_url}) => {
                 })
                 .then(async (value) => {
                   if (value.isConfirmed) {
-                    setFieldValue('upload_file_url', '')
+                    on_delete()
+                    // setFieldValue('upload_file_url', '')
                   }
                 })
             }}
