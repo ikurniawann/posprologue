@@ -30,7 +30,6 @@ export interface Voucher {
   limit_user?: number;
   rule_days?: RuleDay[];
   rule_terms_condition?: any;
-  terms_and_condition?: any;
   type_value?: string;
   voucher_value?: string;
   stock?: number;

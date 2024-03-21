@@ -29,7 +29,6 @@ export interface RewardPoint {
   rule_start_date?: any;
   rule_end_date?: any;
   rule_days?: RuleDay[];
-  terms_and_condition?: RuleTermCondition[];
   rule_terms_condition?: RuleTermCondition[];
   rule_limit_periode?: string;
   rule_limit_use?: number;

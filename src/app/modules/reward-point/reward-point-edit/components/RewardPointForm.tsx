@@ -46,7 +46,6 @@ const rewardPointInitialValue: RewardPoint = {
   rule_start_date: '2024-01-01T00:00:00Z',
   rule_end_date: '2024-12-31T23:59:59Z',
   rule_days: [],
-  terms_and_condition: [],
   rule_terms_condition: [],
   rule_limit_periode: '', // Harian, bulanan
   limit_user: 0,
@@ -118,6 +117,12 @@ const RewardPointForm = () => {
     initialValues: rewardPointInitialValue,
     onSubmit: async (values) => {
 
+      const start_init = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
+      const end_init = moment().format('YYYY-MM-DD') + 'T23:59:59.000Z'
+      
+      values.rule_start_date = fromDate ? fromDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : start_init
+      values.rule_end_date =  toDate ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
+
       if (!id) {
         createRewardPoint(values)
           .then((data) => {
@@ -166,7 +171,7 @@ const RewardPointForm = () => {
         rule_start_date: data?.rule_start_date,
         rule_end_date: data?.rule_end_date,
         rule_days: data?.rule_days || [],
-        terms_and_condition: data?.rule_terms_condition || [],
+        rule_terms_condition: data?.rule_terms_condition || [],
         rule_limit_periode: data?.rule_limit_periode || 'bulan',
         limit_user: data?.rule_limit_use || 1,
         status: data?.status!
@@ -433,6 +438,7 @@ const RewardPointForm = () => {
             </div>
             <div className='col-12 mb-10'>
                     <RewardPointTermConditionForm
+                      readOnly={isReadOnly}
                       currents={ruleTermsCondition}
                       onChange={(value: any) => {
                         setValues({ ...values, rule_terms_condition: value })

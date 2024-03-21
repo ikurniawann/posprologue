@@ -23,7 +23,7 @@ const VoucherStatusCell: FC<Props> = ({ data }) => {
   const updateStatus = useMutation(() => updateVoucher(data?.guid!,
     {
       ...data,
-      terms_and_condition: data.rule_terms_condition,
+      rule_terms_condition: data.rule_terms_condition,
       start_claim_date: data?.start_claim_date ? (data?.start_claim_date + '.000Z') : null,
       end_claim_date: data?.end_claim_date ? (data?.end_claim_date + '.000Z') : null,
       expired_date: data?.expired_date ? (data?.expired_date + '.000Z') : null,
