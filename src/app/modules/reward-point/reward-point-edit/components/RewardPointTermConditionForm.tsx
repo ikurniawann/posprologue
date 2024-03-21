@@ -36,7 +36,7 @@ const RewardPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onCh
       updatedItems[index] = {
         ...current,
         [name]:
-          value.target.value,
+          parseInt(value.target.value ?? '0'),
       } // Update the value at the specified index
     }
 
@@ -88,6 +88,7 @@ const RewardPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onCh
                   <div className={`col-6 ${index === 0 ? 'mb-2' : 'mb-2'}`}>
                     {index === 0 && <label className='form-label'>Type</label>}
                     <DropdownSelect
+                      isDisabled={readOnly}
                       options={optionsRuleTerm}
                       placeholder='Type'
                       value={
@@ -100,6 +101,7 @@ const RewardPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onCh
                   </div>
                   <div className={`col-6 ${index === 0 ? 'mb-2' : 'mb-2'}`}>
                     <InputGroup
+                      disabled={readOnly}
                       type='text'
                       label={index === 0 ? 'Value' : null!}
                       value={item.value}
@@ -109,7 +111,7 @@ const RewardPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onCh
                   </div>
                 </div>
               </div>
-              {index > 0 && (
+              {!readOnly && index > 0 && (
                 <div className='col-2 d-flex justify-content-left align-items-center mb-2'>
                   <button
                     type='button'
@@ -124,7 +126,7 @@ const RewardPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onCh
               )}
             </div>
           ))}
-          <button
+          {!readOnly && <button
             type='button'
             data-repeater-create=''
             className='btn btn-sm btn-light-primary'
@@ -136,7 +138,7 @@ const RewardPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onCh
             }}
           >
             <i className='ki-duotone ki-plus fs-2'></i>Add More
-          </button>
+          </button>}
         </div>
       </div>
     </>

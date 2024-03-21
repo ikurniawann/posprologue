@@ -16,7 +16,7 @@ const initialForm = {
 
 const optionsRuleTerm = [
   { value: 'min_amount', label: 'min_amount' },
-  { value: 'max_discount', label: 'max_amount' },
+  { value: 'max_amount', label: 'max_amount' },
 ]
 
 const VoucherTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange}) => {
@@ -37,7 +37,7 @@ const VoucherTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange
       updatedItems[index] = {
         ...current,
         [name]:
-          value.target.value,
+          parseInt(value.target.value ?? '0'),
       } // Update the value at the specified index
     }
 
@@ -89,6 +89,7 @@ const VoucherTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange
                   <div className={`col-6 ${index === 0 ? 'mb-2' : 'mb-2'}`}>
                     {index === 0 && <label className='form-label'>Type</label>}
                     <DropdownSelect
+                      isDisabled={readOnly}
                       options={optionsRuleTerm}
                       placeholder='Type'
                       value={
@@ -101,6 +102,7 @@ const VoucherTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange
                   </div>
                   <div className={`col-6 ${index === 0 ? 'mb-2' : 'mb-2'}`}>
                     <InputGroup
+                      disabled={readOnly}
                       type='text'
                       label={index === 0 ? 'Value' : null!}
                       value={item.value}
@@ -110,7 +112,7 @@ const VoucherTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange
                   </div>
                 </div>
               </div>
-              {index > 0 && (
+              {!readOnly && index > 0 && (
                 <div className='col-2 d-flex justify-content-left align-items-center mb-2'>
                   <button
                     type='button'
@@ -125,7 +127,7 @@ const VoucherTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange
               )}
             </div>
           ))}
-          <button
+          {!readOnly && <button
             type='button'
             data-repeater-create=''
             className='btn btn-sm btn-light-primary'
@@ -137,7 +139,7 @@ const VoucherTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange
             }}
           >
             <i className='ki-duotone ki-plus fs-2'></i>Add More
-          </button>
+          </button>}
         </div>
       </div>
     </>

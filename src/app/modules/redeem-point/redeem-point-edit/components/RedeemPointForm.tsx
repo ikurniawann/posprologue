@@ -327,6 +327,7 @@ const RedeemPointForm = () => {
             </div>
             <div className='col-12 mb-10'>
                     <RedeemPointTermConditionForm
+                      readOnly={isReadOnly}
                       currents={ruleTermsCondition}
                       onChange={(value: any) => {
                         setValues({ ...values, rule_terms_condition: value })
@@ -340,7 +341,7 @@ const RedeemPointForm = () => {
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary' type='submit'>
+                <button disabled={!Boolean(values.description)} className='btn btn-primary' type='submit'>
                   Save Changes
                 </button>
               </div>

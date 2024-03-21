@@ -6,7 +6,7 @@ import { getProvince } from '@/app/core/commons/province/_requests'
 import { mediaUpload } from '@/app/core/media/_requests'
 import { useFormik } from 'formik'
 import moment from 'moment'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { useQuery } from 'react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -22,6 +22,7 @@ import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker
 import { VoucherTermConditionForm } from './VoucherTermConditionForm'
 import { toast } from 'react-toastify'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { formatRupiah, removeDots } from '@/app/utils'
 
 const customerScheme = Yup.object().shape({
   voucher_category_id: Yup.string().required('Voucher Category tidak boleh kosong'),
@@ -58,11 +59,6 @@ const customerInitialValue: Voucher = {
 const optionsVoucherType = [
   { value: 'Claim', label: 'Claim' },
   { value: 'Reward', label: 'Reward' },
-]
-
-const exchangeType = [
-  { value: 'Nominal', label: 'Nominal' },
-  { value: 'Percentage', label: 'Percentage' },
 ]
 
 const typeValue = [
@@ -229,6 +225,24 @@ const VoucherForm = () => {
     },
   })
 
+  const getValue = useMemo(() => {
+    const inNum = parseInt(removeDots(values.voucher_value?.toString() || '0'))
+    return formatRupiah(inNum ?? 0)
+  }, [values.voucher_value])
+
+  const handleAmount = (event) => {
+    let value = parseFloat(event.target.value?.replaceAll('.', ''))
+    if (isNaN(value)) {
+      value = 0
+    }
+    let price = value
+    if (!price) {
+      price = 0
+    }
+
+    setValues({ ...values, voucher_value: price.toString() })
+  }
+
   useEffect(() => {
     if (response) {
       const data = response?.response?.data
@@ -254,6 +268,8 @@ const VoucherForm = () => {
         is_show: data?.is_show,
         status: data?.status
       })
+
+      setRuleTermsCondition(data?.rule_terms_condition || [])
 
       if(data?.start_claim_date){
         setFromDate(moment(data?.start_claim_date))
@@ -616,9 +632,9 @@ const VoucherForm = () => {
                     <InputGroup
                       label='Voucher Value'
                       isValid={!Boolean(errors?.voucher_value)}
-                      errorMessage={errors?.voucher_value}
-                      value={values.voucher_value}
-                      onChange={handleChange('voucher_value')}
+                      errorMessage={errors?.voucher_value} 
+                      value={values.type_value === 'Nominal'? getValue :values.voucher_value}
+                      onChange={values.type_value === 'Nominal'? handleAmount : handleChange('voucher_value')}
                       onBlur={handleBlur('voucher_value')}
                     />
                   </div>
@@ -709,6 +725,7 @@ const VoucherForm = () => {
             </div>
             <div className='col-12 mb-10'>
               <VoucherTermConditionForm
+                readOnly={isReadOnly}
                 currents={ruleTermsCondition}
                 onChange={(value: any) => {
                   setValues({ ...values, rule_terms_condition: value })
