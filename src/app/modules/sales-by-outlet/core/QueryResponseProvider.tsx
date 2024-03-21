@@ -77,7 +77,7 @@ const useQueryResponseData = () => {
     return []
   }
 
-  return response?.response?.data
+  return response?.response?.data as any
 }
 
 const useQueryResponsePagination = () => {
