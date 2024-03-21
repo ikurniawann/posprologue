@@ -16,7 +16,8 @@ import DateRangePicker from 'react-bootstrap-daterangepicker'
 import Select, {components} from 'react-select'
 import {initialFilterSalesByOutlet} from '../../../core/_models'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {getReportByOutlets} from '../../../core/_requests'
+import {exportReportByOutlets, getReportByOutlets} from '../../../core/_requests'
+import {saveAs} from 'file-saver'
 import {API_MESSAGE, RESP} from '@/_metronic/helpers/network/network-consts'
 import {utils, writeFile} from 'xlsx'
 import {capitalizeFirst} from '@/app/utils'
@@ -202,62 +203,18 @@ const SalesByOutletListFilter = () => {
 
   const handleExport = async () => {
     try {
-      const response: any = await getReportByOutlets({
+      const response: any = await exportReportByOutlets({
         ...filterValue,
         is_all_data: true,
       })
 
-      if (response?.response?.code === RESP.SUCCESS) {
-        const jsonData = response?.response?.data || []
-        if (jsonData?.length > 0) {
-          const mappedData = jsonData?.map((data) => {
-            return {
-              outlet_name: data.outlet_name,
-              area: data.area,
-              region: data.region,
-              city: data.city,
-              total_transaction: data.total_transaction,
-              total_quantity: data.total_quantity,
-              target_treatment: data.target_treatment,
-              gross_revenue: data.gross_revenue,
-              cogs: data.cogs,
-              gross_profit: data.gross_profit,
-              total_product_discount: data.total_product_discount,
-              subtotal: data.subtotal,
-              tax: data.tax,
-              service_charge: data.service_charge,
-              discount_transaction: data.discount_transaction,
-              revenue_exclude_tax_services: data.revenue_exclude_tax_services,
-              rounding: data.rounding,
-              grandtotal: data.grandtotal,
-              target_revenue: data.target_revenue,
-              revenue_share_to_outlet: data.revenue_share_to_outlet,
-              revenue_share_to_hotel: data.revenue_share_to_hotel,
-              service_share_to_outlet: data.service_share_to_outlet,
-              service_share_to_hotel: data.service_share_to_hotel,
-            }
-          })
-          const populateSheet = mappedData.map((data) => {
-            const keys = Object.keys(data)
-            return keys.map((key) => data[key])
-          })
-          const keys = Object.keys(mappedData?.[0]).map((key) => {
-            const splitted = key.split('_')
-            return splitted.map((s) => capitalizeFirst(s)).join(' ')
-          })
-          const aoaFormat = [[...keys], ...populateSheet]
-          const wsAos = utils.aoa_to_sheet(aoaFormat)
-          wsAos['!cols'] = fitToColumn(aoaFormat)
-          const wb = utils.book_new()
-          utils.book_append_sheet(wb, wsAos)
-          writeFile(
-            wb,
-            `SALES BY OUTLET - [${filterValue.date_from} - ${
-              filterValue.date_to
-            }] - ${moment().valueOf()}.xlsx`
-          )
-        }
-      }
+      const blob = new Blob([response.data], {type: response.headers['content-type']})
+      saveAs(
+        blob,
+        `SALES BY OUTLET - [${filterValue.date_from} - ${
+          filterValue.date_to
+        }] - ${moment().valueOf()}.xlsx`
+      )
     } catch (error) {
       console.error(error)
     }
