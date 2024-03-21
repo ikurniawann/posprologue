@@ -112,7 +112,7 @@ const RawMaterialStockOpnameForm = () => {
       guid: id ? id : undefined,
       outlet_id: outletId,
       stock_opname_status: status,
-      stock_opname_detail: !id ? stockOpnameDetail : undefined
+      stock_opname_detail: !id ? stockOpnameDetail : undefined,
     }
     console.log(status)
     console.log(data?.stock_opname_status)
@@ -246,7 +246,7 @@ const RawMaterialStockOpnameForm = () => {
                     />
                   </div>
                   <div className='col-6'>
-                <label className='form-label'>CV</label>
+                <label className='form-label'>Attachment File</label>
 
                 <div className='pt-0'>
                   <div className='fv-row mb-2 position-relative'>
@@ -275,7 +275,7 @@ const RawMaterialStockOpnameForm = () => {
                       )}
                       <div className='row'>
                         {Boolean(values?.upload_file_url) && files.length === 0 && (
-                          <CvSection cv_file_url={values?.upload_file_url} />
+                          <CvSection cv_file_url={values?.upload_file_url} on_delete={() => setFieldValue('upload_file_url', '')} />
                         )}
                         {files.length > 0 &&
                           files?.map((file: string, index: number) => {
@@ -302,10 +302,7 @@ const RawMaterialStockOpnameForm = () => {
                                       setFiles(copyFiles.filter((_, i) => i !== index))
 
                                       if (data) {
-                                        setFieldValue(
-                                          'upload_file_url',
-                                          data?.upload_file_url
-                                        )
+                                        setFieldValue('upload_file_url', data?.upload_file_url)
                                       }
                                     }}
                                   >

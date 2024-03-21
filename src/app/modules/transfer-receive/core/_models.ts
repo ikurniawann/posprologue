@@ -84,6 +84,7 @@ export type TransferDetail = {
   subtotal?: number
   status_transfer?: string
   remark?: string
+  upload_file_url?: string
   detail?: Detail[]
   created_at?: Date
   created_by?: string
