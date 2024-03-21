@@ -31,7 +31,6 @@ const rewardPointInitialValue: RedeemPoint = {
   exchange_point: 0,
   exchange_amount: 0,
   rule_days: [],
-  terms_and_condition: [],
   rule_terms_condition: [],
   status: true
 }
@@ -152,7 +151,7 @@ const RedeemPointForm = () => {
         exchange_point: data?.exchange_point || 0,
         exchange_amount: data?.exchange_amount || 0,
         rule_days: data?.rule_days || [],
-        terms_and_condition: data?.rule_terms_condition || [],
+        rule_terms_condition: data?.rule_terms_condition || [],
         status: data?.status!
       })
 

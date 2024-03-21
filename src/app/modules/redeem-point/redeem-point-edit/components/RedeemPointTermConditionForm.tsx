@@ -11,13 +11,12 @@ type Props = {
 
 const initialForm = {
   type: 'min_amount',
-  type_name: 'Min Amount',
   value: '',
 }
 
 const optionsRuleTerm = [
-  { value: 'min_amount', label: 'Min Amount' },
-  { value: 'max_discount', label: 'Max Amount' },
+  { value: 'min_amount', label: 'min_amount' },
+  { value: 'max_discount', label: 'max_amount' },
 ]
 
 const RedeemPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange}) => {
@@ -33,7 +32,6 @@ const RedeemPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onCh
       updatedItems[index] = {
         ...current,
         type: value.value,
-        type_name: value.label,
       } // Update the value at the specified index
     } else {
       updatedItems[index] = {
@@ -95,7 +93,7 @@ const RedeemPointTermConditionForm: React.FC<Props> = ({readOnly, currents, onCh
                       placeholder='Type'
                       value={
                         item.type !== ''
-                          ? {label: item.type_name, value: item.type}
+                          ? {label: item.type === 'max_amount'? 'Max Amount' : 'Min Amount', value: item.type}
                           : null
                       }
                       onChange={(e: any) => handleInputChange(index, e, 'type')}

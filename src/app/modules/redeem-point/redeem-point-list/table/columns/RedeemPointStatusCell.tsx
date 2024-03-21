@@ -24,7 +24,7 @@ const RedeemPointStatusCell: FC<Props> = ({ data }) => {
   const updateStatus = useMutation(() => updateRedeemPoint(data?.guid!,
     {
       ...data,
-      terms_and_condition: data.rule_terms_condition,
+      rule_terms_condition: data.rule_terms_condition,
       status: !data.status
     }
   ),
