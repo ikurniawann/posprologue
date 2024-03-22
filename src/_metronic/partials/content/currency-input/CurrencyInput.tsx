@@ -181,8 +181,9 @@ const CurrencyInputRef: FC<PropsRef> = ({
         <input
           name={name}
           ref={inputRef}
-          className={clsx('form-control', className, {
+          className={clsx('form-control z-index-1', className, {
             'opacity-0': !focus,
+            'position-absolute': focus,
             'mb-2': !isValid && errorMessage,
           })}
           placeholder={placeholder}
@@ -200,7 +201,7 @@ const CurrencyInputRef: FC<PropsRef> = ({
         />
         <input
           name={name}
-          className={clsx('form-control top-0 start-0 end-0 bottom-0', className, {
+          className={clsx('form-control start-0 end-0 bottom-0 z-index-3', className, {
             'position-absolute': !focus,
             'bg-transparent': focus,
             'border-0': focus,
