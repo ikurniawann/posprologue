@@ -31,7 +31,6 @@ const rewardPointInitialValue: RedeemPoint = {
   exchange_point: 0,
   exchange_amount: 0,
   rule_days: [],
-  terms_and_condition: [],
   rule_terms_condition: [],
   status: true
 }
@@ -152,7 +151,7 @@ const RedeemPointForm = () => {
         exchange_point: data?.exchange_point || 0,
         exchange_amount: data?.exchange_amount || 0,
         rule_days: data?.rule_days || [],
-        terms_and_condition: data?.rule_terms_condition || [],
+        rule_terms_condition: data?.rule_terms_condition || [],
         status: data?.status!
       })
 
@@ -328,6 +327,7 @@ const RedeemPointForm = () => {
             </div>
             <div className='col-12 mb-10'>
                     <RedeemPointTermConditionForm
+                      readOnly={isReadOnly}
                       currents={ruleTermsCondition}
                       onChange={(value: any) => {
                         setValues({ ...values, rule_terms_condition: value })
@@ -341,7 +341,7 @@ const RedeemPointForm = () => {
                     Cancel
                   </a>
                 </Link>
-                <button className='btn btn-primary' type='submit'>
+                <button disabled={!Boolean(values.description)} className='btn btn-primary' type='submit'>
                   Save Changes
                 </button>
               </div>

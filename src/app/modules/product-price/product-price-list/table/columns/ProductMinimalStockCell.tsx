@@ -25,15 +25,15 @@ const ProductMinimalStockCell: FC<Props> = ({ product }) => {
 
       return x
     })
-    // setForm(
-    //   copyForm.map((x) => {
-    //     if (x.product_variant_sku === combination.sku) {
-    //       return { ...x, minimal_stock: e.target.value }
-    //     }
-    //
-    //     return x
-    //   })
-    // )
+    setForm(
+      copyForm.map((x) => {
+        if (x.product_variant_sku === combination.sku) {
+          return { ...x, minimal_stock: e.target.value }
+        }
+    
+        return x
+      })
+    )
   }
 
   const renderPriceSet = () => {

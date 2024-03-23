@@ -108,7 +108,7 @@ const ProductSellPriceCell: FC<Props> = ({product}) => {
   return (
     <div className='d-flex flex-column min-w-100px'>
       <input
-        className={clsx('form-control py-3', {
+        className={clsx('form-control py-3 bg-gray-200 bg-gray-200-focus text-gray-500', {
           // 'is-invalid': !isValueValid,
         })}
         // value={getValue}

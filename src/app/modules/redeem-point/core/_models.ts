@@ -26,7 +26,6 @@ export interface RedeemPoint {
   exchange_point?: number;
   exchange_amount?: number;
   rule_days?: any;
-  terms_and_condition?: any;
   rule_terms_condition?: any;
   status?: boolean;
 }
