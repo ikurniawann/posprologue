@@ -112,7 +112,7 @@ const ProductHppCell: FC<Props> = ({product}) => {
         .replace('Rp', '')
         .trim()
 
-    return ''
+    return '0'
   }, [currentCombination])
 
   return (

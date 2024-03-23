@@ -183,7 +183,7 @@ const CurrencyInputRef: FC<PropsRef> = ({
           ref={inputRef}
           className={clsx('form-control z-index-1', className, {
             'opacity-0': !focus,
-            'position-absolute': focus,
+            // 'position-absolute': focus,
             'mb-2': !isValid && errorMessage,
           })}
           placeholder={placeholder}
