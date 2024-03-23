@@ -31,7 +31,6 @@ const ProductTable = () => {
     products.forEach((product, i) => {
       const no = i + 1
       product.combination?.forEach((combination) => {
-        console.log(combination)
         newData.push({
           ...product,
           num: no,
