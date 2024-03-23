@@ -40,7 +40,6 @@ const ProductPriceCell: FC<Props> = ({ product }) => {
         const inputEl: HTMLInputElement | null = document.getElementById(
           `${product.alt_combination?.sku}`
         ) as HTMLInputElement
-        console.log({ inputEl })
         if (inputEl) {
           inputEl?.setAttribute('value', formatted)
         }

@@ -62,8 +62,9 @@ const ProductMinimalStockCell: FC<Props> = ({ product }) => {
         ))}
       </div> */}
       <input
+        defaultValue={currentCombination?.minimal_stock}
         className='form-control py-3'
-        value={currentCombination?.minimal_stock}
+        // value={currentCombination?.minimal_stock}
         onChange={onChange}
       />
       {renderPriceSet()}

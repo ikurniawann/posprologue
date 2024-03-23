@@ -1,10 +1,10 @@
-import { formatRupiah } from '@/app/utils'
-import { CurrencyInputWithRef } from '@/_metronic/partials/content/currency-input/CurrencyInput'
-import { isNaN } from 'lodash'
-import { FC, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { ProductByVariant } from '../../../core/_models'
-import { ProductHppCellItem } from '../../components/price/ProductHppCellItem'
+import {formatIntl, formatRupiah} from '@/app/utils'
+import {CurrencyInputWithRef} from '@/_metronic/partials/content/currency-input/CurrencyInput'
+import {isNaN} from 'lodash'
+import {FC, useEffect, useImperativeHandle, useMemo, useRef} from 'react'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {ProductByVariant} from '../../../core/_models'
+import {ProductHppCellItem} from '../../components/price/ProductHppCellItem'
 
 type Props = {
   product: any
@@ -12,13 +12,16 @@ type Props = {
 
 export const REGEX_NUMERIC = /(?:[1-9][0-9]*|0)(?:\/[1-9][0-9]*)?/g
 
-const ProductHppCell: FC<Props> = ({ product }) => {
-  const { form, selectedOutlet, ref } = useProductPrice()
+const ProductHppCell: FC<Props> = ({product}) => {
+  const {form, selectedOutlet, ref} = useProductPrice()
   const combination = product.combination.find((x) => x.sku === product.alt_combination?.sku)
   const inputRef = useRef<any>(null)
 
   const currentCombination = useMemo(() => {
     const comb = form.find((x) => x.product_variant_sku === combination.sku)
+    if (comb) {
+      inputRef.current?.setAttribute('value', comb.hpp) // console.log({ comb })
+    }
     return comb
   }, [form])
 
@@ -46,7 +49,7 @@ const ProductHppCell: FC<Props> = ({ product }) => {
     // const copyForm = form.slice(0)
     ref.current = ref.current.map((x) => {
       if (x.product_variant_sku === combination.sku) {
-        return { ...x, hpp: parseFloat(price) }
+        return {...x, hpp: parseFloat(price)}
       }
 
       return x
@@ -83,20 +86,23 @@ const ProductHppCell: FC<Props> = ({ product }) => {
   const renderPriceSet = () => {
     if (currentCombination?.price_guid) {
       return (
-        <span className='text-success' style={{ fontSize: 10 }}>
+        <span className='text-success' style={{fontSize: 10}}>
           HPP sudah diset
         </span>
       )
     }
     return (
-      <span className='text-danger' style={{ fontSize: 10 }}>
+      <span className='text-danger' style={{fontSize: 10}}>
         HPP belum diset
       </span>
     )
   }
 
   const getValue = useMemo(() => {
-    if (currentCombination?.hpp && currentCombination?.hpp >= 0)
+    if (currentCombination?.hpp === '') {
+      return ''
+    }
+    if (currentCombination?.hpp >= 0)
       return Intl.NumberFormat('in-ID', {
         style: 'currency',
         currency: 'IDR',
@@ -131,7 +137,7 @@ const ProductHppCell: FC<Props> = ({ product }) => {
   )
 }
 
-export { ProductHppCell }
+export {ProductHppCell}
 
 // <>
 //         <input

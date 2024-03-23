@@ -1,19 +1,21 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useEffect, useState } from 'react'
-import { KTIcon, useDebounce } from '@/_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter, initialFilterProductByVariant } from '../../../core/_models'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { useSwal } from '@/app/core/SwalProvider'
-import { useAuth } from '@/app/modules/auth'
+import {useEffect, useState} from 'react'
+import {KTIcon, useDebounce} from '@/_metronic/helpers'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter, initialFilterProductByVariant} from '../../../core/_models'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {useSwal} from '@/app/core/SwalProvider'
+import {useAuth} from '@/app/modules/auth'
+import {useQueryClient} from 'react-query'
 
 const ProductPriceListSearchComponent = () => {
-  const { setKeyword, updateState, state } = useQueryRequest()
-  const { selectedOutlet, setSelectedOutlet, setForm, ref } = useProductPrice()
+  const queryClient = useQueryClient()
+  const {setKeyword, updateState, state} = useQueryRequest()
+  const {selectedOutlet, setSelectedOutlet, setForm, ref} = useProductPrice()
   const [searchTerm, setSearchTerm] = useState<string>('')
-  const { swal } = useSwal()
-  const { currentUser } = useAuth()
+  const {swal} = useSwal()
+  const {currentUser} = useAuth()
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
@@ -41,7 +43,7 @@ const ProductPriceListSearchComponent = () => {
   const initOutletSelected = () => {
     const outlet = currentUser?.detail_data?.outlet!
     if (outlet?.outlet_id) {
-      setSelectedOutlet({ value: outlet.outlet_id, label: outlet.outlet_name })
+      setSelectedOutlet({value: outlet.outlet_id, label: outlet.outlet_name})
     }
 
     return Boolean(outlet?.outlet_id)
@@ -78,8 +80,10 @@ const ProductPriceListSearchComponent = () => {
                       setSelectedOutlet(newValue)
                       setForm([])
                       setTimeout(() => {
+                        queryClient.invalidateQueries()
+                        ref.current = null
                         updateState({
-                          filter: { ...state.filter, outlet_id: newValue?.value },
+                          filter: {...state.filter, outlet_id: newValue?.value},
                           ...updateState,
                         })
                       }, 500)
@@ -87,12 +91,14 @@ const ProductPriceListSearchComponent = () => {
                   })
                 return
               }
-              ref.current = null
+
               setSelectedOutlet(newValue)
               setForm([])
               setTimeout(() => {
+                queryClient.resetQueries()
+                ref.current = null
                 updateState({
-                  filter: { ...state.filter, outlet_id: newValue?.value },
+                  filter: {...state.filter, outlet_id: newValue?.value},
                   ...updateState,
                 })
               }, 500)
@@ -117,4 +123,4 @@ const ProductPriceListSearchComponent = () => {
   )
 }
 
-export { ProductPriceListSearchComponent }
+export {ProductPriceListSearchComponent}

@@ -3,6 +3,7 @@ import {KTCardBody} from '@/_metronic/helpers'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {useMemo} from 'react'
 import {ColumnInstance, useTable} from 'react-table'
+import {useProductPrice} from '../../core/PriceProvider'
 import {useQueryRequest} from '../../core/QueryRequestProvider'
 import {
   useQueryResponseData,
@@ -17,10 +18,14 @@ const ProductTable = () => {
   const {state} = useQueryRequest()
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  const {page, totalCount} = useQueryResponsePagination()
+  // const {page, totalCount} = useQueryResponsePagination()
+  const {form} = useProductPrice()
 
   const updatedQuery = useMemo(() => state, [state])
   const data = useMemo(() => {
+    if (!form.length) {
+      return []
+    }
     // const newData: any[] = products
     const newData: any[] = []
     products.forEach((product, i) => {
@@ -35,7 +40,7 @@ const ProductTable = () => {
     })
 
     return newData
-  }, [products])
+  }, [products, form])
   const columns = useMemo(() => productsColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow, rowSpanHeaders} = useTable(
     {
