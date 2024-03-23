@@ -82,7 +82,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
         filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
       })
     },
-    {cacheTime: 0, enabled: enabledQuery, keepPreviousData: true, refetchOnWindowFocus: false}
+    {cacheTime: 0, enabled: enabledQuery, keepPreviousData: false, refetchOnWindowFocus: false}
   )
 
   const realData = useMemo(() => {

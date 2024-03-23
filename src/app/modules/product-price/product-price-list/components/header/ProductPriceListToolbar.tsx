@@ -1,28 +1,28 @@
-import { useSwal } from '@/app/core/SwalProvider'
-import { removeDots } from '@/app/utils'
-import { QUERIES } from '@/_metronic/helpers'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { useMemo, useState } from 'react'
-import { QueryClient } from 'react-query'
-import { toast } from 'react-toastify'
-import { useListView } from '../../../core/ListViewProvider'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponseLoading } from '../../../core/QueryResponseProvider'
-import { createProductPrice, updateProductPrice } from '../../../core/_requests'
-import { ProductPriceListFilter } from './ProductPriceListFilter'
+import {useSwal} from '@/app/core/SwalProvider'
+import {removeDots} from '@/app/utils'
+import {QUERIES} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {useMemo, useState} from 'react'
+import {QueryClient} from 'react-query'
+import {toast} from 'react-toastify'
+import {useListView} from '../../../core/ListViewProvider'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponseLoading} from '../../../core/QueryResponseProvider'
+import {createProductPrice, updateProductPrice} from '../../../core/_requests'
+import {ProductPriceListFilter} from './ProductPriceListFilter'
 
 const ProductPriceListToolbar = () => {
   const queryClient = new QueryClient()
   const isLoading = useQueryResponseLoading()
-  const { isFormValid, form, ref, selectedOutlet } = useProductPrice()
-  const { state, updateState } = useQueryRequest()
-  const { setItemIdForUpdate } = useListView()
+  const {isFormValid, form, ref, selectedOutlet} = useProductPrice()
+  const {state, updateState} = useQueryRequest()
+  const {setItemIdForUpdate} = useListView()
   const openAddUserModal = () => {
     setItemIdForUpdate(null)
   }
 
-  const { swal } = useSwal()
+  const {swal} = useSwal()
 
   const updatedQuery = useMemo(() => state, [state])
 
@@ -78,8 +78,8 @@ const ProductPriceListToolbar = () => {
                   discount_type: x.discount_type?.value,
                   sell_price: getPriceSell(x.price || 0, x.discount || 0, x.discount_type),
                   minimal_stock: parseInt(x.minimal_stock || 0),
-                  is_online: x.is_online,
-                  is_offline: x.is_offline,
+                  is_online: Boolean(x.is_online),
+                  is_offline: Boolean(x.is_offline),
                 },
               ],
             }
@@ -105,8 +105,8 @@ const ProductPriceListToolbar = () => {
               discount_type: x.discount_type?.value,
               sell_price: getPriceSell(x.price, x.discount, x.discount_type),
               minimal_stock: parseInt(x.minimal_stock),
-              is_online: x.is_online,
-              is_offline: x.is_offline,
+              is_online: Boolean(x.is_online),
+              is_offline: Boolean(x.is_offline),
             }
           }),
         }
@@ -199,4 +199,4 @@ const ProductPriceListToolbar = () => {
   )
 }
 
-export { ProductPriceListToolbar }
+export {ProductPriceListToolbar}

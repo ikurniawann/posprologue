@@ -1,16 +1,16 @@
-import { formatRupiah, removeDots } from '@/app/utils'
+import {formatIntl, formatRupiah, removeDots} from '@/app/utils'
 import clsx from 'clsx'
-import { FC, useMemo, useRef } from 'react'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { ProductByVariant } from '../../../core/_models'
-import { ProductSellPriceCellItem } from '../../components/price/ProductSellPriceCellItem'
+import {FC, useMemo, useRef} from 'react'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {ProductByVariant} from '../../../core/_models'
+import {ProductSellPriceCellItem} from '../../components/price/ProductSellPriceCellItem'
 
 type Props = {
   product: any
 }
 
-const ProductSellPriceCell: FC<Props> = ({ product }) => {
-  const { form, priceSellRef, ref } = useProductPrice()
+const ProductSellPriceCell: FC<Props> = ({product}) => {
+  const {form, priceSellRef, ref} = useProductPrice()
   const combination = product.combination.find((x) => x.sku === product.alt_combination?.sku)
   const inputRef = useRef<any>(null)
 
@@ -41,7 +41,7 @@ const ProductSellPriceCell: FC<Props> = ({ product }) => {
     // const copyForm = form.slice(0)
     ref.current = ref.current.map((x) => {
       if (x.product_variant_sku === combination.sku) {
-        return { ...x, sell_price: parseFloat(price) }
+        return {...x, sell_price: parseFloat(price)}
       }
 
       return x
@@ -51,13 +51,13 @@ const ProductSellPriceCell: FC<Props> = ({ product }) => {
   const renderPriceSet = () => {
     if (currentCombination?.price_guid) {
       return (
-        <span className='text-success max-single-lines' style={{ fontSize: 10 }}>
+        <span className='text-success max-single-lines' style={{fontSize: 10}}>
           Harga Jual sudah diset
         </span>
       )
     }
     return (
-      <span className='text-danger max-single-lines' style={{ fontSize: 10 }}>
+      <span className='text-danger max-single-lines' style={{fontSize: 10}}>
         Harga Jual belum diset
       </span>
     )
@@ -101,6 +101,10 @@ const ProductSellPriceCell: FC<Props> = ({ product }) => {
     return ''
   }, [currentCombination])
 
+  const getDefaultValue = useMemo(() => {
+    return formatIntl({num: currentCombination?.sell_price || 0, fraction: 2})
+  }, [currentCombination])
+
   return (
     <div className='d-flex flex-column min-w-100px'>
       <input
@@ -108,9 +112,10 @@ const ProductSellPriceCell: FC<Props> = ({ product }) => {
           // 'is-invalid': !isValueValid,
         })}
         // value={getValue}
+        defaultValue={getDefaultValue}
         id={`${product.alt_combination?.sku}`}
         onChange={onChange}
-        style={{ marginTop: '-2px', marginBottom: '4px' }}
+        style={{marginTop: '-2px', marginBottom: '4px'}}
         readOnly
       />
       {renderPriceSet()}
@@ -118,4 +123,4 @@ const ProductSellPriceCell: FC<Props> = ({ product }) => {
   )
 }
 
-export { ProductSellPriceCell }
+export {ProductSellPriceCell}

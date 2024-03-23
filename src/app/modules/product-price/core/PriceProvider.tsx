@@ -1,6 +1,6 @@
-import { capitalizeFirst } from '@/app/utils'
-import { WithChildren } from '@/_metronic/helpers'
-import { FormikProvider, useFormik } from 'formik'
+import {capitalizeFirst} from '@/app/utils'
+import {WithChildren} from '@/_metronic/helpers'
+import {FormikProvider, useFormik} from 'formik'
 import {
   createContext,
   FC,
@@ -11,9 +11,9 @@ import {
   useRef,
   useState,
 } from 'react'
-import { FilterProductTreatment, ProductTreatmentRequest } from '../../order/core/_models'
-import { useQueryResponse } from './QueryResponseProvider'
-import { initialFilterProductByVariant, ProductByVariant } from './_models'
+import {FilterProductTreatment, ProductTreatmentRequest} from '../../order/core/_models'
+import {useQueryResponse} from './QueryResponseProvider'
+import {initialFilterProductByVariant, ProductByVariant} from './_models'
 
 type PriceContextProps = {
   selectedProduct: ProductByVariant | undefined
@@ -30,19 +30,19 @@ type PriceContextProps = {
 
 const PriceContext = createContext<PriceContextProps>({
   selectedProduct: undefined,
-  selectProduct: () => { },
+  selectProduct: () => {},
   form: [],
-  setForm: () => { },
+  setForm: () => {},
   isFormValid: false,
   selectedOutlet: undefined,
-  setSelectedOutlet: () => { },
+  setSelectedOutlet: () => {},
   ref: null,
   priceSellRef: null,
-  checkForm: () => { },
+  checkForm: () => {},
 })
 
-const PriceProvider: FC<WithChildren> = ({ children }) => {
-  const { response } = useQueryResponse()
+const PriceProvider: FC<WithChildren> = ({children}) => {
+  const {response} = useQueryResponse()
   const [selectedProduct, setSelectedProduct] = useState<ProductByVariant | undefined>(undefined)
   const [form, setForm] = useState<any[]>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>()
@@ -76,7 +76,7 @@ const PriceProvider: FC<WithChildren> = ({ children }) => {
             sell_price: '',
             hpp: '',
             discount: '',
-            discount_type: { value: 'decimal', label: 'Decimal' },
+            discount_type: {value: 'decimal', label: 'Nominal'},
             minimal_stock: '',
             is_online: false,
             is_offline: false,
@@ -104,11 +104,11 @@ const PriceProvider: FC<WithChildren> = ({ children }) => {
           forms.push(obj)
         })
       })
-
-      setForm(forms)
       if (!formRef.current) {
         formRef.current = forms
       }
+      setForm(forms)
+
       formikPriceForm.setFieldValue('data', forms)
     }
   }, [response])
@@ -205,4 +205,4 @@ const PriceProvider: FC<WithChildren> = ({ children }) => {
 
 const useProductPrice = () => useContext(PriceContext)
 
-export { PriceProvider, useProductPrice }
+export {PriceProvider, useProductPrice}

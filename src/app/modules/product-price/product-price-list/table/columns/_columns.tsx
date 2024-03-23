@@ -25,6 +25,10 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
     Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
     accessor: 'num',
     enableRowSpan: true,
+    disableSortBy: true,
+    disableFilters: true,
+    disableGroupBy: true,
+    disableGlobalFilter: true,
   },
   {
     Header: (props) => (
