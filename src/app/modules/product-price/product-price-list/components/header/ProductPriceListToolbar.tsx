@@ -78,8 +78,8 @@ const ProductPriceListToolbar = () => {
                   discount_type: x.discount_type?.value,
                   sell_price: getPriceSell(x.price || 0, x.discount || 0, x.discount_type),
                   minimal_stock: parseInt(x.minimal_stock || 0),
-                  is_online: Boolean(x.is_online),
-                  is_offline: Boolean(x.is_offline),
+                  is_online: false,
+                  is_offline: false,
                 },
               ],
             }

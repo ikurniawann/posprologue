@@ -178,6 +178,8 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids, fetc
                     const isSelected = selectedTreatment.find((v) => {
                       return v.sku === x.sku
                     })
+                    let variant: string = ''
+                    x.variant?.map((item: any) => {variant += ` - ${item.variant.replace(',', '')}`})
                     return (
                       <div
                         key={x.sku}
@@ -186,7 +188,7 @@ const SelectTreatmentModal: FC<Props> = ({onSave, prevData, outlet_id, ids, fetc
                       >
                         <div className='d-flex flex-column' style={{flex: 1}}>
                           <span className='text-gray-800 fw-bold text-hover-primary mb-1'>
-                            {`${x.product?.name} - ${x.variant?.[0]?.variant}`}
+                            {`${x.product?.name} ${variant}`}
                           </span>
                           <span>
                             <IntlProvider locale='id'>

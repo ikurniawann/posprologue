@@ -1,6 +1,16 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
+export type ProductPosRequest = {
+  filter?: FilterProduct
+  is_active_price?: boolean
+  is_all_data?: boolean
+  limit?: number
+  page?: number
+  order?: string
+  sort?: any
+}
+
 export type FilterProduct = {
   set_brand_partnership_id?: boolean
   brand_partnership_id?: string
@@ -20,6 +30,8 @@ export type FilterProduct = {
   order_number?: number
   set_is_online?: boolean
   is_online?: boolean
+  set_is_offline?: boolean,
+  is_offline?: boolean,
 }
 
 export type Product = {
@@ -102,7 +114,7 @@ export const initialProduct: Product = {
     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
 }
 
-export const initialFilter: BaseRequest<FilterProduct> = {
+export const initialFilter: ProductPosRequest = {
   filter: {
     set_brand_partnership_id: false,
     brand_partnership_id: '',
@@ -120,9 +132,13 @@ export const initialFilter: BaseRequest<FilterProduct> = {
     description: '',
     set_order_number: false,
     order_number: 0,
-    set_is_online: true,
-    is_online: true,
+    set_is_online: false,
+    is_online: false,
+    set_is_offline: true,
+    is_offline: true,
   },
+  is_all_data: true,
+  is_active_price: true,
   limit: 10,
   page: 1,
   order: 'created_at',
