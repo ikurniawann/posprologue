@@ -140,6 +140,10 @@ export type FilterProductTreatment = {
   category_id?: string
   set_name?: boolean
   name?: string
+  set_is_offline?: boolean
+  is_offline?: boolean
+  set_is_online?: boolean
+  is_online?: boolean
 }
 
 export type FilterProductVariantMobile = {
