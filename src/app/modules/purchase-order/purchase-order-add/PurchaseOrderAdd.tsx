@@ -655,7 +655,7 @@ const PurchaseOrderAdd = () => {
                   </div>
                   <div className='col-1'></div>
                   <div className='col-5'>
-                    <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten h-100 d-flex flex-column justify-content-center w-100'>
+                    <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten d-flex flex-column justify-content-center w-100'>
                       <IntlProvider locale='id'>
                         <div className='d-flex flex-row justify-content-between mb-3'>
                           <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
