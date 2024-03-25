@@ -51,10 +51,10 @@ const ProductPriceListToolbar = () => {
       const createPrice: any[] = [],
         updatePrice: any[] = []
       ref.current.forEach((x) => {
-        if (!x.price_guid && x.price && x.price?.toString().length) {
+        if (!x.price_guid && x.price !== "" && x.price?.toString().length) {
           createPrice.push(x)
         } else {
-          if (x.price_guid && x.price && x.price?.toString().length) updatePrice.push(x)
+          if (x.price_guid && x.price !== "" && x.price?.toString().length) updatePrice.push(x)
         }
       })
 

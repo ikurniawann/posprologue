@@ -105,7 +105,10 @@ const ProductPriceCell: FC<Props> = ({ product }) => {
     //   return ''
     // }
     // return formatRupiah(inNum ?? 0)
-    if (currentCombination?.price && currentCombination?.price >= 0)
+    if (currentCombination?.price === '') {
+      return ''
+    }
+    if (currentCombination?.price >= 0)
       return Intl.NumberFormat('in-ID', {
         style: 'currency',
         currency: 'IDR',
@@ -115,7 +118,7 @@ const ProductPriceCell: FC<Props> = ({ product }) => {
         .replace('Rp', '')
         .trim()
 
-    return ''
+    return '0'
   }, [currentCombination])
 
   const isValueValid = useMemo(() => {
