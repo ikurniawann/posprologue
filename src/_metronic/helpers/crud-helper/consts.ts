@@ -58,6 +58,7 @@ const QUERIES = {
   MEMBERSHIP_TYPE_LIST: 'membership-type-list',
   REDEEM_POINT_LIST: 'redeem-point-list',
   VOUCHER_LIST: 'redeem-list',
+  REPORT_BILLING_CLIENT: 'report-billing-client'
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'
