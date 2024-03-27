@@ -12,6 +12,8 @@ export interface FilterVoucher {
   code_voucher?: string;
   set_status?: boolean;
   status?: boolean;
+  set_outlet_id?: boolean;
+  outlet_id?: any;
 }
 export interface Voucher {
   guid?: string;
@@ -35,6 +37,11 @@ export interface Voucher {
   stock?: number;
   is_show?: boolean;
   status?: boolean;
+  temp_outlet?: any;
+  outlet_id?: any;
+  add_outlet_id?: any[];
+  remove_outlet_id?: string[];
+  outlet_data?: Outlet[];
   created_at?: Date;
   created_by?: string;
   updated_at?: Date;
@@ -51,6 +58,11 @@ export interface VoucherCategory {
   description?: string;
   image_url?: string;
   status?: boolean;
+}
+
+export interface Outlet {
+  guid?: string;
+  outlet_name?: string;
 }
 
 
