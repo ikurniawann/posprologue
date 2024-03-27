@@ -117,7 +117,7 @@ const BillingClientExecutive = () => {
                           const monthData = item.list?.find((listItem: ReportBillingClientData) => listItem.month === parseInt(monthItem.value))
                           if (monthData  && monthData.status !== "Draft") {
                             return (
-                              <td className='bg-secondary fw-bold'>{`${moment(monthData.start_date).format("DD-MMM")} - ${moment(monthData.end_date).format("DD-MMM")}`}</td>
+                              <td className='bg-secondary fw-bold'>{`${moment(monthData.start_date).format("DD MMM")} - ${moment(monthData.end_date).format("DD MMM")}`}</td>
                             )
                           } else {
                             return (
