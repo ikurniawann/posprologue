@@ -7,7 +7,7 @@ export type FilteReportBillingClient = {
 }
 
 export const initialFilterReportBillingClient: FilteReportBillingClient = {
-  param_set_years: false,
+  param_set_years: true,
   param_years: [moment().year()]
 }
 
