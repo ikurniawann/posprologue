@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import clsx from 'clsx'
-import {useEffect} from 'react'
+import {useEffect, useState} from 'react'
 import {Link, useLocation} from 'react-router-dom'
 import {MenuComponent} from '../../../assets/ts/components'
 import {KTIcon, toAbsoluteUrl} from '../../../helpers'
@@ -8,14 +8,33 @@ import {useLayout} from '../../core'
 import {HeaderToolbar} from './HeaderToolbar'
 import {MenuInner} from './MenuInner'
 import {Navbar} from './Navbar'
+import { useAuth } from '@/app/modules/auth'
+import { getStatusBilling } from '@/app/modules/billing-client/core/_requests'
 
 export function HeaderWrapper() {
   const {config, classes, attributes} = useLayout()
   const {aside, header} = config
+  const {currentUser} = useAuth()
   const location = useLocation()
+
+  // TEMPORARY FOR MEETING REQUEST
+  const [statusBilling, setStatusBilling] = useState<any>()
+
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [location])
+
+  // TEMPORARY FOR MEETING REQUEST
+  useEffect(() => {
+    const fetchBillingStatus = async () => {
+      const data = await getStatusBilling()
+      if (data) {
+        setStatusBilling(data)
+      }
+    }
+
+    fetchBillingStatus()
+  }, [])
 
   if (header?.posPage) {
     return (
@@ -110,7 +129,21 @@ export function HeaderWrapper() {
         {/* end::Aside toggle */}
       </div>
       {/* end::Brand */}
-      <HeaderToolbar />
+      
+      <div className='w-100'>
+        {/* TEMPORARY FOR MEETING REQUEST */}
+        {
+          statusBilling?.awaiting_payment > 0 &&
+          (currentUser?.detail_data?.guid === "53b329de-dce6-41b9-9a68-b4eef99dc116" ||
+          currentUser?.detail_data?.guid === "d0551492-caed-49dd-868b-25c65b2bb464" ||
+          currentUser?.detail_data?.guid === "93f832c3-5f4e-415f-b1e6-7901109f39e4") ? (
+            <div className='position-absolute px-10 bg-danger w-100 text-white text-center z-index-2 fs-5 fw-bolder'>
+              Anda memiliki billing yang belum dibayar. <Link to="/report/sales/outlet/list?executive=1"><span className='ms-2 text-white text-decoration-underline cursor-pointer'>lebih detail</span></Link>
+            </div>
+          ) : ''
+        }
+        <HeaderToolbar />
+      </div>
     </div>
   )
 }

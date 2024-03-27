@@ -1,5 +1,5 @@
 import { KTCard } from '@/_metronic/helpers'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { QueryRequestProvider } from '../core/QueryRequestProvider'
 import { QueryResponseProvider } from '../core/QueryResponseProvider'
 import { QueryRequestProvider as QueryRequestBillingClientProvider, useQueryRequest } from '../../billing-client/core/QueryRequestProvider'
@@ -9,6 +9,7 @@ import { SalesByOutletTable } from './table/SalesByOutletTable'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { optionYearsNow } from '@/app/utils'
 import { BillingClientExecutive } from '../../billing-client/report-billing-client/table/BIllingClientExecutive'
+import { useLocation } from 'react-router-dom'
 
 const SalesByOutletList = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0); // Initial selected tab
@@ -16,6 +17,7 @@ const SalesByOutletList = () => {
   const handleTabClick = (index) => {
     setSelectedTabIndex(index);
   };
+  const location = useLocation()
 
   const handleChangeYear = (e) => {
     updateState({
@@ -23,6 +25,12 @@ const SalesByOutletList = () => {
       param_years: e.map((item: any) => item.value)
     })
   }
+
+  useEffect(() => {
+    if (location.search !== "") {
+      setSelectedTabIndex(1)
+    }
+  }, [location.search])
   
   return (
     <>
