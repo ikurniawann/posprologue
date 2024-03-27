@@ -137,7 +137,7 @@ export function HeaderWrapper() {
           (currentUser?.detail_data?.guid === "53b329de-dce6-41b9-9a68-b4eef99dc116" ||
           currentUser?.detail_data?.guid === "d0551492-caed-49dd-868b-25c65b2bb464" ||
           currentUser?.detail_data?.guid === "93f832c3-5f4e-415f-b1e6-7901109f39e4") ? (
-            <div className='position-absolute px-10 bg-danger w-100 text-white text-center z-index-2 fs-5 fw-bolder'>
+            <div className='position-absolute py-2px w-100 bg-danger w-100 text-white text-center z-index-2 fs-5 fw-bolder'>
               Anda memiliki billing yang belum dibayar. <Link to="/report/sales/outlet/list?executive=1"><span className='ms-2 text-white text-decoration-underline cursor-pointer'>lebih detail</span></Link>
             </div>
           ) : ''
