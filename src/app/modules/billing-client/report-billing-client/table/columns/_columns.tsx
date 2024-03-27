@@ -2,10 +2,10 @@
 import {Column} from 'react-table'
 import {formatIntl, formatRupiah} from '@/app/utils'
 import {SalesByOutletCustomHeader} from './ReportBillingClientCustomHeader'
-import {SalesByOutletData} from '../../../core/_models'
+import {ReportBillingClientData, SalesByOutletData} from '../../../core/_models'
 import clsx from 'clsx'
 
-export const freezedTableReportSalesByOutlet = ['freezed', 'outlet_name']
+export const freezedTableReportSalesByOutlet = ['freezed']
 
 const reportBillingClientColumn: ReadonlyArray<Column<SalesByOutletData>> = [
   {
@@ -322,4 +322,71 @@ const reportBillingClientColumn: ReadonlyArray<Column<SalesByOutletData>> = [
   },
 ]
 
-export {reportBillingClientColumn}
+const reportBillingClientOutletColumn: ReadonlyArray<Column<ListOutletData>> = [
+  {
+    Header: (props) => (
+      <SalesByOutletCustomHeader tableProps={props} title='No' className='min-w-50px' />
+    ),
+    id: 'no',
+    Cell: (props) => <label>{props.row.index + 1}</label>,
+  },
+  {
+    Header: (props) => (
+      <SalesByOutletCustomHeader
+        tableProps={props}
+        title='Outlet'
+        className='min-w-150px text-nowrap'
+      />
+    ),
+    id: 'outlet_name',
+    Cell: (props) => {
+      return (
+        <div className={clsx('fw-bold')}>
+          {props.row.original.outlet_name}
+        </div>
+      )
+    },
+  },
+  {
+    Header: (props) => (
+      <SalesByOutletCustomHeader
+        tableProps={props}
+        title='Transaction'
+        className='min-w-150px text-nowrap'
+      />
+    ),
+    id: 'count_transaction',
+    Cell: (props) => {
+      return (
+        <div className={clsx('fw-bold')}>
+          {props.row.original.count_transaction}
+        </div>
+      )
+    },
+  },
+  {
+    Header: (props) => (
+      <SalesByOutletCustomHeader
+        tableProps={props}
+        title='Status'
+        className='min-w-150px text-nowrap'
+      />
+    ),
+    id: 'status',
+    Cell: (props) => {
+      let color = 'text-danger'
+      if (props.row.original.count_transaction > 0) {
+        color = 'text-success'
+      } else {
+        color = 'text-danger'
+      }
+      return (
+        <div className={clsx(color, 'fw-bold')}>
+          {props.row.original.count_transaction > 0 ? "Active" : "Not Active"}
+        </div>
+      )
+    },
+  },
+]
+
+export {reportBillingClientColumn, reportBillingClientOutletColumn}

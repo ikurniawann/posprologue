@@ -1,14 +1,15 @@
-import { KTCardBody } from '@/_metronic/helpers'
-import { useMemo } from 'react'
+import { KTCardBody, KTIcon, KTSVG } from '@/_metronic/helpers'
+import { useMemo, useRef, useState } from 'react'
 import { ColumnInstance, Row, useTable } from 'react-table'
 import { SalesByOutletData } from '../../../sales-by-outlet/core/_models'
 import { CustomRow } from '../../../sales-by-outlet/sales-by-outlet-list/table/columns/CustomRow'
 import { CustomHeaderColumn } from '../../../sales-by-outlet/sales-by-outlet-list/table/columns/CustomHeaderColumn'
-import { reportBillingClientColumn } from './columns/_columns' 
+import { reportBillingClientColumn, reportBillingClientOutletColumn } from './columns/_columns' 
 import { formatIntl, optionsMonthEn } from '@/app/utils'
 import { useQueryResponseData, useQueryResponseLoading } from '@/app/modules/billing-client/core/QueryResponseProvider'
-import { ReportBillingClientData, ReportBillingClientResponseData } from '../../core/_models'
+import { ListOutletData, ReportBillingClientData, ReportBillingClientResponseData } from '../../core/_models'
 import moment from 'moment'
+import { getReportBillingDetail } from '../../core/_requests'
 
 const billingClientField = [
   {
@@ -42,14 +43,30 @@ const billingClientField = [
 ]
 
 const BillingClientExecutive = () => {
+  const closeModalRef = useRef<HTMLDivElement>(null)
   const reportBillingClient = useQueryResponseData()
+  const [detailData, setDetailData] = useState<ReportBillingClientData>()
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => reportBillingClient, [reportBillingClient])
+  const detailReportdata = useMemo(() => detailData, [detailData])
   const columns = useMemo(() => reportBillingClientColumn, [])
+  const detailColumns = useMemo(() => reportBillingClientOutletColumn, [])
   const { getTableBodyProps, getTableProps, headers, rows, prepareRow } = useTable({
     columns,
     data: data || [],
   })
+  const { getTableBodyProps: getTableBodyDetailProps, getTableProps: getTableDetailProps, headers: headersDetail, rows: rowsDetail, prepareRow: prepareRowDetail } = useTable({
+    columns: detailColumns,
+    data: detailReportdata?.outlet || [],
+  })
+
+  const fetchDetailOutlets = async (guid?: string) => {
+    const data = await getReportBillingDetail(guid as string)
+    if (data) {
+      console.log(data)
+      setDetailData(data)
+    }
+  }
 
   return (
     <>
@@ -84,13 +101,6 @@ const BillingClientExecutive = () => {
                       ))
                     }
                   </tr>
-                  {/* {headers.map((column: ColumnInstance<SalesByOutletData>, index: number) => (
-                    <CustomHeaderColumn
-                      key={column.id}
-                      column={column}
-                    // isFreeze={freezedTableReportSalesByOutlet.includes(column.id)}
-                    />
-                  ))} */}
                 </thead>
                 <tbody className='text-dark mb-1 fs-6'>
                   <>
@@ -125,7 +135,9 @@ const BillingClientExecutive = () => {
                             style={{
                               boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)',
                             }}
-                          >{field.label}</td>
+                          >
+                            <div>{field.label}</div>
+                          </td>
                           <td className='w-250px d-flex prevent-select text-muted fw-bolder fs-7 text-uppercase bg-white gap-8'>{field.label}</td>
                           {
                             optionsMonthEn.map((monthItem: any) => {
@@ -161,7 +173,25 @@ const BillingClientExecutive = () => {
                                   )
                                 } else {
                                   return (
-                                    <td className='fw-bold'>{monthData[field.key]}</td>
+                                    <td className='fw-bold'>
+                                      <div className='d-flex align-items-center'>
+                                        <div>
+                                          {monthData[field.key]}
+                                        </div>
+                                        <div>
+                                            {field.label === "All Outlets" || field.label === "Active Outlets" ? (
+                                            <div className='ms-4 text-info fs-9 cursor-pointer'
+                                              role='button'
+                                              data-bs-toggle='modal'
+                                              data-bs-target='#outlet_modal'
+                                              onClick={() => fetchDetailOutlets(monthData.guid)}
+                                            >
+                                              <KTIcon iconName='eye' className='fs-3 text-info' />
+                                            </div>
+                                          ) : ''}
+                                        </div>
+                                      </div>
+                                    </td>
                                   )
                                 }
                               } else {
@@ -174,79 +204,6 @@ const BillingClientExecutive = () => {
                         </tr>
                       ))
                     }
-                    
-                    {/* <tr className='bg-light-success'>
-                      <td
-                        className='min-w-350px freeze-table bg-light-success d-flex gap-8 prevent-select'
-                        style={{ paddingTop: '16px', boxShadow: '4px 4px 10px -3px rgba(0,0,0,0.16)' }}
-                      >
-                        &nbsp;
-                      </td>
-                      <td className='w-350px bg-white d-flex prevent-select'>
-                        {summary?.total_transaction}
-                      </td>
-                      <td className='fw-bold'>{summary?.total_transaction}</td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.total_quantity, fraction: 0 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.target_treatment, fraction: 0 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.gross_revenue, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>{formatIntl({ num: summary?.cogs, fraction: 2 })}</td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.gross_profit, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.total_product_discount, fraction: 0 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.subtotal, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.tax, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.service_charge, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.discount_transaction, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({
-                          num: summary?.revenue_exclude_tax_services,
-                          showSign: true,
-                          fraction: 2,
-                        })}
-                      </td>
-                      <td className='fw-bold'>{formatIntl({ num: summary?.rounding, fraction: 2 })}</td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.grandtotal, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.target_revenue, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.revenue_share_to_outlet, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.revenue_share_to_hotel, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.service_share_to_outlet, showSign: true, fraction: 2 })}
-                      </td>
-                      <td className='fw-bold'>
-                        {formatIntl({ num: summary?.service_share_to_hotel, showSign: true, fraction: 2 })}
-                      </td>
-                    </tr> */}
-                    {/* <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-                      {rows.map((row: Row<SalesByOutletData>, i) => {
-                        prepareRow(row)
-                        return <CustomRow row={row} key={`row-${i}-${row.id}`} />
-                      })}
-                    </tr> */}
                   </>
                 </tbody>
               </table>
@@ -254,6 +211,72 @@ const BillingClientExecutive = () => {
           </KTCardBody>
         ))
       }
+
+      <div className='modal fade' tabIndex={-1} id='outlet_modal'>
+        <div className='modal-dialog min-w-800px'>
+          <div className='modal-content'>
+            <div className='modal-header'>
+              <div className='col-12 d-flex justify-content-between align-items-center'>
+                <div>
+                  Periode: {`${moment(detailData?.start_date).format("DD MMMM YYYY")} - ${moment(detailData?.end_date).format("DD MMMM YYYY")}`}
+                </div>
+                <div
+                  className='btn btn-icon btn-sm btn-active-light-primary ms-4'
+                  data-bs-dismiss='modal'
+                  id='closeModal'
+                  ref={closeModalRef}
+                  aria-label='Close'
+                >
+                  <KTSVG
+                    path='/media/icons/duotune/arrows/arr061.svg'
+                    className='svg-icon svg-icon-2x'
+                  />
+                </div>
+              </div>
+            </div>
+            <div className='modal-body'>
+              <div className='table-responsive'>
+                <table
+                  id='kt_table_sales_payment_channel'
+                  className='table align-middle table-row-dashed fs-6 gy-5 no-footer mb-0'
+                >
+                  <thead>
+                    {headersDetail.map((column: ColumnInstance<ListOutletData>) => (
+                      <CustomHeaderColumn key={column.id} column={column} />
+                    ))}
+                  </thead>
+                  <tbody>
+                    {rowsDetail.length > 0 ? (
+                      rowsDetail.map((row: Row<ListOutletData>, i) => {
+                        prepareRowDetail(row)
+                        return <CustomRow row={row} key={`row-${i}-${row.id}`} />
+                      })
+                    ) : (
+                      <tr>
+                        <td colSpan={7}>
+                          <div className='d-flex text-center w-100 align-content-center justify-content-center'>
+                            No matching records found
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className='modal-footer'>
+              <button
+                type='button'
+                className='btn btn-light'
+                data-bs-dismiss='modal'
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </>
   )
 }

@@ -38,6 +38,14 @@ export type ReportBillingClientData = {
   total_outlet?: string
   billing_number?: string
   total_outlet_active?: number
+  outlet?: ListOutletData[]
+}
+
+export type ListOutletData = {
+  outlet_guid?: string
+  outlet_name?: string
+  sum_grandtotal?: number
+  count_transaction?: number
 }
 
 export type ReportBillingClientResponse = BaseResponse<ReportBillingClientResponseData>
