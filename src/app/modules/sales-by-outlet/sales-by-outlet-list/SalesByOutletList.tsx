@@ -1,5 +1,5 @@
 import { KTCard } from '@/_metronic/helpers'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { QueryRequestProvider } from '../core/QueryRequestProvider'
 import { QueryResponseProvider } from '../core/QueryResponseProvider'
 import { QueryRequestProvider as QueryRequestBillingClientProvider, useQueryRequest } from '../../billing-client/core/QueryRequestProvider'
@@ -13,6 +13,7 @@ import { useLocation } from 'react-router-dom'
 
 const SalesByOutletList = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0); // Initial selected tab
+  const tabRef = useRef<HTMLAnchorElement>(null)
   const { updateState, state } = useQueryRequest()
   const handleTabClick = (index) => {
     setSelectedTabIndex(index);
@@ -29,6 +30,9 @@ const SalesByOutletList = () => {
   useEffect(() => {
     if (location.search !== "") {
       setSelectedTabIndex(1)
+      if (tabRef.current) {
+        tabRef.current.click()
+      }
     }
   }, [location.search])
   
@@ -58,6 +62,7 @@ const SalesByOutletList = () => {
                   data-bs-toggle='tab'
                   href='#kt_ecommerce_executive'
                   onClick={() => handleTabClick(1)}
+                  ref={tabRef}
                 >
                   Executive
                 </a>
