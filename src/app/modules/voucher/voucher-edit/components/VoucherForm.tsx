@@ -23,8 +23,10 @@ import { VoucherTermConditionForm } from './VoucherTermConditionForm'
 import { toast } from 'react-toastify'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { formatRupiah, removeDots } from '@/app/utils'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 
-const customerScheme = Yup.object().shape({
+const voucherScheme = Yup.object().shape({
   voucher_category_id: Yup.string().required('Voucher Category tidak boleh kosong'),
   voucher_type: Yup.string().required('Voucher Type tidak boleh kosong'),
   name: Yup.string().required('Name tidak boleh kosong'),
@@ -34,7 +36,7 @@ const customerScheme = Yup.object().shape({
   voucher_value: Yup.string().required('Voucher Value tidak boleh kosong'),
 })
 
-const customerInitialValue: Voucher = {
+const voucherInitialValue: Voucher = {
   voucher_category_id: '',
   voucher_type: '',
   name: '',
@@ -53,7 +55,11 @@ const customerInitialValue: Voucher = {
   voucher_value: '',
   stock: 0,
   is_show: false,
-  status: true
+  status: true,
+  temp_outlet: [],
+  outlet_id: [],
+  add_outlet_id: [],
+  remove_outlet_id: [],
 }
 
 const optionsVoucherType = [
@@ -147,6 +153,52 @@ const VoucherForm = () => {
       },
     }
   }
+  const loadOutlet = async (inputValue: any, page: number) => {
+    try {
+      const requestBody = initialFilterOutlet
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 10
+      requestBody!.page = page
+      const data = await getOutletDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      let options =
+        data.response?.data?.map((item) => ({
+          value: item.guid || '',
+          label: item.name || '',
+          outlet_guid: item.guid || '',
+          outlet: item?.name || '',
+        })) || []
+
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsOutlet: any = async (q, _, additional) => {
+    const { page } = additional!
+    const { options: responseOptions, hasMore } = await loadOutlet(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
 
   const [selectedFile, setSelectedFile] = useState<any>()
 
@@ -170,9 +222,9 @@ const VoucherForm = () => {
     return all_selected
   }
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues } = useFormik({
-    validationSchema: customerScheme,
-    initialValues: customerInitialValue,
+  const { handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue } = useFormik({
+    validationSchema: voucherScheme,
+    initialValues: voucherInitialValue,
     onSubmit: async (values) => {
       if (selectedFile) {
         try {
@@ -191,6 +243,19 @@ const VoucherForm = () => {
       values.end_claim_date =  toDate ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
       values.expired_date =  expiredDate ? expiredDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
 
+      values.outlet_id =  values?.temp_outlet?.map((item: { outlet_guid: any }) => item.outlet_guid)
+      const outlet_id = values?.outlet_data?.map((item) => item?.guid!)! ?? [] 
+      const unique_add_outlet_guids = Array.from(new Set(values?.add_outlet_id?.map((item) => item)));
+      const unique_remove_outlet_guids = Array.from(new Set(values?.remove_outlet_id?.map((item) => item)));
+      const unique_outlet_id = Array.from(new Set(outlet_id));
+      
+
+      values.add_outlet_id = unique_add_outlet_guids
+      values.remove_outlet_id = values?.temp_outlet?.length === 0? unique_outlet_id : unique_remove_outlet_guids
+      // values.remove_outlet_id = unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
+      // values.remove_outlet_id = values?.temp_outlet?.length === 0? unique_outlet_id : unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
+
+      console.log(values)
       if (!id) {
         createVoucher(values)
           .then((data) => {
@@ -266,7 +331,17 @@ const VoucherForm = () => {
         voucher_value: data?.voucher_value || '',
         stock: data?.stock || 0,
         is_show: data?.is_show,
-        status: data?.status
+        status: data?.status,
+        outlet_data: data?.outlet_data || [],
+        outlet_id: data?.outlet_data?.map((item) => item.guid!)!,
+        temp_outlet: data?.outlet_data?.map((item) => ({
+          value: item?.guid || '',
+          label: item?.outlet_name || '',
+          outlet_guid: item?.guid || '',
+          outlet: item?.outlet_name || '',
+        }))!,
+        add_outlet_id: [],
+        remove_outlet_id: [],
       })
 
       setRuleTermsCondition(data?.rule_terms_condition || [])
@@ -446,6 +521,30 @@ const VoucherForm = () => {
                       readOnly={isReadOnly}
                     />
                   </div>
+                  <div className='col-4 mb-10'>
+                      <label className='form-label'>Outlet</label>
+                      <DropdownSelectAsyncPaginate
+                        loadOptions={loadOptionsOutlet}
+                        placeholder='Select Outlet'
+                        isMulti
+                        isDisabled={isReadOnly}
+                        value={values?.temp_outlet}
+                        isClearable
+                        onChange={(e: any) => {
+                          let addedList = e?.filter((elementParent: any) => !Boolean(values?.temp_outlet?.find((element: any) => elementParent?.value === element?.value)))
+                          let removedList = values?.temp_outlet?.filter((elementParent: any) => !Boolean(e?.find((element: any) => elementParent?.value === element?.value)))
+                          // const outlet_id = values?.temp_outlet?.map((item: any) => item?.value) ?? [] 
+                          
+                          addedList = addedList?.map((item: any) => item?.value)  
+                          removedList = removedList?.map((item: any) => item?.value)
+                          console.log(e?.length === 0? [] : [...(values?.remove_outlet_id ?? []), ...(removedList ?? [])]) 
+                          
+                          setFieldValue('temp_outlet', e)
+                          setFieldValue('add_outlet_id', [...(values?.add_outlet_id ?? []), ...(addedList ?? [])]) 
+                          setFieldValue('remove_outlet_id', e?.length === 0? [] : [...(values?.remove_outlet_id ?? []), ...(removedList ?? [])])
+                        }}
+                      />
+                    </div>
                   <div className='col-4 mb-10'>
                     <InputGroup
                       label='Code Master'

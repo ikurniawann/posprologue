@@ -8,6 +8,7 @@ import { KTIcon } from '@/_metronic/helpers'
 import { initialFilterVoucherCategory } from '@/app/modules/voucher-category/core/_models'
 import { getVoucherCategorys } from '@/app/modules/voucher-category/core/_requests'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 const optionsRedeemStatus = [
   { value: true, label: 'Published' },
@@ -30,6 +31,7 @@ const VoucherListFilter = () => {
 
   const [selectedStatus, setSelectedStatus] = useState<boolean>()
   const [selectedVoucherCategory, setSelectedVoucherCategory] = useState<any>([])
+  const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -81,7 +83,7 @@ const VoucherListFilter = () => {
 
   const filterData = () => {
     updateState({
-      filter: filterValue,
+      filter: {...filterValue, outlet_id: filterValue?.outlet_id?.map((item: { value: any }) => item.value)},
       page: 1,
       ...updateState,
     })
@@ -162,6 +164,22 @@ const VoucherListFilter = () => {
                     set_code_voucher: e.target.value !== null,
                   })
                 }
+              />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Outlet:</label>
+              <FilterDropdownOutlet
+                placeholder='All Outlet'
+                currentValue={selectedOutlet}
+                onValueChange={(newValue) => {
+                  setSelectedOutlet(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    outlet_id: newValue,
+                    set_outlet_id: Boolean(newValue),
+                  })
+                }}
+                isDisabled={false}
               />
             </div>
             <div className='mb-10'>
