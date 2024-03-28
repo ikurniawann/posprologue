@@ -15,7 +15,7 @@ ARG TURBO_TOKEN
 ENV TURBO_TOKEN=$TURBO_TOKEN
 
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
-RUN pnpm run build-turbo
+RUN pnpm run build
 
 EXPOSE 3000
 CMD [ "pnpm", "serve" ]
