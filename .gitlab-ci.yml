@@ -48,7 +48,7 @@ Deploy DEV Env:
     #- ssh -o StrictHostKeyChecking=no blade@192.53.175.254 "cd /project && git pull"
     # -o StrictHostKeyCheking=no is to disable strict host key checking in SSH
     - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker pull $IMAGE_TAG"
-    - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker stop twothrds-dashboard || true && docker rm alaya-dashboard || true"
+    - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker stop twothrds-dashboard || true && docker rm twothrds-dashboard || true"
     - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker run -p 3000:3000 -d --name twothrds-dashboard --restart=always registry.gitlab.com/wit-id/twothrds/frontend/dashboard:development"
     - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker system prune -f"
   only:
