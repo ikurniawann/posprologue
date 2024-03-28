@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React, {useEffect, useState} from 'react'
 import {KTIcon, toAbsoluteUrl} from '@/_metronic/helpers'
-import {useLocation, useParams} from 'react-router'
+import {useLocation, useParams} from 'react-router-dom'
 import {useProductTab} from '../core/TabProvider'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import clsx from 'clsx'

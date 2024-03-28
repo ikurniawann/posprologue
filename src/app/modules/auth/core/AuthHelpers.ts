@@ -95,8 +95,8 @@ const fetchToken = async () => {
     const device = deviceDetector.parse(navigator.userAgent)
 
     const body: GenerateTokenRequest = {
-      app_name: process.env.REACT_APP_SERVICE_NAME,
-      app_key: process.env.REACT_APP_SECRET_KEY,
+      app_name: import.meta.env.VITE_SERVICE_NAME,
+      app_key: import.meta.env.VITE_SECRET_KEY,
       device_id: `${device.client?.name}-${visitorId}`,
       device_type: device.client?.name,
       ip_address: '0.0.0.0',

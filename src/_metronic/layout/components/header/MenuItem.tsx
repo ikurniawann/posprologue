@@ -1,6 +1,6 @@
 import React from 'react'
 import {Link} from 'react-router-dom'
-import {useLocation} from 'react-router'
+import {useLocation} from 'react-router-dom'
 import clsx from 'clsx'
 import {checkIsActive, KTIcon} from '../../../helpers'
 
@@ -49,7 +49,9 @@ const MenuItem: React.FC<Props> = ({
           </span>
         )}
 
-        <span className='menu-title' style={{color: 'gray'}}>{title}</span>
+        <span className='menu-title' style={{color: 'gray'}}>
+          {title}
+        </span>
 
         {hasArrow && <span className='menu-arrow'></span>}
       </Link>

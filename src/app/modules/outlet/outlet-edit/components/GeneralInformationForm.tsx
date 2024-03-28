@@ -158,7 +158,7 @@ const GeneralInformationFormPage = () => {
   } = useOutletForm()
   const {data, refetch} = useDetailResponse()
 
-  const qrValue = process.env.REACT_APP_BASE_URL + '/order/' + data?.guid
+  const qrValue = import.meta.env.VITE_BASE_URL + '/order/' + data?.guid
 
   function downloadComponentAsImage() {
     html2canvas(contentRef!.current!).then((canvas) => {

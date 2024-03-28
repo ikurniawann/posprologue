@@ -1,6 +1,5 @@
-
 import Select from 'react-select'
-import { ProgressChart } from './components/ProgressChart'
+import {ProgressChart} from './components/ProgressChart'
 
 const optionsMonth = [
   {value: 'Januari', label: 'Januari'},
@@ -878,7 +877,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -951,7 +950,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1026,7 +1025,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1101,7 +1100,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1176,7 +1175,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1291,7 +1290,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1366,7 +1365,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1441,7 +1440,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1516,7 +1515,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1591,7 +1590,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />

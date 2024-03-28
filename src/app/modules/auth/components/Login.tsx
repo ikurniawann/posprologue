@@ -67,11 +67,7 @@ export function Login() {
     >
       {/* begin::Heading */}
       <div className='text-center mb-11'>
-        <img
-          alt='Logo'
-          src={toAbsoluteUrl('/media/logos/logo-alaya.png')}
-          className='h-75px mb-11'
-        />
+        <img alt='Logo' src={'/media/logos/logo-alaya.png'} className='h-75px mb-11' />
         <h1 className='text-dark fw-bolder mb-3'>Welcome Back</h1>
         <p>Sign in to your account</p>
         {/* <div className='text-gray-500 fw-semibold fs-6'>Your Social Campaigns</div> */}

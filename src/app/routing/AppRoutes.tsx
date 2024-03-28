@@ -24,7 +24,7 @@ const MapsView = lazy(() => import('@/app/modules/maps/Maps'))
  *
  * @see https://facebook.github.io/create-react-app/docs/using-the-public-folder
  */
-const {PUBLIC_URL} = process.env
+const {PUBLIC_URL} = import.meta.env
 
 const AppRoutes: FC = () => {
   const {currentUser, token} = useAuth()

@@ -4,7 +4,7 @@ import {getCmsById} from '../cms/core/_requests'
 import parse from 'html-react-parser'
 
 const PrivacyPolicyPage = () => {
-  const privacyPolicyGuid = process.env.REACT_APP_PRIVACY_POLICY_GUID
+  const privacyPolicyGuid = import.meta.env.VITE_PRIVACY_POLICY_GUID
 
   const {isFetching, data: response} = useQuery(
     `privacy-policy`,
