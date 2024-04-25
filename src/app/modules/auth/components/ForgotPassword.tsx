@@ -80,9 +80,15 @@ export function ForgotPassword() {
       id='kt_login_password_reset_form'
       onSubmit={formik.handleSubmit}
     >
-      <div className='text-center mb-10'>
+      <div className='mb-10'>
+        <img
+          alt='Logo'
+          src={'/media/logos/logo-twothirds.png'}
+          className='h-75px object-fit-contain'
+          width={'250'}
+        />
         {/* begin::Title */}
-        <h1 className='text-dark fw-bolder mb-3'>Forgot Password ?</h1>
+        <h1 className='text-dark fw-bolder mb-3'>Forgot Password?</h1>
         {/* end::Title */}
 
         {/* begin::Link */}
@@ -113,7 +119,7 @@ export function ForgotPassword() {
         <label className='form-label fw-bolder text-gray-900 fs-6'>Email</label>
         <input
           type='email'
-          placeholder=''
+          placeholder='Input your email'
           autoComplete='off'
           {...formik.getFieldProps('email')}
           className={clsx(
@@ -135,7 +141,7 @@ export function ForgotPassword() {
       {/* end::Form group */}
 
       {/* begin::Form group */}
-      <div className='d-flex flex-wrap justify-content-center pb-lg-0'>
+      <div className='d-flex flex-wrap justify-content-between pb-lg-0 align-items-center'>
         <button
           type='submit'
           id='kt_password_reset_submit'
@@ -152,7 +158,7 @@ export function ForgotPassword() {
           <button
             type='button'
             id='kt_login_password_reset_form_cancel_button'
-            className='btn btn-light'
+            className='btn btn-secondary'
             disabled={formik.isSubmitting || !formik.isValid}
           >
             Cancel

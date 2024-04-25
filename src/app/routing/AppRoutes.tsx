@@ -40,6 +40,8 @@ const AppRoutes: FC = () => {
           <Route path='privacy-policy' element={<PrivacyPolicyPage />} />
           <Route path='map-view' element={<MapsView />} />
           <Route path='rating/:id' element={<RatingWrapper />} />
+          {/* <Route path='/*' element={<PrivateRoutes />} />
+          <Route index element={<Navigate to='/dashboard' />} /> */}
           {currentUser && token ? (
             <>
               <Route path='/*' element={<PrivateRoutes />} />
