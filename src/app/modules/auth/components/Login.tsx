@@ -67,7 +67,12 @@ export function Login() {
     >
       {/* begin::Heading */}
       <div className='text-center mb-11'>
-        <img alt='Logo' src={'/media/logos/logo-alaya.png'} className='h-75px mb-11' />
+        <img
+          alt='Logo'
+          src={'/media/logos/logo-twothirds.png'}
+          className='h-75px object-fit-contain'
+          width={'250'}
+        />
         <h1 className='text-dark fw-bolder mb-3'>Hello</h1>
         <p>Sign in to your account</p>
         {/* <div className='text-gray-500 fw-semibold fs-6'>Your Social Campaigns</div> */}
@@ -91,7 +96,7 @@ export function Login() {
       <div className='fv-row mb-8'>
         <label className='form-label fs-6 fw-bolder text-dark'>Email</label>
         <input
-          placeholder='Email'
+          placeholder='Input your email'
           {...formik.getFieldProps('email')}
           className={clsx(
             'form-control bg-transparent',
@@ -116,7 +121,7 @@ export function Login() {
       <div className='fv-row mb-3'>
         <label className='form-label fw-bolder text-dark fs-6 mb-0'>Password</label>
         <input
-          placeholder='Password'
+          placeholder='Input your password'
           type='password'
           autoComplete='off'
           {...formik.getFieldProps('password')}
@@ -160,7 +165,7 @@ export function Login() {
           className='btn btn-primary'
           disabled={formik.isSubmitting || !formik.isValid}
         >
-          {!loading && <span className='indicator-label'>Continue</span>}
+          {!loading && <span className='indicator-label'>Login</span>}
           {loading && (
             <span className='indicator-progress' style={{display: 'block'}}>
               Please wait...
