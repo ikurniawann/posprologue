@@ -8,7 +8,7 @@ interface AlayaHeaderProps extends AxiosRequestHeaders {
 }
 
 const axios = Axios.create({
-  baseURL: import.meta.env.VITE_BASE_API_URL,
+  baseURL: process.env.REACT_APP_BASE_API_URL,
 })
 
 axios.defaults.headers['Content-Type'] = 'application/json'

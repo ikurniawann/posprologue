@@ -11,7 +11,7 @@ import {
   UsersQueryResponse,
 } from './_models'
 
-const API_URL = import.meta.env.VITE_THEME_API_URL
+const API_URL = process.env.REACT_APP_THEME_API_URL
 const USER_URL = `${API_URL}/user`
 const GET_USERS_URL = `${API_URL}/users/query`
 

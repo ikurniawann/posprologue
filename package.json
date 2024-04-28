@@ -50,6 +50,7 @@
     "react-query": "3.38.0",
     "react-quill": "^2.0.0",
     "react-router-dom": "6.3.0",
+    "react-scripts": "5.0.0",
     "react-select": "^5.7.7",
     "react-select-async-paginate": "^0.7.3",
     "react-table": "^7.7.0",
@@ -98,8 +99,8 @@
     "webpack-cli": "5.1.4"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "craco start",
+    "build": "craco build",
     "serve": "serve -s build",
     "preview": "vite preview",
     "test": "craco test",

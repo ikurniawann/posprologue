@@ -282,6 +282,10 @@ $prefix: bs- !default;
   -webkit-box-orient: vertical;
 }
 
+.whitespace-nowrap {
+  white-space: nowrap !important;
+}
+
 .z-10 {
   z-index: 10;
 }
