@@ -5,15 +5,15 @@
  * components (e.g: `src/app/modules/Auth/pages/AuthPage`, `src/app/BasePage`).
  */
 
-import { FC, lazy } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { App } from '../App'
-import { AuthPage, Logout, useAuth } from '../modules/auth'
+import {FC, lazy} from 'react'
+import {BrowserRouter, Navigate, Route, Routes} from 'react-router-dom'
+import {App} from '../App'
+import {AuthPage, Logout, useAuth} from '../modules/auth'
 import ForgotPasswordWrapper from '../modules/auth/forgot-password/ForgotPasswordPage'
-import { ErrorsPage } from '../modules/errors/ErrorsPage'
+import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import OrderWrapper from '../modules/order/Order'
 import RatingWrapper from '../modules/rating/Rating'
-import { PrivateRoutes } from './PrivateRoutes'
+import {PrivateRoutes} from './PrivateRoutes'
 import OrderSelectOutletWrapper from '../modules/order/OrderSelectOutlet'
 import PrivacyPolicyPage from '../modules/privacy-policy/PrivacyPolicyPage'
 
@@ -24,10 +24,10 @@ const MapsView = lazy(() => import('@/app/modules/maps/Maps'))
  *
  * @see https://facebook.github.io/create-react-app/docs/using-the-public-folder
  */
-const { PUBLIC_URL } = import.meta.env
+const {PUBLIC_URL} = process.env
 
 const AppRoutes: FC = () => {
-  const { currentUser, token } = useAuth()
+  const {currentUser, token} = useAuth()
   return (
     <BrowserRouter basename={PUBLIC_URL}>
       <Routes>
@@ -61,4 +61,4 @@ const AppRoutes: FC = () => {
   )
 }
 
-export { AppRoutes }
+export {AppRoutes}

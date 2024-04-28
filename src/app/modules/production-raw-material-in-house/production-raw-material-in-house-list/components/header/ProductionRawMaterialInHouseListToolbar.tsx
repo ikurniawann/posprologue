@@ -17,7 +17,7 @@ const ProductionRawMaterialInHouseListToolbar = () => {
       <Link to='/master-data/product/category/add'>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
-          Add Category
+          Add Production Raw Material
         </button>
       </Link>
       {/* end::Add user */}

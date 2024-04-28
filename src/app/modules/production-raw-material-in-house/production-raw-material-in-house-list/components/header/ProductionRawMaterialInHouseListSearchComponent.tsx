@@ -36,7 +36,7 @@ const ProductionRawMaterialInHouseListSearchComponent = () => {
           type='text'
           data-kt-user-table-filter='search'
           className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search Category Name'
+          placeholder='Search'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />

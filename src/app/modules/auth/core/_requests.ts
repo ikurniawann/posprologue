@@ -10,7 +10,7 @@ import {
   UserModel,
 } from './_models'
 
-const API_URL = import.meta.env.VITE_API_URL
+const API_URL = process.env.REACT_APP_API_URL
 
 export const GET_USER_BY_ACCESSTOKEN_URL = `${API_URL}/verify_token`
 export const REGISTER_URL = `${API_URL}/register`

@@ -1,24 +1,23 @@
-import {useEffect, useMemo} from 'react'
-import {useTable, ColumnInstance, Row, usePagination} from 'react-table'
+import {useMemo} from 'react'
+import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
 // import {
 //   useQueryResponseData,
 //   useQueryResponseLoading,
 //   useQueryResponsePagination,
 // } from '../../core/QueryResponseProvider'
-import {ProductionRawMaterialInHouse} from '../../core/_models'
-import axios from 'axios'
 import {KTCardBody} from '@/_metronic/helpers'
-import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
-import {ProductionRawMaterialInHouseListPagination} from '../components/pagination/ProductionRawMaterialInHouseListPagination'
 import {CustomHeaderColumn} from '@/components/table/CustomHeaderColumn'
 import {CustomRow} from '@/components/table/CustomRow'
+import {ProductionRawMaterialInHouse} from '../../core/_models'
+import {ProductionRawMaterialInHouseListPagination} from '../components/pagination/ProductionRawMaterialInHouseListPagination'
 import {productionRawMaterialInHouseColumns} from './columns/_columns'
+import {productionRawMaterialInHouseDummy} from '../../core/_dummy'
 
 const ProductionRawMaterialInHouseTable = () => {
   //   const products = useQueryResponseData()
   //   const isLoading = useQueryResponseLoading()
   //   const {page, totalCount} = useQueryResponsePagination()
-  const data = useMemo(() => [], [])
+  const data = useMemo(() => productionRawMaterialInHouseDummy, [])
   const columns = useMemo(() => productionRawMaterialInHouseColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {

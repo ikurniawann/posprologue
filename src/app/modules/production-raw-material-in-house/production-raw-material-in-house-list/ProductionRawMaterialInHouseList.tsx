@@ -4,6 +4,7 @@
 import {KTCard} from '@/_metronic/helpers'
 import {ProductionRawMaterialInHouseListHeader} from './components/header/ProductionRawMaterialInHouseListHeader'
 import {ProductionRawMaterialInHouseTable} from './table/ProductionRawMaterialInHouseTable'
+import {ProductionRawMaterialInHouseGrid} from './components/grid/ProductionRawMaterialInHouseGrid'
 // import { ProductionRawMaterialInHouseTable } from './table/ProductionRawMaterialInHouseListTable'
 // import { ProductionRawMaterialInHouseListHeader } from './components/header/ProductionRawMaterialInHouseListHeader'
 
@@ -12,6 +13,7 @@ const ProductionRawMaterialInHouseList = () => {
     <>
       <KTCard className='shadow-wit-2'>
         <ProductionRawMaterialInHouseListHeader />
+        <ProductionRawMaterialInHouseGrid />
         <ProductionRawMaterialInHouseTable />
       </KTCard>
     </>

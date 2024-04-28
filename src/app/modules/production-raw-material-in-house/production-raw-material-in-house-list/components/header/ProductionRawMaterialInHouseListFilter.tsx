@@ -3,12 +3,21 @@ import {KTIcon} from '@/_metronic/helpers'
 import {useEffect, useState} from 'react'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {initialFilter} from '../../../core/_models'
+import moment, {Moment} from 'moment'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import clsx from 'clsx'
+
+const statuses = ['Draft', 'Waiting for Approval', 'In Process', 'Partial', 'Finished']
+const priorities = ['Low', 'Medium', 'High', 'Very High']
 
 const ProductionRawMaterialInHouseListFilter = () => {
   // const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   // const {isLoading} = useQueryResponse()
+  const [startDate, setStartDate] = useState<Moment | null>(moment().startOf('month'))
+  const [endDate, setEndDate] = useState<Moment | null>(moment().endOf('month'))
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -42,7 +51,10 @@ const ProductionRawMaterialInHouseListFilter = () => {
       </button>
       {/* end::Filter Button */}
       {/* begin::SubMenu */}
-      <div className='menu menu-sub menu-sub-dropdown w-300px w-md-325px' data-kt-menu='true'>
+      <div
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px w-lg-650px'
+        data-kt-menu='true'
+      >
         {/* begin::Header */}
         <div className='px-7 py-5'>
           <div className='fs-5 text-dark fw-bolder'>Filter Options</div>
@@ -54,66 +66,101 @@ const ProductionRawMaterialInHouseListFilter = () => {
         {/* end::Separator */}
 
         {/* begin::Content */}
-        <div className='px-7 py-5' data-kt-user-table-filter='form'>
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Name:</label>
-            <input
-              type='text'
-              id='name'
-              className='form-control form-control-solid'
-              placeholder='Name'
-              value={filterValue?.name}
-              onChange={(e) =>
-                setFilterValue({
-                  ...filterValue,
-                  name: e.target.value,
-                  set_name: Boolean(e.target.value),
-                })
-              }
-            />
+        <div className='px-7 py-5 row' data-kt-user-table-filter='form'>
+          <div className='mb-10 col-12 col-lg-6'>
+            <label className='form-label fs-6 fw-bold'>Outlet:</label>
+            <DropdownSelect placeholder='Select Outlet' />
           </div>
-          {/* end::Input group */}
 
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Code:</label>
-            <input
-              type='text'
-              id='code'
-              className='form-control form-control-solid'
-              placeholder='Code'
-              value={filterValue?.code_category}
-              onChange={(e) =>
-                setFilterValue({
-                  ...filterValue,
-                  code_category: e.target.value,
-                  set_code_category: Boolean(e.target.value),
-                })
-              }
-            />
+          <div className='mb-10 col-12 col-lg-6'>
+            <label className='form-label fs-6 fw-bold'>Supplier:</label>
+            <DropdownSelect placeholder='Select Supplier' />
           </div>
-          {/* end::Input group */}
 
-          {/* begin::Input group */}
-          <div className='mb-10'>
-            <label className='form-label fs-6 fw-bold'>Description:</label>
+          <div className='mb-10 col-12 col-lg-6'>
+            <label className='form-label fs-6 fw-bold'>Production Number:</label>
             <input
               type='text'
-              id='description'
               className='form-control form-control-solid'
-              placeholder='Description'
-              value={filterValue?.description}
-              onChange={(e) =>
-                setFilterValue({
-                  ...filterValue,
-                  description: e.target.value,
-                  set_description: Boolean(e.target.value),
-                })
-              }
+              placeholder='ID Production'
             />
           </div>
-          {/* end::Input group */}
+
+          <div className='mb-10 col-12 col-lg-6'>
+            <label className='form-label fs-6 fw-bold'>Remarks:</label>
+            <textarea
+              // type='text'
+              className='form-control form-control-solid'
+              placeholder='Remarks'
+            />
+          </div>
+
+          <div className='col-12 mb-10'>
+            <label className='form-label fs-6 fw-bold'>Date:</label>
+            <div className='d-flex align-items-center position-relative w-100'>
+              <DateRangePicker
+                initialSettings={{
+                  startDate: startDate
+                    ? startDate.format('MM/DD/yyyy')
+                    : moment().format('MM/DD/yyyy'),
+                  endDate: endDate ? endDate.format('MM/DD/yyyy') : moment().format('MM/DD/yyyy'),
+                  ranges: {
+                    Today: [moment().toDate(), moment().toDate()],
+                    Yesterday: [
+                      moment().subtract(1, 'days').toDate(),
+                      moment().subtract(1, 'days').toDate(),
+                    ],
+                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                    'This Month': [
+                      moment().startOf('month').toDate(),
+                      moment().endOf('month').toDate(),
+                    ],
+                    'Last Month': [
+                      moment().subtract(1, 'month').startOf('month').toDate(),
+                      moment().subtract(1, 'month').endOf('month').toDate(),
+                    ],
+                  },
+                }}
+                onCallback={(start: moment.Moment, end: moment.Moment) => {
+                  setStartDate(start)
+                  setEndDate(end)
+                }}
+              >
+                <div className={clsx('position-relative w-100')}>
+                  <span className='form-control form-control-solid w-100'>{`${startDate?.format(
+                    'DD/MM/yyyy'
+                  )} - ${endDate?.format('DD/MM/yyyy')}`}</span>
+                  <input
+                    type='text'
+                    className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
+                    style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                    readOnly={true}
+                  />
+                  <i
+                    className='bi bi-calendar fs-3 position-absolute me-5 end-0'
+                    style={{top: 12}}
+                  ></i>
+                </div>
+              </DateRangePicker>
+            </div>
+          </div>
+
+          <div className='mb-10 col-12 col-lg-6'>
+            <label className='form-label fs-6 fw-bold'>Status:</label>
+            <DropdownSelect
+              placeholder='Select Status'
+              options={statuses.map((x) => ({label: x, value: x}))}
+            />
+          </div>
+
+          <div className='mb-10 col-12 col-lg-6'>
+            <label className='form-label fs-6 fw-bold'>Priority:</label>
+            <DropdownSelect
+              placeholder='Select Priority'
+              options={priorities.map((x) => ({label: x, value: x}))}
+            />
+          </div>
 
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>

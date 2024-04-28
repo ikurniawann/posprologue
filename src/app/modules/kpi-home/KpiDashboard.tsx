@@ -877,7 +877,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -950,7 +950,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1025,7 +1025,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1100,7 +1100,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1175,7 +1175,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1290,7 +1290,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1365,7 +1365,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1440,7 +1440,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1515,7 +1515,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
@@ -1590,7 +1590,7 @@ const KpiDashboard = () => {
                           <div className='d-flex align-items-center'>
                             <div className='symbol symbol-circle symbol-40px me-3'>
                               <img
-                                src={import.meta.env.PUBLIC_URL + '/media/logos/logo-square.png'}
+                                src={process.env.PUBLIC_URL + '/media/logos/logo-square.png'}
                                 className=''
                                 alt=''
                               />
