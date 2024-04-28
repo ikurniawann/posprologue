@@ -150,6 +150,9 @@ const PrivateRoutes = () => {
   const RewardPointPage = lazy(() => import('../modules/reward-point/RewardPointPage'))
   const MembershipTypePage = lazy(() => import('../modules/membership_type/MembershipTypePage'))
   const SalesByOutletPage = lazy(() => import('../modules/sales-by-outlet/SalesByOutletPage'))
+  const ProductionRawMaterialInHousePage = lazy(
+    () => import('../modules/production-raw-material-in-house/ProductionRawMaterialInHousePage')
+  )
 
   return (
     <Routes>
@@ -253,6 +256,7 @@ const PrivateRoutes = () => {
               <TransferRequestPage />
               <TransferReceivePage />
               <StockCardPage />
+              <ProductionRawMaterialInHousePage />
             </SuspensedView>
           }
         />
