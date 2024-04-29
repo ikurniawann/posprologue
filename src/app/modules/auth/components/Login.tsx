@@ -66,15 +66,15 @@ export function Login() {
       id='kt_login_signin_form'
     >
       {/* begin::Heading */}
-      <div className='text-center mb-11'>
+      <div>
         <img
           alt='Logo'
           src={'/media/logos/logo-twothirds.png'}
           className='h-75px object-fit-contain'
           width={'250'}
         />
-        <h1 className='text-dark fw-bolder mb-3'>Hello</h1>
-        <p>Sign in to your account</p>
+        {/* <h1 className='text-dark fw-bolder mb-3'>Hello</h1>
+        <p>Sign in to your account</p> */}
         {/* <div className='text-gray-500 fw-semibold fs-6'>Your Social Campaigns</div> */}
       </div>
       {/* begin::Heading */}
