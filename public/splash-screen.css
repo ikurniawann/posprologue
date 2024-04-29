@@ -50,6 +50,13 @@ html[data-bs-theme='dark'] .page-loading .splash-screen {
   display: block;
 }
 
+.dark-logo,
+.light-logo {
+  max-width: 250px;
+  height: auto;
+  object-fit: contain;
+}
+
 html[data-bs-theme='dark'] .splash-screen .light-logo {
   display: none;
 }
