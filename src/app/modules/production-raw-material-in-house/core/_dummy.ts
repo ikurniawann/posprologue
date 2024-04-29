@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { ProductionRawMaterialInHouse } from './_models'
+=======
+import {ProductionRawMaterialInHouse} from './_models'
+>>>>>>> 9313367e6218db3794a6072dae3a4b959b43753e
 
 export const productionRawMaterialInHouseDummy: ProductionRawMaterialInHouse[] = [
   {
