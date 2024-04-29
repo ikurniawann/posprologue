@@ -45,7 +45,8 @@ const CustomHeader: FC<Props> = ({className, title, tableProps}: Props) => {
     <th
       {...tableProps.column.getHeaderProps()}
       className={clsx(
-        className
+        className,
+        'text-center'
         // isSelectedForSorting && sort !== undefined && `table-sort-${sort}`
       )}
       style={{cursor: 'pointer'}}
