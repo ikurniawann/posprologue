@@ -9,15 +9,15 @@ import {
   SetStateAction,
   useMemo,
 } from 'react'
-import { LayoutSplashScreen } from '@/_metronic/layout/core'
-import { AuthModel, GenerateTokenRequest, ProfileModel, UserModel } from './_models'
+import {LayoutSplashScreen} from '@/_metronic/layout/core'
+import {AuthModel, GenerateTokenRequest, ProfileModel, UserModel} from './_models'
 import * as authHelper from './AuthHelpers'
-import { doLogout, generateToken, getIamUserAccess, getUserByToken } from './_requests'
-import { findSingleMenu, groupMenusByLevelAndOrder, WithChildren } from '@/_metronic/helpers'
-import { useLocation } from 'react-router-dom'
-import { uniqBy } from 'lodash'
-import { MenuAccess } from '../../user-management/user-management-edit/core/_model'
-import { menus } from '@/_metronic/layout/core/_menu'
+import {doLogout, generateToken, getIamUserAccess, getUserByToken} from './_requests'
+import {findSingleMenu, groupMenusByLevelAndOrder, WithChildren} from '@/_metronic/helpers'
+import {useLocation} from 'react-router-dom'
+import {uniqBy} from 'lodash'
+import {MenuAccess} from '../../user-management/user-management-edit/core/_model'
+import {menus} from '@/_metronic/layout/core/_menu'
 
 type AuthContextProps = {
   auth: AuthModel | undefined
@@ -34,12 +34,12 @@ type AuthContextProps = {
 const initAuthContextPropsState = {
   auth: authHelper.getAuth(),
   token: authHelper.getToken(),
-  saveAuth: () => { },
+  saveAuth: () => {},
   currentUser: undefined,
-  setCurrentUser: () => { },
-  logout: () => { },
+  setCurrentUser: () => {},
+  logout: () => {},
   menuAccess: [],
-  saveMenuAccess: () => { },
+  saveMenuAccess: () => {},
   hasAccess: null,
 }
 
@@ -49,7 +49,7 @@ const useAuth = () => {
   return useContext(AuthContext)
 }
 
-const AuthProvider: FC<WithChildren> = ({ children }) => {
+const AuthProvider: FC<WithChildren> = ({children}) => {
   const [auth, setAuth] = useState<AuthModel | undefined>(authHelper.getAuth())
   const [token, setToken] = useState<string | null>(authHelper.getToken())
   const [currentUser, setCurrentUser] = useState<ProfileModel | undefined>()
@@ -109,8 +109,8 @@ const AuthProvider: FC<WithChildren> = ({ children }) => {
   )
 }
 
-const AuthInit: FC<WithChildren> = ({ children }) => {
-  const { token, logout, setCurrentUser, saveMenuAccess } = useAuth()
+const AuthInit: FC<WithChildren> = ({children}) => {
+  const {token, logout, setCurrentUser, saveMenuAccess} = useAuth()
   const didRequest = useRef(false)
   const [showSplashScreen, setShowSplashScreen] = useState(true)
   const location = useLocation()
@@ -129,32 +129,32 @@ const AuthInit: FC<WithChildren> = ({ children }) => {
     const requestIam = async () => {
       let hasAccessToThisPage = false
       try {
-        const { data } = await getIamUserAccess()
-        // const menuAccess = groupMenusByLevelAndOrder(data?.response?.data?.menu_access)
-        // saveMenuAccess(menuAccess)
-        // const accessThisPage = menuAccess?.find((x) => x.url_path.includes(location.pathname))
-        // if (accessThisPage) {
-        //   const hasAccess = accessThisPage?.has_access
-        //   if (hasAccess?.is_create || hasAccess?.is_update || hasAccess?.is_delete) {
-        //     hasAccessToThisPage = true
-        //   }
-        // }
+        const {data} = await getIamUserAccess()
+        const menuAccess = groupMenusByLevelAndOrder(data?.response?.data?.menu_access)
+        saveMenuAccess(menuAccess)
+        const accessThisPage = menuAccess?.find((x) => x.url_path.includes(location.pathname))
+        if (accessThisPage) {
+          const hasAccess = accessThisPage?.has_access
+          if (hasAccess?.is_create || hasAccess?.is_update || hasAccess?.is_delete) {
+            hasAccessToThisPage = true
+          }
+        }
 
-        // if (!hasAccessToThisPage) {
-        //   window.location.href = '/404'
-        // }
+        if (!hasAccessToThisPage) {
+          window.location.href = '/404'
+        }
       } catch (error) {
         console.error(error)
       }
     }
 
-    const menuAccess = groupMenusByLevelAndOrder(menus)
-    saveMenuAccess(menuAccess)
+    // const menuAccess = groupMenusByLevelAndOrder(menus)
+    // saveMenuAccess(menuAccess)
 
     const requestUser = async (apiToken: string) => {
       try {
         if (!didRequest.current) {
-          const { data } = await getUserByToken(apiToken)
+          const {data} = await getUserByToken(apiToken)
           if (data) {
             setCurrentUser(data?.response?.data)
             if (notForbiddenRoutes && location.pathname !== '/error/404') {
@@ -191,4 +191,4 @@ const AuthInit: FC<WithChildren> = ({ children }) => {
   return showSplashScreen ? <LayoutSplashScreen /> : <>{children}</>
 }
 
-export { AuthProvider, AuthInit, useAuth }
+export {AuthProvider, AuthInit, useAuth}
