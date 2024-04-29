@@ -1,4 +1,4 @@
-import { ProductionRawMaterialInHouse } from './_model'
+import {ProductionRawMaterialInHouse} from './_models'
 
 export const productionRawMaterialInHouseDummy: ProductionRawMaterialInHouse[] = [
   {
