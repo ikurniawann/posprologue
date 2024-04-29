@@ -8,9 +8,7 @@ import {initialFilter} from '../../../core/_models'
 import moment, {Moment} from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
-
-const statuses = ['Draft', 'Waiting for Approval', 'In Process', 'Partial', 'Finished']
-const priorities = ['Low', 'Medium', 'High', 'Very High']
+import {priorities, statuses} from '../../../core/_dummy'
 
 const ProductionRawMaterialInHouseListFilter = () => {
   // const {updateState} = useQueryRequest()

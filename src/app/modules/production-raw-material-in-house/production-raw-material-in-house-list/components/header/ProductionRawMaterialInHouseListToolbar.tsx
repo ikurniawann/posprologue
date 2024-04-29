@@ -14,7 +14,7 @@ const ProductionRawMaterialInHouseListToolbar = () => {
       <ProductionRawMaterialInHouseListFilter />
 
       {/* begin::Add user */}
-      <Link to='/master-data/product/category/add'>
+      <Link to='/raw-material/production-raw-material-in-house/add'>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
           Add Production Raw Material

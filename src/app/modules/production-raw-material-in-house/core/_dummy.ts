@@ -1,4 +1,4 @@
-import { ProductionRawMaterialInHouse } from './_model'
+import {ProductionRawMaterialInHouse} from './_model'
 
 export const productionRawMaterialInHouseDummy: ProductionRawMaterialInHouse[] = [
   {
@@ -14,3 +14,6 @@ export const productionRawMaterialInHouseDummy: ProductionRawMaterialInHouse[] =
     status: 'Partial',
   },
 ]
+
+export const statuses = ['Draft', 'Waiting for Approval', 'In Process', 'Partial', 'Finished']
+export const priorities = ['Low', 'Medium', 'High', 'Very High']
