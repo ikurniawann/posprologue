@@ -1,23 +1,24 @@
-import {mediaUpload} from '@/app/core/media/_requests'
-import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {FieldArray, FormikProvider, useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {useQuery} from 'react-query'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { FieldArray, FormikProvider, useFormik } from 'formik'
+import { useEffect, useMemo, useState } from 'react'
+import { useQuery } from 'react-query'
 import ReactQuill from 'react-quill'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 // import {
 //   createProductionRawMaterialInHouse,
 //   getProductionRawMaterialInHouseById,
 //   updateProductionRawMaterialInHouse,
 // } from '../../core/_requests'
-import {toast} from 'react-toastify'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {priorities} from '../../core/_dummy'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import {ProductionRawMaterialInHouseFormTable} from './ProductionRawMaterialInHouseFormTable'
+import { toast } from 'react-toastify'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { priorities } from '../../core/_dummy'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { ProductionRawMaterialInHouseFormTable } from './ProductionRawMaterialInHouseFormTable'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 
 const collectionScheme = Yup.object().shape({
   outlet: Yup.object().nullable(),
@@ -45,8 +46,30 @@ const collectionInitialValue = {
   description: '',
   raw_material: [
     {
-      raw_material: null,
+      raw_material: {
+        name: 'Arabika 1',
+        price: 5000,
+        unit: 'Kg',
+      },
       qty: 0,
+      target: 1000,
+      amount: 13250000,
+      outstanding_qty: 0,
+      outstanding_amount: 0,
+      status: '',
+    },
+    {
+      raw_material: {
+        name: 'Arabika 2',
+        price: 5000,
+        unit: 'Kg',
+      },
+      qty: 0,
+      target: 1000,
+      amount: 13250000,
+      outstanding_qty: 0,
+      outstanding_amount: 0,
+      status: '',
     },
   ],
 }
@@ -54,10 +77,15 @@ const collectionInitialValue = {
 const ProductionRawMaterialInHouseForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const {id} = useParams()
+  const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
 
-  const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
+  const { pathname } = useLocation()
+  const isReadOnly = useMemo(() => {
+    return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
+  }, [pathname])
+
+  // const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
   // const {data: response} = useQuery(
@@ -117,11 +145,11 @@ const ProductionRawMaterialInHouseForm = () => {
   //   }
   // }, [response])
 
-  useEffect(() => {
-    if (location?.pathname?.includes('/detail')) {
-      setIsReadOnly(true)
-    }
-  }, [location])
+  // useEffect(() => {
+  //   if (location?.pathname?.includes('/detail')) {
+  //     setIsReadOnly(true)
+  //   }
+  // }, [location])
 
   const handleFileChange = async (event) => {
     const file = event.target.files[0]
@@ -158,11 +186,11 @@ const ProductionRawMaterialInHouseForm = () => {
               <div className='row'>
                 <div className='col-12 col-lg-6 mb-10'>
                   <label className='form-label'>Outlet</label>
-                  <DropdownSelect placeholder='Select Outlet' />
+                  <DropdownSelect placeholder='Select Outlet' isDisabled={isReadOnly} />
                 </div>
                 <div className='col-12 col-lg-6 mb-10'>
                   <label className='form-label'>PIC</label>
-                  <DropdownSelect placeholder='Select PIC' />
+                  <DropdownSelect placeholder='Select PIC' isDisabled={isReadOnly} />
                 </div>
               </div>
               <div className='row'>
@@ -170,22 +198,23 @@ const ProductionRawMaterialInHouseForm = () => {
                   <label className='form-label'>Priority</label>
                   <DropdownSelect
                     placeholder='Select Priority'
-                    options={priorities.map((x) => ({label: x, value: x}))}
+                    options={priorities.map((x) => ({ label: x, value: x }))}
+                    isDisabled={isReadOnly}
                   />
                 </div>
               </div>
               <div className='row'>
                 <div className='col-12 col-md-4'>
                   <label className='form-label'>Date</label>
-                  <SingleDatePicker />
+                  <SingleDatePicker disabled={isReadOnly} />
                 </div>
                 <div className='col-12 col-md-4'>
                   <label className='form-label'>Due Date</label>
-                  <SingleDatePicker />
+                  <SingleDatePicker disabled={isReadOnly} />
                 </div>
                 <div className='col-12 col-md-4'>
                   <label className='form-label'>Delivery Date</label>
-                  <SingleDatePicker />
+                  <SingleDatePicker disabled={isReadOnly} />
                 </div>
               </div>
             </div>
@@ -196,6 +225,20 @@ const ProductionRawMaterialInHouseForm = () => {
             </div>
             <div className='card-body'>
               <ProductionRawMaterialInHouseFormTable />
+              <div className='row mt-5'>
+                <div className='col-12 col-lg-6 mb-10'>
+                  <label className='form-label'>Description</label>
+                  <InputTextAreaGroup disabled={isReadOnly} />
+                </div>
+                {isReadOnly && (
+                  <div className='col-12 col-lg-6 mb-10'>
+                    <label className='form-label'>Total Items</label>
+                    <InputGroup disabled={isReadOnly} value={'2'} />
+                    <label className='form-label mt-3'>Subtotal</label>
+                    <InputGroup disabled={isReadOnly} value={'15.000.000'} />
+                  </div>
+                )}
+              </div>
             </div>
           </div>
           <div className='d-flex justify-content-end'>
@@ -216,4 +259,4 @@ const ProductionRawMaterialInHouseForm = () => {
   )
 }
 
-export {ProductionRawMaterialInHouseForm}
+export { ProductionRawMaterialInHouseForm }

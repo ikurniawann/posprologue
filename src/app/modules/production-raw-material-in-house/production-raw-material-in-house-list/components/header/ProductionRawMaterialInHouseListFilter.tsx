@@ -1,14 +1,14 @@
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon} from '@/_metronic/helpers'
-import {useEffect, useState} from 'react'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {initialFilter} from '../../../core/_models'
-import moment, {Moment} from 'moment'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { initialFilter } from '../../../core/_models'
+import moment, { Moment } from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
-import {priorities, statuses} from '../../../core/_dummy'
+import { priorities, statuses } from '../../../core/_dummy'
 
 const ProductionRawMaterialInHouseListFilter = () => {
   // const {updateState} = useQueryRequest()
@@ -71,11 +71,6 @@ const ProductionRawMaterialInHouseListFilter = () => {
           </div>
 
           <div className='mb-10 col-12 col-lg-6'>
-            <label className='form-label fs-6 fw-bold'>Supplier:</label>
-            <DropdownSelect placeholder='Select Supplier' />
-          </div>
-
-          <div className='mb-10 col-12 col-lg-6'>
             <label className='form-label fs-6 fw-bold'>Production Number:</label>
             <input
               type='text'
@@ -132,12 +127,12 @@ const ProductionRawMaterialInHouseListFilter = () => {
                   <input
                     type='text'
                     className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
-                    style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                    style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
                     readOnly={true}
                   />
                   <i
                     className='bi bi-calendar fs-3 position-absolute me-5 end-0'
-                    style={{top: 12}}
+                    style={{ top: 12 }}
                   ></i>
                 </div>
               </DateRangePicker>
@@ -148,7 +143,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
             <label className='form-label fs-6 fw-bold'>Status:</label>
             <DropdownSelect
               placeholder='Select Status'
-              options={statuses.map((x) => ({label: x, value: x}))}
+              options={statuses.map((x) => ({ label: x, value: x }))}
             />
           </div>
 
@@ -156,7 +151,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
             <label className='form-label fs-6 fw-bold'>Priority:</label>
             <DropdownSelect
               placeholder='Select Priority'
-              options={priorities.map((x) => ({label: x, value: x}))}
+              options={priorities.map((x) => ({ label: x, value: x }))}
             />
           </div>
 
@@ -192,4 +187,4 @@ const ProductionRawMaterialInHouseListFilter = () => {
   )
 }
 
-export {ProductionRawMaterialInHouseListFilter}
+export { ProductionRawMaterialInHouseListFilter }
