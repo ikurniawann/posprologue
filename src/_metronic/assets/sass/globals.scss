@@ -338,3 +338,13 @@ input[type='time']::-webkit-calendar-picker-indicator {
   border: unset !important;
   background-color: transparent !important;
 }
+
+#production-raw-material-in-house-table {
+  .target-qty {
+    margin-top: 2px;
+  }
+
+  .w-max {
+    max-width: max-content;
+  }
+}
