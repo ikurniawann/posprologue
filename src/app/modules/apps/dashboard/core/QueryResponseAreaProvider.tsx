@@ -1,10 +1,10 @@
-import { QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
-import { useQuery } from 'react-query'
-import { FilterTop, initialFilter, RevenueStreamArea } from './_models'
-import { getRevenueTopArea } from './_requests'
-import { useTopQueryRequest } from './QueryRequestTopProvider'
+import {QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
+import {useQuery} from 'react-query'
+import {FilterTop, initialFilter, RevenueStreamArea} from './_models'
+import {getRevenueTopArea} from './_requests'
+import {useTopQueryRequest} from './QueryRequestTopProvider'
 
 /**
  * Begin: Initial Values
@@ -53,7 +53,12 @@ const AreaQueryResponseProvider: FC<WithChildren> = ({children}) => {
     () => {
       return getRevenueTopArea(request)
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {
+      cacheTime: 0,
+      keepPreviousData: true,
+      refetchOnWindowFocus: false,
+      enabled: false, // DISABLED TEMPORARILY
+    }
   )
 
   return (
@@ -103,6 +108,5 @@ export {
   useAreaQueryResponse,
   useAreaQueryResponseData,
   useAreaQueryResponseLoading,
-  useAreaQueryResponsePagination
+  useAreaQueryResponsePagination,
 }
-

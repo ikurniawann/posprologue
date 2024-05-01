@@ -1,10 +1,10 @@
-import { QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
-import { useQuery } from 'react-query'
-import { FilterReportTrendAnalysis, initialFilter, ReportTrendAnalysis } from './_models'
-import { getReportTrendAnalysis } from './_requests'
-import { useQueryRequest } from './QueryRequestProvider'
+import {QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
+import {useQuery} from 'react-query'
+import {FilterReportTrendAnalysis, initialFilter, ReportTrendAnalysis} from './_models'
+import {getReportTrendAnalysis} from './_requests'
+import {useQueryRequest} from './QueryRequestProvider'
 
 /**
  * Begin: Initial Values
@@ -53,7 +53,12 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     () => {
       return getReportTrendAnalysis(request)
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {
+      cacheTime: 0,
+      keepPreviousData: true,
+      refetchOnWindowFocus: false,
+      enabled: false, // DISABLED TEMPORARILY
+    }
   )
 
   return (
@@ -103,6 +108,5 @@ export {
   useQueryResponse,
   useQueryResponseData,
   useQueryResponseLoading,
-  useQueryResponsePagination
+  useQueryResponsePagination,
 }
-
