@@ -64,7 +64,12 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     () => {
       return getRatingByTherapist(request)
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {
+      cacheTime: 0,
+      keepPreviousData: true,
+      refetchOnWindowFocus: false,
+      enabled: false, // DISABLED TEMPORARILY
+    }
   )
 
   return (
