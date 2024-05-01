@@ -132,17 +132,17 @@ const AuthInit: FC<WithChildren> = ({children}) => {
         const {data} = await getIamUserAccess()
         const menuAccess = groupMenusByLevelAndOrder(data?.response?.data?.menu_access)
         saveMenuAccess(menuAccess)
-        const accessThisPage = menuAccess?.find((x) => x.url_path.includes(location.pathname))
-        if (accessThisPage) {
-          const hasAccess = accessThisPage?.has_access
-          if (hasAccess?.is_create || hasAccess?.is_update || hasAccess?.is_delete) {
-            hasAccessToThisPage = true
-          }
-        }
+        // const accessThisPage = menuAccess?.find((x) => x.url_path.includes(location.pathname))
+        // if (accessThisPage) {
+        //   const hasAccess = accessThisPage?.has_access
+        //   if (hasAccess?.is_create || hasAccess?.is_update || hasAccess?.is_delete) {
+        //     hasAccessToThisPage = true
+        //   }
+        // }
 
-        if (!hasAccessToThisPage) {
-          window.location.href = '/404'
-        }
+        // if (!hasAccessToThisPage) {
+        //   window.location.href = '/404'
+        // }
       } catch (error) {
         console.error(error)
       }
