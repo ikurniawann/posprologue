@@ -15,7 +15,7 @@ WORKDIR /app
 # ENV TURBO_TOKEN=$TURBO_TOKEN
 
 # RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
-RUN yarn install
+RUN yarn
 RUN yarn build
 
 EXPOSE 3000
