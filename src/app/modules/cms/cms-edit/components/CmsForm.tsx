@@ -483,7 +483,7 @@ const CmsForm = () => {
                   </div>
                   <div className='col-4'>
                     <InputGroup
-                      label='URL Video'
+                      label='Link'
                       isValid={!Boolean(errors?.url_vidio)}
                       errorMessage={errors?.url_vidio}
                       value={values.url_vidio}
