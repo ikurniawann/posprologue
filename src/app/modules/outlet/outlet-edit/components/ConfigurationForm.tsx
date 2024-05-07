@@ -56,8 +56,8 @@ const configurationInitialValue: ConfigurationInitialValue = {
   tax_amount: '0',
   service_amount: '0',
   tax_order_number: 1,
-  buffer_time: 15,
-  expired_time: 15,
+  buffer_time: 0,
+  expired_time: 0,
   guid_configuration: '',
   isUpdated: false,
   email: [],
@@ -461,8 +461,8 @@ const ConfigurationFormPage = () => {
           tax_amount: ((data?.outlet_configuration?.tax_amount ?? 0) * 100)?.toString() || '0',
           service_amount: ((data?.outlet_configuration?.service_amount ?? 0) * 100)?.toString() || '0',
           tax_order_number: data?.outlet_configuration?.tax_order_number || 1,
-          buffer_time: data?.outlet_configuration?.buffer_time || 15,
-          expired_time: data?.outlet_configuration?.expired_time || 15,
+          buffer_time: data?.outlet_configuration?.buffer_time || 0,
+          expired_time: data?.outlet_configuration?.expired_time || 0,
           guid_configuration: data?.outlet_configuration?.guid,
           isUpdated: true,
         })
@@ -591,7 +591,7 @@ const ConfigurationFormPage = () => {
                   required={false}
                 />
               </div>
-              <div className='col-12 mb-10'>
+              {/* <div className='col-12 mb-10'>
                 <InputGroup
                   type='number'
                   label='Buffer Time'
@@ -618,7 +618,7 @@ const ConfigurationFormPage = () => {
                   disabled={isReadOnly}
                   required={false}
                 />
-              </div>
+              </div> */}
               {/* {formDynamic.map((form, ix) => (
                 <div
                   key={ix}

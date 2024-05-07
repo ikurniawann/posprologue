@@ -81,7 +81,7 @@ const DashboardPage: FC = () => {
           <BarChart
             className='area-wib shadow-wit'
             color='success'
-            title='Treatments'
+            title='Product'
             data={data?.trend_product}
             headers={['Bulan', 'Total Quantity']}
             series={[

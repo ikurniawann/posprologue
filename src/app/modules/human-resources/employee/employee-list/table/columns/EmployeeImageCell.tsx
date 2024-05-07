@@ -19,7 +19,9 @@ const EmployeeImageCell: FC<Props> = ({ data }) => {
               <img src={data} alt={'No Photo'} className='w-100 cursor-pointer ' onClick={() => setShowProfile(true)} />
             </div>
           ) : (
-            <></>
+            <div className='symbol-label'>
+              <img src={'/media/avatars/dummy_user.png'} alt={'No Photo'} className='w-100 cursor-pointer ' onClick={() => setShowProfile(true)} />
+            </div>
           )}
         </div>
       </div>
