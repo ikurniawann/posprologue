@@ -27,10 +27,6 @@ const ExpiringContractList: React.FC<Props> = ({className}) => {
           contractEmployees.map((row, index) => {
             return (
               <div key={index} className='d-flex align-items-center mb-7'>
-                {/* begin::Avatar */}
-                <div className='symbol symbol-50px me-5'>
-                  <img src={row.employee_data?.url_profile_picture} className='' alt='' />
-                </div>
                 <div className='d-flex align-items-center flex-wrap flex-grow-1 mt-n2 mt-lg-n1'>
                   <div className='d-flex flex-column flex-grow-1 my-lg-0 my-2 pe-3'>
                     <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>

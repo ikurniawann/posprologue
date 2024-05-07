@@ -4,8 +4,9 @@ import { UserManagementListToolbar } from './UserManagementListToolbar'
 const UserManagementListHeader = () => {
   return (
     <div className='card-header border-0 pt-6'>
-      <FilterUserManagement />
+      <div></div>
       <div className='card-toolbar'>
+        <FilterUserManagement />
         <UserManagementListToolbar />
       </div>
     </div>

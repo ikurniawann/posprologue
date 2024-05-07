@@ -94,7 +94,7 @@ const organizationScheme = Yup.object().shape({
     })
     .nullable()
     .default(null),
-  bank_account: Yup.string().nullable().default(''),
+  bank_account: Yup.string().nullable().default('0'),
 })
 
 type OrganizationInitialValue = {
@@ -171,9 +171,9 @@ const OrganizationFormPage = () => {
     validateOnBlur: true,
     onSubmit: (values) => {
       const body = {
-        bank_account: values?.bank_account.toString(),
-        organization_name: values?.organization_name?.label,
-        bank_name: values?.bank_name.value,
+        bank_account: values?.bank_account || '',
+        organization_name: values?.organization_name?.label || '',
+        bank_name: values?.bank_name.value || '',
       }
       if (!id && generalInformationFormValid) {
         const GeneralInformationBody = {
@@ -285,9 +285,9 @@ const OrganizationFormPage = () => {
           .then((data) => {
             if (organizationFormValid) {
               const bodyOrganization = {
-                bank_account: organizationFormValue?.bank_account.toString(),
-                organization_name: organizationFormValue?.organization_name?.label,
-                bank_name: organizationFormValue?.bank_name.value,
+                bank_account: organizationFormValue?.bank_account || '',
+                organization_name: organizationFormValue?.organization_name?.label || '',
+                bank_name: organizationFormValue?.bank_name.value || '',
               }
 
               if (data.response?.data.outlet_organization) {

@@ -1,4 +1,5 @@
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import { initialFilterJob } from '@/app/core/master-data/job/_models'
 import { getJobDropdown } from '@/app/core/master-data/job/_requests'
@@ -11,6 +12,7 @@ import { KTIcon } from '../../../../../../../_metronic/helpers'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { EmployeeListExport } from './EmployeeListExport'
+import { FilterDropdownJobTitle } from '@/app/modules/human-resources/employee/employee-list/components/header/FilterDropdownJobTitle'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -22,6 +24,7 @@ const EmployeeListFilter = () => {
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [outlet, setOutlet] = useState<any>(null)
   const [brand, setBrand] = useState<any>(null)
+  const [jobTitle, setJobTitle] = useState<any>([])
   const [subBrand, setSubBrand] = useState<any>(null)
   const [state, setState] = useState<DatePickerProps>({
     start: moment().subtract(29, 'days'),
@@ -185,7 +188,7 @@ const EmployeeListFilter = () => {
               <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Job Title:</label>
-                  <DropdownAsyncSelect
+                  {/* <DropdownAsyncSelect
                     loadOptions={loadJobTitle}
                     value={
                       filterValue?.job_id
@@ -201,6 +204,17 @@ const EmployeeListFilter = () => {
                       })
                     }
                     placeholder='Select Job Title'
+                  /> */}
+                  <FilterDropdownJobTitle
+                    currentValue={jobTitle}
+                    onValueChange={(newValue) => {
+                      setJobTitle(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        job_id: newValue.map((item) => item.value),
+                        set_job_id: true,
+                      })
+                    }}
                   />
                 </div>
               </div>
