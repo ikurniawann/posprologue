@@ -16,7 +16,7 @@ const sidebarColumns: ReadonlyArray<Column<Sidebar>> = [
     },
   },
   {
-    Header: (props) => <SidebarCustomHeader tableProps={props} title='Text' />,
+    Header: (props) => <SidebarCustomHeader tableProps={props} title='Menu' />,
     id: 'text',
     Cell: (props) => {
       return <SidebarNameCell sidebar={props.data[props.row.index]} />
