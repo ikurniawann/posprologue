@@ -130,7 +130,8 @@ const productionRawMaterialInHouseProcessColumns: ReadonlyArray<
     ),
     id: 'actions',
     Cell: ({...props}) => (
-      <ProductionRawMaterialInHouseProcessActionsCell id={props.data[props.row.index].id} />
+      // <ProductionRawMaterialInHouseProcessActionsCell id={props.data[props.row.index].id} />
+      <ProductionRawMaterialInHouseProcessActionsCell id={props.row.original.status} />
     ),
   },
 ]

@@ -31,11 +31,13 @@ const ProductionRawMaterialInHouseProcessActionsCell: FC<Props> = ({id}) => {
   //     },
   //   })
 
+  console.log('ID: ', id)
+
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
         <Link
-          to={`/production-raw-material-in-house-process/detail/${id}`}
+          to={`/raw-material/production-raw-material-in-house-process/detail/0`}
           className='link-primary'
         >
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
