@@ -78,25 +78,25 @@ const ProductionRawMaterialInHouseProcessListFilter = () => {
           </div>
 
           <div className='mb-10 col-12 col-lg-6'>
-            <label className='form-label fs-6 fw-bold'>Production Number:</label>
+            <label className='form-label fs-6 fw-bold'>Process Number:</label>
             <input
               type='text'
               className='form-control form-control-solid'
-              placeholder='ID Production'
+              placeholder='ID Process'
             />
           </div>
 
           <div className='mb-10 col-12 col-lg-6'>
-            <label className='form-label fs-6 fw-bold'>Remarks:</label>
-            <textarea
-              // type='text'
+            <label className='form-label fs-6 fw-bold'>Production Number:</label>
+            <input
+              type='text'
               className='form-control form-control-solid'
-              placeholder='Remarks'
+              placeholder='ID Process'
             />
           </div>
 
-          <div className='col-12 mb-10'>
-            <label className='form-label fs-6 fw-bold'>Date:</label>
+          <div className='col-12 col-lg-6 mb-10'>
+            <label className='form-label fs-6 fw-bold'>Process Date:</label>
             <div className='d-flex align-items-center position-relative w-100'>
               <DateRangePicker
                 initialSettings={{
@@ -144,6 +144,66 @@ const ProductionRawMaterialInHouseProcessListFilter = () => {
                 </div>
               </DateRangePicker>
             </div>
+          </div>
+
+          <div className='col-12 col-lg-6 mb-10'>
+            <label className='form-label fs-6 fw-bold'>Process Due Date:</label>
+            <div className='d-flex align-items-center position-relative w-100'>
+              <DateRangePicker
+                initialSettings={{
+                  startDate: startDate
+                    ? startDate.format('MM/DD/yyyy')
+                    : moment().format('MM/DD/yyyy'),
+                  endDate: endDate ? endDate.format('MM/DD/yyyy') : moment().format('MM/DD/yyyy'),
+                  ranges: {
+                    Today: [moment().toDate(), moment().toDate()],
+                    Yesterday: [
+                      moment().subtract(1, 'days').toDate(),
+                      moment().subtract(1, 'days').toDate(),
+                    ],
+                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                    'This Month': [
+                      moment().startOf('month').toDate(),
+                      moment().endOf('month').toDate(),
+                    ],
+                    'Last Month': [
+                      moment().subtract(1, 'month').startOf('month').toDate(),
+                      moment().subtract(1, 'month').endOf('month').toDate(),
+                    ],
+                  },
+                }}
+                onCallback={(start: moment.Moment, end: moment.Moment) => {
+                  setStartDate(start)
+                  setEndDate(end)
+                }}
+              >
+                <div className={clsx('position-relative w-100')}>
+                  <span className='form-control form-control-solid w-100'>{`${startDate?.format(
+                    'DD/MM/yyyy'
+                  )} - ${endDate?.format('DD/MM/yyyy')}`}</span>
+                  <input
+                    type='text'
+                    className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
+                    style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                    readOnly={true}
+                  />
+                  <i
+                    className='bi bi-calendar fs-3 position-absolute me-5 end-0'
+                    style={{top: 12}}
+                  ></i>
+                </div>
+              </DateRangePicker>
+            </div>
+          </div>
+
+          <div className='mb-10 col-12'>
+            <label className='form-label fs-6 fw-bold'>Remarks:</label>
+            <textarea
+              // type='text'
+              className='form-control form-control-solid'
+              placeholder='ID Process'
+            />
           </div>
 
           <div className='mb-10 col-12 col-lg-6'>

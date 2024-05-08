@@ -14,12 +14,12 @@ const ProductionRawMaterialInHouseProcessListToolbar = () => {
       <ProductionRawMaterialInHouseProcessListFilter />
 
       {/* begin::Add user */}
-      <Link to='/master-data/product/category/add'>
+      {/* <Link to='/master-data/product/category/add'>
         <button type='button' className='btn btn-primary'>
           <KTIcon iconName='plus' className='fs-2' />
-          Add Production Raw Material
+          Add Production Raw Material Process
         </button>
-      </Link>
+      </Link> */}
       {/* end::Add user */}
     </div>
   )

@@ -31,19 +31,27 @@ const ProductionRawMaterialInHouseProcessActionsCell: FC<Props> = ({id}) => {
   //     },
   //   })
 
+  console.log('ID: ', id)
+
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link to={`/master-data/product/category/detail/${id}`} className='link-primary'>
+        <Link
+          to={`/raw-material/production-raw-material-in-house-process/detail/0`}
+          className='link-primary'
+        >
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
         </Link>
-        <Link to={`/master-data/product/category/edit/${id}`} className='link-primary'>
+        {/* <Link
+          to={`/production-raw-material-in-house-process/detail/${id}`}
+          className='link-primary'
+        >
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='pencil' className='fs-3 text-primary' />
           </a>
-        </Link>
+        </Link> */}
         {/* <button
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'
           type='button'
