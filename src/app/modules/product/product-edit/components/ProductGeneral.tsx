@@ -13,6 +13,7 @@ import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {
   addProductToCollection,
   createProduct,
+  getProductLastSkuNumber,
   removeProductFromCollection,
   updateProduct,
 } from '../../core/_requests'
@@ -117,9 +118,9 @@ const ProductGeneral = () => {
         images_url: values?.images_url,
         tags: values?.tags?.map((x) => x.value),
         description: values?.description,
-        product_variant: [],
         coa_id: values?.coa?.value,
         collections: collections?.map((x) => x.value),
+        product_variant: values?.variant ? values?.variant : [],
       }
 
       if (id) {
@@ -161,29 +162,51 @@ const ProductGeneral = () => {
       }
 
       if (isGeneratedVariantsValid()) {
-        const productVariants = generatedVariants.map((variant) => {
-          const obj = {
-            sku: variant?.sku,
-            barcode: variant?.barcode,
-            combination: variant?.result?.map((comb) => ({
-              type: comb.type,
-              variant: comb.value,
-            })),
-            weight: 0,
-            length: 0,
-            width: 0,
-            height: 0,
-          }
+        // const productVariants = generatedVariants.map((variant) => {
+        //   const obj = {
+        //     sku: variant?.sku,
+        //     barcode: variant?.barcode,
+        //     combination: variant?.result?.map((comb) => ({
+        //       type: comb.type,
+        //       variant: comb.value,
+        //     })),
+        //     weight: 0,
+        //     length: 0,
+        //     width: 0,
+        //     height: 0,
+        //   }
 
-          return obj
-        })
+        //   return obj
+        // })
+        
+        // GET LAST SKU NUMBER
+        const lastSku = await getProductLastSkuNumber()
+        const currentSku =  lastSku?.response?.data?.barcode_number ? lastSku?.response?.data?.barcode_number + 1 : 0
+        const currentBarcode = lastSku?.response?.data?.barcode_number ? lastSku?.response?.data?.barcode_number + 1 : 0
+
+        const productVariants = [
+          {
+            barcode: `BARCODE-${currentBarcode}`,
+            combination: [
+              {
+                type: "Type",
+                variant: "-"
+              }
+            ],
+            height: 0,
+            length: 0,
+            sku: `SKU-${currentSku}`,
+            weight: 0,
+            width: 0
+          }
+        ]
 
         body.product_variant = productVariants as any
       }
 
       createProduct(body)
         .then((data) => {
-          if (data?.response?.code === RESP.SUCCESS) {
+          if (data?.response === RESP.MSG_SUCCESS_CAPITALIZE) {
             toast.success('Product berhasil dibuat')
             navigate('/master-data/product/list')
             return
@@ -223,6 +246,7 @@ const ProductGeneral = () => {
         tags: data?.tags?.map((x) => ({label: x, value: x})) || [],
         image_thumbnail_url: data?.image_thumbnail_url,
         images_url: data?.images_url,
+        variant: data?.variant
       })
       updateCollections(data?.collection?.map((x) => ({value: x.id, label: x.name})) as any[])
     }
@@ -321,7 +345,7 @@ const ProductGeneral = () => {
       filter: {
         ...initialFilterCOA.filter,
         set_brand_id: true,
-        brand_id: currentUser?.detail_data?.outlet?.brand_id || BRAND_ID,
+        brand_id: currentUser?.detail_data?.brand?.guid || BRAND_ID,
       },
       limit,
     }
