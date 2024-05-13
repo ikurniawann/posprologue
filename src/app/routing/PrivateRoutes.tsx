@@ -153,6 +153,8 @@ const PrivateRoutes = () => {
   const ProductionRawMaterialInHousePage = lazy(
     () => import('../modules/production-raw-material-in-house/ProductionRawMaterialInHousePage')
   )
+  const BmoRawMaterialPage = lazy(() => import('../modules/bmo-raw-material/BmoRawMaterialPage'))
+  const BomProduct = lazy(() => import('../modules/bmo-product/BmoProductPage'))
   const ProductionRawMaterialInHouseProcessPage = lazy(
     () =>
       import(
@@ -264,6 +266,15 @@ const PrivateRoutes = () => {
               <StockCardPage />
               <ProductionRawMaterialInHousePage />
               <ProductionRawMaterialInHouseProcessPage />
+              <BmoRawMaterialPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='product/*'
+          element={
+            <SuspensedView>
+              <BomProduct />
             </SuspensedView>
           }
         />
