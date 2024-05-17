@@ -149,7 +149,7 @@ const ProductHeader: React.FC = () => {
           </div>
         )}
 
-        <div className='d-flex overflow-auto h-55px'>
+        {/* <div className='d-flex overflow-auto h-55px'>
           <ul className='nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 fw-bolder flex-nowrap'>
             <li className='nav-item'>
               <button
@@ -167,16 +167,16 @@ const ProductHeader: React.FC = () => {
                 Variant
               </button>
             </li>
-            {/* <li className='nav-item'>
+            <li className='nav-item'>
               <button
                 className={`nav-link text-active-primary me-6 ` + (selectedTab === 2 && 'active')}
                 onClick={() => onChangeTab(2)}
               >
                 Collection
               </button>
-            </li> */}
+            </li>
           </ul>
-        </div>
+        </div> */}
       </div>
     </div>
   )

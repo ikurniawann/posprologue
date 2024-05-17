@@ -92,6 +92,13 @@ export type VariantType = {
   product_variant_type?: string
 }
 
+export type LastSku = {
+  sku?: string,
+  sku_number?: number,
+  barcode?: string,
+  barcode_number?: number
+}
+
 export type ProductQueryResponse = BaseResponse<Array<Product>>
 
 export const initialProduct: Product = {

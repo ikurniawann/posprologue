@@ -67,6 +67,7 @@ export type DetailData = {
   url_social_media?: URLSocialMedia[]
   job?: Job
   outlet?: Outlet
+  brand?: Brand
   status?: string
   created_at?: Date
   created_by?: string
@@ -90,6 +91,11 @@ export type Outlet = {
   brand_name?: string
   group_id?: string
   group_name?: string
+}
+
+export type Brand = {
+  guid?: string
+  name?: string
 }
 
 export type URLSocialMedia = {

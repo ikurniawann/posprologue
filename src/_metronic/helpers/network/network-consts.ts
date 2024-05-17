@@ -1,6 +1,7 @@
 const RESP = {
   SUCCESS: '00',
   MSG_SUCCESS: 'success',
+  MSG_SUCCESS_CAPITALIZE: 'Success',
 }
 
 const API_MESSAGE = {

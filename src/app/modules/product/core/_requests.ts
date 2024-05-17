@@ -1,4 +1,4 @@
-import {FilterProduct, Product, ProductQueryResponse, VariantType} from './_models'
+import {FilterProduct, LastSku, Product, ProductQueryResponse, VariantType} from './_models'
 import {AxiosResponse} from 'axios'
 import {axios} from '@/_metronic/helpers/network/Axios'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
@@ -7,6 +7,7 @@ import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 const PRODUCT_API_URL = '/product-services'
 const GET_PRODUCT_URL = `${PRODUCT_API_URL}/product/list`
 const GET_PRODUCT_BY_ID_URL = `${PRODUCT_API_URL}/product`
+const GET_LAST_SKU_NUMBER = `${PRODUCT_API_URL}/product/variant/last-sku`
 
 /**
  * Product Region
@@ -49,6 +50,12 @@ const getProductVariantType = (): Promise<BaseResponse<Array<VariantType>>> => {
   return axios
     .get(`${GET_PRODUCT_BY_ID_URL}/variant/type`)
     .then((d: AxiosResponse<BaseResponse<Array<VariantType>>>) => d.data)
+}
+
+const getProductLastSkuNumber = (): Promise<BaseResponse<LastSku>> => {
+  return axios
+    .get(`${GET_LAST_SKU_NUMBER}`)
+    .then((d: AxiosResponse<BaseResponse<LastSku>>) => d.data)
 }
 
 /**
@@ -100,4 +107,5 @@ export {
   deleteProductVariant,
   addProductToCollection,
   removeProductFromCollection,
+  getProductLastSkuNumber
 }

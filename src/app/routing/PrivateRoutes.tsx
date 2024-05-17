@@ -12,6 +12,7 @@ import {TrendAnalysisWrapper} from '../modules/report-trend-analysis/TrendAnalys
 import {RevenueSharingWrapper} from '../modules/revenue-sharing/RevenueSharingWrapper'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {MenuTestPage} from '../pages/MenuTestPage'
+import ProductModiferPage from '@/app/modules/product-modifier/ProductModifierPage'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
@@ -214,6 +215,7 @@ const PrivateRoutes = () => {
               <ProductPricePage />
               <ProductStockPage />
               <ProductStockOpnamePage />
+              <ProductModiferPage />
             </SuspensedView>
           }
         />
