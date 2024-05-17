@@ -80,6 +80,17 @@ const ProductionRawMaterialInHousePage = () => {
           }
         />
         <Route
+          path='/production-raw-material-in-house/edit/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addProductionRawMaterialInHouseBreadcrumbs}>
+                Edit Production Raw Material In House
+              </PageTitle>
+              <ProductionRawMaterialInHouseEditWrapper />
+            </>
+          }
+        />
+        <Route
           path='/production-raw-material-in-house/detail/:id'
           element={
             <>

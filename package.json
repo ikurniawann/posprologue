@@ -61,7 +61,8 @@
     "sweetalert2": "^11.7.31",
     "sweetalert2-react-content": "^5.0.7",
     "xlsx": "^0.18.5",
-    "yup": "^1.4.0"
+    "yup": "^1.4.0",
+    "zustand": "^4.5.2"
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",

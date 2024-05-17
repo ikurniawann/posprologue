@@ -1,10 +1,10 @@
 // @ts-nocheck
-import {CustomHeader} from '@/components/table/CustomHeader'
-import {Column} from 'react-table'
-import {ProductionRawMaterialInHouse} from '../../../core/_models'
-import {StringCell} from '@/components/table/StringCell'
-import {formatRupiah} from '@/app/utils'
-import {ProductionRawMaterialInHouseActionsCell} from './ProductionRawMaterialInHouseActionsCell'
+import { CustomHeader } from '@/components/table/CustomHeader'
+import { Column } from 'react-table'
+import { StringCell } from '@/components/table/StringCell'
+import { capitalizeEachWord, formatRupiah } from '@/app/utils'
+import { ProductionRawMaterialInHouseActionsCell } from './ProductionRawMaterialInHouseActionsCell'
+import moment from 'moment'
 
 const productionRawMaterialInHouseColumns: ReadonlyArray<Column<ProductionRawMaterialInHouse>> = [
   {
@@ -14,34 +14,45 @@ const productionRawMaterialInHouseColumns: ReadonlyArray<Column<ProductionRawMat
       return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
     },
   },
-  //   {
-  //     Header: (props) => <CustomHeader tableProps={props} title='Photo' className='min-w-125px' />,
-  //     id: 'image_thumbnail_url',
-  //     Cell: ({...props}) => <ProductCategoryInfoCell product={props.data[props.row.index]} />,
-  //   },
+
   {
     Header: (props) => <CustomHeader tableProps={props} title='Priority' className='min-w-125px' />,
-    accessor: 'priority',
+    accessor: 'status_priority',
+    Cell: ({ ...props }) => (
+      <StringCell
+        text={capitalizeEachWord(props.row.original.status_priority)}
+        className='whitespace-nowrap'
+      />
+    ),
   },
   {
     Header: (props) => (
       <CustomHeader tableProps={props} title='Production Number' className='min-w-125px' />
     ),
-    accessor: 'production_number',
-    Cell: ({...props}) => (
-      <StringCell text={props.row.original.production_number} className='whitespace-nowrap' />
+    accessor: 'id_production_raw_material_in_house',
+    Cell: ({ ...props }) => (
+      <StringCell
+        text={props.row.original.id_production_raw_material_in_house}
+        className='whitespace-nowrap'
+      />
     ),
   },
   {
     Header: (props) => <CustomHeader tableProps={props} title='Date' className='min-w-125px' />,
     id: 'date',
-    Cell: ({...props}) => (
-      <StringCell text={props.row.original.date} className='whitespace-nowrap' />
+    Cell: ({ ...props }) => (
+      <StringCell
+        text={moment(props.row.original.date_in_house).format('DD-MM-yyyy')}
+        className='whitespace-nowrap'
+      />
     ),
   },
   {
     Header: (props) => <CustomHeader tableProps={props} title='PIC' className='min-w-125px' />,
-    accessor: 'pic',
+    accessor: 'pic_name',
+    Cell: ({ ...props }) => (
+      <StringCell className='whitespace-nowrap' text={formatRupiah(props.row.original.pic_name)} />
+    ),
   },
   {
     Header: (props) => (
@@ -52,14 +63,14 @@ const productionRawMaterialInHouseColumns: ReadonlyArray<Column<ProductionRawMat
       />
     ),
     accessor: 'subtotal',
-    Cell: ({...props}) => <StringCell text={formatRupiah(props.row.original.subtotal)} />,
+    Cell: ({ ...props }) => <StringCell text={formatRupiah(props.row.original.subtotal)} />,
   },
   {
     Header: (props) => (
       <CustomHeader tableProps={props} title='Actual Amount' className='min-w-125px' />
     ),
-    accessor: 'actual_amount',
-    Cell: ({...props}) => <StringCell text={formatRupiah(props.row.original.actual_amount)} />,
+    accessor: 'grandtotal',
+    Cell: ({ ...props }) => <StringCell text={formatRupiah(props.row.original.grandtotal)} />,
   },
   {
     Header: (props) => (
@@ -69,8 +80,10 @@ const productionRawMaterialInHouseColumns: ReadonlyArray<Column<ProductionRawMat
         className='min-w-125px whitespace-nowrap'
       />
     ),
-    accessor: 'outstanding_amount',
-    Cell: ({...props}) => <StringCell text={formatRupiah(props.row.original.outstanding_amount)} />,
+    accessor: 'total_cost_outstanding',
+    Cell: ({ ...props }) => (
+      <StringCell text={formatRupiah(props.row.original.total_cost_outstanding)} />
+    ),
   },
   {
     Header: (props) => (
@@ -81,22 +94,27 @@ const productionRawMaterialInHouseColumns: ReadonlyArray<Column<ProductionRawMat
       />
     ),
     accessor: 'delta_percentage',
-    Cell: ({...props}) => <StringCell text={`${props.row.original.delta_percentage}%`} />,
+    Cell: ({ ...props }) => <StringCell text={`${props.row.original.delta_percentage}%`} />,
   },
   {
     Header: (props) => <CustomHeader tableProps={props} title='Status' className='min-w-125px' />,
-    accessor: 'status',
-    Cell: ({...props}) => <StringCell text={props.row.original.status} />,
+    accessor: 'status_production',
+    Cell: ({ ...props }) => (
+      <StringCell text={capitalizeEachWord(props.row.original.status_production)} />
+    ),
   },
   {
     Header: (props) => (
       <CustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({...props}) => (
-      <ProductionRawMaterialInHouseActionsCell id={props.data[props.row.index].id} />
+    Cell: ({ ...props }) => (
+      <ProductionRawMaterialInHouseActionsCell
+        id={props.data[props.row.index].guid}
+        status={props.data[props.row.index].status_production}
+      />
     ),
   },
 ]
 
-export {productionRawMaterialInHouseColumns}
+export { productionRawMaterialInHouseColumns }

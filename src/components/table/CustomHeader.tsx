@@ -1,6 +1,6 @@
 import clsx from 'clsx'
-import {FC, PropsWithChildren, useMemo} from 'react'
-import {HeaderProps} from 'react-table'
+import { FC, PropsWithChildren, useMemo } from 'react'
+import { HeaderProps } from 'react-table'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 
 type Props = {
@@ -8,7 +8,7 @@ type Props = {
   title?: string
   tableProps: PropsWithChildren<HeaderProps<any>>
 }
-const CustomHeader: FC<Props> = ({className, title, tableProps}: Props) => {
+const CustomHeader: FC<Props> = ({ className, title, tableProps }: Props) => {
   const id = tableProps.column.id
   //   const {state, updateState} = useQueryRequest()
 
@@ -45,16 +45,16 @@ const CustomHeader: FC<Props> = ({className, title, tableProps}: Props) => {
     <th
       {...tableProps.column.getHeaderProps()}
       className={clsx(
-        className,
-        'text-center'
+        className
+        // 'text-center'
         // isSelectedForSorting && sort !== undefined && `table-sort-${sort}`
       )}
-      style={{cursor: 'pointer'}}
-      //   onClick={sortColumn}
+      style={{ cursor: 'pointer' }}
+    //   onClick={sortColumn}
     >
       {title}
     </th>
   )
 }
 
-export {CustomHeader}
+export { CustomHeader }

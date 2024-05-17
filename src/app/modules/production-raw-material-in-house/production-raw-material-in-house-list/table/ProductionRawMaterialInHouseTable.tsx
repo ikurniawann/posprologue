@@ -1,29 +1,38 @@
-import {useMemo} from 'react'
-import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
+import { useMemo } from 'react'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
 // import {
 //   useQueryResponseData,
 //   useQueryResponseLoading,
 //   useQueryResponsePagination,
 // } from '../../core/QueryResponseProvider'
-import {KTCardBody} from '@/_metronic/helpers'
-import {CustomHeaderColumn} from '@/components/table/CustomHeaderColumn'
-import {CustomRow} from '@/components/table/CustomRow'
-import {ProductionRawMaterialInHouse} from '../../core/_models'
-import {ProductionRawMaterialInHouseListPagination} from '../components/pagination/ProductionRawMaterialInHouseListPagination'
-import {productionRawMaterialInHouseColumns} from './columns/_columns'
-import {productionRawMaterialInHouseDummy} from '../../core/_dummy'
+import { KTCardBody, QUERIES } from '@/_metronic/helpers'
+import { CustomHeaderColumn } from '@/components/table/CustomHeaderColumn'
+import { CustomRow } from '@/components/table/CustomRow'
+import { ProductionRawMaterialInHouseListPagination } from '../components/pagination/ProductionRawMaterialInHouseListPagination'
+import { productionRawMaterialInHouseColumns } from './columns/_columns'
+import { useQuery } from 'react-query'
+import { useProductionRawMaterialInHouseRequest } from '../../core/_store'
+import { getProductionInHouseRawMaterialList } from '../../core/_request'
 
 const ProductionRawMaterialInHouseTable = () => {
   //   const products = useQueryResponseData()
+  const { state } = useProductionRawMaterialInHouseRequest()
+  const { data: productionData, isLoading } = useQuery(
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE}-${JSON.stringify(state)}`,
+    () => {
+      return getProductionInHouseRawMaterialList(state)
+    },
+    { keepPreviousData: true }
+  )
   //   const isLoading = useQueryResponseLoading()
   //   const {page, totalCount} = useQueryResponsePagination()
-  const data = useMemo(() => productionRawMaterialInHouseDummy, [])
+  const data = useMemo(() => productionData?.response?.data || [], [productionData])
   const columns = useMemo(() => productionRawMaterialInHouseColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+  const { getTableProps, getTableBodyProps, headers, rows, prepareRow } = useTable(
     {
       columns,
       data,
-      initialState: {pageIndex: 1 - 1},
+      initialState: { pageIndex: 1 - 1 },
       manualPagination: true,
       pageCount: 1,
     },
@@ -69,4 +78,4 @@ const ProductionRawMaterialInHouseTable = () => {
   )
 }
 
-export {ProductionRawMaterialInHouseTable}
+export { ProductionRawMaterialInHouseTable }
