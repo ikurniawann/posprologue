@@ -32,7 +32,7 @@ const ProductModifierActionsCell: FC<Props> = ({id}) => {
     onSuccess: () => {
       // ✅ update detail view directly
       queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
-      toast.success('Product berhasil dihapus')
+      toast.success('Product modifier berhasil dihapus')
     },
   })
 
@@ -44,12 +44,12 @@ const ProductModifierActionsCell: FC<Props> = ({id}) => {
             <KTIcon iconName='menu' className='fs-3 text-warning' />
           </a>
         </div>
-        <Link to={`/master-data/product/detail/${id}`} className='link-primary'>
+        <Link to={`/master-data/product//modifier/detail/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
         </Link>
-        <Link to={`/master-data/product/edit/${id}`} className='link-primary'>
+        <Link to={`/master-data/product/modifier/edit/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='pencil' className='fs-3 text-primary' />
           </a>
