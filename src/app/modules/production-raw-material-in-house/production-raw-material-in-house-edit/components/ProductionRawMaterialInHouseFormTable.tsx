@@ -4,9 +4,12 @@ import { formatRupiah } from '@/app/utils'
 import { FieldArray, useFormikContext } from 'formik'
 import { useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
+import DropdownRawMaterial from './DropdownRawMaterial'
+import clsx from 'clsx'
 
 const ProductionRawMaterialInHouseFormTable = () => {
   const form = useFormikContext<any>()
+  const { values, errors, handleBlur, handleChange } = form
   const { pathname } = useLocation()
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
@@ -34,25 +37,28 @@ const ProductionRawMaterialInHouseFormTable = () => {
               </tr>
             </thead>
             <tbody>
-              {form?.values?.raw_material?.map((raw, index) => (
-                <tr>
-                  <td>{index + 1}</td>
-                  <td className='w-225px'>{raw.raw_material?.name}</td>
-                  <td className='w-225px'>
-                    {`${formatRupiah(raw.raw_material?.price)}/${raw.raw_material?.unit}`}
-                  </td>
-                  <td className='w-225px'>{`${raw.target}/${raw.raw_material?.unit}`}</td>
-                  <td className='w-225px'>{formatRupiah(raw.amount)}</td>
-                  <td className='w-225px'>{raw.outstanding_qty}</td>
-                  <td className='w-225px'>{raw.outstanding_amount}</td>
-                  <td className='w-225px'>{raw.status}</td>
-                  <td style={{ maxWidth: 'max-content' }}>
-                    <button type='button' className='btn btn-primary'>
-                      Process
-                    </button>
-                  </td>
-                </tr>
-              ))}
+              {form?.values?.raw_material?.map((raw, index) => {
+                console.log({ raw })
+                return (
+                  <tr>
+                    <td>{index + 1}</td>
+                    <td className='w-225px whitespace-nowrap'>{raw.raw_material?.label}</td>
+                    <td className='w-225px'>
+                      {formatRupiah(raw.raw_material?.raw?.target_qty || 0)}
+                    </td>
+                    <td className='w-225px'>{`${raw.raw_material?.raw?.total_cost}/${raw.raw_material?.raw?.unit_large_name}`}</td>
+                    <td className='w-225px'>{`${raw.raw_material?.raw?.target_amount}/${raw.raw_material?.raw?.unit_large_name}`}</td>
+                    <td className='w-225px'>{`${raw.raw_material?.raw?.outstanding_qty}`}</td>
+                    <td className='w-225px'>{`${raw.raw_material?.raw?.outstanding_amount}`}</td>
+                    <td className='w-225px'>{`${raw.raw_material?.raw?.process_name || '-'}`}</td>
+                    <td>
+                      <button type='button' className='btn btn-primary'>
+                        Process
+                      </button>
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
@@ -79,26 +85,73 @@ const ProductionRawMaterialInHouseFormTable = () => {
                 </tr>
               </thead>
               <tbody>
-                {form?.values?.raw_material?.map((raw, index) => (
-                  <tr>
-                    <td>{index + 1}</td>
-                    <td>
-                      <DropdownSelect />
-                    </td>
-                    <td className='w-225px'>
-                      <InputGroup className='target-qty' />
-                    </td>
-                    <td style={{ maxWidth: 'max-content' }}>
-                      <button
-                        type='button'
-                        className='btn btn-danger'
-                        onClick={() => remove(index)}
-                      >
-                        Delete
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {values?.raw_material?.map((raw, index) => {
+                  console.log({ raw })
+                  const unitOpts: any[] = []
+                  if (raw?.raw_material?.raw) {
+                    unitOpts.push({
+                      value: raw?.raw_material?.raw?.['large_unit_id'],
+                      label: raw?.raw_material?.raw?.['large_unit_name'],
+                    })
+                    unitOpts.push({
+                      value: raw?.raw_material?.raw?.['small_unit_id'],
+                      label: raw?.raw_material?.raw?.['small_unit_name'],
+                    })
+                  }
+                  return (
+                    <tr>
+                      <td>{index + 1}</td>
+                      <td className='w-300px'>
+                        <DropdownRawMaterial
+                          value={raw?.raw_material}
+                          onChange={(newValue: any) =>
+                            form.setFieldValue(`raw_material.${index}.raw_material`, newValue)
+                          }
+                        />
+                      </td>
+                      <td className='w-225px'>
+                        <div className='d-flex flex-row gap-3'>
+                          <div className='d-flex'>
+                            <div className='input-group'>
+                              <input
+                                type='text'
+                                className={clsx('form-control', {
+                                  'is-invalid': Boolean(errors?.details?.[index]?.quantity),
+                                })}
+                                aria-label='Quantity'
+                                aria-describedby='qty'
+                                disabled={!Boolean(raw?.raw_material)}
+                                onBlur={handleBlur(`raw_material.[${index}].qty`)}
+                                value={(values?.raw_material?.[index]?.qty || '').toString()}
+                                onChange={(e) =>
+                                  form.setFieldValue(`raw_material.${index}.qty`, e.target.value)
+                                }
+                              />
+                              <span className='input-group-text' style={{ fontSize: 12 }} id='qty'>
+                                {raw?.raw_material?.raw?.large_unit_name || 'unit'}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td style={{ maxWidth: 'max-content' }}>
+                        <button
+                          type='button'
+                          className='btn btn-danger'
+                          onClick={() => {
+                            const copyDeleted = values.deleted?.slice(0) || []
+
+                            copyDeleted.push(raw)
+                            form.setFieldValue('deleted', copyDeleted)
+                            remove(index)
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
             <button
@@ -106,6 +159,7 @@ const ProductionRawMaterialInHouseFormTable = () => {
               className='btn btn-primary'
               onClick={() =>
                 push({
+                  __isNew__: true,
                   raw_material: null,
                   qty: 0,
                 })
