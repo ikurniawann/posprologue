@@ -149,6 +149,34 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
         </td>
         <td className='min-w-200px'>
           {isReadOnly ? (
+            `${formatRupiah(x.price)}/${x?.raw_material?.unit_large_name}`
+          ) : (
+            <div className='d-flex'>
+              <div className='input-group'>
+                <input
+                  type='text'
+                  className={clsx('form-control', {
+                    'is-invalid': Boolean(errors?.details?.[i]?.price),
+                  })}
+                  aria-label='Price'
+                  aria-describedby='price'
+                  onBlur={handleBlur(`details.[${i}].price`)}
+                  value={formatRupiah(values.details[i].price) || ''}
+                  onChange={(e) => {
+                    try {
+                      const numberPrice = parseInt(removeDots(e.target.value?.toString()))
+                      setFieldValue(`details.[${i}].price`, isNaN(numberPrice) ? '' : numberPrice)
+                    } catch (error) {
+                      setFieldValue(`details.[${i}].price`, '')
+                    }
+                  }}
+                />
+              </div>
+            </div>
+          )}
+        </td>
+        <td className='min-w-200px'>
+          {isReadOnly ? (
             `${x.sold_out}`
           ) : (
             <div className='d-flex'>
@@ -157,6 +185,21 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
                   id={`sold_out_${i}`}
                   checked={values.details[i].sold_out}
                   onChange={handleChange(`details.[${i}].sold_out`)}
+                />
+              </div>
+            </div>
+          )}
+        </td>
+        <td className='min-w-200px'>
+          {isReadOnly ? (
+            `${x.active}`
+          ) : (
+            <div className='d-flex'>
+              <div className='input-group'>
+                <Toggle
+                  id={`active_${i}`}
+                  checked={values.details[i].active}
+                  onChange={handleChange(`details.[${i}].active`)}
                 />
               </div>
             </div>

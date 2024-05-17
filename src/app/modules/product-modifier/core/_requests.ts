@@ -9,6 +9,7 @@ const PRODUCT_API_URL = '/product-services'
 const PRODUCT_MODIFIER_URL = `${PRODUCT_API_URL}/modifier`
 const GET_PRODUCT_MODIFIER_LIST_URL = `${PRODUCT_MODIFIER_URL}/list`
 const PRODUCT_MODIFIER_STATUS = `${PRODUCT_MODIFIER_URL}/active`
+const PRODUCT_MODIFIER_WITH_CHILD = `${PRODUCT_MODIFIER_URL}/with-child`
 
 const getProductModifiers = (body: BaseRequest<FilterProductModifier>): Promise<ProductQueryResponse> => {
   return axios
@@ -28,9 +29,21 @@ const createProductModifier = (body: any): Promise<BaseResponse<any>> => {
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
+const createProductModifierWithChild = (body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .post(PRODUCT_MODIFIER_WITH_CHILD, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 const updateProductModifier = (id: string, body: any): Promise<BaseResponse<any>> => {
   return axios
     .put(`${PRODUCT_MODIFIER_URL}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updateProductModifierWithChild = (id: string, body: any): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${PRODUCT_MODIFIER_WITH_CHILD}/${id}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
@@ -52,5 +65,7 @@ export {
   createProductModifier,
   updateProductModifier,
   deleteProductModifier,
-  updateProductModifierStatus
+  updateProductModifierStatus,
+  createProductModifierWithChild,
+  updateProductModifierWithChild
 }
