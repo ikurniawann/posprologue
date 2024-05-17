@@ -6,6 +6,18 @@ import { useEffect, useState } from 'react'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
 import { initialFilter } from '../../../core/_models'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+
+const optionStatus = [
+  {
+    label: "Active",
+    value: true
+  },
+  {
+    label: "Non-Active",
+    value: false
+  }
+]
 
 const ProductModifierListFilter = () => {
   const {updateState} = useQueryRequest()
@@ -73,17 +85,15 @@ const ProductModifierListFilter = () => {
             {/* end::Input group */}
 
             <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Category:</label>
-              <FilterDropdownCategory
-                onValueChange={(newValue) => {
-                  setCategory(newValue)
-                  setFilterValue({
-                    ...filterValue,
-                    active_value: newValue?.value,
-                    set_active: Boolean(newValue?.value),
-                  })
-                }}
-                currentValue={category}
+              <label className='form-label fs-6 fw-bold'>Status:</label>
+              <DropdownSelect
+                options={optionStatus}
+                value={optionStatus.find((item) => item.value === filterValue?.active_value)}
+                onChange={(e) => setFilterValue({
+                  ...filterValue,
+                  active_value: e.value,
+                  set_active: Boolean(e.value)
+                })}
               />
             </div>
           </PropagateWrapper>

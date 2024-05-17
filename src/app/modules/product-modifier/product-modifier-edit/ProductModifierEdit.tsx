@@ -195,66 +195,6 @@ const ProductModifierEdit = () => {
     }
   }, [data])
 
-  // const sumSubtotal = useMemo(() => {
-  //   let subtotal = 0
-  //   values?.details?.forEach((x) => {
-  //     const price = parseInt(removeDots(x?.price?.toString()) || '0')
-  //     const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-  //     // const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
-
-  //     const sub = price * qty
-  //     subtotal += sub
-  //   })
-
-  //   return subtotal
-  // }, [values?.details])
-
-  // const sumTax = useMemo(() => {
-  //   let taxes = 0
-  //   values?.details?.forEach((x) => {
-  //     const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-  //     const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
-
-  //     const sub = tax * qty
-  //     taxes += sub
-  //   })
-
-  //   return taxes
-  // }, [values?.details])
-
-  // const handleProcessOrder = () => {
-  //   const copyValues: any = Object.assign({}, values)
-  //   const body = {
-  //     outlet_id: copyValues?.outlet?.value,
-  //     outlet_name: copyValues?.outlet?.label,
-  //     supplier_id: copyValues?.supplier?.value,
-  //     supplier_name: copyValues?.supplier?.label,
-  //     pic_id: copyValues?.pic?.value,
-  //     pic_name: copyValues?.pic?.label,
-  //     po_date: moment(copyValues?.po_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-  //     due_date_receive: moment(copyValues?.due_date_receive)
-  //       .local()
-  //       .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-  //     down_payment: copyValues?.down_payment?.toString(),
-  //     remarks: copyValues?.remarks,
-  //     status: 'in process',
-  //   }
-
-  //   updatePurchaseOrder(id || '', body)
-  //     .then((d) => {
-  //       if (d?.response?.code === RESP.SUCCESS) {
-  //         toast.success('Status PO berhasil diubah menjadi "Sedang diproses"')
-  //         navigate('/raw-material/purchase-order/list')
-  //       }
-  //     })
-  //     .catch((err) => console.error(err))
-  // }
-
-  // const isInProcess = useMemo(() => {
-  //   if (!data) return false
-  //   return data?.po_status === 'in process'
-  // }, [data])
-
   return (
     <>
       <FormikProvider value={formik}>
