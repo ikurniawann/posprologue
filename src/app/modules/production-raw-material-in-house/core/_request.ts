@@ -2,6 +2,7 @@ import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import {
   FilterProductionRawMaterialInHouse,
   ProductionRawMaterialInHouseDetailResponse,
+  ProductionRawMaterialInHouseProductSummaryResponse,
   ProductionRawMaterialInHouseResponse,
 } from './_models'
 import { axios } from '@/_metronic/helpers/network/Axios'
@@ -14,6 +15,9 @@ const PRODUCTION_IN_HOUSE_RM_CREATE = '/production/raw-material/in-house'
 const PRODUCTION_IN_HOUSE_RM_DETAIL = '/production/raw-material/in-house/detail'
 const PRODUCTION_IN_HOUSE_RM_DETAIL_UPDATE = `${PRODUCTION_IN_HOUSE_RM_DETAIL}/update`
 const PRODUCTION_IN_HOUSE_RM_DETAIL_DELETE = `${PRODUCTION_IN_HOUSE_RM_DETAIL}/delete`
+const PRODUCTION_IN_HOUSE_SUMMARY_PROCESS = `${PRODUCTION_IN_HOUSE_RM_CREATE}/summary-in-process`
+const PRODUCTION_IN_HOUSE_SUMMARY_PARTIAL = `${PRODUCTION_IN_HOUSE_RM_CREATE}/summary-partial`
+const PRODUCTION_IN_HOUSE_SUMMARY_FINISHED = `${PRODUCTION_IN_HOUSE_RM_CREATE}/summary-finished`
 
 export const getProductionInHouseRawMaterialList = (
   body: BaseRequest<FilterProductionRawMaterialInHouse>
@@ -71,5 +75,30 @@ export const updateProductionInHouseRawMaterialDetail = (body: any): Promise<any
 export const deleteProductionInHouseRawMaterialDetail = (body: any): Promise<any> => {
   return axios
     .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_DETAIL_DELETE}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+// summary
+export const summaryProcess = (
+  body: any
+): Promise<ProductionRawMaterialInHouseProductSummaryResponse> => {
+  return axios
+    .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_SUMMARY_PROCESS}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+export const summaryPartial = (
+  body: any
+): Promise<ProductionRawMaterialInHouseProductSummaryResponse> => {
+  return axios
+    .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_SUMMARY_PARTIAL}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+export const summaryFinished = (
+  body: any
+): Promise<ProductionRawMaterialInHouseProductSummaryResponse> => {
+  return axios
+    .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_SUMMARY_FINISHED}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
