@@ -8,6 +8,22 @@ export type FilterProductModifier = {
   active_value?: boolean
 }
 
+export type FilterProductModifierRelation = {
+  set_modifier_guid?: boolean
+  modifier_guid_value?: string
+  set_product_guid?: boolean
+  product_guid_value?: string
+  set_minimum_quantity_range?: boolean
+  minimum_quantity_from_value?: number
+  minimum_quantity_to_value?: number
+  set_maximum_quantity_range?: boolean
+  maximum_quantity_from_value?: number
+  maximum_quantity_to_value?: number
+  set_created_at_range?: boolean
+  created_at_from_value?: string
+  created_at_to_value?: string
+}
+
 export type ProductModifier = {
   id?: string
   name?: string
@@ -35,7 +51,27 @@ type ProductModifierDetail = {
   updated_by: string
 }
 
+export type ProductModifierRelation = {
+  id?: string
+  status?: boolean
+  product?: ProductModifierRelationProductModifier
+  modifier?: ProductModifierRelationProductModifier
+  created_at?: string
+  created_by?: string
+  updated_at?: string | null
+  updated_by?: string | null
+  maximum_quantity?: number
+  minimum_quantity?: number
+}
+
+type ProductModifierRelationProductModifier = {
+  id?: string
+  name?: string
+}
+
 export type ProductQueryResponse = BaseResponse<Array<ProductModifier>>
+
+export type ProductRelationQueryResponse = BaseResponse<Array<ProductModifierRelation>>
 
 export const initialProduct: ProductModifier = {
   id: "d518b8e2-7207-4b69-8756-82a0e6986f47",
@@ -53,6 +89,28 @@ export const initialFilter: BaseRequest<FilterProductModifier> = {
     name_value: "",
     set_active: false,
     active_value: true
+  },
+  limit: 10,
+  page: 1,
+  order: "created_at",
+  sort: "DESC"
+}
+
+export const initialFilterProductRelation: BaseRequest<FilterProductModifierRelation> = {
+  filter: {
+    set_modifier_guid: false,
+    modifier_guid_value: '',
+    set_product_guid: false,
+    product_guid_value: '',
+    set_minimum_quantity_range: false,
+    minimum_quantity_from_value: 1,
+    minimum_quantity_to_value: 10,
+    set_maximum_quantity_range: false,
+    maximum_quantity_from_value: 5,
+    maximum_quantity_to_value: 20,
+    set_created_at_range: false,
+    created_at_from_value: '2024-03-01T00:00:00Z',
+    created_at_to_value: '2024-03-31T23:59:59Z'
   },
   limit: 10,
   page: 1,

@@ -191,6 +191,7 @@ const OrganizationFormPage = () => {
           url_website: generalInformationFormValue.url_website,
           url_instagram: generalInformationFormValue.url_instagram,
           url_tiktok: generalInformationFormValue.url_tiktok,
+          description: generalInformationFormValue?.description
         }
 
         createOutlet(GeneralInformationBody)
@@ -280,6 +281,7 @@ const OrganizationFormPage = () => {
           url_website: generalInformationFormValue.url_website,
           url_instagram: generalInformationFormValue.url_instagram,
           url_tiktok: generalInformationFormValue.url_tiktok,
+          description: generalInformationFormValue?.description
         }
         updateOutlet(id, body)
           .then((data) => {
