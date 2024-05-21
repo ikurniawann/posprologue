@@ -206,7 +206,7 @@ const ProductModifierEdit = () => {
           </div>
           <div className='card-body pt-0'>
             <div className='row mt-3'>
-              <div className='col-6'>
+              <div className='col-12'>
                 <InputGroup
                   label='Modifier Name'
                   isValid={!(Boolean(errors?.name) && Boolean(touched.name))}
@@ -215,15 +215,6 @@ const ProductModifierEdit = () => {
                   onChange={formik.handleChange('name')}
                   onBlur={formik.handleBlur('name')}
                   disabled={isReadOnly}
-                />
-              </div>
-              <div className='col-6'>
-                <label className='mb-4'>Active</label>
-                <Toggle
-                  // label="Is Active"
-                  id={`isActive`}
-                  checked={values.isActive}
-                  onChange={formik.handleChange("isActive")}
                 />
               </div>
             </div>

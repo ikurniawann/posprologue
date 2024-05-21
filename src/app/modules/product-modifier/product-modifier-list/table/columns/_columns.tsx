@@ -2,7 +2,7 @@
 import {Column} from 'react-table'
 import {ProductInfoCell} from './ProductInfoCell'
 import {ProductSelectionCell} from './ProductModifierSelectionCell'
-import {ProductCategoryCell} from './ProductModifierCategoryCell'
+import {ProductCategoryCell, ProductModifierStatusCell} from './ProductModifierStatusCell'
 import {ProductDescriptionCell} from './ProductModifierDescriptionCell'
 import { ProductModifier } from '@/app/modules/product-modifier/core/_models'
 import { ProductModifierCustomHeader } from '@/app/modules/product-modifier/product-modifier-list/table/columns/ProductModifierCustomHeader'
@@ -33,6 +33,13 @@ const productModifiersColumns: ReadonlyArray<Column<ProductModifier>> = [
       <ProductModifierCustomHeader tableProps={props} title='Product' className='min-w-125px' />
     ),
     accessor: 'product',
+  },
+  {
+    Header: (props) => (
+      <ProductModifierCustomHeader tableProps={props} title='Status' className='min-w-125px' />
+    ),
+    id: 'is_active',
+    Cell: ({...props}) => <ProductModifierStatusCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
