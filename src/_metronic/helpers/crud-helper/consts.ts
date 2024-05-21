@@ -62,6 +62,14 @@ const QUERIES = {
   PRODUCTION_RAW_MATERIAL_IN_HOUSE: 'production-raw-material-in-house',
   PRODUCTION_RAW_MATERIAL_IN_HOUSE_DETAIL: 'production-raw-material-in-house-detail',
   PRODUCT_MODIFIERS_LIST: 'product-modifiers-list',
+  PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PARTIAL:
+    'production-raw-material-in-house-summary-partial',
+  PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PROCESS:
+    'production-raw-material-in-house-summary-process',
+  PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_FINISHED:
+    'production-raw-material-in-house-summary-finished',
+  PRODUCT_BOM_LIST: 'product-bom-list',
+  RAW_MATERIAL_BOM_LIST: 'raw-material-bom-list',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'
@@ -72,4 +80,4 @@ const DATE_FORMAT = {
   BASE: 'yyyy-MM-DD[T]HH:mm:ss[Z]',
 }
 
-export {QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT}
+export { QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT }

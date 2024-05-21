@@ -1,5 +1,6 @@
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type FilterProductionRawMaterialInHouse = {
   set_id_production_raw_material_in_house?: boolean
@@ -42,9 +43,9 @@ export const initialFilter: BaseRequest<FilterProductionRawMaterialInHouse> = {
     supplier_id: '',
     set_pic_id: false,
     pic_id: '',
-    set_date_in_house: false,
-    param_date_in_house_from: '2006-01-02T15:04:05Z',
-    param_date_in_house_to: '2006-01-02T15:04:05Z',
+    set_date_in_house: true,
+    param_date_in_house_from: moment().startOf('month').toISOString(),
+    param_date_in_house_to: moment().endOf('day').toISOString(),
     set_status_production: false,
     status_production: 'draft',
     set_status_priority: false,
@@ -69,6 +70,12 @@ export const initialFilterProductionDetails: FilterProductionRawMaterialInHouseD
   sort: 'id',
 }
 
+export type Summary = {
+  count?: number
+  grand_total?: null
+}
+
 export type ProductionRawMaterialInHouseResponse = BaseResponse<ProductionRawMaterialInHouse[]>
 export type ProductionRawMaterialInHouseDetailResponse = BaseResponse<ProductionRawMaterialInHouse>
 export type ProductionRawMaterialInHouseProductDetailResponse = BaseResponse<ProductionDetail[]>
+export type ProductionRawMaterialInHouseProductSummaryResponse = BaseResponse<Summary>

@@ -1,6 +1,6 @@
-import {PageLink, PageTitle} from '@/_metronic/layout/core'
-import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
-import {BmoRawMaterialList} from './bmo-raw-material-list/BmoRawMaterialList'
+import { PageLink, PageTitle } from '@/_metronic/layout/core'
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { BmoRawMaterialList } from './bmo-raw-material-list/BmoRawMaterialList'
 import BmoRawMaterialEditWrapper from './bmo-raw-material-edit/BmoRawMaterialEdit'
 // import ProductCategoryEditWrapper from './product-category-edit/ProductCategoryEdit'
 // import {ProductCategoryListWrapper} from './product-category-list/ProductCategoryList'
@@ -16,12 +16,6 @@ const bmoRawMaterialBreadcrumbs: Array<PageLink> = [
     title: '',
     path: '',
     isSeparator: true,
-    isActive: false,
-  },
-  {
-    title: 'Raw Material Bill of Material List',
-    path: '/raw-material/bmo-raw-material/list',
-    isSeparator: false,
     isActive: false,
   },
 ]
@@ -62,7 +56,7 @@ const BmoRawMaterialPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={bmoRawMaterialBreadcrumbs}>
-                Raw Material Bill of Material
+                Raw Material Bill of Material List
               </PageTitle>
               <BmoRawMaterialList />
             </>

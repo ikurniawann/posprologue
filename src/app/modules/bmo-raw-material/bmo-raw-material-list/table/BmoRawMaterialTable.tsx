@@ -1,29 +1,46 @@
-import {useMemo} from 'react'
-import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
+import { useMemo } from 'react'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
 // import {
 //   useQueryResponseData,
 //   useQueryResponseLoading,
 //   useQueryResponsePagination,
 // } from '../../core/QueryResponseProvider'
-import {KTCardBody} from '@/_metronic/helpers'
-import {CustomHeaderColumn} from '@/components/table/CustomHeaderColumn'
-import {CustomRow} from '@/components/table/CustomRow'
-import {BmoRawMaterial} from '../../core/_models'
-import {bmoRawMaterialColumns} from './columns/_columns'
-import {bmoRawMaterialDummy} from '../../core/_dummy'
-import {BmoRawMaterialListPagination} from '../components/pagination/BmoRawMaterialListPagination'
+import { KTCardBody, QUERIES } from '@/_metronic/helpers'
+import { CustomHeaderColumn } from '@/components/table/CustomHeaderColumn'
+import { CustomRow } from '@/components/table/CustomRow'
+import { BmoRawMaterial } from '../../core/_models'
+import { bmoRawMaterialColumns } from './columns/_columns'
+import { BmoRawMaterialListPagination } from '../components/pagination/BmoRawMaterialListPagination'
+import { useRawMaterialBomRequest } from '../../core/_store'
+import { useQuery } from 'react-query'
+import { getRawMaterialBomList } from '../../core/_request'
 
 const BmoRawMaterialTable = () => {
   //   const products = useQueryResponseData()
   //   const isLoading = useQueryResponseLoading()
   //   const {page, totalCount} = useQueryResponsePagination()
-  const data = useMemo(() => bmoRawMaterialDummy, [])
+  const { state } = useRawMaterialBomRequest()
+  const { data: rawMaterialData, isLoading } = useQuery(
+    `${QUERIES.RAW_MATERIAL_BOM_LIST}-${JSON.stringify(state)}`,
+    () => {
+      return getRawMaterialBomList({
+        set_raw_material_bom_id: false,
+        raw_material_bom_id: '',
+        limit: 10,
+        page: 1,
+        order: 'id',
+        sort: 'DESC',
+      } as any)
+    },
+    { keepPreviousData: true }
+  )
+  const data = useMemo(() => rawMaterialData?.response?.data || [], [rawMaterialData])
   const columns = useMemo(() => bmoRawMaterialColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+  const { getTableProps, getTableBodyProps, headers, rows, prepareRow } = useTable(
     {
       columns,
       data,
-      initialState: {pageIndex: 1 - 1},
+      initialState: { pageIndex: 1 - 1 },
       manualPagination: true,
       pageCount: 1,
     },
@@ -69,4 +86,4 @@ const BmoRawMaterialTable = () => {
   )
 }
 
-export {BmoRawMaterialTable}
+export { BmoRawMaterialTable }

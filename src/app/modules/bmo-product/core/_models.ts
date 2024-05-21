@@ -1,37 +1,58 @@
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
 export type BmoProduct = {
-  product?: string
-  sku?: number
-  variant?: string
-  hpp_before?: number
   hpp?: number
+  guid?: string
+  created_at?: Date
+  created_by?: string
+  hpp_before?: number
+  product_id?: string
+  updated_at?: null
+  updated_by?: null
+  variant_sku?: string
+  product_name?: string
+  variant_name?: string
+  product_bom_details?: ProductBOMDetail[]
+  product_variant_sku?: string
+  product_variant_name?: string
+}
+
+export type ProductBOMDetail = {
+  guid?: string
+  quantity?: number
+  unit_type?: string
+  conversion?: number
+  created_at?: Date
+  created_by?: string
+  updated_at?: null
+  updated_by?: null
+  unit_large_id?: string
+  id_product_bom?: string
+  raw_material_id?: string
+  unit_large_name?: string
+  raw_material_name?: string
 }
 
 export type FilterBmoProduct = {
-  set_code_category?: boolean
-  code_category?: string
-  set_name?: boolean
-  name?: string
-  set_description?: boolean
-  description?: string
-  set_order_number?: boolean
-  order_number?: number
+  set_id_production_raw_material_in_house?: boolean
+  id_production_raw_material_in_house?: string
+  set_outlet_id?: boolean
+  outlet_id?: string
 }
+
+export type BomProductResponse = BaseResponse<BmoProduct[]>
+export type BomProductDetailResponse = BaseResponse<BmoProduct>
 
 export const initialFilter: BaseRequest<FilterBmoProduct> = {
   filter: {
-    set_code_category: false,
-    code_category: '',
-    set_name: false,
-    name: '',
-    set_description: false,
-    description: '',
-    set_order_number: false,
-    order_number: 0,
+    set_id_production_raw_material_in_house: false,
+    id_production_raw_material_in_house: '',
+    set_outlet_id: false,
+    outlet_id: '',
   },
   limit: 10,
   page: 1,
-  order: 'created_at',
+  order: 'id',
   sort: 'DESC',
 }

@@ -1,52 +1,102 @@
-import {KTCard} from '@/_metronic/helpers'
+import { KTCard, QUERIES } from '@/_metronic/helpers'
+import { useProductionRawMaterialInHouseRequest } from '../../../core/_store'
+import { useQuery } from 'react-query'
+import { summaryFinished, summaryPartial, summaryProcess } from '../../../core/_request'
+import { useMemo } from 'react'
+import { formatRupiah } from '@/app/utils'
+import moment from 'moment'
 
 const ProductionRawMaterialInHouseGrid = () => {
+  const { state } = useProductionRawMaterialInHouseRequest()
+
+  const { data: summaryProcessData } = useQuery(
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PROCESS}-${JSON.stringify(state)}`,
+    () => {
+      return summaryProcess({
+        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
+        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+      })
+    }
+  )
+
+  const gridSummaryProcess = useMemo(() => {
+    if (summaryProcessData?.response?.data) {
+      return summaryProcessData?.response?.data
+    }
+
+    return { count: 0, grand_total: 0 }
+  }, [summaryProcessData])
+
+  const { data: summaryPartialData } = useQuery(
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PARTIAL}-${JSON.stringify(state)}`,
+    () => {
+      return summaryPartial({
+        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
+        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+      })
+    }
+  )
+
+  const gridSummaryPartial = useMemo(() => {
+    if (summaryPartialData?.response?.data) {
+      return summaryPartialData?.response?.data
+    }
+
+    return { count: 0, grand_total: 0 }
+  }, [summaryPartialData])
+
+  const { data: summaryFinishedData } = useQuery(
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_FINISHED}-${JSON.stringify(state)}`,
+    () => {
+      return summaryFinished({
+        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
+        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+      })
+    }
+  )
+
+  const gridSummaryFinished = useMemo(() => {
+    if (summaryFinishedData?.response?.data) {
+      return summaryFinishedData?.response?.data
+    }
+
+    return { count: 0, grand_total: 0 }
+  }, [summaryFinishedData])
+
   return (
     <div className='row px-10 pt-6'>
-      <div className='col-6 col-md-3 mb-6'>
-        <KTCard className='shadow-wit-2 p-5'>
-          <div className='d-flex flex-row align-items-center'>
-            <i className='bi bi-calendar fs-1' />
-            <div className='d-flex flex-column align-items-end w-100'>
-              <p className='mb-0'>Draft</p>
-              <h3>IDR 500,000,000</h3>
-              <p className='mb-0'>from 10 documents</p>
-            </div>
-          </div>
-        </KTCard>
-      </div>
-      <div className='col-6 col-md-3 mb-6'>
+      <div className='col-6 col-md-4 mb-6'>
         <KTCard className='shadow-wit-2 p-5'>
           <div className='d-flex flex-row align-items-center'>
             <i className='bi bi-repeat fs-1' />
             <div className='d-flex flex-column align-items-end w-100'>
               <p className='mb-0'>In Process</p>
-              <h3>IDR 12,500,000</h3>
-              <p className='mb-0'>from 5 documents</p>
+              <h3>IDR {formatRupiah(gridSummaryProcess?.grand_total || 0)}</h3>
+              <p className='mb-0'>from {gridSummaryProcess?.count || 0} documents</p>
             </div>
           </div>
         </KTCard>
       </div>
-      <div className='col-6 col-md-3 mb-6'>
+      <div className='col-6 col-md-4 mb-6'>
         <KTCard className='shadow-wit-2 p-5'>
           <div className='d-flex flex-row align-items-center'>
             <i className='bi bi-credit-card fs-1' />
             <div className='d-flex flex-column align-items-end w-100'>
               <p className='mb-0'>Partial</p>
-              <h3>IDR 52,000,000</h3>
-              <p className='mb-0'>from 7 documents</p>
+              <h3>IDR {formatRupiah(gridSummaryPartial?.grand_total || 0)}</h3>
+              <p className='mb-0'>from {gridSummaryPartial?.count || 0} documents</p>
             </div>
           </div>
         </KTCard>
       </div>
-      <div className='col-6 col-md-3 mb-6'>
+      <div className='col-6 col-md-4 mb-6'>
         <KTCard className='shadow-wit-2 p-5'>
           <div className='d-flex flex-row align-items-center'>
             <i className='bi bi-currency-dollar fs-1' />
             <div className='d-flex flex-column align-items-end w-100'>
               <p className='mb-0'>Finished</p>
-              <h3>IDR 1,250,000,000</h3>
-              <p className='mb-0'>from 250 documents</p>
+              <h3>IDR {formatRupiah(gridSummaryFinished?.grand_total || 0)}</h3>
+              <p className='mb-0'>from {gridSummaryFinished?.count || 0} documents</p>
             </div>
           </div>
         </KTCard>
@@ -55,4 +105,4 @@ const ProductionRawMaterialInHouseGrid = () => {
   )
 }
 
-export {ProductionRawMaterialInHouseGrid}
+export { ProductionRawMaterialInHouseGrid }

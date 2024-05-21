@@ -9,29 +9,73 @@ import moment, { Moment } from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
 import { priorities, statuses } from '../../../core/_dummy'
+import { useProductionRawMaterialInHouseRequest } from '../../../core/_store'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const ProductionRawMaterialInHouseListFilter = () => {
-  // const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
-  // const {isLoading} = useQueryResponse()
   const [startDate, setStartDate] = useState<Moment | null>(moment().startOf('month'))
-  const [endDate, setEndDate] = useState<Moment | null>(moment().endOf('month'))
+  const [endDate, setEndDate] = useState<Moment | null>(moment().endOf('d'))
+
+  const { state, updateState } = useProductionRawMaterialInHouseRequest()
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    // setFilterValue(initialFilter.filter)
-    // updateState({filter: initialFilter.filter, page: 1})
+    setFilterValue(initialFilter.filter)
+    updateState(initialFilter)
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: filterValue,
-    //   page: 1,
-    //   ...updateState,
-    // })
+    updateState({
+      ...state,
+      filter: {
+        ...filterValue,
+        outlet_id: (filterValue?.outlet_id as any)?.value,
+        set_outlet_id: Boolean((filterValue?.outlet_id as any)?.value),
+        status_production: (filterValue?.status_production as any)?.value,
+        set_status_production: Boolean((filterValue?.status_production as any)?.value),
+        status_priority: (filterValue?.status_priority as any)?.value,
+        set_status_priority: Boolean((filterValue?.status_priority as any)?.value),
+      },
+      page: 1,
+    })
+  }
+
+  const loadOutlet: any = async (inputValue: any, _, { page }: any) => {
+    try {
+      const requestBody: typeof initialFilterOutlet = {
+        ...initialFilterOutlet,
+        filter: {
+          ...initialFilterOutlet.filter,
+          set_name: Boolean(inputValue),
+          name: inputValue,
+        },
+        limit: 10,
+        page,
+      }
+
+      const data = await getOutletDropdown(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.name,
+          // job_level: 'Job 1',
+          // job_level: item?.level?.guid,
+        })) || []
+
+      return { options, hasMore: page < (data?.response?.total_page || 0) }
+    } catch (error) {
+      console.error(error)
+      return []
+    }
   }
 
   return (
@@ -65,95 +109,146 @@ const ProductionRawMaterialInHouseListFilter = () => {
 
         {/* begin::Content */}
         <div className='px-7 py-5 row' data-kt-user-table-filter='form'>
-          <div className='mb-10 col-12 col-lg-6'>
-            <label className='form-label fs-6 fw-bold'>Outlet:</label>
-            <DropdownSelect placeholder='Select Outlet' />
-          </div>
+          <PropagateWrapper>
+            <div className='row'>
+              <div className='mb-10 col-12 col-lg-6'>
+                <label className='form-label fs-6 fw-bold'>Outlet:</label>
+                <DropdownSelectAsyncPaginate
+                  placeholder='Select Outlet'
+                  // isDisabled={isReadOnly}
+                  loadOptions={loadOutlet}
+                  value={filterValue?.outlet_id}
+                  onChange={(newValue: any) =>
+                    setFilterValue({ ...filterValue, outlet_id: newValue })
+                  }
+                />
+              </div>
 
-          <div className='mb-10 col-12 col-lg-6'>
-            <label className='form-label fs-6 fw-bold'>Production Number:</label>
-            <input
-              type='text'
-              className='form-control form-control-solid'
-              placeholder='ID Production'
-            />
-          </div>
+              <div className='mb-10 col-12 col-lg-6'>
+                <label className='form-label fs-6 fw-bold'>Production Number:</label>
+                <input
+                  type='text'
+                  className='form-control form-control-solid'
+                  placeholder='ID Production'
+                  value={filterValue?.id_production_raw_material_in_house}
+                  onChange={(e) =>
+                    setFilterValue({
+                      ...filterValue,
+                      id_production_raw_material_in_house: e.target.value,
+                    })
+                  }
+                // value={filterValue.prod}
+                />
+              </div>
 
-          <div className='mb-10 col-12 col-lg-6'>
-            <label className='form-label fs-6 fw-bold'>Remarks:</label>
-            <textarea
-              // type='text'
-              className='form-control form-control-solid'
-              placeholder='Remarks'
-            />
-          </div>
+              <div className='mb-10 col-12 col-lg-6'>
+                <label className='form-label fs-6 fw-bold'>Remarks:</label>
+                <textarea
+                  // type='text'
+                  className='form-control form-control-solid'
+                  placeholder='Remarks'
+                  value={filterValue?.remarks}
+                  onChange={(e) =>
+                    setFilterValue({
+                      ...filterValue,
+                      remarks: e.target.value,
+                      set_remarks: Boolean(e.target.value),
+                    })
+                  }
+                />
+              </div>
 
-          <div className='col-12 mb-10'>
-            <label className='form-label fs-6 fw-bold'>Date:</label>
-            <div className='d-flex align-items-center position-relative w-100'>
-              <DateRangePicker
-                initialSettings={{
-                  startDate: startDate
-                    ? startDate.format('MM/DD/yyyy')
-                    : moment().format('MM/DD/yyyy'),
-                  endDate: endDate ? endDate.format('MM/DD/yyyy') : moment().format('MM/DD/yyyy'),
-                  ranges: {
-                    Today: [moment().toDate(), moment().toDate()],
-                    Yesterday: [
-                      moment().subtract(1, 'days').toDate(),
-                      moment().subtract(1, 'days').toDate(),
-                    ],
-                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
-                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
-                    'This Month': [
-                      moment().startOf('month').toDate(),
-                      moment().endOf('month').toDate(),
-                    ],
-                    'Last Month': [
-                      moment().subtract(1, 'month').startOf('month').toDate(),
-                      moment().subtract(1, 'month').endOf('month').toDate(),
-                    ],
-                  },
-                }}
-                onCallback={(start: moment.Moment, end: moment.Moment) => {
-                  setStartDate(start)
-                  setEndDate(end)
-                }}
-              >
-                <div className={clsx('position-relative w-100')}>
-                  <span className='form-control form-control-solid w-100'>{`${startDate?.format(
-                    'DD/MM/yyyy'
-                  )} - ${endDate?.format('DD/MM/yyyy')}`}</span>
-                  <input
-                    type='text'
-                    className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
-                    style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
-                    readOnly={true}
-                  />
-                  <i
-                    className='bi bi-calendar fs-3 position-absolute me-5 end-0'
-                    style={{ top: 12 }}
-                  ></i>
+              <div className='col-12 mb-10'>
+                <label className='form-label fs-6 fw-bold'>Date:</label>
+                <div className='d-flex align-items-center position-relative w-100'>
+                  <DateRangePicker
+                    initialSettings={{
+                      startDate: startDate
+                        ? startDate.format('MM/DD/yyyy')
+                        : moment().format('MM/DD/yyyy'),
+                      endDate: endDate
+                        ? endDate.format('MM/DD/yyyy')
+                        : moment().format('MM/DD/yyyy'),
+                      ranges: {
+                        Today: [moment().toDate(), moment().toDate()],
+                        Yesterday: [
+                          moment().subtract(1, 'days').toDate(),
+                          moment().subtract(1, 'days').toDate(),
+                        ],
+                        'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                        'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                        'This Month': [
+                          moment().startOf('month').toDate(),
+                          moment().endOf('month').toDate(),
+                        ],
+                        'Last Month': [
+                          moment().subtract(1, 'month').startOf('month').toDate(),
+                          moment().subtract(1, 'month').endOf('month').toDate(),
+                        ],
+                      },
+                    }}
+                    onCallback={(start: moment.Moment, end: moment.Moment) => {
+                      setStartDate(start)
+                      setEndDate(end)
+                      setFilterValue({
+                        ...filterValue,
+                        param_date_in_house_from: start?.toISOString(),
+                        param_date_in_house_to: end?.toISOString(),
+                      })
+                    }}
+                  >
+                    <div className={clsx('position-relative w-100')}>
+                      <span className='form-control form-control-solid w-100'>{`${startDate?.format(
+                        'DD/MM/yyyy'
+                      )} - ${endDate?.format('DD/MM/yyyy')}`}</span>
+                      <input
+                        type='text'
+                        className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
+                        style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                        readOnly={true}
+                      />
+                      <i
+                        className='bi bi-calendar fs-3 position-absolute me-5 end-0'
+                        style={{ top: 12 }}
+                      ></i>
+                    </div>
+                  </DateRangePicker>
                 </div>
-              </DateRangePicker>
+              </div>
+
+              <div className='mb-10 col-12 col-lg-6'>
+                <label className='form-label fs-6 fw-bold'>Status:</label>
+                <DropdownSelect
+                  placeholder='Select Status'
+                  options={statuses.map((x) => ({ label: x, value: x.toLowerCase() }))}
+                  value={filterValue?.status_production}
+                  onChange={(newValue) =>
+                    setFilterValue({
+                      ...filterValue,
+                      status_production: newValue,
+                      set_status_production: Boolean(newValue?.value),
+                    })
+                  }
+                />
+              </div>
+
+              <div className='mb-10 col-12 col-lg-6'>
+                <label className='form-label fs-6 fw-bold'>Priority:</label>
+                <DropdownSelect
+                  placeholder='Select Priority'
+                  value={filterValue?.status_priority}
+                  options={priorities.map((x) => ({ label: x, value: x.toLowerCase() }))}
+                  onChange={(newValue) =>
+                    setFilterValue({
+                      ...filterValue,
+                      status_priority: newValue,
+                      set_status_priority: Boolean(newValue?.value),
+                    })
+                  }
+                />
+              </div>
             </div>
-          </div>
-
-          <div className='mb-10 col-12 col-lg-6'>
-            <label className='form-label fs-6 fw-bold'>Status:</label>
-            <DropdownSelect
-              placeholder='Select Status'
-              options={statuses.map((x) => ({ label: x, value: x }))}
-            />
-          </div>
-
-          <div className='mb-10 col-12 col-lg-6'>
-            <label className='form-label fs-6 fw-bold'>Priority:</label>
-            <DropdownSelect
-              placeholder='Select Priority'
-              options={priorities.map((x) => ({ label: x, value: x }))}
-            />
-          </div>
+          </PropagateWrapper>
 
           {/* begin::Actions */}
           <div className='d-flex justify-content-end'>
