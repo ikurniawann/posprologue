@@ -12,10 +12,27 @@ export type ProductModifier = {
   id?: string
   name?: string
   active?: boolean
+  is_active?: boolean
   created_at?: string
   created_by?: string
   updated_at?: string | null
   updated_by?: string | null
+  modifier_detail?: ProductModifierDetail[]
+}
+
+type ProductModifierDetail = {
+  modifier_detail_id?: string
+  modifier_id?: string
+  name?: string
+  sell_price?: number
+  minimum_quantity?: number
+  maximum_quantity?: number
+  is_sold_out: boolean
+  status: boolean
+  created_at: string
+  created_by: string
+  updated_at: string
+  updated_by: string
 }
 
 export type ProductQueryResponse = BaseResponse<Array<ProductModifier>>

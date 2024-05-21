@@ -16,6 +16,8 @@ import { formatRupiah, removeDots } from '@/app/utils'
 import { RowDetails } from './components/RowDetails'
 import {
   createProductModifier,
+  createProductModifierWithChild,
+  updateProductModifierWithChild,
 } from '../core/_requests'
 import { RESP, WORKFLOW } from '@/_metronic/helpers/network/network-consts'
 import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
@@ -38,21 +40,25 @@ const productModifierInitialValues = {
       name: '',
       min_quantity: 0,
       max_quantity: 0,
-      sold_out: false
+      price: 0,
+      sold_out: false,
+      active: false
     }
   ]
 }
 
 const productModifierSchemes = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
-  isActive: Yup.boolean().required('isActive tidak boleh kosong').default(false),
+  isActive: Yup.boolean().default(false),
   details: Yup.array()
     .of(
       Yup.object().shape({
         name: Yup.string().required("Nama tidak boleh kosong"),
         min_quantity: Yup.number().required('Min Quantity tidak boleh kosong'),
         max_quantity: Yup.number().required('Max Quantity tidak boleh kosong'),
-        sold_out: Yup.boolean().required('Sold out tidak boleh kosong').default(false),
+        price: Yup.number().required('Price tidak boleh kosong'),
+        sold_out: Yup.boolean().default(false).required('isActive tidak boleh kosong'),
+        active: Yup.boolean().default(false).required('isActive tidak boleh kosong'),
       })
     )
     .required(),
@@ -81,128 +87,35 @@ const ProductModifierEdit = () => {
     onSubmit: async (values: any) => {
       try {
         const body = {
-          // outlet_id: values?.outlet?.value,
-          // outlet_name: values?.outlet?.label,
-          // supplier_id: values?.supplier?.value,
-          // supplier_name: values?.supplier?.label,
-          // pic_id: values?.pic?.value,
-          // pic_name: values?.pic?.label,
-          // po_date: moment(values?.po_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-          // due_date_receive: moment(values?.due_date_receive)
-          //   .local()
-          //   .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-          // down_payment: values?.down_payment,
-          // remarks: values?.remarks,
-          // upload_file_url: values?.upload_file_url,
-          // details: values?.details?.map((x) => ({
-          //   raw_material_id: x.raw_material?.value,
-          //   unit_large_id: x.raw_material?.unit_large_id,
-          //   unit_large_name: x.raw_material?.unit_large_name,
-          //   unit_type: 'large',
-          //   conversion: x.raw_material?.conversion,
-          //   quantity: parseInt(removeDots(x.quantity?.toString())),
-          //   price: parseInt(removeDots(x.price?.toString())),
-          //   tax: parseInt(removeDots(x.tax?.toString())),
-          // })),
-          // status: statusRef.current,
+          name: values.name,
+          modifier_detail: values.details.map((item) => {
+            return {
+              guid: item.guid ? item.guid : undefined,
+              name: item.name,
+              sell_price: item.price.toString(),
+              minimum_quantity: item.min_quantity,
+              maximum_quantity: item.max_quantity,
+              is_sold_out: item.sold_out,
+              status: item.active
+            }
+          })
         }
 
-        // if (id) {
-        //   // filter details, create or update
-        //   const toCreate: any[] = [],
-        //     toUpdate: any[] = []
-        //   values?.details?.forEach((x) => {
-        //     if (x.id?.startsWith('detail-po-')) {
-        //       toCreate.push({
-        //         raw_material_id: x.raw_material?.value,
-        //         unit_large_id: x.raw_material?.unit_large_id,
-        //         unit_large_name: x.raw_material?.unit_large_name,
-        //         unit_type: 'large',
-        //         conversion: x.raw_material?.conversion,
-        //         quantity: parseInt(removeDots(x.quantity?.toString())),
-        //         price: parseInt(removeDots(x.price?.toString())),
-        //         tax: parseInt(removeDots(x.tax?.toString())),
-        //       })
-        //       return
-        //     }
+        if(id) {
+          const res = await updateProductModifierWithChild(id, body)
+          if (res?.response?.code === RESP.SUCCESS) {
+            toast.success('Product modifier berhasil diupdate')
+            navigate('/master-data/product/modifier/list')
+          }
 
-        //     toUpdate.push({
-        //       po_detail_guid: x.id,
-        //       raw_material_id: x.raw_material?.value,
-        //       unit_large_id: x.raw_material?.unit_large_id,
-        //       unit_large_name: x.raw_material?.unit_large_name,
-        //       unit_type: 'large',
-        //       conversion: x.raw_material?.conversion,
-        //       quantity: parseInt(removeDots(x.quantity?.toString())),
-        //       price: parseInt(removeDots(x.price?.toString())),
-        //       tax: parseInt(removeDots(x.tax?.toString())),
-        //       outstanding_quantity: x.outstanding_quantity,
-        //     })
-        //   })
+          return
+        }
 
-        //   if (toCreate?.length) {
-        //     const toCreateBody = {
-        //       purchase_order_id: id,
-        //       details: toCreate,
-        //     }
-
-        //     await createPurchaseOrderDetail(toCreateBody)
-        //   }
-
-        //   if (toDelete?.length || toUpdate?.length) {
-        //     const toUpdateDeleteBody = {
-        //       update: toUpdate,
-        //       delete: toDelete,
-        //     }
-
-        //     await updateDeletePurchaseOrderDetail(toUpdateDeleteBody)
-        //   }
-
-        //   // create new details
-
-        //   delete body.details
-        //   body.down_payment = body.down_payment?.toString()
-
-        //   const res = await updatePurchaseOrder(id, body)
-        //   if (res?.response?.code === RESP.SUCCESS) {
-        //     if (statusRef.current === 'waiting for approval') {
-        //       toast.success('PO berhasil diubah')
-        //       const createApprovalLogBody = {
-        //         outlet_id: body.outlet_id,
-        //         workflow_id: WORKFLOW.APPROVAL,
-        //         request_value_id: id,
-        //         request_value_data: res?.response?.data,
-        //         reference_document: res?.response?.data?.po_number,
-        //         remarks: body.remarks,
-        //         status: 'waiting for approval',
-        //       }
-
-        //       await createApprovalLog(createApprovalLogBody)
-        //     }
-        //     if (statusRef.current === 'finished') {
-        //       toast.success('PO berhasil di-close')
-        //     }
-        //     navigate('/raw-material/purchase-order/list')
-        //   }
-        //   return
-        // }
-
-        // const res = await createProductModifier(body)
-        // if (res?.response?.code === RESP.SUCCESS) {
-        //   if (statusRef.current === 'waiting for approval') {
-        //     toast.success('PO berhasil dibuat')
-        //     const createApprovalLogBody = {
-        //       outlet_id: body.outlet_id,
-        //       workflow_id: WORKFLOW.APPROVAL,
-        //       request_value_id: res?.response?.data?.guid,
-        //       request_value_data: res?.response?.data,
-        //       reference_document: res?.response?.data?.po_number,
-        //       remarks: body.remarks,
-        //       status: 'waiting for approval',
-        //     }
-        //   }
-        //   navigate('/raw-material/purchase-order/list')
-        // }
+        const res = await createProductModifierWithChild(body)
+        if (res?.response?.code === RESP.SUCCESS) {
+          toast.success('Product modifier berhasil dibuat')
+          navigate('/master-data/product/modifier/list')
+        }
       } catch (error) {
         console.error(error)
       }
@@ -261,108 +174,26 @@ const ProductModifierEdit = () => {
   }
 
   useEffect(() => {
-    // if (data) {
-    //   if (
-    //     data?.po_status === 'waiting for approval' &&
-    //     !window?.location?.pathname?.includes('/detail')
-    //   ) {
-    //     // navigate(`/raw-material/purchase-order/detail/${id}`, {replace: true})
-    //     window.location.href = `/raw-material/purchase-order/detail/${id}`
-    //     return
-    //   }
-    //   const detailData: any = {
-    //     outlet: { label: data?.outlet_name, value: data?.outlet_id },
-    //     pic: { label: data?.pic_name, value: data?.pic_id },
-    //     supplier: { label: data?.supplier_name, value: data?.supplier_id },
-    //     due_date_receive: moment(data?.due_date_receive).format('MM/DD/yyyy'),
-    //     down_payment: data?.down_payment,
-    //     po_date: moment(data?.po_date).format('MM/DD/yyyy'),
-    //     remarks: data?.remarks,
-    //     upload_file_url: data?.upload_file_url,
-    //     details: data?.po_details?.map((x) => ({
-    //       id: x.guid,
-    //       raw_material: {
-    //         label: x.raw_material_name,
-    //         value: x.raw_material_id,
-    //         unit_large_id: x.unit_large_id,
-    //         unit_large_name: x.unit_large_name,
-    //         conversion: Math.round(x.conversion || 0),
-    //       },
-    //       quantity: Math.round(x.quantity || 0),
-    //       price: Math.round(x.price || 0),
-    //       tax: Math.round(x.tax || 0),
-    //       outstanding_quantity: Math.round(x.outstanding_quantity || 0),
-    //     })),
-    //   }
+    if (data) {
+      const detailData: any = {
+        name: data.name,
+        isActive: data.is_active,
+        details: data.modifier_detail?.map((item) => {
+          return {
+            guid: item.modifier_detail_id,
+            name: item.name,
+            min_quantity: item.minimum_quantity,
+            max_quantity: item.maximum_quantity,
+            price: item.sell_price,
+            sold_out: item.is_sold_out,
+            active: item.status
+          }
+        })
+      }
 
-    //   if (data?.po_status === 'approved') {
-    //     setIsReadOnly(true)
-    //     setIsApproved(true)
-    //   }
-
-    //   setValues(detailData)
-    // }
+      setValues(detailData)
+    }
   }, [data])
-
-  // const sumSubtotal = useMemo(() => {
-  //   let subtotal = 0
-  //   values?.details?.forEach((x) => {
-  //     const price = parseInt(removeDots(x?.price?.toString()) || '0')
-  //     const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-  //     // const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
-
-  //     const sub = price * qty
-  //     subtotal += sub
-  //   })
-
-  //   return subtotal
-  // }, [values?.details])
-
-  // const sumTax = useMemo(() => {
-  //   let taxes = 0
-  //   values?.details?.forEach((x) => {
-  //     const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-  //     const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
-
-  //     const sub = tax * qty
-  //     taxes += sub
-  //   })
-
-  //   return taxes
-  // }, [values?.details])
-
-  // const handleProcessOrder = () => {
-  //   const copyValues: any = Object.assign({}, values)
-  //   const body = {
-  //     outlet_id: copyValues?.outlet?.value,
-  //     outlet_name: copyValues?.outlet?.label,
-  //     supplier_id: copyValues?.supplier?.value,
-  //     supplier_name: copyValues?.supplier?.label,
-  //     pic_id: copyValues?.pic?.value,
-  //     pic_name: copyValues?.pic?.label,
-  //     po_date: moment(copyValues?.po_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-  //     due_date_receive: moment(copyValues?.due_date_receive)
-  //       .local()
-  //       .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-  //     down_payment: copyValues?.down_payment?.toString(),
-  //     remarks: copyValues?.remarks,
-  //     status: 'in process',
-  //   }
-
-  //   updatePurchaseOrder(id || '', body)
-  //     .then((d) => {
-  //       if (d?.response?.code === RESP.SUCCESS) {
-  //         toast.success('Status PO berhasil diubah menjadi "Sedang diproses"')
-  //         navigate('/raw-material/purchase-order/list')
-  //       }
-  //     })
-  //     .catch((err) => console.error(err))
-  // }
-
-  // const isInProcess = useMemo(() => {
-  //   if (!data) return false
-  //   return data?.po_status === 'in process'
-  // }, [data])
 
   return (
     <>
@@ -387,7 +218,7 @@ const ProductModifierEdit = () => {
                 />
               </div>
               <div className='col-6'>
-                <label className='mb-4'>Is Active</label>
+                <label className='mb-4'>Active</label>
                 <Toggle
                   // label="Is Active"
                   id={`isActive`}
@@ -419,7 +250,9 @@ const ProductModifierEdit = () => {
                         <th>Name</th>
                         <th>Minimum Quantity</th>
                         <th>Maximum Quantity</th>
+                        <th>Price</th>
                         <th>Sold out</th>
+                        <th>Active</th>
                         {!isReadOnly && <th></th>}
                       </tr>
                     </thead>
@@ -439,7 +272,9 @@ const ProductModifierEdit = () => {
                         name: '',
                         min_quantity: 0,
                         max_quantity: 0,
-                        sold_out: false
+                        price: 0,
+                        sold_out: false,
+                        active: false
                       })
                     }}
                   >
@@ -451,7 +286,7 @@ const ProductModifierEdit = () => {
           />
         </div>
         <div className='d-flex justify-content-end gap-3 mt-5'>
-          <Link to='/raw-material/purchase-order/list'>
+          <Link to='/master-data/product/modifier/list'>
             <a href='#' className='btn btn-light me-5'>
               {isReadOnly ? 'Back' : 'Cancel'}
             </a>
