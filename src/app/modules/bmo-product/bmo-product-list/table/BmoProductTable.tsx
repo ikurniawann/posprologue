@@ -1,34 +1,45 @@
-import {useMemo} from 'react'
-import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
+import { useMemo } from 'react'
+import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
 // import {
 //   useQueryResponseData,
 //   useQueryResponseLoading,
 //   useQueryResponsePagination,
 // } from '../../core/QueryResponseProvider'
-import {KTCardBody} from '@/_metronic/helpers'
-import {CustomHeaderColumn} from '@/components/table/CustomHeaderColumn'
-import {CustomRow} from '@/components/table/CustomRow'
-import {BmoProduct} from '../../core/_models'
-import {bmoRawMaterialColumns} from './columns/_columns'
-import {bmoRawMaterialDummy} from '../../core/_dummy'
-import {BmoProductListPagination} from '../components/pagination/BmoProductListPagination'
+import { KTCardBody, QUERIES } from '@/_metronic/helpers'
+import { CustomHeaderColumn } from '@/components/table/CustomHeaderColumn'
+import { CustomRow } from '@/components/table/CustomRow'
+import { BmoProduct } from '../../core/_models'
+import { bmoRawMaterialColumns } from './columns/_columns'
+import { BmoProductListPagination } from '../components/pagination/BmoProductListPagination'
+import { useProductBomRequest } from '../../core/_store'
+import { useQuery } from 'react-query'
+import { getBomProductList } from '../../core/_request'
 
 const BmoProductTable = () => {
   //   const products = useQueryResponseData()
   //   const isLoading = useQueryResponseLoading()
   //   const {page, totalCount} = useQueryResponsePagination()
-  const data = useMemo(() => bmoRawMaterialDummy, [])
+  const { state } = useProductBomRequest()
+  const { data: productData, isLoading } = useQuery(
+    `${QUERIES.PRODUCT_BOM_LIST}-${JSON.stringify(state)}`,
+    () => {
+      return getBomProductList(state)
+    },
+    { keepPreviousData: true }
+  )
+  const data = useMemo(() => productData?.response?.data || [], [productData])
   const columns = useMemo(() => bmoRawMaterialColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
+  const { getTableProps, getTableBodyProps, headers, rows, prepareRow } = useTable(
     {
       columns,
       data,
-      initialState: {pageIndex: 1 - 1},
+      initialState: { pageIndex: 1 - 1 },
       manualPagination: true,
       pageCount: 1,
     },
     usePagination
   )
+  console.log({ data, productData })
 
   return (
     <KTCardBody className='py-4'>
@@ -69,4 +80,4 @@ const BmoProductTable = () => {
   )
 }
 
-export {BmoProductTable}
+export { BmoProductTable }

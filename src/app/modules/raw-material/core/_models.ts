@@ -1,5 +1,5 @@
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 
 export type FilterRawMaterial = {
   set_sku?: boolean
@@ -42,6 +42,7 @@ export type RawMaterial = {
   small_unit_name?: string
   status_raw_material?: string
   coa?: Coa
+  price?: number
 }
 
 export type Category = {

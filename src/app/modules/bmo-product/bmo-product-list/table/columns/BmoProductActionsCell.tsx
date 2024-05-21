@@ -1,17 +1,19 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useSwal} from '@/app/core/SwalProvider'
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon, QUERIES} from '@/_metronic/helpers'
-import {FC, useEffect, useState} from 'react'
-import {useMutation, useQueryClient} from 'react-query'
-import {Link} from 'react-router-dom'
-import {toast} from 'react-toastify'
+import { useSwal } from '@/app/core/SwalProvider'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon, QUERIES } from '@/_metronic/helpers'
+import { FC, useEffect, useMemo, useState } from 'react'
+import { useMutation, useQueryClient } from 'react-query'
+import { Link } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import { BmoProduct } from '../../../core/_models'
 
 type Props = {
   id: string
+  product: BmoProduct
 }
 
-const BmoProductActionsCell: FC<Props> = ({id = 'asdf'}) => {
+const BmoProductActionsCell: FC<Props> = ({ id = 'asdf', product }) => {
   // const {setItemIdForUpdate} = useListView()
   //   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
@@ -20,7 +22,7 @@ const BmoProductActionsCell: FC<Props> = ({id = 'asdf'}) => {
     MenuComponent.reinitialization()
   }, [])
 
-  const {swal} = useSwal()
+  const { swal } = useSwal()
 
   //   const deleteItem = useMutation(() => deleteBmoProduct(id), {
   //     // 💡 response of the mutation is passed to onSuccess
@@ -30,6 +32,14 @@ const BmoProductActionsCell: FC<Props> = ({id = 'asdf'}) => {
   //       toast.success('Category berhasil dihapus')
   //     },
   //   })
+
+  const redirectTo = useMemo(() => {
+    if (Boolean(id)) {
+      return `/product/bill-of-material/edit/${id}`
+    }
+
+    return `/product/bill-of-material/add?product_id=${product?.product_id}&product_name=${product?.product_name}&sku=${product?.product_variant_sku}&variant_name=${product?.product_variant_name}`
+  }, [id])
 
   return (
     <>
@@ -42,7 +52,7 @@ const BmoProductActionsCell: FC<Props> = ({id = 'asdf'}) => {
             <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
         </Link> */}
-        <Link to={`/raw-material/bmo-raw-material/edit/${id}`} className='link-primary'>
+        <Link to={redirectTo} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='pencil' className='fs-3 text-primary' />
           </a>
@@ -88,4 +98,4 @@ const BmoProductActionsCell: FC<Props> = ({id = 'asdf'}) => {
   )
 }
 
-export {BmoProductActionsCell}
+export { BmoProductActionsCell }
