@@ -69,6 +69,7 @@ const QUERIES = {
   PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_FINISHED:
     'production-raw-material-in-house-summary-finished',
   PRODUCT_BOM_LIST: 'product-bom-list',
+  RAW_MATERIAL_BOM_LIST: 'raw-material-bom-list',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'
