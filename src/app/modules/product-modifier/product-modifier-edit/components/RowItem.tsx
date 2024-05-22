@@ -27,15 +27,6 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
   const {swal} = useSwal()
   const {toDelete, setToDelete} = useProductProviderForm()
 
-  const subtotal = useMemo(() => {
-    const price = parseInt(removeDots(x?.price?.toString()) || '0')
-    const qty = parseInt(removeDots(x?.quantity?.toString()) || '0')
-    const tax = parseInt(removeDots(x?.tax?.toString()) || '0')
-
-    const sub = price * qty + tax * qty
-    return formatRupiah(sub)
-  }, [x])
-
   const handleDeleteDetail = () => {
     if (id) {
       swal
@@ -72,10 +63,22 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
         name: '',
         min_quantity: 0,
         max_quantity: 0,
-        sold_out: false
+        price: 0,
+        sold_out: false,
+        active: false,
+        action: 'create'
       })
     }
-    arrayHelpers.remove(i)
+    arrayHelpers.replace(i, {
+      guid: x.guid,
+      name: x.name,
+      min_quantity: x.min_quantity,
+      max_quantity: x.max_quantity,
+      price: x.price,
+      sold_out: x.sold_out,
+      active: x.active,
+      action: 'delete'
+    })
   }
 
   return (
