@@ -20,8 +20,9 @@ import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
 import { getProducts } from '@/app/modules/product/core/_requests'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import { createProductModifierRelation, deleteProductModifierRelation, getProductModifierRelations } from '../../../core/_requests'
+import { createProductModifierRelation, deleteProductModifierRelation, getProductModifierRelations, updateProductModifierRelation } from '../../../core/_requests'
 import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
+import { useProductModifierRelationResponse, useProductModifierRelationResponseData } from '../../../core/ProductModifierRelationResponseProvider'
 
 type Props = {
   isLoading?: boolean
@@ -32,7 +33,6 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [modifierList, setModifierList] = useState<ProductModifierRelation[]>([])
   const [modifierForm, setModifierForm] = useState<any>({
     modifier_guid: '',
     product: {
@@ -43,8 +43,9 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     maximum_quantity: 0
   })
   const { itemIdForUpdate, itemId, setItemId } = useListView()
-  const { refetch } = useQueryResponse()
+  const { refetch } = useProductModifierRelationResponse()
   const [isLoading, setLoading] = useState<boolean>(false)
+  const productRelations = useProductModifierRelationResponseData()
 
   const loadProducts = async (inputValue: any, page: number) => {
     try {
@@ -88,8 +89,12 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     const { page } = additional!
     const { options: responseOptions, hasMore } = await loadProducts(q, page)
 
+    const filteredProduct = responseOptions.filter((itemParent) => !Boolean(productRelations.find(item =>
+      itemParent.value === item.product?.id
+    )))
+
     return {
-      options: responseOptions,
+      options: filteredProduct,
       hasMore,
       additional: {
         page: page + 1,
@@ -101,8 +106,9 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     if (id) {
       try {
         const res = await deleteProductModifierRelation(id)
-        if (res.response === RESP.MSG_SUCCESS_CAPITALIZE) {
+        if (res.response?.code === RESP.SUCCESS) {
           toast.success("Modifier Product Relation successfully deleted")
+          refetch()
         } else {
           toast.error(res.response?.message_en)
         }
@@ -125,7 +131,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
       const res = await createProductModifierRelation(body)
       if (res.response === RESP.MSG_SUCCESS_CAPITALIZE) {
         toast.success("Modifier Product Relation successfully added")
-        loadListModifierProduct()
+        refetch()
         setModifierForm({
           modifier_guid: '',
           product: {
@@ -139,7 +145,29 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     } catch (error) {
       toast.error("There's problem for this request")
     } finally {
-      setLoading(true)
+      setLoading(false)
+    }
+  }
+
+  const handleUpdateItem = (data: any) => async (e: any) => {
+    setLoading(true)
+    try {
+      const body = {
+        modifier_guid: data.id,
+        product_guid: data.product.id,
+        minimum_quantity: parseInt(data.minimum_quantity),
+        maximum_quantity: parseInt(data.maximum_quantity),
+        status: e.target.checked
+      }
+      const res = await updateProductModifierRelation(data.id, body)
+      if (res.response === RESP.MSG_SUCCESS_CAPITALIZE) {
+        toast.success("Modifier Product Relation successfully updated")
+        refetch()
+      }
+    } catch (error) {
+      toast.error("There's problem for this request")
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -160,28 +188,9 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     }
   }
 
-  const loadListModifierProduct = async () => {
-    setLoading(true)
-    const body = {
-      ...initialFilterProductRelation,
-      filter: {
-        ...initialFilterProductRelation.filter,
-        set_modifier_guid: true,
-        modifier_guid_value: data?.id
-      },
-      page: 1,
-      limit: 10000
-    }
-    const res = await getProductModifierRelations(body)
-    if (res.response?.code === RESP.SUCCESS) {
-      setModifierList(res?.response?.data as ProductModifierRelation[])
-    }
-    setLoading(false)
-  }
-
   useEffect(() => {
     if (data) {
-      loadListModifierProduct()
+      // loadListModifierProduct()
       setModifierForm((prevState) => ({
         ...prevState,
         modifier_guid: data?.id
@@ -220,6 +229,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                         isDisabled={enabledQuery || isReadOnly}
                         value={modifierForm?.product}
                         onChange={handleChangeForm("product")}
+                        cacheUniqs={productRelations}
                       />
                     </div>
                     <div className='col-3'>
@@ -274,7 +284,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                           {/* end::Table head */}
                           {/* begin::Table body */}
                           <tbody>
-                            {!isLoading ? modifierList?.map((item, index) => (
+                            {!isLoading ? productRelations?.map((item, index) => (
                               <tr key={index}>
                                 <td>
                                   <label>{index + 1}</label>
@@ -294,7 +304,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                                     // label="Is Active"
                                     id={`isActive`}
                                     checked={item.status}
-                                    // onChange={formik.handleChange("isActive")}
+                                    onChange={handleUpdateItem(item)}
                                   />
                                   </label>
                                 </td>
@@ -312,7 +322,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                                   </td>
                                 )}
                               </tr>
-                            )) : <Spinner animation='border' color='white' size='sm' />}
+                            )) : <Spinner className='mx-auto' animation='border' color='white' size='sm' />}
                           </tbody>
                           {/* end::Table body */}
                         </table>

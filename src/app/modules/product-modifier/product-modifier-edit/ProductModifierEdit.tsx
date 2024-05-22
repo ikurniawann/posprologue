@@ -96,7 +96,8 @@ const ProductModifierEdit = () => {
               minimum_quantity: item.min_quantity,
               maximum_quantity: item.max_quantity,
               is_sold_out: item.sold_out,
-              status: item.active
+              status: item.active,
+              action: item.action
             }
           })
         }
@@ -111,6 +112,7 @@ const ProductModifierEdit = () => {
           return
         }
 
+        body.modifier_detail = body.modifier_detail.filter((item) => item.action !== "delete")
         const res = await createProductModifierWithChild(body)
         if (res?.response?.code === RESP.SUCCESS) {
           toast.success('Product modifier berhasil dibuat')
@@ -186,7 +188,8 @@ const ProductModifierEdit = () => {
             max_quantity: item.maximum_quantity,
             price: item.sell_price,
             sold_out: item.is_sold_out,
-            active: item.status
+            active: item.status,
+            action: 'update'
           }
         })
       }
@@ -265,11 +268,12 @@ const ProductModifierEdit = () => {
                         max_quantity: 0,
                         price: 0,
                         sold_out: false,
-                        active: false
+                        active: false,
+                        action: 'create'
                       })
                     }}
                   >
-                    Add Raw Material
+                    Add Modifier Detail
                   </button>
                 )}
               </div>

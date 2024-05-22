@@ -11,9 +11,13 @@ const RowDetails: FC<Props> = ({isReadOnly, arrayHelpers}) => {
   return (
     <>
       {values.details && values.details?.length > 0
-        ? values.details?.map((_, i) => (
-            <RowItem arrayHelpers={arrayHelpers} index={i} isReadOnly={isReadOnly} />
-          ))
+        ? values.details?.map((item, i) => {
+          if (item.action !== "delete") {
+            return (
+              <RowItem arrayHelpers={arrayHelpers} index={i} isReadOnly={isReadOnly} />
+            )
+          }
+        })
         : null}
     </>
   )
