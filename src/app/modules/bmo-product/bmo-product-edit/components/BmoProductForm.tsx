@@ -19,10 +19,23 @@ import { priorities } from '../../core/_dummy'
 import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import { BmoProductTable } from './BmoProductTable'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { createBomProduct } from '../../core/_request'
+import {
+  createBomProduct,
+  createBomProductDetail,
+  deleteBomProductDetail,
+  getBomProduct,
+  updateBomProduct,
+  updateBomProductDetail,
+} from '../../core/_request'
 import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import { BomProductDetailResponse } from '../../core/_models'
 
 const collectionScheme = Yup.object().shape({
+  product_id: Yup.string().notRequired(),
+  product_name: Yup.string().notRequired(),
+  variant_id: Yup.string().notRequired(),
+  variant_name: Yup.string().notRequired(),
+  sku: Yup.string().notRequired(),
   raw_material: Yup.array().of(
     Yup.object().shape({
       raw_material: Yup.object()
@@ -35,7 +48,12 @@ const collectionScheme = Yup.object().shape({
   hpp: Yup.number().required('HPP is required').default(0),
 })
 
-const collectionInitialValue = {
+const collectionInitialValue: any = {
+  product_id: '',
+  product_name: '',
+  variant_id: '',
+  sku: '',
+  variant_name: '',
   hpp_before: 0,
   hpp: 0,
   raw_material: [
@@ -68,6 +86,15 @@ const BmoProductForm = () => {
   // const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
+  const { data: productData } = useQuery<BomProductDetailResponse>(
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE}-${id}`,
+    () => {
+      return getBomProduct(id || '')
+    },
+    { enabled: enabledQuery }
+  )
+  console.log({ productData })
+
   // const {data: response} = useQuery(
   //   `${QUERIES.PRODUCT_CATEGORY_LIST}-category-${id}`,
   //   () => {
@@ -86,7 +113,8 @@ const BmoProductForm = () => {
     },
     {
       onSuccess: (res: BaseResponse<any>) => {
-        if (res?.response?.message_en === RESP.SUCCESS) {
+        console.log({ res })
+        if (res?.response?.code === RESP.SUCCESS) {
           queryClient.invalidateQueries([])
           toast.success('Product BoM berhasil dibuat')
           navigate('/product/bill-of-material/list')
@@ -95,15 +123,35 @@ const BmoProductForm = () => {
     }
   )
 
+  const { mutate: updateProductBom, isLoading: updateProductBomLoading } = useMutation(
+    ['update-product-bom'],
+    (data: any) => {
+      return updateBomProduct(data.id, data)
+    },
+    {
+      onSuccess: (res: any) => {
+        if (res?.response?.code === RESP.SUCCESS) {
+          queryClient.invalidateQueries([])
+          toast.success('Product BoM berhasil diubah')
+          navigate('/product/bill-of-material/list')
+        }
+      },
+      onError: (err) => {
+        console.error(err)
+      },
+    }
+  )
+
   const productBomForm = useFormik({
     validationSchema: collectionScheme,
     initialValues: collectionInitialValue,
-    onSubmit: (values) => {
-      const body = {
-        product_id: param?.get('product_id'),
-        product_name: param?.get('product_name'),
-        variant_sku: param?.get('sku'),
-        variant_name: param?.get('variant_name'),
+    onSubmit: async (values) => {
+      const body: any = {
+        product_id: values?.product_id || param?.get('product_id'),
+        product_name: values?.product_name || param?.get('product_name'),
+        variant_id: values?.variant_id || param?.get('variant_id'),
+        variant_sku: values?.sku || param?.get('sku'),
+        variant_name: values?.variant_name || param?.get('variant_name'),
         details: values.raw_material.map((x: any) => ({
           raw_material_id: x.raw_material?.value,
           raw_material_name: x.raw_material?.label,
@@ -121,12 +169,69 @@ const BmoProductForm = () => {
         return
       }
 
-      // updateBmoProduct(id, values)
-      //   .then((data) => {
-      //     toast.success('Collection berhasil diubah')
-      //     navigate('/master-data/product/collection/list')
-      //   })
-      //   .catch((err) => console.error(err))
+      body.id = id
+
+      const toCreate: any[] = [],
+        toUpdate: any[] = [],
+        toDelete: any[] = []
+      for (let raw of values?.raw_material) {
+        // check if there is a new item
+        if (raw?.__isNew__) {
+          toCreate.push({
+            raw_material_id: raw?.raw_material?.value,
+            raw_material_name: raw?.raw_material?.label,
+            raw_material_price: raw?.raw_material?.raw?.price,
+            quantity: Number(raw?.qty),
+            unit_type: 'small',
+            unit_large_id: raw?.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw?.raw_material?.raw?.large_unit_name,
+            conversion: raw?.raw_material?.raw?.conversion,
+          })
+        } else {
+          toUpdate.push({
+            // load data from get by id parent details (to ensure previous data like total_bom still exist)
+            ...raw?.from_details,
+            ...raw?.raw_material?.raw,
+            product_bom_guid: raw?.guid,
+            unit_large_id: raw.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw.raw_material?.raw?.large_unit_name,
+            // guid: raw.guid,
+            quantity: Number(raw?.qty),
+          })
+        }
+      }
+
+      if (values?.deleted) {
+        for (let deleted of values.deleted) {
+          toDelete.push(deleted?.guid)
+        }
+      }
+
+      console.log({ values, body, toCreate, toUpdate, toDelete })
+
+      const promises: any = []
+
+      if (toCreate?.length) {
+        promises.push(
+          createBomProductDetail({
+            id_product_bom: id,
+            details: toCreate,
+          })
+        )
+      }
+
+      if (toDelete?.length) {
+        promises.push(deleteBomProductDetail(id, { delete: toDelete }))
+      }
+
+      promises.push(updateBomProductDetail(id, { update: toUpdate }))
+
+      try {
+        await Promise.all(promises)
+        updateProductBom(body)
+      } catch (err) {
+        console.log(err)
+      }
     },
   })
 
@@ -140,18 +245,36 @@ const BmoProductForm = () => {
     setFieldValue,
     touched,
   } = productBomForm
+  console.log({ values })
 
-  // useEffect(() => {
-  //   if (response) {
-  //     const data = response?.response?.data
-  //     setValues({
-  //       name: data?.name || '',
-  //       code_collection: data?.code_collection || '',
-  //       image_thumbnail_url: data?.image_thumbnail_url || '',
-  //       description: data?.description || '',
-  //     })
-  //   }
-  // }, [response])
+  useEffect(() => {
+    if (productData?.response?.data) {
+      const data = productData?.response?.data
+
+      setValues({
+        product_id: data?.product_id || '',
+        product_name: data?.product_name || '',
+        variant_id: data?.product_variant_id || '',
+        variant_name: data?.product_variant_name || '',
+        sku: data?.product_variant_sku || '',
+        raw_material: data?.product_bom_details?.map((x) => ({
+          qty: x.quantity,
+          guid: x.guid,
+          raw_material: {
+            label: x.raw_material_name,
+            value: x.raw_material_id,
+            raw: {
+              ...x,
+              large_unit_id: x.unit_large_id,
+              large_unit_name: x.unit_large_name,
+              unit_type: x.unit_type,
+              price: x.raw_material_price || 0,
+            },
+          },
+        })),
+      })
+    }
+  }, [productData])
 
   // useEffect(() => {
   //   if (location?.pathname?.includes('/detail')) {
@@ -160,12 +283,14 @@ const BmoProductForm = () => {
   // }, [location])
 
   const subTotal = useMemo(() => {
-    const total = values?.raw_material?.reduce((sum, a) => {
-      const price = (a?.raw_material as any)?.raw?.price || 0
-      const sub = price * (a?.qty || 0)
+    const total =
+      values?.raw_material?.reduce((sum, a) => {
+        const price = (a?.raw_material as any)?.raw?.price || 0
+        const sub = price * (a?.qty || 0)
 
-      return sum + sub
-    }, 0)
+        return sum + sub
+      }, 0) || 0
+    console.log({ total })
 
     return total
   }, [values?.raw_material])

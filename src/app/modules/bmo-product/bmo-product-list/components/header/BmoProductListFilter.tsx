@@ -1,21 +1,17 @@
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon} from '@/_metronic/helpers'
-import {useEffect, useState} from 'react'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {initialFilter} from '../../../core/_models'
-import moment, {Moment} from 'moment'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { initialFilter } from '../../../core/_models'
+import moment, { Moment } from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
-import {priorities, statuses} from '../../../core/_dummy'
+import { priorities, statuses } from '../../../core/_dummy'
 
 const BmoProductListFilter = () => {
-  // const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
-  // const {isLoading} = useQueryResponse()
-  const [startDate, setStartDate] = useState<Moment | null>(moment().startOf('month'))
-  const [endDate, setEndDate] = useState<Moment | null>(moment().endOf('month'))
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -106,4 +102,4 @@ const BmoProductListFilter = () => {
   )
 }
 
-export {BmoProductListFilter}
+export { BmoProductListFilter }

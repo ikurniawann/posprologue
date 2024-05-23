@@ -14,8 +14,10 @@ export type BmoProduct = {
   product_name?: string
   variant_name?: string
   product_bom_details?: ProductBOMDetail[]
+  product_variant_id?: string
   product_variant_sku?: string
   product_variant_name?: string
+  status?: string
 }
 
 export type ProductBOMDetail = {
@@ -31,6 +33,7 @@ export type ProductBOMDetail = {
   id_product_bom?: string
   raw_material_id?: string
   unit_large_name?: string
+  raw_material_price?: number
   raw_material_name?: string
 }
 
