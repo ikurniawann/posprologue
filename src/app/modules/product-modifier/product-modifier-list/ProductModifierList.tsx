@@ -6,6 +6,8 @@ import {QueryResponseProvider} from './../core/QueryResponseProvider'
 import {ProductModifierTable} from './table/ProductModifierListTable'
 import { DetailResponseProvider } from '@/app/modules/product-modifier/core/DetailResponseProvider'
 import { ProductRelationModal } from '@/app/modules/product-modifier/product-modifier-list/components/product-relation-modal/ProductRelationModal'
+import { ProductModifierRelationRequestProvider } from '../core/ProductModifierRelationRequestProvider'
+import { ProductModifierRelationResponseProvider } from '../core/ProductModifierRelationResponseProvider'
 
 const ProductModifierList = () => {
   const {itemId, setItemId} = useListView()
@@ -17,7 +19,11 @@ const ProductModifierList = () => {
         <ProductModifierTable />
         {itemId !== undefined && (
           <DetailResponseProvider>
-            <ProductRelationModal />
+            <ProductModifierRelationRequestProvider>
+              <ProductModifierRelationResponseProvider>
+                <ProductRelationModal />
+              </ProductModifierRelationResponseProvider>
+            </ProductModifierRelationRequestProvider>
           </DetailResponseProvider>
         )}
       </KTCard>

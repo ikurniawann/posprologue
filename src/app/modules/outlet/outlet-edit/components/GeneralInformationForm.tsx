@@ -32,6 +32,7 @@ import {DropdownCity} from './DropdownCity'
 import {DropdownProvince} from './DropdownProvince'
 import {DropdownSubBrand} from './DropdownSubBrand'
 import html2canvas from 'html2canvas'
+import ReactQuill from 'react-quill'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
@@ -79,6 +80,7 @@ const generalInformationScheme = Yup.object().shape({
   url_tiktok: Yup.string().nullable().default(''),
   latitude: Yup.string().nullable().default(''),
   longitude: Yup.string().nullable().default(''),
+  description: Yup.string().default('')
 })
 
 type GeneralInformationInitialValue = {
@@ -99,6 +101,7 @@ type GeneralInformationInitialValue = {
   isUpdated: boolean
   latitude: string
   longitude: string
+  description: string
 }
 
 const generalInformationInitialValue: GeneralInformationInitialValue = {
@@ -119,6 +122,7 @@ const generalInformationInitialValue: GeneralInformationInitialValue = {
   isUpdated: false,
   latitude: '',
   longitude: '',
+  description: ''
 }
 
 const optionsArea = [
@@ -215,6 +219,7 @@ const GeneralInformationFormPage = () => {
             url_tiktok: values.url_tiktok,
             latitude: values.latitude,
             longitude: values.longitude,
+            description: values.description
           }
 
           createOutlet(body)
@@ -323,6 +328,7 @@ const GeneralInformationFormPage = () => {
             url_tiktok: generalInformationFormValue.url_tiktok,
             latitude: generalInformationFormValue.latitude,
             longitude: generalInformationFormValue.longitude,
+            description: generalInformationFormValue.description
           }
           updateOutlet(id, body)
             .then((data) => {
@@ -549,6 +555,7 @@ const GeneralInformationFormPage = () => {
           isUpdated: true,
           latitude: data?.latitude || '',
           longitude: data?.longitude || '',
+          description: data?.description
         })
       } else {
         if (generalInformationFormValue.region.value) {
@@ -581,6 +588,7 @@ const GeneralInformationFormPage = () => {
           latitude: generalInformationFormValue?.latitude || '',
           longitude: generalInformationFormValue?.longitude || '',
           isUpdated: true,
+          description: generalInformationFormValue?.description
         })
       }
     }
@@ -921,6 +929,15 @@ const GeneralInformationFormPage = () => {
                   onChange={handleChange('email')}
                   disabled={isReadOnly}
                   required={false}
+                />
+              </div>
+              <div className='col-12 mb-10'>
+                <label className='form-label'>Description</label>
+                <ReactQuill
+                  theme='snow'
+                  value={values.description}
+                  onChange={handleChange('description')}
+                  readOnly={isReadOnly}
                 />
               </div>
               <div className='row'>

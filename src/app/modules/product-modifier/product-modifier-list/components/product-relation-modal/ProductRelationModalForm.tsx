@@ -12,75 +12,40 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { useListView } from '../../../core/ListViewProvider'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { ProductModifier } from '../../../core/_models'
+import { ProductModifier, ProductModifierRelation, initialFilterProductRelation } from '../../../core/_models'
 import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { forIn } from 'lodash'
 import { Spinner } from 'react-bootstrap'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { toast } from 'react-toastify'
 import { getProducts } from '@/app/modules/product/core/_requests'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import { createProductModifierRelation, deleteProductModifierRelation, getProductModifierRelations, updateProductModifierRelation } from '../../../core/_requests'
+import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
+import { useProductModifierRelationResponse, useProductModifierRelationResponseData } from '../../../core/ProductModifierRelationResponseProvider'
 
 type Props = {
   isLoading?: boolean
   data?: ProductModifier
 }
-const forecastScheme = Yup.object().shape({
-  // outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
-})
-
-const initialForecast = {
-  employee_guid: '',
-  employee_name: '',
-  role: '',
-  temp_outlet: [
-    {
-      value: '',
-      label: '',
-      product_guid: '',
-      image: '',
-      code: '',
-      name: '',
-      category: '',
-      description: ''
-    },
-  ],
-  outlet_guid: [''],
-  outlet_current: [
-    {
-      product_guid: '',
-      image: '',
-      code: '',
-      name: '',
-      category: '',
-      description: ''
-    },
-  ],
-  add_outlet_guid: [''],
-  remove_outlet_guid: [''],
-}
 
 const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
-  const navigate = useNavigate()
   const { id } = useParams()
-  const location = useLocation()
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  let [selectedOutlets] = useState([
-    {
-      value: '',
+  const [modifierForm, setModifierForm] = useState<any>({
+    modifier_guid: '',
+    product: {
       label: '',
-      outlet_guid: '',
-      outlet: '',
-      area: '',
-      region: '',
-      city: '',
-      address: '',
+      value: ''
     },
-  ])
+    minimum_quantity: 0,
+    maximum_quantity: 0
+  })
   const { itemIdForUpdate, itemId, setItemId } = useListView()
-  const { refetch } = useQueryResponse()
+  const { refetch } = useProductModifierRelationResponse()
   const [isLoading, setLoading] = useState<boolean>(false)
-  const [isLoadingSubmit, setLoadingSubmit] = useState<boolean>(false)
+  const productRelations = useProductModifierRelationResponseData()
 
   const loadProducts = async (inputValue: any, page: number) => {
     try {
@@ -104,23 +69,6 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
           description: item.description
         })) || []
 
-        options = options.filter(itemParent =>
-          !Boolean(values.outlet_current.find(item =>
-            itemParent.value === item.product_guid
-          ))
-        )
-
-      // const currents = values?.outlet_current?.map((item) => (
-      //   item.outlet_guid
-      // ));
-      // // Find items that are in listA but not in listB
-      // const itemsOnlyInA = options!.filter((item) => !currents.includes(item.value!));
-
-      // // Find items that are in listB but not in listA
-      // const itemsOnlyInB = currents.filter((item) => !options?.map((itemOption) => (
-      //   itemOption.value
-      // )).includes(item));
-
       return {
         options,
         hasMore: options.length > 9 && page < (data?.response?.total_page || 1),
@@ -141,14 +89,12 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     const { page } = additional!
     const { options: responseOptions, hasMore } = await loadProducts(q, page)
 
-    const filteredList = responseOptions?.filter(itemParent =>
-      !Boolean(values.outlet_current.find(item =>
-        itemParent.value === item.product_guid
-      ))
-    )
+    const filteredProduct = responseOptions.filter((itemParent) => !Boolean(productRelations.find(item =>
+      itemParent.value === item.product?.id
+    )))
 
     return {
-      options: filteredList,
+      options: filteredProduct,
       hasMore,
       additional: {
         page: page + 1,
@@ -156,87 +102,99 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     }
   }
 
-  const handleRemoveItem = (index) => {
-    const removeItem = values.outlet_current[index].product_guid
-    const updatedItems = [...values.outlet_current]
-    updatedItems.splice(index, 1) // Remove the item at the specified index
-    setValues({
-      ...values,
-      outlet_current: updatedItems,
-      remove_outlet_guid: [...values.remove_outlet_guid, removeItem],
-    })
+  const handleRemoveItem = async (id?: string) => {
+    if (id) {
+      try {
+        const res = await deleteProductModifierRelation(id)
+        if (res.response?.code === RESP.SUCCESS) {
+          toast.success("Modifier Product Relation successfully deleted")
+          refetch()
+        } else {
+          toast.error(res.response?.message_en)
+        }
+      } catch (error) {
+        toast.error("There's problem for this request")
+      }
+      
+    }
   }
 
-  const { values, errors, handleSubmit, setValues, setFieldValue } = useFormik({
-    validationSchema: forecastScheme,
-    initialValues: initialForecast,
-    onSubmit: (values) => {
-      const unique_add_outlet_guids = Array.from(new Set(values?.add_outlet_guid?.map((item) => item)));
-      const unique_remove_outlet_guids = Array.from(new Set(values?.remove_outlet_guid?.map((item) => item)));
+  const handleAddItem = async () => {
+    setLoading(true)
+    try {
+      const body = {
+        modifier_guid: modifierForm.modifier_guid,
+        product_guid: modifierForm.product.value,
+        minimum_quantity: parseInt(modifierForm.minimum_quantity),
+        maximum_quantity: parseInt(modifierForm.maximum_quantity)
+      }
+      const res = await createProductModifierRelation(body)
+      if (res.response === RESP.MSG_SUCCESS_CAPITALIZE) {
+        toast.success("Modifier Product Relation successfully added")
+        refetch()
+        setModifierForm({
+          modifier_guid: '',
+          product: {
+            label: '',
+            value: ''
+          },
+          minimum_quantity: 0,
+          maximum_quantity: 0
+        })
+      }
+    } catch (error) {
+      toast.error("There's problem for this request")
+    } finally {
+      setLoading(false)
+    }
+  }
 
-      values.outlet_guid =  values?.outlet_current?.map((item) => item.product_guid)
-      values.add_outlet_guid = unique_add_outlet_guids
-      values.remove_outlet_guid = unique_remove_outlet_guids.filter((item) => item !== '' && (values.add_outlet_guid.length === 0 || values.add_outlet_guid.find((itemAdd) => itemAdd !== item)))
+  const handleUpdateItem = (data: any) => async (e: any) => {
+    setLoading(true)
+    try {
+      const body = {
+        modifier_guid: data.id,
+        product_guid: data.product.id,
+        minimum_quantity: parseInt(data.minimum_quantity),
+        maximum_quantity: parseInt(data.maximum_quantity),
+        status: e.target.checked
+      }
+      const res = await updateProductModifierRelation(data.id, body)
+      if (res.response === RESP.MSG_SUCCESS_CAPITALIZE) {
+        toast.success("Modifier Product Relation successfully updated")
+        refetch()
+      }
+    } catch (error) {
+      toast.error("There's problem for this request")
+    } finally {
+      setLoading(false)
+    }
+  }
 
-      setLoadingSubmit(true)
-      console.log(values)
-
-      // if (!itemId) {
-      //   createMappingOutletPic(values)
-      //     .then((data) => {
-      //       if (data?.response?.code === RESP.SUCCESS) {
-      //         setItemId!(undefined!)
-      //         refetch()
-      //         return
-      //       }
-      //       toast.error(data?.response?.message_en)
-      //       // navigate('/user-management/mapping-outlet-pic/list')
-      //     })
-      //     .catch((err) => console.error(err))
-      //     .finally(() => setLoadingSubmit(false))
-      //   return
-      // }
-
-      // updateMappingOutletPic(itemId, values)
-      //   .then((data) => {
-      //     if (data?.response?.code === RESP.SUCCESS) {
-      //       setItemId!(undefined!)
-      //       refetch()
-      //       return
-      //     }
-      //     toast.error(data?.response?.message_en)
-      //     // navigate('/user-management/mapping-outlet-pic/list')
-      //   })
-      //   .catch((err) => console.error(err))
-      //   .finally(() => setLoadingSubmit(false))
-    },
-  })
+  const handleChangeForm = (field: string) => (e: any) => {
+    if (field === "product") {
+      setModifierForm((prevState) => ({
+        ...prevState,
+        [field]: {
+          label: e.name,
+          value: e.product_guid
+        }
+      }))
+    } else {
+      setModifierForm((prevState) => ({
+        ...prevState,
+        [field]: e.target.value
+      }))
+    }
+  }
 
   useEffect(() => {
-    setValues({
-      ...values,
-      outlet_current: [],
-      temp_outlet: [],
-    })
-
     if (data) {
-      // setValues({
-      //   outlet_guid: data.outlet_data?.map((item) => item.guid!)!,
-      //   outlet_current: data.outlet_data?.map((item) => ({
-      //     outlet_guid: item.guid || '',
-      //     outlet: item.name || '',
-      //     area: item.region?.area || '',
-      //     region: item.region?.region_name || '',
-      //     city: item.region?.city_name || '',
-      //     address: item.region?.address || '',
-      //   }))!,
-      //   temp_outlet: [],
-      //   add_outlet_guid: [],
-      //   remove_outlet_guid: [],
-      //   employee_guid: data?.employee_guid || '',
-      //   employee_name: data?.employee_data?.fullname || '',
-      //   role: data?.role || '',
-      // })
+      // loadListModifierProduct()
+      setModifierForm((prevState) => ({
+        ...prevState,
+        modifier_guid: data?.id
+      }))
     }
   }, [data])
 
@@ -245,7 +203,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
   }, [])
 
   return (
-    <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
+    <form className='form d-flex flex-column flex-lg-row'>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
         <div
           className='d-flex flex-column scroll-y me-n7 pe-7'
@@ -263,60 +221,48 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
               <div className='card card-flush'>
                 <div className='card-body pt-0 mt-7'>
                   <div className='row'>
-                    {<div className='col'>
+                    <div className='col-3'>
                       <label className='form-label'>Select Product</label>
                       <DropdownSelectAsyncPaginate
                         loadOptions={loadOptionsProduct}
                         placeholder='-'
-                        isMulti
                         isDisabled={enabledQuery || isReadOnly}
-                        value={values?.temp_outlet}
-                        cacheUniqs={[values?.outlet_current]}
-                        onChange={(e: any) => {
-                          // const all_outlet = e.find((item) => 'all_outlets' === item.value)
-                          setFieldValue('temp_outlet', e)
-                        }}
+                        value={modifierForm?.product}
+                        onChange={handleChangeForm("product")}
+                        cacheUniqs={productRelations}
                       />
-                    </div>}
-                    <div className='d-flex col-auto justify-content-center align-items-end'>
+                    </div>
+                    <div className='col-3'>
+                      <label className='form-label'>Minimum Quantity</label>
+                      <InputGroup
+                        type='number'
+                        value={modifierForm.minimum_quantity}
+                        // onChange={handleChange('conversion')}
+                        onChange={handleChangeForm("minimum_quantity")}
+                        readOnly={isReadOnly}
+                      />
+                    </div>
+                    <div className='col-3'>
+                      <label className='form-label'>Maximum Quantity</label>
+                      <InputGroup
+                        type='number'
+                        value={modifierForm.maximum_quantity}
+                        // onChange={handleChange('conversion')}
+                        onChange={handleChangeForm("maximum_quantity")}
+                        readOnly={isReadOnly}
+                      />
+                    </div>
+                    <div className='d-flex col-auto justify-content-center align-items-end mb-2'>
                       {!isReadOnly && (
                         <button
                           className='btn btn-primary align-items-center'
                           type='button'
                           disabled={isLoading}
-                          onClick={async () => {
-                            if (values.temp_outlet.length === 0) {
-                              return
-                            }
-
-                            setValues({
-                              ...values,
-                              outlet_current: [...values.outlet_current, ...values.temp_outlet],
-                              add_outlet_guid: [
-                                ...values.add_outlet_guid,
-                                ...values.temp_outlet.map((item) => item.value!),
-                              ],
-                              temp_outlet: []
-                            })
-                          }}
+                          onClick={() => handleAddItem()}
                         >
                           {isLoading ? (
                             <Spinner animation='border' color='white' size='sm' />
                           ) : 'Add'}
-                        </button>
-                      )}
-                    </div>
-                    <div className='d-flex col-auto justify-content-center align-items-end'>
-                      {!isReadOnly && (values.outlet_current.length > 1) && (
-                        <button
-                          className='btn btn-secondary align-items-center'
-                          type='button'
-                          onClick={async () => {
-                            setFieldValue('remove_outlet_guid', values?.outlet_current?.map((item) => item.product_guid))
-                            setFieldValue('outlet_current', [])
-                          }}
-                        >
-                          Clear
                         </button>
                       )}
                     </div>
@@ -329,51 +275,54 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                               <th className='min-w-50px columnheader'>No</th>
                               <th className='min-w-150px columnheader'>Product</th>
-                              <th className='min-w-150px columnheader'>Code</th>
-                              <th className='min-w-150px columnheader'>Name</th>
-                              <th className='min-w-125px columnheader'>Category</th>
-                              <th className='min-w-150px columnheader'>Description</th>
+                              <th className='min-w-150px columnheader'>Max Quantity</th>
+                              <th className='min-w-150px columnheader'>Min Quantity</th>
+                              <th className='min-w-125px columnheader'>Status</th>
                               {!isReadOnly && <th className='min-w-40px columnheader'>Action</th>}
                             </tr>
                           </thead>
                           {/* end::Table head */}
                           {/* begin::Table body */}
                           <tbody>
-                            {values.outlet_current.map((item, index) => (
+                            {!isLoading ? productRelations?.map((item, index) => (
                               <tr key={index}>
                                 <td>
                                   <label>{index + 1}</label>
                                 </td>
                                 <td>
-                                  <img width={'50x'} height={'auto'} src={item.image} />
+                                  <label>{item.product?.name}</label>
                                 </td>
                                 <td>
-                                  <label>{item.code}</label>
+                                  <label>{item.maximum_quantity}</label>
                                 </td>
                                 <td>
-                                  <label>{item.name}</label>
+                                  <label>{item.minimum_quantity}</label>
                                 </td>
                                 <td>
-                                  <label>{item.category}</label>
-                                </td>
-                                <td>
-                                  <label>{item.description}</label>
+                                  <label>
+                                  <Toggle
+                                    // label="Is Active"
+                                    id={`isActive`}
+                                    checked={item.status}
+                                    onChange={handleUpdateItem(item)}
+                                  />
+                                  </label>
                                 </td>
                                 {!isReadOnly && (
                                   <td>
                                     <button
                                       type='button'
                                       data-repeater-delete=''
-                                      onClick={() => handleRemoveItem(index)}
+                                      onClick={() => handleRemoveItem(item?.id)}
                                       className='btn btn-sm btn-bg-light'
                                     >
                                       <KTIcon iconName='trash' className='fs-3 text-danger' />
-                                      {/* Delete */}
+                                      Delete
                                     </button>
                                   </td>
                                 )}
                               </tr>
-                            ))}
+                            )) : <Spinner className='mx-auto' animation='border' color='white' size='sm' />}
                           </tbody>
                           {/* end::Table body */}
                         </table>
@@ -386,23 +335,6 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
             </div>
           </div>
         </div>
-        {!isReadOnly && (
-          <div className='d-flex justify-content-end'>
-            <button
-              type='reset'
-              onClick={() => setItemId!(undefined!)}
-              className='btn btn-light me-3'
-              data-kt-users-modal-action='cancel'
-            >
-              Cancel
-            </button>
-            <button disabled={!values.employee_guid || !values.role || isLoading || isLoadingSubmit} type='submit' className='btn btn-primary'>
-              {isLoadingSubmit ? (
-                <Spinner animation='border' color='white' size='sm' />
-              ) : 'Save'}
-            </button>
-          </div>
-        )}
       </div>
     </form>
   )
