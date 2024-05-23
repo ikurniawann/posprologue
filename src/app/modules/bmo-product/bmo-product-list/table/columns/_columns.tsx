@@ -51,6 +51,13 @@ const bmoRawMaterialColumns: ReadonlyArray<Column<BmoProduct>> = [
   },
   {
     Header: (props) => (
+      <CustomHeader tableProps={props} title='Status' className='min-w-125px whitespace-nowrap' />
+    ),
+    accessor: 'status',
+    Cell: ({ ...props }) => <StringCell text={props.row.original.status || ''} />,
+  },
+  {
+    Header: (props) => (
       <CustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',

@@ -16,12 +16,13 @@ const BmoProductTable = () => {
   }, [pathname])
 
   const subTotal = useMemo(() => {
-    const total = form?.values?.raw_material?.reduce((sum, a) => {
-      const price = a?.raw_material?.raw?.price || 0
-      const sub = price * (a?.qty || 0)
+    const total =
+      form?.values?.raw_material?.reduce((sum, a) => {
+        const price = a?.raw_material?.raw?.price || 0
+        const sub = price * (a?.qty || 0)
 
-      return sum + sub
-    }, 0)
+        return sum + sub
+      }, 0) || 0
 
     return total
   }, [form?.values?.raw_material])
@@ -91,7 +92,13 @@ const BmoProductTable = () => {
                         <button
                           type='button'
                           className='btn btn-danger'
-                          onClick={() => remove(index)}
+                          onClick={() => {
+                            const copyDeleted = values.deleted?.slice(0) || []
+
+                            copyDeleted.push(raw)
+                            form.setFieldValue('deleted', copyDeleted)
+                            remove(index)
+                          }}
                         >
                           Delete
                         </button>
@@ -113,6 +120,7 @@ const BmoProductTable = () => {
               className='btn btn-primary mt-4'
               onClick={() =>
                 push({
+                  __isNew__: true,
                   raw_material: null,
                   qty: 0,
                 })

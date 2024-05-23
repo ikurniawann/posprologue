@@ -27,6 +27,7 @@ export type FilterBmoRawMaterial = {
 }
 
 export type BomRawMaterialResponse = BaseResponse<BmoRawMaterial[]>
+export type BomRawMaterialDetailResponse = BaseResponse<BmoRawMaterial>
 
 export const initialFilter: BaseRequest<FilterBmoRawMaterial> = {
   filter: {

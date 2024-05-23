@@ -74,6 +74,17 @@ const BmoProductPage = () => {
           }
         />
         <Route
+          path='/bill-of-material/edit/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addBmoProductBreadcrumbs}>
+                Edit Product Bill of Material
+              </PageTitle>
+              <BmoProductEditWrapper />
+            </>
+          }
+        />
+        <Route
           path='/bill-of-material/detail/:id'
           element={
             <>

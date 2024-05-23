@@ -51,7 +51,12 @@ const bmoRawMaterialColumns: ReadonlyArray<Column<BmoRawMaterial>> = [
       <CustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
     id: 'actions',
-    Cell: ({ ...props }) => <BmoRawMaterialActionsCell id={props.data[props.row.index].id} />,
+    Cell: ({ ...props }) => (
+      <BmoRawMaterialActionsCell
+        id={props.data[props.row.index].guid}
+        product={props.row.original}
+      />
+    ),
   },
 ]
 

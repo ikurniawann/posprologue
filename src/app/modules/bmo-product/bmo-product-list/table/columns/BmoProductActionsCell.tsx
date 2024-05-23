@@ -17,6 +17,7 @@ const BmoProductActionsCell: FC<Props> = ({ id = 'asdf', product }) => {
   // const {setItemIdForUpdate} = useListView()
   //   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
+  console.log({ product })
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -38,7 +39,7 @@ const BmoProductActionsCell: FC<Props> = ({ id = 'asdf', product }) => {
       return `/product/bill-of-material/edit/${id}`
     }
 
-    return `/product/bill-of-material/add?product_id=${product?.product_id}&product_name=${product?.product_name}&sku=${product?.product_variant_sku}&variant_name=${product?.product_variant_name}`
+    return `/product/bill-of-material/add?product_id=${product?.product_id}&product_name=${product?.product_name}&variant_id=${product?.product_variant_id}&sku=${product?.product_variant_sku}&variant_name=${product?.product_variant_name}`
   }, [id])
 
   return (

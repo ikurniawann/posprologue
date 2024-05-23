@@ -163,7 +163,7 @@ const ProductionRawMaterialInHouseForm = () => {
       onSuccess: (res: any) => {
         if (res?.response?.code === RESP.SUCCESS) {
           queryClient.invalidateQueries([])
-          toast.success('Production In House Raw Material berhasil dibuat')
+          toast.success('Production In House Raw Material berhasil diubah')
           navigate('/raw-material/production-raw-material-in-house/list')
         }
       },
