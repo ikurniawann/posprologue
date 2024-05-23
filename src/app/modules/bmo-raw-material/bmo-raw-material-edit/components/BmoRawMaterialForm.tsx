@@ -1,26 +1,38 @@
-import {mediaUpload} from '@/app/core/media/_requests'
-import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {FieldArray, FormikProvider, useFormik} from 'formik'
-import {useEffect, useMemo, useState} from 'react'
-import {useQuery} from 'react-query'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { FieldArray, FormikProvider, useFormik } from 'formik'
+import { useEffect, useMemo, useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
 import ReactQuill from 'react-quill'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import * as Yup from 'yup'
 // import {
 //   createBmoRawMaterial,
 //   getBmoRawMaterialById,
 //   updateBmoRawMaterial,
 // } from '../../core/_requests'
-import {toast} from 'react-toastify'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {priorities} from '../../core/_dummy'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import {BmoRawMaterialTable} from './BmoRawMaterialTable'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { toast } from 'react-toastify'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { priorities } from '../../core/_dummy'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { BmoRawMaterialTable } from './BmoRawMaterialTable'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import {
+  createBomRawMaterial,
+  createRawMaterialBomDetail,
+  deleteRawMaterialBomDetail,
+  getBomRawMaterial,
+  updateBomRawMaterial,
+  updateRawMaterialBomDetail,
+} from '../../core/_request'
+import { BomRawMaterialDetailResponse } from '../../core/_models'
 
 const collectionScheme = Yup.object().shape({
+  raw_material_id: Yup.string().notRequired(),
+  raw_material_name: Yup.string().notRequired(),
   raw_material: Yup.array().of(
     Yup.object().shape({
       raw_material: Yup.object().nullable(),
@@ -32,28 +44,13 @@ const collectionScheme = Yup.object().shape({
 })
 
 const collectionInitialValue = {
+  raw_material_id: '',
+  raw_material_name: '',
   hpp_before: 0,
   hpp: 0,
   raw_material: [
     {
-      raw_material: {
-        name: 'Arabika 1',
-        price: 5000,
-        unit: 'Kg',
-      },
-      qty: 0,
-      target: 1000,
-      amount: 13250000,
-      outstanding_qty: 0,
-      outstanding_amount: 0,
-      status: '',
-    },
-    {
-      raw_material: {
-        name: 'Arabika 2',
-        price: 5000,
-        unit: 'Kg',
-      },
+      raw_material: null,
       qty: 0,
       target: 1000,
       amount: 13250000,
@@ -67,48 +64,149 @@ const collectionInitialValue = {
 const BmoRawMaterialForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const {id} = useParams()
+  const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
+  const queryClient = useQueryClient()
 
-  const {pathname} = useLocation()
+  const { pathname } = useLocation()
+  const [param] = useSearchParams()
   const isReadOnly = useMemo(() => {
-    return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
+    return pathname.startsWith('/raw-material/bill-of-material/detail')
   }, [pathname])
 
   // const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
-  // const {data: response} = useQuery(
-  //   `${QUERIES.PRODUCT_CATEGORY_LIST}-category-${id}`,
-  //   () => {
-  //     return getBmoRawMaterialById(id)
-  //   },
-  //   {
-  //     cacheTime: 0,
-  //     enabled: enabledQuery,
-  //   }
-  // )
+  const { data: productData } = useQuery<BomRawMaterialDetailResponse>(
+    `${QUERIES.RAW_MATERIAL_BOM_LIST}-${id}`,
+    () => {
+      return getBomRawMaterial(id || '')
+    },
+    { enabled: enabledQuery }
+  )
+
+  const { mutate: createRawMaterialBom, isLoading: createRawMaterialBomLoading } = useMutation(
+    ['create-raw-material-bom'],
+    (data: any) => {
+      return createBomRawMaterial(data)
+    },
+    {
+      onSuccess: (res: BaseResponse<any>) => {
+        if (res?.response?.code === RESP.SUCCESS) {
+          queryClient.invalidateQueries([])
+          toast.success('Raw Material BoM berhasil dibuat')
+          navigate('/raw-material/bill-of-material/list')
+        }
+      },
+    }
+  )
+
+  const { mutate: updateRawMaterialBom, isLoading: updateRawMaterialBomLoading } = useMutation(
+    ['update-raw-material-bom'],
+    (data: any) => {
+      return updateBomRawMaterial(data.id, data)
+    },
+    {
+      onSuccess: (res: any) => {
+        if (res?.response?.code === RESP.SUCCESS) {
+          queryClient.invalidateQueries([])
+          toast.success('Product BoM berhasil diubah')
+          navigate('/raw-material/bill-of-material/list')
+        }
+      },
+      onError: (err) => {
+        console.error(err)
+      },
+    }
+  )
 
   const productionRawMaterialInHouseForm = useFormik({
     validationSchema: collectionScheme,
     initialValues: collectionInitialValue,
-    onSubmit: (values) => {
-      if (!id) {
-        // createBmoRawMaterial(values)
-        //   .then((data) => {
-        //     toast.success('Collection berhasil dibuat')
-        //     navigate('/master-data/product/collection/list')
-        //   })
-        //   .catch((err) => console.error(err))
-        // return
+    onSubmit: async (values: any) => {
+      const body: any = {
+        raw_material_id: values?.raw_material_id || param?.get('raw_material_id'),
+        raw_material_name: values?.raw_material_name || param?.get('raw_material_name'),
+        details: values.raw_material.map((x: any) => ({
+          raw_material_id: x.raw_material?.value,
+          raw_material_name: x.raw_material?.label,
+          raw_material_price: x.raw_material?.raw?.price || 0,
+          unit_large_id: x?.raw_material?.raw?.large_unit_id,
+          unit_large_name: x?.raw_material?.raw?.large_unit_name,
+          unit_type: 'small',
+          conversion: x?.raw_material?.raw?.conversion,
+          quantity: Number(x.qty),
+        })),
       }
 
-      // updateBmoRawMaterial(id, values)
-      //   .then((data) => {
-      //     toast.success('Collection berhasil diubah')
-      //     navigate('/master-data/product/collection/list')
-      //   })
-      //   .catch((err) => console.error(err))
+      if (!id) {
+        createRawMaterialBom(body)
+        return
+      }
+
+      body.id = id
+
+      const toCreate: any[] = [],
+        toUpdate: any[] = [],
+        toDelete: any[] = []
+      for (let raw of values?.raw_material) {
+        // check if there is a new item
+        if (raw?.__isNew__) {
+          toCreate.push({
+            raw_material_id: raw?.raw_material?.value,
+            raw_material_name: raw?.raw_material?.label,
+            raw_material_price: raw?.raw_material?.raw?.price,
+            quantity: Number(raw?.qty),
+            unit_type: 'small',
+            unit_large_id: raw?.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw?.raw_material?.raw?.large_unit_name,
+            conversion: raw?.raw_material?.raw?.conversion,
+          })
+        } else {
+          toUpdate.push({
+            // load data from get by id parent details (to ensure previous data like total_bom still exist)
+            ...raw?.from_details,
+            ...raw?.raw_material?.raw,
+            raw_material_bom_guid: raw?.guid,
+            unit_large_id: raw.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw.raw_material?.raw?.large_unit_name,
+            // guid: raw.guid,
+            quantity: Number(raw?.qty),
+          })
+        }
+      }
+
+      if (values?.deleted) {
+        for (let deleted of values.deleted) {
+          toDelete.push(deleted?.guid)
+        }
+      }
+
+      console.log({ values, body, toCreate, toUpdate, toDelete })
+
+      const promises: any = []
+
+      if (toCreate?.length) {
+        promises.push(
+          createRawMaterialBomDetail({
+            id_raw_material_bom: id,
+            details: toCreate,
+          })
+        )
+      }
+
+      if (toDelete?.length) {
+        promises.push(deleteRawMaterialBomDetail(id, { delete: toDelete }))
+      }
+
+      promises.push(updateRawMaterialBomDetail(id, { update: toUpdate }))
+
+      try {
+        await Promise.all(promises)
+        updateRawMaterialBom(body)
+      } catch (err) {
+        console.log(err)
+      }
     },
   })
 
@@ -123,44 +221,44 @@ const BmoRawMaterialForm = () => {
     touched,
   } = productionRawMaterialInHouseForm
 
-  // useEffect(() => {
-  //   if (response) {
-  //     const data = response?.response?.data
-  //     setValues({
-  //       name: data?.name || '',
-  //       code_collection: data?.code_collection || '',
-  //       image_thumbnail_url: data?.image_thumbnail_url || '',
-  //       description: data?.description || '',
-  //     })
-  //   }
-  // }, [response])
+  useEffect(() => {
+    if (productData?.response?.data) {
+      const data = productData?.response?.data
 
-  // useEffect(() => {
-  //   if (location?.pathname?.includes('/detail')) {
-  //     setIsReadOnly(true)
-  //   }
-  // }, [location])
-
-  const handleFileChange = async (event) => {
-    const file = event.target.files[0]
-    if (file) {
-      try {
-        setUploadLoading(true)
-        const res = await mediaUpload(file)
-
-        if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
-          // setSelectedFile({...selectedFile, preview: res?.data?.url})
-          setFieldValue('image_thumbnail_url', res?.data?.url)
-        }
-      } catch (error) {
-        console.error(error)
-      } finally {
-        setUploadLoading(false)
-      }
-    } else {
-      // setSelectedFile(null)
+      setValues({
+        raw_material_id: data?.raw_material_id || '',
+        raw_material_name: data?.name || '',
+        raw_material: data?.raw_material_bom_details?.map((x) => ({
+          qty: x.quantity,
+          guid: x.guid,
+          raw_material: {
+            label: x.raw_material_name,
+            value: x.raw_material_id,
+            raw: {
+              ...x,
+              large_unit_id: x.unit_large_id,
+              large_unit_name: x.unit_large_name,
+              unit_type: x.unit_type,
+              price: x.raw_material_price || 0,
+            },
+          },
+        })),
+      })
     }
-  }
+  }, [productData])
+
+  const subTotal = useMemo(() => {
+    const total =
+      values?.raw_material?.reduce((sum, a) => {
+        const price = (a?.raw_material as any)?.raw?.price || 0
+        const sub = price * (a?.qty || 0)
+
+        return sum + sub
+      }, 0) || 0
+    console.log({ total })
+
+    return total
+  }, [values?.raw_material])
 
   return (
     <FormikProvider value={productionRawMaterialInHouseForm}>
@@ -179,9 +277,19 @@ const BmoRawMaterialForm = () => {
                 {/* {isReadOnly && ( */}
                 <div className='col-12 col-lg-6 mb-10'>
                   <label className='form-label'>HPP Before</label>
-                  <InputGroup disabled={isReadOnly} value={'2'} />
+                  <InputGroup
+                    disabled={true}
+                    value={values.hpp_before}
+                    type='number'
+                    onChange={handleChange('hpp_before')}
+                  />
                   <label className='form-label mt-3'>HPP</label>
-                  <InputGroup disabled={isReadOnly} value={'15.000.000'} />
+                  <InputGroup
+                    disabled={true}
+                    value={subTotal}
+                    type='number'
+                    onChange={handleChange('hpp')}
+                  />
                 </div>
                 {/* )} */}
               </div>
@@ -205,4 +313,4 @@ const BmoRawMaterialForm = () => {
   )
 }
 
-export {BmoRawMaterialForm}
+export { BmoRawMaterialForm }

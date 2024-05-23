@@ -1,13 +1,16 @@
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {formatRupiah} from '@/app/utils'
-import {FieldArray, useFormikContext} from 'formik'
-import {useMemo} from 'react'
-import {useLocation} from 'react-router-dom'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import DropdownRawMaterial from '@/app/modules/production-raw-material-in-house/production-raw-material-in-house-edit/components/DropdownRawMaterial'
+import { formatRupiah } from '@/app/utils'
+import clsx from 'clsx'
+import { FieldArray, useFormikContext } from 'formik'
+import { useMemo } from 'react'
+import { useLocation } from 'react-router-dom'
 
 const BmoRawMaterialTable = () => {
   const form = useFormikContext<any>()
-  const {pathname} = useLocation()
+  const { handleBlur, values, errors } = form
+  const { pathname } = useLocation()
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
   }, [pathname])
@@ -16,7 +19,7 @@ const BmoRawMaterialTable = () => {
     <>
       <FieldArray
         name='raw_material'
-        render={({push, remove}) => (
+        render={({ push, remove }) => (
           <>
             <table
               className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -32,32 +35,65 @@ const BmoRawMaterialTable = () => {
                 </tr>
               </thead>
               <tbody>
-                {form?.values?.raw_material?.map((raw, index) => (
-                  <tr>
-                    <td>{index + 1}</td>
-                    <td>
-                      <DropdownSelect />
-                    </td>
-                    <td className='w-225px'>
-                      <div className='row p-0'>
-                        <InputGroup className='target-qty col' />
-                        <div className='col' style={{marginTop: 2}}>
-                          <DropdownSelect />
+                {form?.values?.raw_material?.map((raw, index) => {
+                  console.log({ raw })
+                  const price = raw?.raw_material?.raw?.price || 0
+                  const sub = price * (raw?.qty || 0)
+                  return (
+                    <tr>
+                      <td>{index + 1}</td>
+                      <td>
+                        <DropdownRawMaterial
+                          value={raw?.raw_material}
+                          onChange={(newValue: any) =>
+                            form.setFieldValue(`raw_material.${index}.raw_material`, newValue)
+                          }
+                        />
+                      </td>
+                      <td className='w-225px'>
+                        <div className='d-flex flex-row gap-3'>
+                          <div className='d-flex'>
+                            <div className='input-group'>
+                              <input
+                                type='text'
+                                className={clsx('form-control', {
+                                  'is-invalid': Boolean(errors?.details?.[index]?.quantity),
+                                })}
+                                aria-label='Quantity'
+                                aria-describedby='qty'
+                                disabled={!Boolean(raw?.raw_material)}
+                                onBlur={handleBlur(`raw_material.[${index}].qty`)}
+                                value={(values?.raw_material?.[index]?.qty || '').toString()}
+                                onChange={(e) =>
+                                  form.setFieldValue(`raw_material.${index}.qty`, e.target.value)
+                                }
+                              />
+                              <span className='input-group-text' style={{ fontSize: 12 }} id='qty'>
+                                {raw?.raw_material?.raw?.large_unit_name || 'unit'}
+                              </span>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </td>
-                    <td className='w-225px text-right'>1.700</td>
-                    <td style={{maxWidth: 'max-content', whiteSpace: 'nowrap'}}>
-                      <button
-                        type='button'
-                        className='btn btn-danger'
-                        onClick={() => remove(index)}
-                      >
-                        Delete
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className='w-225px text-right'>{formatRupiah(sub)}</td>
+                      <td style={{ maxWidth: 'max-content', whiteSpace: 'nowrap' }}>
+                        <button
+                          type='button'
+                          className='btn btn-danger'
+                          onClick={() => {
+                            const copyDeleted = values.deleted?.slice(0) || []
+
+                            copyDeleted.push(raw)
+                            form.setFieldValue('deleted', copyDeleted)
+                            remove(index)
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
             <button
@@ -65,6 +101,7 @@ const BmoRawMaterialTable = () => {
               className='btn btn-primary'
               onClick={() =>
                 push({
+                  __isNew__: true,
                   raw_material: null,
                   qty: 0,
                 })
@@ -79,4 +116,4 @@ const BmoRawMaterialTable = () => {
   )
 }
 
-export {BmoRawMaterialTable}
+export { BmoRawMaterialTable }

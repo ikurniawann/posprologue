@@ -8,7 +8,7 @@ import BmoRawMaterialEditWrapper from './bmo-raw-material-edit/BmoRawMaterialEdi
 const bmoRawMaterialBreadcrumbs: Array<PageLink> = [
   {
     title: 'Raw Material Bill of Material',
-    path: '/raw-material/bmo-raw-material/list',
+    path: '/raw-material/bill-of-material/list',
     isSeparator: false,
     isActive: false,
   },
@@ -23,7 +23,7 @@ const bmoRawMaterialBreadcrumbs: Array<PageLink> = [
 const addBmoRawMaterialBreadcrumbs: Array<PageLink> = [
   {
     title: 'Raw Material Bill of Material',
-    path: '/raw-material/bmo-raw-material/list',
+    path: '/raw-material/bill-of-material/list',
     isSeparator: false,
     isActive: false,
   },
@@ -35,7 +35,7 @@ const addBmoRawMaterialBreadcrumbs: Array<PageLink> = [
   },
   {
     title: 'Raw Material Bill of Material List',
-    path: '/raw-material/bmo-raw-material/list',
+    path: '/raw-material/bill-of-material/list',
     isSeparator: false,
     isActive: false,
   },
@@ -52,7 +52,7 @@ const BmoRawMaterialPage = () => {
     <Routes>
       <Route element={<Outlet />}>
         <Route
-          path='/bmo-raw-material/list'
+          path='/bill-of-material/list'
           element={
             <>
               <PageTitle breadcrumbs={bmoRawMaterialBreadcrumbs}>
@@ -63,7 +63,7 @@ const BmoRawMaterialPage = () => {
           }
         />
         <Route
-          path='/bmo-raw-material/add'
+          path='/bill-of-material/add'
           element={
             <>
               <PageTitle breadcrumbs={addBmoRawMaterialBreadcrumbs}>
@@ -74,7 +74,18 @@ const BmoRawMaterialPage = () => {
           }
         />
         <Route
-          path='/bmo-raw-material/detail/:id'
+          path='/bill-of-material/edit/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addBmoRawMaterialBreadcrumbs}>
+                Edit Product Bill of Material
+              </PageTitle>
+              <BmoRawMaterialEditWrapper />
+            </>
+          }
+        />
+        <Route
+          path='/bill-of-material/detail/:id'
           element={
             <>
               <PageTitle breadcrumbs={addBmoRawMaterialBreadcrumbs}>
@@ -84,7 +95,7 @@ const BmoRawMaterialPage = () => {
             </>
           }
         />
-        <Route index element={<Navigate to='/bmo-raw-material/list' />} />
+        <Route index element={<Navigate to='/bill-of-material/list' />} />
       </Route>
     </Routes>
   )

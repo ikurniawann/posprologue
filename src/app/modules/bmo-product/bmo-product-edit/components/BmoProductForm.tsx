@@ -78,7 +78,6 @@ const BmoProductForm = () => {
 
   const { pathname } = useLocation()
   const [param] = useSearchParams()
-  console.log({ param: param.get('product_id') })
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
   }, [pathname])
@@ -87,13 +86,12 @@ const BmoProductForm = () => {
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
   const { data: productData } = useQuery<BomProductDetailResponse>(
-    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE}-${id}`,
+    `${QUERIES.PRODUCT_BOM_LIST}-${id}`,
     () => {
       return getBomProduct(id || '')
     },
     { enabled: enabledQuery }
   )
-  console.log({ productData })
 
   // const {data: response} = useQuery(
   //   `${QUERIES.PRODUCT_CATEGORY_LIST}-category-${id}`,
@@ -245,7 +243,6 @@ const BmoProductForm = () => {
     setFieldValue,
     touched,
   } = productBomForm
-  console.log({ values })
 
   useEffect(() => {
     if (productData?.response?.data) {
