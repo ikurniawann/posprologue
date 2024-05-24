@@ -17,6 +17,7 @@ import { getProductionInHouseRawMaterialList } from '../../core/_request'
 const ProductionRawMaterialInHouseTable = () => {
   //   const products = useQueryResponseData()
   const { state } = useProductionRawMaterialInHouseRequest()
+  console.log({ state })
   const { data: productionData, isLoading } = useQuery(
     `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE}-${JSON.stringify(state)}`,
     () => {

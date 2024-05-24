@@ -1,14 +1,14 @@
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon} from '@/_metronic/helpers'
-import {useEffect, useState} from 'react'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
+import { useEffect, useState } from 'react'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {initialFilter} from '../../../core/_models'
-import moment, {Moment} from 'moment'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { initialFilter } from '../../../core/_models'
+import moment, { Moment } from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
-import {priorities, statuses} from '../../../core/_dummy'
+import { priorities, statuses } from '../../../core/_dummy'
 
 const BmoRawMaterialListFilter = () => {
   // const {updateState} = useQueryRequest()
@@ -66,7 +66,7 @@ const BmoRawMaterialListFilter = () => {
         {/* begin::Content */}
         <div className='px-7 py-5 row' data-kt-user-table-filter='form'>
           <div className='mb-10 col-12'>
-            <label className='form-label fs-6 fw-bold'>SKU Variant:</label>
+            <label className='form-label fs-6 fw-bold'>Raw Material:</label>
             <input
               type='text'
               className='form-control form-control-solid'
@@ -106,4 +106,4 @@ const BmoRawMaterialListFilter = () => {
   )
 }
 
-export {BmoRawMaterialListFilter}
+export { BmoRawMaterialListFilter }
