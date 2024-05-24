@@ -61,6 +61,7 @@ const QUERIES = {
   REPORT_BILLING_CLIENT: 'report-billing-client',
   PRODUCTION_RAW_MATERIAL_IN_HOUSE: 'production-raw-material-in-house',
   PRODUCTION_RAW_MATERIAL_IN_HOUSE_DETAIL: 'production-raw-material-in-house-detail',
+  PRODUCTION_RAW_MATERIAL_IN_HOUSE_PROCESS: 'production-raw-material-in-house-process',
   PRODUCT_MODIFIERS_LIST: 'product-modifiers-list',
   PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PARTIAL:
     'production-raw-material-in-house-summary-partial',
@@ -80,4 +81,4 @@ const DATE_FORMAT = {
   BASE: 'yyyy-MM-DD[T]HH:mm:ss[Z]',
 }
 
-export { QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT }
+export {QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT}

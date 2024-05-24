@@ -13,6 +13,7 @@ import Creatable, {CreatableProps} from 'react-select/creatable'
 export type OptionType = {
   label: string
   value: any
+  other?: any
 }
 
 export type Additional = {
