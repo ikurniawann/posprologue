@@ -44,9 +44,9 @@ const ProductionRawMaterialInHouseFormTable = () => {
                     <td>{index + 1}</td>
                     <td className='w-225px whitespace-nowrap'>{raw.raw_material?.label}</td>
                     <td className='w-225px'>
-                      {formatRupiah(raw.raw_material?.raw?.target_qty || 0)}
+                      {formatRupiah(raw.raw_material?.raw?.total_cost || 0)}
                     </td>
-                    <td className='w-225px'>{`${raw.raw_material?.raw?.total_cost}/${raw.raw_material?.raw?.unit_large_name}`}</td>
+                    <td className='w-225px'>{`${raw.raw_material?.raw?.target_qty}/${raw.raw_material?.raw?.unit_large_name}`}</td>
                     <td className='w-225px'>{`${raw.raw_material?.raw?.target_amount}/${raw.raw_material?.raw?.unit_large_name}`}</td>
                     <td className='w-225px'>{`${raw.raw_material?.raw?.outstanding_qty}`}</td>
                     <td className='w-225px'>{`${raw.raw_material?.raw?.outstanding_amount}`}</td>
