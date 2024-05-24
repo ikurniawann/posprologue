@@ -172,6 +172,7 @@ const BmoRawMaterialForm = () => {
             unit_large_name: raw.raw_material?.raw?.large_unit_name,
             // guid: raw.guid,
             quantity: Number(raw?.qty),
+            unit_type: 'small'
           })
         }
       }

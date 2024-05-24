@@ -447,8 +447,8 @@ const ProductionRawMaterialInHouseForm = () => {
                       <div className='position-relative w-100'>
                         <span className={clsx('form-control w-100 pe-10')} style={{ zIndex: 1 }}>
                           {values.date
-                            ? moment(values.date).format('DD MMMM yyyy hh:mm A')
-                            : moment().local().format('DD MMMM yyyy 00:00') + ' AM'}
+                            ? moment(values.date).format('DD MMMM yyyy')
+                            : moment().local().format('DD MMMM yyyy')}
                         </span>
                         <input
                           type='text'
@@ -472,8 +472,8 @@ const ProductionRawMaterialInHouseForm = () => {
                       <div className='position-relative w-100'>
                         <span className={clsx('form-control w-100 pe-10')} style={{ zIndex: 1 }}>
                           {values.due_date
-                            ? moment(values.due_date).format('DD MMMM yyyy hh:mm A')
-                            : moment().local().format('DD MMMM yyyy 00:00') + ' AM'}
+                            ? moment(values.due_date).format('DD MMMM yyyy')
+                            : moment().local().format('DD MMMM yyyy')}
                         </span>
                         <input
                           type='text'
@@ -497,8 +497,8 @@ const ProductionRawMaterialInHouseForm = () => {
                       <div className='position-relative w-100'>
                         <span className={clsx('form-control w-100 pe-10')} style={{ zIndex: 1 }}>
                           {values.delivery_date
-                            ? moment(values.delivery_date).format('DD MMMM yyyy hh:mm A')
-                            : moment().local().format('DD MMMM yyyy 00:00') + ' AM'}
+                            ? moment(values.delivery_date).format('DD MMMM yyyy')
+                            : moment().local().format('DD MMMM yyyy')}
                         </span>
                         <input
                           type='text'
