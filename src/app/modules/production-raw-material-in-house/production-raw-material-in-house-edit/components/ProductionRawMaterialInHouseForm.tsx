@@ -229,6 +229,8 @@ const ProductionRawMaterialInHouseForm = () => {
             raw_material_name: raw?.raw_material?.label,
             target_qty: Number(raw?.qty),
             unit_type: 'small',
+            unit_large_id: raw.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw.raw_material?.raw?.large_unit_name,
           })
         } else {
           toUpdate.push({
