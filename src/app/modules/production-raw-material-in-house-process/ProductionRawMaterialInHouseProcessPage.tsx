@@ -43,7 +43,7 @@ const ProductionRawMaterialInHouseProcessPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={productionRawMaterialInHouseProcessBreadcrumbs}>
-                Production In House Raw Material List
+                Production In House Raw Material Process List
               </PageTitle>
               <ProductionRawMaterialInHouseProcessList />
             </>
@@ -54,18 +54,18 @@ const ProductionRawMaterialInHouseProcessPage = () => {
           element={
             <>
               <PageTitle breadcrumbs={productionRawMaterialInHouseProcessBreadcrumbs}>
-                Production In House Raw Material List
+                Production In House Raw Material Process List
               </PageTitle>
               <ProductionRawMaterialInHouseProcessDetailWrapper />
             </>
           }
         />
         <Route
-          path='/production-raw-material-in-house-process/add'
+          path='/production-raw-material-in-house-process/add/:parent_id/:id'
           element={
             <>
               <PageTitle breadcrumbs={addProcutionRawMaterialInHouseProcess}>
-                Production In House Raw Material Add
+                Production In House Raw Material Process Add
               </PageTitle>
               <ProductionRawMaterialInHouseProcessAddWrapper />
             </>
