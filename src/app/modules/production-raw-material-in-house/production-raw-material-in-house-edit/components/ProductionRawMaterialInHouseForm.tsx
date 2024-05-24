@@ -39,7 +39,7 @@ import {
   ProductionRawMaterialInHouseDetailResponse,
   ProductionRawMaterialInHouseProductDetailResponse,
 } from '../../core/_models'
-import { capitalizeEachWord } from '@/app/utils'
+import { capitalizeEachWord, formatRupiah } from '@/app/utils'
 
 const collectionScheme = Yup.object().shape({
   outlet: Yup.object().required('Outlet is required').typeError('Outlet is required'),
@@ -280,6 +280,7 @@ const ProductionRawMaterialInHouseForm = () => {
   })
 
   const { values, errors, handleSubmit, setValues, setFieldValue } = productionRawMaterialInHouseForm
+  console.log({ values })
 
   useEffect(() => {
     if (productionData?.response?.data) {
@@ -447,7 +448,12 @@ const ProductionRawMaterialInHouseForm = () => {
                     }}
                     customInput={
                       <div className='position-relative w-100'>
-                        <span className={clsx('form-control w-100 pe-10')} style={{ zIndex: 1 }}>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            disabled: isReadOnly,
+                          })}
+                          style={{ zIndex: 1 }}
+                        >
                           {values.date
                             ? moment(values.date).format('DD MMMM yyyy')
                             : moment().local().format('DD MMMM yyyy')}
@@ -472,7 +478,12 @@ const ProductionRawMaterialInHouseForm = () => {
                     }}
                     customInput={
                       <div className='position-relative w-100'>
-                        <span className={clsx('form-control w-100 pe-10')} style={{ zIndex: 1 }}>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            disabled: isReadOnly,
+                          })}
+                          style={{ zIndex: 1 }}
+                        >
                           {values.due_date
                             ? moment(values.due_date).format('DD MMMM yyyy')
                             : moment().local().format('DD MMMM yyyy')}
@@ -497,7 +508,12 @@ const ProductionRawMaterialInHouseForm = () => {
                     }}
                     customInput={
                       <div className='position-relative w-100'>
-                        <span className={clsx('form-control w-100 pe-10')} style={{ zIndex: 1 }}>
+                        <span
+                          className={clsx('form-control w-100 pe-10', {
+                            disabled: isReadOnly,
+                          })}
+                          style={{ zIndex: 1 }}
+                        >
                           {values.delivery_date
                             ? moment(values.delivery_date).format('DD MMMM yyyy')
                             : moment().local().format('DD MMMM yyyy')}
@@ -534,9 +550,12 @@ const ProductionRawMaterialInHouseForm = () => {
                 {isReadOnly && (
                   <div className='col-12 col-lg-6 mb-10'>
                     <label className='form-label'>Total Items</label>
-                    <InputGroup disabled={isReadOnly} value={'2'} />
+                    <InputGroup disabled={isReadOnly} value={values.raw_material?.length || 0} />
                     <label className='form-label mt-3'>Subtotal</label>
-                    <InputGroup disabled={isReadOnly} value={'15.000.000'} />
+                    <InputGroup
+                      disabled={isReadOnly}
+                      value={formatRupiah(productionData?.response?.data?.subtotal || 0)}
+                    />
                   </div>
                 )}
               </div>

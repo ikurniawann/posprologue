@@ -1,5 +1,5 @@
 import moment from 'moment'
-import {FC, ReactNode} from 'react'
+import { FC, ReactNode } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 
 type Props = {
@@ -31,12 +31,14 @@ const SingleDatePicker: FC<Props> = ({
     <DateRangePicker
       ref={pickerRef}
       initialSettings={{
+        className: 'bg-primary',
         singleDatePicker: true,
         showDropdowns: true,
         startDate,
         timePicker: timePicker ?? false,
         minDate: minDate,
-        maxDate: maxDate
+        maxDate: maxDate,
+        disabled: disabled,
       }}
       onCallback={onCallback}
     >
@@ -55,4 +57,4 @@ const SingleDatePicker: FC<Props> = ({
   )
 }
 
-export {SingleDatePicker}
+export { SingleDatePicker }

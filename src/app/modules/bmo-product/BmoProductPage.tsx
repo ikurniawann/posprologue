@@ -1,5 +1,5 @@
 import { PageLink, PageTitle } from '@/_metronic/layout/core'
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { Navigate, Outlet, Route, Routes, useSearchParams } from 'react-router-dom'
 import { BmoProductList } from './bmo-product-list/BmoProductList'
 import BmoProductEditWrapper from './bmo-product-edit/BmoProductEdit'
 // import ProductCategoryEditWrapper from './product-category-edit/ProductCategoryEdit'
@@ -75,14 +75,7 @@ const BmoProductPage = () => {
         />
         <Route
           path='/bill-of-material/edit/:id'
-          element={
-            <>
-              <PageTitle breadcrumbs={addBmoProductBreadcrumbs}>
-                Edit Product Bill of Material
-              </PageTitle>
-              <BmoProductEditWrapper />
-            </>
-          }
+          element={<Detail title='Edit Product Bill of Material' />}
         />
         <Route
           path='/bill-of-material/detail/:id'
@@ -98,6 +91,19 @@ const BmoProductPage = () => {
         <Route index element={<Navigate to='/product/bill-of-material/list' />} />
       </Route>
     </Routes>
+  )
+}
+
+const Detail = ({ title }: { title: string }) => {
+  const [param] = useSearchParams()
+
+  return (
+    <>
+      <PageTitle breadcrumbs={addBmoProductBreadcrumbs}>
+        {`${title} (${param.get('product_name')})`}
+      </PageTitle>
+      <BmoProductEditWrapper />
+    </>
   )
 }
 

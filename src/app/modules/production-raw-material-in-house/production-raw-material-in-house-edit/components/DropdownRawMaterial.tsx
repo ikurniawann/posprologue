@@ -34,7 +34,13 @@ export default function DropdownRawMaterial({ value, onChange }) {
           },
         })) || []
 
-      return { options, hasMore: page < (data?.response?.total_page || 0) }
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 0),
+        additional: {
+          page: page + 1,
+        },
+      }
     } catch (error) {
       console.error(error)
       return []

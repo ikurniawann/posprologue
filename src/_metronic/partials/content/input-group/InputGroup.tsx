@@ -1,5 +1,11 @@
 import clsx from 'clsx'
-import {ChangeEventHandler, FC, FocusEventHandler, HTMLInputTypeAttribute} from 'react'
+import {
+  CSSProperties,
+  ChangeEventHandler,
+  FC,
+  FocusEventHandler,
+  HTMLInputTypeAttribute,
+} from 'react'
 
 type Props = {
   label?: string | undefined
@@ -15,6 +21,7 @@ type Props = {
   required?: boolean
   disabled?: boolean
   className?: string
+  style?: CSSProperties
 }
 
 const InputGroup: FC<Props> = ({
@@ -31,6 +38,7 @@ const InputGroup: FC<Props> = ({
   required = true,
   disabled,
   className,
+  style,
 }) => {
   return (
     <>
@@ -45,6 +53,7 @@ const InputGroup: FC<Props> = ({
         onBlur={onBlur}
         readOnly={readOnly}
         disabled={disabled}
+        style={style}
       />
       {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
     </>
@@ -84,4 +93,4 @@ const InputGroupFilled: FC<Props> = ({
   )
 }
 
-export {InputGroup, InputGroupFilled}
+export { InputGroup, InputGroupFilled }

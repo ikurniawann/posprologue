@@ -36,7 +36,7 @@ const BmoProductActionsCell: FC<Props> = ({ id = 'asdf', product }) => {
 
   const redirectTo = useMemo(() => {
     if (Boolean(id)) {
-      return `/product/bill-of-material/edit/${id}`
+      return `/product/bill-of-material/edit/${id}?product_name=${product?.product_name}`
     }
 
     return `/product/bill-of-material/add?product_id=${product?.product_id}&product_name=${product?.product_name}&variant_id=${product?.product_variant_id}&sku=${product?.product_variant_sku}&variant_name=${product?.product_variant_name}`

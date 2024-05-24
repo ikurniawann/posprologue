@@ -23,6 +23,11 @@
   &.form-control-flush {
     @include input-reset();
   }
+
+  &.disabled {
+    background-color: var(--#{$prefix}gray-200);
+    color: var(--#{$prefix}gray-500);
+  }
 }
 
 // Solid style
