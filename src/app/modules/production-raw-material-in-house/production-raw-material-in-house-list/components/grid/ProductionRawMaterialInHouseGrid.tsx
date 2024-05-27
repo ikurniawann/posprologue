@@ -1,15 +1,15 @@
-import { KTCard, QUERIES } from '@/_metronic/helpers'
-import { useProductionRawMaterialInHouseRequest } from '../../../core/_store'
-import { useQuery } from 'react-query'
-import { summaryFinished, summaryPartial, summaryProcess } from '../../../core/_request'
-import { useMemo } from 'react'
-import { formatRupiah } from '@/app/utils'
+import {KTCard, QUERIES} from '@/_metronic/helpers'
+import {useProductionRawMaterialInHouseRequest} from '../../../core/_store'
+import {useQuery} from 'react-query'
+import {summaryFinished, summaryPartial, summaryProcess} from '../../../core/_request'
+import {useMemo} from 'react'
+import {formatRupiah} from '@/app/utils'
 import moment from 'moment'
 
 const ProductionRawMaterialInHouseGrid = () => {
-  const { state } = useProductionRawMaterialInHouseRequest()
+  const {state} = useProductionRawMaterialInHouseRequest()
 
-  const { data: summaryProcessData } = useQuery(
+  const {data: summaryProcessData} = useQuery(
     `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PROCESS}-${JSON.stringify(state)}`,
     () => {
       return summaryProcess({
@@ -24,10 +24,10 @@ const ProductionRawMaterialInHouseGrid = () => {
       return summaryProcessData?.response?.data
     }
 
-    return { count: 0, grand_total: 0 }
+    return {count: 0, grand_total: 0}
   }, [summaryProcessData])
 
-  const { data: summaryPartialData } = useQuery(
+  const {data: summaryPartialData} = useQuery(
     `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PARTIAL}-${JSON.stringify(state)}`,
     () => {
       return summaryPartial({
@@ -42,10 +42,10 @@ const ProductionRawMaterialInHouseGrid = () => {
       return summaryPartialData?.response?.data
     }
 
-    return { count: 0, grand_total: 0 }
+    return {count: 0, grand_total: 0}
   }, [summaryPartialData])
 
-  const { data: summaryFinishedData } = useQuery(
+  const {data: summaryFinishedData} = useQuery(
     `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_FINISHED}-${JSON.stringify(state)}`,
     () => {
       return summaryFinished({
@@ -60,7 +60,7 @@ const ProductionRawMaterialInHouseGrid = () => {
       return summaryFinishedData?.response?.data
     }
 
-    return { count: 0, grand_total: 0 }
+    return {count: 0, grand_total: 0}
   }, [summaryFinishedData])
 
   return (
@@ -70,7 +70,7 @@ const ProductionRawMaterialInHouseGrid = () => {
           <div className='d-flex flex-row align-items-center'>
             <i className='bi bi-repeat fs-1' />
             <div className='d-flex flex-column align-items-end w-100'>
-              <p className='mb-0'>In Process</p>
+              <span className='mb-3 badge badge-primary'>In Process</span>
               <h3>IDR {formatRupiah(gridSummaryProcess?.grand_total || 0)}</h3>
               <p className='mb-0'>from {gridSummaryProcess?.count || 0} documents</p>
             </div>
@@ -82,7 +82,7 @@ const ProductionRawMaterialInHouseGrid = () => {
           <div className='d-flex flex-row align-items-center'>
             <i className='bi bi-credit-card fs-1' />
             <div className='d-flex flex-column align-items-end w-100'>
-              <p className='mb-0'>Partial</p>
+              <p className='mb-3 badge badge-warning'>Partial</p>
               <h3>IDR {formatRupiah(gridSummaryPartial?.grand_total || 0)}</h3>
               <p className='mb-0'>from {gridSummaryPartial?.count || 0} documents</p>
             </div>
@@ -94,7 +94,7 @@ const ProductionRawMaterialInHouseGrid = () => {
           <div className='d-flex flex-row align-items-center'>
             <i className='bi bi-currency-dollar fs-1' />
             <div className='d-flex flex-column align-items-end w-100'>
-              <p className='mb-0'>Finished</p>
+              <p className='mb-3 badge badge-success'>Finished</p>
               <h3>IDR {formatRupiah(gridSummaryFinished?.grand_total || 0)}</h3>
               <p className='mb-0'>from {gridSummaryFinished?.count || 0} documents</p>
             </div>
@@ -105,4 +105,4 @@ const ProductionRawMaterialInHouseGrid = () => {
   )
 }
 
-export { ProductionRawMaterialInHouseGrid }
+export {ProductionRawMaterialInHouseGrid}

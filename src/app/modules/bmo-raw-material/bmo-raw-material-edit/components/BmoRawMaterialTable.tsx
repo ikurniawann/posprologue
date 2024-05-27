@@ -1,16 +1,16 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import DropdownRawMaterial from '@/app/modules/production-raw-material-in-house/production-raw-material-in-house-edit/components/DropdownRawMaterial'
-import { formatRupiah } from '@/app/utils'
+import {formatRupiah} from '@/app/utils'
 import clsx from 'clsx'
-import { FieldArray, useFormikContext } from 'formik'
-import { useMemo } from 'react'
-import { useLocation } from 'react-router-dom'
+import {FieldArray, useFormikContext} from 'formik'
+import {useMemo} from 'react'
+import {useLocation} from 'react-router-dom'
 
 const BmoRawMaterialTable = () => {
   const form = useFormikContext<any>()
-  const { handleBlur, values, errors } = form
-  const { pathname } = useLocation()
+  const {handleBlur, values, errors} = form
+  const {pathname} = useLocation()
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
   }, [pathname])
@@ -19,7 +19,7 @@ const BmoRawMaterialTable = () => {
     <>
       <FieldArray
         name='raw_material'
-        render={({ push, remove }) => (
+        render={({push, remove}) => (
           <>
             <table
               className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -29,6 +29,7 @@ const BmoRawMaterialTable = () => {
                 <tr>
                   <th>No</th>
                   <th>Raw Material</th>
+                  <th>Price</th>
                   <th>Quantity</th>
                   <th>Subtotal</th>
                   <th>Action</th>
@@ -36,7 +37,7 @@ const BmoRawMaterialTable = () => {
               </thead>
               <tbody>
                 {form?.values?.raw_material?.map((raw, index) => {
-                  console.log({ raw })
+                  console.log({raw})
                   const price = raw?.raw_material?.raw?.price || 0
                   const sub = price * (raw?.qty || 0)
                   return (
@@ -50,6 +51,7 @@ const BmoRawMaterialTable = () => {
                           }
                         />
                       </td>
+                      <td className='w-225px text-right'>{formatRupiah(price)}</td>
                       <td className='w-225px'>
                         <div className='d-flex flex-row gap-3'>
                           <div className='d-flex'>
@@ -68,7 +70,7 @@ const BmoRawMaterialTable = () => {
                                   form.setFieldValue(`raw_material.${index}.qty`, e.target.value)
                                 }
                               />
-                              <span className='input-group-text' style={{ fontSize: 12 }} id='qty'>
+                              <span className='input-group-text' style={{fontSize: 12}} id='qty'>
                                 {raw?.raw_material?.raw?.large_unit_name || 'unit'}
                               </span>
                             </div>
@@ -76,7 +78,7 @@ const BmoRawMaterialTable = () => {
                         </div>
                       </td>
                       <td className='w-225px text-right'>{formatRupiah(sub)}</td>
-                      <td style={{ maxWidth: 'max-content', whiteSpace: 'nowrap' }}>
+                      <td style={{maxWidth: 'max-content', whiteSpace: 'nowrap'}}>
                         <button
                           type='button'
                           className='btn btn-danger'
@@ -116,4 +118,4 @@ const BmoRawMaterialTable = () => {
   )
 }
 
-export { BmoRawMaterialTable }
+export {BmoRawMaterialTable}

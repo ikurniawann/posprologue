@@ -1,5 +1,5 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
 export type BmoRawMaterial = {
   hpp?: number
@@ -16,14 +16,8 @@ export type BmoRawMaterial = {
 }
 
 export type FilterBmoRawMaterial = {
-  set_code_category?: boolean
-  code_category?: string
-  set_name?: boolean
-  name?: string
-  set_description?: boolean
-  description?: string
-  set_order_number?: boolean
-  order_number?: number
+  set_raw_material_name?: boolean
+  raw_material_name?: string
 }
 
 export type BomRawMaterialResponse = BaseResponse<BmoRawMaterial[]>
@@ -31,14 +25,8 @@ export type BomRawMaterialDetailResponse = BaseResponse<BmoRawMaterial>
 
 export const initialFilter: BaseRequest<FilterBmoRawMaterial> = {
   filter: {
-    set_code_category: false,
-    code_category: '',
-    set_name: false,
-    name: '',
-    set_description: false,
-    description: '',
-    set_order_number: false,
-    order_number: 0,
+    set_raw_material_name: false,
+    raw_material_name: '',
   },
   limit: 10,
   page: 1,
