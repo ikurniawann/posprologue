@@ -1,6 +1,6 @@
-import { PageLink, PageTitle } from '@/_metronic/layout/core'
-import { Navigate, Outlet, Route, Routes, useSearchParams } from 'react-router-dom'
-import { BmoProductList } from './bmo-product-list/BmoProductList'
+import {PageLink, PageTitle} from '@/_metronic/layout/core'
+import {Navigate, Outlet, Route, Routes, useSearchParams} from 'react-router-dom'
+import {BmoProductList} from './bmo-product-list/BmoProductList'
 import BmoProductEditWrapper from './bmo-product-edit/BmoProductEdit'
 // import ProductCategoryEditWrapper from './product-category-edit/ProductCategoryEdit'
 // import {ProductCategoryListWrapper} from './product-category-list/ProductCategoryList'
@@ -64,14 +64,7 @@ const BmoProductPage = () => {
         />
         <Route
           path='/bill-of-material/add'
-          element={
-            <>
-              <PageTitle breadcrumbs={addBmoProductBreadcrumbs}>
-                Add Product Bill of Material (Americano)
-              </PageTitle>
-              <BmoProductEditWrapper />
-            </>
-          }
+          element={<Detail title='Edit Product Bill of Material' />}
         />
         <Route
           path='/bill-of-material/edit/:id'
@@ -79,14 +72,7 @@ const BmoProductPage = () => {
         />
         <Route
           path='/bill-of-material/detail/:id'
-          element={
-            <>
-              <PageTitle breadcrumbs={addBmoProductBreadcrumbs}>
-                Detail Product Bill of Material
-              </PageTitle>
-              <BmoProductEditWrapper />
-            </>
-          }
+          element={<Detail title='Detail Product Bill of Material' />}
         />
         <Route index element={<Navigate to='/product/bill-of-material/list' />} />
       </Route>
@@ -94,7 +80,7 @@ const BmoProductPage = () => {
   )
 }
 
-const Detail = ({ title }: { title: string }) => {
+const Detail = ({title}: {title: string}) => {
   const [param] = useSearchParams()
 
   return (

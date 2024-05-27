@@ -3,24 +3,30 @@ import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useEffect, useState} from 'react'
 // import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
+import {useRawMaterialBomRequest} from '../../../core/_store'
 
 const BmoRawMaterialListSearchComponent = () => {
-  // const {updateState} = useQueryRequest()
+  const {state, updateState} = useRawMaterialBomRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
   // ... so that we aren't hitting our API rapidly.
-  const debouncedSearchTerm = useDebounce(searchTerm, 150)
+  const debouncedSearchTerm = useDebounce(searchTerm, 500)
   // Effect for API call
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({
-        //   filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)},
-        //   page: 1,
-        //   ...updateState,
-        // })
+        updateState({
+          ...state,
+          filter: {
+            ...state.filter,
+            raw_material_name: searchTerm,
+            set_raw_material_name: Boolean(searchTerm),
+          },
+          page: 1,
+          // ...updateState,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

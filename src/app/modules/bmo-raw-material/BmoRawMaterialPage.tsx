@@ -1,6 +1,6 @@
-import { PageLink, PageTitle } from '@/_metronic/layout/core'
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
-import { BmoRawMaterialList } from './bmo-raw-material-list/BmoRawMaterialList'
+import {PageLink, PageTitle} from '@/_metronic/layout/core'
+import {Navigate, Outlet, Route, Routes, useSearchParams} from 'react-router-dom'
+import {BmoRawMaterialList} from './bmo-raw-material-list/BmoRawMaterialList'
 import BmoRawMaterialEditWrapper from './bmo-raw-material-edit/BmoRawMaterialEdit'
 // import ProductCategoryEditWrapper from './product-category-edit/ProductCategoryEdit'
 // import {ProductCategoryListWrapper} from './product-category-list/ProductCategoryList'
@@ -66,10 +66,7 @@ const BmoRawMaterialPage = () => {
           path='/bill-of-material/add'
           element={
             <>
-              <PageTitle breadcrumbs={addBmoRawMaterialBreadcrumbs}>
-                Add Raw Material Bill of Material (Americano)
-              </PageTitle>
-              <BmoRawMaterialEditWrapper />
+              <Detail title='Edit Raw Material Bill of Material' />
             </>
           }
         />
@@ -77,10 +74,7 @@ const BmoRawMaterialPage = () => {
           path='/bill-of-material/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addBmoRawMaterialBreadcrumbs}>
-                Edit Product Bill of Material
-              </PageTitle>
-              <BmoRawMaterialEditWrapper />
+              <Detail title='Edit Raw Material Bill of Material' />
             </>
           }
         />
@@ -88,16 +82,26 @@ const BmoRawMaterialPage = () => {
           path='/bill-of-material/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addBmoRawMaterialBreadcrumbs}>
-                Detail Raw Material Bill of Material
-              </PageTitle>
-              <BmoRawMaterialEditWrapper />
+              <Detail title='Detail Raw Material Bill of Material' />
             </>
           }
         />
         <Route index element={<Navigate to='/bill-of-material/list' />} />
       </Route>
     </Routes>
+  )
+}
+
+const Detail = ({title}: {title: string}) => {
+  const [param] = useSearchParams()
+
+  return (
+    <>
+      <PageTitle breadcrumbs={addBmoRawMaterialBreadcrumbs}>
+        {`${title} (${param.get('raw_material_name')})`}
+      </PageTitle>
+      <BmoRawMaterialEditWrapper />
+    </>
   )
 }
 
