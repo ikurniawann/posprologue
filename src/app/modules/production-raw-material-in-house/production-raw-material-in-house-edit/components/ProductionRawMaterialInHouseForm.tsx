@@ -1,28 +1,28 @@
-import { mediaUpload } from '@/app/core/media/_requests'
-import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { useEffect, useMemo, useState } from 'react'
-import { useMutation, useQuery, useQueryClient } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {useEffect, useMemo, useState} from 'react'
+import {useMutation, useQuery, useQueryClient} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
 // import {
 //   createProductionRawMaterialInHouse,
 //   getProductionRawMaterialInHouseById,
 //   updateProductionRawMaterialInHouse,
 // } from '../../core/_requests'
-import { toast } from 'react-toastify'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { priorities } from '../../core/_dummy'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { ProductionRawMaterialInHouseFormTable } from './ProductionRawMaterialInHouseFormTable'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilter as initialFilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
-import { getEmployees } from '@/app/modules/human-resources/employee/core/_requests'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {toast} from 'react-toastify'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {priorities} from '../../core/_dummy'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {ProductionRawMaterialInHouseFormTable} from './ProductionRawMaterialInHouseFormTable'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {initialFilter as initialFilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
+import {getEmployees} from '@/app/modules/human-resources/employee/core/_requests'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import moment from 'moment'
 import clsx from 'clsx'
 import {
@@ -39,7 +39,7 @@ import {
   ProductionRawMaterialInHouseDetailResponse,
   ProductionRawMaterialInHouseProductDetailResponse,
 } from '../../core/_models'
-import { capitalizeEachWord, formatRupiah } from '@/app/utils'
+import {capitalizeEachWord, formatRupiah} from '@/app/utils'
 
 const collectionScheme = Yup.object().shape({
   outlet: Yup.object().required('Outlet is required').typeError('Outlet is required'),
@@ -87,10 +87,10 @@ const ProductionRawMaterialInHouseForm = () => {
   const location = useLocation()
   const queryClient = useQueryClient()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
 
-  const { pathname } = useLocation()
+  const {pathname} = useLocation()
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
   }, [pathname])
@@ -119,12 +119,12 @@ const ProductionRawMaterialInHouseForm = () => {
     }
   }, [id])
 
-  const { data: productionData } = useQuery<ProductionRawMaterialInHouseDetailResponse>(
+  const {data: productionData} = useQuery<ProductionRawMaterialInHouseDetailResponse>(
     `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE}-${id}`,
     () => {
       return getProductionInHouseRawMaterialDetail(id || '')
     },
-    { enabled: enabledQuery }
+    {enabled: enabledQuery}
   )
 
   // const { data: productionDetailData } = useQuery<ProductionRawMaterialInHouseProductDetailResponse>(
@@ -135,7 +135,7 @@ const ProductionRawMaterialInHouseForm = () => {
   //   { enabled: enabledQuery && Boolean(productionDetailsRequest) }
   // )
 
-  const { mutate: createProduction, isLoading: createProductionLoading } = useMutation(
+  const {mutate: createProduction, isLoading: createProductionLoading} = useMutation(
     ['create-production'],
     (data: any) => {
       return createProductionInHouseRawMaterial(data)
@@ -154,7 +154,7 @@ const ProductionRawMaterialInHouseForm = () => {
     }
   )
 
-  const { mutate: updateProduction, isLoading: updateProductionLoading } = useMutation(
+  const {mutate: updateProduction, isLoading: updateProductionLoading} = useMutation(
     ['update-production'],
     (data: any) => {
       return updateProductionInHouseRawMaterial(data.id, data)
@@ -190,14 +190,6 @@ const ProductionRawMaterialInHouseForm = () => {
         status_production: 'draft',
         status_priority: values?.priority?.value,
         details: values?.raw_material?.map((raw: any) => {
-          // const unitType = Object.keys(raw?.raw_material?.raw).reduce((value, obj) => {
-          //   if (raw?.raw_material?.raw?.[obj] === raw?.unit?.value) {
-          //     value = obj?.replaceAll('_unit_id', '')
-          //   }
-          //
-          //   return value
-          // }, '')
-
           return {
             raw_material_id: raw?.raw_material?.value,
             raw_material_name: raw?.raw_material?.label,
@@ -211,6 +203,18 @@ const ProductionRawMaterialInHouseForm = () => {
       }
 
       if (!id) {
+        body.details = values?.raw_material?.map((raw: any) => {
+          return {
+            raw_material_id: raw?.raw_material?.value,
+            raw_material_name: raw?.raw_material?.label,
+            unit_type: 'small',
+            unit_large_id: raw?.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw?.raw_material?.raw?.large_unit_name,
+            target_qty: Number(raw?.qty),
+            conversion: raw?.raw_material?.raw?.conversion,
+            outstanding_qty: Number(raw?.qty),
+          }
+        })
         createProduction(body)
         return
       }
@@ -252,7 +256,7 @@ const ProductionRawMaterialInHouseForm = () => {
         }
       }
 
-      console.log({ values, body, toCreate, toUpdate, toDelete })
+      console.log({values, body, toCreate, toUpdate, toDelete})
       const promises: any = []
 
       if (toCreate?.length) {
@@ -265,10 +269,10 @@ const ProductionRawMaterialInHouseForm = () => {
       }
 
       if (toDelete?.length) {
-        promises.push(deleteProductionInHouseRawMaterialDetail({ delete: toDelete }))
+        promises.push(deleteProductionInHouseRawMaterialDetail({delete: toDelete}))
       }
 
-      promises.push(updateProductionInHouseRawMaterialDetail({ update: toUpdate }))
+      promises.push(updateProductionInHouseRawMaterialDetail({update: toUpdate}))
 
       try {
         await Promise.all(promises)
@@ -279,15 +283,15 @@ const ProductionRawMaterialInHouseForm = () => {
     },
   })
 
-  const { values, errors, handleSubmit, setValues, setFieldValue } = productionRawMaterialInHouseForm
-  console.log({ values })
+  const {values, errors, handleSubmit, setValues, setFieldValue} = productionRawMaterialInHouseForm
+  console.log({values})
 
   useEffect(() => {
     if (productionData?.response?.data) {
       const data = productionData?.response?.data
       setValues({
-        outlet: { label: data?.outlet_name, value: data?.outlet_id },
-        pic: { label: data?.pic_name, value: data?.pic_id },
+        outlet: {label: data?.outlet_name, value: data?.outlet_id},
+        pic: {label: data?.pic_name, value: data?.pic_id},
         priority: {
           label: capitalizeEachWord(data?.status_priority || ''),
           value: data?.status_priority,
@@ -301,7 +305,7 @@ const ProductionRawMaterialInHouseForm = () => {
           guid: x.guid,
           from_details: x,
           raw_material: {
-            raw: { ...x, large_unit_id: x.unit_large_id, large_unit_name: x.unit_large_name },
+            raw: {...x, large_unit_id: x.unit_large_id, large_unit_name: x.unit_large_name},
             label: x.raw_material_name,
             value: x.raw_material_id,
           },
@@ -331,7 +335,7 @@ const ProductionRawMaterialInHouseForm = () => {
   //   }
   // }, [productionDetailData])
 
-  const loadOutlet: any = async (inputValue: any, _, { page }: any) => {
+  const loadOutlet: any = async (inputValue: any, _, {page}: any) => {
     try {
       const requestBody: typeof initialFilterOutlet = {
         ...initialFilterOutlet,
@@ -355,14 +359,14 @@ const ProductionRawMaterialInHouseForm = () => {
           // job_level: item?.level?.guid,
         })) || []
 
-      return { options, hasMore: page < (data?.response?.total_page || 0) }
+      return {options, hasMore: page < (data?.response?.total_page || 0)}
     } catch (error) {
       console.error(error)
       return []
     }
   }
 
-  const loadPic: any = async (inputValue: any, _, { page }: any) => {
+  const loadPic: any = async (inputValue: any, _, {page}: any) => {
     try {
       const requestBody: typeof initialFilterEmployee = {
         ...initialFilterEmployee,
@@ -385,7 +389,7 @@ const ProductionRawMaterialInHouseForm = () => {
         // job_level: item?.level?.guid,
       }))
 
-      return { options, hasMore: page < (data?.response?.total_page || 0) }
+      return {options, hasMore: page < (data?.response?.total_page || 0)}
     } catch (error) {
       console.error(error)
       return []
@@ -430,7 +434,7 @@ const ProductionRawMaterialInHouseForm = () => {
                   <label className='form-label'>Priority</label>
                   <DropdownSelect
                     placeholder='Select Priority'
-                    options={priorities.map((x) => ({ label: x, value: x.toLowerCase() }))}
+                    options={priorities.map((x) => ({label: x, value: x.toLowerCase()}))}
                     isDisabled={isReadOnly}
                     value={values.priority}
                     onChange={(newValue: any) => setFieldValue('priority', newValue)}
@@ -452,7 +456,7 @@ const ProductionRawMaterialInHouseForm = () => {
                           className={clsx('form-control w-100 pe-10', {
                             disabled: isReadOnly,
                           })}
-                          style={{ zIndex: 1 }}
+                          style={{zIndex: 1}}
                         >
                           {values.date
                             ? moment(values.date).format('DD MMMM yyyy')
@@ -461,7 +465,7 @@ const ProductionRawMaterialInHouseForm = () => {
                         <input
                           type='text'
                           className='position-absolute form-control w-100 h-100 pe-10'
-                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                           disabled={isReadOnly}
                         />
                       </div>
@@ -482,7 +486,7 @@ const ProductionRawMaterialInHouseForm = () => {
                           className={clsx('form-control w-100 pe-10', {
                             disabled: isReadOnly,
                           })}
-                          style={{ zIndex: 1 }}
+                          style={{zIndex: 1}}
                         >
                           {values.due_date
                             ? moment(values.due_date).format('DD MMMM yyyy')
@@ -491,7 +495,7 @@ const ProductionRawMaterialInHouseForm = () => {
                         <input
                           type='text'
                           className='position-absolute form-control w-100 h-100 pe-10'
-                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                           disabled={isReadOnly}
                         />
                       </div>
@@ -512,7 +516,7 @@ const ProductionRawMaterialInHouseForm = () => {
                           className={clsx('form-control w-100 pe-10', {
                             disabled: isReadOnly,
                           })}
-                          style={{ zIndex: 1 }}
+                          style={{zIndex: 1}}
                         >
                           {values.delivery_date
                             ? moment(values.delivery_date).format('DD MMMM yyyy')
@@ -521,7 +525,7 @@ const ProductionRawMaterialInHouseForm = () => {
                         <input
                           type='text'
                           className='position-absolute form-control w-100 h-100 pe-10'
-                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                           readOnly={isReadOnly}
                           disabled={isReadOnly}
                         />
@@ -582,4 +586,4 @@ const ProductionRawMaterialInHouseForm = () => {
   )
 }
 
-export { ProductionRawMaterialInHouseForm }
+export {ProductionRawMaterialInHouseForm}
