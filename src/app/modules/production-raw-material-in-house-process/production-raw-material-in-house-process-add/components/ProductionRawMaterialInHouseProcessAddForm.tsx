@@ -205,7 +205,10 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
     }
   }, [parent_id, id, productionData, processData])
 
-  console.log('formik', formik.values)
+  // useEffect(() => {
+  //   console.log('Production Data:', productionData)
+  //   console.log('Process Data:', processData)
+  // }, [productionData, processData])
 
   return (
     <FormikProvider value={formik}>

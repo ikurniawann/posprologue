@@ -96,8 +96,8 @@ export function HeaderWrapper() {
         <Link to='/'>
           <img
             alt='Logo'
-            src={toAbsoluteUrl('/media/logos/logo-alaya.png')}
-            className='h-25px h-lg-25px'
+            src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+            className='h-15px h-lg-15px'
             style={{filter: 'brightness(0) invert(1)'}}
           />
         </Link>
