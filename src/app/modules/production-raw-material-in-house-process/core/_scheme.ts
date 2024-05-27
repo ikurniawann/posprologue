@@ -79,4 +79,19 @@ const collectionInitialValue: InHousePayload = {
   remarks: '',
 }
 
-export {collectionScheme, collectionInitialValue}
+const inHouseProcessInitialValue: InHouseProcess = {
+  process_id: '',
+  process_name: '',
+  pic_processing_id: '',
+  pic_processing_name: '',
+  supplier_id: '',
+  supplier_name: '',
+  start_date: new Date().toString(),
+  due_date: new Date().toString(),
+  duration: 0,
+  status_process: '',
+  bom: [],
+  overhead: [],
+}
+
+export {collectionScheme, collectionInitialValue, inHouseProcessInitialValue}

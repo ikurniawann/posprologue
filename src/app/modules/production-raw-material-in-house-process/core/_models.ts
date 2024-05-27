@@ -228,8 +228,6 @@ export interface BillOfMaterial {
   unit_large_name: string
   unit_type: string
   conversion: number
-  target_qty: number
-  actual_qty: number
   raw_material_price: number
   qty_requirement: number
   qty_outstanding: number
@@ -299,6 +297,7 @@ export interface InHouse {
 }
 
 export type InHouseReponse = BaseResponse<InHouse>
+export type InHouseProcessAddRequest = InHousePayload
 export type SupplierResponse = BaseResponse<Array<Supplier>>
 export type EmployeeQueryResponse = BaseResponse<Array<Employee>>
 export type RawMaterialQueryResponse = BaseResponse<Array<RawMaterial>>

@@ -13,10 +13,15 @@ import {useEffect, useState} from 'react'
 import {useQuery} from 'react-query'
 import {useParams} from 'react-router-dom'
 import {InHousePayload, InHouseProcess, InHouseReponse} from '../../core/_models'
-import {getInHouseDetail} from '../../core/_request'
-import {collectionInitialValue, collectionScheme} from '../../core/_scheme'
+import {getInHouseDetail, postInHouseProcess} from '../../core/_request'
+import {
+  collectionInitialValue,
+  collectionScheme,
+  inHouseProcessInitialValue,
+} from '../../core/_scheme'
 import ProductionRawMaterialInHouseProcessAddTable from './ProductionRawMaterialInHouseProcessAddTable'
 import ProductionRawMaterialInHouseProcessWizard from './ProductionRawMaterialInHouseProcessWizard'
+import {toast} from 'react-toastify'
 
 const ProductionRawMaterialInHouseProcessAddForm = () => {
   const [processList, setProcessList] = useState<InHouseProcess[]>([])
@@ -26,10 +31,35 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
   const [processOptions, setProcessOptions] = useState<any>([])
 
   const formik = useFormik<InHousePayload>({
-    validationSchema: collectionScheme,
+    // validationSchema: collectionScheme, // Uncomment if necessary
     initialValues: collectionInitialValue,
-    onSubmit: (values) => {
-      console.log('REQUEST: ', values)
+    onSubmit: async (values) => {
+      let request = {
+        ...values,
+        process: values.process.map((process) => ({
+          ...process,
+          start_date: process.start_date
+            ? moment(process.start_date).format('YYYY-MM-DD HH:mm:ss')
+            : moment().format('YYYY-MM-DD HH:mm:ss'),
+          due_date: process.due_date
+            ? moment(process.due_date).format('YYYY-MM-DD HH:mm:ss')
+            : moment().format('YYYY-MM-DD HH:mm:ss'),
+          status_process: 'in process',
+        })),
+      }
+
+      try {
+        await postInHouseProcess(request)
+        setWizardInitiate(false)
+        setProcessList([])
+        formik.resetForm()
+        setCurrentStep(0)
+        handleResetBomAndOverhead()
+        toast.success('Process added successfully')
+      } catch (error) {
+        console.error(error)
+        toast.error('Failed to add process')
+      }
     },
   })
 
@@ -68,21 +98,14 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
   }
 
   const handleAddProcess = () => {
-    const newProcess: InHouseProcess = {
-      process_id: '',
-      process_name: '',
-      pic_processing_id: '',
-      pic_processing_name: '',
-      supplier_id: '',
-      supplier_name: '',
-      start_date: '',
-      due_date: '',
-      duration: 0,
-      status_process: '',
-      bom: [],
-      overhead: [],
-    }
+    const newProcess: InHouseProcess = inHouseProcessInitialValue
     setProcessList([...processList, newProcess])
+  }
+
+  const handleDeleteProcess = (index: number) => {
+    const updatedProcesses = processList.filter((_, idx) => idx !== index)
+    setProcessList(updatedProcesses)
+    formik.setFieldValue('process', updatedProcesses)
   }
 
   const handleProcessChange = (selectedOption: any, index: number) => {
@@ -104,21 +127,32 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
     formik.setFieldValue('process', updatedProcesses)
   }
 
-  // Updated handleNextStep to account for the new summary step
   const handleNextStep = () => {
     if (currentStep < processList.length) {
       setCurrentStep(currentStep + 1)
     }
   }
 
-  // Updated handlePreviousStep to reset wizard if at the first step
+  const handleResetBomAndOverhead = () => {
+    const updatedProcesses = formik.values.process.map((process) => ({
+      ...process,
+      bom: [],
+      overhead: [],
+    }))
+    formik.setValues({
+      ...formik.values,
+      process: updatedProcesses,
+    })
+  }
+
   const handlePreviousStep = () => {
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1)
     } else {
+      handleResetBomAndOverhead()
       setWizardInitiate(false)
       setProcessList([])
-      formik.setValues(collectionInitialValue)
+      formik.setFieldValue('process', [])
     }
   }
 
@@ -155,9 +189,23 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
         ...formik.values,
         production_raw_material_in_house_detail_id: id,
         production_raw_material_in_house_id: parent_id,
+        outlet_id: productionData?.response?.data?.outlet_id || '',
+        outlet_name: productionData?.response?.data?.outlet_name || '',
+        raw_material_id: processData?.response?.data?.raw_material_id || '',
+        raw_material_name: processData?.response?.data?.raw_material_name || '',
+        unit_large_id: processData?.response?.data?.unit_large_id || '',
+        unit_large_name: processData?.response?.data?.unit_large_name || '',
+        unit_type: processData?.response?.data?.unit_type || '',
+        conversion: processData?.response?.data?.conversion || 0,
+        target_qty: processData?.response?.data?.target_qty || 0,
+        actual_qty: processData?.response?.data?.actual_qty || 0,
+        outstanding_qty: processData?.response?.data?.outstanding_qty || 0,
+        total_cost_custom: processData?.response?.data?.total_cost_custom || 0,
       })
     }
-  }, [parent_id, id])
+  }, [parent_id, id, productionData, processData])
+
+  console.log('formik', formik.values)
 
   return (
     <FormikProvider value={formik}>
@@ -243,7 +291,7 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
                 <div className='card-body'>
                   <h3>Process</h3>
                   {processList.map((process, index) => (
-                    <div key={index} className='mb-3'>
+                    <div key={index} className='mb-3 d-flex'>
                       <DropdownSelect
                         options={processOptions.filter(
                           (option) => !processList.map((p) => p.process_id).includes(option.value)
@@ -260,7 +308,18 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
                         onChange={(selectedOption: OptionType) =>
                           handleProcessChange(selectedOption, index)
                         }
+                        className='flex-grow-1'
                       />
+
+                      {processList[index].process_id && (
+                        <button
+                          type='button'
+                          className='btn btn-danger ms-3'
+                          onClick={() => handleDeleteProcess(index)}
+                        >
+                          Delete
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -291,6 +350,7 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
             currentStep={currentStep}
             handleNextStep={handleNextStep}
             handlePreviousStep={handlePreviousStep}
+            handleResetBomAndOverhead={handleResetBomAndOverhead}
             formik={formik}
           />
         )}

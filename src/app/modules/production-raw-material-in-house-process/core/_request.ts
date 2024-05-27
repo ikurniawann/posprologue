@@ -6,13 +6,17 @@ import {
   FilterEmployee,
   FilterRawMaterial,
   FilterSupplier,
+  InHouseProcessAddRequest,
   InHouseReponse,
   RawMaterialQueryResponse,
   SupplierResponse,
 } from './_models'
 
 const RAW_MATERIAL_SERVICE = '/raw-material-services'
-const PRODUCTION_IN_HOUSE_RM_DETAIL = '/production/raw-material/in-house/detail'
+const PRODUCTION_IN_HOUSE_RM = `${RAW_MATERIAL_SERVICE}/production/raw-material/in-house`
+const PRODUCTION_IN_HOUSE_RM_DETAIL = `${PRODUCTION_IN_HOUSE_RM}/detail`
+const PRODUCTION_IN_HOUSE_RM_PROCESS = `${PRODUCTION_IN_HOUSE_RM}/process`
+const PRODUCTION_IN_HOUSE_RM_PROCESS_ADD = `${PRODUCTION_IN_HOUSE_RM_PROCESS}/new`
 
 const SUPPLIER_URL = '/product-services/production-raw-material/supplier'
 const SUPPLIER_LIST_URL = `${SUPPLIER_URL}/list`
@@ -25,8 +29,16 @@ const GET_RAW_MATERIALS = `${RAW_MATERIAL_API_URL}/list`
 
 export const getInHouseDetail = (id: string): Promise<InHouseReponse> => {
   return axios
-    .get(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_DETAIL}/${id}`)
+    .get(`${PRODUCTION_IN_HOUSE_RM_DETAIL}/${id}`)
     .then((d: AxiosResponse<InHouseReponse>) => d.data)
+}
+
+export const postInHouseProcess = (
+  body: InHouseProcessAddRequest
+): Promise<InHouseProcessAddRequest> => {
+  return axios
+    .post(PRODUCTION_IN_HOUSE_RM_PROCESS_ADD, body)
+    .then((d: AxiosResponse<InHouseProcessAddRequest>) => d.data)
 }
 
 export const getSuppliers = (body: BaseRequest<FilterSupplier>): Promise<SupplierResponse> => {

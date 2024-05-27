@@ -2,7 +2,7 @@ import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownS
 import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import {FormikProps} from 'formik'
 import moment from 'moment'
-import React, {useMemo} from 'react'
+import React, {useEffect, useMemo} from 'react'
 import {SingleValue} from 'react-select'
 import {InHouseProcess} from '../../core/_models'
 import {DropdownPic} from './DropdownPic'
@@ -15,6 +15,7 @@ interface WizardProps {
   currentStep: number
   handlePreviousStep: () => void
   handleNextStep: () => void
+  handleResetBomAndOverhead: () => void
   formik: FormikProps<any>
 }
 
@@ -23,6 +24,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
   currentStep,
   handlePreviousStep,
   handleNextStep,
+  handleResetBomAndOverhead,
   formik,
 }) => {
   const currentProcess: InHouseProcess = formik.values.process[currentStep]
@@ -67,7 +69,18 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
       return (
         total +
         process.bom.reduce((sum, bom) => {
-          return sum + (bom.target_qty * bom.raw_material_price || 0)
+          return sum + (bom.qty_requirement * bom.raw_material_price || 0)
+        }, 0)
+      )
+    }, 0)
+  }, [formik.values.process])
+
+  const calculateTotalQtyRequirement = useMemo(() => {
+    return formik.values.process.reduce((total, process) => {
+      return (
+        total +
+        process.bom.reduce((subTotal, item) => {
+          return subTotal + (item.qty_requirement || 0)
         }, 0)
       )
     }, 0)
@@ -78,7 +91,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
       return (
         total +
         process.overhead.reduce((sum, overhead) => {
-          return sum + (overhead.overhead_cost_perqty || 0)
+          return sum + (calculateTotalQtyRequirement * overhead.overhead_cost_perqty || 0)
         }, 0)
       )
     }, 0)
@@ -155,9 +168,10 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                   <div className='d-flex align-items-center position-relative w-100'>
                     <SingleDatePicker
                       startDate={moment().format('MM/DD/yyyy')}
-                      onCallback={(date) =>
-                        handleChange({start_date: moment(date).format('YYYY-MM-DDTHH:mm:ssZ')})
-                      }
+                      onCallback={(date) => {
+                        const formattedDate = moment(date).format('YYYY-MM-DD HH:mm:ss')
+                        handleChange({start_date: formattedDate})
+                      }}
                       placeholder='Select Join Date'
                       customInput={
                         <div className='position-relative w-100'>
@@ -185,9 +199,10 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                   <div className='d-flex align-items-center position-relative w-100'>
                     <SingleDatePicker
                       startDate={moment().format('MM/DD/yyyy')}
-                      onCallback={(date) =>
-                        handleChange({due_date: moment(date).format('YYYY-MM-DDTHH:mm:ssZ')})
-                      }
+                      onCallback={(date) => {
+                        const formattedDate = moment(date).format('YYYY-MM-DD HH:mm:ss')
+                        handleChange({due_date: formattedDate})
+                      }}
                       minDate={
                         currentProcess.start_date ? moment(currentProcess.start_date) : moment()
                       }
@@ -225,11 +240,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                       <tr>
                         <th>#</th>
                         <th>Item</th>
-                        <th>Target Quantity</th>
-                        <th>Actual Quantity</th>
-                        <th>Requirement</th>
-                        <th>Outstanding</th>
-                        <th>Sent</th>
+                        <th>Quantity</th>
                         <th>Price</th>
                         <th>Sub-Total</th>
                         <th>Action</th>
@@ -258,7 +269,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                                 updatedBom[index].unit_large_id = value?.other?.large_unit_id ?? ''
                                 updatedBom[index].unit_large_name =
                                   value?.other?.large_unit_name ?? ''
-                                updatedBom[index].unit_type = value?.other?.unit_type ?? ''
+                                updatedBom[index].unit_type = 'large'
                                 updatedBom[index].conversion = value?.other?.conversion ?? ''
                                 handleChange({bom: updatedBom})
                               }}
@@ -269,102 +280,12 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                               <input
                                 type='number'
                                 className='form-control rounded-0 rounded-start'
-                                value={bomItem.target_qty}
-                                onChange={(e) => {
-                                  const updatedBom = [...currentProcess.bom]
-                                  updatedBom[index].target_qty = Number(e.target.value)
-                                  handleChange({bom: updatedBom})
-                                }}
-                              />
-                              {bomItem.unit_large_name ? (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  {bomItem.unit_large_name}
-                                </span>
-                              ) : (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  Unit
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className='min-w-250px'>
-                            <div className='d-flex'>
-                              <input
-                                type='number'
-                                className='form-control rounded-0 rounded-start'
-                                value={bomItem.actual_qty}
-                                onChange={(e) => {
-                                  const updatedBom = [...currentProcess.bom]
-                                  updatedBom[index].actual_qty = Number(e.target.value)
-                                  handleChange({bom: updatedBom})
-                                }}
-                              />
-                              {bomItem.unit_large_name ? (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  {bomItem.unit_large_name}
-                                </span>
-                              ) : (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  Unit
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className='min-w-250px'>
-                            <div className='d-flex'>
-                              <input
-                                type='number'
-                                className='form-control rounded-0 rounded-start'
                                 value={bomItem.qty_requirement}
                                 onChange={(e) => {
                                   const updatedBom = [...currentProcess.bom]
                                   updatedBom[index].qty_requirement = Number(e.target.value)
-                                  handleChange({bom: updatedBom})
-                                }}
-                              />
-                              {bomItem.unit_large_name ? (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  {bomItem.unit_large_name}
-                                </span>
-                              ) : (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  Unit
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className='min-w-250px'>
-                            <div className='d-flex'>
-                              <input
-                                type='number'
-                                className='form-control rounded-0 rounded-start'
-                                value={bomItem.qty_outstanding}
-                                onChange={(e) => {
-                                  const updatedBom = [...currentProcess.bom]
-                                  updatedBom[index].qty_outstanding = Number(e.target.value)
-                                  handleChange({bom: updatedBom})
-                                }}
-                              />
-                              {bomItem.unit_large_name ? (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  {bomItem.unit_large_name}
-                                </span>
-                              ) : (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  Unit
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className='min-w-250px'>
-                            <div className='d-flex'>
-                              <input
-                                type='number'
-                                className='form-control rounded-0 rounded-start'
-                                value={bomItem.qty_sent}
-                                onChange={(e) => {
-                                  const updatedBom = [...currentProcess.bom]
-                                  updatedBom[index].qty_sent = Number(e.target.value)
+                                  updatedBom[index].qty_outstanding = 0
+                                  updatedBom[index].qty_sent = 0
                                   handleChange({bom: updatedBom})
                                 }}
                               />
@@ -400,9 +321,9 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                             <div className='d-flex'>
                               <input
                                 value={
-                                  bomItem.target_qty
+                                  bomItem.qty_requirement
                                     ? formatThousand(
-                                        bomItem.target_qty * bomItem.raw_material_price
+                                        bomItem.qty_requirement * bomItem.raw_material_price
                                       )
                                     : 0
                                 }
@@ -432,15 +353,15 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                           <td colSpan={3} scope='row' className='fw-bold text-center'>
                             Total
                           </td>
-                          <td colSpan={7} className='text-center fw-bold'>
+                          <td colSpan={3} className='text-center fw-bold'>
                             <div className='d-flex'>
                               <input
                                 value={formatThousand(
                                   currentProcess.bom.reduce(
                                     (acc: number, curr: any) =>
                                       acc +
-                                      (curr.target_qty
-                                        ? curr.target_qty * curr.raw_material_price
+                                      (curr.qty_requirement && curr.raw_material_price
+                                        ? curr.qty_requirement * curr.raw_material_price
                                         : 0),
                                     0
                                   )
@@ -514,6 +435,8 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                               onChange={(e) => {
                                 const updatedOverhead = [...currentProcess.overhead]
                                 updatedOverhead[index].overhead_cost_perqty = Number(e.target.value)
+                                updatedOverhead[index].total_overhead_cost =
+                                  calculateTotalQtyRequirement * overheadItem.overhead_cost_perqty
                                 handleChange({overhead: updatedOverhead})
                               }}
                             />
@@ -523,7 +446,10 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                               <input
                                 value={
                                   overheadItem.overhead_cost_perqty
-                                    ? formatThousand(overheadItem.overhead_cost_perqty)
+                                    ? formatThousand(
+                                        calculateTotalQtyRequirement *
+                                          overheadItem.overhead_cost_perqty
+                                      )
                                     : 0
                                 }
                                 className='form-control rounded-0 rounded-start'
@@ -559,7 +485,9 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                                   currentProcess.overhead.reduce(
                                     (acc: number, curr: any) =>
                                       acc +
-                                      (curr.overhead_cost_perqty ? curr.overhead_cost_perqty : 0),
+                                      (curr.overhead_cost_perqty
+                                        ? calculateTotalQtyRequirement * curr.overhead_cost_perqty
+                                        : 0),
                                     0
                                   )
                                 )}
@@ -588,7 +516,14 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
               <button
                 type='button'
                 className={`btn btn-${currentStep <= 0 ? 'secondary' : 'danger'}`}
-                onClick={handlePreviousStep}
+                onClick={() => {
+                  if (currentStep <= 0) {
+                    handleResetBomAndOverhead()
+                    handlePreviousStep()
+                  } else {
+                    handlePreviousStep()
+                  }
+                }}
               >
                 {currentStep <= 0 ? 'Cancel' : 'Previous'}
               </button>
@@ -644,7 +579,14 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                 type='button'
                 className='btn btn-success'
                 onClick={() => {
-                  formik.handleSubmit()
+                  formik
+                    .submitForm()
+                    .then(() => {
+                      console.log('Submit form completed')
+                    })
+                    .catch((err) => {
+                      console.error('Submit form error: ', err)
+                    })
                 }}
               >
                 Finish
