@@ -1,7 +1,7 @@
-import { KTIcon } from '@/_metronic/helpers'
-import { Link } from 'react-router-dom'
+import {KTIcon} from '@/_metronic/helpers'
+import {Link} from 'react-router-dom'
 // import {useListView} from '../../../core/ListViewProvider'
-import { BmoProductListFilter } from './BmoProductListFilter'
+import {BmoProductListFilter} from './BmoProductListFilter'
 
 const BmoProductListToolbar = () => {
   // const {setItemIdForUpdate} = useListView()
@@ -9,11 +9,7 @@ const BmoProductListToolbar = () => {
     // setItemIdForUpdate(null)
   }
 
-  return (
-    <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <BmoProductListFilter />
-    </div>
-  )
+  return <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'></div>
 }
 
-export { BmoProductListToolbar }
+export {BmoProductListToolbar}

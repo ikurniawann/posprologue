@@ -1,5 +1,5 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
 export type BmoProduct = {
   hpp?: number
@@ -38,10 +38,8 @@ export type ProductBOMDetail = {
 }
 
 export type FilterBmoProduct = {
-  set_id_production_raw_material_in_house?: boolean
-  id_production_raw_material_in_house?: string
-  set_outlet_id?: boolean
-  outlet_id?: string
+  set_product_name?: boolean
+  product_name?: string
 }
 
 export type BomProductResponse = BaseResponse<BmoProduct[]>
@@ -49,10 +47,8 @@ export type BomProductDetailResponse = BaseResponse<BmoProduct>
 
 export const initialFilter: BaseRequest<FilterBmoProduct> = {
   filter: {
-    set_id_production_raw_material_in_house: false,
-    id_production_raw_material_in_house: '',
-    set_outlet_id: false,
-    outlet_id: '',
+    set_product_name: false,
+    product_name: '',
   },
   limit: 10,
   page: 1,

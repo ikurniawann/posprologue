@@ -3,24 +3,29 @@ import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useEffect, useState} from 'react'
 // import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
+import {useProductBomRequest} from '../../../core/_store'
 
 const BmoProductListSearchComponent = () => {
-  // const {updateState} = useQueryRequest()
+  const {state, updateState} = useProductBomRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
   // ... so that we aren't hitting our API rapidly.
-  const debouncedSearchTerm = useDebounce(searchTerm, 150)
+  const debouncedSearchTerm = useDebounce(searchTerm, 500)
   // Effect for API call
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({
-        //   filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)},
-        //   page: 1,
-        //   ...updateState,
-        // })
+        updateState({
+          ...state,
+          filter: {
+            ...state.filter,
+            product_name: searchTerm,
+            set_product_name: Boolean(searchTerm),
+          },
+          page: 1,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes
