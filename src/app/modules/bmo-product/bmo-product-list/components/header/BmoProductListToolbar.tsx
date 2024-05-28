@@ -9,7 +9,11 @@ const BmoProductListToolbar = () => {
     // setItemIdForUpdate(null)
   }
 
-  return <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'></div>
+  return (
+    <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
+      <BmoProductListFilter />
+    </div>
+  )
 }
 
 export {BmoProductListToolbar}

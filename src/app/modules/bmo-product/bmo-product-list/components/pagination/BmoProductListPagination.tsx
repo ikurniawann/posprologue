@@ -1,6 +1,11 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useProductBomRequest} from '../../../core/_store'
+import {useQuery} from 'react-query'
+import {QUERIES} from '@/_metronic/helpers'
+import {getBomProductList} from '../../../core/_request'
+import {useMemo} from 'react'
 // import {
 //     useQueryResponseLoading,
 //     useQueryResponsePagination,
@@ -21,7 +26,15 @@ const mappedLabel = (label: string): string => {
 const BmoProductListPagination = () => {
   //   const pagination = useQueryResponsePagination()
   //   const isLoading = useQueryResponseLoading()
-  const {updateState} = useQueryRequest()
+  const {state, updateState} = useProductBomRequest()
+  const {data: productData, isLoading} = useQuery(
+    `${QUERIES.PRODUCT_BOM_LIST}-${JSON.stringify(state)}`,
+    () => {
+      return getBomProductList(state)
+    },
+    {keepPreviousData: true}
+  )
+  const data = useMemo(() => productData?.response, [productData])
   //   const updatePage = (page: number | undefined | null) => {
   //     if (!page || isLoading || pagination.page === page) {
   //       return
@@ -36,10 +49,12 @@ const BmoProductListPagination = () => {
       <div className='col-sm-12 col-md-7 d-flex align-items-center justify-content-center justify-content-md-end'>
         <div id='kt_table_users_paginate'>
           <CustomPagination
-            totalCount={1}
-            pageSize={1}
-            currentPage={1}
-            onPageChange={() => {}}
+            totalCount={data?.total_data || 0}
+            pageSize={state.limit || 10}
+            currentPage={state.page || 1}
+            onPageChange={(page) => {
+              updateState({...state, page})
+            }}
             // totalCount={pagination.totalCount}
             // pageSize={pagination.pageSize}
             // currentPage={pagination.page}

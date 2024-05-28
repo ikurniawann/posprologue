@@ -18,6 +18,8 @@ export type BmoRawMaterial = {
 export type FilterBmoRawMaterial = {
   set_raw_material_name?: boolean
   raw_material_name?: string
+  set_raw_material_sku?: boolean
+  raw_material_sku?: string
 }
 
 export type BomRawMaterialResponse = BaseResponse<BmoRawMaterial[]>
@@ -27,6 +29,8 @@ export const initialFilter: BaseRequest<FilterBmoRawMaterial> = {
   filter: {
     set_raw_material_name: false,
     raw_material_name: '',
+    set_raw_material_sku: false,
+    raw_material_sku: '',
   },
   limit: 10,
   page: 1,

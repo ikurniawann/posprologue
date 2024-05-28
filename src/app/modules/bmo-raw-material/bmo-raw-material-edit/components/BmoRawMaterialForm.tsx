@@ -1,25 +1,25 @@
-import {mediaUpload} from '@/app/core/media/_requests'
-import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {FieldArray, FormikProvider, useFormik} from 'formik'
-import {useEffect, useMemo, useState} from 'react'
-import {useMutation, useQuery, useQueryClient} from 'react-query'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { FieldArray, FormikProvider, useFormik } from 'formik'
+import { useEffect, useMemo, useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from 'react-query'
 import ReactQuill from 'react-quill'
-import {Link, useLocation, useNavigate, useParams, useSearchParams} from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import * as Yup from 'yup'
 // import {
 //   createBmoRawMaterial,
 //   getBmoRawMaterialById,
 //   updateBmoRawMaterial,
 // } from '../../core/_requests'
-import {toast} from 'react-toastify'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {priorities} from '../../core/_dummy'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import {BmoRawMaterialTable} from './BmoRawMaterialTable'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import { toast } from 'react-toastify'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { priorities } from '../../core/_dummy'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { BmoRawMaterialTable } from './BmoRawMaterialTable'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
 import {
   createBomRawMaterial,
   createRawMaterialBomDetail,
@@ -28,7 +28,7 @@ import {
   updateBomRawMaterial,
   updateRawMaterialBomDetail,
 } from '../../core/_request'
-import {BomRawMaterialDetailResponse} from '../../core/_models'
+import { BomRawMaterialDetailResponse } from '../../core/_models'
 
 const collectionScheme = Yup.object().shape({
   raw_material_id: Yup.string().notRequired(),
@@ -64,11 +64,11 @@ const collectionInitialValue = {
 const BmoRawMaterialForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const {id} = useParams()
+  const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const queryClient = useQueryClient()
 
-  const {pathname} = useLocation()
+  const { pathname } = useLocation()
   const [param] = useSearchParams()
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/bill-of-material/detail')
@@ -77,15 +77,15 @@ const BmoRawMaterialForm = () => {
   // const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
-  const {data: productData} = useQuery<BomRawMaterialDetailResponse>(
+  const { data: productData } = useQuery<BomRawMaterialDetailResponse>(
     `${QUERIES.RAW_MATERIAL_BOM_LIST}-${id}`,
     () => {
       return getBomRawMaterial(id || '')
     },
-    {enabled: enabledQuery}
+    { enabled: enabledQuery }
   )
 
-  const {mutate: createRawMaterialBom, isLoading: createRawMaterialBomLoading} = useMutation(
+  const { mutate: createRawMaterialBom, isLoading: createRawMaterialBomLoading } = useMutation(
     ['create-raw-material-bom'],
     (data: any) => {
       return createBomRawMaterial(data)
@@ -101,7 +101,7 @@ const BmoRawMaterialForm = () => {
     }
   )
 
-  const {mutate: updateRawMaterialBom, isLoading: updateRawMaterialBomLoading} = useMutation(
+  const { mutate: updateRawMaterialBom, isLoading: updateRawMaterialBomLoading } = useMutation(
     ['update-raw-material-bom'],
     (data: any) => {
       return updateBomRawMaterial(data.id, data)
@@ -183,7 +183,7 @@ const BmoRawMaterialForm = () => {
         }
       }
 
-      console.log({values, body, toCreate, toUpdate, toDelete})
+      console.log({ values, body, toCreate, toUpdate, toDelete })
 
       const promises: any = []
 
@@ -197,10 +197,10 @@ const BmoRawMaterialForm = () => {
       }
 
       if (toDelete?.length) {
-        promises.push(deleteRawMaterialBomDetail(id, {delete: toDelete}))
+        promises.push(deleteRawMaterialBomDetail(id, { delete: toDelete }))
       }
 
-      promises.push(updateRawMaterialBomDetail(id, {update: toUpdate}))
+      promises.push(updateRawMaterialBomDetail(id, { update: toUpdate }))
 
       try {
         await Promise.all(promises)
@@ -229,6 +229,7 @@ const BmoRawMaterialForm = () => {
       setValues({
         raw_material_id: data?.raw_material_id || '',
         raw_material_name: data?.name || '',
+        hpp_before: data?.hpp_before || 0,
         raw_material: data?.raw_material_bom_details?.map((x) => ({
           qty: x.quantity,
           guid: x.guid,
@@ -256,7 +257,7 @@ const BmoRawMaterialForm = () => {
 
         return sum + sub
       }, 0) || 0
-    console.log({total})
+    console.log({ total })
 
     return total
   }, [values?.raw_material])
@@ -314,4 +315,4 @@ const BmoRawMaterialForm = () => {
   )
 }
 
-export {BmoRawMaterialForm}
+export { BmoRawMaterialForm }

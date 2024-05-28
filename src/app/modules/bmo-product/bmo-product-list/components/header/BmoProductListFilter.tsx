@@ -9,25 +9,27 @@ import moment, { Moment } from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
 import { priorities, statuses } from '../../../core/_dummy'
+import { useProductBomRequest } from '../../../core/_store'
 
 const BmoProductListFilter = () => {
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const { state, updateState } = useProductBomRequest()
 
   useEffect(() => {
     MenuComponent.reinitialization()
   }, [])
 
   const resetData = () => {
-    // setFilterValue(initialFilter.filter)
-    // updateState({filter: initialFilter.filter, page: 1})
+    setFilterValue(initialFilter.filter)
+    updateState({ ...state, filter: initialFilter.filter, page: 1 })
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: filterValue,
-    //   page: 1,
-    //   ...updateState,
-    // })
+    updateState({
+      ...state,
+      filter: filterValue,
+      page: 1,
+    })
   }
 
   return (
@@ -62,11 +64,19 @@ const BmoProductListFilter = () => {
         {/* begin::Content */}
         <div className='px-7 py-5 row' data-kt-user-table-filter='form'>
           <div className='mb-10 col-12'>
-            <label className='form-label fs-6 fw-bold'>SKU Variant:</label>
+            <label className='form-label fs-6 fw-bold'>SKU:</label>
             <input
               type='text'
               className='form-control form-control-solid'
               placeholder='SKU Variant'
+              value={filterValue?.product_sku}
+              onChange={(e) =>
+                setFilterValue({
+                  ...filterValue,
+                  product_sku: e.target.value,
+                  set_product_sku: Boolean(e.target.value),
+                })
+              }
             />
           </div>
 
