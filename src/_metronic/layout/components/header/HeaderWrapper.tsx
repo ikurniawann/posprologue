@@ -51,8 +51,9 @@ export function HeaderWrapper() {
           <Link to='/dashboard'>
             <img
               alt='Logo'
-              src={toAbsoluteUrl('/media/logos/logo-alaya.png')}
+              src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
               className='h-20px h-lg-30px app-sidebar-logo-default'
+              style={{filter: 'brightness(0) invert(1)'}}
             />
           </Link>
         </div>

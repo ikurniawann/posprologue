@@ -97,7 +97,10 @@ const Rating = () => {
     <div className='container'>
       <div className='row justify-content-center my-5 gap-5'>
         <div className='col-12 d-flex justify-content-center'>
-          <img src={toAbsoluteUrl('/media/logos/logo-alaya.png')} className='w-200px img-fluid' />
+          <img
+            src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+            className='w-200px img-fluid'
+          />
         </div>
         <div className='col-12 col-md-6'>
           <div className='card py-4 px-5'>
