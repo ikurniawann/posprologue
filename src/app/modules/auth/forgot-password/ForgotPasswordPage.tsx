@@ -1,9 +1,9 @@
-import { toAbsoluteUrl } from '@/_metronic/helpers'
-import { FC } from 'react'
-import { useParams } from 'react-router-dom'
+import {toAbsoluteUrl} from '@/_metronic/helpers'
+import {FC} from 'react'
+import {useParams} from 'react-router-dom'
 import ForgotPasswordForm from './components/ForgotPasswordForm'
-import { FormStateProvider, useBookingFormState } from './core/FormStateProvider'
-import { ModalProvider, useSelectTreatmentModal } from './core/_ModalProvider'
+import {FormStateProvider, useBookingFormState} from './core/FormStateProvider'
+import {ModalProvider, useSelectTreatmentModal} from './core/_ModalProvider'
 
 const ForgotPasswordPage: FC = () => {
   const {id} = useParams()
@@ -29,7 +29,10 @@ const ForgotPasswordPage: FC = () => {
       <div className='container z-10'>
         <div className='row justify-content-center my-5 gap-5'>
           <div className='col-12 d-flex justify-content-center'>
-            <img src={toAbsoluteUrl('/media/logos/logo-alaya.png')} className='w-200px img-fluid' />
+            <img
+              src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+              className='w-200px img-fluid'
+            />
           </div>
           <div className='col-12 col-md-8 col-lg-6'>
             <div className='card py-4 px-5 shadow-wit-2 bg-illustration-order'>

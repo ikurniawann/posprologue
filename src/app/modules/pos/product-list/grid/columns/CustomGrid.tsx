@@ -17,7 +17,7 @@ const CustomGrid: FC<Props> = ({row, index}) => {
       discount: row.discount ?? 0,
       product_price: row.price,
       cart_product_name: row.name,
-      product: row
+      product: row,
     }
     set_cart(cart)
   }
@@ -29,14 +29,14 @@ const CustomGrid: FC<Props> = ({row, index}) => {
           <div style={{flex: 1}}>
             <div className='ratio ratio-1x1'>
               <img
-                src={toAbsoluteUrl(row.image_thumbnail_url || '/media/logos/logo-alaya.png')}
+                src={toAbsoluteUrl(row.image_thumbnail_url || '/media/logos/logo-twothirds.png')}
                 onError={({currentTarget}) => {
                   currentTarget.onerror = null
-                  currentTarget.src = toAbsoluteUrl('/media/logos/logo-alaya.png')
+                  currentTarget.src = toAbsoluteUrl('/media/logos/logo-twothirds.png')
                 }}
                 className='rounded-3 mb-4 w-100 h-100'
                 alt=''
-                style={{objectFit: 'contain'}} 
+                style={{objectFit: 'contain'}}
               />
             </div>
             <div className='mt-2 mb-2'>
