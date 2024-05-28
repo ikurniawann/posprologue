@@ -90,7 +90,7 @@ export const initialFilter: BaseRequest<FilterProductModifier> = {
     set_active: false,
     active_value: true
   },
-  limit: 10,
+  limit: 25,
   page: 1,
   order: "created_at",
   sort: "DESC"
