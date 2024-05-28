@@ -36,11 +36,11 @@ const ProductionRawMaterialInHouseListFilter = () => {
       ...state,
       filter: {
         ...filterValue,
-        outlet_id: (filterValue?.outlet_id as any)?.value,
+        outlet_id: (filterValue?.outlet_id as any)?.value || '',
         set_outlet_id: Boolean((filterValue?.outlet_id as any)?.value),
-        status_production: (filterValue?.status_production as any)?.value,
+        status_production: (filterValue?.status_production as any)?.value || 'draft',
         set_status_production: Boolean((filterValue?.status_production as any)?.value),
-        status_priority: (filterValue?.status_priority as any)?.value,
+        status_priority: (filterValue?.status_priority as any)?.value || 'medium',
         set_status_priority: Boolean((filterValue?.status_priority as any)?.value),
       },
       page: 1,
@@ -119,7 +119,11 @@ const ProductionRawMaterialInHouseListFilter = () => {
                   loadOptions={loadOutlet}
                   value={filterValue?.outlet_id}
                   onChange={(newValue: any) =>
-                    setFilterValue({ ...filterValue, outlet_id: newValue })
+                    setFilterValue({
+                      ...filterValue,
+                      outlet_id: newValue,
+                      set_outlet_id: Boolean(newValue?.value),
+                    })
                   }
                 />
               </div>
@@ -135,6 +139,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
                     setFilterValue({
                       ...filterValue,
                       id_production_raw_material_in_house: e.target.value,
+                      set_id_production_raw_material_in_house: Boolean(e.target.value),
                     })
                   }
                 // value={filterValue.prod}
