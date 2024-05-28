@@ -254,6 +254,7 @@ const BmoProductForm = () => {
         variant_id: data?.product_variant_id || '',
         variant_name: data?.product_variant_name || '',
         sku: data?.product_variant_sku || '',
+        hpp_before: data?.hpp_before || 0,
         raw_material: data?.product_bom_details?.map((x) => ({
           qty: x.quantity,
           guid: x.guid,

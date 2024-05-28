@@ -3,9 +3,10 @@ import {KTIcon, useDebounce} from '@/_metronic/helpers'
 import {useEffect, useState} from 'react'
 // import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
+import {useProductionRawMaterialInHouseRequest} from '../../../core/_store'
 
 const ProductionRawMaterialInHouseListSearchComponent = () => {
-  // const {updateState} = useQueryRequest()
+  const {state, updateState} = useProductionRawMaterialInHouseRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -16,11 +17,15 @@ const ProductionRawMaterialInHouseListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        // updateState({
-        //   filter: {...initialFilter.filter, name: searchTerm, set_name: Boolean(searchTerm)},
-        //   page: 1,
-        //   ...updateState,
-        // })
+        updateState({
+          ...state,
+          filter: {
+            ...state.filter,
+            id_production_raw_material_in_house: searchTerm,
+            set_id_production_raw_material_in_house: Boolean(searchTerm),
+          },
+          page: 1,
+        })
       }
     },
     [debouncedSearchTerm] // Only call effect if debounced search term changes

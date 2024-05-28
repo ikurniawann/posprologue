@@ -40,6 +40,8 @@ export type ProductBOMDetail = {
 export type FilterBmoProduct = {
   set_product_name?: boolean
   product_name?: string
+  set_product_sku?: boolean
+  product_sku?: string
 }
 
 export type BomProductResponse = BaseResponse<BmoProduct[]>
@@ -49,6 +51,8 @@ export const initialFilter: BaseRequest<FilterBmoProduct> = {
   filter: {
     set_product_name: false,
     product_name: '',
+    set_product_sku: false,
+    product_sku: '',
   },
   limit: 10,
   page: 1,

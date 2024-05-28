@@ -9,9 +9,10 @@ import moment, { Moment } from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
 import { priorities, statuses } from '../../../core/_dummy'
+import { useRawMaterialBomRequest } from '../../../core/_store'
 
 const BmoRawMaterialListFilter = () => {
-  // const {updateState} = useQueryRequest()
+  const { state, updateState } = useRawMaterialBomRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   // const {isLoading} = useQueryResponse()
   const [startDate, setStartDate] = useState<Moment | null>(moment().startOf('month'))
@@ -22,16 +23,16 @@ const BmoRawMaterialListFilter = () => {
   }, [])
 
   const resetData = () => {
-    // setFilterValue(initialFilter.filter)
-    // updateState({filter: initialFilter.filter, page: 1})
+    setFilterValue(initialFilter.filter)
+    updateState({ ...state, filter: initialFilter.filter, page: 1 })
   }
 
   const filterData = () => {
-    // updateState({
-    //   filter: filterValue,
-    //   page: 1,
-    //   ...updateState,
-    // })
+    updateState({
+      ...state,
+      filter: filterValue,
+      page: 1,
+    })
   }
 
   return (
@@ -66,11 +67,19 @@ const BmoRawMaterialListFilter = () => {
         {/* begin::Content */}
         <div className='px-7 py-5 row' data-kt-user-table-filter='form'>
           <div className='mb-10 col-12'>
-            <label className='form-label fs-6 fw-bold'>Raw Material:</label>
+            <label className='form-label fs-6 fw-bold'>SKU:</label>
             <input
               type='text'
               className='form-control form-control-solid'
-              placeholder='SKU Variant'
+              placeholder='SKU '
+              value={filterValue?.raw_material_sku}
+              onChange={(e) =>
+                setFilterValue({
+                  ...state,
+                  raw_material_sku: e.target.value,
+                  set_raw_material_sku: Boolean(e.target.value),
+                })
+              }
             />
           </div>
 

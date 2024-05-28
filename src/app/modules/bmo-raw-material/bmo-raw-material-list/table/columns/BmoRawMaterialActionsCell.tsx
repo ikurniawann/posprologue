@@ -1,19 +1,19 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useSwal } from '@/app/core/SwalProvider'
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon, QUERIES } from '@/_metronic/helpers'
-import { FC, useEffect, useMemo, useState } from 'react'
-import { useMutation, useQueryClient } from 'react-query'
-import { Link } from 'react-router-dom'
-import { toast } from 'react-toastify'
-import { BmoRawMaterial } from '../../../core/_models'
+import {useSwal} from '@/app/core/SwalProvider'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon, QUERIES} from '@/_metronic/helpers'
+import {FC, useEffect, useMemo, useState} from 'react'
+import {useMutation, useQueryClient} from 'react-query'
+import {Link} from 'react-router-dom'
+import {toast} from 'react-toastify'
+import {BmoRawMaterial} from '../../../core/_models'
 
 type Props = {
   id: string
   product: BmoRawMaterial
 }
 
-const BmoRawMaterialActionsCell: FC<Props> = ({ id = 'asdf', product }) => {
+const BmoRawMaterialActionsCell: FC<Props> = ({id = 'asdf', product}) => {
   // const {setItemIdForUpdate} = useListView()
   //   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
@@ -22,7 +22,7 @@ const BmoRawMaterialActionsCell: FC<Props> = ({ id = 'asdf', product }) => {
     MenuComponent.reinitialization()
   }, [])
 
-  const { swal } = useSwal()
+  const {swal} = useSwal()
 
   //   const deleteItem = useMutation(() => deleteBmoRawMaterial(id), {
   //     // 💡 response of the mutation is passed to onSuccess
@@ -35,7 +35,7 @@ const BmoRawMaterialActionsCell: FC<Props> = ({ id = 'asdf', product }) => {
 
   const redirectTo = useMemo(() => {
     if (Boolean(id)) {
-      return `/raw-material/bill-of-material/edit/${id}`
+      return `/raw-material/bill-of-material/edit/${id}?raw_material_name=${product?.name}`
     }
 
     return `/raw-material/bill-of-material/add?raw_material_id=${product?.raw_material_id}&raw_material_name=${product?.name}`
@@ -98,4 +98,4 @@ const BmoRawMaterialActionsCell: FC<Props> = ({ id = 'asdf', product }) => {
   )
 }
 
-export { BmoRawMaterialActionsCell }
+export {BmoRawMaterialActionsCell}

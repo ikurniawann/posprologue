@@ -33,13 +33,12 @@ const BmoProductTable = () => {
     {
       columns,
       data,
-      initialState: { pageIndex: 1 - 1 },
+      initialState: { pageIndex: (state.page || 1) - 1 },
       manualPagination: true,
       pageCount: 1,
     },
     usePagination
   )
-  console.log({ data, productData })
 
   return (
     <KTCardBody className='py-4'>
