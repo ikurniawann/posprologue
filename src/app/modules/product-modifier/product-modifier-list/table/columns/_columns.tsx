@@ -1,9 +1,7 @@
 // @ts-nocheck
 import {Column} from 'react-table'
-import {ProductInfoCell} from './ProductInfoCell'
-import {ProductSelectionCell} from './ProductModifierSelectionCell'
-import {ProductCategoryCell, ProductModifierStatusCell} from './ProductModifierStatusCell'
-import {ProductDescriptionCell} from './ProductModifierDescriptionCell'
+import {ProductModifierStatusCell} from './ProductModifierStatusCell'
+import {ProductModifierDetailCell} from './ProductModifierDetailCell'
 import { ProductModifier } from '@/app/modules/product-modifier/core/_models'
 import { ProductModifierCustomHeader } from '@/app/modules/product-modifier/product-modifier-list/table/columns/ProductModifierCustomHeader'
 import { ProductModifierActionsCell } from '@/app/modules/product-modifier/product-modifier-list/table/columns/ProductModifierActionsCell'
@@ -26,13 +24,14 @@ const productModifiersColumns: ReadonlyArray<Column<ProductModifier>> = [
     Header: (props) => (
       <ProductModifierCustomHeader tableProps={props} title='Detail' className='min-w-125px' />
     ),
-    accessor: 'detail',
+    id: 'detail',
+    Cell: ({...props}) => <ProductModifierDetailCell productDetail={props.data[props.row.index].modifier_detail} />,
   },
   {
     Header: (props) => (
       <ProductModifierCustomHeader tableProps={props} title='Product' className='min-w-125px' />
     ),
-    accessor: 'product',
+    accessor: 'count_product_applied_modifier',
   },
   {
     Header: (props) => (
