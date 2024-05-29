@@ -19,9 +19,15 @@ const productionRawMaterialInHouseBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
   {
-    title: 'Production Raw Material In House List',
+    title: 'Production Raw Material In House ',
     path: '/raw-material/production-raw-material-in-house/list',
     isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
     isActive: false,
   },
 ]
@@ -62,7 +68,7 @@ const ProductionRawMaterialInHousePage = () => {
           element={
             <>
               <PageTitle breadcrumbs={productionRawMaterialInHouseBreadcrumbs}>
-                Production Raw Material In House
+                Production Raw Material In House List
               </PageTitle>
               <ProductionRawMaterialInHouseList />
             </>

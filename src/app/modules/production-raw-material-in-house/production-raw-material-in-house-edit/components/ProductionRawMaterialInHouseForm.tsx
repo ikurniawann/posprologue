@@ -300,6 +300,7 @@ const ProductionRawMaterialInHouseForm = () => {
         due_date: moment(data?.due_date),
         delivery_date: moment(data?.delivery_date),
         description: data?.remarks || '',
+        status: data?.status_production,
         raw_material: data?.production_details?.map((x) => ({
           parent_guid: x.id_production_raw_material_in_house,
           guid: x.guid,
