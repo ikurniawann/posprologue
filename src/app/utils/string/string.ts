@@ -19,6 +19,7 @@ const formatIntl = ({ num, fraction = 9, showSign = false }): string => {
     style: 'currency',
     currency: 'IDR',
     maximumFractionDigits: fraction,
+    minimumFractionDigits: 0,
   }).format(num)
 
   if (!showSign) {

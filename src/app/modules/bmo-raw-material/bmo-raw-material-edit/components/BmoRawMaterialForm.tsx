@@ -29,6 +29,7 @@ import {
   updateRawMaterialBomDetail,
 } from '../../core/_request'
 import { BomRawMaterialDetailResponse } from '../../core/_models'
+import { formatIntl, formatRupiah } from '@/app/utils'
 
 const collectionScheme = Yup.object().shape({
   raw_material_id: Yup.string().notRequired(),
@@ -230,21 +231,22 @@ const BmoRawMaterialForm = () => {
         raw_material_id: data?.raw_material_id || '',
         raw_material_name: data?.name || '',
         hpp_before: data?.hpp_before || 0,
-        raw_material: data?.raw_material_bom_details?.map((x) => ({
-          qty: x.quantity,
-          guid: x.guid,
-          raw_material: {
-            label: x.raw_material_name,
-            value: x.raw_material_id,
-            raw: {
-              ...x,
-              large_unit_id: x.unit_large_id,
-              large_unit_name: x.unit_large_name,
-              unit_type: x.unit_type,
-              price: x.raw_material_price || 0,
+        raw_material:
+          data?.raw_material_bom_details?.map((x) => ({
+            qty: x.quantity,
+            guid: x.guid,
+            raw_material: {
+              label: x.raw_material_name,
+              value: x.raw_material_id,
+              raw: {
+                ...x,
+                large_unit_id: x.unit_large_id,
+                large_unit_name: x.unit_large_name,
+                unit_type: x.unit_type,
+                price: x.raw_material_price || 0,
+              },
             },
-          },
-        })),
+          })) || collectionInitialValue.raw_material,
       })
     }
   }, [productData])
@@ -281,16 +283,16 @@ const BmoRawMaterialForm = () => {
                   <label className='form-label'>HPP Before</label>
                   <InputGroup
                     disabled={true}
-                    value={values.hpp_before}
-                    type='number'
-                    onChange={handleChange('hpp_before')}
+                    value={formatIntl({ num: values.hpp_before, fraction: 2 })}
+                  // type='number'
+                  // onChange={handleChange('hpp_before')}
                   />
                   <label className='form-label mt-3'>HPP</label>
                   <InputGroup
                     disabled={true}
-                    value={subTotal}
-                    type='number'
-                    onChange={handleChange('hpp')}
+                    value={formatIntl({ num: subTotal, fraction: 2 })}
+                  // type='number'
+                  // onChange={handleChange('hpp')}
                   />
                 </div>
                 {/* )} */}

@@ -1,7 +1,7 @@
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import DropdownRawMaterial from '@/app/modules/production-raw-material-in-house/production-raw-material-in-house-edit/components/DropdownRawMaterial'
-import { formatRupiah } from '@/app/utils'
+import { formatIntl, formatRupiah } from '@/app/utils'
 import clsx from 'clsx'
 import { FieldArray, useFormikContext } from 'formik'
 import { useMemo } from 'react'
@@ -41,6 +41,7 @@ const BmoProductTable = () => {
                 <tr>
                   <th>No</th>
                   <th>Raw Material</th>
+                  <th>Price</th>
                   <th>Quantity</th>
                   <th>Subtotal</th>
                   <th>Action</th>
@@ -48,7 +49,6 @@ const BmoProductTable = () => {
               </thead>
               <tbody>
                 {form?.values?.raw_material?.map((raw, index) => {
-                  console.log({ raw })
                   const price = raw?.raw_material?.raw?.price || 0
                   const sub = price * (raw?.qty || 0)
                   return (
@@ -62,6 +62,7 @@ const BmoProductTable = () => {
                           }
                         />
                       </td>
+                      <td className='w-225px text-right'>{formatIntl({ num: price })}</td>
                       <td className='w-225px'>
                         <div className='d-flex flex-row gap-3'>
                           <div className='d-flex'>

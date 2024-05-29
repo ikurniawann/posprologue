@@ -1,11 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import CustomPagination from '@/_metronic/partials/layout/pagination/CustomPagination'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useProductBomRequest} from '../../../core/_store'
-import {useQuery} from 'react-query'
-import {QUERIES} from '@/_metronic/helpers'
-import {getBomProductList} from '../../../core/_request'
-import {useMemo} from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useProductBomRequest } from '../../../core/_store'
+import { useQuery } from 'react-query'
+import { QUERIES } from '@/_metronic/helpers'
+import { getBomProductList } from '../../../core/_request'
+import { useMemo } from 'react'
+import { createSearchParams, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 // import {
 //     useQueryResponseLoading,
 //     useQueryResponsePagination,
@@ -24,15 +25,22 @@ const mappedLabel = (label: string): string => {
 }
 
 const BmoProductListPagination = () => {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [param] = useSearchParams()
+
+  const page = useMemo(() => {
+    return Number(param.get('page')) || 1
+  }, [param])
   //   const pagination = useQueryResponsePagination()
   //   const isLoading = useQueryResponseLoading()
-  const {state, updateState} = useProductBomRequest()
-  const {data: productData, isLoading} = useQuery(
-    `${QUERIES.PRODUCT_BOM_LIST}-${JSON.stringify(state)}`,
+  const { state, updateState } = useProductBomRequest()
+  const { data: productData, isLoading } = useQuery(
+    `${QUERIES.PRODUCT_BOM_LIST}-${JSON.stringify(state)}-${page}`,
     () => {
-      return getBomProductList(state)
+      return getBomProductList({ ...state, page })
     },
-    {keepPreviousData: true}
+    { keepPreviousData: true }
   )
   const data = useMemo(() => productData?.response, [productData])
   //   const updatePage = (page: number | undefined | null) => {
@@ -51,14 +59,18 @@ const BmoProductListPagination = () => {
           <CustomPagination
             totalCount={data?.total_data || 0}
             pageSize={state.limit || 10}
-            currentPage={state.page || 1}
+            currentPage={page || 1}
             onPageChange={(page) => {
-              updateState({...state, page})
+              // updateState({...state, page})
+              navigate({
+                pathname: location.pathname,
+                search: createSearchParams({ page: page.toString() }).toString(),
+              })
             }}
-            // totalCount={pagination.totalCount}
-            // pageSize={pagination.pageSize}
-            // currentPage={pagination.page}
-            // onPageChange={updatePage}
+          // totalCount={pagination.totalCount}
+          // pageSize={pagination.pageSize}
+          // currentPage={pagination.page}
+          // onPageChange={updatePage}
           />
         </div>
       </div>
@@ -66,4 +78,4 @@ const BmoProductListPagination = () => {
   )
 }
 
-export {BmoProductListPagination}
+export { BmoProductListPagination }
