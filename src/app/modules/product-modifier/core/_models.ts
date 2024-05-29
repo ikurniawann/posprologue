@@ -34,9 +34,10 @@ export type ProductModifier = {
   updated_at?: string | null
   updated_by?: string | null
   modifier_detail?: ProductModifierDetail[]
+  count_product_applied_modifier?: number
 }
 
-type ProductModifierDetail = {
+export type ProductModifierDetail = {
   modifier_detail_id?: string
   modifier_id?: string
   name?: string

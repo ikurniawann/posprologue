@@ -44,11 +44,14 @@ const ProductModifierActionsCell: FC<Props> = ({id}) => {
             <KTIcon iconName='menu' className='fs-3 text-warning' />
           </a>
         </div>
-        <Link to={`/master-data/product//modifier/detail/${id}`} className='link-primary'>
+        <div onClick={() => {
+          setItemId!(id)
+          setItemIdForUpdate(1)
+        }}>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
-        </Link>
+        </div>
         <Link to={`/master-data/product/modifier/edit/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='pencil' className='fs-3 text-primary' />

@@ -300,12 +300,13 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                                 </td>
                                 <td>
                                   <label>
-                                  <Toggle
-                                    // label="Is Active"
-                                    id={`isActive`}
-                                    checked={item.status}
-                                    onChange={handleUpdateItem(item)}
-                                  />
+                                    <Toggle
+                                      // label="Is Active"
+                                      id={`isActive`}
+                                      checked={item.status}
+                                      onChange={handleUpdateItem(item)}
+                                      disabled={isReadOnly}
+                                    />
                                   </label>
                                 </td>
                                 {!isReadOnly && (
