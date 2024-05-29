@@ -67,7 +67,7 @@ const bmoRawMaterialColumns: ReadonlyArray<Column<BmoRawMaterial>> = [
     Cell: ({ ...props }) => (
       <BmoRawMaterialActionsCell
         id={props.data[props.row.index].guid}
-        product={props.row.original}
+        product={props.data[props.row.index]}
       />
     ),
   },

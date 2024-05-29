@@ -14,16 +14,23 @@ import { BmoRawMaterialListPagination } from '../components/pagination/BmoRawMat
 import { useRawMaterialBomRequest } from '../../core/_store'
 import { useQuery } from 'react-query'
 import { getRawMaterialBomList } from '../../core/_request'
+import { useSearchParams } from 'react-router-dom'
 
 const BmoRawMaterialTable = () => {
   //   const products = useQueryResponseData()
   //   const isLoading = useQueryResponseLoading()
   //   const {page, totalCount} = useQueryResponsePagination()
+  const [param] = useSearchParams()
+
+  const page = useMemo(() => {
+    return Number(param.get('page')) || 1
+  }, [param])
+
   const { state } = useRawMaterialBomRequest()
   const { data: rawMaterialData, isLoading } = useQuery(
-    `${QUERIES.RAW_MATERIAL_BOM_LIST}-${JSON.stringify(state)}`,
+    `${QUERIES.RAW_MATERIAL_BOM_LIST}-${JSON.stringify(state)}-${page}`,
     () => {
-      return getRawMaterialBomList(state)
+      return getRawMaterialBomList({ ...state, page: page || 1 })
     },
     { keepPreviousData: true }
   )
@@ -33,7 +40,7 @@ const BmoRawMaterialTable = () => {
     {
       columns,
       data,
-      initialState: { pageIndex: (state.page || 1) - 1 },
+      initialState: { pageIndex: (page || 1) - 1 },
       manualPagination: true,
       pageCount: 1,
     },

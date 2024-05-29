@@ -6,6 +6,7 @@ import { QUERIES } from '@/_metronic/helpers'
 import { getRawMaterialBomList } from '../../../core/_request'
 import { useMemo } from 'react'
 import { useRawMaterialBomRequest } from '../../../core/_store'
+import { createSearchParams, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 // import {
 //     useQueryResponseLoading,
 //     useQueryResponsePagination,
@@ -24,6 +25,13 @@ const mappedLabel = (label: string): string => {
 }
 
 const BmoRawMaterialListPagination = () => {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [param] = useSearchParams()
+
+  const page = useMemo(() => {
+    return Number(param.get('page')) || 1
+  }, [param])
   //   const pagination = useQueryResponsePagination()
   //   const isLoading = useQueryResponseLoading()
   const { state, updateState } = useRawMaterialBomRequest()
@@ -36,14 +44,13 @@ const BmoRawMaterialListPagination = () => {
   //   }
 
   const { data: rawMaterialData, isLoading } = useQuery(
-    `${QUERIES.RAW_MATERIAL_BOM_LIST}-${JSON.stringify(state)}`,
+    `${QUERIES.RAW_MATERIAL_BOM_LIST}-${JSON.stringify(state)}-${page}`,
     () => {
-      return getRawMaterialBomList(state)
+      return getRawMaterialBomList({ ...state, page })
     },
     { keepPreviousData: true }
   )
   const data = useMemo(() => rawMaterialData?.response, [rawMaterialData])
-  console.log({ data })
 
   return (
     <div className='row'>
@@ -53,9 +60,13 @@ const BmoRawMaterialListPagination = () => {
           <CustomPagination
             totalCount={data?.total_data || 1}
             pageSize={state.limit || 1}
-            currentPage={state.page || 1}
+            currentPage={page || 1}
             onPageChange={(page) => {
-              updateState({ ...state, page })
+              // updateState({ ...state, page })
+              navigate({
+                pathname: location.pathname,
+                search: createSearchParams({ page: page.toString() }).toString(),
+              })
             }}
           // pageSize={pagination.pageSize}
           // currentPage={pagination.page}

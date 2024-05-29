@@ -14,16 +14,23 @@ import { BmoProductListPagination } from '../components/pagination/BmoProductLis
 import { useProductBomRequest } from '../../core/_store'
 import { useQuery } from 'react-query'
 import { getBomProductList } from '../../core/_request'
+import { useSearchParams } from 'react-router-dom'
 
 const BmoProductTable = () => {
   //   const products = useQueryResponseData()
   //   const isLoading = useQueryResponseLoading()
   //   const {page, totalCount} = useQueryResponsePagination()
+  const [param] = useSearchParams()
+
+  const page = useMemo(() => {
+    return Number(param.get('page')) || 1
+  }, [param])
+
   const { state } = useProductBomRequest()
   const { data: productData, isLoading } = useQuery(
-    `${QUERIES.PRODUCT_BOM_LIST}-${JSON.stringify(state)}`,
+    `${QUERIES.PRODUCT_BOM_LIST}-${JSON.stringify(state)}-${page}`,
     () => {
-      return getBomProductList(state)
+      return getBomProductList({ ...state, page: page || 1 })
     },
     { keepPreviousData: true }
   )
@@ -33,7 +40,7 @@ const BmoProductTable = () => {
     {
       columns,
       data,
-      initialState: { pageIndex: (state.page || 1) - 1 },
+      initialState: { pageIndex: (page || 1) - 1 },
       manualPagination: true,
       pageCount: 1,
     },
