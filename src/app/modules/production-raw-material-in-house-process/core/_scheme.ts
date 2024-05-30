@@ -19,7 +19,6 @@ const collectionScheme = Yup.object().shape({
   target_qty: Yup.number().required('Target quantity is required'),
   actual_qty: Yup.number().required('Actual quantity is required'),
   outstanding_qty: Yup.number().required('Outstanding quantity is required'),
-  total_cost_custom: Yup.number().required('Total cost custom is required'),
   process: Yup.array().of(
     Yup.object().shape({
       process_id: Yup.string().required('Process ID is required'),
@@ -32,6 +31,7 @@ const collectionScheme = Yup.object().shape({
       due_date: Yup.date().required('Due date is required'),
       duration: Yup.number().required('Duration is required'),
       status_process: Yup.string().required('Process status is required'),
+      total_cost_custom: Yup.number().required('Total cost custom is required'),
       bom: Yup.array().of(
         Yup.object().shape({
           raw_material_id: Yup.string().required('Raw material ID is required'),
@@ -74,7 +74,6 @@ const collectionInitialValue: InHousePayload = {
   target_qty: 0,
   actual_qty: 0,
   outstanding_qty: 0,
-  total_cost_custom: 0,
   process: [],
   remarks: '',
 }
@@ -92,6 +91,7 @@ const inHouseProcessInitialValue: InHouseProcess = {
   status_process: '',
   bom: [],
   overhead: [],
+  total_cost_custom: 0,
 }
 
 export {collectionScheme, collectionInitialValue, inHouseProcessInitialValue}
