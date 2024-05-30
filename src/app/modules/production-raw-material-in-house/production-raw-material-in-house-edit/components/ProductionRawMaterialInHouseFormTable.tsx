@@ -51,16 +51,17 @@ const ProductionRawMaterialInHouseFormTable = () => {
                     <td className='w-225px'>
                       {formatRupiah(raw.raw_material?.raw?.total_cost || 0)}
                     </td>
-                    <td className='w-225px'>{`${formatRupiah(raw.raw_material?.raw?.target_qty)}/${raw.raw_material?.raw?.unit_large_name
-                      }`}</td>
                     <td className='w-225px'>{`${formatRupiah(
-                      raw.raw_material?.raw?.target_amount
-                    )}`}</td>
-                    <td className='w-225px'>{`${formatRupiah(
-                      raw.raw_material?.raw?.outstanding_qty
+                      raw.raw_material?.raw?.target_qty || 0
                     )}/${raw.raw_material?.raw?.unit_large_name}`}</td>
                     <td className='w-225px'>{`${formatRupiah(
-                      raw.raw_material?.raw?.outstanding_amount
+                      raw.raw_material?.raw?.target_amount || 0
+                    )}`}</td>
+                    <td className='w-225px'>{`${formatRupiah(
+                      raw.raw_material?.raw?.outstanding_qty || 0
+                    )}/${raw.raw_material?.raw?.unit_large_name}`}</td>
+                    <td className='w-225px'>{`${formatRupiah(
+                      raw.raw_material?.raw?.outstanding_amount || 0
                     )}`}</td>
                     <td className='w-225px'>{`${raw.raw_material?.raw?.process_name || '-'}`}</td>
                     <td>
@@ -141,7 +142,7 @@ const ProductionRawMaterialInHouseFormTable = () => {
                                 aria-describedby='qty'
                                 disabled={!Boolean(raw?.raw_material)}
                                 onBlur={handleBlur(`raw_material.[${index}].qty`)}
-                                value={(values?.raw_material?.[index]?.qty || '').toString()}
+                                value={(values?.raw_material?.[index]?.qty || '')?.toString()}
                                 onChange={(e) =>
                                   form.setFieldValue(`raw_material.${index}.qty`, e.target.value)
                                 }
