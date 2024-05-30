@@ -12,7 +12,7 @@ import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {ProductTreatmentRequest} from '../../order/core/_models'
 
 const PRODUCT_API_URL = '/product-services'
-const GET_PRODUCT_URL = `${PRODUCT_API_URL}/product/list`
+const GET_PRODUCT_URL = `${PRODUCT_API_URL}/product/pos/list`
 const GET_PRODUCT_BY_ID_URL = `${PRODUCT_API_URL}/product`
 const PRODUCT_PRICE_VARIANT_URL = `${PRODUCT_API_URL}/product/pos/list`
 const CREATE_PRODUCT_PRICE = `${GET_PRODUCT_BY_ID_URL}/price`

@@ -16,7 +16,7 @@ const ProductPriceForm: FC = () => {
           <div className='d-flex flex-column gap-3 mt-4'>
             {(data?.variant || []).length > 0 ? (
               data?.variant?.map((variant) => (
-                <ProductPriceItem key={variant.sku} variant={variant} />
+                <ProductPriceItem key={variant.variant} variant={variant} />
               ))
             ) : (
               <p className='text-center'>No variants found</p>

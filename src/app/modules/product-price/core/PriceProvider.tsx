@@ -82,7 +82,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
             is_offline: false,
           }
 
-          if (v.price?.length) {
+          if (v.price) {
             const price = v.price?.[0]
             obj.price_guid = price?.id
             obj.price = price?.price

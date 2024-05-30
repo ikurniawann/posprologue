@@ -35,29 +35,29 @@ export type Product = {
   brand_partnership_id?: string
   variant?: Variant[]
   collection?: Collection[]
+  combination?: Combination[]
 }
 
 export type Variant = {
-  id?: string
-  sku?: string
-  barcode?: string
-  type?: string
-  variant?: string
-  combination?: Combination[]
-  weight?: number
-  length?: number
-  width?: number
-  height?: number
-  created_at?: Date
-  created_by?: string
-  updated_at?: null
-  updated_by?: null
+  type: string
+  variant: string
+  product_variant_id: string
 }
 
 export type Combination = {
-  product_variant_id?: string
-  type?: string
-  variant?: string
+  sku?: string
+  price?: number | null
+  stock?: number | null
+  width?: number
+  height?: number
+  length?: number
+  weight?: number
+  barcode?: string
+  created_at: string
+  created_by?: string
+  updated_at?: string | null
+  updated_by?: string | null
+  variant?: Variant[]
 }
 
 export type Category = {
