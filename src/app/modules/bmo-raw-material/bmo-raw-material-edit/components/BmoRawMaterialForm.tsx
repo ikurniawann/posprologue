@@ -51,6 +51,7 @@ const collectionInitialValue = {
   hpp: 0,
   raw_material: [
     {
+      __isNew__: true,
       raw_material: null,
       qty: 0,
       target: 1000,
