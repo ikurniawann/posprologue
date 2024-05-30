@@ -189,7 +189,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                           <input
                             type='text'
                             className='position-absolute form-control w-100 h-100 pe-10'
-                            style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                            style={{opacity: 0, left: 0, top: 0}}
                             readOnly={true}
                           />
                         </div>
@@ -223,7 +223,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                           <input
                             type='text'
                             className='position-absolute form-control w-100 h-100 pe-10'
-                            style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                            style={{opacity: 0, left: 0, top: 0}}
                             readOnly={true}
                           />
                         </div>
