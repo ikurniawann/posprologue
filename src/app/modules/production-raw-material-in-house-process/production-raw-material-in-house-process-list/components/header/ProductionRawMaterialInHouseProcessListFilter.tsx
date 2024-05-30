@@ -54,8 +54,8 @@ const ProductionRawMaterialInHouseProcessListFilter = () => {
         supplier_id: (filterValue?.supplier_id as any)?.value || '',
         set_pic_processing_id: Boolean(filterValue?.pic_processing_id),
         pic_processing_id: filterValue?.pic_processing_id || '',
-        set_status_process: Boolean(filterValue?.status_process),
-        status_process: (filterValue?.status_process as any)?.value || '',
+        set_status_process: (filterValue?.status_process as any)?.value ? true : false,
+        status_process: (filterValue?.status_process as any)?.value || 'in prosess',
         set_remarks: Boolean(filterValue?.remarks),
         remarks: filterValue?.remarks || '',
       },
@@ -148,8 +148,8 @@ const ProductionRawMaterialInHouseProcessListFilter = () => {
         {/* end::Separator */}
 
         {/* begin::Content */}
-        <div className='px-7 py-5 row' data-kt-user-table-filter='form'>
-          <PropagateWrapper>
+        <PropagateWrapper>
+          <div className='px-7 py-5 row' data-kt-user-table-filter='form'>
             <div className='mb-10 col-12 col-lg-6'>
               <label className='form-label fs-6 fw-bold'>Outlet:</label>
               <DropdownSelectAsyncPaginate
@@ -163,6 +163,7 @@ const ProductionRawMaterialInHouseProcessListFilter = () => {
                     set_outlet_id: Boolean(value?.value),
                   })
                 }
+                isClearable
               />
             </div>
 
@@ -179,6 +180,7 @@ const ProductionRawMaterialInHouseProcessListFilter = () => {
                     set_supplier_id: Boolean(value?.value),
                   })
                 }
+                isClearable
               />
             </div>
 
@@ -359,35 +361,37 @@ const ProductionRawMaterialInHouseProcessListFilter = () => {
                     set_status_process: Boolean(value?.value),
                   })
                 }
+                isClearable
               />
             </div>
-          </PropagateWrapper>
 
-          {/* begin::Actions */}
-          <div className='d-flex justify-content-end'>
-            <button
-              type='button'
-              // disabled={isLoading}
-              onClick={resetData}
-              className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
-              data-kt-menu-dismiss='true'
-              data-kt-user-table-filter='reset'
-            >
-              Reset
-            </button>
-            <button
-              // disabled={isLoading}
-              type='button'
-              onClick={filterData}
-              className='btn btn-primary fw-bold px-6'
-              data-kt-menu-dismiss='true'
-              data-kt-user-table-filter='filter'
-            >
-              Apply
-            </button>
+            {/* begin::Actions */}
+            <div className='d-flex justify-content-end'>
+              <button
+                type='button'
+                // disabled={isLoading}
+                onClick={resetData}
+                className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
+                data-kt-menu-dismiss='true'
+                data-kt-user-table-filter='reset'
+              >
+                Reset
+              </button>
+              <button
+                // disabled={isLoading}
+                type='button'
+                onClick={filterData}
+                className='btn btn-primary fw-bold px-6'
+                data-kt-menu-dismiss='true'
+                data-kt-user-table-filter='filter'
+              >
+                Apply
+              </button>
+            </div>
+            {/* end::Actions */}
           </div>
-          {/* end::Actions */}
-        </div>
+        </PropagateWrapper>
+
         {/* end::Content */}
       </div>
       {/* end::SubMenu */}

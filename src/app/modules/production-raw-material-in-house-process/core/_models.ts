@@ -363,7 +363,7 @@ export const initialFilter: BaseRequest<FilterProductionRawMaterialInHouseProces
     due_date_from: moment().startOf('month').format('YYYY-MM-DD HH:mm:ss'),
     due_date_to: moment().endOf('day').format('YYYY-MM-DD HH:mm:ss'),
     set_status_process: false,
-    status_process: '', // in process, partial, finished
+    status_process: 'in process', // in process, partial, finished
     set_remarks: false,
     remarks: '',
   },
