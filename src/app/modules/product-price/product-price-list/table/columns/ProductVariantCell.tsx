@@ -11,7 +11,7 @@ const ProductVariantCell: FC<Props> = ({product}) => {
     // <div className='position-absolute left-0 right-0 top-0 bottom-0 w-100 h-100'>
     <div className='d-flex flex-column'>
       {/* {JSON.stringify(product.combination)} */}
-      {combination?.variant?.map((x) => x.variant).join(' - ')}
+      {combination?.sku}
       <span className='text-muted'>{combination?.barcode}</span>
       {/* {product.combination?.variant?.map((comb, i) => {
           if (i < (product.combination || []).length - 1) {

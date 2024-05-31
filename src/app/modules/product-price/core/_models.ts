@@ -156,8 +156,56 @@ export type ProductVariant = {
   product_variant_id?: string
 }
 
+export type ProductPrice = {
+  id?: string
+  hpp?: number
+  price?: number
+  discount?: number
+  outlet_id?: string
+  created_at?: string
+  created_by?: string
+  hpp_before?: number
+  sell_price?: number
+  updated_at?: string
+  updated_by?: string
+  price_before?: number
+  discount_type?: string
+  minimal_stock?: number
+  product_variant_sku?: string
+}
+
+export type FilterProductPrice = {
+  set_product_variant_sku?: boolean
+  product_variant_sku?: string
+  set_outlet_id?: boolean
+  outlet_id?: string
+  set_sales_type_id?: boolean
+  sales_type_id_value?: string
+  set_is_active?: boolean
+  is_active?: boolean
+}
+
+export type SalesType = {
+  id?: string
+  name?: string
+  created_at?: string
+  created_by?: string
+  updated_at?: string
+  updated_by?: string
+  mdr_percentage_value?: number
+}
+
+export type FilterSalesType = {
+  set_name: boolean
+  name_value: string
+  set_mdr_percentage: boolean
+  mdr_percentage_value: 0
+}
+
 export type ProductQueryResponse = BaseResponse<Array<Product>>
 export type ProductByVariantQueryResponse = BaseResponse<Array<ProductByVariant>>
+export type ProductPriceQueryResponse = BaseResponse<Array<ProductPrice>>
+export type SalesTypeQueryResponse = BaseResponse<Array<SalesType>>
 
 export const initialProduct: Product = {
   image_thumbnail_url: 'https://picsum.photos/400x400',
@@ -185,6 +233,36 @@ export const initialFilter: BaseRequest<FilterProduct> = {
     description: '',
     set_order_number: false,
     order_number: 0,
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'DESC',
+}
+
+export const initialFilterProductPrice: BaseRequest<FilterProductPrice> = {
+  filter: {
+    set_product_variant_sku: false,
+    product_variant_sku: 'SKU-13',
+    set_outlet_id: false,
+    outlet_id: '',
+    set_sales_type_id: false,
+    sales_type_id_value: '',
+    set_is_active: false,
+    is_active: false,
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'DESC',
+}
+
+export const initialFilterSalesType: BaseRequest<FilterSalesType> = {
+  filter: {
+    set_name: false,
+    name_value: "",
+    set_mdr_percentage: false,
+    mdr_percentage_value: 0
   },
   limit: 10,
   page: 1,

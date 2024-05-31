@@ -54,10 +54,9 @@ const QueryResponseContext = createResponseContext<Product>(initialQueryResponse
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state, keyword, filterValue} = useQueryRequest()
+  const {state} = useQueryRequest()
   const [request, setRequest] = useState<ProductTreatmentRequest>(state)
   const updatedQuery = useMemo(() => state, [state])
-  const enabledQuery: boolean = isNotEmpty(request.filter?.outlet_id)
 
   useEffect(() => {
     if (request !== updatedQuery) {
@@ -74,7 +73,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     () => {
       return getProducts(request)
     },
-    {cacheTime: 0, enabled: enabledQuery, keepPreviousData: false, refetchOnWindowFocus: false}
+    {cacheTime: 0, keepPreviousData: false, refetchOnWindowFocus: false}
   )
 
   return (
