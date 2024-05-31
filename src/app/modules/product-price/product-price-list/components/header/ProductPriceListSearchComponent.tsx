@@ -11,7 +11,7 @@ import {useQueryClient} from 'react-query'
 
 const ProductPriceListSearchComponent = () => {
   const queryClient = useQueryClient()
-  const {setKeyword, updateState, state} = useQueryRequest()
+  const {updateState, state} = useQueryRequest()
   const {selectedOutlet, setSelectedOutlet, setForm, ref} = useProductPrice()
   const [searchTerm, setSearchTerm] = useState<string>('')
   const {swal} = useSwal()
@@ -25,7 +25,7 @@ const ProductPriceListSearchComponent = () => {
   useEffect(
     () => {
       if (debouncedSearchTerm !== undefined && searchTerm !== undefined) {
-        setKeyword(debouncedSearchTerm)
+        // setKeyword(debouncedSearchTerm)
         // updateState({
         //   filter: {
         //     ...initialFilterProductByVariant.filter,
@@ -57,7 +57,7 @@ const ProductPriceListSearchComponent = () => {
     <>
       <div className='card-title'>
         <div className='card-title min-w-125px'>
-          <FilterDropdownOutlet
+          {/* <FilterDropdownOutlet
             currentValue={selectedOutlet}
             isClearable={false}
             onValueChange={(newValue) => {
@@ -103,10 +103,10 @@ const ProductPriceListSearchComponent = () => {
                 })
               }, 500)
             }}
-          />
+          /> */}
         </div>
         {/* begin::Search */}
-        <div className='d-flex align-items-center position-relative my-1'>
+        {/* <div className='d-flex align-items-center position-relative my-1'>
           <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
           <input
             type='text'
@@ -116,7 +116,7 @@ const ProductPriceListSearchComponent = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-        </div>
+        </div> */}
         {/* end::Search */}
       </div>
     </>

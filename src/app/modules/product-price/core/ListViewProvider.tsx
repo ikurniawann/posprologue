@@ -16,6 +16,7 @@ const ListViewContext = createContext<ListViewContextProps>(initialListView)
 
 const ListViewProvider: FC<WithChildren> = ({children}) => {
   const [selected, setSelected] = useState<Array<ID>>(initialListView.selected)
+  const [itemId, setItemId] = useState<string>(initialListView.itemId!)
   const [itemIdForUpdate, setItemIdForUpdate] = useState<ID>(initialListView.itemIdForUpdate)
   const {isLoading} = useQueryResponse()
   const data = useQueryResponseData()
@@ -39,6 +40,8 @@ const ListViewProvider: FC<WithChildren> = ({children}) => {
         clearSelected: () => {
           setSelected([])
         },
+        itemId,
+        setItemId
       }}
     >
       {children}

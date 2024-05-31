@@ -1,94 +1,46 @@
-import {useSwal} from '@/app/core/SwalProvider'
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon} from '@/_metronic/helpers'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import {useEffect, useState} from 'react'
-import {useLocation} from 'react-router-dom'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {initialFilterProductByVariant} from '../../../core/_models'
-import {FilterDropdownCategory} from './FilterDropdownCategory'
+import { FilterDropdownCategory } from '@/app/modules/product-stock/product-stock-list/components/header/FilterDropdownCategory'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilter } from '../../../core/_models'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 
-const ProductPriceListFilter = () => {
-  const location = useLocation()
-  const {updateState, filterValue, setFilterValue} = useQueryRequest()
-  const [category, setCategory] = useState<any>(undefined)
-  const [keyword, setKeyword] = useState<string>('')
-  const {isLoading, response} = useQueryResponse()
-  const {swal} = useSwal()
+const optionStatus = [
+  {
+    label: "Active",
+    value: true
+  },
+  {
+    label: "Non-Active",
+    value: false
+  }
+]
+
+const ProductModifierListFilter = () => {
+  const {updateState} = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [category, setCategory] = useState<any>(null)
+  const {isLoading} = useQueryResponse()
 
   useEffect(() => {
     MenuComponent.reinitialization()
-  }, [location.pathname])
+  }, [])
 
   const resetData = () => {
-    // if ((response?.response?.data ?? []).length > 0) {
-    //   swal
-    //     ?.fire({
-    //       html: 'Apakah anda yakin ingin mengubah outlet? Data harga yang sudah diinput akan dihapus',
-    //       icon: 'warning',
-    //       buttonsStyling: false,
-    //       confirmButtonText: 'Ya, ubah!',
-    //       cancelButtonText: 'Tidak, batal',
-    //       showCancelButton: true,
-    //       customClass: {
-    //         confirmButton: 'btn fw-bold btn-danger',
-    //         cancelButton: 'btn fw-bold btn-active-light-primary',
-    //       },
-    //     })
-    //     .then(async (value) => {
-    //       if (value.isConfirmed) {
-    //         setFilterValue(initialFilterProductByVariant.filter)
-    //         setTimeout(() => {
-    //           updateState({filter: initialFilterProductByVariant.filter})
-    //         }, 500)
-    //       }
-    //     })
-    //   return
-    // }
-    setFilterValue(initialFilterProductByVariant.filter!)
-    setCategory(undefined)
-    // updateState({filter: initialFilterProductByVariant.filter})
+    setFilterValue(initialFilter.filter)
+    setCategory(null)
+    updateState({filter: initialFilter.filter, page: 1})
   }
 
   const filterData = () => {
-    // if ((response?.response?.data ?? []).length > 0) {
-    //   swal
-    //     ?.fire({
-    //       html: 'Apakah anda yakin ingin mengubah outlet? Data harga yang sudah diinput akan dihapus',
-    //       icon: 'warning',
-    //       buttonsStyling: false,
-    //       confirmButtonText: 'Ya, ubah!',
-    //       cancelButtonText: 'Tidak, batal',
-    //       showCancelButton: true,
-    //       customClass: {
-    //         confirmButton: 'btn fw-bold btn-danger',
-    //         cancelButton: 'btn fw-bold btn-active-light-primary',
-    //       },
-    //     })
-    //     .then(async (value) => {
-    //       if (value.isConfirmed) {
-    //         setTimeout(() => {
-    //           updateState({
-    //             filter: filterValue,
-    //             ...updateState,
-    //           })
-    //         }, 500)
-    //       }
-    //     })
-    //   return
-    // }
-    setFilterValue({
-      ...filterValue,
-      category_id: category?.value,
-      set_category_id: Boolean(category?.value),
-      name: keyword,
-      set_name: Boolean(keyword),
+    updateState({
+      filter: filterValue,
+      page: 1,
+      ...updateState,
     })
-    // updateState({
-    //   filter: filterValue,
-    //   ...updateState,
-    // })
   }
 
   return (
@@ -96,7 +48,7 @@ const ProductPriceListFilter = () => {
       <button
         disabled={isLoading}
         type='button'
-        className='btn btn-light-primary'
+        className='btn btn-light-primary me-3'
         data-kt-menu-trigger='click'
         data-kt-menu-placement='bottom-end'
       >
@@ -112,32 +64,38 @@ const ProductPriceListFilter = () => {
 
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Category:</label>
-              <FilterDropdownCategory
-                currentValue={category}
-                onValueChange={(newValue) => {
-                  setCategory(newValue)
-                  // setFilterValue({
-                  //   ...filterValue,
-                  //   category_id: newValue?.value,
-                  //   set_category_id: Boolean(newValue?.value),
-                  // })
-                }}
-              />
-            </div>
-
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Product:</label>
+            {/* begin::Input group */}
+            {/* <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Name:</label>
               <input
                 type='text'
+                id='code'
                 className='form-control form-control-solid'
-                value={keyword}
-                onChange={(e) => {
-                  setKeyword(e.target.value)
-                }}
+                placeholder='Name'
+                value={filterValue?.name_value}
+                onChange={(e) =>
+                  setFilterValue({
+                    ...filterValue,
+                    name_value: e.target.value,
+                    set_name: Boolean(e.target.value),
+                  })
+                }
               />
-            </div>
+            </div> */}
+            {/* end::Input group */}
+
+            {/* <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Status:</label>
+              <DropdownSelect
+                options={optionStatus}
+                value={optionStatus.find((item) => item.value === filterValue?.active_value)}
+                onChange={(e) => setFilterValue({
+                  ...filterValue,
+                  active_value: e.value,
+                  set_active: Boolean(e.value)
+                })}
+              />
+            </div> */}
           </PropagateWrapper>
 
           <div className='d-flex justify-content-end'>
@@ -168,4 +126,5 @@ const ProductPriceListFilter = () => {
   )
 }
 
-export {ProductPriceListFilter}
+export { ProductModifierListFilter }
+

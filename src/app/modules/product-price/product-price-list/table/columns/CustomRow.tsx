@@ -6,7 +6,7 @@ import {useProductPrice} from '../../../core/PriceProvider'
 import {Product, ProductByVariant} from '../../../core/_models'
 
 type Props = {
-  row: Row<ProductByVariant>
+  row: Row<Product>
 }
 
 const absoluteTdContents = ['barcode', 'variant', 'price', 'sell_price', 'hpp', 'discount']
