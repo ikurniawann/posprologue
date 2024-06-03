@@ -81,7 +81,7 @@ const DropdownOverhead: FC<Props> = ({currentValue, onValueChange, onBlur, isDis
   return (
     <DropdownSelectAsyncPaginate
       key='supplier'
-      placeholder='Select Supplier'
+      placeholder='Select Overhead'
       loadOptions={loadOptions}
       onChange={(newValue: unknown, actionMeta: ActionMeta<unknown>) => {
         const selectedValue = newValue as OptionType | SingleValue<OptionType> | null

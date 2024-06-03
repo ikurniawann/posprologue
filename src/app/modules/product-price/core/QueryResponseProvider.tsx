@@ -28,7 +28,7 @@ import {useProductPrice} from './PriceProvider'
 export const initialQueryResponse = {
   refetch: () => {},
   isLoading: false,
-  request: initialFilterProductByVariant,
+  request: initialFilter,
 }
 
 /**
@@ -38,10 +38,10 @@ export const initialQueryResponse = {
  * called everywhere, as long as it wrapped inside the context
  */
 type ProductQueryResponseContextProps = {
-  response?: ProductByVariantQueryResponse | undefined
+  response?: BaseResponse<Array<Product>> | undefined
   refetch: () => void
   isLoading: boolean
-  request: ProductTreatmentRequest
+  request: BaseRequest<FilterProduct>
 }
 
 function createResponseContext<T>(initialState: ProductQueryResponseContextProps) {
@@ -54,10 +54,9 @@ const QueryResponseContext = createResponseContext<Product>(initialQueryResponse
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  const {state, keyword, filterValue} = useQueryRequest()
+  const {state} = useQueryRequest()
   const [request, setRequest] = useState<ProductTreatmentRequest>(state)
   const updatedQuery = useMemo(() => state, [state])
-  const enabledQuery: boolean = isNotEmpty(request.filter?.outlet_id)
 
   useEffect(() => {
     if (request !== updatedQuery) {
@@ -70,55 +69,16 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRODUCT_PRICE_LIST}-${JSON.stringify({
-      ...request,
-      limit: 1000,
-      filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
-    })}`,
+    `${QUERIES.PRODUCT_PRICE_LIST}-${JSON.stringify(request)}`,
     () => {
-      return getProductVariantMobile({
-        ...request,
-        limit: 1000,
-        filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
-      })
+      return getProducts(request)
     },
-    {cacheTime: 0, enabled: enabledQuery, keepPreviousData: false, refetchOnWindowFocus: false}
+    {cacheTime: 0, keepPreviousData: false, refetchOnWindowFocus: false}
   )
-
-  const realData = useMemo(() => {
-    let filteredData = response?.response?.data
-    if (keyword) {
-      filteredData = response?.response?.data?.filter((x) =>
-        x.name?.toLowerCase().includes(keyword?.toLowerCase())
-      )
-    }
-
-    if (filterValue?.category_id) {
-      filteredData = response?.response?.data?.filter(
-        (x) => x.category?.id === filterValue?.category_id
-      )
-    }
-
-    if (filterValue?.name) {
-      filteredData = response?.response?.data?.filter((x) =>
-        x.name?.toLowerCase().includes((filterValue?.name || '').toLowerCase())
-      )
-    }
-
-    return {
-      ...response,
-      response: {
-        ...response?.response,
-        data: filteredData,
-      },
-    }
-
-    // return response
-  }, [response, keyword, filterValue])
 
   return (
     <QueryResponseContext.Provider
-      value={{isLoading: isFetching, refetch, response: realData, request}}
+      value={{isLoading: isFetching, refetch, response, request}}
     >
       {children}
     </QueryResponseContext.Provider>

@@ -1,6 +1,50 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
+export type FilterSupplier = {
+  set_name?: boolean
+  name?: string
+  set_address?: boolean
+  address?: string
+  set_code_supplier?: boolean
+  code_supplier?: string
+  set_phone_number?: boolean
+  phone_number?: string
+}
+
+// Supplier
+export type Supplier = {
+  guid?: string
+  code_supplier?: string
+  name?: string
+  address?: string
+  email?: null
+  phone_number?: null
+  long?: null
+  lat?: null
+  created_at?: Date
+  created_by?: string
+  updated_at?: null
+  updated_by?: null
+}
+
+export const initialFilterSupplier: BaseRequest<FilterSupplier> = {
+  filter: {
+    set_name: false,
+    name: '',
+    set_phone_number: false,
+    phone_number: '',
+    set_address: false,
+    address: '',
+    set_code_supplier: false,
+    code_supplier: '',
+  },
+  limit: 10,
+  page: 1,
+  order: 'created_at',
+  sort: 'DESC',
+}
+
 export type FilterOutlet = {
   set_name?: boolean
   name?: string
@@ -355,6 +399,7 @@ export type FileUpload = {
   file_extension?: string
 }
 
+export type SupplierResponse = BaseResponse<Array<Supplier>>
 export type OutletResponse = BaseResponse<Array<Outlet>>
 export type OrganizationResponse = BaseResponse<Array<Organization>>
 export type PartnerOrganizationResponse = BaseResponse<Array<PartnerOrganization>>

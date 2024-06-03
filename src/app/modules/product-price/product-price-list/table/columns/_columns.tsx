@@ -19,6 +19,7 @@ import {ProductDiscountCell} from './ProductDiscountCell'
 import {ProductSellPriceCell} from './ProductSellPriceCell'
 import {ProductMinimalStockCell} from './ProductMinimalStockCell'
 import {ProductShowCell} from './ProductShowCell'
+import { ProductFavoriteCell } from './ProductFavoriteCell'
 
 const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   {
@@ -39,64 +40,35 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
     Cell: (props) => <ProductNameCell product={props.data[props.row.index]} />,
   },
   {
-    Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Variant' className='min-w-125px pb-3' />
-    ),
-    id: 'variant',
-    Cell: ({...props}) => {
-      const product = props.data[props.row.index]
-      return <ProductVariantCell product={product} />
-    },
+    Header: (props) => <ProductCustomHeader tableProps={props} title='Collection' className='pb-3' />,
+    accessor: 'id',
+    enableRowSpan: true,
+    Cell: (props) => <ProductFavoriteCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
       <ProductCustomHeader
         tableProps={props}
-        title='Show Product'
+        title='Code'
         className='min-w-125px pb-3 ps-3'
       />
     ),
-    id: 'show_product',
-    Cell: ({...props}) => <ProductShowCell product={props.data[props.row.index]} />,
+    id: 'code',
+    Cell: ({...props}) => <ProductVariantCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='HPP' className='min-w-125px pb-3 ps-3' />
+      <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3 ps-3' />
     ),
     id: 'hpp',
-    Cell: ({...props}) => <ProductHppCell product={props.data[props.row.index]} />,
-  },
-  {
-    Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3' />
-    ),
-    id: 'price',
     Cell: ({...props}) => <ProductPriceCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Discount' className='min-w-125px pb-3 ps-3' />
+      <ProductCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />
     ),
-    id: 'discount',
-    Cell: ({...props}) => <ProductDiscountCell product={props.data[props.row.index]} />,
-  },
-  {
-    Header: (props) => (
-      <ProductCustomHeader tableProps={props} title='Sell Price' className='min-w-125px pb-3' />
-    ),
-    id: 'sell_price',
-    Cell: ({...props}) => <ProductSellPriceCell product={props.data[props.row.index]} />,
-  },
-  {
-    Header: (props) => (
-      <ProductCustomHeader
-        tableProps={props}
-        title='Minimal Stock'
-        className='min-w-125px pb-3 ps-3'
-      />
-    ),
-    id: 'minimal_stock',
-    Cell: ({...props}) => <ProductMinimalStockCell product={props.data[props.row.index]} />,
+    id: 'actions',
+    Cell: ({...props}) => <ProductActionsCell product={props.data[props.row.index]} />,
   },
 ]
 

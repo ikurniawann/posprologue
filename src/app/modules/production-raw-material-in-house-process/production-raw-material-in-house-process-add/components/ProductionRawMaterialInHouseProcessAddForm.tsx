@@ -200,7 +200,6 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
         target_qty: processData?.response?.data?.target_qty || 0,
         actual_qty: processData?.response?.data?.actual_qty || 0,
         outstanding_qty: processData?.response?.data?.outstanding_qty || 0,
-        total_cost_custom: processData?.response?.data?.total_cost_custom || 0,
       })
     }
   }, [parent_id, id, productionData, processData])

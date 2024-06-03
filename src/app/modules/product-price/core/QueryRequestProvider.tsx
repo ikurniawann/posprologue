@@ -1,53 +1,30 @@
 import {createContext, FC, useContext, useState} from 'react'
 import {WithChildren} from '@/_metronic/helpers'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {FilterProduct, initialFilter, initialFilterProductByVariant} from './_models'
-import {FilterProductTreatment, ProductTreatmentRequest} from '../../order/core/_models'
+import {FilterProduct, initialFilter} from './_models'
 
 type ProductQueryRequestContextProps = {
-  state: ProductTreatmentRequest
-  updateState: (updates: Partial<ProductTreatmentRequest>) => void
-  keyword: string
-  setKeyword: (keyword: string) => void
-  filterValue: FilterProductTreatment
-  setFilterValue: (value: FilterProductTreatment) => void
+  state: BaseRequest<FilterProduct>
+  updateState: (updates: Partial<BaseRequest<FilterProduct>>) => void
 }
 
 const initialQueryRequest = {
-  state: initialFilterProductByVariant,
+  state: initialFilter,
   updateState: () => {},
-  keyword: '',
-  setKeyword: () => {},
-  filterValue: initialFilterProductByVariant.filter!,
-  setFilterValue: () => {},
 }
 
 const QueryRequestContext = createContext<ProductQueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const [state, setState] = useState<ProductTreatmentRequest>(initialQueryRequest.state)
-  const [keyword, setKeyword] = useState<string>('')
-  const [filterValue, setFilterValue] = useState<FilterProductTreatment>(
-    initialFilterProductByVariant.filter!
-  )
+  const [state, setState] = useState<BaseRequest<FilterProduct>>(initialQueryRequest.state)
 
-  const updateState = (updates: Partial<ProductTreatmentRequest>) => {
-    const updatedState = {...state, ...updates} as ProductTreatmentRequest
+  const updateState = (updates: Partial<BaseRequest<FilterProduct>>) => {
+    const updatedState = {...state, ...updates} as BaseRequest<FilterProduct>
     setState(updatedState)
   }
 
   return (
-    <QueryRequestContext.Provider
-      value={{
-        state,
-        updateState,
-        keyword,
-        setKeyword,
-
-        filterValue,
-        setFilterValue,
-      }}
-    >
+    <QueryRequestContext.Provider value={{state, updateState}}>
       {children}
     </QueryRequestContext.Provider>
   )

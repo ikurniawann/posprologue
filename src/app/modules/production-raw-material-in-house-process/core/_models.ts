@@ -1,5 +1,6 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type FilterSupplier = {
   set_name?: boolean
@@ -202,7 +203,6 @@ export interface InHousePayload {
   target_qty: number
   actual_qty: number
   outstanding_qty: number
-  total_cost_custom: number
   process: InHouseProcess[]
   remarks: string
 }
@@ -219,6 +219,7 @@ export interface InHouseProcess {
   status_process: string
   bom: BillOfMaterial[]
   overhead: Overhead[]
+  total_cost_custom: number
 }
 
 export interface BillOfMaterial {
@@ -240,32 +241,135 @@ export interface Overhead {
   overhead_cost_perqty: number
   total_overhead_cost: number
 }
+export interface InHouseProcessResponse {
+  guid: string
+  id_production_raw_material_in_house_process: string
+  id_production_raw_material_in_house_detail: string
+  id_production_raw_material_in_house: string
+  outlet_id: string
+  outlet_name: string
+  supplier_id: string
+  supplier_name: string
+  process_id: string
+  process_name: string
+  pic_processing_id: string
+  pic_processing_name: string
+  start_date: string
+  due_date: string
+  duration: number
+  raw_material_id: string
+  raw_material_name: string
+  unit_large_id: string
+  unit_large_name: string
+  unit_type: string
+  conversion: number
+  total_cost_bom: number
+  total_cost_bom_additional: number
+  total_cost_overhead: number
+  total_cost_custom: number
+  total_cost: number
+  target_qty: number
+  target_amount: number
+  actual_qty: number
+  actual_amount: number
+  outstanding_qty: number
+  outstanding_amount: number
+  delta_percentage: number
+  remarks: any
+  status_process: string
+  production_bom: ProductionBom[]
+  production_overhead: ProductionOverhead[]
+  created_at: string
+  created_by: string
+  updated_at: any
+  updated_by: any
+}
+
+export interface ProductionBom {
+  guid: string
+  id_production_raw_material_in_house_process: string
+  id_production_raw_material_in_house: string
+  raw_material_id: string
+  raw_material_name: string
+  unit_large_id: string
+  unit_large_name: string
+  unit_type: string
+  conversion: number
+  raw_material_price: number
+  qty_requirement: number
+  subtotal_requirement: number
+  qty_sent: number
+  qty_outstanding: number
+  subtotal_outstanding: number
+  created_at: string
+  created_by: string
+  updated_at: any
+  updated_by: any
+}
+
+export interface ProductionOverhead {
+  guid: string
+  id_production_raw_material_in_house_process: string
+  id_production_raw_material_in_house: string
+  overhead_id: string
+  overhead_name: string
+  overhead_cost_perqty: number
+  total_overhead_cost: number
+  created_at: string
+  created_by: string
+  updated_at: any
+  updated_by: any
+}
 
 export type FilterProductionRawMaterialInHouseProcess = {
-  set_code_category?: boolean
-  code_category?: string
-  set_name?: boolean
-  name?: string
-  set_description?: boolean
-  description?: string
-  set_order_number?: boolean
-  order_number?: number
+  set_production_raw_material_in_house_process_id?: boolean
+  production_raw_material_in_house_process_id?: string
+  set_production_raw_material_in_house_id?: boolean
+  production_raw_material_in_house_id?: string
+  set_outlet_id?: boolean
+  outlet_id?: string
+  set_supplier_id?: boolean
+  supplier_id?: string
+  set_pic_processing_id?: boolean
+  pic_processing_id?: string
+  set_start_date?: boolean
+  start_date_from?: string
+  start_date_to?: string
+  set_due_date?: boolean
+  due_date_from?: string
+  due_date_to?: string
+  set_status_process?: boolean
+  status_process?: string
+  set_remarks?: boolean
+  remarks?: string
 }
 
 export const initialFilter: BaseRequest<FilterProductionRawMaterialInHouseProcess> = {
   filter: {
-    set_code_category: false,
-    code_category: '',
-    set_name: false,
-    name: '',
-    set_description: false,
-    description: '',
-    set_order_number: false,
-    order_number: 0,
+    set_production_raw_material_in_house_process_id: false,
+    production_raw_material_in_house_process_id: '',
+    set_production_raw_material_in_house_id: false,
+    production_raw_material_in_house_id: '',
+    set_outlet_id: false,
+    outlet_id: '',
+    set_supplier_id: false,
+    supplier_id: '',
+    set_pic_processing_id: false,
+    pic_processing_id: '',
+    set_start_date: false,
+    start_date_from: moment().startOf('month').format('YYYY-MM-DD HH:mm:ss'),
+    start_date_to: moment().endOf('day').format('YYYY-MM-DD HH:mm:ss'),
+    set_due_date: false,
+    due_date_from: moment().startOf('month').format('YYYY-MM-DD HH:mm:ss'),
+    due_date_to: moment().endOf('day').format('YYYY-MM-DD HH:mm:ss'),
+    set_status_process: false,
+    status_process: 'in process', // in process, partial, finished
+    set_remarks: false,
+    remarks: '',
   },
   limit: 10,
   page: 1,
-  order: 'created_at',
+  order: 'id',
   sort: 'DESC',
 }
 
@@ -298,6 +402,7 @@ export interface InHouse {
 
 export type InHouseReponse = BaseResponse<InHouse>
 export type InHouseProcessAddRequest = InHousePayload
+export type InHouseProcessListResponse = BaseResponse<InHouseProcessResponse[]>
 export type SupplierResponse = BaseResponse<Array<Supplier>>
 export type EmployeeQueryResponse = BaseResponse<Array<Employee>>
 export type RawMaterialQueryResponse = BaseResponse<Array<RawMaterial>>

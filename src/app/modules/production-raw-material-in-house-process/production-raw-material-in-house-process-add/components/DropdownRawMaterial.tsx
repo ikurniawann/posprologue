@@ -92,7 +92,7 @@ const DropdownRawMaterial: FC<Props> = ({currentValue, onValueChange, onBlur, is
   return (
     <DropdownSelectAsyncPaginate
       key='supplier'
-      placeholder='Select Supplier'
+      placeholder='Select Raw Material'
       loadOptions={loadOptions}
       onChange={(newValue: unknown, actionMeta: ActionMeta<unknown>) => {
         const selectedValue = newValue as OptionType | SingleValue<OptionType> | null

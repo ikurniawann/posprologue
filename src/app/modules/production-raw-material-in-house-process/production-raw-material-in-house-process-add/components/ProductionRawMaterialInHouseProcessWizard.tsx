@@ -97,9 +97,15 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
     }, 0)
   }, [formik.values.process])
 
+  const calculateTotalCostCustom = useMemo(() => {
+    return formik.values.process.reduce((total, process) => {
+      return total + process.total_cost_custom
+    }, 0)
+  }, [formik.values.process])
+
   const calculateGrandTotal = useMemo(() => {
-    return calculateTotalBom + calculateTotalOverhead
-  }, [calculateTotalBom, calculateTotalOverhead])
+    return calculateTotalBom + calculateTotalOverhead + calculateTotalCostCustom
+  }, [calculateTotalBom, calculateTotalOverhead + calculateTotalCostCustom])
 
   return (
     <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
@@ -183,7 +189,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                           <input
                             type='text'
                             className='position-absolute form-control w-100 h-100 pe-10'
-                            style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                            style={{opacity: 0, left: 0, top: 0}}
                             readOnly={true}
                           />
                         </div>
@@ -217,7 +223,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                           <input
                             type='text'
                             className='position-absolute form-control w-100 h-100 pe-10'
-                            style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                            style={{opacity: 0, left: 0, top: 0}}
                             readOnly={true}
                           />
                         </div>
@@ -512,6 +518,22 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
               </div>
             </div>
 
+            <div className='row my-2'>
+              <div className='col-12'>
+                <label className='form-label'>Cost Additional</label>
+              </div>
+              <div className='col-12'>
+                <input
+                  type='number'
+                  className='form-control'
+                  value={currentProcess.total_cost_custom}
+                  onChange={(e) => {
+                    handleChange({total_cost_custom: Number(e.target.value)})
+                  }}
+                />
+              </div>
+            </div>
+
             <div className='d-flex justify-content-end gap-2 mt-5'>
               <button
                 type='button'
@@ -559,6 +581,10 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                       <tr>
                         <td>Total Overhead</td>
                         <td className='text-end'>{formatThousand(calculateTotalOverhead)} IDR</td>
+                      </tr>
+                      <tr>
+                        <td>Total Overhead</td>
+                        <td className='text-end'>{formatThousand(calculateTotalCostCustom)} IDR</td>
                       </tr>
                       <tr>
                         <td className='fw-bold'>Grand Total</td>

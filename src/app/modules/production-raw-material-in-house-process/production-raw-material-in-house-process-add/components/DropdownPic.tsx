@@ -106,7 +106,7 @@ const DropdownPic: FC<Props> = ({currentValue, onValueChange, onBlur, isDisabled
   return (
     <DropdownSelectAsyncPaginate
       key='supplier'
-      placeholder='Select Supplier'
+      placeholder='Select PIC'
       loadOptions={loadOptions}
       onChange={(newValue: unknown, actionMeta: ActionMeta<unknown>) => {
         const selectedValue = newValue as OptionType | SingleValue<OptionType> | null

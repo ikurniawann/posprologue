@@ -4,9 +4,11 @@ import {AxiosResponse} from 'axios'
 import {
   EmployeeQueryResponse,
   FilterEmployee,
+  FilterProductionRawMaterialInHouseProcess,
   FilterRawMaterial,
   FilterSupplier,
   InHouseProcessAddRequest,
+  InHouseProcessListResponse,
   InHouseReponse,
   RawMaterialQueryResponse,
   SupplierResponse,
@@ -16,6 +18,7 @@ const RAW_MATERIAL_SERVICE = '/raw-material-services'
 const PRODUCTION_IN_HOUSE_RM = `${RAW_MATERIAL_SERVICE}/production/raw-material/in-house`
 const PRODUCTION_IN_HOUSE_RM_DETAIL = `${PRODUCTION_IN_HOUSE_RM}/detail`
 const PRODUCTION_IN_HOUSE_RM_PROCESS = `${PRODUCTION_IN_HOUSE_RM}/process`
+const PRODUCTION_IN_HOUSE_RM_PROCESS_LIST = `${PRODUCTION_IN_HOUSE_RM_PROCESS}/list`
 const PRODUCTION_IN_HOUSE_RM_PROCESS_ADD = `${PRODUCTION_IN_HOUSE_RM_PROCESS}/new`
 
 const SUPPLIER_URL = '/product-services/production-raw-material/supplier'
@@ -39,6 +42,14 @@ export const postInHouseProcess = (
   return axios
     .post(PRODUCTION_IN_HOUSE_RM_PROCESS_ADD, body)
     .then((d: AxiosResponse<InHouseProcessAddRequest>) => d.data)
+}
+
+export const getInHouseProcessList = (
+  body: BaseRequest<FilterProductionRawMaterialInHouseProcess>
+): Promise<InHouseProcessListResponse> => {
+  return axios
+    .post(PRODUCTION_IN_HOUSE_RM_PROCESS_LIST, body)
+    .then((d: AxiosResponse<InHouseProcessListResponse>) => d.data)
 }
 
 export const getSuppliers = (body: BaseRequest<FilterSupplier>): Promise<SupplierResponse> => {

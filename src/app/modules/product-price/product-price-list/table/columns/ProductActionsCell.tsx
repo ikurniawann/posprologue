@@ -12,14 +12,16 @@ import {useProductPrice} from '../../../core/PriceProvider'
 // import {deleteUser} from '../../core/_requests'
 
 type Props = {
-  id: string
+  product: any
 }
 
-const ProductActionsCell: FC<Props> = ({id}) => {
+const ProductActionsCell: FC<Props> = ({product}) => {
+  const combination = product.combination.find((x) => x.sku === product.alt_combination?.sku)
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
   const {selectProduct} = useProductPrice()
+  const { setItemId, setItemIdForUpdate } = useListView()
 
   const {response: data} = useQueryResponse()
 
@@ -27,29 +29,17 @@ const ProductActionsCell: FC<Props> = ({id}) => {
     MenuComponent.reinitialization()
   }, [])
 
-  const {swal} = useSwal()
-
-  const deleteItem = useMutation(() => deleteProduct(id), {
-    // 💡 response of the mutation is passed to onSuccess
-    onSuccess: () => {
-      // ✅ update detail view directly
-      queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
-    },
-  })
-
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
         <button
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
           onClick={() => {
-            // const product = data?.response?.data?.find((product) => product.id === id)
-            // if (product) {
-            // selectProduct(product)
-            // }
+            setItemId!(combination.sku)
+            setItemIdForUpdate(1)
           }}
         >
-          <KTIcon iconName='eye' className='fs-3' />
+          <KTIcon iconName='pencil' className='fs-3' />
         </button>
       </div>
       {/* end::Menu */}

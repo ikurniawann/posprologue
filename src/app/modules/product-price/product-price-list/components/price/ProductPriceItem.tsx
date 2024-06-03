@@ -9,9 +9,9 @@ type Props = {
 const ProductPriceItem: FC<Props> = ({variant}) => {
   return (
     <div className='border rounded p-3'>
-      <h5 className='mb-0'>{variant?.combination?.map((x) => x.variant).join(' - ')}</h5>
+      <h5 className='mb-0'>{variant?.variant}</h5>
       <p style={{fontSize: 12}} className='text-muted'>
-        {variant?.sku}
+        {variant?.variant}
       </p>
       <InputGroup
         label='Price'
