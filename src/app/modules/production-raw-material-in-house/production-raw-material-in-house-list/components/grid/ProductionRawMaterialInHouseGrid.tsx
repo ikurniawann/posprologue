@@ -1,4 +1,4 @@
-import {KTCard, QUERIES} from '@/_metronic/helpers'
+import {DATE_FORMAT, KTCard, QUERIES} from '@/_metronic/helpers'
 import {useProductionRawMaterialInHouseRequest} from '../../../core/_store'
 import {useQuery} from 'react-query'
 import {summaryFinished, summaryPartial, summaryProcess} from '../../../core/_request'
@@ -13,8 +13,8 @@ const ProductionRawMaterialInHouseGrid = () => {
     `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PROCESS}-${JSON.stringify(state)}`,
     () => {
       return summaryProcess({
-        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
-        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+        date_from: moment(state.filter?.param_date_in_house_from).format(DATE_FORMAT.BASE),
+        date_to: moment(state.filter?.param_date_in_house_to).format(DATE_FORMAT.BASE),
       })
     }
   )
@@ -31,8 +31,8 @@ const ProductionRawMaterialInHouseGrid = () => {
     `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PARTIAL}-${JSON.stringify(state)}`,
     () => {
       return summaryPartial({
-        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
-        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+        date_from: moment(state.filter?.param_date_in_house_from).format(DATE_FORMAT.BASE),
+        date_to: moment(state.filter?.param_date_in_house_to).format(DATE_FORMAT.BASE),
       })
     }
   )
@@ -49,8 +49,8 @@ const ProductionRawMaterialInHouseGrid = () => {
     `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_FINISHED}-${JSON.stringify(state)}`,
     () => {
       return summaryFinished({
-        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
-        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+        date_from: moment(state.filter?.param_date_in_house_from).format(DATE_FORMAT.BASE),
+        date_to: moment(state.filter?.param_date_in_house_to).format(DATE_FORMAT.BASE),
       })
     }
   )

@@ -1,3 +1,4 @@
+import {DATE_FORMAT} from '@/_metronic/helpers'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import moment from 'moment'
@@ -44,8 +45,8 @@ export const initialFilter: BaseRequest<FilterProductionRawMaterialInHouse> = {
     set_pic_id: false,
     pic_id: '',
     set_date_in_house: true,
-    param_date_in_house_from: moment().startOf('month').toISOString(),
-    param_date_in_house_to: moment().endOf('day').toISOString(),
+    param_date_in_house_from: moment().startOf('month').format(DATE_FORMAT.BASE),
+    param_date_in_house_to: moment().endOf('day').format(DATE_FORMAT.BASE),
     set_status_production: false,
     status_production: 'draft',
     set_status_priority: false,

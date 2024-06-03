@@ -1,18 +1,18 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { useEffect, useState } from 'react'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {DATE_FORMAT, KTIcon} from '@/_metronic/helpers'
+import {useEffect, useState} from 'react'
 // import {useQueryRequest} from '../../../core/QueryRequestProvider'
 // import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { initialFilter } from '../../../core/_models'
-import moment, { Moment } from 'moment'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {initialFilter} from '../../../core/_models'
+import moment, {Moment} from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import clsx from 'clsx'
-import { priorities, statuses } from '../../../core/_dummy'
-import { useProductionRawMaterialInHouseRequest } from '../../../core/_store'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {priorities, statuses} from '../../../core/_dummy'
+import {useProductionRawMaterialInHouseRequest} from '../../../core/_store'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 
 const ProductionRawMaterialInHouseListFilter = () => {
@@ -20,7 +20,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
   const [startDate, setStartDate] = useState<Moment | null>(moment().startOf('month'))
   const [endDate, setEndDate] = useState<Moment | null>(moment().endOf('d'))
 
-  const { state, updateState } = useProductionRawMaterialInHouseRequest()
+  const {state, updateState} = useProductionRawMaterialInHouseRequest()
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -47,7 +47,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
     })
   }
 
-  const loadOutlet: any = async (inputValue: any, _, { page }: any) => {
+  const loadOutlet: any = async (inputValue: any, _, {page}: any) => {
     try {
       const requestBody: typeof initialFilterOutlet = {
         ...initialFilterOutlet,
@@ -71,7 +71,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
           // job_level: item?.level?.guid,
         })) || []
 
-      return { options, hasMore: page < (data?.response?.total_page || 0) }
+      return {options, hasMore: page < (data?.response?.total_page || 0)}
     } catch (error) {
       console.error(error)
       return []
@@ -142,7 +142,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
                       set_id_production_raw_material_in_house: Boolean(e.target.value),
                     })
                   }
-                // value={filterValue.prod}
+                  // value={filterValue.prod}
                 />
               </div>
 
@@ -197,8 +197,8 @@ const ProductionRawMaterialInHouseListFilter = () => {
                       setEndDate(end)
                       setFilterValue({
                         ...filterValue,
-                        param_date_in_house_from: start?.toISOString(),
-                        param_date_in_house_to: end?.toISOString(),
+                        param_date_in_house_from: start?.format(DATE_FORMAT.BASE),
+                        param_date_in_house_to: end?.format(DATE_FORMAT.BASE),
                       })
                     }}
                   >
@@ -209,12 +209,12 @@ const ProductionRawMaterialInHouseListFilter = () => {
                       <input
                         type='text'
                         className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
-                        style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                        style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                         readOnly={true}
                       />
                       <i
                         className='bi bi-calendar fs-3 position-absolute me-5 end-0'
-                        style={{ top: 12 }}
+                        style={{top: 12}}
                       ></i>
                     </div>
                   </DateRangePicker>
@@ -225,7 +225,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
                 <label className='form-label fs-6 fw-bold'>Status:</label>
                 <DropdownSelect
                   placeholder='Select Status'
-                  options={statuses.map((x) => ({ label: x, value: x.toLowerCase() }))}
+                  options={statuses.map((x) => ({label: x, value: x.toLowerCase()}))}
                   value={filterValue?.status_production}
                   onChange={(newValue) =>
                     setFilterValue({
@@ -242,7 +242,7 @@ const ProductionRawMaterialInHouseListFilter = () => {
                 <DropdownSelect
                   placeholder='Select Priority'
                   value={filterValue?.status_priority}
-                  options={priorities.map((x) => ({ label: x, value: x.toLowerCase() }))}
+                  options={priorities.map((x) => ({label: x, value: x.toLowerCase()}))}
                   onChange={(newValue) =>
                     setFilterValue({
                       ...filterValue,
@@ -287,4 +287,4 @@ const ProductionRawMaterialInHouseListFilter = () => {
   )
 }
 
-export { ProductionRawMaterialInHouseListFilter }
+export {ProductionRawMaterialInHouseListFilter}
