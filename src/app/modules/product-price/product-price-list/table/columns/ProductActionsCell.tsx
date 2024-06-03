@@ -20,7 +20,7 @@ const ProductActionsCell: FC<Props> = ({product}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
-  const {selectProduct} = useProductPrice()
+  const {selectProduct, setItemSku} = useProductPrice()
   const { setItemId, setItemIdForUpdate } = useListView()
 
   const {response: data} = useQueryResponse()
@@ -35,8 +35,9 @@ const ProductActionsCell: FC<Props> = ({product}) => {
         <button
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
           onClick={() => {
-            setItemId!(combination.sku)
+            setItemId!(product.id)
             setItemIdForUpdate(1)
+            setItemSku(combination.sku)
           }}
         >
           <KTIcon iconName='pencil' className='fs-3' />

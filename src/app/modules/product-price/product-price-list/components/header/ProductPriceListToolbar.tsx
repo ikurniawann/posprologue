@@ -11,7 +11,7 @@ const ProductPriceListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      <ProductModifierListFilter />
+      {/* <ProductModifierListFilter /> */}
 
       {/* begin::Add user */}
       {/* <Link to='/master-data/product/modifier/add' reloadDocument>

@@ -42,8 +42,8 @@ const ProductPriceListSearchComponent = () => {
 
   const initOutletSelected = () => {
     const outlet = currentUser?.detail_data?.outlet!
-    if (outlet?.outlet_id) {
-      setSelectedOutlet({value: outlet.outlet_id, label: outlet.outlet_name})
+    if (outlet?.guid) {
+      setSelectedOutlet({value: outlet.guid, label: outlet.name})
     }
 
     return Boolean(outlet?.outlet_id)
@@ -57,53 +57,22 @@ const ProductPriceListSearchComponent = () => {
     <>
       <div className='card-title'>
         <div className='card-title min-w-125px'>
-          {/* <FilterDropdownOutlet
+          <FilterDropdownOutlet
             currentValue={selectedOutlet}
             isClearable={false}
             onValueChange={(newValue) => {
-              if (selectedOutlet?.value !== newValue?.value) {
-                swal
-                  ?.fire({
-                    html: 'Apakah anda yakin ingin mengubah outlet? Data harga yang sudah diinput akan dihapus',
-                    icon: 'warning',
-                    buttonsStyling: false,
-                    confirmButtonText: 'Ya, ubah!',
-                    cancelButtonText: 'Tidak, batal',
-                    showCancelButton: true,
-                    customClass: {
-                      confirmButton: 'btn fw-bold btn-danger',
-                      cancelButton: 'btn fw-bold btn-active-light-primary',
-                    },
-                  })
-                  .then(async (value) => {
-                    if (value.isConfirmed) {
-                      setSelectedOutlet(newValue)
-                      setForm([])
-                      setTimeout(() => {
-                        queryClient.invalidateQueries()
-                        ref.current = null
-                        updateState({
-                          filter: {...state.filter, outlet_id: newValue?.value},
-                          ...updateState,
-                        })
-                      }, 500)
-                    }
-                  })
-                return
-              }
-
               setSelectedOutlet(newValue)
               setForm([])
               setTimeout(() => {
-                queryClient.resetQueries()
+                queryClient.invalidateQueries()
                 ref.current = null
                 updateState({
-                  filter: {...state.filter, outlet_id: newValue?.value},
+                  filter: {...state.filter, set_outlet_id: newValue?.value ? true : false, outlet_id: newValue?.value ? newValue?.value : ''},
                   ...updateState,
                 })
               }, 500)
             }}
-          /> */}
+          />
         </div>
         {/* begin::Search */}
         {/* <div className='d-flex align-items-center position-relative my-1'>

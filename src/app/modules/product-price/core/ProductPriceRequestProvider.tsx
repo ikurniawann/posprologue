@@ -6,6 +6,7 @@ import { useParams } from 'react-router-dom'
 import { useListView } from './ListViewProvider'
 import { FilterProductPrice } from '../../order/core/_models'
 import { initialFilterProductPrice } from './_models'
+import { useProductPrice } from '@/app/modules/product-price/core/PriceProvider'
 
 type ProductPriceRequestContextProps = {
   state: BaseRequest<FilterProductPrice>
@@ -20,13 +21,13 @@ const initialProductPriceRequest = {
 const ProductPriceRequestContext = createContext<ProductPriceRequestContextProps>(initialProductPriceRequest)
 
 const ProductPriceRequestProvider: FC<WithChildren> = ({children}) => {
-  const {itemId} = useListView()
+  const {itemSku} = useProductPrice()
   const [state, setState] = useState<BaseRequest<FilterProductPrice>>({
     ...initialProductPriceRequest.state,
     filter: {
       ...initialProductPriceRequest.state.filter,
-      set_product_variant_sku: itemId ? true : false,
-      product_variant_sku: itemId ? itemId : ""
+      set_product_variant_sku: itemSku ? true : false,
+      product_variant_sku: itemSku ? itemSku : ""
     }
   })
 

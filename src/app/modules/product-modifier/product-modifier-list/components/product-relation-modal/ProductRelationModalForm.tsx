@@ -232,27 +232,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                         cacheUniqs={productRelations}
                       />
                     </div>
-                    <div className='col-3'>
-                      <label className='form-label'>Minimum Quantity</label>
-                      <InputGroup
-                        type='number'
-                        value={modifierForm.minimum_quantity}
-                        // onChange={handleChange('conversion')}
-                        onChange={handleChangeForm("minimum_quantity")}
-                        readOnly={isReadOnly}
-                      />
-                    </div>
-                    <div className='col-3'>
-                      <label className='form-label'>Maximum Quantity</label>
-                      <InputGroup
-                        type='number'
-                        value={modifierForm.maximum_quantity}
-                        // onChange={handleChange('conversion')}
-                        onChange={handleChangeForm("maximum_quantity")}
-                        readOnly={isReadOnly}
-                      />
-                    </div>
-                    <div className='d-flex col-auto justify-content-center align-items-end mb-2'>
+                    <div className='d-flex col-auto justify-content-center align-items-end'>
                       {!isReadOnly && (
                         <button
                           className='btn btn-primary align-items-center'
@@ -275,9 +255,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                               <th className='min-w-50px columnheader'>No</th>
                               <th className='min-w-150px columnheader'>Product</th>
-                              <th className='min-w-150px columnheader'>Max Quantity</th>
-                              <th className='min-w-150px columnheader'>Min Quantity</th>
-                              <th className='min-w-125px columnheader'>Status</th>
+                              <th className='min-w-125px columnheader'>Active</th>
                               {!isReadOnly && <th className='min-w-40px columnheader'>Action</th>}
                             </tr>
                           </thead>
@@ -291,12 +269,6 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                                 </td>
                                 <td>
                                   <label>{item.product?.name}</label>
-                                </td>
-                                <td>
-                                  <label>{item.maximum_quantity}</label>
-                                </td>
-                                <td>
-                                  <label>{item.minimum_quantity}</label>
                                 </td>
                                 <td>
                                   <label>

@@ -25,7 +25,9 @@ type PriceContextProps = {
   isFormValid: boolean
   ref: any
   priceSellRef: any
-  checkForm: () => void
+  checkForm: () => void,
+  itemSku: any,
+  setItemSku: (sku: any) => void
 }
 
 const PriceContext = createContext<PriceContextProps>({
@@ -39,6 +41,8 @@ const PriceContext = createContext<PriceContextProps>({
   ref: null,
   priceSellRef: null,
   checkForm: () => {},
+  itemSku: undefined,
+  setItemSku: () => {}
 })
 
 const PriceProvider: FC<WithChildren> = ({children}) => {
@@ -46,6 +50,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
   const [selectedProduct, setSelectedProduct] = useState<ProductByVariant | undefined>(undefined)
   const [form, setForm] = useState<any[]>([])
   const [selectedOutlet, setSelectedOutlet] = useState<any>()
+  const [itemSku, setItemSku] = useState<any>()
 
   const formRef = useRef<any>(null)
   const priceSellRef = useRef<any>()
@@ -196,6 +201,8 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
         ref: formRef,
         checkForm,
         priceSellRef,
+        itemSku,
+        setItemSku
       }}
     >
       <FormikProvider value={formikPriceForm}>{children}</FormikProvider>
