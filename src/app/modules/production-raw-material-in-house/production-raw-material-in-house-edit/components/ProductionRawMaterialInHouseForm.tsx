@@ -259,11 +259,6 @@ const ProductionRawMaterialInHouseForm = () => {
         }
       }
 
-      if (body) {
-        console.log({toCreate, toUpdate, toDelete})
-        return
-      }
-
       const promises: any = []
 
       if (toCreate?.length) {
