@@ -1,7 +1,7 @@
 import { KTCard, KTIcon } from '@/_metronic/helpers'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { uniqueId } from 'lodash'
+import { uniqueId, values } from 'lodash'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FormattedNumber, IntlProvider } from 'react-intl'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -31,10 +31,13 @@ import { mediaUpload } from '@/app/core/media/_requests'
 import { CvSection } from './components/CvSection'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
+import { resolve } from 'path'
 
 const productModifierInitialValues = {
   name: '',
   isActive: false,
+  minimum_quantity: 0,
+  maximum_quantity: 0,
   details: [
     {
       name: '',
@@ -50,6 +53,8 @@ const productModifierInitialValues = {
 const productModifierSchemes = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
   isActive: Yup.boolean().default(false),
+  minimum_quantity: Yup.number().required("Min Quantity tidak boleh kosong"),
+  maximum_quantity: Yup.number().required("Max Quantity tidak boleh kosong"),
   details: Yup.array()
     .of(
       Yup.object().shape({
@@ -67,6 +72,7 @@ const productModifierSchemes = Yup.object().shape({
 const ProductModifierEdit = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
+  const [isMaxQtyValid, setIsMaxQtyValid] = useState<boolean>(true)
 
   const { id } = useParams()
   const { data } = useDetailResponse()
@@ -88,6 +94,8 @@ const ProductModifierEdit = () => {
       try {
         const body = {
           name: values.name,
+          minimum_quantity: values.minimum_quantity,
+          maximum_quantity: values.maximum_quantity,
           modifier_detail: values.details.map((item) => {
             return {
               guid: item.guid ? item.guid : undefined,
@@ -180,6 +188,8 @@ const ProductModifierEdit = () => {
       const detailData: any = {
         name: data.name,
         isActive: data.is_active,
+        minimum_quantity: data.minimum_quantity,
+        maximum_quantity: data.maximum_quantity,
         details: data.modifier_detail?.map((item) => {
           return {
             guid: item.modifier_detail_id,
@@ -209,7 +219,7 @@ const ProductModifierEdit = () => {
           </div>
           <div className='card-body pt-0'>
             <div className='row mt-3'>
-              <div className='col-12'>
+              <div className='col-4'>
                 <InputGroup
                   label='Modifier Name'
                   isValid={!(Boolean(errors?.name) && Boolean(touched.name))}
@@ -218,6 +228,28 @@ const ProductModifierEdit = () => {
                   onChange={formik.handleChange('name')}
                   onBlur={formik.handleBlur('name')}
                   disabled={isReadOnly}
+                />
+              </div>
+              <div className='col-4'>
+                <InputGroup
+                  label='Minimum Quantity'
+                  name='minimum_quantity'
+                  type='number'
+                  value={values.minimum_quantity}
+                  // onChange={handleChange('conversion')}
+                  onChange={formik.handleChange("minimum_quantity")}
+                  readOnly={isReadOnly}
+                />
+              </div>
+              <div className='col-4'>
+                <InputGroup
+                  label='Maximum Quantity'
+                  name='maximum_quantity'
+                  type='number'
+                  value={values.maximum_quantity}
+                  // onChange={handleChange('conversion')}
+                  onChange={formik.handleChange("maximum_quantity")}
+                  readOnly={isReadOnly}
                 />
               </div>
             </div>
@@ -252,7 +284,12 @@ const ProductModifierEdit = () => {
                     </thead>
                     <tbody className='text-dark mb-1 fs-6'>
                       <>
-                        <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
+                        <RowDetails
+                          isReadOnly={isReadOnly}
+                          arrayHelpers={arrayHelpers}
+                          valueRange={{minimum: values.minimum_quantity, maximum: values.maximum_quantity}}
+                          setIsMaxQtyValid={setIsMaxQtyValid}
+                        />
                       </>
                     </tbody>
                   </table>
@@ -332,7 +369,7 @@ const ProductModifierEdit = () => {
             <>
               <button
                 className='btn btn-primary'
-                disabled={!isValid}
+                disabled={!isValid || !isMaxQtyValid}
                 onClick={() => {
                   statusRef.current = 'waiting for approval'
                   handleSubmit()

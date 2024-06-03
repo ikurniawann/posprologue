@@ -92,7 +92,7 @@ const ProductModifierListFilter = () => {
                 onChange={(e) => setFilterValue({
                   ...filterValue,
                   active_value: e.value,
-                  set_active: Boolean(e.value)
+                  set_active: Boolean(e.value !== undefined)
                 })}
               />
             </div>

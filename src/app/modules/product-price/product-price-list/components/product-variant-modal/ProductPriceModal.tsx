@@ -23,7 +23,7 @@ const ProductPriceModal = ()  => {
         aria-modal='true'
       >
         {/* begin::Modal dialog */}
-        <div className='modal-dialog modal-dialog-centered'>
+        <div className='modal-dialog modal-dialog-centered w-100' style={{maxWidth: '1400px'}}>
           {/* begin::Modal content */}
           <div className='modal-content'>
             <ProductPriceModalHeader />
