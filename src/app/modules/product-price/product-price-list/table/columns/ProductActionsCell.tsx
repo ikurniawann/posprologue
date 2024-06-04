@@ -40,7 +40,7 @@ const ProductActionsCell: FC<Props> = ({product}) => {
             setItemSku(combination.sku)
           }}
         >
-          <KTIcon iconName='pencil' className='fs-3' />
+          <KTIcon iconName='pencil' className='fs-3 text-primary' />
         </button>
       </div>
       {/* end::Menu */}

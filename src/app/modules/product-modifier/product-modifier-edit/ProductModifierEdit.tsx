@@ -72,7 +72,7 @@ const productModifierSchemes = Yup.object().shape({
 const ProductModifierEdit = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
-  const [isMaxQtyValid, setIsMaxQtyValid] = useState<boolean>(true)
+  const [isMaxQtyValid, setIsMaxQtyValid] = useState<any>([])
 
   const { id } = useParams()
   const { data } = useDetailResponse()
@@ -289,6 +289,7 @@ const ProductModifierEdit = () => {
                           arrayHelpers={arrayHelpers}
                           valueRange={{minimum: values.minimum_quantity, maximum: values.maximum_quantity}}
                           setIsMaxQtyValid={setIsMaxQtyValid}
+                          isMaxQtyValid={isMaxQtyValid}
                         />
                       </>
                     </tbody>
@@ -369,7 +370,7 @@ const ProductModifierEdit = () => {
             <>
               <button
                 className='btn btn-primary'
-                disabled={!isValid || !isMaxQtyValid}
+                disabled={!isValid || isMaxQtyValid.find((item) => item.valid === false)}
                 onClick={() => {
                   statusRef.current = 'waiting for approval'
                   handleSubmit()

@@ -22,7 +22,9 @@ const ProductPriceCell: FC<Props> = ({ product }) => {
     <div className='w-100 h-100 min-w-125px'>
       {combination.price ? combination.price.map((item) => (
         <div>
-          <span className='fw-bolder'>{item.sales_type?.name}</span> - {formatIntl({num: item.price, fraction: 0, showSign: false})}
+          <span className={`fw-bolder ${item.status ? 'text-success' : 'text-danger'}`}>
+            {!item.status ? (<s>{item.sales_type?.name}</s>) : item.sales_type?.name}
+          </span> - {formatIntl({num: item.price, fraction: 0, showSign: false})}
         </div>
       )) : '-'}
     </div>
