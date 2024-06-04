@@ -12,8 +12,9 @@ type Props = {
   arrayHelpers: FieldArrayRenderProps
   valueRange: ValueRange
   setIsMaxQtyValid: any
+  isMaxQtyValid: any
 }
-const RowDetails: FC<Props> = ({isReadOnly, arrayHelpers, valueRange, setIsMaxQtyValid}) => {
+const RowDetails: FC<Props> = ({isReadOnly, arrayHelpers, valueRange, setIsMaxQtyValid, isMaxQtyValid}) => {
   const {values} = useFormikContext<any>()
   return (
     <>
@@ -21,7 +22,7 @@ const RowDetails: FC<Props> = ({isReadOnly, arrayHelpers, valueRange, setIsMaxQt
         ? values.details?.map((item, i) => {
           if (item.action !== "delete") {
             return (
-              <RowItem arrayHelpers={arrayHelpers} index={i} isReadOnly={isReadOnly} valueRange={valueRange} setIsMaxQtyValid={setIsMaxQtyValid} />
+              <RowItem arrayHelpers={arrayHelpers} index={i} isReadOnly={isReadOnly} valueRange={valueRange} setIsMaxQtyValid={setIsMaxQtyValid} isMaxQtyValid={isMaxQtyValid} />
             )
           }
         })

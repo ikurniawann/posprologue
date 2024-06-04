@@ -21,8 +21,9 @@ type Props = {
   index: number,
   valueRange: ValueRange,
   setIsMaxQtyValid: any
+  isMaxQtyValid: any
 }
-const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsMaxQtyValid}) => {
+const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsMaxQtyValid, isMaxQtyValid}) => {
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
 
   const x = useMemo(() => {
@@ -89,7 +90,27 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
   }
 
   useEffect(() => {
-    setIsMaxQtyValid(values.details[i].max_quantity <= valueRange.maximum)
+    const listItem = isMaxQtyValid
+    if (!listItem.find((item) => item.index === i)) {
+      setIsMaxQtyValid((prevState) => ([
+        ...prevState,
+        {
+          index: i,
+          valid: values.details[i].max_quantity < valueRange.maximum
+        }
+      ]))
+    } else {
+      setIsMaxQtyValid(listItem.map((item, index) => {
+        if (index === i) {
+          return {
+            index: i,
+            valid: values.details[i].max_quantity < valueRange.maximum
+          }
+        } else {
+          return item
+        }
+      }))
+    }
   }, [values.details[i].max_quantity])
 
   return (

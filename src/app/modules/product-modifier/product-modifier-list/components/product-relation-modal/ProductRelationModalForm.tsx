@@ -44,6 +44,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
   })
   const { itemIdForUpdate, itemId, setItemId } = useListView()
   const { refetch } = useProductModifierRelationResponse()
+  const { refetch: refetchTable } = useQueryResponse()
   const [isLoading, setLoading] = useState<boolean>(false)
   const productRelations = useProductModifierRelationResponseData()
 
@@ -109,6 +110,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
         if (res.response?.code === RESP.SUCCESS) {
           toast.success("Modifier Product Relation successfully deleted")
           refetch()
+          refetchTable()
         } else {
           toast.error(res.response?.message_en)
         }
@@ -132,6 +134,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
       if (res.response === RESP.MSG_SUCCESS_CAPITALIZE) {
         toast.success("Modifier Product Relation successfully added")
         refetch()
+        refetchTable()
         setModifierForm({
           modifier_guid: '',
           product: {
@@ -225,9 +228,9 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                       <label className='form-label'>Select Product</label>
                       <DropdownSelectAsyncPaginate
                         loadOptions={loadOptionsProduct}
-                        placeholder='-'
+                        placeholder="Select product"
                         isDisabled={enabledQuery || isReadOnly}
-                        value={modifierForm?.product}
+                        value={modifierForm?.product.value !== "" ? modifierForm?.product : null}
                         onChange={handleChangeForm("product")}
                         cacheUniqs={productRelations}
                       />
@@ -290,7 +293,6 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                                       className='btn btn-sm btn-bg-light'
                                     >
                                       <KTIcon iconName='trash' className='fs-3 text-danger' />
-                                      Delete
                                     </button>
                                   </td>
                                 )}

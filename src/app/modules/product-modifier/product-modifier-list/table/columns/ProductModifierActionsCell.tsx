@@ -39,7 +39,10 @@ const ProductModifierActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <div onClick={() => {setItemId!(id)}}>
+        <div onClick={() => {
+          setItemId!(id)
+          setItemIdForUpdate(0)
+        }}>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-warning btn-sm me-5'>
             <KTIcon iconName='menu' className='fs-3 text-warning' />
           </a>
