@@ -3,31 +3,46 @@ import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/S
 import {FormikProps} from 'formik'
 import moment from 'moment'
 import React, {useEffect, useMemo} from 'react'
+import {useNavigate} from 'react-router-dom'
 import {SingleValue} from 'react-select'
-import {InHouseProcess} from '../../core/_models'
+import {InHouseProcess, ProductionBom, ProductionOverhead, RawMaterialBom} from '../../core/_models'
+import {DropdownOverhead} from './DropdownOverhead'
 import {DropdownPic} from './DropdownPic'
 import {DropdownRawMaterial} from './DropdownRawMaterial'
 import {DropdownSupplier} from './DropdownSupplier'
-import {DropdownOverhead} from './DropdownOverhead'
+import {merge} from 'lodash'
 
 interface WizardProps {
   processList: InHouseProcess[]
+  rawMaterialBom: RawMaterialBom | undefined
   currentStep: number
   handlePreviousStep: () => void
   handleNextStep: () => void
   handleResetBomAndOverhead: () => void
   formik: FormikProps<any>
+  manualEntryBom: ProductionBom[]
+  setManualEntryBom: React.Dispatch<React.SetStateAction<ProductionBom[]>>
+  overhead: ProductionOverhead[]
+  setOverhead: React.Dispatch<React.SetStateAction<ProductionOverhead[]>>
 }
 
 const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
   processList,
+  rawMaterialBom,
   currentStep,
   handlePreviousStep,
   handleNextStep,
   handleResetBomAndOverhead,
   formik,
+  manualEntryBom,
+  setManualEntryBom,
+  overhead,
+  setOverhead,
 }) => {
+  const navigate = useNavigate()
   const currentProcess: InHouseProcess = formik.values.process[currentStep]
+
+  const [manualBom, setManualBom] = React.useState(false)
 
   const handleChange = (updates: Partial<InHouseProcess>) => {
     const updatedProcesses = formik.values.process.map((process: any, index: number) =>
@@ -40,24 +55,55 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
     const updatedProcesses = [...formik.values.process]
     updatedProcesses[currentStep].bom.push({}) // Add a new bom object
     formik.setFieldValue('process', updatedProcesses)
+    const newBom: ProductionBom = {
+      raw_material_id: '',
+      raw_material_name: '',
+      qty_requirement: 0,
+      raw_material_price: 0,
+      unit_large_id: '',
+      unit_large_name: '',
+      unit_type: 'small',
+      conversion: 0,
+      qty_outstanding: 0,
+      qty_sent: 0,
+    }
+
+    setManualEntryBom((prev) => [...prev, newBom])
   }
 
   const handleRemoveBom = (index: number) => {
     const updatedProcesses = [...formik.values.process]
     updatedProcesses[currentStep].bom.splice(index, 1) // Remove the bom object at the specified index
     formik.setFieldValue('process', updatedProcesses)
+    setManualEntryBom((prev) => {
+      const updatedManualBom = [...prev]
+      updatedManualBom.splice(index, 1)
+      return updatedManualBom
+    })
   }
 
   const handleAddOverhead = () => {
     const updatedProcesses = [...formik.values.process]
     updatedProcesses[currentStep].overhead.push({}) // Add a new overhead object
     formik.setFieldValue('process', updatedProcesses)
+    const newOverHead: ProductionOverhead = {
+      overhead_id: '',
+      overhead_name: '',
+      overhead_cost_perqty: 0,
+      total_overhead_cost: 0,
+    }
+    setOverhead((prev) => [...prev, newOverHead])
   }
 
   const handleRemoveOverhead = (index: number) => {
     const updatedProcesses = [...formik.values.process]
     updatedProcesses[currentStep].overhead.splice(index, 1) // Remove the overhead object at the specified index
     formik.setFieldValue('process', updatedProcesses)
+    setOverhead((prev) => {
+      const updatedOverhead = [...prev]
+      updatedOverhead.splice(index, 1)
+      return updatedOverhead
+    })
   }
 
   const formatThousand = (number: number): string => {
@@ -75,23 +121,12 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
     }, 0)
   }, [formik.values.process])
 
-  const calculateTotalQtyRequirement = useMemo(() => {
-    return formik.values.process.reduce((total, process) => {
-      return (
-        total +
-        process.bom.reduce((subTotal, item) => {
-          return subTotal + (item.qty_requirement || 0)
-        }, 0)
-      )
-    }, 0)
-  }, [formik.values.process])
-
   const calculateTotalOverhead = useMemo(() => {
     return formik.values.process.reduce((total, process) => {
       return (
         total +
-        process.overhead.reduce((sum, overhead) => {
-          return sum + (calculateTotalQtyRequirement * overhead.overhead_cost_perqty || 0)
+        process.overhead.reduce((sum, item) => {
+          return sum + (item.overhead_cost_perqty || 0)
         }, 0)
       )
     }, 0)
@@ -106,6 +141,50 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
   const calculateGrandTotal = useMemo(() => {
     return calculateTotalBom + calculateTotalOverhead + calculateTotalCostCustom
   }, [calculateTotalBom, calculateTotalOverhead + calculateTotalCostCustom])
+
+  const mergeManualEntries = () => {
+    // Assuming you need to merge or handle manual entries at certain events
+    const updatedProcesses = formik.values.process.map((process, index) => {
+      if (index === currentStep) {
+        return {...process, bom: [...process.bom, ...manualEntryBom]} // or however you choose to merge
+      }
+      return process
+    })
+
+    formik.setFieldValue('process', updatedProcesses)
+  }
+
+  const mergeOverheads = () => {
+    // Assuming you need to merge or handle overheads at certain events
+    const updatedProcesses = formik.values.process.map((process, index) => {
+      if (index === currentStep) {
+        return {...process, overhead: [...process.overhead, ...overhead]} // or however you choose to merge
+      }
+      return process
+    })
+
+    formik.setFieldValue('process', updatedProcesses)
+  }
+
+  useEffect(() => {
+    if (!manualBom && rawMaterialBom?.raw_material_bom_details) {
+      const updatedBom = rawMaterialBom.raw_material_bom_details.map((bom: any) => ({
+        raw_material_id: bom.raw_material_id,
+        raw_material_name: bom.raw_material_name,
+        qty_requirement: bom.quantity,
+        qty_outstanding: 0,
+        qty_sent: 0,
+        unit_large_id: bom.unit_large_id,
+        unit_large_name: bom.unit_large_name,
+        unit_type: 'small',
+        conversion: bom.conversion,
+        raw_material_price: bom.raw_material_price,
+      }))
+      handleChange({bom: updatedBom})
+    } else if (manualBom) {
+      handleChange({bom: []})
+    }
+  }, [rawMaterialBom, manualBom])
 
   return (
     <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
@@ -208,6 +287,12 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                       onCallback={(date) => {
                         const formattedDate = moment(date).format('YYYY-MM-DD HH:mm:ss')
                         handleChange({due_date: formattedDate})
+                        const updatedProccess = [...formik.values.process]
+                        updatedProccess[currentStep].duration =
+                          moment(updatedProccess[currentStep].due_date).diff(
+                            moment(updatedProccess[currentStep].start_date),
+                            'days'
+                          ) ?? 0
                       }}
                       minDate={
                         currentProcess.start_date ? moment(currentProcess.start_date) : moment()
@@ -235,167 +320,340 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
               </div>
             </div>
 
-            <div className='row my-2'>
+            <div className='row my-5'>
               <div className='col-12'>
-                <label>Bill of Material</label>
-              </div>
-              <div className='col-12'>
-                <div className='table-responsive mb-5'>
-                  <table className='table table-row-dashed align-midle'>
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>Item</th>
-                        <th>Quantity</th>
-                        <th>Price</th>
-                        <th>Sub-Total</th>
-                        <th>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {currentProcess.bom.map((bomItem: any, index: number) => (
-                        <tr key={index}>
-                          <td>{index + 1}</td>
-                          <td>
-                            <DropdownRawMaterial
-                              currentValue={
-                                bomItem.raw_material_id
-                                  ? {
-                                      label: bomItem.raw_material_name,
-                                      value: bomItem.raw_material_id,
-                                    }
-                                  : null
-                              }
-                              onValueChange={(
-                                value: OptionType | SingleValue<OptionType> | null
-                              ) => {
-                                const updatedBom = [...currentProcess.bom]
-                                updatedBom[index].raw_material_id = value?.value
-                                updatedBom[index].raw_material_name = value?.label ?? ''
-                                updatedBom[index].unit_large_id = value?.other?.large_unit_id ?? ''
-                                updatedBom[index].unit_large_name =
-                                  value?.other?.large_unit_name ?? ''
-                                updatedBom[index].unit_type = 'large'
-                                updatedBom[index].conversion = value?.other?.conversion ?? ''
-                                handleChange({bom: updatedBom})
-                              }}
-                            />
-                          </td>
-                          <td className='min-w-250px'>
-                            <div className='d-flex'>
-                              <input
-                                type='number'
-                                className='form-control rounded-0 rounded-start'
-                                value={bomItem.qty_requirement}
-                                onChange={(e) => {
-                                  const updatedBom = [...currentProcess.bom]
-                                  updatedBom[index].qty_requirement = Number(e.target.value)
-                                  updatedBom[index].qty_outstanding = 0
-                                  updatedBom[index].qty_sent = 0
-                                  handleChange({bom: updatedBom})
-                                }}
-                              />
-                              {bomItem.unit_large_name ? (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  {bomItem.unit_large_name}
-                                </span>
-                              ) : (
-                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                  Unit
-                                </span>
-                              )}
-                            </div>
-                          </td>
-                          <td className='min-w-250px'>
-                            <div className='d-flex'>
-                              <input
-                                type='number'
-                                className='form-control rounded-0 rounded-start'
-                                value={bomItem.raw_material_price}
-                                onChange={(e) => {
-                                  const updatedBom = [...currentProcess.bom]
-                                  updatedBom[index].raw_material_price = Number(e.target.value)
-                                  handleChange({bom: updatedBom})
-                                }}
-                              />
-                              <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                IDR
-                              </span>
-                            </div>
-                          </td>
-                          <td className='min-w-250px'>
-                            <div className='d-flex'>
-                              <input
-                                value={
-                                  bomItem.qty_requirement
-                                    ? formatThousand(
-                                        bomItem.qty_requirement * bomItem.raw_material_price
-                                      )
-                                    : 0
-                                }
-                                className='form-control rounded-0 rounded-start'
-                                disabled
-                              />
-                              <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                IDR
-                              </span>
-                            </div>
-                          </td>
-                          <td className='min-w-250px'>
-                            <button
-                              type='button'
-                              className='btn btn-danger'
-                              onClick={() => handleRemoveBom(index)}
-                            >
-                              Remove
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                    {currentProcess.bom.length > 0 && (
-                      <tfoot>
-                        <tr>
-                          <td colSpan={3} scope='row' className='fw-bold text-center'>
-                            Total
-                          </td>
-                          <td colSpan={3} className='text-center fw-bold'>
-                            <div className='d-flex'>
-                              <input
-                                value={formatThousand(
-                                  currentProcess.bom.reduce(
-                                    (acc: number, curr: any) =>
-                                      acc +
-                                      (curr.qty_requirement && curr.raw_material_price
-                                        ? curr.qty_requirement * curr.raw_material_price
-                                        : 0),
-                                    0
-                                  )
-                                )}
-                                className='form-control rounded-0 rounded-start text-center'
-                                disabled
-                              />
-                              <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25 justify-content-center'>
-                                IDR
-                              </span>
-                            </div>
-                          </td>
-                        </tr>
-                      </tfoot>
-                    )}
-                  </table>
+                <div className='d-flex cursor-pointer'>
+                  <p
+                    className={`${
+                      !manualBom ? 'bg-primary text-white' : 'bg-secondary'
+                    } px-2 py-1 rounded-start mb-0`}
+                    onClick={() => setManualBom(false)}
+                  >
+                    Bill Of Material
+                  </p>
+                  <p
+                    className={`${
+                      manualBom ? 'bg-primary text-white' : 'bg-secondary'
+                    } px-2 py-1 rounded-end mb-0`}
+                    onClick={() => setManualBom(true)}
+                  >
+                    Manual Entry
+                  </p>
                 </div>
-              </div>
-              <div className='col-12'>
-                <button type='button' className='btn btn-primary' onClick={handleAddBom}>
-                  Add BOM
-                </button>
               </div>
             </div>
 
-            <div className='row my-2'>
+            {!manualBom ? (
+              <div className='row my-5'>
+                <div className='col-12'>
+                  <label>
+                    <strong>Bill of Material</strong>
+                  </label>
+                </div>
+                <div className='col-12'>
+                  {rawMaterialBom?.raw_material_bom_details ? (
+                    <div className='table-responsive mb-5'>
+                      <table className='table table-row-dashed align-middle'>
+                        <thead>
+                          <tr>
+                            <th>#</th>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Sub-Total</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {currentProcess.bom.map((bomItem: any, index: number) => (
+                            <tr key={index}>
+                              <td>{index + 1}</td>
+                              <td>{bomItem.raw_material_name}</td>
+                              <td className='min-w-250px'>
+                                <div className='d-flex'>
+                                  <input
+                                    type='number'
+                                    className='form-control rounded-0 rounded-start'
+                                    value={bomItem.qty_requirement}
+                                    disabled
+                                  />
+                                  {bomItem.unit_large_name ? (
+                                    <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
+                                      {bomItem.unit_large_name}
+                                    </span>
+                                  ) : (
+                                    <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
+                                      Unit
+                                    </span>
+                                  )}
+                                </div>
+                              </td>
+                              <td className='min-w-250px'>
+                                <div className='d-flex'>
+                                  <input
+                                    type='text'
+                                    className='form-control rounded-0 rounded-start'
+                                    value={formatThousand(bomItem.raw_material_price)}
+                                    disabled
+                                  />
+                                  <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
+                                    IDR
+                                  </span>
+                                </div>
+                              </td>
+                              <td className='min-w-250px'>
+                                <div className='d-flex'>
+                                  <input
+                                    value={
+                                      bomItem.qty_requirement
+                                        ? formatThousand(
+                                            bomItem.qty_requirement * bomItem.raw_material_price
+                                          )
+                                        : 0
+                                    }
+                                    className='form-control rounded-0 rounded-start'
+                                    disabled
+                                  />
+                                  <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
+                                    IDR
+                                  </span>
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <td colSpan={4} scope='row' className='fw-bold text-center'>
+                              Total
+                            </td>
+                            <td colSpan={3} className='text-center fw-bold'>
+                              Rp.{' '}
+                              {formatThousand(
+                                currentProcess.bom.reduce(
+                                  (acc: number, curr: any) =>
+                                    acc + curr.qty_requirement * curr.raw_material_price,
+                                  0
+                                )
+                              )}
+                            </td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                  ) : (
+                    <div className='table-responsive mb-5'>
+                      <table className='table table-row-dashed align-midle'>
+                        <thead>
+                          <tr>
+                            <th>#</th>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Sub-Total</th>
+                            <th>Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td colSpan={7} className='text-center'>
+                              No BOM Data
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className='row my-5'>
+                <div className='col-12'>
+                  <label>
+                    <strong>Bill of Material</strong>
+                  </label>
+                </div>
+                <div className='col-12'>
+                  <div className='table-responsive mb-5'>
+                    <table className='table table-row-dashed align-midle'>
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Item</th>
+                          <th>Quantity</th>
+                          <th>Price</th>
+                          <th>Sub-Total</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {currentProcess.bom.map((bomItem: any, index: number) => (
+                          <tr key={index}>
+                            <td>{index + 1}</td>
+                            <td>
+                              <DropdownRawMaterial
+                                currentValue={
+                                  bomItem.raw_material_id
+                                    ? {
+                                        label: bomItem.raw_material_name,
+                                        value: bomItem.raw_material_id,
+                                      }
+                                    : null
+                                }
+                                onValueChange={(
+                                  value: OptionType | SingleValue<OptionType> | null
+                                ) => {
+                                  const updatedBom = [...currentProcess.bom]
+                                  updatedBom[index].raw_material_id = value?.value ?? ''
+                                  updatedBom[index].raw_material_name = value?.label ?? ''
+                                  updatedBom[index].unit_large_id =
+                                    value?.other?.small_unit_id ?? ''
+                                  updatedBom[index].unit_large_name =
+                                    value?.other?.small_unit_name ?? ''
+                                  updatedBom[index].unit_type = 'small'
+                                  updatedBom[index].conversion = value?.other?.conversion ?? ''
+                                  updatedBom[index].raw_material_price = value?.other?.price ?? 0
+                                  handleChange({bom: updatedBom})
+                                  setManualEntryBom((prev) => {
+                                    const updatedManualBom = prev ? [...prev] : []
+                                    updatedManualBom[index] = {
+                                      ...prev[index],
+                                      raw_material_id: value?.value ?? '',
+                                      raw_material_name: value?.label ?? '',
+                                      unit_large_id: value?.other?.small_unit_id ?? '',
+                                      unit_large_name: value?.other?.small_unit_name ?? '',
+                                      unit_type: 'small',
+                                      conversion: value?.other?.conversion ?? '',
+                                      raw_material_price: value?.other?.price ?? 0,
+                                    }
+                                    return updatedManualBom
+                                  })
+                                }}
+                              />
+                            </td>
+                            <td className='min-w-250px'>
+                              <div className='d-flex'>
+                                <input
+                                  type='number'
+                                  className='form-control rounded-0 rounded-start'
+                                  value={bomItem.qty_requirement}
+                                  onChange={(e) => {
+                                    const updatedBom = [...currentProcess.bom]
+                                    updatedBom[index].qty_requirement = Number(e.target.value)
+                                    updatedBom[index].qty_outstanding = 0
+                                    updatedBom[index].qty_sent = 0
+                                    handleChange({bom: updatedBom})
+                                    setManualEntryBom((prev) => {
+                                      const updatedManualBom = prev ? [...prev] : []
+                                      updatedManualBom[index] = {
+                                        ...prev[index],
+                                        qty_requirement: Number(e.target.value),
+                                        qty_sent: 0,
+                                        qty_outstanding: 0,
+                                      }
+                                      return updatedManualBom
+                                    })
+                                  }}
+                                />
+                                {bomItem.unit_large_name ? (
+                                  <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
+                                    {bomItem.unit_large_name}
+                                  </span>
+                                ) : (
+                                  <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
+                                    Unit
+                                  </span>
+                                )}
+                              </div>
+                            </td>
+                            <td className='min-w-250px'>
+                              <div className='d-flex'>
+                                <input
+                                  type='number'
+                                  className='form-control rounded-0 rounded-start'
+                                  value={bomItem.raw_material_price}
+                                  disabled
+                                />
+                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
+                                  IDR
+                                </span>
+                              </div>
+                            </td>
+                            <td className='min-w-250px'>
+                              <div className='d-flex'>
+                                <input
+                                  value={
+                                    bomItem.qty_requirement
+                                      ? formatThousand(
+                                          bomItem.qty_requirement * bomItem.raw_material_price
+                                        )
+                                      : 0
+                                  }
+                                  className='form-control rounded-0 rounded-start'
+                                  disabled
+                                />
+                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
+                                  IDR
+                                </span>
+                              </div>
+                            </td>
+                            <td className='min-w-250px'>
+                              <button
+                                type='button'
+                                className='btn btn-danger'
+                                onClick={() => handleRemoveBom(index)}
+                              >
+                                Remove
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                      {currentProcess.bom.length > 0 && (
+                        <tfoot>
+                          <tr>
+                            <td colSpan={3} scope='row' className='fw-bold text-center'>
+                              Total
+                            </td>
+                            <td colSpan={3} className='text-center fw-bold'>
+                              <div className='d-flex'>
+                                <input
+                                  value={formatThousand(
+                                    currentProcess.bom.reduce(
+                                      (acc: number, curr: any) =>
+                                        acc +
+                                        (curr.qty_requirement && curr.raw_material_price
+                                          ? curr.qty_requirement * curr.raw_material_price
+                                          : 0),
+                                      0
+                                    )
+                                  )}
+                                  className='form-control rounded-0 rounded-start text-center'
+                                  disabled
+                                />
+                                <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25 justify-content-center'>
+                                  IDR
+                                </span>
+                              </div>
+                            </td>
+                          </tr>
+                        </tfoot>
+                      )}
+                    </table>
+                  </div>
+                </div>
+                <div className='col-12'>
+                  <button type='button' className='btn btn-primary' onClick={handleAddBom}>
+                    Add BOM
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className='row my-5'>
               <div className='col-12'>
-                <label>Overhead</label>
+                <label>
+                  <strong>Overhead</strong>
+                </label>
               </div>
               <div className='col-12'>
                 <div className='table-responsive mb-5'>
@@ -405,7 +663,6 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                         <th>#</th>
                         <th>Overhead</th>
                         <th>Cost Per Qty</th>
-                        <th>Total Cost</th>
                         <th>Action</th>
                       </tr>
                     </thead>
@@ -415,6 +672,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                           <td>{index + 1}</td>
                           <td className='min-w-250px'>
                             <DropdownOverhead
+                              overHeadFilter={currentProcess.overhead}
                               currentValue={
                                 overheadItem.overhead_id
                                   ? {
@@ -430,6 +688,15 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                                 updatedOverhead[index].overhead_id = value?.value
                                 updatedOverhead[index].overhead_name = value?.label ?? ''
                                 handleChange({overhead: updatedOverhead})
+                                setOverhead((prev) => {
+                                  const updatedOverhead = [...prev]
+                                  updatedOverhead[index] = {
+                                    ...prev[index],
+                                    overhead_id: value?.value ?? '',
+                                    overhead_name: value?.label ?? '',
+                                  }
+                                  return updatedOverhead
+                                })
                               }}
                             />
                           </td>
@@ -442,30 +709,21 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                                 const updatedOverhead = [...currentProcess.overhead]
                                 updatedOverhead[index].overhead_cost_perqty = Number(e.target.value)
                                 updatedOverhead[index].total_overhead_cost =
-                                  calculateTotalQtyRequirement * overheadItem.overhead_cost_perqty
+                                  formik.values.target_qty ?? 0
                                 handleChange({overhead: updatedOverhead})
+                                setOverhead((prev) => {
+                                  const updatedOverhead = [...prev]
+                                  updatedOverhead[index] = {
+                                    ...prev[index],
+                                    overhead_cost_perqty: Number(e.target.value),
+                                    total_overhead_cost: formik.values.target_qty ?? 0,
+                                  }
+                                  return updatedOverhead
+                                })
                               }}
                             />
                           </td>
-                          <td className='min-w-250px'>
-                            <div className='d-flex'>
-                              <input
-                                value={
-                                  overheadItem.overhead_cost_perqty
-                                    ? formatThousand(
-                                        calculateTotalQtyRequirement *
-                                          overheadItem.overhead_cost_perqty
-                                      )
-                                    : 0
-                                }
-                                className='form-control rounded-0 rounded-start'
-                                disabled
-                              />
-                              <span className='bg-gray-200 d-flex align-items-center px-2 rounded-end w-25'>
-                                IDR
-                              </span>
-                            </div>
-                          </td>
+
                           <td>
                             <button
                               type='button'
@@ -490,10 +748,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                                 value={formatThousand(
                                   currentProcess.overhead.reduce(
                                     (acc: number, curr: any) =>
-                                      acc +
-                                      (curr.overhead_cost_perqty
-                                        ? calculateTotalQtyRequirement * curr.overhead_cost_perqty
-                                        : 0),
+                                      acc + (curr.overhead_cost_perqty || 0),
                                     0
                                   )
                                 )}
@@ -518,7 +773,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
               </div>
             </div>
 
-            <div className='row my-2'>
+            <div className='row mt-5'>
               <div className='col-12'>
                 <label className='form-label'>Cost Additional</label>
               </div>
@@ -542,6 +797,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                   if (currentStep <= 0) {
                     handleResetBomAndOverhead()
                     handlePreviousStep()
+                    setManualEntryBom([])
                   } else {
                     handlePreviousStep()
                   }
@@ -554,7 +810,11 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                 className={`btn btn-${
                   currentStep >= processList.length - 1 ? 'primary' : 'primary'
                 }`}
-                onClick={handleNextStep}
+                onClick={() => {
+                  mergeManualEntries()
+                  mergeOverheads()
+                  handleNextStep()
+                }}
               >
                 Next
               </button>
@@ -583,7 +843,7 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                         <td className='text-end'>{formatThousand(calculateTotalOverhead)} IDR</td>
                       </tr>
                       <tr>
-                        <td>Total Overhead</td>
+                        <td>Total Cost Additional</td>
                         <td className='text-end'>{formatThousand(calculateTotalCostCustom)} IDR</td>
                       </tr>
                       <tr>
@@ -605,14 +865,13 @@ const ProductionRawMaterialInHouseProcessWizard: React.FC<WizardProps> = ({
                 type='button'
                 className='btn btn-success'
                 onClick={() => {
-                  formik
-                    .submitForm()
-                    .then(() => {
-                      console.log('Submit form completed')
+                  formik.submitForm().then(() => {
+                    navigate('/raw-material/production-raw-material-in-house-process/list')
+                    formik.setValues({
+                      ...formik.values,
+                      process: [],
                     })
-                    .catch((err) => {
-                      console.error('Submit form error: ', err)
-                    })
+                  })
                 }}
               >
                 Finish

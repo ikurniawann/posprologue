@@ -12,8 +12,21 @@ import moment from 'moment'
 import {useEffect, useState} from 'react'
 import {useQuery} from 'react-query'
 import {useParams} from 'react-router-dom'
-import {InHousePayload, InHouseProcess, InHouseReponse} from '../../core/_models'
-import {getInHouseDetail, postInHouseProcess} from '../../core/_request'
+import {
+  InHousePayload,
+  InHouseProcess,
+  InHouseReponse,
+  ProductionBom,
+  ProductionOverhead,
+  RawMaterialBomResponse,
+} from '../../core/_models'
+import {
+  getInHouseDetail,
+  getRawMaterialBom,
+  insertOverheads,
+  insertRawMaterialBom,
+  postInHouseProcess,
+} from '../../core/_request'
 import {
   collectionInitialValue,
   collectionScheme,
@@ -29,6 +42,8 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
   const [wizardInitiate, setWizardInitiate] = useState(false)
   const {parent_id, id} = useParams()
   const [processOptions, setProcessOptions] = useState<any>([])
+  const [manualEntryBom, setManualEntryBom] = useState<ProductionBom[]>([])
+  const [overhead, setOverhead] = useState<ProductionOverhead[]>([])
 
   const formik = useFormik<InHousePayload>({
     // validationSchema: collectionScheme, // Uncomment if necessary
@@ -50,6 +65,50 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
 
       try {
         await postInHouseProcess(request)
+        if (manualEntryBom.length > 0) {
+          let requestBom = {
+            id_production_raw_material_in_house_process: id,
+            id_production_raw_material_in_house: parent_id,
+            bom_details: manualEntryBom.map((bom) => ({
+              raw_material_id: bom.raw_material_id,
+              raw_material_name: bom.raw_material_name,
+              unit_large_id: bom.unit_large_id,
+              unit_large_name: bom.unit_large_name,
+              unit_type: bom.unit_type,
+              conversion: bom.conversion,
+              raw_material_price: bom.raw_material_price,
+              qty_requirement: bom.qty_requirement,
+              qty_sent: bom.qty_sent,
+              qty_outstanding: bom.qty_outstanding,
+            })),
+          }
+          try {
+            await insertRawMaterialBom(requestBom)
+            toast.success('BOM added successfully')
+          } catch (error) {
+            console.error(error)
+            toast.error('Failed to add BOM')
+          }
+
+          let requestOverhead = {
+            id_production_raw_material_in_house_process: id,
+            id_production_raw_material_in_house: parent_id,
+            overhead_details: overhead.map((overhead) => ({
+              overhead_id: overhead.overhead_id,
+              overhead_name: overhead.overhead_name,
+              overhead_price: overhead.total_overhead_cost,
+              overhead_qty: overhead.overhead_cost_perqty,
+            })),
+          }
+
+          try {
+            await insertOverheads(requestOverhead)
+            toast.success('Overhead added successfully')
+          } catch (error) {
+            console.error(error)
+            toast.error('Failed to add Overhead')
+          }
+        }
         setWizardInitiate(false)
         setProcessList([])
         formik.resetForm()
@@ -170,9 +229,19 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
   )
 
   const {data: processData} = useQuery<InHouseReponse>(
-    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PROCESS}-${id}`,
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_PROCESS}-${id}`,
     () => {
       return getInHouseDetail(id || '')
+    },
+    {
+      enabled: isNotEmpty(id),
+    }
+  )
+
+  const {data: bomData} = useQuery<RawMaterialBomResponse>(
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_PROCESS}-bomb-${processData?.response?.data?.raw_material_id}`,
+    () => {
+      return getRawMaterialBom(processData?.response?.data?.raw_material_id || '')
     },
     {
       enabled: isNotEmpty(id),
@@ -203,11 +272,6 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
       })
     }
   }, [parent_id, id, productionData, processData])
-
-  // useEffect(() => {
-  //   console.log('Production Data:', productionData)
-  //   console.log('Process Data:', processData)
-  // }, [productionData, processData])
 
   return (
     <FormikProvider value={formik}>
@@ -348,12 +412,17 @@ const ProductionRawMaterialInHouseProcessAddForm = () => {
           </>
         ) : (
           <ProductionRawMaterialInHouseProcessWizard
+            manualEntryBom={manualEntryBom}
+            setManualEntryBom={setManualEntryBom}
+            overhead={overhead}
+            setOverhead={setOverhead}
             processList={processList}
             currentStep={currentStep}
             handleNextStep={handleNextStep}
             handlePreviousStep={handlePreviousStep}
             handleResetBomAndOverhead={handleResetBomAndOverhead}
             formik={formik}
+            rawMaterialBom={bomData?.response?.data}
           />
         )}
       </form>

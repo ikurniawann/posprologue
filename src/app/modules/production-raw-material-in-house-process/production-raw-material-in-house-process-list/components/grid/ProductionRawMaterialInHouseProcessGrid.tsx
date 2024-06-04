@@ -1,24 +1,26 @@
 import {KTCard, QUERIES} from '@/_metronic/helpers'
-import {useQuery} from 'react-query'
-import {useMemo} from 'react'
-import {formatRupiah} from '@/app/utils'
-import moment from 'moment'
-import {useProductionRawMaterialInHouseRequest} from '@/app/modules/production-raw-material-in-house/core/_store'
 import {
   summaryFinished,
   summaryPartial,
-  summaryProcess,
 } from '@/app/modules/production-raw-material-in-house/core/_request'
+import {formatRupiah} from '@/app/utils'
+import moment from 'moment'
+import {useMemo} from 'react'
+import {useQuery} from 'react-query'
+import {summaryInProcess} from '../../../core/_request'
+import {useProductionRawMaterialInHouseProcessRequest} from '../../../core/_store'
 
 const ProductionRawMaterialInHouseProcessGrid = () => {
-  const {state} = useProductionRawMaterialInHouseRequest()
+  const {state} = useProductionRawMaterialInHouseProcessRequest()
 
   const {data: summaryProcessData} = useQuery(
-    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PROCESS}-${JSON.stringify(state)}`,
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_PROCESS_SUMMARY_IN_PROCESS}-${JSON.stringify(
+      state
+    )}`,
     () => {
-      return summaryProcess({
-        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
-        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+      return summaryInProcess({
+        start_date_from: moment(state.filter?.start_date_from).format('yyyy-MM-DD'),
+        start_date_to: moment(state.filter?.start_date_to).format('yyyy-MM-DD'),
       })
     }
   )
@@ -32,11 +34,11 @@ const ProductionRawMaterialInHouseProcessGrid = () => {
   }, [summaryProcessData])
 
   const {data: summaryPartialData} = useQuery(
-    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_PARTIAL}-${JSON.stringify(state)}`,
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_PROCESS_SUMMARY_PARTIAL}-${JSON.stringify(state)}`,
     () => {
       return summaryPartial({
-        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
-        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+        start_date_from: moment(state.filter?.start_date_from).format('yyyy-MM-DD'),
+        start_date_to: moment(state.filter?.start_date_to).format('yyyy-MM-DD'),
       })
     }
   )
@@ -50,11 +52,11 @@ const ProductionRawMaterialInHouseProcessGrid = () => {
   }, [summaryPartialData])
 
   const {data: summaryFinishedData} = useQuery(
-    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_FINISHED}-${JSON.stringify(state)}`,
+    `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE_PROCESS_SUMMARY_FINISHED}-${JSON.stringify(state)}`,
     () => {
       return summaryFinished({
-        date_from: moment(state.filter?.param_date_in_house_from).format('yyyy-MM-DD'),
-        date_to: moment(state.filter?.param_date_in_house_to).format('yyyy-MM-DD'),
+        start_date_from: moment(state.filter?.start_date_from).format('yyyy-MM-DD'),
+        start_date_to: moment(state.filter?.start_date_to).format('yyyy-MM-DD'),
       })
     }
   )

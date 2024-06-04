@@ -286,9 +286,9 @@ export interface InHouseProcessResponse {
 }
 
 export interface ProductionBom {
-  guid: string
-  id_production_raw_material_in_house_process: string
-  id_production_raw_material_in_house: string
+  guid?: string
+  id_production_raw_material_in_house_process?: string
+  id_production_raw_material_in_house?: string
   raw_material_id: string
   raw_material_name: string
   unit_large_id: string
@@ -297,28 +297,28 @@ export interface ProductionBom {
   conversion: number
   raw_material_price: number
   qty_requirement: number
-  subtotal_requirement: number
+  subtotal_requirement?: number
   qty_sent: number
   qty_outstanding: number
-  subtotal_outstanding: number
-  created_at: string
-  created_by: string
-  updated_at: any
-  updated_by: any
+  subtotal_outstanding?: number
+  created_at?: string
+  created_by?: string
+  updated_at?: any
+  updated_by?: any
 }
 
 export interface ProductionOverhead {
-  guid: string
-  id_production_raw_material_in_house_process: string
-  id_production_raw_material_in_house: string
+  guid?: string
+  id_production_raw_material_in_house_process?: string
+  id_production_raw_material_in_house?: string
   overhead_id: string
   overhead_name: string
   overhead_cost_perqty: number
   total_overhead_cost: number
-  created_at: string
-  created_by: string
-  updated_at: any
-  updated_by: any
+  created_at?: string
+  created_by?: string
+  updated_at?: any
+  updated_by?: any
 }
 
 export type FilterProductionRawMaterialInHouseProcess = {
@@ -363,7 +363,7 @@ export const initialFilter: BaseRequest<FilterProductionRawMaterialInHouseProces
     due_date_from: moment().startOf('month').format('YYYY-MM-DD HH:mm:ss'),
     due_date_to: moment().endOf('day').format('YYYY-MM-DD HH:mm:ss'),
     set_status_process: false,
-    status_process: 'in process', // in process, partial, finished
+    status_process: 'in process',
     set_remarks: false,
     remarks: '',
   },
@@ -400,9 +400,48 @@ export interface InHouse {
   id_production_raw_material_in_house: string
 }
 
+export type Summary = {
+  count?: number
+  grand_total?: null
+}
+
+export interface RawMaterialBom {
+  hpp: number
+  sku: any
+  guid: string
+  name: string
+  status: string
+  created_at: string
+  created_by: string
+  hpp_before: number
+  updated_at: string
+  updated_by: string
+  raw_material_id: string
+  raw_material_bom_details: RawMaterialBomDetail[]
+}
+
+export interface RawMaterialBomDetail {
+  guid: string
+  quantity: number
+  unit_type: string
+  conversion: number
+  created_at: string
+  created_by: string
+  updated_at: string
+  updated_by: string
+  unit_large_id: string
+  raw_material_id: string
+  unit_large_name: string
+  raw_material_name: string
+  raw_material_price: number
+  id_raw_material_bom: string
+}
+
 export type InHouseReponse = BaseResponse<InHouse>
 export type InHouseProcessAddRequest = InHousePayload
 export type InHouseProcessListResponse = BaseResponse<InHouseProcessResponse[]>
 export type SupplierResponse = BaseResponse<Array<Supplier>>
 export type EmployeeQueryResponse = BaseResponse<Array<Employee>>
 export type RawMaterialQueryResponse = BaseResponse<Array<RawMaterial>>
+export type SummaryResponse = BaseResponse<Summary>
+export type RawMaterialBomResponse = BaseResponse<RawMaterialBom>
