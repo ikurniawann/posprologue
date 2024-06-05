@@ -156,7 +156,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     setLoading(true)
     try {
       const body = {
-        modifier_guid: data.id,
+        modifier_guid: data.modifier.id,
         product_guid: data.product.id,
         minimum_quantity: parseInt(data.minimum_quantity),
         maximum_quantity: parseInt(data.maximum_quantity),
@@ -224,17 +224,21 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
               <div className='card card-flush'>
                 <div className='card-body pt-0 mt-7'>
                   <div className='row'>
-                    <div className='col-3'>
-                      <label className='form-label'>Select Product</label>
-                      <DropdownSelectAsyncPaginate
-                        loadOptions={loadOptionsProduct}
-                        placeholder="Select product"
-                        isDisabled={enabledQuery || isReadOnly}
-                        value={modifierForm?.product.value !== "" ? modifierForm?.product : null}
-                        onChange={handleChangeForm("product")}
-                        cacheUniqs={productRelations}
-                      />
-                    </div>
+                    {
+                      itemIdForUpdate !== 1 && (
+                        <div className='col-3'>
+                          <label className='form-label'>Select Product</label>
+                          <DropdownSelectAsyncPaginate
+                            loadOptions={loadOptionsProduct}
+                            placeholder="Select product"
+                            isDisabled={enabledQuery || isReadOnly}
+                            value={modifierForm?.product.value !== "" ? modifierForm?.product : null}
+                            onChange={handleChangeForm("product")}
+                            cacheUniqs={productRelations}
+                          />
+                        </div>
+                      )
+                    }
                     <div className='d-flex col-auto justify-content-center align-items-end'>
                       {!isReadOnly && (
                         <button

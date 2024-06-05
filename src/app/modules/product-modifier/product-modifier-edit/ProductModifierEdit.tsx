@@ -208,6 +208,10 @@ const ProductModifierEdit = () => {
     }
   }, [data])
 
+  useEffect(() => {
+    console.log(values.details.reduce((acc, val) => acc + val.min_quantity, 0))
+  }, [values])
+
   return (
     <>
       <FormikProvider value={formik}>
@@ -233,6 +237,8 @@ const ProductModifierEdit = () => {
               <div className='col-4'>
                 <InputGroup
                   label='Minimum Quantity'
+                  isValid={!(values.minimum_quantity < values.details.reduce((acc, val) => acc + val.min_quantity, 0))}
+                  errorMessage={'Total minimum quantity below must be lower than this minimum quantity'}
                   name='minimum_quantity'
                   type='number'
                   value={values.minimum_quantity}
@@ -370,7 +376,7 @@ const ProductModifierEdit = () => {
             <>
               <button
                 className='btn btn-primary'
-                disabled={!isValid || isMaxQtyValid.find((item) => item.valid === false)}
+                disabled={!isValid || isMaxQtyValid.find((item) => item.valid === false) || (values.minimum_quantity < values.details.reduce((acc, val) => acc + val.min_quantity, 0))}
                 onClick={() => {
                   statusRef.current = 'waiting for approval'
                   handleSubmit()

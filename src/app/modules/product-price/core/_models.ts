@@ -240,7 +240,7 @@ export const initialFilter: BaseRequest<FilterProduct> = {
     set_order_number: false,
     order_number: 0,
   },
-  limit: 10,
+  limit: 25,
   page: 1,
   order: 'created_at',
   sort: 'DESC',
