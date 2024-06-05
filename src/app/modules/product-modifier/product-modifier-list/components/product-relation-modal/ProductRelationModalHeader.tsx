@@ -2,12 +2,12 @@ import { KTIcon } from '@/_metronic/helpers'
 import {useListView} from '../../../core/ListViewProvider'
 
 const ProductRelationModalHeader = () => {
-  const {itemId, setItemId} = useListView()
+  const {itemId, setItemId, itemIdForUpdate} = useListView()
 
   return (
     <div className='modal-header'>
       {/* begin::Modal title */}
-      <h2 className='fw-bolder'>{itemId == null? 'Add' : 'Edit'} Product Relation</h2>
+      <h2 className='fw-bolder'>{itemId == null? 'Add' : itemIdForUpdate === 1 ? "View" : "Edit"} Product Relation</h2>
       {/* end::Modal title */}
 
       {/* begin::Close */}

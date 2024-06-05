@@ -106,8 +106,6 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
       itemParent.value === item.sales_type.value
     )))
 
-    setCountSalesType(filteredProduct.length - 1)
-
     return {
       options: filteredProduct,
       hasMore,
@@ -183,24 +181,26 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
 
   const handleSubmit = async () => {
     const updatePricedata = listPrice.map((item) => {
-      return {
-        sales_type: undefined,
-        sales_type_id: item.sales_type.value,
-        additional_amount: parseFloat(item.additional_amount),
-        discount_outlet: parseFloat(item.discount_outlet),
-        discount_platform: parseFloat(item.discount_platform),
-        hpp: 0,
-        price: parseFloat(item.price),
-        sell_price: parseFloat(item.sell_price),
-        outlet_id: selectedOutlet.value,
-        product_variant_sku: itemSku,
-        product_price_id: item.product_price_id,
-        discount: 0,
-        discount_type: "decimal",
-        minimal_stock: 0,
-        base_price: 0,
-        is_active: item.is_active,
-        action: item.action
+      if (item.sales_type.value !== "") {
+        return {
+          sales_type: undefined,
+          sales_type_id: item.sales_type.value,
+          additional_amount: parseFloat(item.additional_amount),
+          discount_outlet: parseFloat(item.discount_outlet),
+          discount_platform: parseFloat(item.discount_platform),
+          hpp: 0,
+          price: parseFloat(item.price),
+          sell_price: parseFloat(item.sell_price),
+          outlet_id: selectedOutlet.value,
+          product_variant_sku: itemSku,
+          product_price_id: item.product_price_id,
+          discount: 0,
+          discount_type: "decimal",
+          minimal_stock: 0,
+          base_price: 0,
+          is_active: item.is_active,
+          action: item.action
+        }
       }
     })
     const body = {
@@ -229,6 +229,7 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
           },
           is_active: item.status,
           outlet_id: item.outlet_id,
+          product_price_id: item.id,
           action: 'update'
         }
       }))
@@ -362,7 +363,7 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
                     data-repeater-create=''
                     className='btn btn-sm btn-light-primary'
                     onClick={() => handleAddData()}
-                    disabled={isReadOnly || countSalesType === 0}
+                    disabled={isReadOnly || listPrice.find((item) => item.sales_type.value === "")}
                   >
                     <i className='ki-duotone ki-plus fs-2'></i>Add another price
                   </button>
@@ -379,7 +380,7 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
                 <button
                   type='button'
                   className='btn btn-primary'
-                  // disabled={!generalFormValid || !isGeneratedVariantsValid()}
+                  disabled={listPrice.find((item) => item.sales_type.value === "")}
                   onClick={() => handleSubmit()}
                 >
                   Save Changes

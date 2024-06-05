@@ -48,7 +48,7 @@ const HeaderToolbar = () => {
                 <KTIcon iconName='geolocation' className='fs-1 d-flex me-3' />
                 <div className='d-flex flex-column me-5'>
                   <span className='text-muted'>Outlet anda saat ini,</span>
-                  <span className='fw-bold'>{currentUser?.detail_data?.outlet?.outlet_name}</span>
+                  <span className='fw-bold'>{currentUser?.detail_data?.outlet?.name}</span>
                 </div>
               </div>
 
@@ -70,7 +70,7 @@ const HeaderToolbar = () => {
                 data-kt-menu-placement='bottom-end'
                 data-kt-menu-overflow='false'
               >
-                <img src={currentUser?.detail_data?.url_profile_picture} alt='' />
+                <img src={currentUser?.detail_data?.url_profile_picture} alt='' style={{objectFit: 'cover'}} />
               </a>
               <HeaderUserMenu />
             </div>
