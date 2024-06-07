@@ -1,24 +1,24 @@
-import { mediaUpload } from '@/app/core/media/_requests'
-import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { useEffect, useMemo, useState } from 'react'
-import { useMutation, useQuery, useQueryClient } from 'react-query'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {useEffect, useMemo, useState} from 'react'
+import {useMutation, useQuery, useQueryClient} from 'react-query'
 import ReactQuill from 'react-quill'
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import {Link, useLocation, useNavigate, useParams, useSearchParams} from 'react-router-dom'
 import * as Yup from 'yup'
 // import {
 //   createBmoProduct,
 //   getBmoProductById,
 //   updateBmoProduct,
 // } from '../../core/_requests'
-import { toast } from 'react-toastify'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { priorities } from '../../core/_dummy'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { BmoProductTable } from './BmoProductTable'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {toast} from 'react-toastify'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {priorities} from '../../core/_dummy'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {BmoProductTable} from './BmoProductTable'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import {
   createBomProduct,
   createBomProductDetail,
@@ -27,9 +27,9 @@ import {
   updateBomProduct,
   updateBomProductDetail,
 } from '../../core/_request'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BomProductDetailResponse } from '../../core/_models'
-import { formatIntl } from '@/app/utils'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BomProductDetailResponse} from '../../core/_models'
+import {formatIntl} from '@/app/utils'
 
 const collectionScheme = Yup.object().shape({
   product_id: Yup.string().notRequired(),
@@ -74,11 +74,11 @@ const collectionInitialValue: any = {
 const BmoProductForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const queryClient = useQueryClient()
 
-  const { pathname } = useLocation()
+  const {pathname} = useLocation()
   const [param] = useSearchParams()
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
@@ -87,12 +87,12 @@ const BmoProductForm = () => {
   // const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
 
-  const { data: productData } = useQuery<BomProductDetailResponse>(
+  const {data: productData} = useQuery<BomProductDetailResponse>(
     `${QUERIES.PRODUCT_BOM_LIST}-${id}`,
     () => {
       return getBomProduct(id || '')
     },
-    { enabled: enabledQuery }
+    {enabled: enabledQuery}
   )
 
   // const {data: response} = useQuery(
@@ -106,14 +106,14 @@ const BmoProductForm = () => {
   //   }
   // )
 
-  const { mutate: createProductBom, isLoading: createProductBomLoading } = useMutation(
+  const {mutate: createProductBom, isLoading: createProductBomLoading} = useMutation(
     ['create-product-bom'],
     (data: any) => {
       return createBomProduct(data)
     },
     {
       onSuccess: (res: BaseResponse<any>) => {
-        console.log({ res })
+        console.log({res})
         if (res?.response?.code === RESP.SUCCESS) {
           queryClient.invalidateQueries([])
           toast.success('Product BoM berhasil dibuat')
@@ -123,7 +123,7 @@ const BmoProductForm = () => {
     }
   )
 
-  const { mutate: updateProductBom, isLoading: updateProductBomLoading } = useMutation(
+  const {mutate: updateProductBom, isLoading: updateProductBomLoading} = useMutation(
     ['update-product-bom'],
     (data: any) => {
       return updateBomProduct(data.id, data)
@@ -148,18 +148,18 @@ const BmoProductForm = () => {
     onSubmit: async (values) => {
       const body: any = {
         product_id: values?.product_id || param?.get('product_id'),
-        product_name: values?.product_name || param?.get('product_name'),
+        // product_name: values?.product_name || param?.get('product_name'),
         variant_id: values?.variant_id || param?.get('variant_id'),
-        variant_sku: values?.sku || param?.get('sku'),
-        variant_name: values?.variant_name || param?.get('variant_name'),
+        // variant_sku: values?.sku || param?.get('sku'),
+        // variant_name: values?.variant_name || param?.get('variant_name'),
         details: values.raw_material.map((x: any) => ({
           raw_material_id: x.raw_material?.value,
-          raw_material_name: x.raw_material?.label,
-          raw_material_price: x.raw_material?.raw?.price || 0,
-          unit_large_id: x?.raw_material?.raw?.large_unit_id,
-          unit_large_name: x?.raw_material?.raw?.large_unit_name,
-          unit_type: 'small',
-          conversion: x?.raw_material?.raw?.conversion,
+          // raw_material_name: x.raw_material?.label,
+          // raw_material_price: x.raw_material?.raw?.price || 0,
+          // unit_large_id: x?.raw_material?.raw?.large_unit_id,
+          // unit_large_name: x?.raw_material?.raw?.large_unit_name,
+          // unit_type: 'small',
+          // conversion: x?.raw_material?.raw?.conversion,
           quantity: Number(x.qty),
         })),
       }
@@ -179,22 +179,23 @@ const BmoProductForm = () => {
         if (raw?.__isNew__) {
           toCreate.push({
             raw_material_id: raw?.raw_material?.value,
-            raw_material_name: raw?.raw_material?.label,
-            raw_material_price: raw?.raw_material?.raw?.price,
+            // raw_material_name: raw?.raw_material?.label,
+            // raw_material_price: raw?.raw_material?.raw?.price,
             quantity: Number(raw?.qty),
-            unit_type: 'small',
-            unit_large_id: raw?.raw_material?.raw?.large_unit_id,
-            unit_large_name: raw?.raw_material?.raw?.large_unit_name,
-            conversion: raw?.raw_material?.raw?.conversion,
+            // unit_type: 'small',
+            // unit_large_id: raw?.raw_material?.raw?.large_unit_id,
+            // unit_large_name: raw?.raw_material?.raw?.large_unit_name,
+            // conversion: raw?.raw_material?.raw?.conversion,
           })
         } else {
           toUpdate.push({
             // load data from get by id parent details (to ensure previous data like total_bom still exist)
-            ...raw?.from_details,
-            ...raw?.raw_material?.raw,
+            // ...raw?.from_details,
+            // ...raw?.raw_material?.raw,
+            raw_material_id: raw?.raw_material?.value,
             product_bom_guid: raw?.guid,
-            unit_large_id: raw.raw_material?.raw?.large_unit_id,
-            unit_large_name: raw.raw_material?.raw?.large_unit_name,
+            // unit_large_id: raw.raw_material?.raw?.large_unit_id,
+            // unit_large_name: raw.raw_material?.raw?.large_unit_name,
             // guid: raw.guid,
             quantity: Number(raw?.qty),
           })
@@ -206,8 +207,6 @@ const BmoProductForm = () => {
           toDelete.push(deleted?.guid)
         }
       }
-
-      console.log({ values, body, toCreate, toUpdate, toDelete })
 
       const promises: any = []
 
@@ -221,10 +220,10 @@ const BmoProductForm = () => {
       }
 
       if (toDelete?.length) {
-        promises.push(deleteBomProductDetail(id, { delete: toDelete }))
+        promises.push(deleteBomProductDetail(id, {delete: toDelete}))
       }
 
-      promises.push(updateBomProductDetail(id, { update: toUpdate }))
+      promises.push(updateBomProductDetail(id, {update: toUpdate}))
 
       try {
         await Promise.all(promises)
@@ -291,7 +290,7 @@ const BmoProductForm = () => {
 
         return sum + sub
       }, 0) || 0
-    console.log({ total })
+    console.log({total})
 
     return total
   }, [values?.raw_material])
@@ -315,16 +314,16 @@ const BmoProductForm = () => {
                   <label className='form-label'>HPP Before</label>
                   <InputGroup
                     disabled={true}
-                    value={formatIntl({ num: values.hpp_before, fraction: 2 })}
-                  // type='number'
-                  // onChange={handleChange('hpp_before')}
+                    value={formatIntl({num: values.hpp_before, fraction: 2})}
+                    // type='number'
+                    // onChange={handleChange('hpp_before')}
                   />
                   <label className='form-label mt-3'>HPP</label>
                   <InputGroup
                     disabled={true}
-                    value={formatIntl({ num: subTotal, fraction: 2 })}
-                  // type='number'
-                  // onChange={handleChange('hpp')}
+                    value={formatIntl({num: subTotal, fraction: 2})}
+                    // type='number'
+                    // onChange={handleChange('hpp')}
                   />
                 </div>
                 {/* )} */}
@@ -352,4 +351,4 @@ const BmoProductForm = () => {
   )
 }
 
-export { BmoProductForm }
+export {BmoProductForm}

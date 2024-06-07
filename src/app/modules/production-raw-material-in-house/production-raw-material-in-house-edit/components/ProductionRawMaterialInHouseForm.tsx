@@ -46,10 +46,20 @@ const collectionScheme = Yup.object().shape({
   pic: Yup.object().required('PIC is required').typeError('PIC is required'),
   priority: Yup.object().required('Priority is required').typeError('Priority is required'),
   date: Yup.string().required('Date is required').typeError('Date is required'),
-  due_date: Yup.string().required('Due Date is required').typeError('Due Date is required'),
+  due_date: Yup.string()
+    .required('Due Date is required')
+    .typeError('Due Date is required')
+    .test('is-after-date', 'Due date tidak boleh sebelum date', function (value) {
+      const {date} = this.parent
+      return moment(value).isSameOrAfter(moment(date))
+    }),
   delivery_date: Yup.string()
     .required('Delivery Date is required')
-    .typeError('Delivery Date is required'),
+    .typeError('Delivery Date is required')
+    .test('is-after-date', 'Due date tidak boleh sebelum date', function (value) {
+      const {date} = this.parent
+      return moment(value).isSameOrAfter(moment(date))
+    }),
   description: Yup.string().nullable().default(''),
   raw_material: Yup.array().of(
     Yup.object().shape({
@@ -177,6 +187,7 @@ const ProductionRawMaterialInHouseForm = () => {
     validationSchema: collectionScheme,
     initialValues: collectionInitialValue,
     isInitialValid: false,
+    validateOnChange: true,
     onSubmit: async (values: any) => {
       const body: any = {
         outlet_id: values?.outlet?.value,
@@ -449,6 +460,7 @@ const ProductionRawMaterialInHouseForm = () => {
                   <SingleDatePicker
                     disabled={isReadOnly}
                     startDate={moment().format('MM/DD/yyyy HH:mm')}
+                    minDate={new Date()}
                     onCallback={(date) => {
                       setFieldValue('date', date)
                     }}
@@ -477,8 +489,9 @@ const ProductionRawMaterialInHouseForm = () => {
                 <div className='col-12 col-md-4'>
                   <label className='form-label'>Due Date</label>
                   <SingleDatePicker
-                    disabled={isReadOnly}
+                    disabled={isReadOnly || !Boolean(values.date)}
                     startDate={moment().format('MM/DD/yyyy HH:mm')}
+                    minDate={values.date}
                     onCallback={(date) => {
                       productionRawMaterialInHouseForm.setFieldValue('due_date', date)
                     }}
@@ -503,12 +516,14 @@ const ProductionRawMaterialInHouseForm = () => {
                       </div>
                     }
                   />
+                  <span className='text-danger'>{errors?.due_date?.toString()}</span>
                 </div>
                 <div className='col-12 col-md-4'>
                   <label className='form-label'>Delivery Date</label>
                   <SingleDatePicker
-                    disabled={isReadOnly}
+                    disabled={isReadOnly || !Boolean(values.date)}
                     startDate={moment().format('MM/DD/yyyy HH:mm')}
+                    minDate={values.date.format('MM/DD/yyyy HH:mm')}
                     onCallback={(date) => {
                       setFieldValue('delivery_date', date)
                     }}
@@ -534,6 +549,7 @@ const ProductionRawMaterialInHouseForm = () => {
                       </div>
                     }
                   />
+                  <span className='text-danger'>{errors?.delivery_date?.toString()}</span>
                 </div>
               </div>
             </div>
