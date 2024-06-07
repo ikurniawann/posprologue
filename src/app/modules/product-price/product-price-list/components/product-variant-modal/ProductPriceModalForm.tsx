@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import { useListView } from '../../../core/ListViewProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { useQueryResponse, useQueryResponseData } from '../../../core/QueryResponseProvider'
 import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { forIn } from 'lodash'
 import { Spinner } from 'react-bootstrap'
@@ -21,7 +21,11 @@ import { getProducts } from '@/app/modules/product/core/_requests'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
 import { Product, initialFilterSalesType } from '../../../core/_models'
-import { getSalesTypes } from '../../../core/_requests'
+import { createProductPrice, getSalesTypes, updateProductPrice } from '../../../core/_requests'
+import { useDetailResponse } from '@/app/modules/product-price/core/DetailResponseProvider'
+import { useProductPriceResponseData } from '@/app/modules/product-price/core/ProductPriceResponseProvider'
+import { useProductPrice } from '@/app/modules/product-price/core/PriceProvider'
+import { formatRupiah, removeDots } from '@/app/utils'
 
 type Props = {
   isLoading?: boolean
@@ -35,7 +39,7 @@ const initialListPrice = {
   hpp: 0,
   price: 0,
   discount: 0,
-  discount_type: 'nominal',
+  discount_type: 'decimal',
   minimal_stock: 0,
   sales_type: {
     label: '',
@@ -47,15 +51,20 @@ const initialListPrice = {
   additional_amount: 0,
   sell_price: 0,
   is_active: false,
-  action: 'update'
+  action: 'create'
 }
 
-const ProductPriceModalForm: React.FC<Props> = ({ data }) => {
+const ProductPriceModalForm: React.FC<Props> = ({data}) => {
   const { id } = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [listPrice, setListPrice] = useState<any>([initialListPrice])
   const {itemId, setItemId} = useListView()
+  const navigate = useNavigate()
+  const priceList = useProductPriceResponseData()
+  const { selectedOutlet, itemSku } = useProductPrice()
+  const { refetch } = useQueryResponse()
+  const [countSalesType, setCountSalesType] = useState<number>(0)
 
   const loadSalesType = async (inputValue: any, page: number) => {
     try {
@@ -94,7 +103,7 @@ const ProductPriceModalForm: React.FC<Props> = ({ data }) => {
     const { options: responseOptions, hasMore } = await loadSalesType(q, page)
 
     const filteredProduct = responseOptions.filter((itemParent) => !Boolean(listPrice.find(item =>
-      itemParent.value === item.sales_type_id
+      itemParent.value === item.sales_type.value
     )))
 
     return {
@@ -114,10 +123,21 @@ const ProductPriceModalForm: React.FC<Props> = ({ data }) => {
             ...item,
             [field]: e
           }
-        } else {
+        } else if (field === "is_active") {
           return {
             ...item,
-            [field]: e.target.value
+            [field]: e.target.checked
+          }
+        } else {
+          let numberQty
+          if (e.target.value !== "") {
+            numberQty = parseInt(removeDots(e.target.value?.toString()))
+          } else {
+            numberQty = parseInt(removeDots('0'))
+          }
+          return {
+            ...item,
+            [field]: numberQty
           }
         }
       } else {
@@ -127,19 +147,21 @@ const ProductPriceModalForm: React.FC<Props> = ({ data }) => {
     setListPrice(updatedData)
   }
 
-  const handleDeleteData = (data) => {
-    const updatedData = listPrice.map((item) => {
-      if (item === data) {
-        return {
-          ...item,
-          action: "delete"
+  const calculateSellPrice = (data) => {
+    if (data) {
+      const updatedData = listPrice.map((item) => {
+        if (item === data) {
+          return {
+            ...item,
+            sell_price: item.price - (item.discount_outlet + item.discount_platform) + item.additional_amount
+          }
+        } else {
+          return item
         }
-      } else {
-        return item
-      }
-    })
-    console.log(updatedData)
-    setListPrice(updatedData)
+      })
+  
+      setListPrice(updatedData)
+    }
   }
 
   const handleAddData = () => {
@@ -153,36 +175,97 @@ const ProductPriceModalForm: React.FC<Props> = ({ data }) => {
     ]))
   }
 
+  const handleRemoveData = (data) => {
+    setListPrice(listPrice.filter((item) => item !== data))
+  }
+
+  const handleSubmit = async () => {
+    const updatePricedata = listPrice.map((item) => {
+      if (item.sales_type.value !== "") {
+        return {
+          sales_type: undefined,
+          sales_type_id: item.sales_type.value,
+          additional_amount: parseFloat(item.additional_amount),
+          discount_outlet: parseFloat(item.discount_outlet),
+          discount_platform: parseFloat(item.discount_platform),
+          hpp: 0,
+          price: parseFloat(item.price),
+          sell_price: parseFloat(item.sell_price),
+          outlet_id: selectedOutlet.value,
+          product_variant_sku: itemSku,
+          product_price_id: item.product_price_id,
+          discount: 0,
+          discount_type: "decimal",
+          minimal_stock: 0,
+          base_price: 0,
+          is_active: item.is_active,
+          action: item.action
+        }
+      }
+    })
+    const body = {
+      data: updatePricedata
+    }
+
+    const res = await updateProductPrice(body)
+
+    if (res?.response === RESP.MSG_SUCCESS_CAPITALIZE) {
+      toast.success('Product price berhasil diupdate')
+      refetch()
+      setItemId!(undefined!)
+    }
+
+    return
+  }
+
+  useEffect(() => {
+    if (priceList.length > 0) {
+      setListPrice(priceList.map((item) => {
+        return {
+          ...item,
+          sales_type: {
+            label: item.sales_type?.name,
+            value: item.sales_type?.id
+          },
+          is_active: item.status,
+          outlet_id: item.outlet_id,
+          product_price_id: item.id,
+          action: 'update'
+        }
+      }))
+    }
+  }, [priceList])
+
   return (
     <form className='form d-flex flex-column flex-lg-row'>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
         <div className='card card-flush'>
           <div className='card-body pt-0'>
-            <table>
+            <table className='w-100'>
               <thead>
-                <th className='w-100 w-md-200px'>
+                <th className='px-4 w-200px'>
                   <label className='fw-bold'>Sales Type</label>
                 </th>
-                <th className='w-100 w-md-200px'>
-                  <label className='fw-bold'>HPP</label>
-                </th>
-                <th className='w-100 w-md-200px'>
+                <th className='px-4'>
                   <label className='fw-bold'>Base Price</label>
                 </th>
-                <th className='w-100 w-md-200px'>
+                <th className='px-4'>
                   <label className='fw-bold'>Discount Outlet</label>
                 </th>
-                <th className='w-100 w-md-200px'>
+                <th className='px-4'>
                   <label className='fw-bold'>Discount Platform</label>
                 </th>
-                <th className='w-100 w-md-200px'>
+                <th className='px-4'>
                   <label className='fw-bold'>Additional Platform</label>
                 </th>
-                <th className='w-100 w-md-200px'>
+                <th className='px-4'>
                   <label className='fw-bold'>Sell Price</label>
                 </th>
-                <th className='w-100 w-md-200px'>
+                <th className='px-4'>
                   <label className='fw-bold'>Status</label>
+                </th>
+                <th className='px-4'>
+                  <label className='fw-bold'></label>
                 </th>
               </thead>
               <tbody>
@@ -192,84 +275,82 @@ const ProductPriceModalForm: React.FC<Props> = ({ data }) => {
                   data-repeater-item=''
                   className='border-bottom'
                 >
-                  <td className='py-4'>
+                  <td className='p-4'>
                     <DropdownSelectAsyncPaginate
                       loadOptions={loadOptionsSalesType}
                       placeholder='-'
-                      isDisabled={enabledQuery || isReadOnly}
+                      isDisabled={isReadOnly}
                       value={form.sales_type}
                       onChange={handleChangeForm("sales_type", form)}
-                      cacheUniqs={listPrice}
+                      cacheUniqs={listPrice.sales_type}
                     />
                   </td>
-                  <td className='py-4'>
+                  <td className='p-4'>
                     <input
-                      value={form.hpp}
-                      className='form-control py-2'
-                      onChange={handleChangeForm("hpp", form)}
-                      style={{borderRadius: '0 0 0 0'}}
-                    />
-                  </td>
-                  <td className='py-4'>
-                    <input
-                      value={form.price}
+                      value={formatRupiah(form.price)}
                       className='form-control py-2'
                       onChange={handleChangeForm("price", form)}
                       style={{borderRadius: '0 0 0 0'}}
+                      onBlur={() => calculateSellPrice(form)}
                     />
                   </td>
-                  <td className='py-4'>
+                  <td className='p-4'>
                     <input
-                      value={form.discount_outlet}
+                      value={formatRupiah(form.discount_outlet)}
                       className='form-control py-2'
                       onChange={handleChangeForm("discount_outlet", form)}
                       style={{borderRadius: '0 0 0 0'}}
+                      onBlur={() => calculateSellPrice(form)}
                     />
                   </td>
-                  <td className='py-4'>
+                  <td className='p-4'>
                     <input
-                      value={form.discount_platform}
+                      value={formatRupiah(form.discount_platform)}
                       className='form-control py-2'
                       onChange={handleChangeForm("discount_platform", form)}
                       style={{borderRadius: '0 0 0 0'}}
+                      onBlur={() => calculateSellPrice(form)}
                     />
                   </td>
-                  <td className='py-4'>
+                  <td className='p-4'>
                     <input
-                      value={form.additional_amount}
+                      value={formatRupiah(form.additional_amount)}
                       className='form-control py-2'
                       onChange={handleChangeForm("additional_amount", form)}
                       style={{borderRadius: '0 0 0 0'}}
+                      onBlur={() => calculateSellPrice(form)}
                     />
                   </td>
-                  <td className='py-4'>
+                  <td className='p-4'>
                     <input
-                      value={form.sell_price}
-                      className='form-control py-2'
+                      value={formatRupiah(form.sell_price)}
+                      className='form-control py-2 bg-gray-300'
                       onChange={handleChangeForm("sell_price", form)}
                       style={{borderRadius: '0 0 0 0'}}
+                      readOnly
                     />
                   </td>
-                  <td className='py-4'>
+                  <td className='p-4'>
                     <Toggle
                     // label="Is Active"
                     id={`isActive`}
                     checked={form.is_active}
-                    onChange={() => handleChangeForm("is_active", form)} />
+                    onChange={handleChangeForm("is_active", form)} />
                   </td>
-                  <td>
-                  {!isReadOnly && (
-                    <button
-                      type='button'
-                      data-repeater-delete=''
-                      disabled={isReadOnly}
-                      onClick={() => handleDeleteData(form)}
-                      className='btn btn-sm btn-icon btn-light-danger'
-                    >
-                      <KTIcon iconName='cross' className='fs-1' />
-                    </button>
-                  )}
-                  </td>
+                  {
+                    form.product_price_id === "" && (
+                      <td>
+                        <button
+                          type='button'
+                          data-repeater-delete=''
+                          onClick={() => handleRemoveData(form)}
+                          className='btn btn-sm btn-bg-light'
+                        >
+                          <KTIcon iconName='trash' className='fs-3 text-danger' />
+                        </button>
+                      </td>
+                    )
+                  }
                 </tr>
               ))}
               </tbody>
@@ -282,7 +363,7 @@ const ProductPriceModalForm: React.FC<Props> = ({ data }) => {
                     data-repeater-create=''
                     className='btn btn-sm btn-light-primary'
                     onClick={() => handleAddData()}
-                    disabled={isReadOnly}
+                    disabled={isReadOnly || listPrice.find((item) => item.sales_type.value === "")}
                   >
                     <i className='ki-duotone ki-plus fs-2'></i>Add another price
                   </button>
@@ -297,9 +378,10 @@ const ProductPriceModalForm: React.FC<Props> = ({ data }) => {
               </div>
               {!isReadOnly && (
                 <button
+                  type='button'
                   className='btn btn-primary'
-                  // disabled={!generalFormValid || !isGeneratedVariantsValid()}
-                  // onClick={handleSubmit}
+                  disabled={listPrice.find((item) => item.sales_type.value === "")}
+                  onClick={() => handleSubmit()}
                 >
                   Save Changes
                 </button>

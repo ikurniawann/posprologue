@@ -91,6 +91,8 @@ export type Outlet = {
   brand_name?: string
   group_id?: string
   group_name?: string
+  guid?: string
+  name?: string
 }
 
 export type Brand = {

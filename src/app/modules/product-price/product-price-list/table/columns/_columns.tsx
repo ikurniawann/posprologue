@@ -60,7 +60,7 @@ const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
     Header: (props) => (
       <ProductCustomHeader tableProps={props} title='Price' className='min-w-125px pb-3 ps-3' />
     ),
-    id: 'hpp',
+    id: 'price',
     Cell: ({...props}) => <ProductPriceCell product={props.data[props.row.index]} />,
   },
   {

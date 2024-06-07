@@ -7,6 +7,7 @@ import {FilterMasterData, MasterData} from '@/app/core/master-data/_models'
 import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
 import {FC, FocusEventHandler, useEffect, useState} from 'react'
 import {ActionMeta, SingleValue} from 'react-select'
+import {Overhead} from '../../core/_models'
 
 type Props = {
   currentValue?: OptionType | SingleValue<OptionType> | null
@@ -14,9 +15,16 @@ type Props = {
   className?: string
   onBlur?: FocusEventHandler<HTMLInputElement>
   isDisabled?: boolean
+  overHeadFilter: Overhead[]
 }
 
-const DropdownOverhead: FC<Props> = ({currentValue, onValueChange, onBlur, isDisabled}) => {
+const DropdownOverhead: FC<Props> = ({
+  currentValue,
+  onValueChange,
+  onBlur,
+  isDisabled,
+  overHeadFilter,
+}) => {
   const [value, setValue] = useState<OptionType | SingleValue<OptionType> | null>(
     currentValue || null
   )
@@ -63,8 +71,18 @@ const DropdownOverhead: FC<Props> = ({currentValue, onValueChange, onBlur, isDis
     const {page} = additional
     const {options: responseOptions, hasMore} = await loadOptionsRaw(q, page)
 
+    // Filter out the already selected overhead
+    const filteredOptions = responseOptions.filter((option: OptionType) => {
+      if (overHeadFilter) {
+        const filteredOverhead = !overHeadFilter.map((x) => x.overhead_id).includes(option.value)
+        return filteredOverhead
+      } else {
+        return responseOptions
+      }
+    })
+
     return {
-      options: responseOptions,
+      options: filteredOptions,
       hasMore,
       additional: {
         page: page + 1,

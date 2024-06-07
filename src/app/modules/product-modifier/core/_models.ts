@@ -29,6 +29,8 @@ export type ProductModifier = {
   name?: string
   active?: boolean
   is_active?: boolean
+  minimum_quantity?: number,
+  maximum_quantity?: number,
   created_at?: string
   created_by?: string
   updated_at?: string | null

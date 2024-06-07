@@ -44,6 +44,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
   })
   const { itemIdForUpdate, itemId, setItemId } = useListView()
   const { refetch } = useProductModifierRelationResponse()
+  const { refetch: refetchTable } = useQueryResponse()
   const [isLoading, setLoading] = useState<boolean>(false)
   const productRelations = useProductModifierRelationResponseData()
 
@@ -109,6 +110,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
         if (res.response?.code === RESP.SUCCESS) {
           toast.success("Modifier Product Relation successfully deleted")
           refetch()
+          refetchTable()
         } else {
           toast.error(res.response?.message_en)
         }
@@ -132,6 +134,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
       if (res.response === RESP.MSG_SUCCESS_CAPITALIZE) {
         toast.success("Modifier Product Relation successfully added")
         refetch()
+        refetchTable()
         setModifierForm({
           modifier_guid: '',
           product: {
@@ -153,7 +156,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
     setLoading(true)
     try {
       const body = {
-        modifier_guid: data.id,
+        modifier_guid: data.modifier.id,
         product_guid: data.product.id,
         minimum_quantity: parseInt(data.minimum_quantity),
         maximum_quantity: parseInt(data.maximum_quantity),
@@ -221,38 +224,22 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
               <div className='card card-flush'>
                 <div className='card-body pt-0 mt-7'>
                   <div className='row'>
-                    <div className='col-3'>
-                      <label className='form-label'>Select Product</label>
-                      <DropdownSelectAsyncPaginate
-                        loadOptions={loadOptionsProduct}
-                        placeholder='-'
-                        isDisabled={enabledQuery || isReadOnly}
-                        value={modifierForm?.product}
-                        onChange={handleChangeForm("product")}
-                        cacheUniqs={productRelations}
-                      />
-                    </div>
-                    <div className='col-3'>
-                      <label className='form-label'>Minimum Quantity</label>
-                      <InputGroup
-                        type='number'
-                        value={modifierForm.minimum_quantity}
-                        // onChange={handleChange('conversion')}
-                        onChange={handleChangeForm("minimum_quantity")}
-                        readOnly={isReadOnly}
-                      />
-                    </div>
-                    <div className='col-3'>
-                      <label className='form-label'>Maximum Quantity</label>
-                      <InputGroup
-                        type='number'
-                        value={modifierForm.maximum_quantity}
-                        // onChange={handleChange('conversion')}
-                        onChange={handleChangeForm("maximum_quantity")}
-                        readOnly={isReadOnly}
-                      />
-                    </div>
-                    <div className='d-flex col-auto justify-content-center align-items-end mb-2'>
+                    {
+                      itemIdForUpdate !== 1 && (
+                        <div className='col-3'>
+                          <label className='form-label'>Select Product</label>
+                          <DropdownSelectAsyncPaginate
+                            loadOptions={loadOptionsProduct}
+                            placeholder="Select product"
+                            isDisabled={enabledQuery || isReadOnly}
+                            value={modifierForm?.product.value !== "" ? modifierForm?.product : null}
+                            onChange={handleChangeForm("product")}
+                            cacheUniqs={productRelations}
+                          />
+                        </div>
+                      )
+                    }
+                    <div className='d-flex col-auto justify-content-center align-items-end'>
                       {!isReadOnly && (
                         <button
                           className='btn btn-primary align-items-center'
@@ -275,9 +262,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                               <th className='min-w-50px columnheader'>No</th>
                               <th className='min-w-150px columnheader'>Product</th>
-                              <th className='min-w-150px columnheader'>Max Quantity</th>
-                              <th className='min-w-150px columnheader'>Min Quantity</th>
-                              <th className='min-w-125px columnheader'>Status</th>
+                              <th className='min-w-125px columnheader'>Active</th>
                               {!isReadOnly && <th className='min-w-40px columnheader'>Action</th>}
                             </tr>
                           </thead>
@@ -291,12 +276,6 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                                 </td>
                                 <td>
                                   <label>{item.product?.name}</label>
-                                </td>
-                                <td>
-                                  <label>{item.maximum_quantity}</label>
-                                </td>
-                                <td>
-                                  <label>{item.minimum_quantity}</label>
                                 </td>
                                 <td>
                                   <label>
@@ -318,7 +297,6 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
                                       className='btn btn-sm btn-bg-light'
                                     >
                                       <KTIcon iconName='trash' className='fs-3 text-danger' />
-                                      Delete
                                     </button>
                                   </td>
                                 )}

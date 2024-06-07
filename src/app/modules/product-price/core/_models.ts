@@ -7,6 +7,8 @@ export type FilterProduct = {
   brand_partnership_id?: string
   set_category_id?: boolean
   category_id?: string
+  set_outlet_id?: boolean,
+  outlet_id?: string,
   set_code_product?: boolean
   code_product?: string
   set_name?: boolean
@@ -172,6 +174,8 @@ export type ProductPrice = {
   discount_type?: string
   minimal_stock?: number
   product_variant_sku?: string
+  sales_type?: SalesType
+  status?: boolean
 }
 
 export type FilterProductPrice = {
@@ -223,6 +227,8 @@ export const initialFilter: BaseRequest<FilterProduct> = {
     brand_partnership_id: '',
     set_category_id: false,
     category_id: '',
+    set_outlet_id: false,
+    outlet_id: "",
     set_code_product: false,
     code_product: '',
     set_name: false,
@@ -234,7 +240,7 @@ export const initialFilter: BaseRequest<FilterProduct> = {
     set_order_number: false,
     order_number: 0,
   },
-  limit: 10,
+  limit: 25,
   page: 1,
   order: 'created_at',
   sort: 'DESC',

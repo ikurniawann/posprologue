@@ -32,10 +32,13 @@ const productModifiersColumns: ReadonlyArray<Column<ProductModifier>> = [
       <ProductModifierCustomHeader tableProps={props} title='Product' className='min-w-125px' />
     ),
     accessor: 'count_product_applied_modifier',
+    Cell: (props) => {
+      return props.value + ' product(s)'
+    }
   },
   {
     Header: (props) => (
-      <ProductModifierCustomHeader tableProps={props} title='Status' className='min-w-125px' />
+      <ProductModifierCustomHeader tableProps={props} title='Active' className='min-w-125px' />
     ),
     id: 'is_active',
     Cell: ({...props}) => <ProductModifierStatusCell product={props.data[props.row.index]} />,

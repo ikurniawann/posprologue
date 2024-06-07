@@ -4,18 +4,26 @@ import {KTIcon} from '@/_metronic/helpers'
 import clsx from 'clsx'
 import {FieldArrayRenderProps, useFormikContext} from 'formik'
 import {uniqueId} from 'lodash'
-import {FC, useMemo} from 'react'
+import {FC, useEffect, useMemo} from 'react'
 import {useParams} from 'react-router-dom'
 import {DropdownRawMaterial} from './DropdownRawMaterial'
 import { useProductProviderForm } from '@/app/modules/product-modifier/core/ProductModifierFormProvider'
 import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
 
+type ValueRange = {
+  minimum: number,
+  maximum: number
+}
+
 type Props = {
   isReadOnly?: boolean
   arrayHelpers: FieldArrayRenderProps
-  index: number
+  index: number,
+  valueRange: ValueRange,
+  setIsMaxQtyValid: any
+  isMaxQtyValid: any
 }
-const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
+const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsMaxQtyValid, isMaxQtyValid}) => {
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
 
   const x = useMemo(() => {
@@ -81,6 +89,30 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
     })
   }
 
+  useEffect(() => {
+    const listItem = isMaxQtyValid
+    if (!listItem.find((item) => item.index === i)) {
+      setIsMaxQtyValid((prevState) => ([
+        ...prevState,
+        {
+          index: i,
+          valid: values.details[i].max_quantity < valueRange.maximum
+        }
+      ]))
+    } else {
+      setIsMaxQtyValid(listItem.map((item, index) => {
+        if (index === i) {
+          return {
+            index: i,
+            valid: values.details[i].max_quantity < valueRange.maximum
+          }
+        } else {
+          return item
+        }
+      }))
+    }
+  }, [values.details[i].max_quantity])
+
   return (
     <>
       <tr key={x.id}>
@@ -105,6 +137,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
                   />
                 </div>
               </div>
+              <span className='text-danger mt-1'>{errors?.details?.[i]?.name}</span>
             </>
           )}
         </td>
@@ -112,42 +145,68 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
           {isReadOnly ? (
             `${x.min_quantity}`
           ) : (
-            <div className='d-flex'>
-              <div className='input-group'>
-                <input
-                  type='number'
-                  className={clsx('form-control', {
-                    'is-invalid': Boolean(errors?.details?.[i]?.min_quantity),
-                  })}
-                  aria-label='Minimum Quantity'
-                  aria-describedby='min_quantity'
-                  onBlur={handleBlur(`details.[${i}].min_quantity`)}
-                  value={formatRupiah(values.details[i].min_quantity) || ''}
-                  onChange={handleChange(`details.[${i}].min_quantity`)}
-                />
+            <>
+              <div className='d-flex'>
+                <div className='input-group'>
+                  <input
+                    type='text'
+                    className={clsx('form-control', {
+                      'is-invalid': Boolean(errors?.details?.[i]?.min_quantity),
+                    })}
+                    aria-label='Minimum Quantity'
+                    aria-describedby='min_quantity'
+                    // onBlur={handleBlur(`details.[${i}].min_quantity`)}
+                    value={formatRupiah(values.details[i].min_quantity) || ''}
+                    onChange={(e) => {
+                      try {
+                        const numberQty = parseInt(removeDots(e.target.value?.toString()))
+                        setFieldValue(`details.[${i}].min_quantity`, isNaN(numberQty) ? '' : numberQty)
+                      } catch (error) {
+                        setFieldValue(`details.[${i}].min_quantity`, '')
+                      }
+                    }}
+                  />
+                </div>
               </div>
-            </div>
+              <span className='text-danger mt-1'>{errors?.details?.[i]?.min_quantity}</span>
+            </>
           )}
         </td>
         <td className='min-w-200px'>
           {isReadOnly ? (
             `${x.max_quantity}`
           ) : (
-            <div className='d-flex'>
-              <div className='input-group'>
-                <input
-                  type='number'
-                  className={clsx('form-control', {
-                    'is-invalid': Boolean(errors?.details?.[i]?.max_quantity),
-                  })}
-                  aria-label='Maximum Quantity'
-                  aria-describedby='max_quantity'
-                  onBlur={handleBlur(`details.[${i}].max_quantity`)}
-                  value={formatRupiah(values.details[i].max_quantity) || ''}
-                  onChange={handleChange(`details.[${i}].max_quantity`)}
-                />
+            <>
+              <div className='d-flex'>
+                <div className='input-group'>
+                  <input
+                    type='text'
+                    name={`details.[${i}].max_quantity`}
+                    className={clsx('form-control', {
+                      'is-invalid': Boolean(errors?.details?.[i]?.max_quantity) || values.details[i].max_quantity > valueRange.maximum
+                    })}
+                    aria-label='Maximum Quantity'
+                    aria-describedby='max_quantity'
+                    onBlur={handleBlur(`details.[${i}].max_quantity`)}
+                    value={formatRupiah(values.details[i].max_quantity) || ''}
+                    onChange={(e) => {
+                      try {
+                        const numberQty = parseInt(removeDots(e.target.value?.toString()))
+                        setFieldValue(`details.[${i}].max_quantity`, isNaN(numberQty) ? '' : numberQty)
+                      } catch (error) {
+                        setFieldValue(`details.[${i}].max_quantity`, '')
+                      }
+                    }}
+                  />
+                </div>
               </div>
-            </div>
+              <span className='text-danger mt-1'>{errors?.details?.[i]?.max_quantity}</span>
+              {
+                values.details[i].max_quantity > valueRange.maximum && (
+                  <span className='text-danger mt-1'>Max Quantity tidak boleh lebih besar dari Max quantity di atas</span>
+                )
+              }
+            </>
           )}
         </td>
         <td className='min-w-200px'>
@@ -174,6 +233,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
                     }
                   }}
                 />
+                <span className='text-danger mt-1'>{errors?.details?.[i]?.price}</span>
               </div>
             </div>
           )}

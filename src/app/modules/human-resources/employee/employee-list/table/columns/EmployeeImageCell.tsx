@@ -15,9 +15,8 @@ const EmployeeImageCell: FC<Props> = ({ data }) => {
       <div className='d-flex align-items-center'>
         <div className='symbol symbol-circle symbol-50px overflow-hidden me-3'>
           {data ? (
-            <div className='symbol-label'>
-              <img src={data} alt={'No Photo'} className='w-100 cursor-pointer ' onClick={() => setShowProfile(true)} />
-            </div>
+
+              <img src={data} alt={'No Photo'} className='cursor-pointer' style={{objectFit: 'cover'}} onClick={() => setShowProfile(true)} />
           ) : (
             <div className='symbol-label'>
               <img src={'/media/avatars/dummy_user.png'} alt={'No Photo'} className='w-100 cursor-pointer ' onClick={() => setShowProfile(true)} />
