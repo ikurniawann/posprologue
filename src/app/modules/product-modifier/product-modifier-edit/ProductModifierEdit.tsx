@@ -72,6 +72,7 @@ const productModifierSchemes = Yup.object().shape({
 const ProductModifierEdit = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
+  const [valueRange, setValueRange] = useState<any>({minimum: 0, maximum: 0})
   const [isMaxQtyValid, setIsMaxQtyValid] = useState<any>([])
 
   const { id } = useParams()
@@ -205,12 +206,16 @@ const ProductModifierEdit = () => {
       }
 
       setValues(detailData)
+      setValueRange({
+        minimum: data.minimum_quantity,
+        maximum: data.maximum_quantity
+      })
     }
   }, [data])
 
   useEffect(() => {
-    console.log(values.details.reduce((acc, val) => acc + val.min_quantity, 0))
-  }, [values])
+    console.log(isMaxQtyValid)
+  }, [isMaxQtyValid])
 
   return (
     <>
@@ -293,7 +298,7 @@ const ProductModifierEdit = () => {
                         <RowDetails
                           isReadOnly={isReadOnly}
                           arrayHelpers={arrayHelpers}
-                          valueRange={{minimum: values.minimum_quantity, maximum: values.maximum_quantity}}
+                          valueRange={valueRange}
                           setIsMaxQtyValid={setIsMaxQtyValid}
                           isMaxQtyValid={isMaxQtyValid}
                         />
@@ -376,7 +381,7 @@ const ProductModifierEdit = () => {
             <>
               <button
                 className='btn btn-primary'
-                disabled={!isValid || isMaxQtyValid.find((item) => item.valid === false) || (values.minimum_quantity < values.details.reduce((acc, val) => acc + val.min_quantity, 0))}
+                disabled={!isValid || isMaxQtyValid.find((item) => !item.valid) || (values.minimum_quantity < values.details.reduce((acc, val) => acc + val.min_quantity, 0))}
                 onClick={() => {
                   statusRef.current = 'waiting for approval'
                   handleSubmit()

@@ -96,7 +96,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
         ...prevState,
         {
           index: i,
-          valid: values.details[i].max_quantity < valueRange.maximum
+          valid: values.details[i].max_quantity <= valueRange.maximum
         }
       ]))
     } else {
@@ -104,7 +104,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
         if (index === i) {
           return {
             index: i,
-            valid: values.details[i].max_quantity < valueRange.maximum
+            valid: values.details[i].max_quantity <= valueRange.maximum
           }
         } else {
           return item
