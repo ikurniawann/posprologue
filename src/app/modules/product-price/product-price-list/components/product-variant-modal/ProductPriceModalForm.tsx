@@ -207,9 +207,9 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
       data: updatePricedata
     }
 
-    const res = await updateProductPrice(body)
+    const res = await updateProductPrice(body)  
 
-    if (res?.response === RESP.MSG_SUCCESS_CAPITALIZE) {
+    if (res?.response?.code === RESP.SUCCESS) {
       toast.success('Product price berhasil diupdate')
       refetch()
       setItemId!(undefined!)

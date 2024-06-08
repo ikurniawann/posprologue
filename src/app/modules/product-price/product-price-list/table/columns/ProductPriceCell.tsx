@@ -24,7 +24,7 @@ const ProductPriceCell: FC<Props> = ({ product }) => {
         <div>
           <span className={`${item.status ? 'text-success' : ''}`}>
             {!item.status ? (<s>{item.sales_type?.name}</s>) : item.sales_type?.name}
-          </span>{!item.status ? (<s> - {formatIntl({num: item.price, fraction: 0, showSign: false})}</s>) : " - " + formatIntl({num: item.price, fraction: 0, showSign: false})}
+          </span>{!item.status ? (<s> - {formatIntl({num: item.sell_price, fraction: 0, showSign: false})}</s>) : " - " + formatIntl({num: item.sell_price, fraction: 0, showSign: false})}
         </div>
       )) : '-'}
     </div>
