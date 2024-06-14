@@ -1,0 +1,153 @@
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
+import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
+import { FilterDropdownCategory } from '@/app/modules/product-stock/product-stock-list/components/header/FilterDropdownCategory'
+import { useEffect, useMemo, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilter } from '../../../core/_models'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { FilterDropdownOutlet } from '@/app/modules/subscription/subscription-list/components/header/FilterDropdownOutlet'
+import { useAuth } from '@/app/modules/auth'
+
+const optionStatus = [
+  {
+    label: "Active",
+    value: true
+  },
+  {
+    label: "Non-Active",
+    value: false
+  }
+]
+
+const SubscriptionListFilter = () => {
+  const {updateState} = useQueryRequest()
+  const [filterValue, setFilterValue] = useState(initialFilter.filter)
+  const [category, setCategory] = useState<any>(null)
+  const [outlet, setOutlet] = useState<any>(undefined)
+  const {isLoading} = useQueryResponse()
+  
+  const {currentUser} = useAuth()
+  const userOutlet = currentUser?.detail_data?.outlet
+  const hasOutlet = useMemo(() => {
+    return Boolean(userOutlet?.outlet_id && userOutlet?.outlet_name)
+  }, [currentUser, userOutlet])
+
+  useEffect(() => {
+    MenuComponent.reinitialization()
+  }, [])
+
+  useEffect(() => {
+    if (hasOutlet) {
+      setOutlet({label: userOutlet?.outlet_name, value: userOutlet?.outlet_id})
+      updateState({
+        filter: {
+          ...filterValue,
+          outlet_id: userOutlet?.outlet_id,
+          set_outlet_id: true,
+        },
+        page: 1,
+        ...updateState,
+      })
+    }
+  }, [hasOutlet])
+
+  const resetData = () => {
+    setFilterValue(initialFilter.filter)
+    setCategory(null)
+    setOutlet(null)
+    updateState({filter: initialFilter.filter, page: 1})
+  }
+
+  const filterData = () => {
+    updateState({
+      filter: filterValue,
+      page: 1,
+      ...updateState,
+    })
+  }
+
+  return (
+    <>
+      <button
+        disabled={isLoading}
+        type='button'
+        className='btn btn-light-primary me-3'
+        data-kt-menu-trigger='click'
+        data-kt-menu-placement='bottom-end'
+      >
+        <KTIcon iconName='filter' className='fs-2' />
+        Filter
+      </button>
+      <div className='menu menu-sub menu-sub-dropdown w-300px w-md-325px' data-kt-menu='true'>
+        <div className='px-7 py-5'>
+          <div className='fs-5 text-dark fw-bolder'>Filter Options</div>
+        </div>
+
+        <div className='separator border-gray-200'></div>
+
+        <div className='px-7 py-5' data-kt-user-table-filter='form'>
+          <PropagateWrapper>
+            {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Outlet:</label>
+              <FilterDropdownOutlet
+                onValueChange={(newValue) => {
+                  setOutlet(newValue)
+                  setFilterValue({
+                    ...filterValue,
+                    outlet_id: newValue?.value,
+                    set_outlet_id: Boolean(newValue?.value),
+                  })
+                }}
+                currentValue={outlet}
+                isDisabled={hasOutlet}
+              />
+            </div>
+            {/* end::Input group */}
+
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Status:</label>
+              <DropdownSelect
+                options={optionStatus}
+                value={optionStatus.find((item) => item.value === filterValue?.is_active)}
+                onChange={(e) => setFilterValue({
+                  ...filterValue,
+                  is_active: e.value,
+                  set_is_active: Boolean(e.value !== undefined)
+                })}
+              />
+            </div>
+          </PropagateWrapper>
+
+          <div className='d-flex justify-content-end'>
+            <button
+              type='button'
+              disabled={isLoading}
+              onClick={resetData}
+              className='btn btn-light btn-active-light-primary fw-bold me-2 px-6'
+              data-kt-menu-dismiss='true'
+              data-kt-user-table-filter='reset'
+            >
+              Reset
+            </button>
+            <button
+              disabled={isLoading}
+              type='button'
+              onClick={filterData}
+              className='btn btn-primary fw-bold px-6'
+              data-kt-menu-dismiss='true'
+              data-kt-user-table-filter='filter'
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+export { SubscriptionListFilter }
+

@@ -13,6 +13,7 @@ import {RevenueSharingWrapper} from '../modules/revenue-sharing/RevenueSharingWr
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {MenuTestPage} from '../pages/MenuTestPage'
 import ProductModiferPage from '@/app/modules/product-modifier/ProductModifierPage'
+import SubscriptionPage from '@/app/modules/subscription/SubscriptionPage'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
@@ -318,6 +319,7 @@ const PrivateRoutes = () => {
               <CustomerPage />
               <ForcaseTargetSalesPage />
               <CmsPage />
+              <SubscriptionPage />
             </SuspensedView>
           }
         />
