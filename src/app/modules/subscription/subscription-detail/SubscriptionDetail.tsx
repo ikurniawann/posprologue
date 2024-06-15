@@ -25,8 +25,11 @@ import { mediaUpload } from '@/app/core/media/_requests'
 import { CvSection } from './components/CvSection'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
-import { resolve } from 'path'
+import { format, resolve } from 'path'
 import ReactQuill from 'react-quill'
+import { createSubscription, updateSubscription } from '../core/_requests'
+import { watch } from 'fs'
+import { SubscriptionDetail } from '../core/_models'
 
 const productModifierInitialValues = {
   outlet: null,
@@ -69,7 +72,11 @@ const productModifierSchemes = Yup.object().shape({
   details: Yup.array()
     .of(
       Yup.object().shape({
-        product_variant_sku: Yup.string().required("Sku tidak boleh kosong"),
+        product_variant_sku: Yup.object().shape({
+          label: Yup.string().required(),
+          value: Yup.string().required(),
+          sell_price: Yup.number().required()
+        }),
         sell_price: Yup.number().required("Sell price tidak boleh kosong"),
         qty: Yup.number().required("Qty tidak boleh kosong")
       })
@@ -86,7 +93,8 @@ const SubsscriptionDetail = () => {
   const [selectedFile, setSelectedFile] = useState<any>(null)
 
   const { id } = useParams()
-  const { data } = useDetailResponse()
+  const {data, refetch, file, uploadLoading, setUploadLoading, setFileUrl} =
+    useDetailResponse()
   const { currentUser } = useAuth()
   const { swal } = useSwal()
 
@@ -103,21 +111,43 @@ const SubsscriptionDetail = () => {
     onSubmit: async (values: any) => {
       try {
         const body = {
+          outlet_id: values.outlet.value,
           name: values.name,
-          minimum_quantity: values.minimum_quantity,
-          maximum_quantity: values.maximum_quantity,
-          modifier_detail: values.details.map((item) => {
+          images: values.image,
+          body: values.body,
+          benefit: values.benefit,
+          price: values.price,
+          discount: values.discount,
+          sell_price: values.sell_price,
+          expired_days: values.expired_days,
+          is_include_tax: values.is_include_tax,
+          is_include_service: values.is_include_service,
+          is_active: values.is_active,
+          details: values.details.map((item) => {
             return {
-              guid: item.guid ? item.guid : undefined,
-              name: item.name,
-              sell_price: item.price.toString(),
-              minimum_quantity: item.min_quantity,
-              maximum_quantity: item.max_quantity,
-              is_sold_out: item.sold_out,
-              status: item.active,
-              action: item.action
+              guid: id ? item.guid : undefined,
+              product_variant_sku: item.product_variant_sku.label,
+              qty: item.qty,
+              action: id ? item.action : undefined
             }
           })
+        }
+
+        if(id) {
+          const res = await updateSubscription(id, body)
+          if (res?.response?.code === RESP.SUCCESS) {
+            toast.success('Subscription berhasil diupdate')
+            navigate('/sales-marketing/subscription/list')
+          }
+
+          return
+        }
+
+        body.details = body.details.filter((item) => item.action !== "delete")
+        const res = await createSubscription(body)
+        if (res?.response?.code === RESP.SUCCESS) {
+          toast.success('Subscription berhasil dibuat')
+          navigate('/sales-marketing/subscription/list')
         }
       } catch (error) {
         console.error(error)
@@ -173,9 +203,35 @@ const SubsscriptionDetail = () => {
     } else {
       setSelectedFile(null)
     }
+    handleUploadFile(file)
 
     // Clear the input
     event.target.value = null
+  }
+
+  const handleUploadFile = async (file: any) => {
+    if (file) {
+      if (file.size > 1000000) {
+        toast.error('Ukuran file yang diperbolehkan adalah 1 Mb')
+        return
+      }
+      try {
+        setUploadLoading(true)
+        const res = await mediaUpload(file)
+
+        if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+          setSelectedFile({...selectedFile, preview: res?.data?.url})
+          setFieldValue('image_thumbnail_url', res?.data?.url)
+          setFileUrl(res?.data?.url)
+        }
+      } catch (error) {
+        console.error(error)
+      } finally {
+        setUploadLoading(false)
+      }
+    } else {
+      setSelectedFile(null)
+    }
   }
 
   const { getInputProps } = useDropzone({ onDrop, multiple: false, disabled: isReadOnly })
@@ -201,7 +257,38 @@ const SubsscriptionDetail = () => {
 
   useEffect(() => {
     if (data) {
-      
+      const detailData: any = {
+        outlet: {
+          label: data.outlet?.name,
+          value: data.outlet?.id
+        },
+        name: data.name,
+        images: data.images,
+        body: data.body,
+        benefit: data.benefit,
+        price: data.price,
+        discount: data.discount,
+        sell_price: data.sell_price,
+        expired_days: data.expired_days,
+        is_include_tax: data.is_include_tax,
+        is_include_service: data.is_include_service,
+        is_active: data.is_active,
+        details: data?.details?.map((item: SubscriptionDetail) => {
+          return {
+            guid: item.id,
+            product_variant_sku: {
+              label: item.product_variant_sku,
+              value: item.detail_product?.id,
+              sell_price: item.sell_price
+            },
+            qty: item.qty,
+            sell_price: 0,
+            action: "update"
+          }
+        })
+      }
+
+      setValues(detailData)
     }
   }, [data])
 
@@ -210,6 +297,10 @@ const SubsscriptionDetail = () => {
       setIsReadOnly(true)
     }
   }, [location])
+
+  useEffect(() => {
+    setFieldValue("sell_price", values.price - values.discount)
+  }, [values.price, values.discount])
 
   return (
     <>
@@ -311,7 +402,7 @@ const SubsscriptionDetail = () => {
                         setFieldValue('outlet', newValue)
                       }}
                       currentValue={values.outlet}
-                      isDisabled={hasOutlet}
+                      isDisabled={isReadOnly}
                     />
                   </div>
                   <div className='col-6'>
@@ -352,8 +443,15 @@ const SubsscriptionDetail = () => {
                       label='Expired Days'
                       isValid={!(Boolean(errors?.expired_days) && Boolean(touched.expired_days))}
                       errorMessage={errors?.expired_days as string}
-                      value={values.expired_days}
-                      onChange={formik.handleChange('expired_days')}
+                      value={formatRupiah(values.expired_days)}
+                      onChange={(e) => {
+                        try {
+                          const numberQty = parseInt(removeDots(e.target.value?.toString()))
+                          setFieldValue(`expired_days`, isNaN(numberQty) ? '' : numberQty)
+                        } catch (error) {
+                          setFieldValue(`expired_days`, '')
+                        }
+                      }}
                       onBlur={formik.handleBlur('expired_days')}
                       disabled={isReadOnly}
                     />
@@ -377,8 +475,15 @@ const SubsscriptionDetail = () => {
                       label='Price'
                       isValid={!(Boolean(errors?.price) && Boolean(touched.price))}
                       errorMessage={errors?.name as string}
-                      value={values.price}
-                      onChange={formik.handleChange('price')}
+                      value={formatRupiah(values.price)}
+                      onChange={(e) => {
+                        try {
+                          const numberQty = parseInt(removeDots(e.target.value?.toString()))
+                          setFieldValue(`price`, isNaN(numberQty) ? '' : numberQty)
+                        } catch (error) {
+                          setFieldValue(`price`, '')
+                        }
+                      }}
                       onBlur={formik.handleBlur('price')}
                       disabled={isReadOnly}
                     />
@@ -388,21 +493,36 @@ const SubsscriptionDetail = () => {
                       label='Discount'
                       isValid={!(Boolean(errors?.discount) && Boolean(touched.discount))}
                       errorMessage={errors?.discount as string}
-                      value={values.discount}
-                      onChange={formik.handleChange('discount')}
+                      value={formatRupiah(values.discount)}
+                      onChange={(e) => {
+                        try {
+                          const numberQty = parseInt(removeDots(e.target.value?.toString()))
+                          setFieldValue(`discount`, isNaN(numberQty) ? '' : numberQty)
+                        } catch (error) {
+                          setFieldValue(`discount`, '')
+                        }
+                      }}
                       onBlur={formik.handleBlur('discount')}
                       disabled={isReadOnly}
                     />
                   </div>
                   <div className='col-4'>
                     <InputGroup
+                      className='bg-gray-300'
                       label='Sell Price'
                       isValid={!(Boolean(errors?.sell_price) && Boolean(touched.sell_price))}
                       errorMessage={errors?.sell_price as string}
-                      value={values.sell_price}
-                      onChange={formik.handleChange('sell_price')}
+                      value={formatRupiah(values.sell_price)}
+                      onChange={(e) => {
+                        try {
+                          const numberQty = parseInt(removeDots(e.target.value?.toString()))
+                          setFieldValue(`sell_price`, isNaN(numberQty) ? '' : numberQty)
+                        } catch (error) {
+                          setFieldValue(`sell_price`, '')
+                        }
+                      }}
                       onBlur={formik.handleBlur('sell_price')}
-                      disabled={true}
+                      readOnly
                     />
                   </div>
                 </div>
@@ -475,13 +595,10 @@ const SubsscriptionDetail = () => {
                         type='button'
                         onClick={() => {
                           arrayHelpers.push({
-                            name: '',
-                            min_quantity: 0,
-                            max_quantity: 0,
-                            price: 0,
-                            sold_out: false,
-                            active: false,
-                            action: 'create'
+                            product_variant_sku: '',
+                            sell_price: 0,
+                            qty: 0,
+                            action: "create"
                           })
                         }}
                       >
@@ -495,7 +612,7 @@ const SubsscriptionDetail = () => {
           </div>
         </div>
         <div className='d-flex justify-content-end gap-3 mt-5'>
-          <Link to='/master-data/product/modifier/list'>
+          <Link to='/sales-marketing/subscription/list'>
             <a href='#' className='btn btn-light me-5'>
               {isReadOnly ? 'Back' : 'Cancel'}
             </a>

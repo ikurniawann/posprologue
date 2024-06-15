@@ -19,6 +19,7 @@ const SubscriptionActionsCell: FC<Props> = ({id}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
+  const {refetch} = useQueryResponse()
   const { setItemId, setItemIdForUpdate } = useListView()
 
   useEffect(() => {
@@ -33,6 +34,7 @@ const SubscriptionActionsCell: FC<Props> = ({id}) => {
       // ✅ update detail view directly
       queryClient.invalidateQueries([`${QUERIES.PRODUCT_LIST}-${JSON.stringify(request)}`])
       toast.success('Subscription berhasil dihapus')
+      refetch()
     },
   })
 

@@ -36,7 +36,7 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
       if (resp?.response?.data) {
         const {data} = resp.response
         return {
-          options: data?.map((x) => ({label: x.product_variant_sku, value: x.product_variant_sku, sell_price: x.sell_price})),
+          options: data?.map((x) => ({label: x.product_variant_sku, value: x.id, sell_price: x.sell_price})),
           hasMore: page < (resp?.response?.total_page || 0),
         }
       }

@@ -6,6 +6,8 @@ export type Subscription = {
   outlet_id?: string
   images?: string
   name?: string
+  body?: string
+  benefit?: string
   price?: number
   discount?: number
   sell_price?: number
@@ -18,13 +20,24 @@ export type Subscription = {
   created_by?: string
   updated_at?: string
   updated_by?: string
+  outlet?: SubscriptionOutlet
 }
 
 export type SubscriptionDetail = {
   id?: string
   product_variant_sku?: string
   product_name?: string
-  qty?: number
+  qty?: number,
+  detail_product?: SubscriptionDetailProduct
+  sell_price?: number
+}
+
+type SubscriptionDetailProduct = {
+  id?: string,
+  name?: string,
+  description?: string
+  product_images_url_thumbnail?: string,
+
 }
 
 export type FilterSubscription = {
@@ -37,6 +50,13 @@ export type FilterSubscription = {
   date_to?: string
   set_is_active?: boolean
   is_active?: boolean
+}
+
+export type SubscriptionOutlet = {
+  id?: string
+  name?: string
+  area?: string
+  address?: string
 }
 
 export type SubscriptionQueryResponse = BaseResponse<Array<Subscription>>

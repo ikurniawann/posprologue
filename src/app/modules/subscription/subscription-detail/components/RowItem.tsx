@@ -66,24 +66,18 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
   const deleteDetail = () => {
     if (values.details.length === 1) {
       arrayHelpers.push({
-        name: '',
-        min_quantity: 0,
-        max_quantity: 0,
-        price: 0,
-        sold_out: false,
-        active: false,
-        action: 'create'
+        product_variant_sku: '',
+        sell_price: 0,
+        qty: 0,
+        action: "create"
       })
     }
     arrayHelpers.replace(i, {
       guid: x.guid,
-      name: x.name,
-      min_quantity: x.min_quantity,
-      max_quantity: x.max_quantity,
-      price: x.price,
-      sold_out: x.sold_out,
-      active: x.active,
-      action: 'delete'
+      product_variant_sku: x.product_variant_sku,
+      sell_price: x.sell_price,
+      qty: x.qty,
+      action: "delete"
     })
   }
 
@@ -93,7 +87,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
         <td>{i + 1}</td>
         <td className='min-w-150px'>
           {isReadOnly ? (
-            `${x.sku}`
+            `${x.product_variant_sku.label}`
           ) : (
             <>
               <div className='d-flex'>
@@ -101,11 +95,11 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
                   <DropdownProductPrice
                     onValueChange={(newValue) => {
                       if (newValue) {
-                        setFieldValue(`details.[${i}].sku`, newValue)
+                        setFieldValue(`details.[${i}].product_variant_sku`, newValue)
                         setFieldValue(`details.[${i}].sell_price`, newValue?.sell_price)
                       }
                     }}
-                    currentValue={values.details[i].sku}
+                    currentValue={values.details[i].product_variant_sku}
                   />
                 </div>
               </div>
@@ -122,7 +116,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
                 <div className='input-group'>
                   <input
                     type='text'
-                    className={clsx('form-control', {
+                    className={clsx('form-control bg-gray-300', {
                       'is-invalid': Boolean(errors?.details?.[i]?.sell_price),
                     })}
                     aria-label='Sell Price'
@@ -147,7 +141,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
         </td>
         <td className='min-w-200px'>
           {isReadOnly ? (
-            `${x.quantity}`
+            `${x.qty}`
           ) : (
             <>
               <div className='d-flex'>
