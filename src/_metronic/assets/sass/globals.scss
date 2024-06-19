@@ -348,3 +348,9 @@ input[type='time']::-webkit-calendar-picker-indicator {
     max-width: max-content;
   }
 }
+
+// React quill
+
+.subscription-quill .ql-container {
+  min-height: 158px;
+}

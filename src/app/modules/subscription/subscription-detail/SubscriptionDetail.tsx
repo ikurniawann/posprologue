@@ -126,7 +126,7 @@ const SubsscriptionDetail = () => {
           details: values.details.map((item) => {
             return {
               guid: id ? item.guid : undefined,
-              product_variant_sku: item.product_variant_sku.label,
+              product_variant_sku: item.product_variant_sku.sku,
               qty: item.qty,
               action: id ? item.action : undefined
             }
@@ -277,9 +277,10 @@ const SubsscriptionDetail = () => {
           return {
             guid: item.id,
             product_variant_sku: {
-              label: item.product_variant_sku,
-              value: item.detail_product?.id,
-              sell_price: item.sell_price
+              label: item.detail_product?.name,
+              value: item?.id,
+              sell_price: item.sell_price,
+              sku: item.product_variant_sku
             },
             qty: item.qty,
             sell_price: 0,
@@ -306,86 +307,6 @@ const SubsscriptionDetail = () => {
     <>
       <FormikProvider value={formik}>
         <div className='d-flex flex-column flex-lg-row'>
-          <div className='d-flex flex-column gap-7 gap-lg-10 w-100 w-lg-300px mb-7 me-lg-10'>
-            <div className='card card-flush py-4'>
-              <div className='card-header'>
-                <div className='card-title text-center'>
-                  <h2>Image</h2>
-                </div>
-              </div>
-              <div className='card-body text-center pt-0'>
-                <style
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
-                  }}
-                />
-                <div
-                  className='image-input image-input-empty image-input-outline image-input-placeholder mb-3'
-                  data-kt-image-input='true'
-                >
-                  <div className='image-input-wrapper w-150px h-150px'>
-                    {(selectedFile || values.image_thumbnail) && (
-                      <div>
-                        <img
-                          src={selectedFile?.preview ?? values.image_thumbnail}
-                          alt='Preview'
-                          className=' w-150px h-150px'
-                        />
-                      </div>
-                    )}
-                  </div>
-                  {!isReadOnly && (
-                    <label
-                      className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                      data-kt-image-input-action='change'
-                      data-bs-toggle='tooltip'
-                      title='Change avatar'
-                    >
-                      <i className='ki-duotone ki-pencil fs-7'>
-                        <span className='path1' />
-                        <span className='path2' />
-                      </i>
-                      <input
-                        type='file'
-                        name='avatar'
-                        accept='.png, .jpg, .jpeg'
-                        onChange={handleFileChange}
-                      />
-                      <input type='hidden' name='avatar_remove' />
-                    </label>
-                  )}
-                  <span
-                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                    data-kt-image-input-action='cancel'
-                    data-bs-toggle='tooltip'
-                    title='Cancel avatar'
-                  >
-                    <i className='ki-duotone ki-cross fs-2'>
-                      <span className='path1' />
-                      <span className='path2' />
-                    </i>
-                  </span>
-                  <span
-                    className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
-                    data-kt-image-input-action='remove'
-                    data-bs-toggle='tooltip'
-                    title='Remove avatar'
-                  >
-                    <i className='ki-duotone ki-cross fs-2'>
-                      <span className='path1' />
-                      <span className='path2' />
-                    </i>
-                  </span>
-                </div>
-                {!isReadOnly && (
-                  <div className='text-muted fs-7'>
-                    Set the thumbnail image. Only *.png, *.jpg and *.jpeg image files are accepted
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
           <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
             <div className='card card-flush'>
               <div className='card-header'>
@@ -416,57 +337,60 @@ const SubsscriptionDetail = () => {
                   </div>
                 </div>
                 <div className='row mt-3'>
-                  <div className='col-4'>
-                    <InputGroup
-                      label='Name'
-                      isValid={!(Boolean(errors?.name) && Boolean(touched.name))}
-                      errorMessage={errors?.name as string}
-                      value={values.name}
-                      onChange={formik.handleChange('name')}
-                      onBlur={formik.handleBlur('name')}
-                      disabled={isReadOnly}
-                    />
+                  <div className='col-6'>
+                    <div className='col-12'>
+                      <InputGroup
+                        label='Name'
+                        isValid={!(Boolean(errors?.name) && Boolean(touched.name))}
+                        errorMessage={errors?.name as string}
+                        value={values.name}
+                        onChange={formik.handleChange('name')}
+                        onBlur={formik.handleBlur('name')}
+                        disabled={isReadOnly}
+                      />
+                    </div>
+                    <div className='col-12'>
+                      <InputGroup
+                        label='Benefit'
+                        isValid={!(Boolean(errors?.benefit) && Boolean(touched.benefit))}
+                        errorMessage={errors?.benefit as string}
+                        value={values.benefit}
+                        onChange={formik.handleChange('benefit')}
+                        onBlur={formik.handleBlur('benefit')}
+                        disabled={isReadOnly}
+                      />
+                    </div>
+                    <div className='col-12'>
+                      <InputGroup
+                        label='Expired Days'
+                        isValid={!(Boolean(errors?.expired_days) && Boolean(touched.expired_days))}
+                        errorMessage={errors?.expired_days as string}
+                        value={formatRupiah(values.expired_days)}
+                        onChange={(e) => {
+                          try {
+                            const numberQty = parseInt(removeDots(e.target.value?.toString()))
+                            setFieldValue(`expired_days`, isNaN(numberQty) ? '' : numberQty)
+                          } catch (error) {
+                            setFieldValue(`expired_days`, '')
+                          }
+                        }}
+                        onBlur={formik.handleBlur('expired_days')}
+                        disabled={isReadOnly}
+                      />
+                    </div>
                   </div>
-                  <div className='col-4'>
-                    <InputGroup
-                      label='Benefit'
-                      isValid={!(Boolean(errors?.benefit) && Boolean(touched.benefit))}
-                      errorMessage={errors?.benefit as string}
-                      value={values.benefit}
-                      onChange={formik.handleChange('benefit')}
-                      onBlur={formik.handleBlur('benefit')}
-                      disabled={isReadOnly}
-                    />
-                  </div>
-                  <div className='col-4'>
-                    <InputGroup
-                      label='Expired Days'
-                      isValid={!(Boolean(errors?.expired_days) && Boolean(touched.expired_days))}
-                      errorMessage={errors?.expired_days as string}
-                      value={formatRupiah(values.expired_days)}
-                      onChange={(e) => {
-                        try {
-                          const numberQty = parseInt(removeDots(e.target.value?.toString()))
-                          setFieldValue(`expired_days`, isNaN(numberQty) ? '' : numberQty)
-                        } catch (error) {
-                          setFieldValue(`expired_days`, '')
-                        }
-                      }}
-                      onBlur={formik.handleBlur('expired_days')}
-                      disabled={isReadOnly}
-                    />
-                  </div>
-                </div>
-                <div className='row mt-3'>
-                  <div className='col-12'>
-                    <label className='form-label'>Body</label>
-                    <ReactQuill
-                      theme='snow'
-                      value={values.body}
-                      onChange={handleChange('body')}
-                      readOnly={isReadOnly}
-                      // onBlur={handleBlur('description')}
-                    />
+                  <div className='col-6'>
+                    <div className='col-12'>
+                      <label className='form-label'>Body</label>
+                      <ReactQuill
+                        theme='snow'
+                        value={values.body}
+                        onChange={handleChange('body')}
+                        readOnly={isReadOnly}
+                        className='subscription-quill'
+                        // onBlur={handleBlur('description')}
+                      />
+                    </div>
                   </div>
                 </div>
                 <div className='row mt-3'>
