@@ -176,6 +176,12 @@ export type ProductPrice = {
   product_variant_sku?: string
   sales_type?: SalesType
   status?: boolean
+  product?: ProductPriceProduct
+}
+
+type ProductPriceProduct = {
+  name?: string,
+  category?: string
 }
 
 export type FilterProductPrice = {

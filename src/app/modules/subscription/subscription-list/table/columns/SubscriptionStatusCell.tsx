@@ -17,7 +17,7 @@ const SubscriptionStatusCell: FC<Props> = ({subscription}) => {
     if (subscription.id) {
       try {
         const res = await updateSubscriptionStatus(subscription.id)
-        if (res.response === RESP.MSG_SUCCESS_CAPITALIZE) {
+        if (res.response?.code === RESP.SUCCESS) {
           toast.success(`${subscription.name} successfully updated`)
           refetch()
         }
