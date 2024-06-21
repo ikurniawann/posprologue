@@ -74,7 +74,7 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
       </label>
       <DropdownSelectAsyncPaginate
         key={'outlet'}
-        placeholder='Select SKU'
+        placeholder='Select Product'
         loadOptions={loadOptions}
         onChange={(newValues) => onValueChange(newValues)}
         value={currentValue}

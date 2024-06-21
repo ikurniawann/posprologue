@@ -14,6 +14,7 @@ import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import {MenuTestPage} from '../pages/MenuTestPage'
 import ProductModiferPage from '@/app/modules/product-modifier/ProductModifierPage'
 import SubscriptionPage from '@/app/modules/subscription/SubscriptionPage'
+import SubscriptionHistoryPage from '../modules/subscription-history/SubscriptionHistoryPage'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
@@ -320,6 +321,7 @@ const PrivateRoutes = () => {
               <ForcaseTargetSalesPage />
               <CmsPage />
               <SubscriptionPage />
+              <SubscriptionHistoryPage />
             </SuspensedView>
           }
         />
