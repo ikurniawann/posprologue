@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import {KTCard} from '../../../../_metronic/helpers'
 import {DetailResponseProvider} from '../core/DetailResponseProvider'
 import {PriceProvider} from '../core/PriceProvider'

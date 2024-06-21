@@ -496,7 +496,7 @@ const SubsscriptionDetail = () => {
                         <thead>
                           <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                             <th>No</th>
-                            <th>Product Sku</th>
+                            <th>Product</th>
                             <th>Price</th>
                             <th>Quantity</th>
                             <th>Action</th>
