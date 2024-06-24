@@ -142,7 +142,7 @@ export const initialFilter: BaseRequest<FilterSubscriptionHistory> = {
     set_subscription_transaction_number: false,
     subscription_transaction_number: '',
     set_subscription_transaction_status: false,
-    subscription_transaction_status: ''
+    subscription_transaction_status: 'Awaiting Payment'
   },
   limit: 10,
   page: 1,
