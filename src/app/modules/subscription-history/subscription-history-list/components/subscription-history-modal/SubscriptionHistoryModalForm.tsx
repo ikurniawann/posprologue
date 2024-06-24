@@ -69,6 +69,7 @@ const SubscriptionHistoryModalForm: React.FC<Props> = ({data}) => {
                     label='Transaction Number'
                     value={data?.transaction_number}
                     disabled={true}
+                    required={false}
                   />
                 </div>
                 <div className='col-6'>
@@ -76,6 +77,7 @@ const SubscriptionHistoryModalForm: React.FC<Props> = ({data}) => {
                     label='Name'
                     value={data?.subscription?.name}
                     disabled={true}
+                    required={false}
                   />
                 </div>
               </div>
@@ -85,6 +87,7 @@ const SubscriptionHistoryModalForm: React.FC<Props> = ({data}) => {
                     label='Outlet'
                     value={data?.outlet?.outlet_name}
                     disabled={true}
+                    required={false}
                   />
                 </div>
                 <div className='col-4'>
@@ -92,6 +95,7 @@ const SubscriptionHistoryModalForm: React.FC<Props> = ({data}) => {
                     label='Expired Days'
                     value={data?.expired_days}
                     disabled={true}
+                    required={false}
                   />
                 </div>
                 <div className='col-4'>
@@ -99,17 +103,18 @@ const SubscriptionHistoryModalForm: React.FC<Props> = ({data}) => {
                     label='Expired Date'
                     value={data?.expired_date}
                     disabled={true}
+                    required={false}
                   />
                 </div>
               </div>
             </div>
             <table className='w-100 mt-5'>
               <thead>
-                <th className='px-4 w-200px'>
+                <th className='px-4 w-60px'>
                   <label className='fw-bold'>No</label>
                 </th>
                 <th className='px-4'>
-                  <label className='fw-bold'>Product Name</label>
+                  <label className='fw-bold'>Product</label>
                 </th>
                 <th className='px-4'>
                   <label className='fw-bold'>SKU</label>
