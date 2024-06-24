@@ -85,7 +85,7 @@ export type FilterSubscriptionHistory = {
   set_subscription_transaction_number?: boolean
   subscription_transaction_number?: string
   set_subscription_transaction_status?: boolean
-  subscription_transaction_status?: string
+  subscription_transaction_status?: string[]
 }
 
 export type SubscriptionHistoryQueryResponse = BaseResponse<Array<SubscriptionHistory>>
@@ -142,7 +142,11 @@ export const initialFilter: BaseRequest<FilterSubscriptionHistory> = {
     set_subscription_transaction_number: false,
     subscription_transaction_number: '',
     set_subscription_transaction_status: false,
-    subscription_transaction_status: 'Awaiting Payment'
+    subscription_transaction_status: [
+      "Awaiting Payment",
+      "Completed",
+      "Partialy Paid"
+    ]
   },
   limit: 10,
   page: 1,

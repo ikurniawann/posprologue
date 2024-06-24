@@ -111,11 +111,11 @@ const SubscriptionListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Status:</label>
               <DropdownSelect
                 options={optionStatus}
-                value={optionStatus.find((item) => item.value === filterValue?.subscription_transaction_status)}
+                value={optionStatus.find((item) => item.value === filterValue?.subscription_transaction_status?.[0])}
                 onChange={(e) => setFilterValue({
                   ...filterValue,
                   set_subscription_transaction_status: Boolean(e.value !== undefined),
-                  subscription_transaction_status: e.value
+                  subscription_transaction_status: [e.value]
                 })}
               />
             </div>
