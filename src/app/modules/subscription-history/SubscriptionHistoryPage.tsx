@@ -3,7 +3,7 @@ import {PageLink, PageTitle} from '../../../_metronic/layout/core'
 import { ProductModifierEditWrapper } from '@/app/modules/product-modifier/product-modifier-edit/ProductModifierEdit'
 import { SubscriptionListWrapper } from '@/app/modules/subscription/subscription-list/SubscriptionList'
 import { SubscriptionDetailWrapper } from '@/app/modules/subscription/subscription-detail/SubscriptionDetail'
-import { SubscriptionHistoryListWrapper } from './subscription-history-list/SubscriptionHistoryList'
+import { SubscriptionHistoryListWrapper } from './SubscriptionHistoryList'
 
 const productsBreadcrumbs: Array<PageLink> = [
   {

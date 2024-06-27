@@ -78,7 +78,8 @@ const QUERIES = {
   PRODUCT_BOM_LIST: 'product-bom-list',
   RAW_MATERIAL_BOM_LIST: 'raw-material-bom-list',
   SUBSCRIPTION: 'subscription',
-  SUBSCRIPTION_HISTORY: 'subscription'
+  SUBSCRIPTION_HISTORY: 'subscription',
+  SUBSCRIPTION_HISTORY_CUSTOMER: 'subscription-customer'
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'

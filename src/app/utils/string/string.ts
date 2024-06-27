@@ -1,3 +1,5 @@
+import moment from "moment"
+
 const capitalizeFirst = (str: string) => {
   return str.charAt(0).toUpperCase() + str.slice(1)
 }
@@ -29,4 +31,9 @@ const formatIntl = ({ num, fraction = 9, showSign = false }): string => {
   return value
 }
 
-export { capitalizeFirst, formatRupiah, removeDots, capitalizeEachWord, formatIntl }
+const formatDateString = (dateString) => {
+  const date = moment(dateString, moment.ISO_8601)
+  return date.isValid() ? date.format('DD/MM/YYYY') : ''
+}
+
+export { capitalizeFirst, formatRupiah, removeDots, capitalizeEachWord, formatIntl, formatDateString }

@@ -1,5 +1,8 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { Subscription } from '../../subscription/core/_models'
+
+//#region SUBSCRIPTION HISTORY
 
 export type SubscriptionHistory = {
   outlet?: SubscriptionHistoryOutlet
@@ -29,6 +32,7 @@ export type SubscriptionHistory = {
   expired_days?: number
   expired_date?: string
   items?: SubscriptionItems[]
+  active?: boolean
 }
 
 export type SubscriptionItems = {
@@ -147,6 +151,90 @@ export const initialFilter: BaseRequest<FilterSubscriptionHistory> = {
       "Completed",
       "Partialy Paid"
     ]
+  },
+  limit: 10,
+  page: 1,
+  order: "created_at",
+  sort: "DESC"
+}
+
+//#endregion
+
+//#region SUBSCRIPTION CUSTOMER
+
+export type SubscriptionCustomer = {
+  customer_guid?: string
+  customer_name?: string
+  customer_phone?: string
+  customer_email?: string
+  subscription?: SubscriptionCustomerSubscription[] | null
+}
+
+export type SubscriptionCustomerSubscription = {
+  active?: boolean
+  outlet?: SubscriptionCustomerSubscriptionOutlet
+  status?: string
+  payment?: SubscriptionCustomerSubscriptionPayment
+  brand_guid?: string
+  group_guid?: string
+  expired_date?: string
+  expired_days?: number
+  subscription?: Subscription
+  sub_brand_guid?: string
+  transaction_number?: string
+  expired_date_formatted?: string
+  subscription_transaction_guid?: string
+}
+
+type SubscriptionCustomerSubscriptionOutlet = {
+  outlet_area?: string
+  outlet_code?: string
+  outlet_guid?: string
+  outlet_name?: string
+  outlet_address?: string
+}
+
+type SubscriptionCustomerSubscriptionPayment = {
+  payment_method?: Payment
+  payment_channel?: Payment
+}
+
+type Payment = {
+  guid?: string
+  name?: string
+}
+
+export type FilterSubscriptionCustomer = {
+  set_outlet_guid?: boolean
+  param_outlet_guid?: string
+  set_customer_guid?: boolean
+  param_customer_guid?: string
+  set_customer_name?: boolean
+  param_customer_name?: string
+  set_subscription_transaction_status?: boolean
+  subscription_transaction_status?: string[]
+  set_subscription_active?: boolean
+  subscription_active?: boolean
+}
+
+export type SubscriptionCustomerQueryResponse = BaseResponse<Array<SubscriptionCustomer>>
+
+export const initialFilterSubscriptionCustomer: BaseRequest<FilterSubscriptionCustomer> = {
+  filter: {
+    set_outlet_guid: false,
+    param_outlet_guid: '',
+    set_customer_guid: false,
+    param_customer_guid: '',
+    set_customer_name: false,
+    param_customer_name: '',
+    set_subscription_transaction_status: false,
+    subscription_transaction_status: [
+      "Awaiting Payment",
+      "Completed",
+      "Canceled",
+    ],
+    set_subscription_active: true,
+    subscription_active: true
   },
   limit: 10,
   page: 1,
