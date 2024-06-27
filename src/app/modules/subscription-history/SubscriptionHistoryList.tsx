@@ -1,18 +1,24 @@
 import { KTCard } from '@/_metronic/helpers'
 import React, { useEffect, useRef, useState } from 'react'
-import { QueryRequestProvider } from '../core/QueryRequestProvider'
-import { QueryResponseProvider } from '../core/QueryResponseProvider'
-import { QueryRequestProvider as QueryRequestBillingClientProvider, useQueryRequest } from '../../billing-client/core/QueryRequestProvider'
-import { QueryResponseProvider as QueryResponseBillingClientProvider } from '../../billing-client/core/QueryResponseProvider'
+import { QueryRequestProvider } from './core/QueryRequestProvider'
+import { QueryResponseProvider } from './core/QueryResponseProvider'
+import { QueryRequestProvider as QueryRequestBillingClientProvider, useQueryRequest } from '../billing-client/core/QueryRequestProvider'
+import { QueryResponseProvider as QueryResponseBillingClientProvider } from '../billing-client/core/QueryResponseProvider'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { optionYearsNow } from '@/app/utils'
-import { BillingClientExecutive } from '../../billing-client/report-billing-client/table/BIllingClientExecutive'
+import { BillingClientExecutive } from '../billing-client/report-billing-client/table/BIllingClientExecutive'
 import { useLocation } from 'react-router-dom'
-import { SubscriptionHistoryListTable } from './table/SubscriptionHistoryListTable'
-import { ListViewProvider, useListView } from '../core/ListViewProvider'
-import { SubscriptionHistoryModal } from './components/subscription-history-modal/SubscriptionHistoryModal'
-import { DetailResponseProvider } from '../core/DetailResponseProvider'
-import { SubscriptionListHeader } from './components/header/SubscriptionListHeader'
+import { SubscriptionHistoryListTable } from './subscription-history-list/table/SubscriptionHistoryListTable'
+import { ListViewProvider, useListView } from './core/ListViewProvider'
+import { SubscriptionHistoryModal } from './subscription-history-list/components/subscription-history-modal/SubscriptionHistoryModal'
+import { DetailResponseProvider } from './core/DetailResponseProvider'
+import { SubscriptionListHeader } from './subscription-history-list/components/header/SubscriptionListHeader'
+import { SubscriptionCustomerListHeader } from './subscription-customer-list/components/header/SubscriptionCustomerListHeader'
+import { SubscriptionCustomerListTable } from './subscription-customer-list/table/SubscriptionCustomerListTable'
+import { CustomerRequestProvider } from './core/CustomerRequestProvider'
+import { CustomerResponseProvider } from './core/CustomerResponseProvider'
+import { CustomerListViewProvider, useCustomerListView } from './core/CustomerListViewProvider'
+import { SubscriptionCustomerModal } from './subscription-customer-list/components/subscription-customer-modal/SubscriptionCustomerModal'
 
 const SubscriptionHistoryList = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0); // Initial selected tab
@@ -22,6 +28,7 @@ const SubscriptionHistoryList = () => {
   };
   const location = useLocation()
   const {itemId} = useListView()
+  const {itemId: customerItemId} = useCustomerListView()
 
   useEffect(() => {
     if (location.search !== "") {
@@ -31,6 +38,10 @@ const SubscriptionHistoryList = () => {
       }
     }
   }, [location.search])
+
+  useEffect(() => {
+    console.log(customerItemId)
+  }, [customerItemId])
   
   return (
     <>
@@ -75,8 +86,11 @@ const SubscriptionHistoryList = () => {
           id='kt_ecommerce_customer'
         >
           <KTCard className='shadow-wit-2'>
-            {/* <SalesByOutletListHeader />
-            <SalesByOutletTable /> */}
+            <SubscriptionCustomerListHeader />
+            <SubscriptionCustomerListTable />
+            {customerItemId !== undefined && (
+              <SubscriptionCustomerModal />
+            )}
           </KTCard>
         </div>
         <div
@@ -102,15 +116,17 @@ const SubscriptionHistoryListWrapper = () => {
   return (
     <>
       <QueryRequestProvider>
-        {/* <QueryRequestBillingClientProvider> */}
+        <CustomerRequestProvider>
           <QueryResponseProvider>
-            {/* <QueryResponseBillingClientProvider> */}
+            <CustomerResponseProvider>
               <ListViewProvider>
-                <SubscriptionHistoryList />
+                <CustomerListViewProvider>
+                  <SubscriptionHistoryList />
+                </CustomerListViewProvider>
               </ListViewProvider>
-            {/* </QueryResponseBillingClientProvider> */}
+            </CustomerResponseProvider>
           </QueryResponseProvider>
-        {/* </QueryRequestBillingClientProvider> */}
+        </CustomerRequestProvider>
       </QueryRequestProvider>
     </>
   )
