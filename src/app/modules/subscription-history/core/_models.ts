@@ -228,11 +228,7 @@ export const initialFilterSubscriptionCustomer: BaseRequest<FilterSubscriptionCu
     set_customer_name: false,
     param_customer_name: '',
     set_subscription_transaction_status: false,
-    subscription_transaction_status: [
-      "Awaiting Payment",
-      "Completed",
-      "Canceled",
-    ],
+    subscription_transaction_status: [],
     set_subscription_active: true,
     subscription_active: true
   },
