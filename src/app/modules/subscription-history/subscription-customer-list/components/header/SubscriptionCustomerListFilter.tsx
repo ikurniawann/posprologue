@@ -8,7 +8,7 @@ import { useQueryResponse } from '../../../core/QueryResponseProvider'
 import { initialFilter, initialFilterSubscriptionCustomer } from '../../../core/_models'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { useAuth } from '@/app/modules/auth'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import { FilterDropdownCustomer } from './FilterDropdownCustomer'
 import { useCustomerRequest } from '../../../core/CustomerRequestProvider'
 import { useCustomerResponse } from '../../../core/CustomerResponseProvider'
 
@@ -31,7 +31,7 @@ const SubscriptionCustomerListFilter = () => {
   const {updateState} = useCustomerRequest()
   const [filterValue, setFilterValue] = useState(initialFilterSubscriptionCustomer.filter)
   const [category, setCategory] = useState<any>(null)
-  const [outlet, setOutlet] = useState<any>(undefined)
+  const [customer, setCustomer] = useState<any>(undefined)
   const {isLoading} = useCustomerResponse()
   
   const {currentUser} = useAuth()
@@ -44,25 +44,10 @@ const SubscriptionCustomerListFilter = () => {
     MenuComponent.reinitialization()
   }, [])
 
-  useEffect(() => {
-    if (hasOutlet) {
-      setOutlet({label: userOutlet?.outlet_name, value: userOutlet?.outlet_id})
-      updateState({
-        filter: {
-          ...filterValue,
-          param_customer_guid: userOutlet?.outlet_id,
-          set_outlet_guid: true,
-        },
-        page: 1,
-        ...updateState,
-      })
-    }
-  }, [hasOutlet])
-
   const resetData = () => {
     setFilterValue(initialFilter.filter)
     setCategory(null)
-    setOutlet(null)
+    setCustomer(null)
     updateState({filter: initialFilter.filter, page: 1})
   }
 
@@ -97,17 +82,17 @@ const SubscriptionCustomerListFilter = () => {
           <PropagateWrapper>
             {/* begin::Input group */}
             <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Outlet:</label>
-              <FilterDropdownOutlet
+              <label className='form-label fs-6 fw-bold'>Customer:</label>
+              <FilterDropdownCustomer
                 onValueChange={(newValue) => {
-                  setOutlet(newValue)
+                  setCustomer(newValue)
                   setFilterValue({
                     ...filterValue,
                     param_customer_guid: newValue?.value,
-                    set_outlet_guid: Boolean(newValue?.value),
+                    set_customer_guid: Boolean(newValue?.value),
                   })
                 }}
-                currentValue={outlet}
+                currentValue={customer}
                 isDisabled={hasOutlet}
               />
             </div>
@@ -117,12 +102,13 @@ const SubscriptionCustomerListFilter = () => {
               <label className='form-label fs-6 fw-bold'>Status:</label>
               <DropdownSelect
                 options={optionStatus}
-                value={optionStatus.find((item) => item.value === filterValue?.subscription_transaction_status?.[0])}
+                value={filterValue?.subscription_transaction_status && filterValue?.subscription_transaction_status?.length > 0 ? optionStatus.find((item) => item.value === filterValue?.subscription_transaction_status?.[0]) : null}
                 onChange={(e) => setFilterValue({
                   ...filterValue,
                   set_subscription_transaction_status: Boolean(e.value !== undefined),
                   subscription_transaction_status: [e.value]
                 })}
+                placeholder="Select Status"
               />
             </div>
           </PropagateWrapper>

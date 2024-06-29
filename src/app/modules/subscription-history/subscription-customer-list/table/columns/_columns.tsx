@@ -38,9 +38,12 @@ const productModifiersColumns: ReadonlyArray<Column<SubscriptionCustomer>> = [
       <ProductModifierCustomHeader tableProps={props} title='Subscription' className='min-w-125px' />
     ),
     accessor: 'subscription',
-    Cell: ({...props}) => (
-      <label>{props.data[props.row.index].subscription ? props.data[props.row.index].subscription.filter((item) => item.active).length : "-"}</label>
-    )
+    Cell: ({...props}) => {
+      const data = props.data[props.row.index].subscription ? props.data[props.row.index].subscription.filter((item) => item.active).length : 0
+      return (
+        <label className={`fw-bold ${data > 0 ? 'text-success' : ''}`}>{data > 0 ? data : "-"}</label>
+      )
+    }
   },
   {
     Header: (props) => (

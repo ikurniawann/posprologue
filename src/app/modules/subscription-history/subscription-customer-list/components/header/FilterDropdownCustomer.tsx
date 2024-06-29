@@ -8,6 +8,8 @@ import {
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import {FC, useEffect, useState} from 'react'
 import {MultiValue} from 'react-select'
+import { getCustomers } from '@/app/modules/sales-marketing/customer/core/_requests'
+import { initialFilter } from '@/app/modules/sales-marketing/customer/core/_models'
 
 type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
@@ -16,31 +18,18 @@ type Props = {
   isDisabled?: boolean
 }
 
-const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
+const FilterDropdownCustomer: FC<Props> = ({currentValue, onValueChange, isDisabled}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
   const {currentUser} = useAuth()
 
-  const loadOptionsOutlet = async (search: string, page: number) => {
+  const loadOptionsCustomer = async (search: string, page: number) => {
     try {
       const body = {
         filter: {
-          set_name: Boolean(search),
-          name: search,
-          set_phone_number: false,
-          phone_number: '',
-          set_email: false,
-          email: '',
-          set_brand_id: false,
-          brand_id: '',
-          set_group_id: false,
-          group_id: '',
-          set_region_id: false,
-          region_id: '',
-          set_city_id: false,
-          city_id: '',
-          set_outlet_code: false,
-          outlet_code: '',
+          ...initialFilter.filter,
+          set_full_name: Boolean(search),
+          full_name: search,
         },
         limit: 10,
         page,
@@ -48,11 +37,11 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisable
         sort: 'ASC',
       } as BaseRequest<FilterOutlet>
 
-      const resp = await getOutlets(body)
+      const resp = await getCustomers(body)
       if (resp?.response?.data) {
         const {data} = resp.response
         return {
-          options: data?.map((x) => ({label: x.name, value: x.guid})),
+          options: data?.map((x) => ({label: x.full_name, value: x.guid})),
           hasMore: page < (resp?.response?.total_page || 0),
         }
       }
@@ -68,7 +57,7 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisable
 
   const loadOptions: any = async (q, _, additional) => {
     const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadOptionsOutlet(q, page)
+    const {options: responseOptions, hasMore} = await loadOptionsCustomer(q, page)
 
     return {
       options: responseOptions,
@@ -85,8 +74,8 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisable
 
   return (
     <DropdownSelectAsyncPaginate
-      key={'outlet'}
-      placeholder='Select Outlet'
+      key={'customer'}
+      placeholder='Select Customer'
       loadOptions={loadOptions}
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
@@ -98,4 +87,4 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisable
   )
 }
 
-export {FilterDropdownOutlet}
+export {FilterDropdownCustomer}

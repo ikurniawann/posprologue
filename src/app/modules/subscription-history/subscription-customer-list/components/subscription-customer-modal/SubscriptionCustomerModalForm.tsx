@@ -119,7 +119,7 @@ const SubscriptionCustomerModalForm: React.FC<Props> = ({data}) => {
                           {ix + 1}
                         </td>
                         <td className='p-4'>
-                          {form.transaction_number}
+                          {form.subscription_transaction_number}
                         </td>
                         <td className='p-4'>
                           {form.subscription?.subscription_name}
