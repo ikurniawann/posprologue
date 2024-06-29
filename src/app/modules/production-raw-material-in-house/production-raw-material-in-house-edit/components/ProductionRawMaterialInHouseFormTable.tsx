@@ -1,17 +1,17 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { formatRupiah } from '@/app/utils'
-import { FieldArray, useFormikContext } from 'formik'
-import { useMemo } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {formatRupiah} from '@/app/utils'
+import {FieldArray, useFormikContext} from 'formik'
+import {useMemo} from 'react'
+import {Link, useLocation} from 'react-router-dom'
 import DropdownRawMaterial from './DropdownRawMaterial'
 import clsx from 'clsx'
-import { KTIcon } from '@/_metronic/helpers'
+import {KTIcon} from '@/_metronic/helpers'
 
 const ProductionRawMaterialInHouseFormTable = () => {
   const form = useFormikContext<any>()
-  const { values, errors, handleBlur, handleChange } = form
-  const { pathname } = useLocation()
+  const {values, errors, handleBlur, handleChange} = form
+  const {pathname} = useLocation()
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
   }, [pathname])
@@ -43,7 +43,7 @@ const ProductionRawMaterialInHouseFormTable = () => {
             </thead>
             <tbody>
               {form?.values?.raw_material?.map((raw, index) => {
-                console.log({ raw })
+                console.log({raw})
                 return (
                   <tr>
                     <td>{index + 1}</td>
@@ -65,7 +65,7 @@ const ProductionRawMaterialInHouseFormTable = () => {
                     )}`}</td>
                     <td className='w-225px'>{`${raw.raw_material?.raw?.process_name || '-'}`}</td>
                     <td>
-                      {isDraft && (
+                      {!raw?.raw_material?.raw?.process_name && (
                         <Link
                           to={`/raw-material/production-raw-material-in-house-process/add/${raw.parent_guid}/${raw.guid}`}
                           className='link-primary'
@@ -90,7 +90,7 @@ const ProductionRawMaterialInHouseFormTable = () => {
     <>
       <FieldArray
         name='raw_material'
-        render={({ push, remove }) => (
+        render={({push, remove}) => (
           <>
             <table
               className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -106,7 +106,7 @@ const ProductionRawMaterialInHouseFormTable = () => {
               </thead>
               <tbody>
                 {values?.raw_material?.map((raw, index) => {
-                  console.log({ raw })
+                  console.log({raw})
                   const unitOpts: any[] = []
                   if (raw?.raw_material?.raw) {
                     unitOpts.push({
@@ -147,14 +147,14 @@ const ProductionRawMaterialInHouseFormTable = () => {
                                   form.setFieldValue(`raw_material.${index}.qty`, e.target.value)
                                 }
                               />
-                              <span className='input-group-text' style={{ fontSize: 12 }} id='qty'>
+                              <span className='input-group-text' style={{fontSize: 12}} id='qty'>
                                 {raw?.raw_material?.raw?.large_unit_name || 'unit'}
                               </span>
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td style={{ maxWidth: 'max-content' }}>
+                      <td style={{maxWidth: 'max-content'}}>
                         <button
                           type='button'
                           className='btn btn-danger'
@@ -194,4 +194,4 @@ const ProductionRawMaterialInHouseFormTable = () => {
   )
 }
 
-export { ProductionRawMaterialInHouseFormTable }
+export {ProductionRawMaterialInHouseFormTable}
