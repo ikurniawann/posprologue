@@ -9,11 +9,8 @@ import { ProductGrid } from './grid/ProductGrid'
 
 const ProductList = () => {
   return (
-    <>
-      <KTCard>
-        <ProductListHeader />
+    <> 
         <ProductGrid />
-      </KTCard>
     </>
   )
 }
