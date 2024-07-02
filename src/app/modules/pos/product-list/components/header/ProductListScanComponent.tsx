@@ -21,20 +21,55 @@ const ProductListScanComponent = () => {
     // More details about useDebounce: https://usehooks.com/useDebounce/
   )
 
+  const [selectedOption, setSelectedOption] = useState('option1');
+
+  const handleOptionChange = (e) => {
+    setSelectedOption(e.target.value);
+  };
+
+  const getLabelStyle = (option) => ({
+    backgroundColor: selectedOption === option ? '#d3d3d3' : 'white',
+    borderColor: '#d3d3d3',
+    color: selectedOption === option ? '#212529' : '#212529'
+  });
+
   return (
     <div className='card-title'>
       {/* begin::Search */}
-      <div className='d-flex align-items-center position-relative my-1'>
-        <KTIcon iconName='barcode' className='fs-1 position-absolute ms-6' />
-        <input
-          type='text'
-          data-kt-user-table-filter='search'
-          className='form-control form-control-solid w-350px ps-14'
-          placeholder='Scan Product'
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
+      <div className="btn-group" role="group" aria-label="Basic radio toggle button group">
+      <input
+        type="radio"
+        className="btn-check"
+        name="options"
+        id="option1"
+        value="option1"
+        checked={selectedOption === 'option1'}
+        onChange={handleOptionChange}
+      />
+      <label className="btn btn-outline btn-outline btn-outline-default" htmlFor="option1" style={getLabelStyle('option1')}>Category</label>
+
+      <input
+        type="radio"
+        className="btn-check"
+        name="options"
+        id="option2"
+        value="option2"
+        checked={selectedOption === 'option2'}
+        onChange={handleOptionChange}
+      />
+      <label className="btn btn-outline btn-outline btn-outline-default" htmlFor="option2" style={getLabelStyle('option2')}>Collection</label>
+
+      <input
+        type="radio"
+        className="btn-check"
+        name="options"
+        id="option3"
+        value="option3"
+        checked={selectedOption === 'option3'}
+        onChange={handleOptionChange}
+      />
+      <label className="btn btn-outline btn-outline btn-outline-default" htmlFor="option3" style={getLabelStyle('option3')}>Tags</label>
+    </div>
       {/* end::Search */}
     </div>
   )

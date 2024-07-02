@@ -248,7 +248,19 @@ const PosList = () => {
           <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
             <div className='card-header'>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <span className='text-muted text-hover-primary'>Nama Outlet</span>
+                <span className='text-muted text-hover-primary'>User</span>
+                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
+                  {currentUser?.detail_data?.fullname}
+                </h1>
+              </div>
+              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
+                <span className='text-muted text-hover-primary'>Date</span>
+                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
+                  {moment().format('DD MMMM yyyy')}
+                </h1>
+              </div>
+              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
+                <span className='text-muted text-hover-primary'>Outlet</span>
                 <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
                   {/* {currentUser?.detail_data?.outlet?.outlet_name!} */}
                   <FilterDropdownOutlet
@@ -257,9 +269,9 @@ const PosList = () => {
                       setSelectedOutletRequest(newValue)
                       if (newValue) {
                         setOutletSelected(
-                          { 
-                            guid: newValue.value, 
-                            name: newValue?.label 
+                          {
+                            guid: newValue.value,
+                            name: newValue?.label
                           })
                       }
                     }}
@@ -267,18 +279,7 @@ const PosList = () => {
                 </h1>
               </div>
               <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <span className='text-muted text-hover-primary'>Nama User</span>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  {currentUser?.detail_data?.fullname}
-                </h1>
-              </div>
-              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <span className='text-muted text-hover-primary'>Tanggal</span>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
-                  {moment().format('DD MMMM yyyy')}
-                </h1>
-              </div>
-              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
+                <span className='text-muted text-hover-primary'>Select Type</span>
                 <select
                   className='form-select form-select-solid fw-bolder'
                   data-kt-select2='true'
@@ -301,29 +302,35 @@ const PosList = () => {
         <div className='flex-row-auto w-xl-450px'>
           <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
             <div className='card-header'>
-              <h1 className='card-title fw-bold fs-3'>
-                <img
-                  src={customer && customer?.profile_picture ? customer?.profile_picture! : toAbsoluteUrl('/media/svg/avatars/blank.svg')}
-                  className='w-50px h-50px rounded-3 me-3'
-                  alt=''
-                />{' '}
-                {customer?.full_name!}
-                {customer.guid !== '' &&
-                  <button
-                    onClick={clearCustomer}
-                    type='button'
-                    className='btn btn-icon btn-sm btn-light btn-icon-danger'
-                    data-kt-dialer-control='increase'
-                  >
-                    <i className="ki-solid ki-cross-square fs-2x" />
-                  </button>}
-              </h1>
               <div className='card-toolbar'>
                 <button type='button' className='btn btn-primary' onClick={() => showModal()}>
                   <KTIcon iconName='plus' className='fs-2' />
                   Add Customer
                 </button>
               </div>
+              <h1 className='card-title fw-bold fs-3'>
+                {!(customer && customer?.profile_picture) && <img
+                  src={toAbsoluteUrl('/media/svg/general/menu.svg')}
+                  className='w-34px h-34px rounded-3 me-3 bg-secondary p-1'
+                  alt=''
+                />}
+                {customer && customer?.profile_picture && <>
+                  <img
+                    src={customer && customer?.profile_picture ? customer?.profile_picture! : toAbsoluteUrl('/media/svg/avatars/blank.svg')}
+                    className='w-50px h-50px rounded-3 me-3'
+                    alt=''
+                  />{' '}
+                  {customer?.full_name!}
+                  {customer.guid !== '' &&
+                    <button
+                      onClick={clearCustomer}
+                      type='button'
+                      className='btn btn-icon btn-sm btn-light btn-icon-danger'
+                      data-kt-dialer-control='increase'
+                    >
+                      <i className="ki-solid ki-cross-square fs-2x" />
+                    </button>}</>}
+              </h1>
             </div>
           </div>
           <div className='card card-flush bg-body' id='kt_pos_form'>

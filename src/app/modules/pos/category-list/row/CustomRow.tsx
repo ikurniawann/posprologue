@@ -24,10 +24,10 @@ const CustomRow: FC<Props> = ({row, index, handleClickCategory}) => {
   return (
     <li className='nav-item mb-3 me-0'>
       <a
-        className={`nav-link nav-link-border-solid btn btn-outline btn-flex btn-active-color-primary flex-column flex-stack pt-9 pb-7 page-bg show`}
+        className={`nav-link nav-link-border-solid btn btn-outline btn-flex btn-active-color-primary flex-row flex-stack page-bg show`}
         data-bs-toggle='pill'
         href={'#' + row.id}
-        style={{height: 150, width: 130}}
+        style={{height: 50}}
         onClick={handleClickCategory}
         // onClick={() => {
         //     updateState({
@@ -56,7 +56,7 @@ const CustomRow: FC<Props> = ({row, index, handleClickCategory}) => {
           ) : (
             <KTSVG
               path='/media/icons/duotune/files/fil026.svg'
-              className='svg-icon-muted svg-icon-3hx'
+              className='svg-icon-muted svg-icon-2hx'
             />
           )}
         </div>
