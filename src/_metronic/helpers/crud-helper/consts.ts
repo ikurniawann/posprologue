@@ -81,6 +81,8 @@ const QUERIES = {
   SUBSCRIPTION: 'subscription',
   SUBSCRIPTION_HISTORY: 'subscription',
   SUBSCRIPTION_HISTORY_CUSTOMER: 'subscription-customer',
+  WALLET_CUSTOMER: 'wallet-customer',
+  WALLET_HISTORY: 'wallet-hisory'
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'
