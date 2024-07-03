@@ -15,6 +15,7 @@ import {MenuTestPage} from '../pages/MenuTestPage'
 import ProductModiferPage from '@/app/modules/product-modifier/ProductModifierPage'
 import SubscriptionPage from '@/app/modules/subscription/SubscriptionPage'
 import SubscriptionHistoryPage from '../modules/subscription-history/SubscriptionHistoryPage'
+import TopupHistoryPage from '../modules/topup-history/TopupHisotryPage'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
@@ -432,6 +433,7 @@ const PrivateRoutes = () => {
               <ResetPointPage />
               <RewardPointPage />
               <MembershipTypePage />
+              <TopupHistoryPage />
             </SuspensedView>
           }
         />
