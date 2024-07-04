@@ -36,7 +36,7 @@ const productModifiersColumns: ReadonlyArray<Column<SubscriptionCustomer>> = [
     ),
     accessor: 'total_debit',
     Cell: ({...props}) => (
-      <label>{props.data[props.row.index].wallet ? formatIntl({num: props.data[props.row.index].wallet?.total_debit, fraction: 0, showSign: true}) : "-"}</label>
+      <label className='text-danger fw-bold'>{props.data[props.row.index].wallet ? formatIntl({num: props.data[props.row.index].wallet?.total_debit, fraction: 0, showSign: true}) : "-"}</label>
     )
   },
   {
@@ -45,7 +45,7 @@ const productModifiersColumns: ReadonlyArray<Column<SubscriptionCustomer>> = [
     ),
     accessor: 'total_credit',
     Cell: ({...props}) => (
-      <label>{props.data[props.row.index].wallet ? formatIntl({num: props.data[props.row.index].wallet?.total_credit, fraction: 0, showSign: true}) : "-"}</label>
+      <label className='text-success fw-bold'>{props.data[props.row.index].wallet ? formatIntl({num: props.data[props.row.index].wallet?.total_credit, fraction: 0, showSign: true}) : "-"}</label>
     )
   },
   {
@@ -54,7 +54,7 @@ const productModifiersColumns: ReadonlyArray<Column<SubscriptionCustomer>> = [
     ),
     accessor: 'balance',
     Cell: ({...props}) => (
-      <label>{props.data[props.row.index].wallet ? formatIntl({num: props.data[props.row.index].wallet?.balance, fraction: 0, showSign: true}) : "-"}</label>
+      <label className='text-info fw-bold'>{props.data[props.row.index].wallet ? formatIntl({num: props.data[props.row.index].wallet?.balance, fraction: 0, showSign: true}) : "-"}</label>
     )
   },
 ]
