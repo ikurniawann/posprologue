@@ -5,6 +5,7 @@ import { ProductModifier } from '@/app/modules/product-modifier/core/_models'
 import { ProductModifierCustomHeader } from '@/app/modules/product-modifier/product-modifier-list/table/columns/ProductModifierCustomHeader'
 import { formatIntl } from '@/app/utils'
 import { TopupHistoryActionsCell } from './TopupHistoryActionsCell'
+import moment from 'moment'
 
 const productModifiersColumns: ReadonlyArray<Column<ProductModifier>> = [
   {
@@ -19,6 +20,15 @@ const productModifiersColumns: ReadonlyArray<Column<ProductModifier>> = [
       <ProductModifierCustomHeader tableProps={props} title='Customer' className='min-w-125px' />
     ),
     accessor: 'customer_name',
+  },
+  {
+    Header: (props) => (
+      <ProductModifierCustomHeader tableProps={props} title='Customer' className='min-w-125px' />
+    ),
+    accessor: 'created_at',
+    Cell: (props) => {
+      return moment(props.value).format("DD MMMM YYYY")
+    }
   },
   {
     Header: (props) => (
@@ -62,7 +72,7 @@ const productModifiersColumns: ReadonlyArray<Column<ProductModifier>> = [
     ),
     accessor: 'status_transaction',
     Cell: ({...props}) => {
-      const status = props.data[props.row.index].subscription_transaction_status
+      const status = props.data[props.row.index].status_transaction
       // draft biru, published ijo
       let className = 'badge bg-light-secondary'
       if (status?.toLowerCase() === 'awaiting payment') {
@@ -72,7 +82,7 @@ const productModifiersColumns: ReadonlyArray<Column<ProductModifier>> = [
       }
       
       return (
-        <label className={className}>{props.data[props.row.index].subscription_transaction_status}</label>
+        <label className={className}>{props.data[props.row.index].status_transaction}</label>
       )
     },
   },
