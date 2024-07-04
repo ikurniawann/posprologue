@@ -89,8 +89,54 @@ const TopupHistoryModalForm: React.FC<Props> = ({data}) => {
                       required={false}
                     />
                   </div>
+                  <div className='w-100 row mt-10 mb-10'>
+                    <table className='w-100 mt-5'>
+                      <thead>
+                        <th className='px-4 w-60px'>
+                          <label className='fw-bold'>No</label>
+                        </th>
+                        <th className='px-4'>
+                          <label className='fw-bold'>Payment</label>
+                        </th>
+                        <th className='px-4'>
+                          <label className='fw-bold'>Channel</label>
+                        </th>
+                        <th className='px-4'>
+                          <label className='fw-bold'>Service Fee</label>
+                        </th>
+                        <th className='px-4'>
+                          <label className='fw-bold'>Amount</label>
+                        </th>
+                      </thead>
+                      <tbody>
+                      {data?.payment?.map((form, ix) => (
+                        <tr
+                          key={ix}
+                          data-repeater-item=''
+                          className='border-bottom'
+                        >
+                          <td className='p-4'>
+                            {ix + 1}
+                          </td>
+                          <td className='p-4'>
+                            {form.payment_method_name}
+                          </td>
+                          <td className='p-4'>
+                            {form.payment_channel_name}
+                          </td>
+                          <td className='p-4'>
+                            {formatIntl({num: form.service_fee, fraction: 0, showSign: true})}
+                          </td>
+                          <td className='p-4'>
+                            {formatIntl({num: form.amount, fraction: 0, showSign: true})}
+                          </td>
+                        </tr>
+                      ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-                <div className='col-5'>
+                <div className='col-6'>
                   <h3 className='mb-4'>Summary</h3>
                   <div className='border p-5'>
                     <div className='col-12 mb-4'>
@@ -132,53 +178,6 @@ const TopupHistoryModalForm: React.FC<Props> = ({data}) => {
                   </div>
                 </div>
               </div>
-            </div>
-            <div className='w-100 row mt-10 mb-10'>
-              <h3>Payment Detail</h3>
-              <table className='w-100 mt-5'>
-                <thead>
-                  <th className='px-4 w-60px'>
-                    <label className='fw-bold'>No</label>
-                  </th>
-                  <th className='px-4'>
-                    <label className='fw-bold'>Payment</label>
-                  </th>
-                  <th className='px-4'>
-                    <label className='fw-bold'>Channel</label>
-                  </th>
-                  <th className='px-4'>
-                    <label className='fw-bold'>Service Fee</label>
-                  </th>
-                  <th className='px-4'>
-                    <label className='fw-bold'>Amount</label>
-                  </th>
-                </thead>
-                <tbody>
-                {data?.payment?.map((form, ix) => (
-                  <tr
-                    key={ix}
-                    data-repeater-item=''
-                    className='border-bottom'
-                  >
-                    <td className='p-4'>
-                      {ix + 1}
-                    </td>
-                    <td className='p-4'>
-                      {form.payment_method_name}
-                    </td>
-                    <td className='p-4'>
-                      {form.payment_channel_name}
-                    </td>
-                    <td className='p-4'>
-                      {formatIntl({num: form.service_fee, fraction: 0, showSign: true})}
-                    </td>
-                    <td className='p-4'>
-                      {formatIntl({num: form.amount, fraction: 0, showSign: true})}
-                    </td>
-                  </tr>
-                ))}
-                </tbody>
-              </table>
             </div>
           </div>
         </div>
