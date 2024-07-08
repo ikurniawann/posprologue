@@ -27,7 +27,7 @@ import { useSwal } from '@/app/core/SwalProvider'
 import { FilterDropdownOutlet } from './component/FilterDropdownOutlet'
 
 const PosList = () => {
-  const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction, remarks, set_remarks } = useCartContext()
+  const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction, remarks, set_remarks, remove_data } = useCartContext()
   const { set_payment, set_transaction, setOutletSelected } = usePaymentContext()
   const { currentUser } = useAuth()
   const { setLayout } = useLayout()
@@ -300,27 +300,14 @@ const PosList = () => {
           <ProductListWrapper />
         </div>
         <div className='flex-row-auto w-xl-450px'>
-          <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
+          <div className='card card-flush bg-body' id='kt_pos_form'>
             <div className='card-header'>
-              <div className='card-toolbar'>
-                <button type='button' className='btn btn-primary' onClick={() => showModal()}>
-                  <KTIcon iconName='plus' className='fs-2' />
-                  Add Customer
-                </button>
-              </div>
-              <h1 className='card-title fw-bold fs-3'>
-                {!(customer && customer?.profile_picture) && <img
-                  src={toAbsoluteUrl('/media/svg/general/menu.svg')}
-                  className='w-34px h-34px rounded-3 me-3 bg-secondary p-1'
-                  alt=''
-                />}
-                {customer && customer?.profile_picture && <>
-                  <img
-                    src={customer && customer?.profile_picture ? customer?.profile_picture! : toAbsoluteUrl('/media/svg/avatars/blank.svg')}
-                    className='w-50px h-50px rounded-3 me-3'
-                    alt=''
-                  />{' '}
-                  {customer?.full_name!}
+              <div className="card-title">
+                <div className="row">
+                  <div className="col">
+                    <span className="text-muted text-hover-primary fs-6">Customer</span>
+                    <h1 className="page-heading d-flex text-dark fw-bold fs-2 flex-column justify-content-center mt-2 mb-0">{customer?.full_name ?? 'Guest'}</h1>
+                  </div>
                   {customer.guid !== '' &&
                     <button
                       onClick={clearCustomer}
@@ -329,28 +316,61 @@ const PosList = () => {
                       data-kt-dialer-control='increase'
                     >
                       <i className="ki-solid ki-cross-square fs-2x" />
-                    </button>}</>}
-              </h1>
+                    </button>}
+                </div>
+              </div>
+              <div className='card-toolbar'>
+                <div className="row">
+                  <div className="col-auto">
+                    <button type="button" className="btn btn-light-primary p-2">
+                      <i className="ki-duotone ki-user-edit fs-2hx                        ">
+                        <span className="path1"></span>
+                        <span className="path2"></span>
+                        <span className="path3"></span>
+                      </i>
+                    </button>
+                  </div>
+                  <div className="col-auto">
+                    <button type="button" className="btn btn-light-primary p-2" onClick={() => showModal()}>
+                      <i className="ki-duotone ki-menu fs-2hx">
+                        <span className="path1"></span>
+                        <span className="path2"></span>
+                        <span className="path3"></span>
+                        <span className="path4"></span>
+                      </i>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className='card card-flush bg-body' id='kt_pos_form'>
-            <CartListHeader />
             <div className='card-body pt-0'>
               <CartListWrapper />
-              {cart_data.length > 0 && <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
-                <div className='card-header'>
-                  <h1
-                    className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'
-                    onClick={() => setShowDiscountTotalModal(true)}
-                  >
-                    Discount
-                  </h1>
-                  <h1
-                    className='page-heading d-flex text-primary fw-bold fs-4 my-0 flex-column cursor-pointer text-hover-primary justify-content-center'
-                    onClick={() => setShowNoteModal(true)}
-                  >
-                    Note
-                  </h1>
+              {cart_data.length > 0 && <div className='bg-body' id='kt_pos_form'>
+                <div className='row'>
+                  <div className="col-4 mb-5">
+                    <h1
+                      className='btn btn-light-warning fw-bold py-2 w-100'
+                      onClick={() => setShowDiscountTotalModal(true)}
+                    >
+                      Discount
+                    </h1>
+                  </div>
+                  <div className="col-4 mb-5">
+                    <h1
+                      className='btn btn-light-info fw-bold py-2 w-100'
+                      onClick={() => setShowNoteModal(true)}
+                    >
+                      Note
+                    </h1>
+                  </div>
+                  <div className="col-4 mb-5">
+                    <h1
+                      className='btn btn-light-danger fw-bold py-2 w-100'
+                      onClick={() => remove_data(null!)}
+                    >
+                      Clear
+                    </h1>
+                  </div>
                 </div>
               </div>}
               {/* <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
@@ -359,21 +379,23 @@ const PosList = () => {
                 </div>
               </div> */}
               <CalculateCart />
-              <div className='m-0'>
-                <div className='d-flex flex-equal gap-3 gap-xxl-5 px-0 mb-12'>
+              <div className='row'>
+                <div className='col-6'>
                   <button
-                    className='btn btn-warning fs-2 w-50 py-4'
+                    className='btn btn-outline btn-outline-primary fs-2 w-100'
                     disabled={cart_data.length === 0 || isLoadingOrder}
                     onClick={() => handleTransaction(true)}>
                     {isLoadingOrder ? (
                       <Spinner animation='border' color='white' size='sm' />
                     ) : (
-                      'Order'
+                      'Save'
                     )}
                   </button>
+                </div>
+                <div className='col-6'>
                   <button
                     disabled={cart_data.length === 0 || isLoadingPayment}
-                    className='btn btn-primary fs-2 w-50 py-4'
+                    className='btn btn-primary fs-2 w-100'
                     onClick={() => handleTransaction()}>
                     {isLoadingPayment ? (
                       <Spinner animation='border' color='white' size='sm' />

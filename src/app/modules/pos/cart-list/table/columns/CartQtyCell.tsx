@@ -10,7 +10,7 @@ type Props = {
 const CartQtyCell: FC<Props> = ({ cart, qty }) => {
   const { set_cart } = useCartContext()
   return <><div
-    className='fw-bold text-dark fs-6 cursor-pointer text-hover-primary justify-center'
+    className='fw-bold text-dark cursor-pointer text-hover-primary justify-center'
     onClick={() => set_cart(cart)}
   >
     X{' '}{qty}
