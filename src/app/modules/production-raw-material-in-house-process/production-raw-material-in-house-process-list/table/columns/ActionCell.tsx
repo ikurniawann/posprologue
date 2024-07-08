@@ -44,23 +44,23 @@ const ActionCell: FC<Props> = ({id = 'asdf', status = 'draft'}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        {/* <Link
-          to={`/raw-material/production-raw-material-in-house/detail/${id}`}
+        <Link
+          to={`/raw-material/production-raw-material-in-house-process/detail/${id}`}
           className='link-primary'
-        > */}
-        <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-          <KTIcon iconName='eye' className='fs-3 text-info' />
-        </a>
-        {/* </Link> */}
-        {isDraft && (
-          //   <Link
-          //     to={`/raw-material/production-raw-material-in-house/edit/${id}`}
-          //     className='link-primary'
-          //   >
+        >
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
-            <KTIcon iconName='pencil' className='fs-3 text-primary' />
+            <KTIcon iconName='eye' className='fs-3 text-info' />
           </a>
-          //   {/* </Link>  */}
+        </Link>
+        {isDraft && (
+          <Link
+            to={`/raw-material/production-raw-material-in-house-process/edit/${id}`}
+            className='link-primary'
+          >
+            <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+              <KTIcon iconName='pencil' className='fs-3 text-primary' />
+            </a>
+          </Link>
         )}
         {isDraft && (
           <button

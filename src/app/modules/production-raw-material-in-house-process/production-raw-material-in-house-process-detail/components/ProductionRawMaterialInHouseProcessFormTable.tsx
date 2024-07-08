@@ -1,12 +1,16 @@
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {formatRupiah} from '@/app/utils'
-import {FieldArray, useFormikContext} from 'formik'
-import {useMemo} from 'react'
+import {useFormikContext} from 'formik'
+import {FC, useMemo} from 'react'
 import {useLocation} from 'react-router-dom'
 import {billOfMaterialDummy, dummyLainLain} from '../../core/_dummy'
+import {InHouseProcessResponse} from '../../core/_models'
 
-const TableRawMaterialList = ({form}) => {
+interface Props {
+  data?: InHouseProcessResponse
+}
+
+const TableRawMaterialList = ({data}) => {
+  console.log(data)
   return (
     <table
       className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -25,25 +29,22 @@ const TableRawMaterialList = ({form}) => {
         </tr>
       </thead>
       <tbody>
-        {form?.values?.raw_material?.map((raw, index) => (
-          <tr className='text-center'>
-            <td className='w-50px'>{index + 1}</td>
-            <td className='w-225px'>{raw.raw_material?.name}</td>
-
-            <td className='w-225px'>{`${raw.target}/${raw.raw_material?.unit}`}</td>
-            <td className='w-225px'>{formatRupiah(raw.amount)}</td>
-            <td className='w-225px'>0</td>
-            <td className='w-225px'>0</td>
-            <td className='w-225px'>{raw.outstanding_qty}</td>
-            <td className='w-225px'>{raw.outstanding_amount}</td>
-          </tr>
-        ))}
+        <tr className='text-center'>
+          <td className='w-50px'>{1}</td>
+          <td className='w-225px'>{data?.raw_material_name}</td>
+          <td className='w-225px'>{`${data?.target_qty}/${data?.unit_large_name}`}</td>
+          <td className='w-225px'>{formatRupiah(data?.target_amount || 0)}</td>
+          <td className='w-225px'>{`${data?.actual_amount}/${data?.unit_large_name}`}</td>
+          <td className='w-225px'>{formatRupiah(data?.actual_amount || 0)}</td>
+          <td className='w-225px'>{`${data?.outstanding_qty}/${data?.unit_large_name}`}</td>
+          <td className='w-225px'>{formatRupiah(data?.outstanding_amount || 0)}</td>
+        </tr>
       </tbody>
     </table>
   )
 }
 
-const TableBillOfMaterial = () => {
+const TableBillOfMaterial = ({data}) => {
   return (
     <table
       className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -59,15 +60,15 @@ const TableBillOfMaterial = () => {
         </tr>
       </thead>
       <tbody>
-        {billOfMaterialDummy.map((raw, index) => (
-          <tr>
+        {data?.production_bom.map((raw, index) => (
+          <tr key={raw.guid}>
             <td className='w-50px'>{index + 1}</td>
-            <td className='w-225px'>{raw.name}</td>
+            <td className='w-225px'>{raw.raw_material_name}</td>
             <td className='w-225px'>
-              {raw.qty} {raw.unit}
+              {raw.qty_requirement} {raw.unit_large_name}
             </td>
-            <td className='w-225px'>{formatRupiah(raw.price)}</td>
-            <td className='w-225px'>{formatRupiah(raw.subtotal)}</td>
+            <td className='w-225px'>{formatRupiah(raw.raw_material_price)}</td>
+            <td className='w-225px'>{formatRupiah(raw.subtotal_requirement)}</td>
           </tr>
         ))}
       </tbody>
@@ -75,7 +76,7 @@ const TableBillOfMaterial = () => {
   )
 }
 
-const TableOverhead = () => {
+const TableOverhead = ({data}) => {
   return (
     <table
       className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -89,11 +90,11 @@ const TableOverhead = () => {
         </tr>
       </thead>
       <tbody>
-        {billOfMaterialDummy.map((raw, index) => (
-          <tr>
+        {data?.production_overhead.map((overhead, index) => (
+          <tr key={overhead.guid}>
             <td className='w-50px'>{index + 1}</td>
-            <td className='w-50'>{raw.name}</td>
-            <td className='w-225px'>{formatRupiah(raw.price)}</td>
+            <td className='w-50'>{overhead.overhead_name}</td>
+            <td className='w-225px'>{formatRupiah(overhead.total_overhead_cost)}</td>
           </tr>
         ))}
       </tbody>
@@ -101,7 +102,7 @@ const TableOverhead = () => {
   )
 }
 
-const TableLainLain = () => {
+const TableLainLain = ({data}) => {
   return (
     <table
       className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
@@ -115,19 +116,17 @@ const TableLainLain = () => {
         </tr>
       </thead>
       <tbody>
-        {dummyLainLain.map((raw, index) => (
-          <tr>
-            <td className='w-50px'>{index + 1}</td>
-            <td className='w-225px'>{raw.name}</td>
-            <td className='w-225px'>{formatRupiah(raw.price)}</td>
-          </tr>
-        ))}
+        <tr>
+          <td className='w-50px'>{1}</td>
+          <td className='w-225px'>Biaya Lain-Lain</td>
+          <td className='w-225px'>{formatRupiah(data?.total_cost_overhead || 0)}</td>
+        </tr>
       </tbody>
     </table>
   )
 }
 
-const ProductionRawMaterialInHouseProcessFormTable = () => {
+const ProductionRawMaterialInHouseProcessFormTable: FC<Props> = ({data}) => {
   const form = useFormikContext<any>()
   const {pathname} = useLocation()
   const isReadOnly = useMemo(() => {
@@ -139,22 +138,22 @@ const ProductionRawMaterialInHouseProcessFormTable = () => {
       <div className='row g-5'>
         <div className='col-12'>
           <div className='table-responsive'>
-            <TableRawMaterialList form={form} />
+            <TableRawMaterialList data={data} />
           </div>
         </div>
         <div className='col-12'>
           <div className='table-responsive'>
-            <TableBillOfMaterial />
+            <TableBillOfMaterial data={data} />
           </div>
         </div>
         <div className='col-12'>
           <div className='table-responsive'>
-            <TableOverhead />
+            <TableOverhead data={data} />
           </div>
         </div>
         <div className='col-12'>
           <div className='table-responsive'>
-            <TableLainLain />
+            <TableLainLain data={data} />
           </div>
         </div>
       </div>

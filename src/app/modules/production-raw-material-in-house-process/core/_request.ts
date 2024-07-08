@@ -8,7 +8,9 @@ import {
   FilterRawMaterial,
   FilterSupplier,
   InHouseProcessAddRequest,
+  InHouseProcessDetailResponse,
   InHouseProcessListResponse,
+  InHouseProcessResponse,
   InHouseReponse,
   RawMaterialBomResponse,
   RawMaterialQueryResponse,
@@ -58,6 +60,18 @@ export const getInHouseProcessList = (
   return axios
     .post(PRODUCTION_IN_HOUSE_RM_PROCESS_LIST, body)
     .then((d: AxiosResponse<InHouseProcessListResponse>) => d.data)
+}
+
+export const getInHouseProcess = (id: string): Promise<InHouseProcessDetailResponse> => {
+  return axios
+    .get(`${PRODUCTION_IN_HOUSE_RM_PROCESS}/${id}`)
+    .then((d: AxiosResponse<InHouseProcessDetailResponse>) => d.data)
+}
+
+export const updateInHouseProcess = (id: string, body: any): Promise<any> => {
+  return axios
+    .put(`${PRODUCTION_IN_HOUSE_RM_PROCESS}/${id}`, body)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
 export const getSuppliers = (body: BaseRequest<FilterSupplier>): Promise<SupplierResponse> => {
