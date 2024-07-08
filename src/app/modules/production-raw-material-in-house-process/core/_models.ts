@@ -440,6 +440,7 @@ export interface RawMaterialBomDetail {
 export type InHouseReponse = BaseResponse<InHouse>
 export type InHouseProcessAddRequest = InHousePayload
 export type InHouseProcessListResponse = BaseResponse<InHouseProcessResponse[]>
+export type InHouseProcessDetailResponse = BaseResponse<InHouseProcessResponse>
 export type SupplierResponse = BaseResponse<Array<Supplier>>
 export type EmployeeQueryResponse = BaseResponse<Array<Employee>>
 export type RawMaterialQueryResponse = BaseResponse<Array<RawMaterial>>
