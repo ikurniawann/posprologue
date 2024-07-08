@@ -23,10 +23,10 @@ const CustomGrid: FC<Props> = ({ row, index }) => {
   }
 
   return (
-    <div className="mw-100 cursor-pointer col col-lg-3">
-      <div className='card mb-6' onClick={addCart}>
-        <div className='card-body shadow-wit-2 rounded-3 text-center p-0'>
-          <div className='d-flex flex-column h-100 pt-0 pb-5 '>
+    <div className="mw-100 cursor-pointer col-lg-3 col-xxl-2 mb-5">
+      <div className='card h-100' onClick={addCart}>
+        <div className='card-body rounded-3 text-center p-0'>
+          <div className='d-flex flex-column h-100'>
             <div style={{ flex: 1 }}>
               <div className=''>
                 <img
@@ -40,13 +40,11 @@ const CustomGrid: FC<Props> = ({ row, index }) => {
                   style={{ objectFit: 'contain' }}
                 />
               </div>
-              <div className='mt-2 mb-2'>
-                <div className='text-start px-7'>
-                  <span className='fw-bold text-gray-800 cursor-pointer text-hover-primary fs-3 fs-xl-1'>
+              <div className='text-start p-4'>
+                  <span className='fw-bold text-gray-800 cursor-pointer text-hover-primary fs-6'>
                     {row.name}
                   </span>
                 </div>
-              </div>
             </div>
             {/* <span className='text-success text-center fw-bold fs-1' style={{flex: 'none'}}>
             <IntlProvider locale='id'>

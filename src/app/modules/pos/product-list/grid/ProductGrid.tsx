@@ -52,7 +52,7 @@ const ProductGrid = () => {
         <KTCardBody className='py-4'>
           <div className='card card-flush card-p-0 bg-transparent border-0'>
             <div className='card-body'>
-              <ul className='nav nav-pills d-flex nav-pills-custom gap-3 mb-6'>
+              <ul className='nav nav-pills d-flex nav-pills-custom gap-3'>
                 {data.map((item, index) => (
                   <CustomRow
                     key={index}

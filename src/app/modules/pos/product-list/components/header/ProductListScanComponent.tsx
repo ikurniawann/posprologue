@@ -32,7 +32,7 @@ const ProductListScanComponent = () => {
     borderColor: '#d3d3d3',
     color: selectedOption === option ? '#212529' : '#212529'
   });
-
+  
   return (
     <div className='card-title'>
       {/* begin::Search */}
@@ -46,7 +46,7 @@ const ProductListScanComponent = () => {
         checked={selectedOption === 'option1'}
         onChange={handleOptionChange}
       />
-      <label className="btn btn-outline btn-outline btn-outline-default" htmlFor="option1" style={getLabelStyle('option1')}>Category</label>
+      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'option1'? 'btn-outline-primary text-primary' : ''}`} htmlFor="option1" style={getLabelStyle('option1')}>Category</label>
 
       <input
         type="radio"
@@ -57,7 +57,7 @@ const ProductListScanComponent = () => {
         checked={selectedOption === 'option2'}
         onChange={handleOptionChange}
       />
-      <label className="btn btn-outline btn-outline btn-outline-default" htmlFor="option2" style={getLabelStyle('option2')}>Collection</label>
+      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'option2'? 'btn-outline-primary text-primary' : ''}`} htmlFor="option2" style={getLabelStyle('option2')}>Collection</label>
 
       <input
         type="radio"
@@ -68,7 +68,7 @@ const ProductListScanComponent = () => {
         checked={selectedOption === 'option3'}
         onChange={handleOptionChange}
       />
-      <label className="btn btn-outline btn-outline btn-outline-default" htmlFor="option3" style={getLabelStyle('option3')}>Tags</label>
+      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'option3'? 'btn-outline-primary text-primary' : ''}`} htmlFor="option3" style={getLabelStyle('option3')}>Tags</label>
     </div>
       {/* end::Search */}
     </div>

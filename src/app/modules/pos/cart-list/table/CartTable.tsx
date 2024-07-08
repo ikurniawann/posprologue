@@ -16,7 +16,7 @@ const CartTable = () => {
   })
 
   return (
-    <div className='table-responsive mb-8' style={{ height: '400px' }}>
+    <div className='table-responsive mb-8' style={{ height: '280px' }}>
         <table
           id='kt_table_cart'
           className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'

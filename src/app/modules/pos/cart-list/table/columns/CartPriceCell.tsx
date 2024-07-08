@@ -15,11 +15,11 @@ const CartPriceCell: FC<Props> = ({ cart}) => {
   console.log((discountedPercentPrice))
   return <>
     <span
-      className='fw-bold fs-3 cursor-pointer text-hover-primary justify-center'
+      className='cursor-pointer text-hover-primary justify-center'
       data-kt-pos-element='item-total'
       onClick={() => set_cart(cart)}
     >
-      <div className='text-primary'>
+      <div>
         <IntlProvider locale='id'>
           <FormattedNumber
             value={
