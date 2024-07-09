@@ -224,15 +224,15 @@ const PosList = () => {
 
     setSelectedOutletRequest(
       {
-        label: currentUser.detail_data?.outlet?.outlet_name,
-        value: currentUser.detail_data?.outlet?.outlet_id
+        label: currentUser.detail_data?.outlet?.name,
+        value: currentUser.detail_data?.outlet?.guid
       }
     )
 
     setOutletSelected(
       {
-        name: currentUser.detail_data?.outlet?.outlet_name,
-        guid: currentUser.detail_data?.outlet?.outlet_id
+        name: currentUser.detail_data?.outlet?.name,
+        guid: currentUser.detail_data?.outlet?.guid
       }
     )
 
@@ -246,22 +246,23 @@ const PosList = () => {
       <div className='d-flex flex-column flex-xl-row'>
         <div className='d-flex flex-column me-xl-9 mb-10 mb-xl-0 w-100'>
           <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
-            <div className='card-header'>
-              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <span className='text-muted text-hover-primary'>User</span>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
+            <div className='card-body p-5'>
+              <div className='row'>
+              <div className='col'>
+                <span className='text-muted fs-6'>User</span>
+                <h1 className='text-dark fw-bold fs-3 mb-0'>
                   {currentUser?.detail_data?.fullname}
                 </h1>
               </div>
-              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <span className='text-muted text-hover-primary'>Date</span>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
+              <div className='col'>
+                <span className='text-muted fs-6'>Date</span>
+                <h1 className='text-dark fw-bold fs-3 mb-0'>
                   {moment().format('DD MMMM yyyy')}
                 </h1>
               </div>
-              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <span className='text-muted text-hover-primary'>Outlet</span>
-                <h1 className='page-heading d-flex text-dark fw-bold fs-3 my-0 flex-column justify-content-center'>
+              <div className='col'>
+                <span className='text-muted fs-6'>Outlet</span>
+                <div className='text-dark fw-bold fs-3 mb-0'>
                   {/* {currentUser?.detail_data?.outlet?.outlet_name!} */}
                   <FilterDropdownOutlet
                     currentValue={selectedOutletRequest || null}
@@ -276,12 +277,12 @@ const PosList = () => {
                       }
                     }}
                   />
-                </h1>
+                </div>
               </div>
-              <div className='page-title d-flex flex-wrap me-3 flex-column justify-content-center'>
-                <span className='text-muted text-hover-primary'>Select Type</span>
+              <div className='col'>
+                <span className='text-muted fs-6'>Select Type</span>
                 <select
-                  className='form-select form-select-solid fw-bolder'
+                  className='form-select form-select-transparent fw-bolder p-0'
                   data-kt-select2='true'
                   data-placeholder='Select option'
                   data-allow-clear='true'
@@ -294,6 +295,7 @@ const PosList = () => {
                   <option value='20 mins ago'>Gojek</option>
                   <option value='5 hours ago'>Grab</option>
                 </select>
+              </div>
               </div>
             </div>
           </div>

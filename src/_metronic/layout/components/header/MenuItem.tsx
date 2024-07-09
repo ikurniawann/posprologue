@@ -49,7 +49,7 @@ const MenuItem: React.FC<Props> = ({
           </span>
         )}
 
-        <span className='menu-title' style={{color: 'gray'}}>
+        <span className='menu-title text-dark'>
           {title}
         </span>
 
