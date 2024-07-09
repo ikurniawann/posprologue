@@ -1,14 +1,18 @@
 import clsx from 'clsx'
 import {toAbsoluteUrl} from '../../../helpers'
 import {HeaderUserMenu, ThemeModeSwitcher} from '../../../partials'
+import { useAuth } from '@/app/modules/auth'
 
 const itemClass = 'ms-1 ms-md-4'
 const userAvatarClass = 'symbol-35px'
 
 const Navbar = () => {
+
+  const {currentUser, logout} = useAuth()
+  
   return (
     <div className='app-navbar flex-shrink-0'>
-      <div className={clsx('app-navbar-item', itemClass)}>
+      <div className={clsx('app-navbar-item', itemClass, 'd-none')}>
         <ThemeModeSwitcher toggleBtnClass={clsx('btn-active-light-primary btn-custom')} />
       </div>
 
@@ -19,7 +23,7 @@ const Navbar = () => {
           data-kt-menu-attach='parent'
           data-kt-menu-placement='bottom-end'
         >
-          <img src={toAbsoluteUrl('/media/avatars/300-3.jpg')} alt='' />
+          <img src={currentUser?.detail_data?.url_profile_picture} alt='' />
         </div>
         <HeaderUserMenu />
       </div>

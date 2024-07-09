@@ -40,29 +40,22 @@ export function HeaderWrapper() {
     return (
       <div
         id='kt_header'
-        className={clsx('header', classes.header.join(' '), 'align-items-stretch')}
+        className={clsx('header', classes.header.join(' '), 'align-items-stretch', 'px-10')}
       >
         <div
-          className='d-flex align-items-center flex-grow-1 flex-lg-grow-0 me-lg-15'
-          style={{
-            paddingLeft: '25px',
-          }}
+          className='d-flex align-items-center flex-grow-1 flex-lg-grow-0 me-5'
         >
           <Link to='/dashboard'>
             <img
               alt='Logo'
               src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
-              className='h-20px h-lg-30px app-sidebar-logo-default'
-              style={{filter: 'brightness(0) invert(1)'}}
+              className='h-5px h-lg-15px app-sidebar-logo-default'
             />
           </Link>
         </div>
         <div
           id='kt_app_header_wrapper'
           className='d-flex align-items-stretch justify-content-between flex-lg-grow-1'
-          style={{
-            paddingRight: '25px',
-          }}
         >
           <div
             className='
