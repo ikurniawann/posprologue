@@ -25,6 +25,11 @@ import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { Spinner } from 'react-bootstrap'
 import { useSwal } from '@/app/core/SwalProvider'
 import { FilterDropdownOutlet } from './component/FilterDropdownOutlet'
+import clsx from 'clsx'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { initialFilterSalesType } from '../product-price/core/_models'
+import { getSalesTypes } from '../product-price/core/_requests'
 
 const PosList = () => {
   const { cart, set_carts, cart_data, calculate, customer, set_customer, clear_transaction, remarks, set_remarks, remove_data } = useCartContext()
@@ -39,6 +44,7 @@ const PosList = () => {
   const [isLoadingPayment, setLoadingPayment] = useState<boolean>(false)
   const { showModal, closeModal } = useSelectCustomerModal()
   const [selectedOutletRequest, setSelectedOutletRequest] = useState<any>(null)
+  const [selectedSalesTypeRequest, setSelectedSalesTypeRequest] = useState<any>(null)
 
   const [config, setConfig] = useState<ILayout>(getLayout())
 
@@ -162,6 +168,33 @@ const PosList = () => {
     set_customer(initialCustomer)
   }
 
+  const loadSalesTypes = async (inputValue: any) => {
+    try {
+      const requestBody = initialFilterSalesType
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name_value = inputValue
+      requestBody!.sort = 'ASC'
+      const data = await getSalesTypes(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options = data.response?.data?.map((item) => ({
+        value: item.id,
+        label: item.name,
+      }))
+
+      console.log('1111');
+      if(!Boolean(selectedSalesTypeRequest?.value) && (options ?? []).length > 0){
+        console.log('dsadasd');
+        setSelectedOutletRequest({value: options![0]})
+      }
+
+      return options
+    } catch (error) {
+      console.error(error)
+      return []
+    }
+  }
+
   useEffect(() => {
     setLayout(config)
 
@@ -248,54 +281,72 @@ const PosList = () => {
           <div className='card card-flush bg-body mb-5' id='kt_pos_form'>
             <div className='card-body p-5'>
               <div className='row'>
-              <div className='col'>
-                <span className='text-muted fs-6'>User</span>
-                <h1 className='text-dark fw-bold fs-3 mb-0'>
-                  {currentUser?.detail_data?.fullname}
-                </h1>
-              </div>
-              <div className='col'>
-                <span className='text-muted fs-6'>Date</span>
-                <h1 className='text-dark fw-bold fs-3 mb-0'>
-                  {moment().format('DD MMMM yyyy')}
-                </h1>
-              </div>
-              <div className='col'>
-                <span className='text-muted fs-6'>Outlet</span>
-                <div className='text-dark fw-bold fs-3 mb-0'>
-                  {/* {currentUser?.detail_data?.outlet?.outlet_name!} */}
-                  <FilterDropdownOutlet
-                    currentValue={selectedOutletRequest || null}
-                    onValueChange={(newValue) => {
-                      setSelectedOutletRequest(newValue)
-                      if (newValue) {
-                        setOutletSelected(
-                          {
-                            guid: newValue.value,
-                            name: newValue?.label
-                          })
+                <div className='col'>
+                  <span className='text-muted fs-6'>Date</span>
+
+                  <div className='d-flex align-items-center position-relative w-100'>
+                    <SingleDatePicker
+                      startDate={moment().format('MM/DD/yyyy')}
+                      onCallback={(start) => {
+                        // setFieldValue('join_date', moment(start).format('yyyy-MM-DD'))
+                      }}
+                      placeholder='Select Date'
+                      disabled
+                      customInput={
+                        <div className='position-relative w-100'>
+                          <span
+                            className={clsx('form-control w-100 pe-10', {
+                              'bg-disabled': true,
+                            })}
+                            style={{ zIndex: 1 }}
+                          >
+                            {moment().format('DD MMMM yyyy')}
+                          </span>
+                          <input
+                            type='text'
+                            disabled
+                            className='position-absolute form-control w-100 h-100 pe-10'
+                            style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                            readOnly={true}
+                          />
+                        </div>
                       }
-                    }}
+                    />
+                    <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
+                  </div>
+                </div>
+                <div className='col'>
+                  <span className='text-muted fs-6'>Outlet</span>
+                  <div className='text-dark fw-bold fs-3 mb-0'>
+                    {/* {currentUser?.detail_data?.outlet?.outlet_name!} */}
+                    <FilterDropdownOutlet
+                      currentValue={selectedOutletRequest || null}
+                      onValueChange={(newValue) => {
+                        setSelectedOutletRequest(newValue)
+                        if (newValue) {
+                          setOutletSelected(
+                            {
+                              guid: newValue.value,
+                              name: newValue?.label
+                            })
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+                <div className='col'>
+                  <span className='text-muted fs-6'>Select Type</span>
+                  <DropdownAsyncSelect
+                    loadOptions={loadSalesTypes}
+                    placeholder='Select Type'
+                    value={
+                      selectedSalesTypeRequest
+                    }
+                    onChange={(e: any) =>
+                      setSelectedSalesTypeRequest(e)
+                    }
                   />
                 </div>
-              </div>
-              <div className='col'>
-                <span className='text-muted fs-6'>Select Type</span>
-                <select
-                  className='form-select form-select-transparent fw-bolder p-0'
-                  data-kt-select2='true'
-                  data-placeholder='Select option'
-                  data-allow-clear='true'
-                  data-kt-user-table-filter='two-step'
-                  data-hide-search='true'
-                // onChange={(e) => setLastLogin(e.target.value)}
-                // value={lastLogin}
-                >
-                  <option value='Yesterday'>POS</option>
-                  <option value='20 mins ago'>Gojek</option>
-                  <option value='5 hours ago'>Grab</option>
-                </select>
-              </div>
               </div>
             </div>
           </div>

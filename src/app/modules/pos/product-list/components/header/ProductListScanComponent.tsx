@@ -34,7 +34,7 @@ const ProductListScanComponent = () => {
   });
   
   return (
-    <div className='card-title'>
+    <div className='col-auto'>
       {/* begin::Search */}
       <div className="btn-group" role="group" aria-label="Basic radio toggle button group">
       <input

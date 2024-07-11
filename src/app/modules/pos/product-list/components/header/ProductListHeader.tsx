@@ -4,7 +4,7 @@ import { ProductListSearchComponent } from './ProductListSearchComponent'
 const ProductListHeader = () => {
   // const {selected} = useListView()
   return (
-    <div className='card-header border-0 pt-6'>
+    <div className='row mb-5'>
       <ProductListSearchComponent />
       <ProductListScanComponent />
     </div>

@@ -36,14 +36,14 @@ const ProductListSearchComponent = () => {
   )
 
   return (
-    <div className='card-title'>
+    <div className='col'>
       {/* begin::Search */}
       <div className='d-flex align-items-center position-relative my-1'>
         <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
         <input
           type='text'
           data-kt-user-table-filter='search'
-          className='form-control form-control-solid w-350px ps-14'
+          className='form-control form-control-solid ps-14'
           placeholder='Search'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
