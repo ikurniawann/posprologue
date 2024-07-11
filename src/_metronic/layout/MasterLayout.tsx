@@ -33,7 +33,7 @@ const MasterLayout = () => {
               </Content>
             </div>
           </div>
-          <Footer />
+          {!header?.posPage && <Footer />}
         </div>
       </div>
 

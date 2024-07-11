@@ -64,7 +64,6 @@ useEffect(() => {
       className='min-w-300px'
       // isClearable={isClearable}
       isDisabled={filterDisabled}
-      type='filled'
     />
   )
 }

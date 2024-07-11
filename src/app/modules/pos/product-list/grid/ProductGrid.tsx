@@ -47,27 +47,21 @@ const ProductGrid = () => {
 
   return (
     <>
-      <KTCard>
-        <ProductListHeader />
-        <KTCardBody className='py-4'>
-          <div className='card card-flush card-p-0 bg-transparent border-0'>
-            <div className='card-body'>
-              <ul className='nav nav-pills d-flex nav-pills-custom gap-3'>
-                {data.map((item, index) => (
-                  <CustomRow
-                    key={index}
-                    row={item}
-                    index={index}
-                    handleClickCategory={() => setSelectedCategory(item)} />
-                ))}
-              </ul>
-            </div>
-          </div>
-        </KTCardBody>
+      <KTCard className='mb-5'>
+        <div className='card-body p-5'>
+          <ProductListHeader />
+          <ul className='nav nav-pills d-flex nav-pills-custom gap-3'>
+                  {data.map((item, index) => (
+                    <CustomRow
+                      key={index}
+                      row={item}
+                      index={index}
+                      handleClickCategory={() => setSelectedCategory(item)} />
+                  ))}
+                </ul>
+        </div>
       </KTCard>
-      <div className='mt-5'>
-        <TabProduct />
-      </div>
+      <TabProduct />
     </>
   )
 }

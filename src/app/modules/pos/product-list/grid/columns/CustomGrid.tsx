@@ -35,13 +35,13 @@ const CustomGrid: FC<Props> = ({ row, index }) => {
                     currentTarget.onerror = null
                     currentTarget.src = toAbsoluteUrl('/media/logos/logo-twothirds.png')
                   }}
-                  className='rounded-top-3 mb-4 w-100 h-100'
+                  className='rounded-top-3 w-100 h-100'
                   alt=''
                   style={{ objectFit: 'contain' }}
                 />
               </div>
               <div className='text-start p-4'>
-                  <span className='fw-bold text-gray-800 cursor-pointer text-hover-primary fs-6'>
+                  <span className='fw-bold text-gray-800 cursor-pointer fs-6'>
                     {row.name}
                   </span>
                 </div>
