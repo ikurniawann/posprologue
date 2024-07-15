@@ -1,10 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useEffect, useState} from 'react'
 import {KTIcon, useDebounce} from '../../../../../../_metronic/helpers'
+import { usePaymentContext } from '../../../core/PaymentProvider'
 
 const ProductListScanComponent = () => {
   // const {updateState} = useQueryRequest()
   const [searchTerm, setSearchTerm] = useState<string>('')
+  const { setHeaderSelected } = usePaymentContext()
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
   // The goal is to only have the API call fire when user stops typing ...
@@ -21,10 +23,11 @@ const ProductListScanComponent = () => {
     // More details about useDebounce: https://usehooks.com/useDebounce/
   )
 
-  const [selectedOption, setSelectedOption] = useState('option1');
+  const [selectedOption, setSelectedOption] = useState('category');
 
   const handleOptionChange = (e) => {
     setSelectedOption(e.target.value);
+    setHeaderSelected(e.target.value);
   };
 
   const getLabelStyle = (option) => ({
@@ -40,35 +43,35 @@ const ProductListScanComponent = () => {
       <input
         type="radio"
         className="btn-check"
-        name="options"
-        id="option1"
-        value="option1"
-        checked={selectedOption === 'option1'}
+        name="category"
+        id="category"
+        value="category"
+        checked={selectedOption === 'category'}
         onChange={handleOptionChange}
       />
-      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'option1'? 'btn-outline-primary text-primary' : ''}`} htmlFor="option1" style={getLabelStyle('option1')}>Category</label>
+      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'category'? 'btn-outline-primary text-primary' : ''}`} htmlFor="category" style={getLabelStyle('category')}>Category</label>
 
       <input
         type="radio"
         className="btn-check"
-        name="options"
-        id="option2"
-        value="option2"
-        checked={selectedOption === 'option2'}
+        name="collection"
+        id="collection"
+        value="collection"
+        checked={selectedOption === 'collection'}
         onChange={handleOptionChange}
       />
-      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'option2'? 'btn-outline-primary text-primary' : ''}`} htmlFor="option2" style={getLabelStyle('option2')}>Collection</label>
+      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'collection'? 'btn-outline-primary text-primary' : ''}`} htmlFor="collection" style={getLabelStyle('collection')}>Collection</label>
 
       <input
         type="radio"
         className="btn-check"
-        name="options"
-        id="option3"
-        value="option3"
-        checked={selectedOption === 'option3'}
+        name="tags"
+        id="tags"
+        value="tags"
+        checked={selectedOption === 'tags'}
         onChange={handleOptionChange}
       />
-      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'option3'? 'btn-outline-primary text-primary' : ''}`} htmlFor="option3" style={getLabelStyle('option3')}>Tags</label>
+      <label className={`btn btn-outline btn-outline btn-outline-default ${selectedOption === 'tags'? 'btn-outline-primary text-primary' : ''}`} htmlFor="tags" style={getLabelStyle('tags')}>Tags</label>
     </div>
       {/* end::Search */}
     </div>

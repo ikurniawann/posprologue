@@ -6,9 +6,11 @@ type PaymentContextType = {
     transaction: any;
     payment: PaymentRequest;
     outletSelected: Outlet;
+    headerSelected: string;
     set_transaction: (request: any) => void;
     set_payment: (request: PaymentRequest) => void;
     setOutletSelected: (request: Outlet) => void;
+    setHeaderSelected: (request: String) => void;
 };
 
 const PaymentContext = createContext<PaymentContextType | undefined>(undefined);
@@ -29,6 +31,7 @@ export function PaymentProvider({ children }: PaymentProviderProps) {
     const [payment, setPaymentEdit] = useState<PaymentRequest>(initialPayment);
     const [transaction, setTransactionEdit] = useState<any>();
     const [outletSelected, setOutletSelected] = useState<any>();
+    const [headerSelected, setHeaderSelected] = useState<any>();
     
     const set_payment = (request: PaymentRequest) => {
       setPaymentEdit(request);
@@ -40,7 +43,7 @@ export function PaymentProvider({ children }: PaymentProviderProps) {
 
     return (
         <PaymentContext.Provider 
-            value={{ payment, set_payment, transaction, set_transaction, outletSelected, setOutletSelected }}>
+            value={{ payment, set_payment, transaction, set_transaction, outletSelected, setOutletSelected, headerSelected, setHeaderSelected }}>
             {children}
         </PaymentContext.Provider>
     );

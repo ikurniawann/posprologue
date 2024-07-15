@@ -3,6 +3,7 @@ import { useQueryRequest } from '../../product-list/core/QueryRequestProvider'
 import { initialFilter } from '../../product-list/core/_models'
 import { useAuth } from '@/app/modules/auth/core/Auth'
 import { KTSVG, toAbsoluteUrl } from '@/_metronic/helpers'
+import { usePaymentContext } from '../../core/PaymentProvider'
 
 type Props = {
   row: any
@@ -13,6 +14,7 @@ type Props = {
 const CustomRow: FC<Props> = ({ row, index, handleClickCategory }) => {
   const { updateState } = useQueryRequest()
   const { currentUser } = useAuth()
+  const { headerSelected } = usePaymentContext()
 
   const limitStringTo30Words = (str: string) => {
     const words = str.split(' ')
@@ -20,6 +22,12 @@ const CustomRow: FC<Props> = ({ row, index, handleClickCategory }) => {
     const limitedString = limitedWords.join(' ')
     return limitedString
   }
+
+  // Utility function to uppercase the first character of a string
+const capitalizeFirstLetter = (str: string) => {
+  if (str.length === 0) return str;
+  return str.charAt(0).toUpperCase() + str.slice(1);
+};
 
   return (
     <li className='nav-item me-0'>
@@ -65,7 +73,7 @@ const CustomRow: FC<Props> = ({ row, index, handleClickCategory }) => {
         </div>
         <div className=''>
           <span className='fw-bold fs-6 d-block'>
-            {limitStringTo30Words(row.name)}
+            {limitStringTo30Words(row.name === 'All Category' ? ('All ' + capitalizeFirstLetter(headerSelected ?? 'Category')) : row.name)}
           </span>
         </div>
       </a>
