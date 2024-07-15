@@ -10,6 +10,7 @@ type CartContextType = {
     set_carts: (cart: Cart[]) => void;
     set_discount_total: (discount: number, discount_type: string) => void;
     set_customer: (customer: Customer) => void;
+    set_variant_selected: (variant: any) => void;
     clear_transaction: () => void;
     cart?: Cart;
     cart_data: Cart[];
@@ -17,6 +18,7 @@ type CartContextType = {
     customer: Customer;
     set_remarks: (remarks: string) => void;
     remarks: any;
+    variant_selected: any;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -39,6 +41,7 @@ export function CartProvider({ children }: CartProviderProps) {
     const [calculate, setCalculate] = useState<CalculateCart>(initialCalculateCart);
     const [customer, setCustomerData] = useState<Customer>(initialCustomer);
     const [remarks, setRemarksEdit] = useState<any>();
+    const [variant_selected, set_variant_selected] = useState<any>();
 
     const method_cart_data = (cart: Cart) => {
         const index = cart_data.findIndex((item) => item.id === cart.id);
@@ -145,7 +148,7 @@ export function CartProvider({ children }: CartProviderProps) {
 
     return (
         <CartContext.Provider
-            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, clear_transaction,calculate, remove_data, set_discount_total, set_customer, customer, remarks, set_remarks }}>
+            value={{ cart_data, method_cart_data, cart, set_cart, set_carts, clear_transaction,calculate, remove_data, set_discount_total, set_customer, customer, remarks, set_remarks, variant_selected, set_variant_selected }}>
             {children}
         </CartContext.Provider>
     );
