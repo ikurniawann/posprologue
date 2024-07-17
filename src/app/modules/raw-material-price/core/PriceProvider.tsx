@@ -37,6 +37,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
           outlet_id: selectedOutlet?.value,
           outlet_name: selectedOutlet?.label,
           minimal_stock: v.minimal_stock,
+          price_from: v.price_from,
           is_add: !Boolean(v.price !== null),
           is_add_stock: !Boolean(v.minimal_stock !== null),
           raw_material_price_id: v.raw_material_price_id,
