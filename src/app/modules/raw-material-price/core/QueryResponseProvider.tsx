@@ -1,10 +1,10 @@
-import { isNotEmpty, QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
-import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
-import { useQuery } from 'react-query'
-import { ProductTreatmentRequest } from '../../order/core/_models'
-import { initialFilter, RawMaterialPrice, RawMaterialQueryResponse } from './_models'
-import { getRawMaterialPrices } from './_requests'
-import { useQueryRequest } from './QueryRequestProvider'
+import {isNotEmpty, QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
+import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
+import {useQuery} from 'react-query'
+import {ProductTreatmentRequest} from '../../order/core/_models'
+import {initialFilter, RawMaterialPrice, RawMaterialQueryResponse} from './_models'
+import {getRawMaterialPrices, getRawMaterialPricesV2} from './_requests'
+import {useQueryRequest} from './QueryRequestProvider'
 
 /**
  * Begin: Initial Values
@@ -59,10 +59,10 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
       filter: {...request.filter, set_outlet_id: Boolean(request.filter?.outlet_id)},
     })}`,
     () => {
-      return getRawMaterialPrices({
+      return getRawMaterialPricesV2({
         ...request,
         filter: {...request.filter},
-        limit: 10000
+        limit: 10000,
       })
     },
     {cacheTime: 0, enabled: enabledQuery, keepPreviousData: true, refetchOnWindowFocus: false}
@@ -148,6 +148,5 @@ export {
   useQueryResponse,
   useQueryResponseData,
   useQueryResponseLoading,
-  useQueryResponsePagination
+  useQueryResponsePagination,
 }
-

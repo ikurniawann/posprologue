@@ -1,16 +1,16 @@
-import { QUERIES } from '@/_metronic/helpers'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { useSwal } from '@/app/core/SwalProvider'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { removeDots } from '@/app/utils'
-import { useEffect, useMemo, useState } from 'react'
-import { QueryClient } from 'react-query'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { createRawMaterialPrice, updateRawMaterialPrice } from '../../../core/_requests'
-import { RawMaterialListFilter } from './RawMaterialListFilter'
+import {QUERIES} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {useSwal} from '@/app/core/SwalProvider'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {removeDots} from '@/app/utils'
+import {useEffect, useMemo, useState} from 'react'
+import {QueryClient} from 'react-query'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {createRawMaterialPrice, updateRawMaterialPrice} from '../../../core/_requests'
+import {RawMaterialListFilter} from './RawMaterialListFilter'
 
 const RawMaterialListToolbar = () => {
   const queryClient = new QueryClient()
@@ -68,8 +68,8 @@ const RawMaterialListToolbar = () => {
       form.forEach((x) => {
         if (x.is_add) {
           if (
-            parseInt(removeDots(x.price?.toString())) >= 0 &&
-            parseInt(x.minimal_stock?.toString()) >= 0
+            parseInt(removeDots(x.price?.toString())) >= 0
+            // && parseInt(x.minimal_stock?.toString()) >= 0
           ) {
             createPrice.push(x)
           }
@@ -95,7 +95,7 @@ const RawMaterialListToolbar = () => {
                   outlet_id: selectedOutlet?.value,
                   outlet_name: selectedOutlet?.label,
                   price: parseInt(removeDots(x.price?.toString())) / x.conversion,
-                  minimal_stock: parseInt(x.minimal_stock),
+                  minimal_stock: parseInt(x.minimal_stock) || 0,
                 },
               ],
             }
@@ -114,13 +114,13 @@ const RawMaterialListToolbar = () => {
         const updateBody = {
           data: updatePrice.map((x) => {
             if (
-              parseInt(removeDots(x.price?.toString())) >= 0 &&
-              parseInt(x.minimal_stock?.toString()) >= 0
+              parseInt(removeDots(x.price?.toString())) >= 0
+              // && parseInt(x.minimal_stock?.toString()) >= 0
             ) {
               return {
                 raw_material_price_id: x.raw_material_price_id,
                 price: parseInt(removeDots(x.price?.toString())) / x.conversion,
-                minimal_stock: parseInt(x.minimal_stock),
+                minimal_stock: parseInt(x.minimal_stock) || 0,
               }
             } else {
               return
@@ -237,5 +237,4 @@ const RawMaterialListToolbar = () => {
   )
 }
 
-export { RawMaterialListToolbar }
-
+export {RawMaterialListToolbar}
