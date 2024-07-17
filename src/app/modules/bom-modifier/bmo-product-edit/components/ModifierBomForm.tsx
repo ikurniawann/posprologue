@@ -310,22 +310,27 @@ const ModifierBomForm = () => {
     <FormikProvider value={productBomForm}>
       <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
         <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-          <div className='card card-flush shadow-wit-2 py-4'>
-            <div className='card-header'>
-              <div className='card-title'>
-                <h2>Bill of Materials</h2>
+          <div className='row'>
+            <div className='col-12 col-lg-8'>
+              <div className='card card-flush shadow-wit-2 py-4'>
+                <div className='card-header'>
+                  <div className='card-title'>
+                    <h2>Bill of Materials</h2>
+                  </div>
+                </div>
+                <div className='card-body'>
+                  <BmoProductTable />
+                </div>
               </div>
             </div>
-            <div className='card-body'>
-              <BmoProductTable />
-              <div className='row mt-5'>
-                <div className='col-12 col-lg-6 mb-10'></div>
+            <div className='col-12 col-lg-4'>
+              <div className='card card-flush shadow-wit-2 p-5'>
                 {/* {isReadOnly && ( */}
-                <div className='col-12 col-lg-6 mb-10'>
+                <div>
                   <label className='form-label'>HPP Before</label>
                   <InputGroup
                     disabled={true}
-                    value={formatIntl({num: values.hpp_before, fraction: 2})}
+                    value={formatIntl({num: values.hpp_before || 0, fraction: 2})}
                     // type='number'
                     // onChange={handleChange('hpp_before')}
                   />

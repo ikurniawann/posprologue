@@ -30,6 +30,7 @@ import {
 } from '../../core/_request'
 import {BomRawMaterialDetailResponse} from '../../core/_models'
 import {formatIntl, formatRupiah} from '@/app/utils'
+import {useAuth} from '@/app/modules/auth'
 
 const collectionScheme = Yup.object().shape({
   raw_material_id: Yup.string().notRequired(),
@@ -69,6 +70,7 @@ const BmoRawMaterialForm = () => {
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const queryClient = useQueryClient()
+  const {currentUser} = useAuth()
 
   const {pathname} = useLocation()
   const [param] = useSearchParams()
@@ -127,6 +129,7 @@ const BmoRawMaterialForm = () => {
     initialValues: collectionInitialValue,
     onSubmit: async (values: any) => {
       const body: any = {
+        outlet_id: currentUser?.detail_data?.outlet?.guid,
         raw_material_id: values?.raw_material_id || param?.get('raw_material_id'),
         // raw_material_name: values?.raw_material_name || param?.get('raw_material_name'),
         details: values.raw_material.map((x: any) => ({
@@ -268,34 +271,36 @@ const BmoRawMaterialForm = () => {
     <FormikProvider value={productionRawMaterialInHouseForm}>
       <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
         <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-          <div className='card card-flush shadow-wit-2 py-4'>
-            <div className='card-header'>
-              <div className='card-title'>
-                <h2>Bill of Material</h2>
+          <div className='row'>
+            <div className='col-12 col-lg-8'>
+              <div className='card card-flush shadow-wit-2 py-4'>
+                <div className='card-header'>
+                  <div className='card-title'>
+                    <h2>Bill of Material</h2>
+                  </div>
+                </div>
+                <div className='card-body'>
+                  <BmoRawMaterialTable />
+                </div>
               </div>
             </div>
-            <div className='card-body'>
-              <BmoRawMaterialTable />
-              <div className='row mt-5'>
-                <div className='col-12 col-lg-6 mb-10'></div>
+            <div className='col-12 col-lg-4'>
+              <div className='card card-flush shadow-wit-2 p-5'>
                 {/* {isReadOnly && ( */}
-                <div className='col-12 col-lg-6 mb-10'>
-                  <label className='form-label'>HPP Before</label>
-                  <InputGroup
-                    disabled={true}
-                    value={formatIntl({num: values.hpp_before, fraction: 2})}
-                    // type='number'
-                    // onChange={handleChange('hpp_before')}
-                  />
-                  <label className='form-label mt-3'>HPP</label>
-                  <InputGroup
-                    disabled={true}
-                    value={formatIntl({num: subTotal, fraction: 2})}
-                    // type='number'
-                    // onChange={handleChange('hpp')}
-                  />
-                </div>
-                {/* )} */}
+                <label className='form-label'>HPP Before</label>
+                <InputGroup
+                  disabled={true}
+                  value={formatIntl({num: values.hpp_before, fraction: 2})}
+                  // type='number'
+                  // onChange={handleChange('hpp_before')}
+                />
+                <label className='form-label mt-3'>HPP</label>
+                <InputGroup
+                  disabled={true}
+                  value={formatIntl({num: subTotal, fraction: 2})}
+                  // type='number'
+                  // onChange={handleChange('hpp')}
+                />
               </div>
             </div>
           </div>
