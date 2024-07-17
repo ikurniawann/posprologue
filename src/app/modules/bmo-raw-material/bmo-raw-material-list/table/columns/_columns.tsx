@@ -32,17 +32,17 @@ const bmoRawMaterialColumns: ReadonlyArray<Column<BmoRawMaterial>> = [
       <StringCell text={props.row.original.sku || ''} className='whitespace-nowrap' />
     ),
   },
-  {
-    Header: (props) => (
-      <CustomHeader
-        tableProps={props}
-        title='HPP Before'
-        className='min-w-125px whitespace-nowrap'
-      />
-    ),
-    accessor: 'hpp_before',
-    Cell: ({...props}) => <StringCell text={formatRupiah(props.row.original.hpp_before)} />,
-  },
+  // {
+  //   Header: (props) => (
+  //     <CustomHeader
+  //       tableProps={props}
+  //       title='HPP Before'
+  //       className='min-w-125px whitespace-nowrap'
+  //     />
+  //   ),
+  //   accessor: 'hpp_before',
+  //   Cell: ({...props}) => <StringCell text={formatRupiah(props.row.original.hpp_before)} />,
+  // },
   {
     Header: (props) => (
       <CustomHeader tableProps={props} title='HPP' className='min-w-125px whitespace-nowrap' />

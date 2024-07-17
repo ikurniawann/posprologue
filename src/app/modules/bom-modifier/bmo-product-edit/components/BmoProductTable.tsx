@@ -1,5 +1,6 @@
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import DropdownRawMaterialActivePrice from '@/app/modules/bmo-product/bmo-product-edit/components/DropdownRawMaterialActivePrice'
 import DropdownRawMaterial from '@/app/modules/production-raw-material-in-house/production-raw-material-in-house-edit/components/DropdownRawMaterial'
 import {formatIntl, formatRupiah} from '@/app/utils'
 import clsx from 'clsx'
@@ -53,17 +54,17 @@ const BmoProductTable = () => {
                   const sub = price * (raw?.qty || 0)
                   return (
                     <tr>
-                      <td>{index + 1}</td>
+                      <td className='w-70px'>{index + 1}</td>
                       <td>
-                        <DropdownRawMaterial
+                        <DropdownRawMaterialActivePrice
                           value={raw?.raw_material}
                           onChange={(newValue: any) =>
                             form.setFieldValue(`raw_material.${index}.raw_material`, newValue)
                           }
                         />
                       </td>
-                      <td className='w-225px text-right'>{formatIntl({num: price})}</td>
-                      <td className='w-225px'>
+                      <td className='w-100px text-right'>{formatIntl({num: price})}</td>
+                      <td className='w-150px'>
                         <div className='d-flex flex-row gap-3'>
                           <div className='d-flex'>
                             <div className='input-group'>
@@ -88,8 +89,11 @@ const BmoProductTable = () => {
                           </div>
                         </div>
                       </td>
-                      <td className='w-225px text-right'>{formatRupiah(sub)}</td>
-                      <td style={{maxWidth: 'max-content', whiteSpace: 'nowrap'}}>
+                      <td className='w-125px text-right'>{formatRupiah(sub)}</td>
+                      <td
+                        className='w-100px'
+                        style={{maxWidth: 'max-content', whiteSpace: 'nowrap'}}
+                      >
                         <button
                           type='button'
                           className='btn btn-danger'
@@ -108,13 +112,13 @@ const BmoProductTable = () => {
                     </tr>
                   )
                 })}
-                <tr className='bg-light-success fw-bold'>
+                {/* <tr className='bg-light-success fw-bold'>
                   <td colSpan={3} align='center'>
                     <span>Total Bill of Material</span>
                   </td>
                   <td>{formatRupiah(subTotal)}</td>
                   <td></td>
-                </tr>
+                </tr> */}
               </tbody>
             </table>
             <button

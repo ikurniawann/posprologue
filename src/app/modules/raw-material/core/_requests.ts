@@ -13,6 +13,7 @@ import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 
 const RAW_MATERIAL_API_URL = '/product-services/raw-material'
 const GET_RAW_MATERIALS = `${RAW_MATERIAL_API_URL}/list`
+const GET_RAW_MATERIALS_V2 = `${RAW_MATERIAL_API_URL}/v2/list`
 const GET_RAW_MATERIALS_UNITS = `${RAW_MATERIAL_API_URL}/unit/list`
 
 const getRawMaterials = (
@@ -20,6 +21,14 @@ const getRawMaterials = (
 ): Promise<RawMaterialQueryResponse> => {
   return axios
     .post(GET_RAW_MATERIALS, body)
+    .then((d: AxiosResponse<RawMaterialQueryResponse>) => d.data)
+}
+
+const getActivePriceRawMaterials = (
+  body: BaseRequest<FilterRawMaterial>
+): Promise<RawMaterialQueryResponse> => {
+  return axios
+    .post(GET_RAW_MATERIALS_V2, body)
     .then((d: AxiosResponse<RawMaterialQueryResponse>) => d.data)
 }
 
@@ -69,6 +78,7 @@ const createRawMaterialUnit = (body: RawMaterialUnit): Promise<BaseResponse<any>
 
 export {
   getRawMaterials,
+  getActivePriceRawMaterials,
   getRawMaterialById,
   createRawMaterial,
   updateRawMaterial,

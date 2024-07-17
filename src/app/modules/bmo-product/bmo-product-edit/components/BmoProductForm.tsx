@@ -30,6 +30,7 @@ import {
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BomProductDetailResponse} from '../../core/_models'
 import {formatIntl} from '@/app/utils'
+import {useAuth} from '@/app/modules/auth'
 
 const collectionScheme = Yup.object().shape({
   product_id: Yup.string().notRequired(),
@@ -77,6 +78,7 @@ const BmoProductForm = () => {
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const queryClient = useQueryClient()
+  const {currentUser} = useAuth()
 
   const {pathname} = useLocation()
   const [param] = useSearchParams()
@@ -147,6 +149,7 @@ const BmoProductForm = () => {
     initialValues: collectionInitialValue,
     onSubmit: async (values) => {
       const body: any = {
+        outlet_id: currentUser?.detail_data?.outlet?.guid,
         product_id: values?.product_id || param?.get('product_id'),
         // product_name: values?.product_name || param?.get('product_name'),
         variant_id: values?.variant_id || param?.get('variant_id'),
@@ -299,18 +302,24 @@ const BmoProductForm = () => {
     <FormikProvider value={productBomForm}>
       <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
         <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-          <div className='card card-flush shadow-wit-2 py-4'>
-            <div className='card-header'>
-              <div className='card-title'>
-                <h2>Bill of Materials</h2>
+          <div className='row'>
+            <div className='col-12 col-lg-8'>
+              <div className='card card-flush shadow-wit-2 py-4'>
+                <div className='card-header'>
+                  <div className='card-title'>
+                    <h2>Bill of Materials</h2>
+                  </div>
+                </div>
+                <div className='card-body'>
+                  <BmoProductTable />
+                </div>
               </div>
             </div>
-            <div className='card-body'>
-              <BmoProductTable />
-              <div className='row mt-5'>
-                <div className='col-12 col-lg-6 mb-10'></div>
-                {/* {isReadOnly && ( */}
-                <div className='col-12 col-lg-6 mb-10'>
+            <div className='col-12 col-lg-4'>
+              <div className='card card-flush shadow-wit-2'>
+                <div className='p-5'>
+                  {/* <div className='col-12 col-lg-6 mb-10'></div> */}
+                  {/* {isReadOnly && ( */}
                   <label className='form-label'>HPP Before</label>
                   <InputGroup
                     disabled={true}
@@ -325,8 +334,8 @@ const BmoProductForm = () => {
                     // type='number'
                     // onChange={handleChange('hpp')}
                   />
+                  {/* )} */}
                 </div>
-                {/* )} */}
               </div>
             </div>
           </div>
