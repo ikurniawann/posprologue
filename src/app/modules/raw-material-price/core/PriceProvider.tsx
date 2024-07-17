@@ -63,11 +63,11 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
        */
 
       if (
-        parseInt(removeDots(x.price?.toString())) >= 0 ||
-        parseInt(removeDots(x.minimal_stock?.toString())) >= 0
+        parseInt(removeDots(x.price?.toString())) >= 0
+        // || parseInt(removeDots(x.minimal_stock?.toString())) >= 0
       ) {
         // console.log({x})
-        if (!x.minimal_stock?.toString().length || !x.price?.toString().length) {
+        if (!x.price?.toString().length) {
           isValid = false
         } else {
           isAllEmpty = false
