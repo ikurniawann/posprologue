@@ -1,7 +1,7 @@
-import { RawMaterial } from '@/app/modules/raw-material/core/_models'
-import { formatRupiah, removeDots } from '@/app/utils'
-import { FC, useMemo } from 'react'
-import { useProductPrice } from '../../../core/PriceProvider'
+import {RawMaterial} from '@/app/modules/raw-material/core/_models'
+import {formatRupiah, removeDots} from '@/app/utils'
+import {FC, useMemo} from 'react'
+import {useProductPrice} from '../../../core/PriceProvider'
 
 type Props = {
   index?: number
@@ -49,8 +49,19 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
     )
   }
 
+  const priceFrom = useMemo(() => {
+    return currentPrice?.price_from
+  }, [currentPrice])
+
   const renderPriceSet = () => {
     if (!currentPrice?.is_add && parseInt(removeDots(currentPrice?.price?.toString())) >= 0) {
+      if (currentPrice?.price_from === 'BOM') {
+        return (
+          <span className='text-success' style={{fontSize: 10}}>
+            Harga Bill of Material
+          </span>
+        )
+      }
       return (
         <span className='text-success' style={{fontSize: 10}}>
           Harga sudah diset
@@ -83,6 +94,7 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
           <input
             value={getValue}
             className='form-control py-2 border-start-0 border-end-0'
+            disabled={priceFrom === 'BOM'}
             onChange={onChange}
             style={{borderRadius: '0 0 0 0'}}
           />
@@ -111,5 +123,4 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
   )
 }
 
-export { ProductPriceCellItem }
-
+export {ProductPriceCellItem}
