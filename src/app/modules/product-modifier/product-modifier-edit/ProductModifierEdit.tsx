@@ -101,6 +101,8 @@ const ProductModifierEdit = () => {
             return {
               guid: item.guid ? item.guid : undefined,
               name: item.name,
+              images: item.images,
+              description: item.description,
               sell_price: item.price.toString(),
               minimum_quantity: item.min_quantity,
               maximum_quantity: item.max_quantity,
@@ -195,6 +197,8 @@ const ProductModifierEdit = () => {
           return {
             guid: item.modifier_detail_id,
             name: item.name,
+            images: item.images,
+            description: item.description,
             min_quantity: item.minimum_quantity,
             max_quantity: item.maximum_quantity,
             price: item.sell_price,
@@ -284,7 +288,9 @@ const ProductModifierEdit = () => {
                     <thead>
                       <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                         <th>No</th>
+                        <th>Image</th>
                         <th>Name</th>
+                        <th>Description</th>
                         <th>Minimum Quantity</th>
                         <th>Maximum Quantity</th>
                         <th>Price</th>

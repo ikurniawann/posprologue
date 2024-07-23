@@ -43,6 +43,8 @@ export type ProductModifierDetail = {
   modifier_detail_id?: string
   modifier_id?: string
   name?: string
+  images?: string,
+  description?: string,
   sell_price?: number
   minimum_quantity?: number
   maximum_quantity?: number

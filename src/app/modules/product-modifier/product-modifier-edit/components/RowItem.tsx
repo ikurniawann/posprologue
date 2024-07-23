@@ -1,14 +1,16 @@
 import {useSwal} from '@/app/core/SwalProvider'
 import {formatRupiah, removeDots} from '@/app/utils'
-import {KTIcon} from '@/_metronic/helpers'
+import {KTIcon, toAbsoluteUrl} from '@/_metronic/helpers'
 import clsx from 'clsx'
 import {FieldArrayRenderProps, useFormikContext} from 'formik'
 import {uniqueId} from 'lodash'
-import {FC, useEffect, useMemo} from 'react'
+import {FC, useEffect, useMemo, useState} from 'react'
 import {useParams} from 'react-router-dom'
 import {DropdownRawMaterial} from './DropdownRawMaterial'
 import { useProductProviderForm } from '@/app/modules/product-modifier/core/ProductModifierFormProvider'
 import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 
 type ValueRange = {
   minimum: number,
@@ -24,6 +26,8 @@ type Props = {
   isMaxQtyValid: any
 }
 const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsMaxQtyValid, isMaxQtyValid}) => {
+  const [uploadLoading, setUploadLoading] = useState<boolean>(false)
+  const [selectedFile, setSelectedFile] = useState<any>()
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
 
   const x = useMemo(() => {
@@ -69,6 +73,8 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
     if (values.details.length === 1) {
       arrayHelpers.push({
         name: '',
+        images: '',
+        description: '',
         min_quantity: 0,
         max_quantity: 0,
         price: 0,
@@ -80,6 +86,8 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
     arrayHelpers.replace(i, {
       guid: x.guid,
       name: x.name,
+      images: x.images,
+      description: x.description,
       min_quantity: x.min_quantity,
       max_quantity: x.max_quantity,
       price: x.price,
@@ -113,10 +121,130 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
     }
   }, [values.details[i].max_quantity])
 
+  const handleFileChange = (index: number) => async (event) => {
+    const file = event.target.files?.[0]
+    handleUploadFile(file, index)
+  }
+
+  const handleUploadFile = async (file: any, index: number) => {
+    if (file) {
+      try {
+        setUploadLoading(true)
+        const res = await mediaUpload(file)
+
+        if (res?.message?.toLowerCase() === RESP.MSG_SUCCESS) {
+          setSelectedFile({...selectedFile, preview: res?.data?.url})
+          setFieldValue(`details.[${i}].images`, res?.data?.url)
+          // setFileUrl(res?.data?.url)
+        }
+      } catch (error) {
+        console.error(error)
+      } finally {
+        setUploadLoading(false)
+      }
+    } else {
+      setSelectedFile(null)
+    }
+  }
+
   return (
     <>
       <tr key={x.id}>
         <td>{i + 1}</td>
+        <td>
+          <style
+            dangerouslySetInnerHTML={{
+              __html:
+                ".image-input-placeholder { background-image: url('assets/media/svg/files/blank-image.svg'); } [data-bs-theme=\"dark\"] .image-input-placeholder { background-image: url('assets/media/svg/files/blank-image-dark.svg'); }",
+            }}
+          />
+          <div
+            className='image-input image-input-empty image-input-outline image-input-placeholder input-image-wrapper w-65px h-65px position-relative'
+            data-kt-image-input='true'
+            style={{
+              backgroundImage: `url(${values.details[i].images})`,
+            }}
+          >
+            {/*begin::Preview existing avatar*/}
+            {uploadLoading && (
+              <div className='position-absolute w-100 h-100 d-flex flex-row justify-content-center align-items-center'>
+                <div className='spinner-border'>
+                  <span className='sr-only'>Loading...</span>
+                </div>
+              </div>
+            )}
+            {!values.details[i].images && (
+              <img
+                src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
+                alt={'No Photo'}
+                className='image-input-wrapper w-65px h-65px'
+              />
+            )}
+            {/*end::Preview existing avatar*/}
+            {/*begin::Label*/}
+            {!isReadOnly ? (
+              <label
+                className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                data-kt-image-input-action='change'
+                data-bs-toggle='tooltip'
+                aria-label='Change avatar'
+                data-bs-original-title='Change avatar'
+                data-kt-initialized={1}
+              >
+                <i className='ki-duotone ki-pencil fs-7'>
+                  <span className='path1' />
+                  <span className='path2' />
+                </i>
+                {/*begin::Inputs*/}
+                <input
+                  type='file'
+                  name='avatar'
+                  accept='.png, .jpg, .jpeg'
+                  onChange={handleFileChange(i)}
+                />
+                <input type='hidden' name='avatar_remove' />
+                {/*end::Inputs*/}
+              </label>
+            ) : (
+              <></>
+            )}
+            {/*end::Label*/}
+            {/*begin::Cancel*/}
+            <span
+              className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+              data-kt-image-input-action='cancel'
+              data-bs-toggle='tooltip'
+              aria-label='Cancel avatar'
+              data-bs-original-title='Cancel avatar'
+              data-kt-initialized={1}
+            >
+              <i className='ki-duotone ki-cross fs-2'>
+                <span className='path1' />
+                <span className='path2' />
+              </i>{' '}
+            </span>
+            {/*end::Cancel*/}
+            {/*begin::Remove*/}
+            {!isReadOnly ? (
+              <span
+                className='btn btn-icon btn-circle btn-active-color-primary w-25px h-25px bg-body shadow'
+                data-kt-image-input-action='remove'
+                data-bs-toggle='tooltip'
+                aria-label='Remove avatar'
+                data-bs-original-title='Remove avatar'
+                data-kt-initialized={1}
+              >
+                <i className='ki-duotone ki-cross fs-2'>
+                  <span className='path1' />
+                  <span className='path2' />
+                </i>{' '}
+              </span>
+            ) : (
+              <></>
+            )}
+            {/*end::Remove*/}
+          </div>
+        </td>
         <td className='min-w-150px'>
           {isReadOnly ? (
             `${x.name}`
@@ -138,6 +266,30 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
                 </div>
               </div>
               <span className='text-danger mt-1'>{errors?.details?.[i]?.name}</span>
+            </>
+          )}
+        </td>
+        <td className='min-w-300px'>
+          {isReadOnly ? (
+            `${x.desciption}`
+          ) : (
+            <>
+              <div className='d-flex'>
+                <div className='input-group'>
+                  <input
+                    type='text'
+                    className={clsx('form-control', {
+                      'is-invalid': Boolean(errors?.details?.[i]?.description),
+                    })}
+                    aria-label='Description'
+                    aria-describedby='description'
+                    onBlur={handleBlur(`details.[${i}].description`)}
+                    value={values.details[i].description}
+                    onChange={handleChange(`details.[${i}].description`)}
+                  />
+                </div>
+              </div>
+              <span className='text-danger mt-1'>{errors?.details?.[i]?.description}</span>
             </>
           )}
         </td>
