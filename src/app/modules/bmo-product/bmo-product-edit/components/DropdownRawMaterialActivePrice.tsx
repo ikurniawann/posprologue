@@ -5,7 +5,13 @@ import {
   getRawMaterials,
 } from '@/app/modules/raw-material/core/_requests'
 
-export default function DropdownRawMaterialActivePrice({value, onChange}) {
+type Props = {
+  value: any
+  onChange: (newValue: any) => void
+  currentId?: any
+}
+
+export default function DropdownRawMaterialActivePrice({value, onChange, currentId}: Props) {
   const loadRawMaterial: any = async (inputValue: any, _, {page}: any) => {
     try {
       const requestBody: typeof initialFilterRawMaterial = {
@@ -22,7 +28,7 @@ export default function DropdownRawMaterialActivePrice({value, onChange}) {
       const data = await getActivePriceRawMaterials(requestBody)
 
       // Transform data to options format expected by react-select
-      const options =
+      let options =
         data.response?.data?.map((item) => ({
           value: item.guid,
           label: item.name,
@@ -36,6 +42,10 @@ export default function DropdownRawMaterialActivePrice({value, onChange}) {
             raw_material_name: item.name,
           },
         })) || []
+
+      if (currentId) {
+        options = options.filter((opt) => opt?.value !== currentId)
+      }
 
       return {
         options,

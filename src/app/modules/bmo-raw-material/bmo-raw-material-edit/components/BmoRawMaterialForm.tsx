@@ -280,7 +280,7 @@ const BmoRawMaterialForm = () => {
                   </div>
                 </div>
                 <div className='card-body'>
-                  <BmoRawMaterialTable />
+                  <BmoRawMaterialTable data={productData?.response?.data} />
                 </div>
               </div>
             </div>
