@@ -6,11 +6,17 @@ import {formatIntl, formatRupiah} from '@/app/utils'
 import clsx from 'clsx'
 import {FieldArray, useFormikContext} from 'formik'
 import {useMemo} from 'react'
-import {useLocation} from 'react-router-dom'
+import {useLocation, useSearchParams} from 'react-router-dom'
+import {BmoRawMaterial} from '../../core/_models'
 
-const BmoRawMaterialTable = () => {
+type Props = {
+  data?: BmoRawMaterial
+}
+
+const BmoRawMaterialTable = ({data}: Props) => {
   const form = useFormikContext<any>()
   const {handleBlur, values, errors} = form
+  const [param] = useSearchParams()
   const {pathname} = useLocation()
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
@@ -58,6 +64,7 @@ const BmoRawMaterialTable = () => {
                       <td className='w-70px'>{index + 1}</td>
                       <td>
                         <DropdownRawMaterialActivePrice
+                          currentId={data?.raw_material_id || param?.get('raw_material_id')}
                           value={raw?.raw_material}
                           onChange={(newValue: any) =>
                             form.setFieldValue(`raw_material.${index}.raw_material`, newValue)

@@ -33,5 +33,6 @@ yarn-error.log*
 
 # env
 .env
+.env.*
 # Turborepo
 .turbo
