@@ -19,6 +19,10 @@ export type FilterProduct = {
   description?: string
   set_order_number?: boolean
   order_number?: number
+  set_is_active_product?: boolean
+  is_active_product?: boolean
+  set_is_active_price?: boolean
+  is_active_price?: boolean
 }
 
 export type Product = {
@@ -245,6 +249,10 @@ export const initialFilter: BaseRequest<FilterProduct> = {
     description: '',
     set_order_number: false,
     order_number: 0,
+    set_is_active_product: true,
+    is_active_product: true,
+    set_is_active_price: false,
+    is_active_price: false,
   },
   limit: 25,
   page: 1,
