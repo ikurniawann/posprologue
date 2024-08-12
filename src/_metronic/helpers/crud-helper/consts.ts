@@ -75,6 +75,7 @@ const QUERIES = {
     'production-raw-material-in-house-summary-process',
   PRODUCTION_RAW_MATERIAL_IN_HOUSE_SUMMARY_FINISHED:
     'production-raw-material-in-house-summary-finished',
+  IN_HOUSE_RAW_MATERIAL: 'in-house-raw-material',
   PRODUCT_BOM_LIST: 'product-bom-list',
   MODIFIER_BOM_LIST: 'modifier-bom-list',
   RAW_MATERIAL_BOM_LIST: 'raw-material-bom-list',
@@ -82,7 +83,7 @@ const QUERIES = {
   SUBSCRIPTION_HISTORY: 'subscription',
   SUBSCRIPTION_HISTORY_CUSTOMER: 'subscription-customer',
   WALLET_CUSTOMER: 'wallet-customer',
-  WALLET_HISTORY: 'wallet-hisory'
+  WALLET_HISTORY: 'wallet-hisory',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'

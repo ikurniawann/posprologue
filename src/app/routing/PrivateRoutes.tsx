@@ -166,6 +166,9 @@ const PrivateRoutes = () => {
         '../modules/production-raw-material-in-house-process/ProductionRawMaterialInHouseProcessPage'
       )
   )
+  const InHouseRawMaterialPage = lazy(
+    () => import('../modules/in-house-raw-material/InHouseRawMaterialPage')
+  )
 
   return (
     <Routes>
@@ -273,9 +276,11 @@ const PrivateRoutes = () => {
               <ProductionRawMaterialInHousePage />
               <ProductionRawMaterialInHouseProcessPage />
               <BmoRawMaterialPage />
+              <InHouseRawMaterialPage />
             </SuspensedView>
           }
         />
+
         <Route
           path='product/*'
           element={
