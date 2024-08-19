@@ -11,21 +11,13 @@ import RawMaterialRowForm from './RawMaterialRowForm'
 import {getRawMaterialBomByRawMaterialId} from '../../core/_request'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 
-const RawMaterialRow = lazy(() => import('./RawMaterialRow'))
-
 const CogManufacturedAverageTable = () => {
   const form = useFormikContext<any>()
   const {values, errors, handleBlur, handleChange, setFieldValue} = form
   const {pathname} = useLocation()
   const isReadOnly = useMemo(() => {
-    return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
+    return pathname.startsWith('/raw-material/in-house-raw-material/detail')
   }, [pathname])
-
-  useEffect(() => {
-    if (values?.averages?.length) {
-      console.log({averages: values.averages})
-    }
-  }, [values.averages])
 
   return (
     <>
@@ -39,12 +31,13 @@ const CogManufacturedAverageTable = () => {
             <th>Raw Material</th>
             <th className='w-150px'>Quantity</th>
             <th className='w-150px'>Subtotal</th>
+            {!isReadOnly && <th className='w-100px'>Action</th>}
           </tr>
         </thead>
         <tbody>
           <FieldArray
             name='averages'
-            render={({push}) => (
+            render={({push, remove}) => (
               <>
                 <AverageForm
                   onSubmit={(values) => {
@@ -62,6 +55,22 @@ const CogManufacturedAverageTable = () => {
                         {raw?.quantity || ''} {raw?.unit_large_name || ''}
                       </td>
                       <td>{formatRupiah(subtotal || 0)}</td>
+                      {!isReadOnly && (
+                        <td>
+                          <button
+                            type='button'
+                            className='btn btn-danger'
+                            onClick={() => {
+                              const copyDeleted = values.bomDeleted?.slice(0) || []
+                              copyDeleted.push(raw)
+                              setFieldValue('bomDeleted', copyDeleted)
+                              remove(index)
+                            }}
+                          >
+                            Delete
+                          </button>
+                        </td>
+                      )}
                     </tr>
                   )
                 })}
@@ -123,6 +132,7 @@ const AverageForm = ({onSubmit}: Props) => {
           </div>
         </div>
       </td>
+      <td></td>
       <td>
         <button
           className='btn btn-primary w-100'
@@ -137,7 +147,7 @@ const AverageForm = ({onSubmit}: Props) => {
             //   raw_material: form.raw_material,
             //   qty: form.quantity,
             // })
-            onSubmit(form)
+            onSubmit({__isNew__: true, ...form})
             setForm({raw_material: null, quantity: ''})
           }}
         >

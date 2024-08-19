@@ -3,13 +3,12 @@ import {Suspense, lazy, useMemo, useState} from 'react'
 import {CogManufacturedCompositionTable} from './CogManufacturedCompositionTable'
 import CogManufacturedOverhead from './CogManufacturedOverhead'
 import {useLocation} from 'react-router-dom'
-import {formatRupiah} from '@/app/utils'
-// import {CogManufacturedAverageTable} from './CogManufacturedAverageTable'
-const CogManufacturedAverageTable = lazy(() => import('./CogManufacturedAverageTable'))
+import {formatIntl, formatRupiah} from '@/app/utils'
+import CogManufacturedAverageTable from './CogManufacturedAverageTable'
 
 export const hppStatuses = {
-  composition: 'composition-each-raw-material',
-  average: 'average-of-overall-composition',
+  composition: 'composition',
+  average: 'base on supplier',
 }
 
 function CogManufactured() {
@@ -22,6 +21,29 @@ function CogManufactured() {
   const isReadOnly = useMemo(() => {
     return pathname.startsWith('/raw-material/in-house-raw-material/detail')
   }, [pathname])
+
+  const overhead = useMemo(() => {
+    if (values?.overhead?.length) {
+      const totalOverhead = values?.overhead?.reduce((sum, item) => {
+        sum += Number(item?.cost || '0')
+
+        return sum
+      }, 0)
+
+      const totalQtyRawMaterial = values?.raw_material?.reduce((sum, item) => {
+        sum += Number(item?.qty || '0')
+
+        return sum
+      }, 0)
+
+      const calculatedOverhead = totalOverhead / totalQtyRawMaterial
+
+      // overhead = Math.round(calculatedOverhead)
+      return calculatedOverhead
+    }
+
+    return 0
+  }, [values])
 
   return (
     <div>
@@ -127,13 +149,21 @@ function CogManufactured() {
                     return (
                       <tr>
                         <td className='w-40px'>{index + 1}</td>
-                        <td>{raw?.raw_material_name || ''}</td>
-                        <td className='w-150px'>{formatRupiah(raw?.price || 0)}</td>
-                        <td className='w-150px'>{raw?.qty_requirement || 0}</td>
-                        <td className='w-150px'>{formatRupiah(raw?.subtotal_requirement || 0)}</td>
-                        <td className='w-150px'>{formatRupiah(raw?.qty_sent || 0)}</td>
-                        <td className='w-150px'>{raw?.qty_outstanding || 0}</td>
-                        <td className='w-150px'>{formatRupiah(raw?.subtotal_outstanding || 0)}</td>
+                        <td>{raw?.raw_material?.label || ''}</td>
+                        <td className='w-150px'>
+                          {formatRupiah(raw?.raw_material?.raw?.price || 0)}
+                        </td>
+                        <td className='w-150px'>{raw?.raw_material?.raw?.qty_requirement || 0}</td>
+                        <td className='w-150px'>
+                          {formatRupiah(raw?.raw_material?.raw?.subtotal_requirement || 0)}
+                        </td>
+                        <td className='w-150px'>
+                          {formatRupiah(raw?.raw_material?.raw?.qty_sent || 0)}
+                        </td>
+                        <td className='w-150px'>{raw?.raw_material?.raw?.qty_outstanding || 0}</td>
+                        <td className='w-150px'>
+                          {formatRupiah(raw?.raw_material?.raw?.subtotal_outstanding || 0)}
+                        </td>
                       </tr>
                     )
                   })}
@@ -167,9 +197,9 @@ function CogManufactured() {
                   {values.overhead?.map((x, index) => (
                     <tr>
                       <td>{index + 1}</td>
-                      <td>{x?.overhead_name || ''}</td>
-                      <td>{formatRupiah(x?.overhead_cost_perqty || 0)}</td>
-                      <td>{formatRupiah(x?.total_overhead_cost || 0)}</td>
+                      <td>{x?.overhead?.label || ''}</td>
+                      <td>{formatIntl({num: overhead})}</td>
+                      <td>{formatRupiah(x?.from_details?.total_overhead_cost || 0)}</td>
                     </tr>
                   ))}
                 </tbody>

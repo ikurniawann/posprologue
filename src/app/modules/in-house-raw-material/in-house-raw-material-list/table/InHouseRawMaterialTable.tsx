@@ -12,7 +12,7 @@ import {InHouseRawMaterialListPagination} from '../components/pagination/InHouse
 import {productionRawMaterialInHouseColumns} from './columns/_columns'
 import {useQuery} from 'react-query'
 import {useInHouseRawMaterialRequest} from '../../core/_store'
-import {getInHouseList, getProductionInHouseRawMaterialList} from '../../core/_request'
+import {getInHouseList} from '../../core/_request'
 import {useAuth} from '@/app/modules/auth'
 
 const InHouseRawMaterialTable = () => {

@@ -22,65 +22,6 @@ const RAW_MATERIAL_BOM_BY_RAW_MATERIAL_ID = `${RAW_MATERIAL_SERVICE}/raw-materia
 const IN_HOUSE_RAW_MATERIAL = `${RAW_MATERIAL_SERVICE}/po-in-house/raw-material`
 const IN_HOUSE_RAW_MATERIAL_LIST = `${RAW_MATERIAL_SERVICE}/po-in-house/raw-material/list`
 
-export const getProductionInHouseRawMaterialList = (
-  body: BaseRequest<FilterInHouseRawMaterial>
-): Promise<InHouseRawMaterialResponse> => {
-  return axios
-    .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_LIST}`, body)
-    .then((d: AxiosResponse<InHouseRawMaterialResponse>) => d.data)
-}
-
-export const createProductionInHouseRawMaterial = (body: any): Promise<any> => {
-  return axios
-    .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_CREATE}`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-export const getProductionInHouseRawMaterialDetail = (
-  id: string
-): Promise<InHouseRawMaterialDetailResponse> => {
-  return axios
-    .get(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_CREATE}/${id}`)
-    .then((d: AxiosResponse<InHouseRawMaterialDetailResponse>) => d.data)
-}
-
-export const updateProductionInHouseRawMaterial = (id: string, body: any): Promise<any> => {
-  return axios
-    .put(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_CREATE}/${id}/production`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-export const deleteProductionInHouseRawMaterial = (id: string): Promise<any> => {
-  return axios
-    .delete(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_CREATE}/${id}/production`)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-// details
-export const getProductionInHouseRawMaterialProductDetail = (body: any): Promise<any> => {
-  return axios
-    .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_DETAIL}/list`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-export const createProductionInHouseRawMaterialDetail = (body: any): Promise<any> => {
-  return axios
-    .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_DETAIL}`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-export const updateProductionInHouseRawMaterialDetail = (body: any): Promise<any> => {
-  return axios
-    .put(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_DETAIL_UPDATE}`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
-export const deleteProductionInHouseRawMaterialDetail = (body: any): Promise<any> => {
-  return axios
-    .post(`${RAW_MATERIAL_SERVICE}${PRODUCTION_IN_HOUSE_RM_DETAIL_DELETE}`, body)
-    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
-}
-
 // summary
 export const summaryProcess = (body: any): Promise<InHouseRawMaterialProductSummaryResponse> => {
   return axios
@@ -117,4 +58,51 @@ export const getInHouseList = (body: any) => {
 
 export const getInHouse = (id: any) => {
   return axios.get(`${IN_HOUSE_RAW_MATERIAL}/${id}`).then((d) => d.data)
+}
+
+export const updateInHouse = (id: string, body: any) => {
+  return axios.put(`${IN_HOUSE_RAW_MATERIAL}/${id}`, body).then((d) => d.data)
+}
+
+export const deleteInHouse = (id: string) => {
+  return axios.delete(`${IN_HOUSE_RAW_MATERIAL}/${id}`).then((d) => d.data)
+}
+
+// detail
+export const createDetailInHouse = (body: any) => {
+  return axios.post(`${IN_HOUSE_RAW_MATERIAL}/detail`, body).then((d) => d.data)
+}
+
+export const updateDetailInHouse = (body: any) => {
+  return axios.put(`${IN_HOUSE_RAW_MATERIAL}/detail/update`, body).then((d) => d.data)
+}
+
+export const deleteDetailInHouse = (body: any) => {
+  return axios.delete(`${IN_HOUSE_RAW_MATERIAL}/detail/delete`, body).then((d) => d.data)
+}
+
+// bom
+export const createBom = (body: any) => {
+  return axios.post(`${IN_HOUSE_RAW_MATERIAL}/bom`, body).then((d) => d.data)
+}
+
+export const updateBom = (body: any) => {
+  return axios.put(`${IN_HOUSE_RAW_MATERIAL}/bom/update`, body).then((d) => d.data)
+}
+
+export const deleteBom = (body: any) => {
+  return axios.delete(`${IN_HOUSE_RAW_MATERIAL}/bom/delete`, {data: body}).then((d) => d.data)
+}
+
+// overhead
+export const createOverhead = (body: any) => {
+  return axios.post(`${IN_HOUSE_RAW_MATERIAL}/overhead`, body).then((d) => d.data)
+}
+
+export const updateOverhead = (body: any) => {
+  return axios.put(`${IN_HOUSE_RAW_MATERIAL}/overhead/update`, body).then((d) => d.data)
+}
+
+export const deleteOverhead = (body: any) => {
+  return axios.delete(`${IN_HOUSE_RAW_MATERIAL}/overhead/delete`, {data: body}).then((d) => d.data)
 }
