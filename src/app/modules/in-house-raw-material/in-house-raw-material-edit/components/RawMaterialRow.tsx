@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import DropdownRawMaterial from './DropdownRawMaterial'
 import {useFormikContext} from 'formik'
 import {useMemo} from 'react'
-import {formatRupiah} from '@/app/utils'
+import {formatIntl, formatRupiah} from '@/app/utils'
 import {hppStatuses} from './CogManufactured'
 
 const RawMaterialRow = ({raw, remove, index}) => {
@@ -58,8 +58,8 @@ const RawMaterialRow = ({raw, remove, index}) => {
       <td className='w-150px'>
         <span>{formatRupiah(raw?.raw_material?.raw?.price || 0)}</span>
       </td>
-      <td className='w-150px'>{formatRupiah(averageBomValue || 0)}</td>
-      <td className='w-150px'>{formatRupiah(overheadValue || 0)}</td>
+      <td className='w-150px'>{formatIntl({num: averageBomValue || 0, fraction: 2})}</td>
+      <td className='w-150px'>{formatIntl({num: overheadValue || 0, fraction: 2})}</td>
       <td className='w-200px'>
         <span>
           {values?.raw_material?.[index]?.qty || 0}{' '}

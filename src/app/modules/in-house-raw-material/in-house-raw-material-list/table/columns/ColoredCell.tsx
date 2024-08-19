@@ -8,7 +8,6 @@ type Props = {
 
 const ColoredCell: FC<Props> = ({status, className}) => {
   const color = useMemo(() => {
-    console.log({status})
     switch (status?.toLowerCase()) {
       case 'low':
       case 'draft':

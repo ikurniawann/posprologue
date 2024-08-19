@@ -1,6 +1,6 @@
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {formatRupiah} from '@/app/utils'
+import {formatIntl, formatRupiah} from '@/app/utils'
 import {FieldArray, useFormikContext} from 'formik'
 import {lazy, useMemo} from 'react'
 import {Link, useLocation} from 'react-router-dom'
@@ -8,8 +8,7 @@ import DropdownRawMaterial from './DropdownRawMaterial'
 import clsx from 'clsx'
 import {KTIcon} from '@/_metronic/helpers'
 import RawMaterialRowForm from './RawMaterialRowForm'
-
-const RawMaterialRow = lazy(() => import('./RawMaterialRow'))
+import RawMaterialRow from './RawMaterialRow'
 
 const InHouseRawMaterialFormTable = () => {
   const form = useFormikContext<any>()
@@ -45,6 +44,26 @@ const InHouseRawMaterialFormTable = () => {
             </thead>
             <tbody>
               {form?.values?.raw_material?.map((raw, index) => {
+                let overhead = 0
+                if (values?.overhead?.length) {
+                  const totalOverhead = values?.overhead?.reduce((sum, item) => {
+                    sum += Number(item?.cost || '0')
+
+                    return sum
+                  }, 0)
+
+                  const totalQtyRawMaterial = values?.raw_material?.reduce((sum, item) => {
+                    sum += Number(item?.qty || '0')
+
+                    return sum
+                  }, 0)
+
+                  const calculatedOverhead = totalOverhead / totalQtyRawMaterial
+
+                  // overhead = Math.round(calculatedOverhead)
+                  overhead = calculatedOverhead
+                  console.log({overhead})
+                }
                 return (
                   <tr>
                     <td>{index + 1}</td>
@@ -53,9 +72,7 @@ const InHouseRawMaterialFormTable = () => {
                       {formatRupiah(raw.raw_material?.raw?.price || 0)}
                     </td>
                     <td className='w-225px'>{formatRupiah(raw.raw_material?.raw?.bom || 0)}</td>
-                    <td className='w-225px'>
-                      {formatRupiah(raw.raw_material?.raw?.overhead || 0)}
-                    </td>
+                    <td className='w-225px'>{formatIntl({num: overhead || 0})}</td>
                     <td className='w-225px'>{`${formatRupiah(raw.raw_material?.raw?.qty || 0)} ${
                       raw.raw_material?.raw?.unit_large_name
                     }`}</td>

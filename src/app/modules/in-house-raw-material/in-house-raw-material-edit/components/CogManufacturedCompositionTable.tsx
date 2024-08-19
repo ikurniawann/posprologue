@@ -12,8 +12,6 @@ import {getRawMaterialBomByRawMaterialId} from '../../core/_request'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useAuth} from '@/app/modules/auth'
 
-const RawMaterialRow = lazy(() => import('./RawMaterialRow'))
-
 const CogManufacturedCompositionTable = () => {
   const auth = useAuth()
 
@@ -46,7 +44,6 @@ const CogManufacturedCompositionTable = () => {
             })
           )
 
-          console.log({resArr})
           return resArr || []
         } catch (error) {
           return []
@@ -56,7 +53,6 @@ const CogManufacturedCompositionTable = () => {
       }
       const ids = values?.raw_material?.map((raw) => raw?.raw_material?.value)
       const datas: any[] = (await getBoms(ids)) || []
-      console.log({datas})
       const copyRawMaterial: any[] = values.raw_material
       const copyBoms: any[] = []
       let i = 0
@@ -74,6 +70,7 @@ const CogManufacturedCompositionTable = () => {
       setFieldValue(
         'averages',
         copyBoms.map((x) => ({
+          __isNew__: true,
           raw_material: {
             raw: {
               ...x,

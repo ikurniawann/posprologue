@@ -13,6 +13,7 @@ declare type InHouseRawMaterial = {
   total_cost_custom?: number
   grand_total?: number
   status_po?: string
+  status_po_hpp?: string
   remarks?: string
   po_detail?: PoDetail[]
   po_detail_bom?: PoDetailBOM[]

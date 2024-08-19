@@ -7,11 +7,6 @@ import {useEffect, useMemo, useState} from 'react'
 import {useMutation, useQuery, useQueryClient} from 'react-query'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-// import {
-//   createInHouseRawMaterial,
-//   getInHouseRawMaterialById,
-//   updateInHouseRawMaterial,
-// } from '../../core/_requests'
 import {toast} from 'react-toastify'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {priorities} from '../../core/_dummy'
@@ -26,15 +21,18 @@ import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown
 import moment from 'moment'
 import clsx from 'clsx'
 import {
+  createBom,
+  createDetailInHouse,
   createInHouse,
-  createProductionInHouseRawMaterial,
-  createProductionInHouseRawMaterialDetail,
-  deleteProductionInHouseRawMaterialDetail,
+  createOverhead,
+  deleteBom,
+  deleteDetailInHouse,
+  deleteOverhead,
   getInHouse,
-  getProductionInHouseRawMaterialDetail,
-  getProductionInHouseRawMaterialProductDetail,
-  updateProductionInHouseRawMaterial,
-  updateProductionInHouseRawMaterialDetail,
+  updateBom,
+  updateDetailInHouse,
+  updateInHouse,
+  updateOverhead,
 } from '../../core/_request'
 import {
   initialFilterProductionDetails,
@@ -42,7 +40,7 @@ import {
   InHouseRawMaterialProductDetailResponse,
 } from '../../core/_models'
 import {capitalizeEachWord, formatRupiah} from '@/app/utils'
-import CogManufactured from './CogManufactured'
+import CogManufactured, {hppStatuses} from './CogManufactured'
 import {useAuth} from '@/app/modules/auth'
 
 const collectionScheme = Yup.object().shape({
@@ -82,7 +80,7 @@ const collectionInitialValue = {
   priority: null,
   date: moment(),
   due_date: moment(),
-  hpp_status: 'composition-each-raw-material',
+  hpp_status: 'composition',
   description: '',
   averages: [],
   overhead: [],
@@ -140,7 +138,6 @@ const InHouseRawMaterialForm = () => {
   const {data: productionData} = useQuery<InHouseRawMaterialDetailResponse>(
     `${QUERIES.IN_HOUSE_RAW_MATERIAL}-${id}`,
     () => {
-      console.log('kesini')
       return getInHouse(id || '')
     },
     {enabled: enabledQuery}
@@ -157,14 +154,14 @@ const InHouseRawMaterialForm = () => {
   const {mutate: createProduction, isLoading: createProductionLoading} = useMutation(
     ['create-production'],
     (data: any) => {
-      return createProductionInHouseRawMaterial(data)
+      return createInHouse(data)
     },
     {
       onSuccess: (res: any) => {
         if (res?.response?.code === RESP.SUCCESS) {
           queryClient.invalidateQueries([])
-          toast.success('Production In House Raw Material berhasil dibuat')
-          navigate('/raw-material/production-raw-material-in-house/list')
+          toast.success('In House Raw Material berhasil dibuat')
+          navigate('/raw-material/in-house-raw-material/list')
         }
       },
       onError: (err) => {
@@ -176,14 +173,14 @@ const InHouseRawMaterialForm = () => {
   const {mutate: updateProduction, isLoading: updateProductionLoading} = useMutation(
     ['update-production'],
     (data: any) => {
-      return updateProductionInHouseRawMaterial(data.id, data)
+      return updateInHouse(data.id, data)
     },
     {
       onSuccess: (res: any) => {
         if (res?.response?.code === RESP.SUCCESS) {
           queryClient.invalidateQueries([])
-          toast.success('Production In House Raw Material berhasil diubah')
-          navigate('/raw-material/production-raw-material-in-house/list')
+          toast.success('In House Raw Material berhasil diubah')
+          navigate('/raw-material/in-house-raw-material/list')
         }
       },
       onError: (err) => {
@@ -198,6 +195,22 @@ const InHouseRawMaterialForm = () => {
     isInitialValid: false,
     validateOnChange: true,
     onSubmit: async (values: any) => {
+      // overhead
+      const totalOverhead = values?.overhead?.reduce((sum, item) => {
+        sum += Number(item?.cost || '0')
+
+        return sum
+      }, 0)
+
+      const totalQtyRawMaterial = values?.raw_material?.reduce((sum, item) => {
+        sum += Number(item?.qty || '0')
+
+        return sum
+      }, 0)
+
+      const calculatedOverhead = totalOverhead / totalQtyRawMaterial
+      const overhead = Math.round(calculatedOverhead)
+
       const body: any = {
         outlet_id: values?.outlet?.value,
         outlet_name: values?.outlet?.label,
@@ -205,11 +218,27 @@ const InHouseRawMaterialForm = () => {
         pic_name: values?.pic?.label,
         start_date: moment(values?.date?.toISOString()).format('yyyy-MM-DD HH:mm:ss'),
         due_date: moment(values?.due_date?.toISOString()).format('yyyy-MM-DD HH:mm:ss'),
-        // delivery_date: values?.delivery_date?.toISOString(),
         remarks: values?.description,
         status_po: 'draft',
-        total_cost_custom: 0,
+        total_cost_custom: parseInt(values?.total_cost_custom) || 0,
+        status_po_hpp: values?.hpp_status,
         details: values?.raw_material?.map((raw: any) => {
+          let bom
+          if (values?.hpp_status === hppStatuses.composition) {
+            bom = raw?.raw_material?.raw?.bom
+          } else {
+            const totalAverages = values?.averages?.reduce((sum, x) => {
+              sum += raw?.raw_material?.raw?.price * parseInt(raw?.quantity)
+              return sum
+            }, 0)
+
+            const totalRawMaterial = values?.raw_material?.reduce((sum, x) => {
+              sum += parseInt(x.qty)
+              return sum
+            }, 0)
+
+            bom = totalAverages / totalRawMaterial
+          }
           return {
             raw_material_id: raw?.raw_material?.value,
             raw_material_name: raw?.raw_material?.label,
@@ -218,8 +247,9 @@ const InHouseRawMaterialForm = () => {
             unit_large_name: raw?.raw_material?.raw?.large_unit_name,
             qty: Number(raw?.qty),
             conversion: raw?.raw_material?.raw?.conversion,
-            bom: 0,
-            overhead: 0,
+            bom,
+            overhead,
+            price: raw?.raw_material?.raw?.price,
           }
         }),
         bom:
@@ -235,51 +265,230 @@ const InHouseRawMaterialForm = () => {
             qty_sent: 0,
             qty_outstanding: 0,
           })) || [],
-        overhead:
-          values?.hpp_status === 'average-of-overall-composition'
-            ? values?.overhead?.map((x) => {
-                let overheadCost = 0
-                if (values?.overhead?.length) {
-                  const totalOverhead = values?.overhead?.reduce((sum, item) => {
-                    sum += Number(item?.cost || '0')
-
-                    return sum
-                  }, 0)
-
-                  const totalQtyRawMaterial = values?.raw_material?.reduce((sum, item) => {
-                    sum += Number(item?.qty || '0')
-
-                    return sum
-                  }, 0)
-
-                  const calculatedOverhead = totalOverhead / totalQtyRawMaterial
-
-                  overheadCost = Math.round(calculatedOverhead)
-                }
-                return {
-                  overhead_id: x.overhead?.value,
-                  overhead_name: x.overhead?.label,
-                  overhead_cost_perqty: overheadCost || 0,
-                  total_overhead_cost: parseInt(x.cost || 0),
-                }
-              })
-            : [],
+        overhead: values?.overhead?.map((x) => {
+          return {
+            overhead_id: x.overhead?.value,
+            overhead_name: x.overhead?.label,
+            overhead_cost_perqty: overhead || 0,
+            total_overhead_cost: parseInt(x.cost || 0),
+          }
+        }),
       }
 
-      createInHouse(body)
-        .then((data) => {
-          if (data?.response?.code === RESP.SUCCESS) {
-            queryClient.invalidateQueries([])
-            toast.success('In House Raw Material berhasil dibuat')
-            navigate('/raw-material/in-house-raw-material/list')
-          }
-        })
-        .catch((e) => console.error(e))
+      if (!id) {
+        createProduction(body)
+
+        return
+      }
+
+      const updateBody: any = {
+        id,
+        outlet_id: values?.outlet?.value,
+        outlet_name: values?.outlet?.label,
+        pic_id: values?.pic?.value,
+        pic_name: values?.pic?.label,
+        start_date: moment(values?.date?.toISOString()).format('yyyy-MM-DD HH:mm:ss'),
+        due_date: moment(values?.due_date?.toISOString()).format('yyyy-MM-DD HH:mm:ss'),
+        remarks: values?.description,
+        status_po: 'draft',
+        total_cost_custom: 0,
+        status_po_hpp: values?.hpp_status,
+        grandtotal: values?.grand_total,
+      }
+
+      // details
+      const toCreate: any[] = [],
+        toUpdate: any[] = [],
+        toDelete: any[] = []
+      for (let raw of values?.raw_material) {
+        let bom
+        if (values?.hpp_status === hppStatuses.composition) {
+          bom = raw?.raw_material?.raw?.bom
+        } else {
+          const totalAverages = values?.averages?.reduce((sum, x) => {
+            sum += raw?.raw_material?.raw?.price * parseInt(raw?.quantity)
+            return sum
+          }, 0)
+
+          const totalRawMaterial = values?.raw_material?.reduce((sum, x) => {
+            sum += parseInt(x.qty)
+            return sum
+          }, 0)
+
+          bom = totalAverages / totalRawMaterial
+        }
+        // check if there is a new item
+        if (raw?.__isNew__) {
+          toCreate.push({
+            raw_material_id: raw?.raw_material?.value,
+            raw_material_name: raw?.raw_material?.label,
+            qty: Number(raw?.qty),
+            unit_type: 'small',
+            unit_large_id: raw.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw.raw_material?.raw?.large_unit_name,
+            conversion: raw.raw_material?.raw?.conversion,
+            bom,
+            overhead,
+          })
+        } else {
+          toUpdate.push({
+            // load data from get by id parent details (to ensure previous data like total_bom still exist)
+            ...raw?.from_details,
+            ...raw?.raw_material?.raw,
+            po_detail_guid: raw?.guid,
+            unit_large_id: raw.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw.raw_material?.raw?.large_unit_name,
+            // guid: raw.guid,
+            qty: Number(raw?.qty),
+            bom,
+            overhead,
+          })
+        }
+      }
+
+      if (values?.deleted) {
+        for (let deleted of values.deleted) {
+          toDelete.push(deleted?.guid)
+        }
+      }
+
+      const promises: any = []
+      if (toCreate.length) {
+        promises.push(createDetailInHouse({po_in_house_number: id, details: toCreate}))
+      }
+
+      if (toUpdate.length) {
+        promises.push(updateDetailInHouse({update: toUpdate}))
+      }
+
+      if (toDelete.length) {
+        promises.push(deleteDetailInHouse({delete: toDelete}))
+      }
+
+      // bom
+      const toCreateBom: any[] = [],
+        toUpdateBom: any[] = [],
+        toDeleteBom: any[] = []
+      for (let raw of values?.averages) {
+        // check if there is a new item
+        if (raw?.__isNew__) {
+          toCreateBom.push({
+            raw_material_id: raw?.raw_material?.value,
+            raw_material_name: raw?.raw_material?.label,
+            unit_large_id: raw?.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw?.raw_material?.raw?.large_unit_name,
+            unit_type: 'small',
+            conversion: raw?.raw_material?.raw?.conversion,
+            price: raw?.raw_material?.raw?.price || 0,
+            qty_requirement: parseInt(raw?.quantity || 0),
+            qty_sent: 0,
+            qty_outstanding: 0,
+          })
+        } else {
+          toUpdateBom.push({
+            // load data from get by id parent details (to ensure previous data like total_bom still exist)
+            ...raw?.from_details,
+            ...raw?.overhead?.raw,
+            po_detail_bom_guid: raw?.guid,
+            raw_material_id: raw?.raw_material?.value,
+            raw_material_name: raw?.raw_material?.label,
+            unit_large_id: raw?.raw_material?.raw?.large_unit_id,
+            unit_large_name: raw?.raw_material?.raw?.large_unit_name,
+            unit_type: 'small',
+            conversion: raw?.raw_material?.raw?.conversion,
+            price: raw?.raw_material?.raw?.price || 0,
+            qty_requirement: parseInt(raw?.quantity || 0),
+            qty_sent: 0,
+            qty_outstanding: 0,
+          })
+        }
+      }
+
+      if (values?.bomDeleted) {
+        for (let deleted of values.bomDeleted) {
+          toDeleteBom.push(deleted?.guid)
+        }
+      }
+
+      console.log({toCreateBom, toUpdateBom, toDeleteBom})
+
+      const promisesBom: any = []
+      if (toCreateBom.length) {
+        promisesBom.push(createBom({po_in_house_number: id, po_detail_bom: toCreateBom}))
+      }
+
+      if (toUpdateBom.length) {
+        promisesBom.push(updateBom({update: toUpdateBom}))
+      }
+
+      if (toDeleteBom.length) {
+        promisesBom.push(deleteBom({delete: toDeleteBom}))
+      }
+
+      // overhead
+      const toCreateOverhead: any[] = [],
+        toUpdateOverhead: any[] = [],
+        toDeleteOverhead: any[] = []
+      for (let raw of values?.overhead) {
+        // check if there is a new item
+        if (raw?.__isNew__) {
+          toCreateOverhead.push({
+            overhead_id: raw?.overhead?.value,
+            overhead_name: raw?.overhead?.label,
+            overhead_cost_perqty: overhead,
+            total_overhead_cost: parseInt(raw.cost || '0'),
+          })
+        } else {
+          toUpdateOverhead.push({
+            // load data from get by id parent details (to ensure previous data like total_bom still exist)
+            ...raw?.from_details,
+            ...raw?.overhead?.raw,
+            po_detail_overhead_id: raw?.guid,
+            overhead_id: raw?.overhead?.value,
+            overhead_name: raw?.overhead?.label,
+            overhead_cost_perqty: overhead,
+            total_overhead_cost: parseInt(raw?.cost || '0'),
+          })
+        }
+      }
+
+      if (values?.overheadDeleted) {
+        for (let deleted of values.overheadDeleted) {
+          toDeleteOverhead.push(deleted?.guid)
+        }
+      }
+
+      const promisesOverhead: any = []
+      if (toCreateOverhead.length) {
+        promisesOverhead.push(
+          createOverhead({po_in_house_number: id, po_detail_overhead: toCreateOverhead})
+        )
+      }
+
+      if (toUpdateOverhead.length) {
+        promisesOverhead.push(updateOverhead({update: toUpdateOverhead}))
+      }
+
+      if (toDeleteOverhead.length) {
+        promisesOverhead.push(deleteOverhead({delete: toDeleteOverhead}))
+      }
+
+      console.log({toCreateBom, toUpdateBom, toDeleteBom})
+
+      await Promise.all([...promises, ...promisesBom, ...promisesOverhead])
+
+      updateProduction(updateBody)
+      // console.log({updateBody, toCreate, toUpdate, toDelete})
+      // console.log('overhead')
+      // console.log({toCreateOverhead, toUpdateOverhead, toDeleteOverhead})
+      // console.log('bom')
+      // console.log({toCreateBom, toUpdateBom, toDeleteBom})
     },
   })
 
   const {values, errors, handleSubmit, setValues, setFieldValue, handleChange} =
     productionRawMaterialInHouseForm
+  console.log({values})
 
   useEffect(() => {
     if (!id && currentUser) {
@@ -299,6 +508,8 @@ const InHouseRawMaterialForm = () => {
         date: moment(data?.start_date),
         due_date: moment(data?.due_date),
         description: data?.remarks || '',
+        hpp_status: data?.status_po_hpp,
+        grand_total: data?.grand_total,
         raw_material: data?.po_detail?.map((x) => ({
           // parent_guid: x.id_production_raw_material_in_house,
           guid: x.guid,
@@ -308,10 +519,50 @@ const InHouseRawMaterialForm = () => {
             label: x.raw_material_name,
             value: x.raw_material_id,
           },
-          // qty: x.target_qty,
+          qty: x.qty,
         })),
-        averages: data?.po_detail_bom,
-        overhead: data?.po_detail_overhead,
+        /**
+         * komposisi dia get dari bom nya raw material, setelah ke get dia langsung otomatis prepare buat baru,
+         * jadi otomatis ke-delete ketika di update. supaya tidak membingungkan ketika hit update bom-nya,
+         * soalnya terikat hpp_status.
+         */
+        averages:
+          data?.status_po_hpp === hppStatuses.average
+            ? data?.po_detail_bom?.map((x) => ({
+                guid: x.guid,
+                from_details: x,
+                raw_material: {
+                  raw: {...x},
+                  label: x.raw_material_name,
+                  value: x.raw_material_id,
+                },
+                unit_large_name: x.unit_large_name,
+                quantity: x.qty_requirement,
+              }))
+            : [],
+        bomDeleted:
+          data?.status_po_hpp === hppStatuses.composition
+            ? data?.po_detail_bom?.map((x) => ({
+                guid: x.guid,
+                from_details: x,
+                raw_material: {
+                  raw: {...x},
+                  label: x.raw_material_name,
+                  value: x.raw_material_id,
+                },
+                unit_large_name: x.unit_large_name,
+                quantity: x.qty_requirement,
+              }))
+            : [],
+        overhead: data?.po_detail_overhead?.map((x) => ({
+          guid: x.guid,
+          from_details: x,
+          overhead: {
+            label: x.overhead_name,
+            value: x.overhead_id,
+          },
+          cost: x.total_overhead_cost,
+        })),
       })
     }
   }, [productionData])
@@ -416,6 +667,7 @@ const InHouseRawMaterialForm = () => {
                     isDisabled={isReadOnly}
                     loadOptions={loadOutlet}
                     value={values.outlet}
+                    useBody
                     onChange={(newValue) => setFieldValue('outlet', newValue)}
                   />
                 </div>
@@ -426,6 +678,7 @@ const InHouseRawMaterialForm = () => {
                     isDisabled={isReadOnly}
                     loadOptions={loadPic}
                     value={values.pic}
+                    useBody
                     onChange={(newValue) => setFieldValue('pic', newValue)}
                   />
                 </div>
@@ -560,10 +813,11 @@ const InHouseRawMaterialForm = () => {
             <div className='card-body pb-3'>
               <div className='row'>
                 <div className='col-12'>
-                  <label className='form-label'>Total Cost Custom</label>
+                  <label className='form-label'>Other Cost</label>
                   <InputGroup
-                    placeholder='Total cost custom'
+                    placeholder='Other cost'
                     value={values.total_cost_custom}
+                    disabled={isReadOnly}
                     onChange={(e) => {
                       try {
                         parseInt(e.target.value)

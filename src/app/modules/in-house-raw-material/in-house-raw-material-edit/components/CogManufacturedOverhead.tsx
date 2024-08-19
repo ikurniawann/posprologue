@@ -19,7 +19,7 @@ const CogManufacturedOverhead = () => {
   const {values, errors, handleBlur, handleChange, setFieldValue} = form
   const {pathname} = useLocation()
   const isReadOnly = useMemo(() => {
-    return pathname.startsWith('/raw-material/production-raw-material-in-house/detail')
+    return pathname.startsWith('/raw-material/in-house-raw-material/detail')
   }, [pathname])
 
   const {hpp_status} = values
@@ -39,12 +39,13 @@ const CogManufacturedOverhead = () => {
             <th className='w-40px'>No</th>
             <th>Name</th>
             <th className='w-150px'>Cost</th>
+            {!isReadOnly && <th className='w-100px'>Action</th>}
           </tr>
         </thead>
         <tbody>
           <FieldArray
             name='overhead'
-            render={({push}) => (
+            render={({push, remove}) => (
               <>
                 <AverageForm
                   onSubmit={(values) => {
@@ -54,7 +55,7 @@ const CogManufacturedOverhead = () => {
                 />
                 {values.overhead?.length === 0 && (
                   <tr>
-                    <td colSpan={3} align='center'>
+                    <td colSpan={isReadOnly ? 3 : 4} align='center'>
                       No Data
                     </td>
                   </tr>
@@ -65,6 +66,20 @@ const CogManufacturedOverhead = () => {
                       <td>{index + 1}</td>
                       <td>{raw?.overhead?.label || ''}</td>
                       <td>{formatRupiah(raw?.cost || 0)}</td>
+                      <td>
+                        <button
+                          type='button'
+                          className='btn btn-danger'
+                          onClick={() => {
+                            const copyDeleted = values.overheadDeleted?.slice(0) || []
+                            copyDeleted.push(raw)
+                            setFieldValue('overheadDeleted', copyDeleted)
+                            remove(index)
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </td>
                     </tr>
                   )
                 })}
@@ -137,7 +152,7 @@ const AverageForm = ({onSubmit}: Props) => {
             //   raw_material: form.raw_material,
             //   qty: form.quantity,
             // })
-            onSubmit(form)
+            onSubmit({__isNew__: true, ...form})
             setForm({overhead: null, cost: ''})
           }}
         >

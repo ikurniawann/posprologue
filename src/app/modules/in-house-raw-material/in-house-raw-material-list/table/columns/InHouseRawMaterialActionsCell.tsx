@@ -6,7 +6,7 @@ import {FC, useEffect, useMemo, useState} from 'react'
 import {useMutation, useQueryClient} from 'react-query'
 import {Link} from 'react-router-dom'
 import {toast} from 'react-toastify'
-import {deleteProductionInHouseRawMaterial} from '../../../core/_request'
+import {deleteInHouse} from '../../../core/_request'
 import {useInHouseRawMaterialRequest} from '../../../core/_store'
 
 type Props = {
@@ -26,14 +26,12 @@ const InHouseRawMaterialActionsCell: FC<Props> = ({id = 'asdf', status = 'draft'
 
   const {swal} = useSwal()
 
-  const deleteItem = useMutation(() => deleteProductionInHouseRawMaterial(id), {
+  const deleteItem = useMutation(() => deleteInHouse(id), {
     // 💡 response of the mutation is passed to onSuccess
     onSuccess: () => {
       // ✅ update detail view directly
-      queryClient.invalidateQueries([
-        `${QUERIES.PRODUCTION_RAW_MATERIAL_IN_HOUSE}-${JSON.stringify(state)}`,
-      ])
-      toast.success('Production In House berhasil dihapus')
+      queryClient.invalidateQueries([`${QUERIES.IN_HOUSE_RAW_MATERIAL}-${JSON.stringify(state)}`])
+      toast.success('In House Raw Material berhasil dihapus')
     },
   })
 
@@ -50,10 +48,7 @@ const InHouseRawMaterialActionsCell: FC<Props> = ({id = 'asdf', status = 'draft'
           </a>
         </Link>
         {isDraft && (
-          <Link
-            to={`/raw-material/production-raw-material-in-house/edit/${id}`}
-            className='link-primary'
-          >
+          <Link to={`/raw-material/in-house-raw-material/edit/${id}`} className='link-primary'>
             <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm'>
               <KTIcon iconName='pencil' className='fs-3 text-primary' />
             </a>
