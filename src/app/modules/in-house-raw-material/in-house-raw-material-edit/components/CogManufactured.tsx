@@ -146,6 +146,7 @@ function CogManufactured() {
                     </tr>
                   )}
                   {values?.averages?.map((raw, index) => {
+                    console.log({raw: raw?.raw_material?.raw})
                     return (
                       <tr>
                         <td className='w-40px'>{index + 1}</td>

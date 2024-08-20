@@ -510,6 +510,7 @@ const InHouseRawMaterialForm = () => {
         description: data?.remarks || '',
         hpp_status: data?.status_po_hpp,
         grand_total: data?.grand_total,
+        total_cost_custom: data?.total_cost_custom || 0,
         raw_material: data?.po_detail?.map((x) => ({
           // parent_guid: x.id_production_raw_material_in_house,
           guid: x.guid,
@@ -527,7 +528,7 @@ const InHouseRawMaterialForm = () => {
          * soalnya terikat hpp_status.
          */
         averages:
-          data?.status_po_hpp === hppStatuses.average
+          data?.status_po_hpp === hppStatuses.average || isReadOnly
             ? data?.po_detail_bom?.map((x) => ({
                 guid: x.guid,
                 from_details: x,
