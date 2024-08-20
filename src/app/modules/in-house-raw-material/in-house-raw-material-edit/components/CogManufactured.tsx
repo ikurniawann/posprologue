@@ -132,11 +132,8 @@ function CogManufactured() {
                     <th className='w-40px'>No</th>
                     <th>Raw Material</th>
                     <th>Price</th>
-                    <th>Quantity Requirement</th>
-                    <th>Subtotal Requirement</th>
-                    <th>Sent</th>
-                    <th>Outstanding Quantity</th>
-                    <th>Outstanding Subtotal</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -155,13 +152,6 @@ function CogManufactured() {
                           {formatRupiah(raw?.raw_material?.raw?.price || 0)}
                         </td>
                         <td className='w-150px'>{raw?.raw_material?.raw?.qty_requirement || 0}</td>
-                        <td className='w-150px'>
-                          {formatRupiah(raw?.raw_material?.raw?.subtotal_requirement || 0)}
-                        </td>
-                        <td className='w-150px'>
-                          {formatRupiah(raw?.raw_material?.raw?.qty_sent || 0)}
-                        </td>
-                        <td className='w-150px'>{raw?.raw_material?.raw?.qty_outstanding || 0}</td>
                         <td className='w-150px'>
                           {formatRupiah(raw?.raw_material?.raw?.subtotal_outstanding || 0)}
                         </td>
@@ -185,7 +175,6 @@ function CogManufactured() {
                   <tr>
                     <th className='w-40px'>No</th>
                     <th>Name</th>
-                    <th className='w-150px'>Cost Per Quantity</th>
                     <th className='w-150px'>Cost</th>
                   </tr>
                 </thead>
@@ -199,7 +188,6 @@ function CogManufactured() {
                     <tr>
                       <td>{index + 1}</td>
                       <td>{x?.overhead?.label || ''}</td>
-                      <td>{formatIntl({num: overhead})}</td>
                       <td>{formatRupiah(x?.from_details?.total_overhead_cost || 0)}</td>
                     </tr>
                   ))}
