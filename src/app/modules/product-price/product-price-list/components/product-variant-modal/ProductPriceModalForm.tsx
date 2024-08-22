@@ -252,12 +252,12 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
                 <th className='px-4'>
                   <label className='fw-bold'>Discount Outlet</label>
                 </th>
-                <th className='px-4'>
+                {/* <th className='px-4'>
                   <label className='fw-bold'>Discount Platform</label>
                 </th>
                 <th className='px-4'>
                   <label className='fw-bold'>Additional Platform</label>
-                </th>
+                </th> */}
                 <th className='px-4'>
                   <label className='fw-bold'>Sell Price</label>
                 </th>
@@ -303,7 +303,7 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
                       onBlur={() => calculateSellPrice(form)}
                     />
                   </td>
-                  <td className='p-4'>
+                  <td className='p-4 d-none'>
                     <input
                       value={formatRupiah(form.discount_platform)}
                       className='form-control py-2'
@@ -312,7 +312,7 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
                       onBlur={() => calculateSellPrice(form)}
                     />
                   </td>
-                  <td className='p-4'>
+                  <td className='p-4 d-none'>
                     <input
                       value={formatRupiah(form.additional_amount)}
                       className='form-control py-2'
