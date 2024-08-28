@@ -42,6 +42,7 @@ import {
 import {capitalizeEachWord, formatRupiah} from '@/app/utils'
 import CogManufactured, {hppStatuses} from './CogManufactured'
 import {useAuth} from '@/app/modules/auth'
+import {useSwal} from '@/app/core/SwalProvider'
 
 const collectionScheme = Yup.object().shape({
   outlet: Yup.object().required('Outlet is required').typeError('Outlet is required'),
@@ -105,6 +106,7 @@ const InHouseRawMaterialForm = () => {
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const {currentUser} = useAuth()
+  const {swal} = useSwal()
 
   const {pathname} = useLocation()
   const isReadOnly = useMemo(() => {
@@ -488,7 +490,42 @@ const InHouseRawMaterialForm = () => {
 
   const {values, errors, handleSubmit, setValues, setFieldValue, handleChange} =
     productionRawMaterialInHouseForm
-  console.log({values})
+
+  const updateStatusInHouse = () => {
+    swal
+      ?.fire({
+        html: 'Apakah anda yakin ingin mengubah status data ini?',
+        icon: 'warning',
+        buttonsStyling: false,
+        confirmButtonText: 'Ya, ubah!',
+        cancelButtonText: 'Tidak, batal',
+        showCancelButton: true,
+        customClass: {
+          confirmButton: 'btn fw-bold btn-danger',
+          cancelButton: 'btn fw-bold btn-active-light-primary',
+        },
+      })
+      .then(async (value) => {
+        if (value.isConfirmed) {
+          // await deleteItem.mutateAsync()
+          const updateBody: any = {
+            id,
+            outlet_id: values?.outlet?.value,
+            outlet_name: values?.outlet?.label,
+            pic_id: values?.pic?.value,
+            pic_name: values?.pic?.label,
+            start_date: moment(values?.date?.toISOString()).format('yyyy-MM-DD HH:mm:ss'),
+            due_date: moment(values?.due_date?.toISOString()).format('yyyy-MM-DD HH:mm:ss'),
+            remarks: values?.description,
+            status_po: 'finished',
+            total_cost_custom: 0,
+            status_po_hpp: values?.hpp_status,
+            grandtotal: values?.grand_total,
+          }
+          updateProduction(updateBody)
+        }
+      })
+  }
 
   useEffect(() => {
     if (!id && currentUser) {
@@ -852,7 +889,7 @@ const InHouseRawMaterialForm = () => {
             </div>
           </div>
           <div className='d-flex justify-content-end'>
-            <Link to='/raw-material/production-raw-material-in-house/list'>
+            <Link to='/raw-material/in-house-raw-material/list'>
               <a href='#' className='btn btn-light me-5'>
                 {isReadOnly ? 'Back' : 'Cancel'}
               </a>
@@ -863,6 +900,16 @@ const InHouseRawMaterialForm = () => {
                 disabled={createProductionLoading || !productionRawMaterialInHouseForm.isValid}
               >
                 Save Changes
+              </button>
+            )}
+            {isReadOnly && (
+              <button
+                className='btn btn-primary'
+                disabled={createProductionLoading || !productionRawMaterialInHouseForm.isValid}
+                onClick={updateStatusInHouse}
+                type='button'
+              >
+                Update Status
               </button>
             )}
           </div>

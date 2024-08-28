@@ -76,6 +76,7 @@ const productionRawMaterialInHouseColumns: ReadonlyArray<Column<InHouseRawMateri
       <InHouseRawMaterialActionsCell
         id={props.data[props.row.index].guid}
         status={props.data[props.row.index].status_po}
+        data={props.data[props.row.index]}
       />
     ),
   },
