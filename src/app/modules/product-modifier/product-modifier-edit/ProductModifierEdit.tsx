@@ -252,7 +252,13 @@ const ProductModifierEdit = () => {
                   type='number'
                   value={values.minimum_quantity}
                   // onChange={handleChange('conversion')}
-                  onChange={formik.handleChange("minimum_quantity")}
+                  onChange={(e) => {
+                    setFieldValue("minimum_quantity", parseInt(e.target.value))
+                    setValueRange((prevState) => ({
+                      ...prevState,
+                      minimum: e.target.value
+                    }))
+                  }}
                   readOnly={isReadOnly}
                 />
               </div>
@@ -263,7 +269,13 @@ const ProductModifierEdit = () => {
                   type='number'
                   value={values.maximum_quantity}
                   // onChange={handleChange('conversion')}
-                  onChange={formik.handleChange("maximum_quantity")}
+                  onChange={(e) => {
+                    setFieldValue("maximum_quantity", parseInt(e.target.value))
+                    setValueRange((prevState) => ({
+                      ...prevState,
+                      maximum: e.target.value
+                    }))
+                  }}
                   readOnly={isReadOnly}
                 />
               </div>
