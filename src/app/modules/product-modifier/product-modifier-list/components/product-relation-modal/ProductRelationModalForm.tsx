@@ -123,6 +123,7 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
 
   const handleAddItem = async () => {
     setLoading(true)
+    console.log(modifierForm)
     try {
       const body = {
         modifier_guid: modifierForm.modifier_guid,
@@ -135,15 +136,13 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
         toast.success("Modifier Product Relation successfully added")
         refetch()
         refetchTable()
-        setModifierForm({
-          modifier_guid: '',
+        setModifierForm((prevState) => ({
+          ...prevState,
           product: {
             label: '',
             value: ''
-          },
-          minimum_quantity: 0,
-          maximum_quantity: 0
-        })
+          }
+        }))
       }
     } catch (error) {
       toast.error("There's problem for this request")
@@ -196,7 +195,9 @@ const ProductRelationModalForm: React.FC<Props> = ({ data }) => {
       // loadListModifierProduct()
       setModifierForm((prevState) => ({
         ...prevState,
-        modifier_guid: data?.id
+        modifier_guid: data?.id,
+        minimum_quantity: data?.minimum_quantity,
+        maximum_quantity: data?.maximum_quantity
       }))
     }
   }, [data])

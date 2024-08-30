@@ -20,7 +20,7 @@ type Props = {
 const DropdownSalesType: FC<Props> = ({currentValue, onValueChange, isDisabled, label}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
   const [selectedOption, setSelectedOption] = useState<any>()
-  const {values} = useFormikContext<any>()
+  const {values, setFieldValue} = useFormikContext<any>()
 
   const loadOptionsSalesType = async (search: string, page: number) => {
     try {
@@ -60,6 +60,7 @@ const DropdownSalesType: FC<Props> = ({currentValue, onValueChange, isDisabled, 
     const {options: responseOptions, hasMore} = await loadOptionsSalesType(q, page)
     const selectedOption = responseOptions.find((item) => item.label === "Mobile App")
     setSelectedOption(selectedOption)
+    setFieldValue("sales_type", selectedOption)
     return {
       options: responseOptions,
       hasMore,
