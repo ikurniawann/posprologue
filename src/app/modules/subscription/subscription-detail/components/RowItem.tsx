@@ -100,6 +100,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
                       }
                     }}
                     currentValue={values.details[i].product_variant_sku}
+                    isDisabled={!values.outlet}
                   />
                 </div>
               </div>

@@ -9,6 +9,7 @@ import {FC, useEffect, useState} from 'react'
 import {MultiValue} from 'react-select'
 import { FilterProductPrice, initialFilterProductPrice } from '@/app/modules/product-price/core/_models'
 import { getProductPrices } from '@/app/modules/product-price/core/_requests'
+import { useFormikContext } from 'formik'
 
 type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
@@ -20,6 +21,7 @@ type Props = {
 
 const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisabled, label}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
+  const {values} = useFormikContext<any>()
 
   const loadOptionsProductPrice = async (search: string, page: number) => {
     try {
@@ -29,6 +31,12 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
           ...initialFilterProductPrice.filter,
           set_name: Boolean(search),
           name: search,
+          set_is_active: true,
+          is_active: true,
+          set_outlet_id: values.outlet ? true : false,
+          outlet_id: values.outlet ? values.outlet.value : "",
+          set_sales_type_id: values.sales_type ? true : false,
+          sales_type_id_value: values.sales_type ? values.sales_type.value : ""
         },
       } as BaseRequest<FilterProductPrice>
 
@@ -51,6 +59,7 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
   }
 
   const loadOptions: any = async (q, _, additional) => {
+    console.log(values)
     const {page} = additional!
     const {options: responseOptions, hasMore} = await loadOptionsProductPrice(q, page)
 
@@ -73,7 +82,7 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
         {label}
       </label>
       <DropdownSelectAsyncPaginate
-        key={'outlet'}
+        key={'product'}
         placeholder='Select Product'
         loadOptions={loadOptions}
         onChange={(newValues) => onValueChange(newValues)}
@@ -82,6 +91,7 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
         isDisabled={isDisabled}
         isClearable
         useBody
+        cacheUniqs={[values]}
       />
     </div>
   )
