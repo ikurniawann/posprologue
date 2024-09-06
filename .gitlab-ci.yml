@@ -1,6 +1,7 @@
 stages:
   - build-docker
   - deploy-dev
+  - prod-build
 
 variables:
   DOCKER_DRIVER: overlay2
@@ -9,6 +10,7 @@ variables:
   # and generate certificates in the specified directory.
   DOCKER_TLS_CERTDIR: "/certs"
   DOCKER_BUILDKIT: 1
+  RELEASE_TAG: $CI_REGISTRY_IMAGE:latest
 
 Build Docker:
   stage: build-docker
@@ -55,4 +57,22 @@ Deploy DEV Env:
   only:
     - Development
 
-  
+BUILD PROD ENV:
+  stage: prod-build
+  # Specify a Docker image to run the job in.
+  image: docker:latest
+  # Specify an additional image 'docker:dind' ("Docker-in-Docker") that
+  # will start up the Docker daemon when it is brought up by a runner.
+  services:
+  - docker:dind
+  script:
+  - touch config.yaml
+  - echo "$PRD_ENV" > config.yaml
+  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  - docker build -t $RELEASE_TAG .
+  - docker push $RELEASE_TAG
+  # only:
+  #   - tags
+  rules:
+  - if: '$CI_COMMIT_TAG =~ /.*-release$/ && $CI_PIPELINE_SOURCE == "push"'
+    when: always
