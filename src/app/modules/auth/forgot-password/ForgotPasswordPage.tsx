@@ -40,10 +40,10 @@ const ForgotPasswordPage: FC = () => {
                 <h1 className='fw-bolder mt-4'>Forgot Password</h1>
               </div>
               <ForgotPasswordForm handleSubmit={handleForgotPassword} />
-              <img
+              {/* <img
                 src={toAbsoluteUrl('/media/illustrations/Ilustration_order.png')}
                 className='w-200px img-fluid position-absolute backdrop-order bottom-0 z-9'
-              />
+              /> */}
             </div>
           </div>
         </div>

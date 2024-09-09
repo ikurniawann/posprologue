@@ -140,7 +140,7 @@ const ForgotPasswordForm: FC<Props> = ({handleSubmit}) => {
         </div>
         <div className='col-md-12'>
           <button
-            className='btn btn-md btn-info w-100'
+            className='btn btn-md bg-black text-white w-100'
             disabled={!isValid || isLoading}
             // onClick={onClickShowSuccess}
           >
