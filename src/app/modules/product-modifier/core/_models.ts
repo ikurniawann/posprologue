@@ -117,7 +117,7 @@ export const initialFilterProductRelation: BaseRequest<FilterProductModifierRela
     created_at_from_value: '2024-03-01T00:00:00Z',
     created_at_to_value: '2024-03-31T23:59:59Z'
   },
-  limit: 10,
+  limit: 1000,
   page: 1,
   order: "created_at",
   sort: "DESC"

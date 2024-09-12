@@ -20,16 +20,15 @@ import {ProductSellPriceCell} from './ProductSellPriceCell'
 import {ProductMinimalStockCell} from './ProductMinimalStockCell'
 import {ProductShowCell} from './ProductShowCell'
 import { ProductFavoriteCell } from './ProductFavoriteCell'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
 
 const productsColumns: ReadonlyArray<Column<ProductByVariant>> = [
   {
     Header: (props) => <ProductCustomHeader tableProps={props} title='No' className='pb-3' />,
-    accessor: 'num',
-    enableRowSpan: true,
-    disableSortBy: true,
-    disableFilters: true,
-    disableGroupBy: true,
-    disableGlobalFilter: true,
+    id: 'no',
+    Cell: (props) => {
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 25}</label>
+    },
   },
   {
     Header: (props) => (
