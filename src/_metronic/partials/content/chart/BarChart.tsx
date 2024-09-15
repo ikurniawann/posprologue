@@ -5,6 +5,7 @@ import {getCSS, getCSSVariableValue} from '../../../../_metronic/assets/ts/_util
 import {useThemeMode} from '../../../../_metronic/partials/layout/theme-mode/ThemeModeProvider'
 import {TrendTransaction} from '@/app/modules/report-trend-analysis/core/_models'
 import clsx from 'clsx'
+import LoadingChart from '@/app/modules/apps/dashboard/components/LoadingChart'
 
 type Props = {
   className: string
@@ -23,6 +24,7 @@ type Props = {
   headers?: any[]
   formatCurrency?: any[]
   layout?: 'vertical' | 'horizontal'
+  isLoading?: boolean
 }
 
 function numberWithCommas(x) {
@@ -44,6 +46,7 @@ const BarChart: React.FC<Props> = ({
   headers = [],
   formatCurrency = [],
   layout = 'vertical',
+  isLoading = false,
 }) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
   const {mode} = useThemeMode()
@@ -100,7 +103,11 @@ const BarChart: React.FC<Props> = ({
       <div className='card-body'>
         <div className='row'>
           <div className={columnLayout}>
-            <div ref={chartRef} id='kt_charts_widget_1_chart' style={{height: height}} />
+            {isLoading && <LoadingChart />}
+            {data === null && <label className='form-label'>no result data</label>}
+            {!isLoading && (
+              <div ref={chartRef} id='kt_charts_widget_1_chart' style={{height: height}} />
+            )}
           </div>
           {data && headers && (
             <div className={columnLayout}>
