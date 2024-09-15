@@ -1,8 +1,11 @@
 import { isNotEmpty } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { isAxiosError } from 'axios'
 import { useFormik } from 'formik'
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import * as Yup from 'yup'
 import { useDetailResponse } from '../../core/DetailResponseProvider'
 import { createSupplier, updateSupplier } from '../../core/_requests'
@@ -60,9 +63,19 @@ const RawMaterialSupplierForm = () => {
 
         createSupplier(body)
           .then((data) => {
-            navigate('/raw-material/purchase-order/supplier/list')
+            if (data?.response?.code === RESP.SUCCESS) {
+              navigate('/raw-material/purchase-order/supplier/list')
+              return
+            }
+
+            toast.error(data?.response?.message_en)
           })
-          .catch((err) => console.error(err))
+          .catch((err) => {
+            if (isAxiosError(err)) {
+              console.error(err)
+              toast.error(err?.response?.data?.response?.message_en)
+            }
+          })
         return
       }
 
@@ -78,9 +91,19 @@ const RawMaterialSupplierForm = () => {
 
       updateSupplier(id, body)
         .then((data) => {
-          navigate('/raw-material/purchase-order/supplier/list')
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/raw-material/purchase-order/supplier/list')
+            return
+          }
+
+          toast.error(data?.response?.message_en)
         })
-        .catch((err) => console.error(err))
+        .catch((err) => {
+          if (isAxiosError(err)) {
+            console.error(err)
+            toast.error(err?.response?.data?.response?.message_en)
+          }
+        })
     },
   })
 
