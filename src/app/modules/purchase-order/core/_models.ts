@@ -108,6 +108,7 @@ export type PurchaseOrder = {
   remarks?: null
   po_date?: Date
   po_details?: PoDetail[]
+  approval_user_data?: ApprovalUserData[]
   upload_file_url?: string
   created_at?: Date
   created_by?: string
@@ -135,6 +136,13 @@ export type PoDetail = {
   created_by?: string
   updated_at?: Date | null
   updated_by?: null | string
+}
+
+export type ApprovalUserData = {
+  guid?: string
+  job_title?: string
+  name?: string
+  status_approval?: string
 }
 
 export type PoSupplierListResponse = BaseResponse<Array<PoSupplier>>
