@@ -1,4 +1,4 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import moment from 'moment'
 
 export interface FilterReportSalesBudget {
@@ -25,7 +25,7 @@ export interface FilterReportSalesBudget {
 
 export interface ReportSalesBudget {
   sales_achievement?: SalesAchievement
-  treatment_achievement?: TreatmentAchievement
+  transaction_achievement?: TreatmentAchievement
   monthly_sales_vs_budget?: MonthlySalesVsBudget[]
   daily_sales_vs_budget?: DailySalesVsBudget[]
 }
@@ -36,19 +36,19 @@ export interface MonthlySalesVsBudget {
   year?: number
   actual_sales?: number
   sales_target?: number
-  actual_treatment?: number
-  treatment_target?: number
+  actual_transaction?: number
+  transaction_target?: number
 }
 
 export interface DailySalesVsBudget {
-  day?: number;
-  day_value?: string;
-  month?: number;
-  month_value?: string;
-  actual_sales?: number;
-  sales_target?: number;
-  actual_treatment?: number;
-  treatment_target?: number;
+  day?: number
+  day_value?: string
+  month?: number
+  month_value?: string
+  actual_sales?: number
+  sales_target?: number
+  actual_treatment?: number
+  treatment_target?: number
 }
 
 export interface SalesAchievement {
@@ -63,8 +63,8 @@ export interface CompletionRate {
 }
 
 export interface TreatmentAchievement {
-  actual_treatment?: number
-  treatment_target?: number
+  actual_transaction?: number
+  transaction_target?: number
   completion_rate?: CompletionRate
 }
 
@@ -90,7 +90,7 @@ export const initialFilter: FilterReportSalesBudget = {
   month: [],
   set_date: false,
   start_date: '',
-  end_date: ''
+  end_date: '',
 }
 export const initialFilterDaily: FilterReportSalesBudget = {
   set_sub_brand_id: false,
@@ -110,6 +110,6 @@ export const initialFilterDaily: FilterReportSalesBudget = {
   set_month: false,
   month: [],
   set_date: true,
-  start_date: moment().startOf("month").format('yyyy-MM-DD'),
-  end_date: moment().endOf("month").format('yyyy-MM-DD')
+  start_date: moment().startOf('month').format('yyyy-MM-DD'),
+  end_date: moment().endOf('month').format('yyyy-MM-DD'),
 }

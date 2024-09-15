@@ -1,9 +1,9 @@
-import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
-import { useEffect, useState } from 'react'
-import { AchievementProgress } from './components/AchievementProgress'
-import { useQueryResponseMonthlyData } from './core/QueryResponseMonthlyProvider'
+import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import {useEffect, useState} from 'react'
+import {AchievementProgress} from './components/AchievementProgress'
+import {useQueryResponseMonthlyData} from './core/QueryResponseMonthlyProvider'
 import Maps from '../maps/Maps'
-import { FormattedNumber, IntlProvider } from 'react-intl'
+import {FormattedNumber, IntlProvider} from 'react-intl'
 
 const ForecastOverviewMonthly = () => {
   const data = useQueryResponseMonthlyData()
@@ -52,11 +52,11 @@ const ForecastOverviewMonthly = () => {
         )
         setArrayOfSeriesRecentStatisticsSalesTarget(arrayOfSeriesSalesTargetString)
         const arrayOfSeriesTreatmetnString = data?.monthly_sales_vs_budget?.map((obj) =>
-          obj.actual_treatment ? obj.actual_treatment : 0
+          obj.actual_transaction ? obj.actual_transaction : 0
         )
         setArrayOfSeriesRecentStatisticsTreatment(arrayOfSeriesTreatmetnString)
         const arrayOfSeriesTreatmetnTargetString = data?.monthly_sales_vs_budget?.map((obj) =>
-          obj.treatment_target ? obj.treatment_target : 0
+          obj.transaction_target ? obj.transaction_target : 0
         )
         setArrayOfSeriesRecentStatisticsTreatmentTarget(arrayOfSeriesTreatmetnTargetString)
 
@@ -140,22 +140,26 @@ const ForecastOverviewMonthly = () => {
             className='success shadow-wit'
             chartColor='success'
             chartHeight='250'
-            title='Treatments Achievement'
+            title='Products Achievement'
             subTitle='Compared to your target'
             bar={
               data &&
-              data.treatment_achievement &&
-              data?.treatment_achievement?.completion_rate &&
-              data?.treatment_achievement?.completion_rate?.origin
+              data.transaction_achievement &&
+              data?.transaction_achievement?.completion_rate &&
+              data?.transaction_achievement?.completion_rate?.origin
             }
             actual={
-              data && data.treatment_achievement && data?.treatment_achievement?.actual_treatment
-                ? numberWithCommas(data?.treatment_achievement?.actual_treatment)
+              data &&
+              data.transaction_achievement &&
+              data?.transaction_achievement?.actual_transaction
+                ? numberWithCommas(data?.transaction_achievement?.actual_transaction)
                 : '0'
             }
             target={
-              data && data.treatment_achievement && data?.treatment_achievement?.treatment_target
-                ? numberFormatWithCommas(data?.treatment_achievement?.treatment_target)
+              data &&
+              data.transaction_achievement &&
+              data?.transaction_achievement?.transaction_target
+                ? numberFormatWithCommas(data?.transaction_achievement?.transaction_target)
                 : '0'
             }
           />
@@ -200,20 +204,20 @@ const ForecastOverviewMonthly = () => {
         <BarChart
           className='shadow-wit'
           color='success'
-          title='Actual vs Target (Treatment)'
+          title='Actual vs Target (Product)'
           subtitle=''
           height='260px'
           series={[
             {
               name: 'Actual',
               data: data?.monthly_sales_vs_budget?.map((obj) =>
-                obj.actual_treatment ? obj.actual_treatment : 0
+                obj.actual_transaction ? obj.actual_transaction : 0
               ),
             },
             {
               name: 'Target',
               data: data?.monthly_sales_vs_budget?.map((obj) =>
-                obj.treatment_target ? obj.treatment_target : 0
+                obj.transaction_target ? obj.transaction_target : 0
               ),
             },
           ]}
@@ -223,14 +227,14 @@ const ForecastOverviewMonthly = () => {
           isTotal={false}
           data={data?.monthly_sales_vs_budget?.map((x) => ({
             month: `${x.month_value} ${x.year}`,
-            actual_treatment: x.actual_treatment,
+            actual_treatment: x.actual_transaction,
             treatment_target: (
               <IntlProvider locale='id'>
-                <FormattedNumber value={x.treatment_target ?? 0} maximumFractionDigits={2} />
+                <FormattedNumber value={x.transaction_target ?? 0} maximumFractionDigits={2} />
               </IntlProvider>
             ),
           }))}
-          headers={['Bulan', 'Treatment', 'Treatment Target']}
+          headers={['Bulan', 'Product', 'Product Target']}
         />
       </div>
     </>
