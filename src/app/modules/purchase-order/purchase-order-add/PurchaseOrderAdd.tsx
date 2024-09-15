@@ -304,7 +304,7 @@ const PurchaseOrderAdd = () => {
         window.location.href = `/raw-material/purchase-order/detail/${id}`
         return
       }
-      console.log('approval_user_data', data?.approval_user_data)
+      // console.log('approval_user_data', data?.approval_user_data)
       const detailData: any = {
         outlet: {label: data?.outlet_name, value: data?.outlet_id},
         pic: {label: data?.pic_name, value: data?.pic_id},
@@ -328,12 +328,12 @@ const PurchaseOrderAdd = () => {
           tax: Math.round(x.tax || 0),
           outstanding_quantity: Math.round(x.outstanding_quantity || 0),
         })),
-        approval_users: data?.approval_user_data?.map((x) => ({
-          id: x.guid,
-          job_title: x.job_title,
-          name: x.name,
-          status_approval: x.status_approval,
-        })),
+        // approval_users: data?.approval_user_data?.map((x) => ({
+        //   id: x.guid,
+        //   job_title: x.job_title,
+        //   name: x.name,
+        //   status_approval: x.status_approval,
+        // })),
       }
 
       if (data?.po_status === 'approved') {
