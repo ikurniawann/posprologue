@@ -1,23 +1,26 @@
-import {formatRupiah, removeDots} from '@/app/utils'
-import {KTCard, KTIcon} from '@/_metronic/helpers'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { formatRupiah, removeDots } from '@/app/utils'
+import { KTCard, KTIcon } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
 import clsx from 'clsx'
-import {FieldArray, FormikProvider, useFormik} from 'formik'
+import { FieldArray, FormikProvider, useFormik } from 'formik'
 import moment from 'moment'
-import {useEffect, useMemo, useRef, useState} from 'react'
-import {FormattedNumber, IntlProvider} from 'react-intl'
-import {Link, useLocation, useNavigate} from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { FormattedNumber, IntlProvider } from 'react-intl'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import * as Yup from 'yup'
-import {useAuth} from '../../auth'
-import {DropdownOutlet} from '../../purchase-order/purchase-order-add/components/DropdownOutlet'
-import {DropdownPic} from '../../purchase-order/purchase-order-add/components/DropdownPic'
-import {DropdownSupplier} from '../../purchase-order/purchase-order-add/components/DropdownSupplier'
-import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
-import {createReceivePo} from '../core/_requests'
-import {DropdownPo} from './components/DropdownPo'
-import {toast} from 'react-toastify'
+import { useAuth } from '../../auth'
+import { DropdownOutlet } from '../../purchase-order/purchase-order-add/components/DropdownOutlet'
+import { DropdownPic } from '../../purchase-order/purchase-order-add/components/DropdownPic'
+import { DropdownSupplier } from '../../purchase-order/purchase-order-add/components/DropdownSupplier'
+import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
+import { createReceivePo } from '../core/_requests'
+import { DropdownPo } from './components/DropdownPo'
+import { toast } from 'react-toastify'
+import { ClosingBookOrderLast } from '../../closing-book-period/core/_models'
+import { getClosingBookPeriodLast } from '../../closing-book-period/core/_requests'
+import { Spinner } from 'react-bootstrap'
 
 const createReceiveScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -113,13 +116,19 @@ const PurchaseOrderAdd = () => {
   const navigate = useNavigate()
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [outletReadOnly, setOutletReadOnly] = useState<boolean>(false)
-  const {currentUser} = useAuth()
-  const {data} = useDetailResponse()
+  const { currentUser } = useAuth()
+  const { data } = useDetailResponse()
+  const [isLoadingDate, setLoadingDate] = useState<boolean>(false)
+  const [closingBookOrderLast, setClosingBookOrderLast] = useState<ClosingBookOrderLast>()
+  const [keyDate, setKeyDate] = useState(Date.now())
 
   const formik = useFormik({
     validationSchema: createReceiveScheme,
     initialValues: initialValueReceivePo,
     onSubmit: async (values) => {
+
+      const formattedDateTime = moment(values.receive_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+
       const body = {
         purchase_order_id: values?.po?.value,
         outlet_id: values?.outlet?.value,
@@ -129,6 +138,7 @@ const PurchaseOrderAdd = () => {
         pic_id: values?.pic?.value,
         pic_name: values?.pic?.label,
         remarks: values?.remarks,
+        receive_date: formattedDateTime,
         details: values?.details?.map((x) => {
           const poOutstanding = x.outstanding_receive
           const arrivalQuantity = parseInt(removeDots(x.arrival_quantity?.toString() || '0'))
@@ -186,24 +196,27 @@ const PurchaseOrderAdd = () => {
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
     }
   }, [hasOutlet, isReadOnly])
 
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
+    }else {
+      getClosingBookOrderLast();
     }
   }, [window?.location])
 
   useEffect(() => {
     if (data) {
       setValues({
-        outlet: {label: data?.outlet_name, value: data?.outlet_id},
-        supplier: {label: data?.supplier_name, value: data?.supplier_id},
-        pic: {label: data?.pic_name, value: data?.pic_id},
-        po: {label: data?.po_number, value: data?.purchase_order_id},
+        outlet: { label: data?.outlet_name, value: data?.outlet_id },
+        supplier: { label: data?.supplier_name, value: data?.supplier_id },
+        pic: { label: data?.pic_name, value: data?.pic_id },
+        po: { label: data?.po_number, value: data?.purchase_order_id },
         remarks: data?.remarks,
+        receive_date: data?.receive_date,
         details: data?.details?.map((x) => ({
           id: x.raw_material_id,
           raw_material: {
@@ -221,6 +234,15 @@ const PurchaseOrderAdd = () => {
       })
     }
   }, [data])
+
+  const getClosingBookOrderLast = async () => {
+    setLoadingDate(true)
+    try {
+      const res = await getClosingBookPeriodLast().finally(() => setLoadingDate(false));
+      setClosingBookOrderLast(res?.response?.data)
+      setKeyDate(Date.now())
+    } catch (error) { }
+  }
 
   const sumSubtotal = useMemo(() => {
     let subtotal = 0
@@ -333,8 +355,11 @@ const PurchaseOrderAdd = () => {
                 </div>
                 <div className='col-4'>
                   <label>Tanggal Terima</label>
-                  <SingleDatePicker
+                  {isLoadingDate && <Spinner animation='border' color='primary' size='sm' className='ml-2' />}
+                  {!isLoadingDate && <SingleDatePicker
+                    key={keyDate}
                     disabled={isReadOnly}
+                    minDate={!Boolean(closingBookOrderLast?.last_close_period_date) ? undefined : moment(moment(closingBookOrderLast?.last_close_period_date).add(1, 'days').format('yyyy-MM-DD') + 'T00:00:00.000Z')}
                     onCallback={(value) => {
                       setFieldValue('receive_date', value)
                     }}
@@ -344,7 +369,7 @@ const PurchaseOrderAdd = () => {
                           className={clsx('form-control w-100 pe-10', {
                             'bg-disabled': isReadOnly,
                           })}
-                          style={{zIndex: 1}}
+                          style={{ zIndex: 1 }}
                         >
                           {values.receive_date
                             ? moment(values.receive_date).format('DD MMMM yyyy')
@@ -354,12 +379,12 @@ const PurchaseOrderAdd = () => {
                           type='text'
                           disabled={isReadOnly}
                           className='position-absolute form-control w-100 h-100 pe-10'
-                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
                           readOnly={true}
                         />
                       </div>
                     }
-                  />
+                  />}
                 </div>
               </div>
             </div>
@@ -405,10 +430,9 @@ const PurchaseOrderAdd = () => {
                               <td>{i + 1}</td>
                               <td className='min-w-125px'>{x?.raw_material?.label}</td>
                               <td>{x?.outstanding_receive}</td>
-                              <td className='w-200px' style={{verticalAlign: 'top'}}>
+                              <td className='w-200px' style={{ verticalAlign: 'top' }}>
                                 {isReadOnly ? (
-                                  `${formatRupiah(values.details[i].arrival_quantity || 0)} ${
-                                    values.details[i].raw_material?.unit_large_name
+                                  `${formatRupiah(values.details[i].arrival_quantity || 0)} ${values.details[i].raw_material?.unit_large_name
                                   }`
                                 ) : (
                                   <>
@@ -443,21 +467,20 @@ const PurchaseOrderAdd = () => {
                                         />
                                         <span
                                           className='input-group-text'
-                                          style={{fontSize: 12}}
+                                          style={{ fontSize: 12 }}
                                           id='qty'
                                         >{`${values.details[i].raw_material?.unit_large_name}`}</span>
                                       </div>
                                     </div>
-                                    <span className='text-danger' style={{fontSize: 10}}>
+                                    <span className='text-danger' style={{ fontSize: 10 }}>
                                       {errors?.details?.[i]?.arrival_quantity}
                                     </span>
                                   </>
                                 )}
                               </td>
-                              <td className='w-200px' style={{verticalAlign: 'top'}}>
+                              <td className='w-200px' style={{ verticalAlign: 'top' }}>
                                 {isReadOnly ? (
-                                  `${formatRupiah(values.details[i].receive_quantity || 0)} ${
-                                    values.details[i].raw_material?.unit_large_name
+                                  `${formatRupiah(values.details[i].receive_quantity || 0)} ${values.details[i].raw_material?.unit_large_name
                                   }`
                                 ) : (
                                   <>
@@ -492,21 +515,20 @@ const PurchaseOrderAdd = () => {
                                         />
                                         <span
                                           className='input-group-text'
-                                          style={{fontSize: 12}}
+                                          style={{ fontSize: 12 }}
                                           id='qty'
                                         >{`${values.details[i].raw_material?.unit_large_name}`}</span>
                                       </div>
                                     </div>
-                                    <span className='text-danger' style={{fontSize: 10}}>
+                                    <span className='text-danger' style={{ fontSize: 10 }}>
                                       {errors?.details?.[i]?.receive_quantity}
                                     </span>
                                   </>
                                 )}
                               </td>
-                              <td className='w-200px' style={{verticalAlign: 'top'}}>
+                              <td className='w-200px' style={{ verticalAlign: 'top' }}>
                                 {isReadOnly ? (
-                                  `${formatRupiah(values.details[i].return_quantity || 0)} ${
-                                    values.details[i].raw_material?.unit_large_name
+                                  `${formatRupiah(values.details[i].return_quantity || 0)} ${values.details[i].raw_material?.unit_large_name
                                   }`
                                 ) : (
                                   <div className='d-flex'>
@@ -539,7 +561,7 @@ const PurchaseOrderAdd = () => {
                                       />
                                       <span
                                         className='input-group-text'
-                                        style={{fontSize: 12}}
+                                        style={{ fontSize: 12 }}
                                         id='qty'
                                       >{`${values.details[i].raw_material?.unit_large_name}`}</span>
                                     </div>
@@ -642,4 +664,4 @@ const PurchaseOrderDetailWrapper = () => {
   )
 }
 
-export {PurchaseOrderDetailWrapper}
+export { PurchaseOrderDetailWrapper }
