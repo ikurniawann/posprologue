@@ -57,7 +57,7 @@ const AreaQueryResponseProvider: FC<WithChildren> = ({children}) => {
       cacheTime: 0,
       keepPreviousData: true,
       refetchOnWindowFocus: false,
-      enabled: false, // DISABLED TEMPORARILY
+      // enabled: false, // DISABLED TEMPORARILY
     }
   )
 

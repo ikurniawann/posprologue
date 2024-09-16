@@ -1,23 +1,23 @@
-import { Supplier } from '@/app/modules/raw-material-supplier/core/_models'
-import { Column } from 'react-table'
-import { TransferActionsCell } from './TransferActionCell'
-import { TransferCustomHeader } from './TransferCustomHeader'
-import { TransferDateCell } from './TransferDateCell'
-import { TransferNumberCell } from './TransferNumberCell'
-import { TransferOutletDestinationCell } from './TransferOutletDestinationCell'
-import { TransferOutletRequestCell } from './TransferOutletRequestCell'
-import { TransferOutletSourceCell } from './TransferOutletSourceCell'
-import { TransferReceivedDateCell } from './TransferReceiveDateCell'
-import { TransferRequestDateCell } from './TransferRequestDateCell'
-import { TransferStatusCell } from './TransferStatusCell'
+import {Supplier} from '@/app/modules/raw-material-supplier/core/_models'
+import {Column} from 'react-table'
+import {TransferActionsCell} from './TransferActionCell'
+import {TransferCustomHeader} from './TransferCustomHeader'
+import {TransferDateCell} from './TransferDateCell'
+import {TransferNumberCell} from './TransferNumberCell'
+import {TransferOutletDestinationCell} from './TransferOutletDestinationCell'
+import {TransferOutletRequestCell} from './TransferOutletRequestCell'
+import {TransferOutletSourceCell} from './TransferOutletSourceCell'
+import {TransferReceivedDateCell} from './TransferReceiveDateCell'
+import {TransferRequestDateCell} from './TransferRequestDateCell'
+import {TransferStatusCell} from './TransferStatusCell'
 
 const transferColumns: ReadonlyArray<Column<Supplier>> = [
   {
     Header: (props) => <TransferCustomHeader tableProps={props} title='No' />,
     id: 'no',
     Cell: (props) => {
-      //   return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
-      return <label>{props.row.index + 1}</label>
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+      // return <label>{props.row.index + 1}</label>
     },
   },
   {
@@ -74,5 +74,4 @@ const transferColumns: ReadonlyArray<Column<Supplier>> = [
   },
 ]
 
-export { transferColumns }
-
+export {transferColumns}

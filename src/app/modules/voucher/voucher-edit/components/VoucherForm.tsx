@@ -1,30 +1,30 @@
-import { isNotEmpty, KTIcon, QUERIES } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { useFormik } from 'formik'
+import {isNotEmpty, KTIcon, QUERIES} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {initialFilterProvince} from '@/app/core/commons/province/_models'
+import {getProvince} from '@/app/core/commons/province/_requests'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {useFormik} from 'formik'
 import moment from 'moment'
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useDropzone } from 'react-dropzone'
-import { useQuery } from 'react-query'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {useCallback, useEffect, useMemo, useState} from 'react'
+import {useDropzone} from 'react-dropzone'
+import {useQuery} from 'react-query'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { createVoucher, getVoucherById, updateVoucher } from '../../core/_requests'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {createVoucher, getVoucherById, updateVoucher} from '../../core/_requests'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import clsx from 'clsx'
-import { Voucher } from '../../core/_models'
-import { getVoucherCategorys } from '@/app/modules/voucher-category/core/_requests'
-import { initialFilterVoucherCategory } from '@/app/modules/voucher-category/core/_models'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { VoucherTermConditionForm } from './VoucherTermConditionForm'
-import { toast } from 'react-toastify'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { formatRupiah, removeDots } from '@/app/utils'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import {Voucher} from '../../core/_models'
+import {getVoucherCategorys} from '@/app/modules/voucher-category/core/_requests'
+import {initialFilterVoucherCategory} from '@/app/modules/voucher-category/core/_models'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {VoucherTermConditionForm} from './VoucherTermConditionForm'
+import {toast} from 'react-toastify'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {formatRupiah, removeDots} from '@/app/utils'
+import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 
 const voucherScheme = Yup.object().shape({
   voucher_category_id: Yup.string().required('Voucher Category tidak boleh kosong'),
@@ -63,30 +63,30 @@ const voucherInitialValue: Voucher = {
 }
 
 const optionsVoucherType = [
-  { value: 'Claim', label: 'Claim' },
-  { value: 'Reward', label: 'Reward' },
+  {value: 'Claim', label: 'Claim'},
+  {value: 'Reward', label: 'Reward'},
 ]
 
 const typeValue = [
-  { value: 'Nominal', label: 'Nominal' },
-  { value: 'Percentage', label: 'Percentage' },
-  { value: 'Text', label: 'Text' },
+  {value: 'Nominal', label: 'Nominal'},
+  {value: 'Percentage', label: 'Percentage'},
+  {value: 'Text', label: 'Text'},
 ]
 
 const optionsRuleDays = [
-  { value: 'Monday', label: 'Senin' },
-  { value: 'Tuesday', label: 'Selasa' },
-  { value: 'Wednesday', label: 'Rabu' },
-  { value: 'Thursday', label: 'Kamis' },
-  { value: 'Friday', label: "Jum'at" },
-  { value: 'Saturday', label: 'Sabtu' },
-  { value: 'Sunday', label: 'Minggu' },
+  {value: 'Monday', label: 'Senin'},
+  {value: 'Tuesday', label: 'Selasa'},
+  {value: 'Wednesday', label: 'Rabu'},
+  {value: 'Thursday', label: 'Kamis'},
+  {value: 'Friday', label: "Jum'at"},
+  {value: 'Saturday', label: 'Sabtu'},
+  {value: 'Sunday', label: 'Minggu'},
 ]
 
 const VoucherForm = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [files, setFiles] = useState([])
 
@@ -98,7 +98,7 @@ const VoucherForm = () => {
 
   const [ruleTermsCondition, setRuleTermsCondition] = useState<any>([])
 
-  const { data: response } = useQuery(
+  const {data: response} = useQuery(
     `${QUERIES.VOUCHER_LIST}-voucher-${id}`,
     () => {
       return getVoucherById(id)
@@ -142,8 +142,8 @@ const VoucherForm = () => {
   }
 
   const loadOptionsVoucherCategory: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadVoucherCategory(q, page)
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadVoucherCategory(q, page)
 
     return {
       options: responseOptions,
@@ -188,8 +188,8 @@ const VoucherForm = () => {
   }
 
   const loadOptionsOutlet: any = async (q, _, additional) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadOutlet(q, page)
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadOutlet(q, page)
 
     return {
       options: responseOptions,
@@ -207,7 +207,7 @@ const VoucherForm = () => {
     if (file) {
       const reader = new FileReader()
       reader.onload = (e) => {
-        setSelectedFile({ file, preview: e?.target?.result })
+        setSelectedFile({file, preview: e?.target?.result})
       }
       reader.readAsDataURL(file)
     } else {
@@ -216,48 +216,74 @@ const VoucherForm = () => {
   }
 
   const isAllSelected = () => {
-
     const all_selected = (values.rule_days ?? []).length === 7
 
     return all_selected
   }
 
-  const { handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue } = useFormik({
-    validationSchema: voucherScheme,
-    initialValues: voucherInitialValue,
-    onSubmit: async (values) => {
-      if (selectedFile) {
-        try {
-          const preview = selectedFile.file
-          const data = await mediaUpload(preview)
-          values.image_url = data.data.url!
-        } catch (error) {
-          console.log(error)
+  const {handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue} =
+    useFormik({
+      validationSchema: voucherScheme,
+      initialValues: voucherInitialValue,
+      onSubmit: async (values) => {
+        if (selectedFile) {
+          try {
+            const preview = selectedFile.file
+            const data = await mediaUpload(preview)
+            values.image_url = data.data.url!
+          } catch (error) {
+            console.log(error)
+          }
         }
-      }
 
-      const start_init = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
-      const end_init = moment().format('YYYY-MM-DD') + 'T23:59:59.000Z'
-      
-      values.start_claim_date = fromDate ? fromDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : start_init
-      values.end_claim_date =  toDate ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
-      values.expired_date =  expiredDate ? expiredDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
+        const start_init = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
+        const end_init = moment().format('YYYY-MM-DD') + 'T23:59:59.000Z'
 
-      values.outlet_id =  values?.temp_outlet?.map((item: { outlet_guid: any }) => item.outlet_guid)
-      const outlet_id = values?.outlet_data?.map((item) => item?.guid!)! ?? [] 
-      const unique_add_outlet_guids = Array.from(new Set(values?.add_outlet_id?.map((item) => item)));
-      const unique_remove_outlet_guids = Array.from(new Set(values?.remove_outlet_id?.map((item) => item)));
-      const unique_outlet_id = Array.from(new Set(outlet_id));
-      
+        values.start_claim_date = fromDate
+          ? fromDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+          : start_init
+        values.end_claim_date = toDate
+          ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+          : end_init
+        values.expired_date = expiredDate
+          ? expiredDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+          : end_init
 
-      values.add_outlet_id = unique_add_outlet_guids
-      values.remove_outlet_id = values?.temp_outlet?.length === 0? unique_outlet_id : unique_remove_outlet_guids
-      // values.remove_outlet_id = unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
-      // values.remove_outlet_id = values?.temp_outlet?.length === 0? unique_outlet_id : unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
+        values.outlet_id = values?.temp_outlet?.map((item: {outlet_guid: any}) => item.outlet_guid)
+        const outlet_id = values?.outlet_data?.map((item) => item?.guid!)! ?? []
+        const unique_add_outlet_guids = Array.from(
+          new Set(values?.add_outlet_id?.map((item) => item))
+        )
+        const unique_remove_outlet_guids = Array.from(
+          new Set(values?.remove_outlet_id?.map((item) => item))
+        )
+        const unique_outlet_id = Array.from(new Set(outlet_id))
 
-      console.log(values)
-      if (!id) {
-        createVoucher(values)
+        values.add_outlet_id = unique_add_outlet_guids
+        values.remove_outlet_id =
+          values?.temp_outlet?.length === 0 ? unique_outlet_id : unique_remove_outlet_guids
+        // values.remove_outlet_id = unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
+        // values.remove_outlet_id = values?.temp_outlet?.length === 0? unique_outlet_id : unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
+
+        console.log(values)
+        if (!id) {
+          createVoucher(values)
+            .then((data) => {
+              if (data?.response?.code === RESP.SUCCESS) {
+                navigate('/crm/voucher/list')
+                return
+              }
+
+              toast.error(data?.response?.message_en)
+            })
+            .catch((err) => {
+              console.error(err)
+              toast.error(err?.response?.data?.message)
+            })
+          return
+        }
+
+        updateVoucher(id, values)
           .then((data) => {
             if (data?.response?.code === RESP.SUCCESS) {
               navigate('/crm/voucher/list')
@@ -265,30 +291,13 @@ const VoucherForm = () => {
             }
 
             toast.error(data?.response?.message_en)
-
           })
           .catch((err) => {
             console.error(err)
             toast.error(err?.response?.data?.message)
           })
-        return
-      }
-
-      updateVoucher(id, values)
-        .then((data) => {
-          if (data?.response?.code === RESP.SUCCESS) {
-            navigate('/crm/voucher/list')
-            return
-          }
-
-          toast.error(data?.response?.message_en)
-        })
-        .catch((err) => {
-          console.error(err)
-          toast.error(err?.response?.data?.message)
-        })
-    },
-  })
+      },
+    })
 
   const getValue = useMemo(() => {
     const inNum = parseInt(removeDots(values.voucher_value?.toString() || '0'))
@@ -305,7 +314,7 @@ const VoucherForm = () => {
       price = 0
     }
 
-    setValues({ ...values, voucher_value: price.toString() })
+    setValues({...values, voucher_value: price.toString()})
   }
 
   useEffect(() => {
@@ -346,18 +355,17 @@ const VoucherForm = () => {
 
       setRuleTermsCondition(data?.rule_terms_condition || [])
 
-      if(data?.start_claim_date){
+      if (data?.start_claim_date) {
         setFromDate(moment(data?.start_claim_date))
       }
 
-      if(data?.end_claim_date){
+      if (data?.end_claim_date) {
         setToDate(moment(data?.end_claim_date))
       }
-      
-      if(data?.expired_date){
+
+      if (data?.expired_date) {
         setExpiredDate(moment(data?.expired_date))
       }
-      
     }
   }, [response])
 
@@ -371,7 +379,7 @@ const VoucherForm = () => {
     processFile(acceptedFiles)
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop })
+  const {getInputProps} = useDropzone({onDrop})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -492,10 +500,19 @@ const VoucherForm = () => {
                       isDisabled={isReadOnly}
                       value={
                         values.voucher_category
-                          ? { label: values.voucher_category?.name, value: values.voucher_category?.guid }
+                          ? {
+                              label: values.voucher_category?.name,
+                              value: values.voucher_category?.guid,
+                            }
                           : null
                       }
-                      onChange={(e: any) => setValues({ ...values, voucher_category: { guid: e.value, name: e.label }, voucher_category_id: e.value })}
+                      onChange={(e: any) =>
+                        setValues({
+                          ...values,
+                          voucher_category: {guid: e.value, name: e.label},
+                          voucher_category_id: e.value,
+                        })
+                      }
                     />
                   </div>
                   <div className='col-4 mb-10'>
@@ -506,8 +523,12 @@ const VoucherForm = () => {
                       isValid={!Boolean(errors?.voucher_type)}
                       errorMessage={errors?.voucher_type}
                       isDisabled={isReadOnly}
-                      value={values.voucher_type ? { label: values.voucher_type, value: values.voucher_type } : null}
-                      onChange={(e: any) => setValues({ ...values, voucher_type: e.label })}
+                      value={
+                        values.voucher_type
+                          ? {label: values.voucher_type, value: values.voucher_type}
+                          : null
+                      }
+                      onChange={(e: any) => setValues({...values, voucher_type: e.label})}
                     />
                   </div>
                   <div className='col-4 mb-10'>
@@ -522,29 +543,53 @@ const VoucherForm = () => {
                     />
                   </div>
                   <div className='col-4 mb-10'>
-                      <label className='form-label'>Outlet</label>
-                      <DropdownSelectAsyncPaginate
-                        loadOptions={loadOptionsOutlet}
-                        placeholder='Select Outlet'
-                        isMulti
-                        isDisabled={isReadOnly}
-                        value={values?.temp_outlet}
-                        isClearable
-                        onChange={(e: any) => {
-                          let addedList = e?.filter((elementParent: any) => !Boolean(values?.temp_outlet?.find((element: any) => elementParent?.value === element?.value)))
-                          let removedList = values?.temp_outlet?.filter((elementParent: any) => !Boolean(e?.find((element: any) => elementParent?.value === element?.value)))
-                          // const outlet_id = values?.temp_outlet?.map((item: any) => item?.value) ?? [] 
-                          
-                          addedList = addedList?.map((item: any) => item?.value)  
-                          removedList = removedList?.map((item: any) => item?.value)
-                          console.log(e?.length === 0? [] : [...(values?.remove_outlet_id ?? []), ...(removedList ?? [])]) 
-                          
-                          setFieldValue('temp_outlet', e)
-                          setFieldValue('add_outlet_id', [...(values?.add_outlet_id ?? []), ...(addedList ?? [])]) 
-                          setFieldValue('remove_outlet_id', e?.length === 0? [] : [...(values?.remove_outlet_id ?? []), ...(removedList ?? [])])
-                        }}
-                      />
-                    </div>
+                    <label className='form-label'>Outlet</label>
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadOptionsOutlet}
+                      placeholder='Select Outlet'
+                      isMulti
+                      isDisabled={isReadOnly}
+                      value={values?.temp_outlet}
+                      isClearable
+                      onChange={(e: any) => {
+                        let addedList = e?.filter(
+                          (elementParent: any) =>
+                            !Boolean(
+                              values?.temp_outlet?.find(
+                                (element: any) => elementParent?.value === element?.value
+                              )
+                            )
+                        )
+                        let removedList = values?.temp_outlet?.filter(
+                          (elementParent: any) =>
+                            !Boolean(
+                              e?.find((element: any) => elementParent?.value === element?.value)
+                            )
+                        )
+                        // const outlet_id = values?.temp_outlet?.map((item: any) => item?.value) ?? []
+
+                        addedList = addedList?.map((item: any) => item?.value)
+                        removedList = removedList?.map((item: any) => item?.value)
+                        console.log(
+                          e?.length === 0
+                            ? []
+                            : [...(values?.remove_outlet_id ?? []), ...(removedList ?? [])]
+                        )
+
+                        setFieldValue('temp_outlet', e)
+                        setFieldValue('add_outlet_id', [
+                          ...(values?.add_outlet_id ?? []),
+                          ...(addedList ?? []),
+                        ])
+                        setFieldValue(
+                          'remove_outlet_id',
+                          e?.length === 0
+                            ? []
+                            : [...(values?.remove_outlet_id ?? []), ...(removedList ?? [])]
+                        )
+                      }}
+                    />
+                  </div>
                   <div className='col-4 mb-10'>
                     <InputGroup
                       label='Code Master'
@@ -582,7 +627,7 @@ const VoucherForm = () => {
                       errorMessage={errors?.description}
                       disabled={isReadOnly}
                       value={values.description}
-                      onChange={(e: any) => setValues({ ...values, description: e.target.value })}
+                      onChange={(e: any) => setValues({...values, description: e.target.value})}
                     />
                   </div>
                   {/* <div className='col-4 mb-10'>
@@ -609,10 +654,7 @@ const VoucherForm = () => {
                         }}
                         customInput={
                           <div className='position-relative w-100'>
-                            <span
-                              className={clsx('form-control w-100 pe-10')}
-                              style={{ zIndex: 1 }}
-                            >
+                            <span className={clsx('form-control w-100 pe-10')} style={{zIndex: 1}}>
                               {fromDate
                                 ? fromDate.format('DD MMMM yyyy hh:mm A')
                                 : moment().local().format('DD MMMM yyyy 00:00') + ' AM'}
@@ -620,7 +662,7 @@ const VoucherForm = () => {
                             <input
                               type='text'
                               className='position-absolute form-control w-100 h-100 pe-10'
-                              style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                              style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                               readOnly={true}
                             />
                           </div>
@@ -641,10 +683,7 @@ const VoucherForm = () => {
                         }}
                         customInput={
                           <div className='position-relative w-100'>
-                            <span
-                              className={clsx('form-control w-100 pe-10')}
-                              style={{ zIndex: 1 }}
-                            >
+                            <span className={clsx('form-control w-100 pe-10')} style={{zIndex: 1}}>
                               {toDate
                                 ? toDate.format('DD MMMM yyyy hh:mm A')
                                 : moment().local().format('DD MMMM yyyy 23:59') + ' PM'}
@@ -652,7 +691,7 @@ const VoucherForm = () => {
                             <input
                               type='text'
                               className='position-absolute form-control w-100 h-100 pe-10'
-                              style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                              style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                               readOnly={true}
                             />
                           </div>
@@ -673,10 +712,7 @@ const VoucherForm = () => {
                         }}
                         customInput={
                           <div className='position-relative w-100'>
-                            <span
-                              className={clsx('form-control w-100 pe-10')}
-                              style={{ zIndex: 1 }}
-                            >
+                            <span className={clsx('form-control w-100 pe-10')} style={{zIndex: 1}}>
                               {expiredDate
                                 ? expiredDate.format('DD MMMM yyyy hh:mm A')
                                 : moment().local().format('DD MMMM yyyy 23:59') + ' PM'}
@@ -684,7 +720,7 @@ const VoucherForm = () => {
                             <input
                               type='text'
                               className='position-absolute form-control w-100 h-100 pe-10'
-                              style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                              style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                               readOnly={true}
                             />
                           </div>
@@ -723,17 +759,25 @@ const VoucherForm = () => {
                       isValid={!Boolean(errors?.type_value)}
                       errorMessage={errors?.type_value}
                       isDisabled={isReadOnly}
-                      value={values.type_value ? { label: values.type_value, value: values.type_value } : null}
-                      onChange={(e: any) => setValues({ ...values, type_value: e.label })}
+                      value={
+                        values.type_value
+                          ? {label: values.type_value, value: values.type_value}
+                          : null
+                      }
+                      onChange={(e: any) => setValues({...values, type_value: e.label})}
                     />
                   </div>
                   <div className='col-4 mb-10'>
                     <InputGroup
                       label='Voucher Value'
                       isValid={!Boolean(errors?.voucher_value)}
-                      errorMessage={errors?.voucher_value} 
-                      value={values.type_value === 'Nominal'? getValue :values.voucher_value}
-                      onChange={values.type_value === 'Nominal'? handleAmount : handleChange('voucher_value')}
+                      errorMessage={errors?.voucher_value}
+                      value={values.type_value === 'Nominal' ? getValue : values.voucher_value}
+                      onChange={
+                        values.type_value === 'Nominal'
+                          ? handleAmount
+                          : handleChange('voucher_value')
+                      }
                       onBlur={handleBlur('voucher_value')}
                     />
                   </div>
@@ -746,46 +790,53 @@ const VoucherForm = () => {
                           className='form-check-input'
                           type='checkbox'
                           checked={isAllSelected()}
-                          onChange={
-                            () =>
-                              isAllSelected() ?
-                                setValues({ ...values, rule_days: [] }) :
-                                setValues({
-                                  ...values, rule_days: optionsRuleDays.map((item) => ({
+                          onChange={() =>
+                            isAllSelected()
+                              ? setValues({...values, rule_days: []})
+                              : setValues({
+                                  ...values,
+                                  rule_days: optionsRuleDays.map((item) => ({
                                     day: item.value,
-                                  }))
-                                })}
+                                  })),
+                                })
+                          }
                         />
                         <label className='form-check-label fw-bold me-3' htmlFor='inlineCheckbox1'>
                           All
                         </label>
                       </>
                       {optionsRuleDays.map((item) => {
+                        const is_checked = Boolean(
+                          values?.rule_days?.find((itemRule) => itemRule.day === item.value)
+                        )
 
-                        const is_checked = Boolean(values?.rule_days?.find((itemRule) => itemRule.day === item.value))
-
-                        return <>
-                          <input
-                            disabled={isReadOnly}
-                            className='form-check-input'
-                            type='checkbox'
-                            checked={is_checked}
-                            onChange={
-                              () => setValues(
-                                {
+                        return (
+                          <>
+                            <input
+                              disabled={isReadOnly}
+                              className='form-check-input'
+                              type='checkbox'
+                              checked={is_checked}
+                              onChange={() =>
+                                setValues({
                                   ...values,
                                   // jika is checked true maka hapus checklist, jika is checked false maka add to checklist
-                                  rule_days: is_checked ?
-                                    values.rule_days?.filter((itemRule) => itemRule.day !== item.value) :
-                                    [...values.rule_days!, { day: item.value }]
-                                }
-                              )
-                            }
-                          />
-                          <label className='form-check-label fw-bold me-3' htmlFor='inlineCheckbox1'>
-                            {item.label}
-                          </label>
-                        </>
+                                  rule_days: is_checked
+                                    ? values.rule_days?.filter(
+                                        (itemRule) => itemRule.day !== item.value
+                                      )
+                                    : [...values.rule_days!, {day: item.value}],
+                                })
+                              }
+                            />
+                            <label
+                              className='form-check-label fw-bold me-3'
+                              htmlFor='inlineCheckbox1'
+                            >
+                              {item.label}
+                            </label>
+                          </>
+                        )
                       })}
                     </div>
                   </div>
@@ -799,7 +850,7 @@ const VoucherForm = () => {
                           type='checkbox'
                           name='layout-builder[layout][aside][minimize]'
                           checked={values.status}
-                          onChange={() => setValues({ ...values, status: !values.status })}
+                          onChange={() => setValues({...values, status: !values.status})}
                         />
                       </div>
                     </div>
@@ -814,7 +865,7 @@ const VoucherForm = () => {
                           type='checkbox'
                           name='layout-builder[layout][aside][minimize]'
                           checked={values.is_show}
-                          onChange={() => setValues({ ...values, is_show: !values.is_show })}
+                          onChange={() => setValues({...values, is_show: !values.is_show})}
                         />
                       </div>
                     </div>
@@ -827,13 +878,13 @@ const VoucherForm = () => {
                 readOnly={isReadOnly}
                 currents={ruleTermsCondition}
                 onChange={(value: any) => {
-                  setValues({ ...values, rule_terms_condition: value })
+                  setValues({...values, rule_terms_condition: value})
                 }}
               />
             </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
-                <Link to='/sales-marketing/customer/list'>
+                <Link to='/crm/voucher/list'>
                   <a href='#' className='btn btn-light me-5'>
                     Cancel
                   </a>
@@ -850,4 +901,4 @@ const VoucherForm = () => {
   )
 }
 
-export { VoucherForm }
+export {VoucherForm}

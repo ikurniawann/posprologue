@@ -18,6 +18,9 @@ import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseP
 import {createReceivePo} from '../core/_requests'
 import {DropdownPo} from './components/DropdownPo'
 import {toast} from 'react-toastify'
+// import { ClosingBookOrderLast } from '../../closing-book-period/core/_models'
+// import { getClosingBookPeriodLast } from '../../closing-book-period/core/_requests'
+import {Spinner} from 'react-bootstrap'
 
 const createReceiveScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -115,11 +118,16 @@ const PurchaseOrderAdd = () => {
   const [outletReadOnly, setOutletReadOnly] = useState<boolean>(false)
   const {currentUser} = useAuth()
   const {data} = useDetailResponse()
+  const [isLoadingDate, setLoadingDate] = useState<boolean>(false)
+  // const [closingBookOrderLast, setClosingBookOrderLast] = useState<ClosingBookOrderLast>()
+  const [keyDate, setKeyDate] = useState(Date.now())
 
   const formik = useFormik({
     validationSchema: createReceiveScheme,
     initialValues: initialValueReceivePo,
     onSubmit: async (values) => {
+      const formattedDateTime = moment(values.receive_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+
       const body = {
         purchase_order_id: values?.po?.value,
         outlet_id: values?.outlet?.value,
@@ -129,6 +137,7 @@ const PurchaseOrderAdd = () => {
         pic_id: values?.pic?.value,
         pic_name: values?.pic?.label,
         remarks: values?.remarks,
+        receive_date: formattedDateTime,
         details: values?.details?.map((x) => {
           const poOutstanding = x.outstanding_receive
           const arrivalQuantity = parseInt(removeDots(x.arrival_quantity?.toString() || '0'))
@@ -193,6 +202,8 @@ const PurchaseOrderAdd = () => {
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
+    } else {
+      // getClosingBookOrderLast();
     }
   }, [window?.location])
 
@@ -204,6 +215,7 @@ const PurchaseOrderAdd = () => {
         pic: {label: data?.pic_name, value: data?.pic_id},
         po: {label: data?.po_number, value: data?.purchase_order_id},
         remarks: data?.remarks,
+        receive_date: data?.receive_date,
         details: data?.details?.map((x) => ({
           id: x.raw_material_id,
           raw_material: {
@@ -221,6 +233,15 @@ const PurchaseOrderAdd = () => {
       })
     }
   }, [data])
+
+  // const getClosingBookOrderLast = async () => {
+  //   setLoadingDate(true)
+  //   try {
+  //     const res = await getClosingBookPeriodLast().finally(() => setLoadingDate(false));
+  //     setClosingBookOrderLast(res?.response?.data)
+  //     setKeyDate(Date.now())
+  //   } catch (error) { }
+  // }
 
   const sumSubtotal = useMemo(() => {
     let subtotal = 0
@@ -333,33 +354,40 @@ const PurchaseOrderAdd = () => {
                 </div>
                 <div className='col-4'>
                   <label>Tanggal Terima</label>
-                  <SingleDatePicker
-                    disabled={isReadOnly}
-                    onCallback={(value) => {
-                      setFieldValue('receive_date', value)
-                    }}
-                    customInput={
-                      <div className='position-relative'>
-                        <span
-                          className={clsx('form-control w-100 pe-10', {
-                            'bg-disabled': isReadOnly,
-                          })}
-                          style={{zIndex: 1}}
-                        >
-                          {values.receive_date
-                            ? moment(values.receive_date).format('DD MMMM yyyy')
-                            : moment().format('DD MMMM yyyy')}
-                        </span>
-                        <input
-                          type='text'
-                          disabled={isReadOnly}
-                          className='position-absolute form-control w-100 h-100 pe-10'
-                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
-                          readOnly={true}
-                        />
-                      </div>
-                    }
-                  />
+                  {isLoadingDate && (
+                    <Spinner animation='border' color='primary' size='sm' className='ml-2' />
+                  )}
+                  {!isLoadingDate && (
+                    <SingleDatePicker
+                      key={keyDate}
+                      disabled={isReadOnly}
+                      // minDate={!Boolean(closingBookOrderLast?.last_close_period_date) ? undefined : moment(moment(closingBookOrderLast?.last_close_period_date).add(1, 'days').format('yyyy-MM-DD') + 'T00:00:00.000Z')}
+                      onCallback={(value) => {
+                        setFieldValue('receive_date', value)
+                      }}
+                      customInput={
+                        <div className='position-relative'>
+                          <span
+                            className={clsx('form-control w-100 pe-10', {
+                              'bg-disabled': isReadOnly,
+                            })}
+                            style={{zIndex: 1}}
+                          >
+                            {values.receive_date
+                              ? moment(values.receive_date).format('DD MMMM yyyy')
+                              : moment().format('DD MMMM yyyy')}
+                          </span>
+                          <input
+                            type='text'
+                            disabled={isReadOnly}
+                            className='position-absolute form-control w-100 h-100 pe-10'
+                            style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
+                            readOnly={true}
+                          />
+                        </div>
+                      }
+                    />
+                  )}
                 </div>
               </div>
             </div>

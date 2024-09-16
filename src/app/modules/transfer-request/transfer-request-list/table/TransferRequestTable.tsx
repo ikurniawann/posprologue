@@ -1,17 +1,17 @@
-import { KTCardBody } from '@/_metronic/helpers'
-import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
-import { useMemo } from 'react'
-import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
+import {KTCardBody} from '@/_metronic/helpers'
+import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
+import {useMemo} from 'react'
+import {ColumnInstance, Row, usePagination, useTable} from 'react-table'
 import {
   useQueryResponseData,
   useQueryResponseLoading,
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
-import { Transfer } from '../../core/_models'
-import { TransferListPagination } from '../components/pagination/TransferListPagination'
-import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
-import { CustomRow } from './columns/CustomRow'
-import { transferColumns } from './columns/_columns'
+import {Transfer} from '../../core/_models'
+import {TransferListPagination} from '../components/pagination/TransferListPagination'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
+import {transferColumns} from './columns/_columns'
 
 const TransferRequestTable = () => {
   const products = useQueryResponseData()
@@ -69,5 +69,4 @@ const TransferRequestTable = () => {
   )
 }
 
-export { TransferRequestTable }
-
+export {TransferRequestTable}

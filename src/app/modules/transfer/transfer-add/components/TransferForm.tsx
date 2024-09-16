@@ -1,19 +1,19 @@
-import { KTIcon, isNotEmpty } from '@/_metronic/helpers'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { useSwal } from '@/app/core/SwalProvider'
-import { useAuth } from '@/app/modules/auth'
-import { removeDots } from '@/app/utils'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { uniqueId } from 'lodash'
+import {KTIcon, isNotEmpty} from '@/_metronic/helpers'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {useSwal} from '@/app/core/SwalProvider'
+import {useAuth} from '@/app/modules/auth'
+import {removeDots} from '@/app/utils'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {uniqueId} from 'lodash'
 import moment from 'moment'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
-import { useTransferForm } from '../../core/TransferFormProvider'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {useTransferForm} from '../../core/TransferFormProvider'
 import {
   createTransfer,
   createTransferDetail,
@@ -21,13 +21,16 @@ import {
   updateTransfer,
   updateTransferDetail,
 } from '../../core/_requests'
-import { DropdownEmployee } from './DropdownEmployee'
-import { DropdownOutlet } from './DropdownOutlet'
-import { RowDetails } from './RowDetails'
-import { CvSection } from './CvSection'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { useDropzone } from 'react-dropzone'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
+import {DropdownEmployee} from './DropdownEmployee'
+import {DropdownOutlet} from './DropdownOutlet'
+import {RowDetails} from './RowDetails'
+import {CvSection} from './CvSection'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {useDropzone} from 'react-dropzone'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+// import { ClosingBookOrderLast } from '@/app/modules/closing-book-period/core/_models'
+// import { getClosingBookPeriodLast } from '@/app/modules/closing-book-period/core/_requests'
+import {Spinner} from 'react-bootstrap'
 
 const requestScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -52,7 +55,7 @@ const requestScheme = Yup.object().shape({
     .default(undefined),
   transfer_date: Yup.string()
     .required('Request Date tidak boleh kosong')
-    .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
+    .default(moment().format('yyyy-MM-DD')),
   remark: Yup.string().default(''),
   details: Yup.array()
     .of(
@@ -74,7 +77,7 @@ const requestScheme = Yup.object().shape({
         price: Yup.number().notRequired(),
         quantity_request: Yup.number().notRequired(),
         quantity_transfer: Yup.number().required('Quantity Transfer tidak boleh kosong'),
-        unit: Yup.object().shape({ value: Yup.string(), label: Yup.string() }).required(),
+        unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
         type: Yup.string().notRequired(),
       })
     )
@@ -85,7 +88,7 @@ const requestInitialValue: any = {
   outlet_source: undefined,
   pic: undefined,
   outlet_destination: undefined,
-  transfer_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+  transfer_date: moment().format('yyyy-MM-DD'),
   remark: '',
   upload_file_url: '',
   details: [
@@ -104,20 +107,23 @@ const requestInitialValue: any = {
 }
 
 const TransferForm = () => {
-  const { swal } = useSwal()
+  const {swal} = useSwal()
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const { currentUser } = useAuth()
-  const { toDelete } = useRawMaterialForm()
+  const {currentUser} = useAuth()
+  const {toDelete} = useRawMaterialForm()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const { data, refetch } = useDetailResponse()
-  const { updateTransferDropdownDestinationFormValue, updateTransferDropdownSourceFormValue } =
+  const {data, refetch} = useDetailResponse()
+  const {updateTransferDropdownDestinationFormValue, updateTransferDropdownSourceFormValue} =
     useTransferForm()
   const transferDateRef = useRef<any>()
   const statusRef = useRef<string>('draft')
+  const [isLoadingDate, setLoadingDate] = useState<boolean>(false)
+  // const [closingBookOrderLast, setClosingBookOrderLast] = useState<ClosingBookOrderLast>()
+  const [keyDate, setKeyDate] = useState(Date.now())
 
   const [files, setFiles] = useState([])
 
@@ -143,8 +149,14 @@ const TransferForm = () => {
                 conversion: x.raw_material?.conversion,
                 request: parseInt(removeDots(x.quantity_request?.toString())),
                 subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
-                transfer: statusRef.current === 'Rejected' ? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
-                subtotal_transfer: statusRef.current === 'Draft Transfer' ? parseInt(removeDots(x.quantity_transfer?.toString())) : 0,
+                transfer:
+                  statusRef.current === 'Rejected'
+                    ? 0
+                    : parseInt(removeDots(x.quantity_transfer?.toString())),
+                subtotal_transfer:
+                  statusRef.current === 'Draft Transfer'
+                    ? parseInt(removeDots(x.quantity_transfer?.toString()))
+                    : 0,
                 receive: 0,
                 subtotal_receive: 0,
               })
@@ -161,7 +173,10 @@ const TransferForm = () => {
               conversion: x.raw_material?.conversion,
               request: parseInt(removeDots(x.quantity_request?.toString())),
               subtotal_request: parseInt(removeDots(x.subtotal_request?.toString())),
-              transfer: statusRef.current === 'Rejected' ? 0 : parseInt(removeDots(x.quantity_transfer?.toString())),
+              transfer:
+                statusRef.current === 'Rejected'
+                  ? 0
+                  : parseInt(removeDots(x.quantity_transfer?.toString())),
               subtotal_transfer: statusRef.current === 'Draft Transfer' ? 0 : 0,
               receive: 0,
               subtotal_receive: 0,
@@ -197,6 +212,11 @@ const TransferForm = () => {
             await deleteTransferDetail(toDeleteBody)
           }
 
+          const formattedDateTime =
+            moment(data?.request_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+          const formattedTransferDateTime =
+            moment(values?.transfer_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+
           const bodyUpdate = {
             guid: id,
             outlet_request_id: data?.outlet_request_id || '',
@@ -204,10 +224,11 @@ const TransferForm = () => {
             outlet_source_id: values?.outlet_source?.value,
             outlet_source_name: values?.outlet_source?.label,
             pic_source_id: values?.pic?.value,
-            outlet_destination_id: statusRef.current === 'Rejected' ? null : values?.outlet_destination?.value,
+            outlet_destination_id:
+              statusRef.current === 'Rejected' ? null : values?.outlet_destination?.value,
             pic_destination_id: '',
-            request_date: data?.request_date || '',
-            transfer_date: statusRef.current === 'Rejected' ? null : values?.transfer_date,
+            request_date: formattedDateTime || '',
+            transfer_date: statusRef.current === 'Rejected' ? null : formattedTransferDateTime,
             received_date: '',
             param_subtotal: sumConversion,
             remark: values?.remark,
@@ -282,10 +303,9 @@ const TransferForm = () => {
     if (data) {
       let outputTransferDateString = ''
       if (data.transfer_date) {
-        const momentEnd = moment(data.transfer_date)
-        const inputEndDate = new Date(momentEnd.toLocaleString())
-        transferDateRef.current.setStartDate(inputEndDate)
-        outputTransferDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+        const momentEnd = moment.utc(data.transfer_date)
+        transferDateRef?.current?.setStartDate(momentEnd)
+        outputTransferDateString = momentEnd.format('yyyy-MM-DD')
       }
       let tmpOutletDestination: any = null
       if (data.outlet_destination_id) {
@@ -333,7 +353,7 @@ const TransferForm = () => {
           label: data.outlet_source_name,
         },
         pic: tmp_pic_source,
-        transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD'),
         remark: data.remark,
         upload_file_url: data.upload_file_url,
         details: data?.detail?.map((x) => ({
@@ -390,8 +410,19 @@ const TransferForm = () => {
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
+    } else {
+      // getClosingBookOrderLast()
     }
   }, [window?.location])
+
+  // const getClosingBookOrderLast = async () => {
+  //   setLoadingDate(true)
+  //   try {
+  //     const res = await getClosingBookPeriodLast().finally(() => setLoadingDate(false));
+  //     setClosingBookOrderLast(res?.response?.data)
+  //     setKeyDate(Date.now())
+  //   } catch (error) { }
+  // }
 
   const sumQuantity = useMemo(() => {
     let quantity = 0
@@ -434,7 +465,7 @@ const TransferForm = () => {
     }
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop, multiple: false, disabled: isReadOnly })
+  const {getInputProps} = useDropzone({onDrop, multiple: false, disabled: isReadOnly})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -518,10 +549,8 @@ const TransferForm = () => {
                     isDisabled={
                       Boolean(
                         currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
-                      ) || Boolean(
-                        data
-                      )
+                          currentUser?.detail_data?.outlet?.outlet_name
+                      ) || Boolean(data)
                     }
                   />
                 </div>
@@ -546,9 +575,7 @@ const TransferForm = () => {
                     label='Outlet Destination'
                     currentValue={values.outlet_destination || null}
                     onValueChange={(newValue) => {
-                      if (
-                        values?.outlet_source
-                      ) {
+                      if (values?.outlet_source) {
                         setFieldValue('outlet_destination', newValue)
                         updateTransferDropdownDestinationFormValue(newValue)
                       }
@@ -558,27 +585,27 @@ const TransferForm = () => {
                       touched?.outlet_destination ? errors?.outlet_destination?.toString() : ''
                     }
                     isValid={!Boolean(errors.outlet_destination)}
-                    isDisabled={
-                      Boolean(
-                        data
-                      )
-                    }
+                    isDisabled={Boolean(data)}
                   />
                 </div>
                 <div className='col-6'>
                   <label className='required form-label'>Transfer Date</label>
-                  <SingleDatePicker
-                    pickerRef={transferDateRef}
-                    startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(transfer_date) => {
-                      const outputDateString = moment(transfer_date).format(
-                        'yyyy-MM-DD[T]HH:mm:ss[Z]'
-                      )
-                      if (!isReadOnly) setFieldValue('transfer_date', outputDateString)
-                    }}
-                    disabled={isReadOnly}
-                    placeholder='Select request date'
-                  />
+                  {isLoadingDate && (
+                    <Spinner animation='border' color='primary' size='sm' className='ml-2' />
+                  )}
+                  {!isLoadingDate && (
+                    <SingleDatePicker
+                      key={keyDate}
+                      pickerRef={transferDateRef}
+                      // minDate={!Boolean(closingBookOrderLast?.last_close_period_date)? undefined : moment(moment(closingBookOrderLast?.last_close_period_date).add(1, 'days').format('yyyy-MM-DD') + 'T00:00:00.000Z')}
+                      onCallback={(transfer_date) => {
+                        const outputDateString = moment(transfer_date).format('yyyy-MM-DD')
+                        if (!isReadOnly) setFieldValue('transfer_date', outputDateString)
+                      }}
+                      disabled={isReadOnly}
+                      placeholder='Select request date'
+                    />
+                  )}
                   {!Boolean(values.transfer_date) && touched?.transfer_date && (
                     <span className='text-danger mt-2'>{errors?.transfer_date?.toString()}</span>
                   )}
@@ -592,7 +619,7 @@ const TransferForm = () => {
                     <input
                       {...getInputProps()}
                       className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{ display: 'block' }}
+                      style={{display: 'block'}}
                       disabled={isReadOnly}
                     />
                     <div className='dropzone' id='kt_ecommerce_add_product_media'>
@@ -641,10 +668,7 @@ const TransferForm = () => {
                                       setFiles(copyFiles.filter((_, i) => i !== index))
 
                                       if (data) {
-                                        setFieldValue(
-                                          'upload_file_url',
-                                          data?.upload_file_url
-                                        )
+                                        setFieldValue('upload_file_url', data?.upload_file_url)
                                       }
                                     }}
                                   >
@@ -735,7 +759,13 @@ const TransferForm = () => {
                     onChange={(e) => {
                       setFieldValue('remark', e.target.value)
                     }}
-                    readOnly={(data?.status_transfer && Boolean(data?.status_transfer !== 'Request') && Boolean(data?.status_transfer !== 'Draft Transfer') && Boolean(data?.status_transfer !== 'draft')) || isReadOnly}
+                    readOnly={
+                      (data?.status_transfer &&
+                        Boolean(data?.status_transfer !== 'Request') &&
+                        Boolean(data?.status_transfer !== 'Draft Transfer') &&
+                        Boolean(data?.status_transfer !== 'draft')) ||
+                      isReadOnly
+                    }
                   />
                 </div>
                 <div className='col-1'></div>
@@ -823,5 +853,4 @@ const TransferForm = () => {
   )
 }
 
-export { TransferForm }
-
+export {TransferForm}

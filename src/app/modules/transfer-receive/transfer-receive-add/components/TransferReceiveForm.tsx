@@ -18,8 +18,11 @@ import {DropdownEmployeeRequest} from './DropdownEmployeeRequest'
 import {DropdownEmployeeSource} from './DropdownEmployeeSource'
 import {DropdownOutlet} from './DropdownOutlet'
 import {RowDetails} from './RowDetails'
-import { createTransferDetail, updateTransferDetail } from '@/app/modules/transfer/core/_requests'
-import { CvSection } from './CvSection'
+import {createTransferDetail, updateTransferDetail} from '@/app/modules/transfer/core/_requests'
+import {CvSection} from './CvSection'
+// import { ClosingBookOrderLast } from '@/app/modules/closing-book-period/core/_models'
+// import { getClosingBookPeriodLast } from '@/app/modules/closing-book-period/core/_requests'
+import {Spinner} from 'react-bootstrap'
 
 const receiveScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -65,10 +68,10 @@ const receiveScheme = Yup.object().shape({
   request_date: Yup.string().notRequired().default(''),
   transfer_date: Yup.string()
     .required('Request Date tidak boleh kosong')
-    .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
+    .default(moment().format('yyyy-MM-DD')),
   receive_date: Yup.string()
     .required('Request Date tidak boleh kosong')
-    .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
+    .default(moment().format('yyyy-MM-DD')),
   remark: Yup.string().default(''),
   details: Yup.array()
     .of(
@@ -104,9 +107,9 @@ const receiveInitialValue: any = {
   pic_request: undefined,
   pic_source: undefined,
   pic_destination: undefined,
-  request_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-  transfer_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-  receive_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+  request_date: moment().format('yyyy-MM-DD'),
+  transfer_date: moment().format('yyyy-MM-DD'),
+  receive_date: moment().format('yyyy-MM-DD'),
   remark: '',
   upload_file_url: '',
   details: [
@@ -143,6 +146,9 @@ const TransferReceiveForm = () => {
   const transferDateRef = useRef<any>()
   const receiveDateRef = useRef<any>()
   const statusRef = useRef<string>('draft')
+  const [isLoadingDate, setLoadingDate] = useState<boolean>(false)
+  // const [closingBookOrderLast, setClosingBookOrderLast] = useState<ClosingBookOrderLast>()
+  const [keyDate, setKeyDate] = useState(Date.now())
 
   const formik = useFormik({
     validationSchema: receiveScheme,
@@ -152,7 +158,6 @@ const TransferReceiveForm = () => {
     onSubmit: async (values: any) => {
       try {
         if (id) {
-
           const toCreate: any[] = [],
             toUpdate: any[] = []
           values?.details?.forEach((x) => {
@@ -214,6 +219,13 @@ const TransferReceiveForm = () => {
             await updateTransferDetail(toUpdateBody)
           }
 
+          const formattedRequestDateTime =
+            moment(values?.request_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+          const formattedTransferDateTime =
+            moment(values?.transfer_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+          const formattedReceiveDateTime =
+            moment(values?.receive_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+
           const bodyUpdate = {
             guid: id,
             outlet_request_id: values?.outlet_request?.value,
@@ -223,14 +235,14 @@ const TransferReceiveForm = () => {
             pic_source_id: values?.pic_source?.value,
             outlet_destination_id: values?.outlet_destination?.value,
             pic_destination_id: values?.pic_destination?.value,
-            request_date: values?.request_date,
-            transfer_date: values?.transfer_date,
-            received_date: values?.receive_date,
-            param_subtotal: statusRef.current === 'Finished'? paramSubtotal : 0,
+            request_date: formattedRequestDateTime,
+            transfer_date: formattedTransferDateTime,
+            received_date: formattedReceiveDateTime,
+            param_subtotal: statusRef.current === 'Finished' ? paramSubtotal : 0,
             remarks: values?.remark,
             upload_file_url: values?.upload_file_url,
             status_transfer: statusRef.current,
-          } 
+          }
 
           updateTransfer(bodyUpdate)
             .then((data) => {
@@ -264,25 +276,22 @@ const TransferReceiveForm = () => {
     if (data) {
       let outputRequestDateString = ''
       if (data.request_date) {
-        const momentEnd = moment(data.request_date)
-        const inputEndDate = new Date(momentEnd.toLocaleString())
-        if (values.outlet_request && values.outlet_request.label)
-          requestDateRef.current.setStartDate(inputEndDate)
-        outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+        const momentEnd = moment.utc(data.request_date)
+        // if (values.outlet_request && values.outlet_request.label)
+        requestDateRef.current?.setStartDate(momentEnd)
+        outputRequestDateString = momentEnd.format('yyyy-MM-DD')
       }
       let outputTransferDateString = ''
       if (data.transfer_date) {
-        const momentEnd = moment(data.transfer_date)
-        const inputEndDate = new Date(momentEnd.toLocaleString())
-        transferDateRef.current.setStartDate(inputEndDate)
-        outputTransferDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+        const momentEnd = moment.utc(data.transfer_date)
+        transferDateRef.current?.setStartDate(momentEnd)
+        outputTransferDateString = momentEnd.format('yyyy-MM-DD')
       }
       let outputReceiveDateString = ''
       if (data.received_date) {
-        const momentEnd = moment(data.received_date)
-        const inputEndDate = new Date(momentEnd.toLocaleString())
-        receiveDateRef.current.setStartDate(inputEndDate)
-        outputReceiveDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+        const momentEnd = moment.utc(data.received_date)
+        receiveDateRef.current?.setStartDate(momentEnd)
+        outputReceiveDateString = momentEnd.format('yyyy-MM-DD')
       }
       if (data.outlet_request_id) {
         updateTransferDropdownRequestFormValue({
@@ -328,9 +337,9 @@ const TransferReceiveForm = () => {
           value: data.pic_destination_id,
           label: data.pic_destination_name,
         },
-        request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-        transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-        receive_date: outputReceiveDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        request_date: outputRequestDateString || moment().format('yyyy-MM-DD'),
+        transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD'),
+        receive_date: outputReceiveDateString || moment().format('yyyy-MM-DD'),
         remark: data.remark,
         upload_file_url: data.upload_file_url,
         details: data?.detail?.map((x) => ({
@@ -372,8 +381,19 @@ const TransferReceiveForm = () => {
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
+    } else {
+      // getClosingBookOrderLast()
     }
   }, [window?.location])
+
+  // const getClosingBookOrderLast = async () => {
+  //   setLoadingDate(true)
+  //   try {
+  //     const res = await getClosingBookPeriodLast().finally(() => setLoadingDate(false));
+  //     setClosingBookOrderLast(res?.response?.data)
+  //     setKeyDate(Date.now())
+  //   } catch (error) { }
+  // }
 
   const sumQuantity = useMemo(() => {
     let quantity = 0
@@ -460,9 +480,7 @@ const TransferReceiveForm = () => {
                       pickerRef={requestDateRef}
                       startDate={moment().format('MM/DD/yyyy')}
                       onCallback={(request_date) => {
-                        const outputDateString = moment(request_date).format(
-                          'yyyy-MM-DD[T]HH:mm:ss[Z]'
-                        )
+                        const outputDateString = moment(request_date).format('yyyy-MM-DD')
                         if (!isReadOnly) setFieldValue('request_date', outputDateString)
                       }}
                       disabled={true}
@@ -509,9 +527,7 @@ const TransferReceiveForm = () => {
                     pickerRef={transferDateRef}
                     startDate={moment().format('MM/DD/yyyy')}
                     onCallback={(transfer_date) => {
-                      const outputDateString = moment(transfer_date).format(
-                        'yyyy-MM-DD[T]HH:mm:ss[Z]'
-                      )
+                      const outputDateString = moment(transfer_date).format('yyyy-MM-DD')
                       if (!isReadOnly) setFieldValue('transfer_date', outputDateString)
                     }}
                     disabled={true}
@@ -592,18 +608,22 @@ const TransferReceiveForm = () => {
                 </div>
                 <div className='col-4'>
                   <label className='required form-label'>Receive Date</label>
-                  <SingleDatePicker
-                    pickerRef={receiveDateRef}
-                    startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(receive_date) => {
-                      const outputDateString = moment(receive_date).format(
-                        'yyyy-MM-DD[T]HH:mm:ss[Z]'
-                      )
-                      if (!isReadOnly) setFieldValue('receive_date', outputDateString)
-                    }}
-                    disabled={isReadOnly}
-                    placeholder='Select receive date'
-                  />
+                  {isLoadingDate && (
+                    <Spinner animation='border' color='primary' size='sm' className='ml-2' />
+                  )}
+                  {!isLoadingDate && (
+                    <SingleDatePicker
+                      key={keyDate}
+                      pickerRef={receiveDateRef}
+                      // minDate={!Boolean(closingBookOrderLast?.last_close_period_date) ? undefined : moment(moment(closingBookOrderLast?.last_close_period_date).add(1, 'days').format('yyyy-MM-DD') + 'T00:00:00.000Z')}
+                      onCallback={(receive_date) => {
+                        const outputDateString = moment(receive_date).format('yyyy-MM-DD')
+                        if (!isReadOnly) setFieldValue('receive_date', outputDateString)
+                      }}
+                      disabled={isReadOnly}
+                      placeholder='Select receive date'
+                    />
+                  )}
                   {!Boolean(values.receive_date) && touched?.receive_date && (
                     <span className='text-danger mt-2'>{errors?.receive_date?.toString()}</span>
                   )}
@@ -715,44 +735,42 @@ const TransferReceiveForm = () => {
                   </div>
                 </div>
                 <div className='col-6 mt-2'>
-                <label className='form-label'>Attachment File</label>
+                  <label className='form-label'>Attachment File</label>
 
-                <div className='pt-0'>
-                  <div className='fv-row mb-2 position-relative'>
-                    <input
-                      className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                      style={{ display: 'block' }}
-                      disabled={isReadOnly}
-                    />
-                    <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                      {!Boolean(values?.upload_file_url) && (
-                        <div className='dz-message needsclick'>
-                          <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                            <span className='path1' />
-                            <span className='path2' />
-                          </i>
-                          <div className='ms-4'>
-                            <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                              Files not available.
-                            </h3>
-                            <span className='fs-7 fw-semibold text-gray-400'>
-                              Empty files
-                            </span>
+                  <div className='pt-0'>
+                    <div className='fv-row mb-2 position-relative'>
+                      <input
+                        className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                        style={{display: 'block'}}
+                        disabled={isReadOnly}
+                      />
+                      <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                        {!Boolean(values?.upload_file_url) && (
+                          <div className='dz-message needsclick'>
+                            <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                              <span className='path1' />
+                              <span className='path2' />
+                            </i>
+                            <div className='ms-4'>
+                              <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                Files not available.
+                              </h3>
+                              <span className='fs-7 fw-semibold text-gray-400'>Empty files</span>
+                            </div>
                           </div>
-                        </div>
-                      )}
-                      <div className='row'>
-                        {Boolean(values?.upload_file_url) && (
-                          <CvSection cv_file_url={values?.upload_file_url} />
                         )}
+                        <div className='row'>
+                          {Boolean(values?.upload_file_url) && (
+                            <CvSection cv_file_url={values?.upload_file_url} />
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className='text-muted fs-7'>
-                    Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                    <div className='text-muted fs-7'>
+                      Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                    </div>
                   </div>
                 </div>
-              </div>
               </div>
             </div>
           </div>

@@ -89,7 +89,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     Header: (props) => (
       <SalesByOutletCustomHeader
         tableProps={props}
-        title='Total Treatment (qty)'
+        title='Total Product (qty)'
         className='min-w-150px text-nowrap'
       />
     ),
@@ -102,7 +102,7 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
     Header: (props) => (
       <SalesByOutletCustomHeader
         tableProps={props}
-        title='Target Treatment (Qty)'
+        title='Target Product (Qty)'
         className='min-w-150px text-nowrap'
       />
     ),
@@ -261,66 +261,66 @@ const reportSalesByOutletColumn: ReadonlyArray<Column<SalesByOutletData>> = [
       <div>{formatIntl({num: props.row.original.target_revenue, showSign: true, fraction: 2})}</div>
     ),
   },
-  {
-    Header: (props) => (
-      <SalesByOutletCustomHeader
-        tableProps={props}
-        title='Revenue Share to Outlet'
-        className='min-w-150px text-nowrap'
-      />
-    ),
-    id: 'revenue_share_to_outlet',
-    Cell: (props) => (
-      <div>
-        {formatIntl({num: props.row.original.revenue_share_to_outlet, showSign: true, fraction: 2})}
-      </div>
-    ),
-  },
-  {
-    Header: (props) => (
-      <SalesByOutletCustomHeader
-        tableProps={props}
-        title='Revenue Share to Hotel'
-        className='min-w-150px text-nowrap'
-      />
-    ),
-    id: 'revenue_share_to_hotel',
-    Cell: (props) => (
-      <div>
-        {formatIntl({num: props.row.original.revenue_share_to_hotel, showSign: true, fraction: 2})}
-      </div>
-    ),
-  },
-  {
-    Header: (props) => (
-      <SalesByOutletCustomHeader
-        tableProps={props}
-        title='Service Share to Outlet'
-        className='min-w-150px text-nowrap'
-      />
-    ),
-    id: 'service_share_to_outlet',
-    Cell: (props) => (
-      <div>
-        {formatIntl({num: props.row.original.revenue_share_to_outlet, showSign: true, fraction: 2})}
-      </div>
-    ),
-  },
-  {
-    Header: (props) => (
-      <SalesByOutletCustomHeader
-        tableProps={props}
-        title='Service Share to Hotel'
-        className='min-w-150px text-nowrap'
-      />
-    ),
-    id: 'service_share_to_hotel',
-    Cell: (props) => (
-      <div>
-        {formatIntl({num: props.row.original.revenue_share_to_hotel, showSign: true, fraction: 2})}
-      </div>
-    ),
-  },
+  // {
+  //   Header: (props) => (
+  //     <SalesByOutletCustomHeader
+  //       tableProps={props}
+  //       title='Revenue Share to Outlet'
+  //       className='min-w-150px text-nowrap'
+  //     />
+  //   ),
+  //   id: 'revenue_share_to_outlet',
+  //   Cell: (props) => (
+  //     <div>
+  //       {formatIntl({num: props.row.original.revenue_share_to_outlet, showSign: true, fraction: 2})}
+  //     </div>
+  //   ),
+  // },
+  // {
+  //   Header: (props) => (
+  //     <SalesByOutletCustomHeader
+  //       tableProps={props}
+  //       title='Revenue Share to Hotel'
+  //       className='min-w-150px text-nowrap'
+  //     />
+  //   ),
+  //   id: 'revenue_share_to_hotel',
+  //   Cell: (props) => (
+  //     <div>
+  //       {formatIntl({num: props.row.original.revenue_share_to_hotel, showSign: true, fraction: 2})}
+  //     </div>
+  //   ),
+  // },
+  // {
+  //   Header: (props) => (
+  //     <SalesByOutletCustomHeader
+  //       tableProps={props}
+  //       title='Service Share to Outlet'
+  //       className='min-w-150px text-nowrap'
+  //     />
+  //   ),
+  //   id: 'service_share_to_outlet',
+  //   Cell: (props) => (
+  //     <div>
+  //       {formatIntl({num: props.row.original.revenue_share_to_outlet, showSign: true, fraction: 2})}
+  //     </div>
+  //   ),
+  // },
+  // {
+  //   Header: (props) => (
+  //     <SalesByOutletCustomHeader
+  //       tableProps={props}
+  //       title='Service Share to Hotel'
+  //       className='min-w-150px text-nowrap'
+  //     />
+  //   ),
+  //   id: 'service_share_to_hotel',
+  //   Cell: (props) => (
+  //     <div>
+  //       {formatIntl({num: props.row.original.revenue_share_to_hotel, showSign: true, fraction: 2})}
+  //     </div>
+  //   ),
+  // },
 ]
 
 export {reportSalesByOutletColumn}
