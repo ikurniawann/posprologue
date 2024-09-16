@@ -1,19 +1,19 @@
-import { isNotEmpty } from '@/_metronic/helpers'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { useSwal } from '@/app/core/SwalProvider'
-import { useAuth } from '@/app/modules/auth'
-import { removeDots } from '@/app/utils'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { uniqueId } from 'lodash'
+import {isNotEmpty} from '@/_metronic/helpers'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {useSwal} from '@/app/core/SwalProvider'
+import {useAuth} from '@/app/modules/auth'
+import {removeDots} from '@/app/utils'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {uniqueId} from 'lodash'
 import moment from 'moment'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
-import { useTransferRequestForm } from '../../core/TransferRequestFormProvider'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {useTransferRequestForm} from '../../core/TransferRequestFormProvider'
 import {
   createTransfer,
   createTransferDetail,
@@ -21,9 +21,12 @@ import {
   updateTransfer,
   updateTransferDetail,
 } from '../../core/_requests'
-import { DropdownEmployee } from './DropdownEmployee'
-import { DropdownOutlet } from './DropdownOutlet'
-import { RowDetails } from './RowDetails'
+import {DropdownEmployee} from './DropdownEmployee'
+import {DropdownOutlet} from './DropdownOutlet'
+import {RowDetails} from './RowDetails'
+// import { ClosingBookOrderLast } from '@/app/modules/closing-book-period/core/_models'
+// import { getClosingBookPeriodLast } from '@/app/modules/closing-book-period/core/_requests'
+import {Spinner} from 'react-bootstrap'
 
 const requestScheme = Yup.object().shape({
   outlet_source: Yup.object()
@@ -48,7 +51,7 @@ const requestScheme = Yup.object().shape({
     .default(undefined),
   request_date: Yup.string()
     .required('Request Date tidak boleh kosong')
-    .default(moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]')),
+    .default(moment().format('yyyy-MM-DD')),
   remark: Yup.string().default(''),
   details: Yup.array()
     .of(
@@ -79,7 +82,7 @@ const requestInitialValue: any = {
   outlet_source: undefined,
   pic: undefined,
   outlet_request: undefined,
-  request_date: moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+  request_date: moment().format('yyyy-MM-DD'),
   remark: '',
   details: [
     {
@@ -108,6 +111,9 @@ const TransferRequestForm = () => {
     useTransferRequestForm()
   const requestDateRef = useRef<any>()
   const statusRef = useRef<string>('draft')
+  const [isLoadingDate, setLoadingDate] = useState<boolean>(false)
+  // const [closingBookOrderLast, setClosingBookOrderLast] = useState<ClosingBookOrderLast>()
+  const [keyDate, setKeyDate] = useState(Date.now())
 
   const formik = useFormik({
     validationSchema: requestScheme,
@@ -187,6 +193,9 @@ const TransferRequestForm = () => {
             await deleteTransferDetail(toDeleteBody)
           }
 
+          const formattedDateTime =
+            moment(values?.request_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+
           const bodyUpdate = {
             guid: id,
             outlet_request_id: values?.outlet_request?.value,
@@ -196,7 +205,7 @@ const TransferRequestForm = () => {
             pic_source_id: '',
             outlet_destination_id: '',
             pic_destination_id: '',
-            request_date: values?.request_date,
+            request_date: formattedDateTime,
             transfer_date: '',
             received_date: '',
             param_subtotal: 0,
@@ -213,6 +222,9 @@ const TransferRequestForm = () => {
           return
         }
 
+        const formattedDateTime =
+          moment(values?.request_date).format('YYYY-MM-DD') + 'T00:00:00.000Z'
+
         const bodyCreate = {
           outlet_request_id: values?.outlet_request?.value,
           pic_request_id: values?.pic?.value,
@@ -221,7 +233,7 @@ const TransferRequestForm = () => {
           pic_source_id: '',
           outlet_destination_id: '',
           pic_destination_id: '',
-          request_date: values?.request_date,
+          request_date: formattedDateTime,
           transfer_date: '',
           received_date: '',
           param_subtotal: 0,
@@ -270,10 +282,9 @@ const TransferRequestForm = () => {
     if (data) {
       let outputRequestDateString = ''
       if (data.request_date) {
-        const momentEnd = moment(data.request_date)
-        const inputEndDate = new Date(momentEnd.toLocaleString())
-        requestDateRef.current.setStartDate(inputEndDate)
-        outputRequestDateString = momentEnd.format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+        const momentEnd = moment.utc(data.request_date)
+        requestDateRef?.current?.setStartDate(momentEnd)
+        outputRequestDateString = momentEnd.format('yyyy-MM-DD')
       }
       if (data.outlet_request_id) {
         updateTransferDropdownRequestFormValue({
@@ -301,7 +312,7 @@ const TransferRequestForm = () => {
           value: data.pic_request_id,
           label: data.pic_request_name,
         },
-        request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+        request_date: outputRequestDateString || moment().format('yyyy-MM-DD'),
         remark: data.remark,
         details: data?.detail?.map((x) => ({
           id: x.transfer_detail_guid,
@@ -353,8 +364,19 @@ const TransferRequestForm = () => {
   useEffect(() => {
     if (window?.location?.pathname?.includes('/detail')) {
       setIsReadOnly(true)
+    } else {
+      // getClosingBookOrderLast();
     }
   }, [window?.location])
+
+  // const getClosingBookOrderLast = async () => {
+  //   setLoadingDate(true)
+  //   try {
+  //     const res = await getClosingBookPeriodLast().finally(() => setLoadingDate(false));
+  //     setClosingBookOrderLast(res?.response?.data)
+  //     setKeyDate(Date.now())
+  //   } catch (error) { }
+  // }
 
   const sumQuantity = useMemo(() => {
     console.log(values)
@@ -492,18 +514,22 @@ const TransferRequestForm = () => {
                 </div>
                 <div className='col-6'>
                   <label className='required form-label'>Request Date</label>
-                  <SingleDatePicker
-                    pickerRef={requestDateRef}
-                    startDate={moment().format('MM/DD/yyyy')}
-                    onCallback={(request_date) => {
-                      const outputDateString = moment(request_date).format(
-                        'yyyy-MM-DD[T]HH:mm:ss[Z]'
-                      )
-                      if (!isReadOnly) setFieldValue('request_date', outputDateString)
-                    }}
-                    disabled={isReadOnly}
-                    placeholder='Select request date'
-                  />
+                  {isLoadingDate && (
+                    <Spinner animation='border' color='primary' size='sm' className='ml-2' />
+                  )}
+                  {!isLoadingDate && (
+                    <SingleDatePicker
+                      key={keyDate}
+                      pickerRef={requestDateRef}
+                      // minDate={!Boolean(closingBookOrderLast?.last_close_period_date) ? undefined : moment(moment(closingBookOrderLast?.last_close_period_date).add(1, 'days').format('yyyy-MM-DD') + 'T00:00:00.000Z')}
+                      onCallback={(request_date) => {
+                        const outputDateString = moment(request_date).format('yyyy-MM-DD')
+                        if (!isReadOnly) setFieldValue('request_date', outputDateString)
+                      }}
+                      disabled={isReadOnly}
+                      placeholder='Select request date'
+                    />
+                  )}
                   {!Boolean(values.request_date) && touched?.request_date && (
                     <span className='text-danger mt-2'>{errors?.request_date?.toString()}</span>
                   )}
@@ -648,5 +674,4 @@ const TransferRequestForm = () => {
   )
 }
 
-export { TransferRequestForm }
-
+export {TransferRequestForm}
