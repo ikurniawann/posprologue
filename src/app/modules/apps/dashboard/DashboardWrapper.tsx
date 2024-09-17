@@ -95,7 +95,7 @@ const DashboardPage: FC = () => {
               <BarChart
                 className='area-wib shadow-wit'
                 color='success'
-                title='Treatments'
+                title='Products'
                 data={data?.trend_product}
                 headers={['Bulan', 'Total Quantity']}
                 series={[
@@ -114,16 +114,14 @@ const DashboardPage: FC = () => {
             </div>
             {/* end::Col */}
 
-            {/* begin::Col */}
-            <div className='col-xl-12'>
+            {/* <div className='col-xl-12'>
               <TopEmployees className='flex-fill col-xl-12' />
-            </div>
+            </div> */}
             <div className='d-flex flex-row gap-4'>
               <TopOutlet className='flex-fill col-xl-4' />
               <TopCity className='flex-fill col-xl-4' />
               <TopArea className='flex-fill col-xl-4' />
             </div>
-            {/* end::Col */}
 
             {/* begin::Col */}
             {/* <div className='col-md-6 col-lg-6 col-xl-6 mb-md-5 mb-xl-3 mt-0'>
