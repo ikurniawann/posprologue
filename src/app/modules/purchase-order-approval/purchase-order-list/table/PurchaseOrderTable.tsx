@@ -10,16 +10,18 @@ import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoad
 import {KTCardBody} from '@/_metronic/helpers'
 import {PurchaseOrderApproval} from '../../core/_models'
 import {purchaseOrderColumns} from './columns/_columns'
-import {useQueryResponseData, useQueryResponseLoading} from '../../core/QueryResponseProvider'
+import {useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination} from '../../core/QueryResponseProvider'
 
 const PurchaseOrderTable = () => {
   const orders = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
+  const {page} = useQueryResponsePagination()
   const data = useMemo(() => orders, [orders])
   const columns = useMemo(() => purchaseOrderColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
     columns,
     data,
+    initialState: {pageIndex: page - 1},
   })
 
   return (

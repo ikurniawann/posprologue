@@ -1,5 +1,5 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { Response } from '../../../../_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {Response} from '../../../../_metronic/helpers'
 import moment from 'moment'
 
 export interface FilterReportRushHour {
@@ -64,7 +64,7 @@ export const initialFilter: FilterReportRushHour = {
   city_id: [],
   set_outlet_id: false,
   outlet_id: [],
-  start_date: moment().local().format('yyyy-MM-DD'),
+  start_date: moment().local().startOf('month').format('yyyy-MM-DD'),
   end_date: moment().local().format('yyyy-MM-DD'),
 }
 

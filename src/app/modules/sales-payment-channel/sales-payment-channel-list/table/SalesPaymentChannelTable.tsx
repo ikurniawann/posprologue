@@ -2,37 +2,40 @@ import {KTCardBody} from '@/_metronic/helpers'
 import {useEffect, useMemo} from 'react'
 import {FormattedNumber} from 'react-intl'
 import {useSalesPaymentChannel} from '../core/RequestProvider'
-import { useQueryResponseData, useQueryResponseLoading } from '@/app/modules/sales-payment-channel/sales-payment-channel-list/core/QueryResponseProvider'
-import { reportPaymentChannelColumn } from '@/app/modules/sales-payment-channel/sales-payment-channel-list/table/columns/_columns'
-import { ColumnInstance, Row, useTable } from 'react-table'
-import { ListReportByPaymentChannel } from '@/app/modules/sales-payment-channel/sales-payment-channel-list/core/_models'
-import { CustomHeaderColumn } from '@/app/modules/sales-payment-channel/sales-payment-channel-list/table/columns/CustomHeaderColumn'
-import { CustomRow } from '@/app/modules/sales-payment-channel/sales-payment-channel-list/table/columns/CustomRow'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+} from '@/app/modules/sales-payment-channel/sales-payment-channel-list/core/QueryResponseProvider'
+import {reportPaymentChannelColumn} from '@/app/modules/sales-payment-channel/sales-payment-channel-list/table/columns/_columns'
+import {ColumnInstance, Row, useTable} from 'react-table'
+import {ListReportByPaymentChannel} from '@/app/modules/sales-payment-channel/sales-payment-channel-list/core/_models'
+import {CustomHeaderColumn} from '@/app/modules/sales-payment-channel/sales-payment-channel-list/table/columns/CustomHeaderColumn'
+import {CustomRow} from '@/app/modules/sales-payment-channel/sales-payment-channel-list/table/columns/CustomRow'
 
 const availablePaymentChannel = [
   {
     total: 'cash_grandtotal',
-    percent: 'percentage_cash'
+    percent: 'percentage_cash',
   },
   {
     total: 'chargeinroom_grandtotal',
-    percent: 'percentage_chargeinroom'
+    percent: 'percentage_chargeinroom',
   },
   {
     total: 'qris_grandtotal',
-    percent: 'percentage_qris'
+    percent: 'percentage_qris',
   },
   {
     total: 'edc_grandtotal',
-    percent: 'percentage_edc'
+    percent: 'percentage_edc',
   },
   {
     total: 'redeemvoucher_grandtotal',
-    percent: 'percentage_redeemvoucher'
+    percent: 'percentage_redeemvoucher',
   },
   {
     total: 'complimentaryvoucher_grandtotal',
-    percent: 'percentage_complimentaryvoucher'
+    percent: 'percentage_complimentaryvoucher',
   },
 ]
 
@@ -41,9 +44,9 @@ const SalesPaymentChannelTable = () => {
   const isLoading = useQueryResponseLoading()
   const data = useMemo(() => paymentChannels?.list, [paymentChannels?.list])
   const columns = useMemo(() => reportPaymentChannelColumn, [])
-  const { getTableBodyProps, getTableProps, headers, rows, prepareRow } = useTable({
+  const {getTableBodyProps, getTableProps, headers, rows, prepareRow} = useTable({
     columns,
-    data: data ? data as ListReportByPaymentChannel[] : [],
+    data: data ? (data as ListReportByPaymentChannel[]) : [],
   })
 
   return (
@@ -87,14 +90,14 @@ const SalesPaymentChannelTable = () => {
                           borderWidth: '0px !important',
                         }}
                       >
-                        Rp. <FormattedNumber value={paymentChannels?.summary ? paymentChannels?.summary[pc.total] : 0} />
+                        Rp. <FormattedNumber value={paymentChannels?.summary?.[pc.total] || 0} />
                       </td>
                     )
                   }
 
                   return (
                     <td className='min-w-200px fw-bold bg-light-success fs-4'>
-                      Rp. <FormattedNumber value={paymentChannels?.summary ? paymentChannels?.summary[pc.total] : 0} />
+                      Rp. <FormattedNumber value={paymentChannels?.summary?.[pc.total] || 0} />
                     </td>
                   )
                 })}
@@ -122,14 +125,14 @@ const SalesPaymentChannelTable = () => {
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {paymentChannels?.summary ? paymentChannels?.summary[pc.percent] : 0}
+                        {paymentChannels?.summary?.[pc.percent] || 0}
                       </td>
                     )
                   }
 
                   return (
                     <td className='min-w-200px bg-light-secondary fs-4'>
-                      {paymentChannels?.summary ? paymentChannels?.summary[pc.percent] : 0}
+                      {paymentChannels?.summary?.[pc.percent] || 0}
                     </td>
                   )
                 })}
@@ -161,13 +164,15 @@ const SalesPaymentChannelTable = () => {
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {paymentChannels?.summary ? paymentChannels?.summary[pc.percent] : 0}
+                        {paymentChannels?.summary?.[pc.percent] || 0}
                       </td>
                     )
                   }
 
                   return (
-                    <td className='min-w-200px bg-light-secondary'>{paymentChannels?.summary ? paymentChannels?.summary[pc.percent] : 0}</td>
+                    <td className='min-w-200px bg-light-secondary'>
+                      {paymentChannels?.summary?.[pc.percent] || 0}
+                    </td>
                   )
                 })}
               </tr>
@@ -194,14 +199,14 @@ const SalesPaymentChannelTable = () => {
                           borderWidth: '0px !important',
                         }}
                       >
-                        Rp. <FormattedNumber value={paymentChannels?.summary ? paymentChannels?.summary[pc.total] : 0} />
+                        Rp. <FormattedNumber value={paymentChannels?.summary?.[pc.total] || 0} />
                       </td>
                     )
                   }
 
                   return (
                     <td className='min-w-200px fw-bold bg-light-success fs-4'>
-                      Rp. <FormattedNumber value={paymentChannels?.summary ? paymentChannels?.summary[pc.total] : 0} />
+                      Rp. <FormattedNumber value={paymentChannels?.summary?.[pc.total] || 0} />
                     </td>
                   )
                 })}

@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { useCityQueryResponseData } from '../core/QueryResponseCityProvider'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {useCityQueryResponseData} from '../core/QueryResponseCityProvider'
 
 const topTherapist = [
   {
@@ -43,6 +43,8 @@ type Props = {
 const TopCity: React.FC<Props> = ({className}) => {
   const data = useCityQueryResponseData()
   const firstFiveData = data && data.slice(0, 5)
+
+  console.log({data})
 
   return (
     <div className={`card ${className}`}>
@@ -89,9 +91,7 @@ const TopCity: React.FC<Props> = ({className}) => {
                     <td>
                       <div className='d-flex align-items-center'>
                         <div className='d-flex justify-content-start flex-column'>
-                          <span className='text-dark fw-bold fs-6'>
-                            {item.city_name}
-                          </span>
+                          <span className='text-dark fw-bold fs-6'>{item.city_name}</span>
                         </div>
                       </div>
                     </td>
@@ -130,5 +130,4 @@ const TopCity: React.FC<Props> = ({className}) => {
   )
 }
 
-export { TopCity }
-
+export {TopCity}
