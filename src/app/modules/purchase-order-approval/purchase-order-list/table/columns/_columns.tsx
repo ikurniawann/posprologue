@@ -15,8 +15,8 @@ const purchaseOrderColumns: ReadonlyArray<Column<PurchaseOrderApproval>> = [
     Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='No' />,
     id: 'no',
     Cell: (props) => {
-      //   return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
-      return <label>{props.row.index + 1}</label>
+        return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+      // return <label>{props.row.index + 1}</label>
     },
   },
   {

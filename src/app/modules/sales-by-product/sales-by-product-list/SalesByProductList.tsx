@@ -20,7 +20,7 @@ import {
 } from '@/app/modules/sales-by-product/sales-by-product-list/core/QueryResponseProvider'
 import {ListViewProvider} from '@/app/modules/sales-by-product/sales-by-product-list/core/ListViewProvider'
 import {formatRupiah} from '@/app/utils'
-import { SalesByProductListLoading } from './components/loading/SalesByProductListLoading'
+import {SalesByProductListLoading} from './components/loading/SalesByProductListLoading'
 
 const SalesByProductListPage: FC = () => {
   const products = useQueryResponseData()
@@ -31,7 +31,7 @@ const SalesByProductListPage: FC = () => {
     columns,
     data: data as ListReportByProduct[],
   })
- 
+
   return (
     <>
       <ModalProvider>
@@ -114,7 +114,7 @@ const SalesByProductListWrapper: FC = () => {
       <QueryRequestProvider>
         <QueryResponseProvider>
           <ListViewProvider>
-            <PageTitle breadcrumbs={[]}>Revenue By Product</PageTitle>
+            <PageTitle breadcrumbs={[]}>Sales By Product</PageTitle>
             <SalesByProductListPage />
           </ListViewProvider>
         </QueryResponseProvider>

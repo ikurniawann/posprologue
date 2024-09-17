@@ -1,19 +1,19 @@
-import { KTCard, KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { uniqueId } from 'lodash'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { DropdownOutlet } from './components/DropdownOutlet'
-import { DropdownPic } from './components/DropdownPic'
-import { DropdownRawMaterial } from './components/DropdownRawMaterial'
-import { DropdownSupplier } from './components/DropdownSupplier'
+import {KTCard, KTIcon} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {uniqueId} from 'lodash'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import {DropdownOutlet} from './components/DropdownOutlet'
+import {DropdownPic} from './components/DropdownPic'
+import {DropdownRawMaterial} from './components/DropdownRawMaterial'
+import {DropdownSupplier} from './components/DropdownSupplier'
 import * as Yup from 'yup'
-import { FieldArray, Form, Formik, FormikContext, FormikProvider, useFormik } from 'formik'
+import {FieldArray, Form, Formik, FormikContext, FormikProvider, useFormik} from 'formik'
 import moment from 'moment'
-import { formatRupiah, removeDots } from '@/app/utils'
-import { RowDetails } from './components/RowDetails'
+import {formatRupiah, removeDots} from '@/app/utils'
+import {RowDetails} from './components/RowDetails'
 import {
   createApprovalLog,
   createPurchaseOrder,
@@ -21,16 +21,17 @@ import {
   updateDeletePurchaseOrderDetail,
   updatePurchaseOrder,
 } from '../core/_requests'
-import { RESP, WORKFLOW } from '@/_metronic/helpers/network/network-consts'
-import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
-import { PurchaseOrderFormProvider, usePurchaseOrderForm } from '../core/PurchaseOrderFormProvider'
+import {RESP, WORKFLOW} from '@/_metronic/helpers/network/network-consts'
+import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
+import {PurchaseOrderFormProvider, usePurchaseOrderForm} from '../core/PurchaseOrderFormProvider'
 import clsx from 'clsx'
-import { useAuth } from '../../auth'
-import { useSwal } from '@/app/core/SwalProvider'
-import { toast } from 'react-toastify'
-import { useDropzone } from 'react-dropzone'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { CvSection } from './components/CvSection'
+import {useAuth} from '../../auth'
+import {useSwal} from '@/app/core/SwalProvider'
+import {toast} from 'react-toastify'
+import {useDropzone} from 'react-dropzone'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {CvSection} from './components/CvSection'
+import {RowDetailsApproval} from './components/RowDetailsApproval'
 
 const purchaseOrderInitialValues = {
   outlet: null,
@@ -55,13 +56,13 @@ const purchaseOrderInitialValues = {
 
 const purchaseOrderSchemes = Yup.object().shape({
   outlet: Yup.object()
-    .shape({ value: Yup.string(), label: Yup.string() })
+    .shape({value: Yup.string(), label: Yup.string()})
     .required('Outlet tidak boleh kosong'),
   pic: Yup.object()
-    .shape({ value: Yup.string(), label: Yup.string() })
+    .shape({value: Yup.string(), label: Yup.string()})
     .required('PIC tidak boleh kosong'),
   supplier: Yup.object()
-    .shape({ value: Yup.string(), label: Yup.string() })
+    .shape({value: Yup.string(), label: Yup.string()})
     .required('Supplier tidak boleh kosong'),
   due_date_receive: Yup.string().required('Tanggal kirim tidak boleh kosong'),
   down_payment: Yup.string().default('0'),
@@ -93,11 +94,11 @@ const PurchaseOrderAdd = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
 
-  const { id } = useParams()
-  const { data } = useDetailResponse()
-  const { toDelete } = usePurchaseOrderForm()
-  const { currentUser } = useAuth()
-  const { swal } = useSwal()
+  const {id} = useParams()
+  const {data} = useDetailResponse()
+  const {toDelete} = usePurchaseOrderForm()
+  const {currentUser} = useAuth()
+  const {swal} = useSwal()
 
   const navigate = useNavigate()
   const statusRef = useRef<string>('draft')
@@ -241,7 +242,7 @@ const PurchaseOrderAdd = () => {
       }
     },
   })
-  const { values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues } =
+  const {values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues} =
     formik
 
   const hasOutlet = useMemo(
@@ -255,7 +256,7 @@ const PurchaseOrderAdd = () => {
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
+      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -272,7 +273,7 @@ const PurchaseOrderAdd = () => {
     }
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop, multiple: false, disabled: isReadOnly })
+  const {getInputProps} = useDropzone({onDrop, multiple: false, disabled: isReadOnly})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -303,10 +304,11 @@ const PurchaseOrderAdd = () => {
         window.location.href = `/raw-material/purchase-order/detail/${id}`
         return
       }
+      // console.log('approval_user_data', data?.approval_user_data)
       const detailData: any = {
-        outlet: { label: data?.outlet_name, value: data?.outlet_id },
-        pic: { label: data?.pic_name, value: data?.pic_id },
-        supplier: { label: data?.supplier_name, value: data?.supplier_id },
+        outlet: {label: data?.outlet_name, value: data?.outlet_id},
+        pic: {label: data?.pic_name, value: data?.pic_id},
+        supplier: {label: data?.supplier_name, value: data?.supplier_id},
         due_date_receive: moment(data?.due_date_receive).format('MM/DD/yyyy'),
         down_payment: data?.down_payment,
         po_date: moment(data?.po_date).format('MM/DD/yyyy'),
@@ -326,6 +328,12 @@ const PurchaseOrderAdd = () => {
           tax: Math.round(x.tax || 0),
           outstanding_quantity: Math.round(x.outstanding_quantity || 0),
         })),
+        // approval_users: data?.approval_user_data?.map((x) => ({
+        //   id: x.guid,
+        //   job_title: x.job_title,
+        //   name: x.name,
+        //   status_approval: x.status_approval,
+        // })),
       }
 
       if (data?.po_status === 'approved') {
@@ -460,7 +468,7 @@ const PurchaseOrderAdd = () => {
                         className={clsx('form-control w-100 pe-10', {
                           'bg-disabled': isReadOnly,
                         })}
-                        style={{ zIndex: 1 }}
+                        style={{zIndex: 1}}
                       >
                         {values.po_date
                           ? moment(values.po_date).format('DD MMMM yyyy')
@@ -470,7 +478,7 @@ const PurchaseOrderAdd = () => {
                         type='text'
                         disabled={isReadOnly}
                         className='position-absolute form-control w-100 h-100 pe-10'
-                        style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                        style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                         readOnly={true}
                       />
                     </div>
@@ -490,7 +498,7 @@ const PurchaseOrderAdd = () => {
                         className={clsx('form-control w-100 pe-10', {
                           'bg-disabled': isReadOnly,
                         })}
-                        style={{ zIndex: 1 }}
+                        style={{zIndex: 1}}
                       >
                         {values.due_date_receive
                           ? moment(values.due_date_receive).format('DD MMMM yyyy')
@@ -499,7 +507,7 @@ const PurchaseOrderAdd = () => {
                       <input
                         type='text'
                         className='position-absolute form-control w-100 h-100 pe-10'
-                        style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                        style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                         readOnly={true}
                       />
                     </div>
@@ -581,7 +589,7 @@ const PurchaseOrderAdd = () => {
                             <input
                               {...getInputProps()}
                               className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                              style={{ display: 'block' }}
+                              style={{display: 'block'}}
                               disabled={isReadOnly}
                             />
                             <div className='dropzone' id='kt_ecommerce_add_product_media'>
@@ -689,6 +697,40 @@ const PurchaseOrderAdd = () => {
             )}
           />
         </div>
+        <div className='card card-flush mt-5'>
+          <div className='card-header'>
+            <div className='card-title'>
+              <h2>Approval</h2>
+            </div>
+          </div>
+          <FieldArray
+            name='approval_users'
+            render={(arrayHelpers) => (
+              <div className='card-body pt-0'>
+                <div className='table-responsive'>
+                  <table
+                    id='kt_table_users'
+                    className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+                  >
+                    <thead>
+                      <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+                        <th>No</th>
+                        <th>Job Title</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className='text-dark mb-1 fs-6'>
+                      <>
+                        <RowDetailsApproval isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
+                      </>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          />
+        </div>
         <div className='d-flex justify-content-end gap-3 mt-5'>
           <Link to='/raw-material/purchase-order/list'>
             <a href='#' className='btn btn-light me-5'>
@@ -779,4 +821,4 @@ const PurchaseOrderAddWrapper = () => {
   )
 }
 
-export { PurchaseOrderAddWrapper }
+export {PurchaseOrderAddWrapper}

@@ -42,6 +42,7 @@ export type ReceivePurchaseOrder = {
   guid?: string
   receive_number?: string
   po_number?: string
+  po_receive_id?: string
   purchase_order_id?: string
   outlet_id?: string
   outlet_name?: string
@@ -54,10 +55,12 @@ export type ReceivePurchaseOrder = {
   total_tax?: number
   grand_total?: number
   remarks?: null
+  receive_date?: string
   invoice_number?: null
   details?: Detail[]
   created_at?: Date
   created_by?: string
+  invoice?: Invoice
 }
 
 export type Detail = {
@@ -82,6 +85,18 @@ export type Detail = {
   created_by?: string
 }
 
+export interface Invoice {
+  invoice_po_id?:     string;
+  invoice_number?:    string;
+  po_number?:         string;
+  po_receive_number?: string;
+  grand_total?:       number;
+  down_payment?:      number;
+  total_payment?:     number;
+  outstanding?:       number;
+  status?:            string;
+}
+
 export type FilterReceivePo = {
   set_receive_number?: boolean
   receive_number?: string
@@ -100,6 +115,8 @@ export type FilterReceivePo = {
   invoice_number?: string
   set_remarks?: boolean
   remarks?: string
+  set_invoice_published?: boolean
+  invoice_published_value?: boolean
 }
 
 export type ListReceivePurchaseOrderResponse = BaseResponse<Array<ReceivePurchaseOrder>>
@@ -126,6 +143,8 @@ const initialFilterReceivePurchaseOrder: BaseRequest<FilterReceivePo> = {
     invoice_number: '',
     set_remarks: false,
     remarks: '',
+    set_invoice_published: false,
+    invoice_published_value: false,
   },
   limit: 10,
   page: 1,

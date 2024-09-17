@@ -84,6 +84,7 @@ const QUERIES = {
   SUBSCRIPTION_HISTORY_CUSTOMER: 'subscription-customer',
   WALLET_CUSTOMER: 'wallet-customer',
   WALLET_HISTORY: 'wallet-hisory',
+  INITIAL_RAW_MATERIAL_STOCK_LIST: 'initial-raw-material-stock-list',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'

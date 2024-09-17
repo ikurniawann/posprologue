@@ -1,5 +1,6 @@
-import { BaseResponse } from "@/_metronic/helpers/crud-helper/base-list-response"
-import { BaseRequest } from "@/_metronic/helpers/crud-helper/base-request"
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type ReportByPaymentChannel = {
   summary?: SummaryReportByPaymentChannel
@@ -79,9 +80,9 @@ export const initialFilterReportByPaymentChannel: FilterReportByPaymentChannel =
   city_id: [],
   set_outlet_id: false,
   outlet_id: [],
-  start_date: '2023-11-20',
-  end_date: '2023-11-30',
-  view_by: 'outlet' // outlet, brand, subbrand, area, region, city
+  start_date: moment().local().startOf('month').format('yyyy-MM-DD'),
+  end_date: moment().local().format('yyyy-MM-DD'),
+  view_by: 'outlet', // outlet, brand, subbrand, area, region, city
 }
 
 export type ReportByPaymentChannelQueryResponse = BaseResponse<ReportByPaymentChannel>
