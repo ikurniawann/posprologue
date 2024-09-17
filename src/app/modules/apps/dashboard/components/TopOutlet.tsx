@@ -16,7 +16,7 @@ const TopOutlet: React.FC<Props> = ({className}) => {
       {/* begin::Header */}
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3 mb-1'>Top 20 Outlet</span>
+          <span className='card-label fw-bold fs-3 mb-1'>Top Outlet</span>
         </h3>
         <div
           className='card-toolbar'

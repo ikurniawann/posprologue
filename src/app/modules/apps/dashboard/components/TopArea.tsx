@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { useAreaQueryResponseData } from '../core/QueryResponseAreaProvider'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {useAreaQueryResponseData} from '../core/QueryResponseAreaProvider'
 
 type Props = {
   className: string
@@ -16,7 +16,7 @@ const TopArea: React.FC<Props> = ({className}) => {
       {/* begin::Header */}
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3 mb-1'>Top 5 Area</span>
+          <span className='card-label fw-bold fs-3 mb-1'>Top Area</span>
         </h3>
         <div
           className='card-toolbar'
@@ -56,9 +56,7 @@ const TopArea: React.FC<Props> = ({className}) => {
                     <td>
                       <div className='d-flex align-items-center'>
                         <div className='d-flex justify-content-start flex-column'>
-                          <span className='text-dark fw-bold fs-6'>
-                            {item.outlet_name}
-                          </span>
+                          <span className='text-dark fw-bold fs-6'>{item.outlet_name}</span>
                         </div>
                       </div>
                     </td>
@@ -97,5 +95,4 @@ const TopArea: React.FC<Props> = ({className}) => {
   )
 }
 
-export { TopArea }
-
+export {TopArea}
