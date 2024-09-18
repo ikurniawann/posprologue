@@ -44,8 +44,6 @@ const TopCity: React.FC<Props> = ({className}) => {
   const data = useCityQueryResponseData()
   const firstFiveData = data && data.slice(0, 5)
 
-  console.log({data})
-
   return (
     <div className={`card ${className}`}>
       {/* begin::Header */}
@@ -73,8 +71,8 @@ const TopCity: React.FC<Props> = ({className}) => {
               <tr className='fw-bold text-muted'>
                 <th className='min-w-30px'>No</th>
                 <th className='min-w-150px'>City</th>
-                <th className='min-w-100px'>Total Transaction</th>
-                <th className='min-w-100px'>Total Transaction Value</th>
+                <th className='min-w-100px'>Transaction</th>
+                <th className='min-w-100px'>Revenue</th>
               </tr>
             </thead>
             {/* end::Table head */}

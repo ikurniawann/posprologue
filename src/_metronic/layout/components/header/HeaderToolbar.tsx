@@ -1,12 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import { useAuth } from '@/app/modules/auth'
-import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
-import { MenuComponent } from '../../../assets/ts/components'
-import { KTIcon } from '../../../helpers'
-import { HeaderUserMenu, ThemeModeSwitcher } from '../../../partials'
-import { useLayout } from '../../core'
-import { DefaultTitle } from './page-title/DefaultTitle'
+import {useAuth} from '@/app/modules/auth'
+import {useEffect} from 'react'
+import {useLocation} from 'react-router-dom'
+import {MenuComponent} from '../../../assets/ts/components'
+import {KTIcon} from '../../../helpers'
+import {HeaderUserMenu, ThemeModeSwitcher} from '../../../partials'
+import {useLayout} from '../../core'
+import {DefaultTitle} from './page-title/DefaultTitle'
 
 const HeaderToolbar = () => {
   const {classes} = useLayout()
@@ -44,11 +44,11 @@ const HeaderToolbar = () => {
               </div> */}
               {/* end::Notifications */}
 
-              <div className='d-flex align-items-center'>
-                <KTIcon iconName='geolocation' className='fs-1 d-flex me-3' />
-                <div className='d-flex flex-column me-5'>
-                  <span className='text-muted'>Outlet anda saat ini,</span>
-                  <span className='fw-bold'>{currentUser?.detail_data?.outlet?.name}</span>
+              <div className='d-flex flex-column align-items-end'>
+                <span className='fs-4'>{currentUser?.detail_data?.email || ''}</span>
+                <div className='d-flex align-items-center justify-content-end gap-2'>
+                  <KTIcon iconName='geolocation' className='d-flex fs-3' />
+                  <span className='text-muted fs-6'>{currentUser?.detail_data?.outlet?.name}</span>
                 </div>
               </div>
 
@@ -70,7 +70,11 @@ const HeaderToolbar = () => {
                 data-kt-menu-placement='bottom-end'
                 data-kt-menu-overflow='false'
               >
-                <img src={currentUser?.detail_data?.url_profile_picture} alt='' style={{objectFit: 'cover'}} />
+                <img
+                  src={currentUser?.detail_data?.url_profile_picture}
+                  alt=''
+                  style={{objectFit: 'cover'}}
+                />
               </a>
               <HeaderUserMenu />
             </div>
@@ -84,5 +88,4 @@ const HeaderToolbar = () => {
   )
 }
 
-export { HeaderToolbar }
-
+export {HeaderToolbar}
