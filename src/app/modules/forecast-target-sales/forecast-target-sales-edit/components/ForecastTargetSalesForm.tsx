@@ -234,43 +234,39 @@ const ForecastTargetSalesForm: FC = () => {
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
         <div className='row'>
-          {!id && (
-            <div className='col-3'>
-              <div className='card card-flush'>
-                <div className='card-body pt-0 mt-7 mb-4'>
-                  <label className='required form-label'>Please select your configuration</label>
-                  <div className='mt-5'>
-                    <input
-                      className='form-check-input me-1'
-                      type='radio'
-                      value='annual'
-                      name='annual'
-                      checked={configuration}
-                      onChange={() => (isReadOnly ? {} : setConfiguration(true))}
-                      readOnly={isReadOnly}
-                    />{' '}
-                    Annual Target
-                    <input
-                      className='form-check-input me-1'
-                      style={{marginLeft: 5}}
-                      type='radio'
-                      value='monthly'
-                      name='monthly'
-                      checked={!configuration}
-                      onChange={() => (isReadOnly ? {} : setConfiguration(false))}
-                      readOnly={isReadOnly}
-                    />{' '}
-                    Monthly Target
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-          <div className='col-9'>
+          <div className='col-12'>
             <div className='card card-flush'>
               <div className='card-body pt-0 mt-7'>
-                <div className='row'>
-                  <div className='col-3'>
+                {!id && (
+                  <>
+                    <label className='required form-label'>Please select your configuration</label>
+                    <div className='my-5 pb-5'>
+                      <input
+                        className='form-check-input me-1'
+                        type='radio'
+                        value='annual'
+                        name='annual'
+                        checked={configuration}
+                        onChange={() => (isReadOnly ? {} : setConfiguration(true))}
+                        readOnly={isReadOnly}
+                      />{' '}
+                      Annual Target
+                      <input
+                        className='form-check-input me-1'
+                        style={{marginLeft: 5}}
+                        type='radio'
+                        value='monthly'
+                        name='monthly'
+                        checked={!configuration}
+                        onChange={() => (isReadOnly ? {} : setConfiguration(false))}
+                        readOnly={isReadOnly}
+                      />{' '}
+                      Monthly Target
+                    </div>
+                  </>
+                )}
+                <div className='row align-items-end text-nowrap'>
+                  <div className='col pb-2'>
                     <DropdownOutlet
                       label='Outlet'
                       currentValue={selectedOutlet}
@@ -284,7 +280,7 @@ const ForecastTargetSalesForm: FC = () => {
                       isDisabled={enabledQuery || isReadOnly}
                     />
                   </div>
-                  <div className='col-2'>
+                  <div className='col pb-2'>
                     <label className='form-label'>Select Period</label>
                     {configuration && (
                       <DropdownSelect
@@ -316,7 +312,7 @@ const ForecastTargetSalesForm: FC = () => {
                       />
                     )}
                   </div>
-                  <div className='col-3'>
+                  <div className='col'>
                     <InputGroup
                       type='text'
                       label='Sales Target'
@@ -335,7 +331,7 @@ const ForecastTargetSalesForm: FC = () => {
                       }
                     />
                   </div>
-                  <div className='col-2'>
+                  <div className='col'>
                     <InputGroup
                       type='number'
                       label='Products Target'
@@ -349,7 +345,7 @@ const ForecastTargetSalesForm: FC = () => {
                       // onChange={(value) => handleInputChange(value, 'temp_product_quantity_target')}
                     />
                   </div>
-                  <div className='d-flex col-2 justify-content-center align-items-center'>
+                  <div className='d-flex col-2 align-items-end pb-2'>
                     {configuration && !isReadOnly && (
                       <button
                         className='btn btn-light-primary align-items-center'

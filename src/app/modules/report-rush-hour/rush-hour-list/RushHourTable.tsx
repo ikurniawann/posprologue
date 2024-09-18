@@ -19,8 +19,8 @@ const RushHourTable: React.FC<Props> = ({className, data}) => {
               <tr className='fw-bold text-muted'>
                 <th className='min-w-30px'>No</th>
                 <th className='min-w-100px'>Time</th>
-                <th className='min-w-150px'>Quantity</th>
-                <th className='min-w-150px'>Quantity %</th>
+                <th className='min-w-150px'>Product</th>
+                <th className='min-w-150px'>Product %</th>
                 <th className='min-w-150px'>Transaction</th>
                 <th className='min-w-150px'>Transaction %</th>
                 <th className='min-w-150px'>Revenue</th>

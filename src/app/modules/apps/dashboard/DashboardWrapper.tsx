@@ -171,9 +171,7 @@ const DashboardWrapper: FC = () => {
                 <OutletQueryResponseProvider>
                   <CityQueryResponseProvider>
                     <AreaQueryResponseProvider>
-                      <PageTitle breadcrumbs={[]}>
-                        {intl.formatMessage({id: 'MENU.HOME'})}
-                      </PageTitle>
+                      <PageTitle breadcrumbs={[]}>Dashboard</PageTitle>
                       <DashboardPage />
                     </AreaQueryResponseProvider>
                   </CityQueryResponseProvider>

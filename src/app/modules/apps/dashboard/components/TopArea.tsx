@@ -38,8 +38,8 @@ const TopArea: React.FC<Props> = ({className}) => {
               <tr className='fw-bold text-muted'>
                 <th className='min-w-30px'>No</th>
                 <th className='min-w-100px'>Area</th>
-                <th className='min-w-100px'>Total Transaction</th>
-                <th className='min-w-100px'>Total Transaction Value</th>
+                <th className='min-w-100px'>Transaction</th>
+                <th className='min-w-100px'>Revenue</th>
               </tr>
             </thead>
             {/* end::Table head */}

@@ -1,9 +1,9 @@
-import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
-import { useEffect, useState } from 'react'
-import { AchievementProgress } from './components/AchievementProgress'
-import { useQueryResponseDailyData } from './core/QueryResponseDailyProvider'
+import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import {useEffect, useState} from 'react'
+import {AchievementProgress} from './components/AchievementProgress'
+import {useQueryResponseDailyData} from './core/QueryResponseDailyProvider'
 import Maps from '../maps/Maps'
-import { FormattedNumber, IntlProvider } from 'react-intl'
+import {FormattedNumber, IntlProvider} from 'react-intl'
 
 const ForecastOverviewDaily = () => {
   const data = useQueryResponseDailyData()
@@ -52,11 +52,11 @@ const ForecastOverviewDaily = () => {
         )
         setArrayOfSeriesRecentStatisticsSalesTarget(arrayOfSeriesSalesTargetString ?? [])
         const arrayOfSeriesTreatmetnString = data?.daily_sales_vs_budget?.map((obj) =>
-          obj.actual_treatment ? obj.actual_treatment : 0
+          obj.actual_transaction ? obj.actual_transaction : 0
         )
         setArrayOfSeriesRecentStatisticsTreatment(arrayOfSeriesTreatmetnString ?? [])
         const arrayOfSeriesTreatmetnTargetString = data?.daily_sales_vs_budget?.map((obj) =>
-          obj.treatment_target ? obj.treatment_target : 0
+          obj.transaction_target ? obj.transaction_target : 0
         )
         setArrayOfSeriesRecentStatisticsTreatmentTarget(arrayOfSeriesTreatmetnTargetString ?? [])
 
@@ -95,11 +95,12 @@ const ForecastOverviewDaily = () => {
           total={0}
           isTotal={false}
           data={data?.daily_sales_vs_budget?.map((x) => ({
-            month: `${x.day} ${x.month_value} ${(data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month)
+            month: `${x.day} ${x.month_value} ${
+              (data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month)
                 .length > 0
                 ? data?.monthly_sales_vs_budget![0]?.year
                 : ''
-              }`,
+            }`,
             actual_sales: x.actual_sales,
             sales_target: x.sales_target,
           }))}
@@ -112,20 +113,20 @@ const ForecastOverviewDaily = () => {
         <BarChart
           className='shadow-wit'
           color='success'
-          title='Actual vs Target (Treatment)'
+          title='Actual vs Target (Product)'
           subtitle=''
           height='260px'
           series={[
             {
               name: 'Actual',
               data: data?.daily_sales_vs_budget?.map((obj) =>
-                obj.actual_treatment ? obj.actual_treatment : 0
+                obj.actual_transaction ? obj.actual_transaction : 0
               ),
             },
             {
               name: 'Target',
               data: data?.daily_sales_vs_budget?.map((obj) =>
-                obj.treatment_target ? obj.treatment_target : 0
+                obj.transaction_target ? obj.transaction_target : 0
               ),
             },
           ]}
@@ -134,15 +135,16 @@ const ForecastOverviewDaily = () => {
           isCurrency={false}
           isTotal={false}
           data={data?.daily_sales_vs_budget?.map((x) => ({
-            month: `${x.day} ${x.month_value} ${(data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month)
+            month: `${x.day} ${x.month_value} ${
+              (data?.monthly_sales_vs_budget ?? []).filter((item) => x.month !== item.month)
                 .length > 0
                 ? data?.monthly_sales_vs_budget![0]?.year
                 : ''
-              }`,
-            actual_treatment: x.actual_treatment,
+            }`,
+            actual_treatment: x.actual_transaction,
             treatment_target: (
               <IntlProvider locale='id'>
-                <FormattedNumber value={x.treatment_target ?? 0} maximumFractionDigits={2} />
+                <FormattedNumber value={x.transaction_target ?? 0} maximumFractionDigits={2} />
               </IntlProvider>
             ),
           }))}

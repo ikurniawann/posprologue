@@ -460,7 +460,7 @@ const CmsForm = () => {
                       <div className='text-muted fs-7'>Set the thumbnail media gallery.</div>
                     </div>
                   </div>
-                  <div className='col-4 mb-10'>
+                  <div className='col-6 mb-10'>
                     <label className='required form-label'>Status Post</label>
                     <DropdownSelect
                       options={optionsStatus}
@@ -481,7 +481,7 @@ const CmsForm = () => {
                       onChange={(e: any) => setValues({...values, status_post: e.value})}
                     />
                   </div>
-                  <div className='col-4'>
+                  {/* <div className='col-4'>
                     <InputGroup
                       label='Link'
                       isValid={!Boolean(errors?.url_vidio)}
@@ -492,8 +492,8 @@ const CmsForm = () => {
                       disabled={isReadOnly}
                       required={false}
                     />
-                  </div>
-                  <div className='col-4'>
+                  </div> */}
+                  <div className='col-6'>
                     {/* <label className='form-label'>Tags</label>
                     <CreatableDropdownSelect
                       options={tags}

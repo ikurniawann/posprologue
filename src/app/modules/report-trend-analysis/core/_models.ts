@@ -1,4 +1,4 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 
 export interface FilterReportTrendAnalysis {
   set_sub_brand_id?: boolean
@@ -18,19 +18,19 @@ export interface FilterReportTrendAnalysis {
 }
 
 export interface ReportTrendAnalysis {
-  summary_trend?: SummaryTrendClass;
+  summary_trend?: SummaryTrendClass
   trend_product?: TrendProduct[]
   trend_transaction?: TrendTransaction[]
   trend_category?: TrendCategory[]
-  trend_treatment?: TrendTreatment[]
+  trend_product_list?: TrendTreatment[]
   top_five_product?: TopFiveProduct[]
   top_five_therapist?: TopFiveTherapist[]
 }
 
 export interface SummaryTrendClass {
-  product?:     number;
-  transaction?: number;
-  sales?:       number;
+  product?: number
+  transaction?: number
+  sales?: number
 }
 
 export interface TrendTreatment {
