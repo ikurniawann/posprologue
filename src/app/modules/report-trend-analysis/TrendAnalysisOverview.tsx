@@ -1,12 +1,12 @@
-import { BarChart } from '@/_metronic/partials/content/chart/BarChart'
-import { useEffect, useState } from 'react'
-import { TopEmployees } from './components/TopEmployee'
-import { TopTreatment } from './components/TopTreatment'
-import { CategoryAnalysisPieChart } from './components/chart/CategoryAnalysisPieChart'
-import { TreatmentAnalysisPieChart } from './components/chart/TreatmentAnalysisPieChart'
-import { FilterReportTrendAnalysisModal } from './components/filter/FilterReportTrendAnalysisModal'
-import { useFilterReportTrendAnalysis } from './core/FilterReportTrendAnalysisProvider'
-import { useQueryResponseData } from './core/QueryResponseProvider'
+import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import {useEffect, useState} from 'react'
+import {TopEmployees} from './components/TopEmployee'
+import {TopTreatment} from './components/TopTreatment'
+import {CategoryAnalysisPieChart} from './components/chart/CategoryAnalysisPieChart'
+import {TreatmentAnalysisPieChart} from './components/chart/TreatmentAnalysisPieChart'
+import {FilterReportTrendAnalysisModal} from './components/filter/FilterReportTrendAnalysisModal'
+import {useFilterReportTrendAnalysis} from './core/FilterReportTrendAnalysisProvider'
+import {useQueryResponseData} from './core/QueryResponseProvider'
 
 const TrendAnalysisOverview = () => {
   const data = useQueryResponseData()
@@ -16,7 +16,7 @@ const TrendAnalysisOverview = () => {
   const [arrayOfLabelsTransaction, setArrayOfLabelsTransaction] = useState<string[]>([])
   const [arrayOfSeriesTreatment, setArrayOfSeriesTreatment] = useState<number[]>([])
   const [arrayOfLabelsTreatment, setArrayOfLabelsTreatment] = useState<string[]>([])
-  const { closeModal, showFilterReportTrendAnalysisModal } = useFilterReportTrendAnalysis()
+  const {closeModal, showFilterReportTrendAnalysisModal} = useFilterReportTrendAnalysis()
 
   useEffect(() => {
     if (data) {
@@ -120,12 +120,12 @@ const TrendAnalysisOverview = () => {
           <BarChart
             className='shadow-wit'
             color='primary'
-            title='Treatment'
+            title='Product'
             subtitle=''
             height='400px'
             series={[
               {
-                name: 'Treatment',
+                name: 'Product',
                 data: arrayOfSeriesTreatment,
               },
             ]}
@@ -136,25 +136,27 @@ const TrendAnalysisOverview = () => {
               month: x.month,
               total_qty: x.total_qty,
             }))}
-            headers={['Bulan', 'Total Treatment']}
+            headers={['Bulan', 'Total Product']}
             layout='horizontal'
           />
         </div>
         <div className='row'>
-          <div className='col-md-4'>
+          <div className='col'>
             <CategoryAnalysisPieChart
               className='shadow-wit mb-10'
               data={data && data.trend_category ? data?.trend_category : undefined}
             />
+          </div>
+          <div className='col'>
             <TreatmentAnalysisPieChart
               className='shadow-wit'
-              data={data && data.trend_treatment ? data?.trend_treatment : undefined}
+              data={data && data.trend_product_list ? data?.trend_product_list : undefined}
             />
           </div>
-          <div className='col-md-8'>
+          {/* <div className='col-md-8'>
             <TopTreatment className='shadow-wit-2 mb-10' data={data?.top_five_product} />
             <TopEmployees className='shadow-wit-2' data={data?.top_five_therapist} />
-          </div>
+          </div> */}
         </div>
         {/* <div className='row mt-15'>
           <div className='col-md-4'>
@@ -181,4 +183,4 @@ const TrendAnalysisOverview = () => {
   )
 }
 
-export { TrendAnalysisOverview }
+export {TrendAnalysisOverview}
