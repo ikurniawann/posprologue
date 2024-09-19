@@ -47,8 +47,8 @@ export interface DailySalesVsBudget {
   month_value?: string
   actual_sales?: number
   sales_target?: number
-  actual_treatment?: number
-  treatment_target?: number
+  actual_transaction?: number
+  transaction_target?: number
 }
 
 export interface SalesAchievement {

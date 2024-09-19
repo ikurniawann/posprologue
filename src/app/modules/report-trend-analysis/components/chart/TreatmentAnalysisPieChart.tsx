@@ -1,8 +1,8 @@
-import ApexCharts, { ApexOptions } from 'apexcharts'
-import React, { useEffect, useRef } from 'react'
-import { getCSS } from '../../../../../_metronic/assets/ts/_utils'
-import { useThemeMode } from '../../../../../_metronic/partials'
-import { TrendTreatment } from '../../core/_models'
+import ApexCharts, {ApexOptions} from 'apexcharts'
+import React, {useEffect, useRef} from 'react'
+import {getCSS} from '../../../../../_metronic/assets/ts/_utils'
+import {useThemeMode} from '../../../../../_metronic/partials'
+import {TrendTreatment} from '../../core/_models'
 
 type Props = {
   className: string
@@ -42,7 +42,7 @@ const TreatmentAnalysisPieChart: React.FC<Props> = ({className, data}) => {
       {/* begin::Header */}
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3'>Treatment</span>
+          <span className='card-label fw-bold fs-3'>Product</span>
         </h3>
       </div>
       {/* end::Header */}
@@ -58,7 +58,7 @@ const TreatmentAnalysisPieChart: React.FC<Props> = ({className, data}) => {
   )
 }
 
-export { TreatmentAnalysisPieChart }
+export {TreatmentAnalysisPieChart}
 
 function getChartOptions(height: number, data: TrendTreatment[] | undefined): ApexOptions {
   let arrayOfSeries: any = []

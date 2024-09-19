@@ -18,24 +18,96 @@ const availablePaymentChannel = [
     percent: 'percentage_cash',
   },
   {
-    total: 'chargeinroom_grandtotal',
-    percent: 'percentage_chargeinroom',
+    total: 'wallet_twothrds_grandtotal',
+    percent: 'percentage_wallet_twothrds',
   },
   {
-    total: 'qris_grandtotal',
-    percent: 'percentage_qris',
+    total: 'subscription_redeem_grandtotal',
+    percent: 'percentage_subscription_redeem',
+  },
+  {
+    total: 'debit_bri_grandtotal',
+    percent: 'percentage_debit_bri',
   },
   {
     total: 'edc_grandtotal',
     percent: 'percentage_edc',
   },
   {
-    total: 'redeemvoucher_grandtotal',
-    percent: 'percentage_redeemvoucher',
+    total: 'gofood_grandtotal',
+    percent: 'percentage_gofood',
   },
   {
-    total: 'complimentaryvoucher_grandtotal',
-    percent: 'percentage_complimentaryvoucher',
+    total: 'grabfood_grandtotal',
+    percent: 'percentage_grabfood',
+  },
+  {
+    total: 'compliment_grandtotal',
+    percent: 'percentage_compliment',
+  },
+  {
+    total: 'qris_grandtotal',
+    percent: 'percentage_qris',
+  },
+  {
+    total: 'dana_grandtotal',
+    percent: 'percentage_dana',
+  },
+  {
+    total: 'shopee_pay_grandtotal',
+    percent: 'percentage_shopee_pay',
+  },
+  {
+    total: 'astra_pay_grandtotal',
+    percent: 'percentage_astra_pay',
+  },
+  {
+    total: 'ovo_grandtotal',
+    percent: 'percentage_ovo',
+  },
+  {
+    total: 'linkaja_grandtotal',
+    percent: 'percentage_linkaja',
+  },
+  {
+    total: 'bri_grandtotal',
+    percent: 'percentage_bri',
+  },
+  {
+    total: 'bsi_grandtotal',
+    percent: 'percentage_bsi',
+  },
+  {
+    total: 'cimb_grandtotal',
+    percent: 'percentage_cimb',
+  },
+  {
+    total: 'bjb_grandtotal',
+    percent: 'percentage_bjb',
+  },
+  {
+    total: 'bni_grandtotal',
+    percent: 'percentage_bni',
+  },
+  {
+    total: 'mandiri_grandtotal',
+    percent: 'percentage_mandiri',
+  },
+  {
+    total: 'permata_grandtotal',
+    percent: 'percentage_permata',
+  },
+  {
+    total: 'credit_card_grandtotal',
+    percent: 'percentage_credit_card',
+  },
+  {
+    total: 'alfamart_grandtotal',
+    percent: 'percentage_alfamart',
+  },
+  {
+    total: 'indomaret_grandtotal',
+    percent: 'percentage_indomaret',
   },
 ]
 
@@ -115,6 +187,9 @@ const SalesPaymentChannelTable = () => {
                   <div className='w-100 h-100 text-white'>&nbsp;</div>
                 </td>
                 {availablePaymentChannel.map((pc, i) => {
+                  const percentage = paymentChannels?.summary?.[pc.percent] || 0
+                  const rawPercent = percentage * 100
+                  const percent = rawPercent.toFixed(2)
                   if (i === 0) {
                     return (
                       <td
@@ -125,16 +200,12 @@ const SalesPaymentChannelTable = () => {
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {paymentChannels?.summary?.[pc.percent] || 0}
+                        {percent}%
                       </td>
                     )
                   }
 
-                  return (
-                    <td className='min-w-200px bg-light-secondary fs-4'>
-                      {paymentChannels?.summary?.[pc.percent] || 0}
-                    </td>
-                  )
+                  return <td className='min-w-200px bg-light-secondary fs-4'>{percent}%</td>
                 })}
               </tr>
 
@@ -154,6 +225,9 @@ const SalesPaymentChannelTable = () => {
                   <div className='w-100 h-100 text-white'>&nbsp;</div>
                 </td>
                 {availablePaymentChannel.map((pc, i) => {
+                  const percentage = paymentChannels?.summary?.[pc.percent] || 0
+                  const rawPercent = percentage * 100
+                  const percent = rawPercent.toFixed(2)
                   if (i === 0) {
                     return (
                       <td
@@ -164,16 +238,12 @@ const SalesPaymentChannelTable = () => {
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {paymentChannels?.summary?.[pc.percent] || 0}
+                        {percent}%
                       </td>
                     )
                   }
 
-                  return (
-                    <td className='min-w-200px bg-light-secondary'>
-                      {paymentChannels?.summary?.[pc.percent] || 0}
-                    </td>
-                  )
+                  return <td className='min-w-200px bg-light-secondary'>{percent}%</td>
                 })}
               </tr>
               <tr>

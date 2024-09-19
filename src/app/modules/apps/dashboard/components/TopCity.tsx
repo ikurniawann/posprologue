@@ -44,14 +44,12 @@ const TopCity: React.FC<Props> = ({className}) => {
   const data = useCityQueryResponseData()
   const firstFiveData = data && data.slice(0, 5)
 
-  console.log({data})
-
   return (
     <div className={`card ${className}`}>
       {/* begin::Header */}
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3 mb-1'>Top 5 City</span>
+          <span className='card-label fw-bold fs-3 mb-1'>Top City</span>
         </h3>
         <div
           className='card-toolbar'
@@ -73,8 +71,8 @@ const TopCity: React.FC<Props> = ({className}) => {
               <tr className='fw-bold text-muted'>
                 <th className='min-w-30px'>No</th>
                 <th className='min-w-150px'>City</th>
-                <th className='min-w-100px'>Total Transaction</th>
-                <th className='min-w-100px'>Total Transaction Value</th>
+                <th className='min-w-100px'>Transaction</th>
+                <th className='min-w-100px'>Revenue</th>
               </tr>
             </thead>
             {/* end::Table head */}

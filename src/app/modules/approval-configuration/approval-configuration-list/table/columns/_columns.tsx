@@ -53,7 +53,9 @@ const approvalConfigurationColumns: ReadonlyArray<Column<ApprovalConfiguration>>
       return (
         <label className='d-flex flex-column'>
           {props.data[props.row.index].approval_users?.map((x) => (
-            <span>{`${x?.approval_user_id?.full_name} (Level ${x?.approval_order_number})`}</span>
+            <span>
+              <b>{x?.approval_user_id?.outlet_name}</b> - {x?.approval_user_id?.full_name}
+            </span>
           ))}
         </label>
       )
