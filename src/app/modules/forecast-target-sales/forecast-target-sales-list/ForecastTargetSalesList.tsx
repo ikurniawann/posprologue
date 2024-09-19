@@ -1,20 +1,19 @@
-import { FC } from 'react'
-import { Link } from 'react-router-dom'
-import { KTCard, KTIcon } from '../../../../_metronic/helpers'
-import { PageTitle } from '../../../../_metronic/layout/core'
-import { ModalProvider } from '../../order/core/_ModalProvider'
-import { ForecastTargetSalesListFilter } from './components/header/ForecastTargetSalesListFilter'
-import { ForecastTargetSalesSearchComponent } from './components/header/ForecastTargetSalesSearchComponent'
-import { ForecastTargetSalesTable } from './table/ForecastTargetSalesTable'
-import { ListViewProvider, useListView } from '../core/ListViewProvider'
-import { QueryRequestProvider } from '../core/QueryRequestProvider'
-import { QueryResponseProvider } from '../core/QueryResponseProvider'
-import { ForecastTargetSalesImport } from './components/header/ForecastTargetSalesImport'
-import { ForecastTargetSalesImportModal } from '../forecast-target-sales-import-modal/ForecastTargetSalesModal'
+import {FC} from 'react'
+import {Link} from 'react-router-dom'
+import {KTCard, KTIcon} from '../../../../_metronic/helpers'
+import {PageTitle} from '../../../../_metronic/layout/core'
+import {ModalProvider} from '../../order/core/_ModalProvider'
+import {ForecastTargetSalesListFilter} from './components/header/ForecastTargetSalesListFilter'
+import {ForecastTargetSalesSearchComponent} from './components/header/ForecastTargetSalesSearchComponent'
+import {ForecastTargetSalesTable} from './table/ForecastTargetSalesTable'
+import {ListViewProvider, useListView} from '../core/ListViewProvider'
+import {QueryRequestProvider} from '../core/QueryRequestProvider'
+import {QueryResponseProvider} from '../core/QueryResponseProvider'
+import {ForecastTargetSalesImport} from './components/header/ForecastTargetSalesImport'
+import {ForecastTargetSalesImportModal} from '../forecast-target-sales-import-modal/ForecastTargetSalesModal'
 
 const ForecastTargetSalesListPage: FC = () => {
-
-  const { itemId } = useListView()
+  const {itemId} = useListView()
 
   return (
     <>
@@ -31,7 +30,7 @@ const ForecastTargetSalesListPage: FC = () => {
             <Link to='/sales-marketing/forecast-target-sales/add' className='link-primary'>
               <button type='button' className='btn btn-primary ms-5'>
                 <KTIcon iconName='plus' className='fs-2' />
-                Add Budget Configuration
+                Add Target Config
               </button>
             </Link>
             {/* end::Add user */}
@@ -42,9 +41,7 @@ const ForecastTargetSalesListPage: FC = () => {
         <ForecastTargetSalesTable />
       </KTCard>
 
-      {itemId !== undefined && (
-        <ForecastTargetSalesImportModal />
-      )}
+      {itemId !== undefined && <ForecastTargetSalesImportModal />}
     </>
   )
 }
@@ -55,7 +52,7 @@ const ForecastTargetSalesListWrapper: FC = () => {
       <QueryResponseProvider>
         <ListViewProvider>
           <>
-            <PageTitle breadcrumbs={[]}>Budget Configuration</PageTitle>
+            <PageTitle breadcrumbs={[]}>Target Configuration</PageTitle>
             <ForecastTargetSalesListPage />
           </>
         </ListViewProvider>

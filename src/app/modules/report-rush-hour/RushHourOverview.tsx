@@ -3,6 +3,7 @@ import {useEffect, useState} from 'react'
 import {AverageCard} from './components/AverageCard'
 
 const RushHourOverview = ({data}) => {
+  console.log({data})
   const [arrayOfSeriesTransaction, setArrayOfSeriesTransaction] = useState<number[]>([])
   const [arrayOfLabelsTransaction, setArrayOfLabelsTransaction] = useState<string[]>([])
 
@@ -36,13 +37,13 @@ const RushHourOverview = ({data}) => {
   return (
     <>
       <div className='mt-8 mb-7'>
-        <div className='row'>
-          <div className='flex-column gap-4 col-md-4'>
-            <div className='flex-fill'>
+        <div className='row gap-5'>
+          <div className='row gap-4 col-12 mb-4 pe-0'>
+            <div className='col'>
               <AverageCard
                 className='card-xl mb-xl-5 shadow-wit'
                 color='white'
-                title='Quantity'
+                title='Product'
                 description={
                   data && data?.summary && data?.summary?.total_qtys
                     ? numberWithCommas(data?.summary?.total_qtys)
@@ -51,9 +52,9 @@ const RushHourOverview = ({data}) => {
                 descriptionColor='info'
               />
             </div>
-            <div className='flex-fill'>
+            <div className='col'>
               <AverageCard
-                className='card-xl mb-xl-5 mt-10 shadow-wit'
+                className='card-xl mb-xl-5 shadow-wit'
                 color='white'
                 title='Transaction'
                 description={
@@ -64,9 +65,9 @@ const RushHourOverview = ({data}) => {
                 descriptionColor='warning'
               />
             </div>
-            <div className='flex-fill'>
+            <div className='col pe-0'>
               <AverageCard
-                className='card-xl mb-xl-5 mt-10 shadow-wit'
+                className='card-xl mb-xl-5 shadow-wit'
                 color='white'
                 title='Revenue'
                 description={
@@ -78,13 +79,13 @@ const RushHourOverview = ({data}) => {
               />
             </div>
           </div>
-          <div className='col-md-8'>
+          <div className='col-12'>
             <BarChart
               className='shadow-wit'
               color='primary'
               title='Transaction'
               data={data?.bar_summary}
-              headers={['Time', 'Quantity', 'Revenue', 'Transaction']}
+              headers={['Time', 'Product', 'Revenue', 'Transaction']}
               subtitle=''
               height='260px'
               series={[
@@ -94,6 +95,7 @@ const RushHourOverview = ({data}) => {
                 },
               ]}
               categories={arrayOfLabelsTransaction}
+              formatCurrency={['total_sales']}
               total={
                 data && data?.summary && data?.summary?.total_transaction
                   ? data?.summary?.total_transaction

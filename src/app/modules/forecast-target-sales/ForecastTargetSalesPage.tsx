@@ -19,7 +19,7 @@ const productCategoriesBreadcrumbs: Array<PageLink> = [
 
 const addProductCategoriesBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Budget Configuration',
+    title: 'Target Configuration',
     path: '/sales-marketing/forecast-target-sales/list',
     isSeparator: false,
     isActive: false,
@@ -40,9 +40,7 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/list'
           element={
             <>
-              <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>
-                Budget Configuration List
-              </PageTitle>
+              <PageTitle breadcrumbs={productCategoriesBreadcrumbs}>Target Configuration</PageTitle>
               <ForecastTargetSalesListWrapper />
             </>
           }
@@ -51,7 +49,7 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Budget Configuration</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Target Config</PageTitle>
               <ForecastTargetSalesEditWrapper />
             </>
           }
@@ -60,7 +58,9 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Budget Configuration</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                Edit Target Config
+              </PageTitle>
               <ForecastTargetSalesEditWrapper />
             </>
           }
@@ -69,7 +69,9 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Budget Configuration Detail</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                Target Configuration Detail
+              </PageTitle>
               <ForecastTargetSalesEditWrapper />
             </>
           }

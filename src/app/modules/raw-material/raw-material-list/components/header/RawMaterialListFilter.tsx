@@ -1,13 +1,13 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { getRawMaterialCategories } from '@/app/modules/raw-material-category/core/_requests'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers'
+import {getRawMaterialCategories} from '@/app/modules/raw-material-category/core/_requests'
 import clsx from 'clsx'
-import { useEffect, useState } from 'react'
-import Select, { components } from 'react-select'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { initialFilter } from '../../../core/_models'
-import { getRawMaterials } from '../../../core/_requests'
+import {useEffect, useState} from 'react'
+import Select, {components} from 'react-select'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilter} from '../../../core/_models'
+import {getRawMaterials} from '../../../core/_requests'
 
 const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
   const {updateState} = useQueryRequest()
@@ -84,7 +84,7 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
     const result =
       response.response?.data &&
       response.response?.data.map((item) => ({label: item.name, value: item.guid}))
-    setCategories(result)
+    setCategories(result || [])
   }
 
   useEffect(() => {
@@ -284,5 +284,4 @@ const RawMaterialListFilter = ({searchName, onSearchNameChange}) => {
   )
 }
 
-export { RawMaterialListFilter }
-
+export {RawMaterialListFilter}
