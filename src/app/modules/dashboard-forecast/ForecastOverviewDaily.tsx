@@ -148,7 +148,7 @@ const ForecastOverviewDaily = () => {
               </IntlProvider>
             ),
           }))}
-          headers={['Bulan', 'Treatment', 'Treatment Target']}
+          headers={['Bulan', 'Product', 'Product Target']}
         />
       </div>
     </>
