@@ -30,7 +30,7 @@ const ForecastTargetSalesListPage: FC = () => {
             <Link to='/sales-marketing/forecast-target-sales/add' className='link-primary'>
               <button type='button' className='btn btn-primary ms-5'>
                 <KTIcon iconName='plus' className='fs-2' />
-                Add Config
+                Add Target Config
               </button>
             </Link>
             {/* end::Add user */}
@@ -52,7 +52,7 @@ const ForecastTargetSalesListWrapper: FC = () => {
       <QueryResponseProvider>
         <ListViewProvider>
           <>
-            <PageTitle breadcrumbs={[]}>Budget Configuration</PageTitle>
+            <PageTitle breadcrumbs={[]}>Target Configuration</PageTitle>
             <ForecastTargetSalesListPage />
           </>
         </ListViewProvider>

@@ -45,7 +45,7 @@ const HeaderToolbar = () => {
               {/* end::Notifications */}
 
               <div className='d-flex flex-column align-items-end'>
-                <span className='fs-4'>{currentUser?.detail_data?.email || ''}</span>
+                <span className='fs-6 fw-bold'>{currentUser?.username || ''}</span>
                 <div className='d-flex align-items-center justify-content-end gap-2'>
                   <KTIcon iconName='geolocation' className='d-flex fs-3' />
                   <span className='text-muted fs-6'>{currentUser?.detail_data?.outlet?.name}</span>

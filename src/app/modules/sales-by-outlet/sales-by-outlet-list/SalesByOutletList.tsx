@@ -41,7 +41,7 @@ const SalesByOutletList = () => {
 
   return (
     <>
-      <KTCard className='py-4 shadow-wit-2 mb-10'>
+      {/* <KTCard className='py-4 shadow-wit-2 mb-10'>
         <div className='d-flex row'>
           <div className='col-lg-9'>
             {selectedTabIndex === 0 && ''}
@@ -65,7 +65,7 @@ const SalesByOutletList = () => {
             )}
           </div>
         </div>
-      </KTCard>
+      </KTCard> */}
       <div className='tab-content'>
         <div className='tab-pane fade show active' id='kt_ecommerce_outlets'>
           <KTCard className='shadow-wit-2'>
