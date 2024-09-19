@@ -49,7 +49,7 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/add'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Config</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Add Target Config</PageTitle>
               <ForecastTargetSalesEditWrapper />
             </>
           }
@@ -58,7 +58,9 @@ const ForecastTargetSalesPage = () => {
           path='/forecast-target-sales/edit/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Edit Config</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>
+                Edit Target Config
+              </PageTitle>
               <ForecastTargetSalesEditWrapper />
             </>
           }
