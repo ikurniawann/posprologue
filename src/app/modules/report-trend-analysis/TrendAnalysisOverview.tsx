@@ -141,13 +141,13 @@ const TrendAnalysisOverview = () => {
           />
         </div>
         <div className='row'>
-          <div className='col'>
+          <div className='col-6'>
             <CategoryAnalysisPieChart
               className='shadow-wit mb-10'
               data={data && data.trend_category ? data?.trend_category : undefined}
             />
           </div>
-          <div className='col'>
+          <div className='col-6'>
             <TreatmentAnalysisPieChart
               className='shadow-wit'
               data={data && data.trend_product_list ? data?.trend_product_list : undefined}
