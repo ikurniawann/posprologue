@@ -17,4 +17,6 @@ const WORKFLOW = {
   STORE_REQUEST: '9e705074-c6b6-4792-91d9-a5d45e4c21f2',
 }
 
-export {RESP, API_MESSAGE, WORKFLOW}
+const NETWORK_ERROR = 'Network error. Please try again later'
+
+export {RESP, API_MESSAGE, WORKFLOW, NETWORK_ERROR}
