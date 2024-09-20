@@ -1,15 +1,16 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { useAuth } from '@/app/modules/auth'
-import { initialFilterUnit } from '@/app/modules/raw-material/core/_models'
-import { getRawMaterials } from '@/app/modules/raw-material/core/_requests'
-import { initialFilterRawMaterialPriceHasMapping } from '@/app/modules/store-request/core/_models'
-import { getRawMaterialPriceHasMapping } from '@/app/modules/store-request/core/_requests'
-import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { getMappingOutletPic } from '@/app/modules/mapping-outlet-pic/core/_requests'
-import { initialFilterMappingOutletPic } from '@/app/modules/assistance-therapist/core/_models'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {useAuth} from '@/app/modules/auth'
+import {initialFilterUnit} from '@/app/modules/raw-material/core/_models'
+import {getRawMaterials} from '@/app/modules/raw-material/core/_requests'
+import {initialFilterRawMaterialPriceHasMapping} from '@/app/modules/store-request/core/_models'
+import {getRawMaterialPriceHasMapping} from '@/app/modules/store-request/core/_requests'
+import {useEffect, useState} from 'react'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {getMappingOutletPic} from '@/app/modules/mapping-outlet-pic/core/_requests'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+// import {initialFilterMappingOutletPic} from '@/app/modules/assistance-therapist/core/_models'
 
 const optionsMonth = [
   {value: '1', label: 'January'},
@@ -25,6 +26,31 @@ const optionsMonth = [
   {value: '11', label: 'November'},
   {value: '12', label: 'December'},
 ]
+
+const initialFilterOutlet = {
+  filter: {
+    set_name: false,
+    name: '',
+    set_phone_number: false,
+    phone_number: '',
+    set_email: false,
+    email: '',
+    set_brand_id: false,
+    brand_id: '',
+    set_group_id: false,
+    group_id: '',
+    set_region_id: false,
+    region_id: '',
+    set_city_id: false,
+    city_id: '',
+    set_outlet_code: false,
+    outlet_code: '',
+  },
+  limit: 1000,
+  page: 1,
+  order: 'created_at',
+  sort: 'ASC',
+}
 
 const StockCardListToolbar = () => {
   const {updateState} = useQueryRequest()
@@ -53,33 +79,30 @@ const StockCardListToolbar = () => {
     try {
       // const res = await getOutlets(initialFilterOutlet)
       const requestBody = {
-        ...initialFilterMappingOutletPic,
+        ...initialFilterOutlet,
         filter: {
-          ...initialFilterMappingOutletPic.filter,
-          set_employee_guid: true,
-          employee_guid: currentUser?.detail_data?.guid
-            ? currentUser?.detail_data?.guid
-            : '',
+          ...initialFilterOutlet.filter,
+          // set_employee_guid: true,
+          // employee_guid: currentUser?.detail_data?.guid ? currentUser?.detail_data?.guid : '',
         },
       }
 
-      const res = await getMappingOutletPic(requestBody)
-
-      const values = res?.response?.data ? res?.response?.data[0].outlet_data : []
-      // Transform data to options format expected by react-select
-      const options = values?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }))
+      const res = await getOutlets(requestBody as any)
       if (res.response?.code === RESP.SUCCESS) {
-        setOutlets(options!)
-        if(!initOutletSelected()){
-          // setFilterValue({ 
-          //   ...filterValue, 
-          //   outlet_id: res?.response?.data![0]?.guid ?? '', 
-          //   outlet_name: res?.response?.data![0]?.name ?? '' 
-          // })
-        }
+        const values = res?.response?.data ? res?.response?.data : []
+        // Transform data to options format expected by react-select
+        const options = values?.map((item) => ({
+          value: item.guid,
+          label: item.name,
+        }))
+        setOutlets(options || [])
+        // if (!initOutletSelected()) {
+        //   // setFilterValue({
+        //   //   ...filterValue,
+        //   //   outlet_id: res?.response?.data![0]?.guid ?? '',
+        //   //   outlet_name: res?.response?.data![0]?.name ?? ''
+        //   // })
+        // }
       }
     } catch (error) {
       console.error(error)
@@ -87,14 +110,12 @@ const StockCardListToolbar = () => {
   }
 
   const initOutletSelected = () => {
-
     const outlet = currentUser?.detail_data?.outlet!
-    if(outlet?.outlet_id){
-      setFilterValue({ ...filterValue, outlet_id: outlet.outlet_id, outlet_name: outlet.outlet_name })
+    if (outlet?.outlet_id) {
+      setFilterValue({...filterValue, outlet_id: outlet.outlet_id, outlet_name: outlet.outlet_name})
     }
 
     return Boolean(outlet?.outlet_id)
-
   }
 
   const loadRawMaterialPrice = async (inputValue: any, page: number) => {
@@ -103,7 +124,7 @@ const StockCardListToolbar = () => {
       requestBody!.filter!.has_price = true
       requestBody!.filter!.set_has_price = true
       requestBody!.filter!.outlet_id =
-        currentUser?.detail_data?.outlet?.outlet_id ?? 'a4f238b7-ecc7-4947-86f9-98865a36ae86'
+        currentUser?.detail_data?.outlet?.guid ?? 'a4f238b7-ecc7-4947-86f9-98865a36ae86'
       // requestBody!.filter!.set_name = inputValue !== ''
       // requestBody!.filter!.name = inputValue
       requestBody!.limit = 10
@@ -111,10 +132,11 @@ const StockCardListToolbar = () => {
       const data = await getRawMaterialPriceHasMapping(requestBody)
 
       // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.guid,
-        label: item.name,
-      }))
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.guid,
+          label: item.name,
+        })) || []
 
       return {
         options,
@@ -197,6 +219,15 @@ const StockCardListToolbar = () => {
   }, [])
 
   useEffect(() => {
+    let filter = {...filterValue}
+
+    // init first outlet
+    const outlet = currentUser?.detail_data?.outlet!
+    if (outlet?.guid) {
+      filter = {...filter, outlet_id: outlet.guid, outlet_name: outlet.name}
+    }
+
+    // init year month
     const currentYear = new Date().getFullYear()
     const currentMonth = new Date().getMonth()
     let newYear: any
@@ -204,42 +235,47 @@ const StockCardListToolbar = () => {
     if (optionsYear) {
       newYear = optionsYear.find((item) => item.value === currentYear)
       if (newYear) {
-        setFilterValue({...filterValue, year: newYear.value, set_year: Boolean(newYear)})
+        filter = {...filter, year: newYear.value, set_year: Boolean(newYear)}
         setSelectedYear(newYear)
       }
     }
     if (optionsMonth) {
       newMonth = optionsMonth.find((item) => item.value === (currentMonth + 1).toString())
       if (newMonth) {
-        setFilterValue({...filterValue, month: newMonth.value, set_month: Boolean(newMonth)})
+        filter = {...filter, month: newMonth.value, set_month: Boolean(newMonth)}
         setSelectedMonth(newMonth)
       }
     }
+
+    console.log({filter})
+    setFilterValue(filter)
 
     updateState({
       set_year: Boolean(newYear),
       year: newYear && newYear.value,
       set_month: Boolean(newMonth),
       month: newMonth && parseInt(newMonth.value),
-      set_outlet_id: Boolean(filterValue?.outlet_id),
-      outlet_id: filterValue?.outlet_id,
+      set_outlet_id: Boolean(filter?.outlet_id),
+      outlet_id: filter?.outlet_id,
     })
-  }, [optionsYear, optionsMonth])
+  }, [optionsYear, optionsMonth, currentUser])
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
       <DropdownSelect
         className='min-w-250px me-5'
-        key={'outlet'} 
+        key={'outlet'}
         options={outlets}
-        value={{ label: filterValue?.outlet_name, value: filterValue?.outlet_id }}
-        onChange={(e: any) => setFilterValue({ ...filterValue, outlet_id: e.value, outlet_name: e.label })}
+        value={{label: filterValue?.outlet_name, value: filterValue?.outlet_id}}
+        onChange={(e: any) =>
+          setFilterValue({...filterValue, outlet_id: e.value, outlet_name: e.label})
+        }
         placeholder='Select Outlets'
         // isDisabled={Boolean(
         //   currentUser?.detail_data?.outlet?.outlet_id &&
         //     currentUser?.detail_data?.outlet?.outlet_name
         // )}
-        type='filled'
+        // type='filled'
       />
       <div className='min-w-200px me-5'>
         <DropdownSelect
@@ -268,7 +304,7 @@ const StockCardListToolbar = () => {
       <div className='min-w-200px me-5'>
         <DropdownSelectAsyncPaginate
           loadOptions={
-            currentUser?.detail_data?.outlet?.outlet_id
+            currentUser?.detail_data?.outlet?.guid
               ? loadOptionsRawMaterialPrice
               : loadOptionsRawMaterial
           }
@@ -296,5 +332,4 @@ const StockCardListToolbar = () => {
   )
 }
 
-export { StockCardListToolbar }
-
+export {StockCardListToolbar}
