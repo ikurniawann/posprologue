@@ -36,6 +36,7 @@ import ReactQuill from 'react-quill'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
+  outlet_code: Yup.string().required('Kode Outlet tidak boleh kosong').default(''),
   image_url: Yup.string().nullable().default(''),
   brand: Yup.object()
     .shape({
@@ -80,7 +81,7 @@ const generalInformationScheme = Yup.object().shape({
   url_tiktok: Yup.string().nullable().default(''),
   latitude: Yup.string().nullable().default(''),
   longitude: Yup.string().nullable().default(''),
-  description: Yup.string().default('')
+  description: Yup.string().default(''),
 })
 
 type GeneralInformationInitialValue = {
@@ -122,7 +123,7 @@ const generalInformationInitialValue: GeneralInformationInitialValue = {
   isUpdated: false,
   latitude: '',
   longitude: '',
-  description: ''
+  description: '',
 }
 
 const optionsArea = [
@@ -219,7 +220,7 @@ const GeneralInformationFormPage = () => {
             url_tiktok: values.url_tiktok,
             latitude: values.latitude,
             longitude: values.longitude,
-            description: values.description
+            description: values.description,
           }
 
           createOutlet(body)
@@ -328,13 +329,13 @@ const GeneralInformationFormPage = () => {
             url_tiktok: generalInformationFormValue.url_tiktok,
             latitude: generalInformationFormValue.latitude,
             longitude: generalInformationFormValue.longitude,
-            description: generalInformationFormValue.description
+            description: generalInformationFormValue.description,
           }
           updateOutlet(id, body)
             .then((data) => {
               if (organizationFormValid) {
                 const bodyOrganization = {
-                  bank_account: organizationFormValue?.bank_account.toString() || '',
+                  bank_account: organizationFormValue?.bank_account?.toString() || '',
                   organization_name: organizationFormValue?.organization_name?.label,
                   bank_name: organizationFormValue?.bank_name.value,
                 }
@@ -555,7 +556,7 @@ const GeneralInformationFormPage = () => {
           isUpdated: true,
           latitude: data?.latitude || '',
           longitude: data?.longitude || '',
-          description: data?.description
+          description: data?.description || '',
         })
       } else {
         if (generalInformationFormValue.region.value) {
@@ -588,7 +589,7 @@ const GeneralInformationFormPage = () => {
           latitude: generalInformationFormValue?.latitude || '',
           longitude: generalInformationFormValue?.longitude || '',
           isUpdated: true,
-          description: generalInformationFormValue?.description
+          description: generalInformationFormValue?.description,
         })
       }
     }
@@ -773,19 +774,37 @@ const GeneralInformationFormPage = () => {
                   )}
                 </div>
               </div>
-              <div className='col-12 mb-10'>
-                <InputGroup
-                  label='Outlet Name'
-                  placeholder='Outlet Name'
-                  isValid={Boolean(values.name)}
-                  errorMessage={
-                    !Boolean(values.name) && touched?.name ? errors?.name?.toString() : ''
-                  }
-                  value={values.name}
-                  onChange={handleChange('name')}
-                  onBlur={handleBlur('name')}
-                  disabled={isReadOnly}
-                />
+              <div className='row'>
+                <div className='col-6 mb-10'>
+                  <InputGroup
+                    label='Outlet Name'
+                    placeholder='Outlet Name'
+                    isValid={Boolean(values.name)}
+                    errorMessage={
+                      !Boolean(values.name) && touched?.name ? errors?.name?.toString() : ''
+                    }
+                    value={values.name}
+                    onChange={handleChange('name')}
+                    onBlur={handleBlur('name')}
+                    disabled={isReadOnly}
+                  />
+                </div>
+                <div className='col-6 mb-10'>
+                  <InputGroup
+                    label='Outlet Code'
+                    placeholder='Outlet Code'
+                    isValid={Boolean(values.outlet_code)}
+                    errorMessage={
+                      !Boolean(values.outlet_code) && touched?.outlet_code
+                        ? errors?.outlet_code?.toString()
+                        : ''
+                    }
+                    value={values.outlet_code}
+                    onChange={handleChange('outlet_code')}
+                    onBlur={handleBlur('outlet_code')}
+                    disabled={isReadOnly}
+                  />
+                </div>
               </div>
               <div className='row mb-10'>
                 <div className='col-6'>

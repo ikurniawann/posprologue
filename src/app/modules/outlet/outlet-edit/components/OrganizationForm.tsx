@@ -191,7 +191,7 @@ const OrganizationFormPage = () => {
           url_website: generalInformationFormValue.url_website,
           url_instagram: generalInformationFormValue.url_instagram,
           url_tiktok: generalInformationFormValue.url_tiktok,
-          description: generalInformationFormValue?.description
+          description: generalInformationFormValue?.description,
         }
 
         createOutlet(GeneralInformationBody)
@@ -276,12 +276,12 @@ const OrganizationFormPage = () => {
           city_id: generalInformationFormValue?.city?.value,
           image_url: generalInformationFormValue.image_url,
           address: generalInformationFormValue.address,
-          phone_number: generalInformationFormValue.phone_number.toString(),
+          phone_number: generalInformationFormValue.phone_number?.toString() || '',
           email: generalInformationFormValue.email,
           url_website: generalInformationFormValue.url_website,
           url_instagram: generalInformationFormValue.url_instagram,
           url_tiktok: generalInformationFormValue.url_tiktok,
-          description: generalInformationFormValue?.description
+          description: generalInformationFormValue?.description,
         }
         updateOutlet(id, body)
           .then((data) => {
