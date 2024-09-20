@@ -1,15 +1,18 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterEmployee } from '@/app/core/employee/_model'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
-import { FilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
+import {initialFilterEmployee} from '@/app/core/employee/_model'
+import {getEmployeeDropdown} from '@/app/core/employee/_requests'
+import {FilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
+import {useEffect, useState} from 'react'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
+import Select, {components} from 'react-select'
+import clsx from 'clsx'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -19,6 +22,25 @@ type DatePickerProps = {
 const optionsStockStatus = [
   {value: '1', label: 'Below Minimum'},
   {value: '2', label: 'Normal'},
+]
+
+const enumStatusOptions = [
+  {
+    label: 'Draft',
+    value: 'Draft',
+  },
+  {
+    label: 'Waiting For Approval',
+    value: 'Waiting For Approval',
+  },
+  {
+    label: 'Rejected',
+    value: 'Rejected',
+  },
+  {
+    label: 'Finished',
+    value: 'Finished',
+  },
 ]
 
 const RawMaterialStockOpnameFilter = () => {
@@ -32,6 +54,10 @@ const RawMaterialStockOpnameFilter = () => {
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
     setState({start, end})
+    setFilterValue({
+      created_at_from: start?.toISOString(),
+      created_at_to: end?.toISOString(),
+    })
   }
 
   const {start, end} = state
@@ -118,7 +144,7 @@ const RawMaterialStockOpnameFilter = () => {
       {/* end::Filter Button */}
       {/* begin::SubMenu */}
       <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-500px'
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-375px scroll h-500px'
         data-kt-menu='true'
       >
         {/* begin::Header */}
@@ -161,6 +187,97 @@ const RawMaterialStockOpnameFilter = () => {
             </div> */}
             {/* end::Input group */}
             {/* begin::Input group */}
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Status:</label>
+              <Select
+                styles={{
+                  control: (provided) => ({
+                    ...provided,
+                    border: 'none',
+                  }),
+                }}
+                components={{
+                  IndicatorSeparator: null,
+                  DropdownIndicator: null,
+                  Control: (props) => (
+                    <components.Control
+                      {...props}
+                      className={clsx(
+                        props.className,
+                        'form-select form-select-solid py-1 px-1 border-0'
+                      )}
+                    />
+                  ),
+                  Placeholder: (props) => (
+                    <components.Placeholder {...props} className={clsx(props.className)} />
+                  ),
+                  SelectContainer: (props) => (
+                    <components.SelectContainer
+                      {...props}
+                      className={clsx(props.className, 'border-0')}
+                    />
+                  ),
+                  Input: (props) => <components.Input {...props} />,
+                }}
+                options={enumStatusOptions}
+                className='min-w-100px w-180px me-5'
+                placeholder='Select Status'
+                isMulti
+                value={enumStatusOptions?.filter((x) => {
+                  return filterValue?.stock_opname_status?.includes(x.value)
+                })}
+                onChange={(newValue) => {
+                  setFilterValue({
+                    ...filterValue,
+                    stock_opname_status: newValue.map((x) => x.value),
+                  })
+                }}
+                // isDisabled={isDisabled}
+                // placeholder='Tipe fasilitas'
+                // options={options}
+                // onBlur={onBlur}
+              />
+            </div>
+
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Date:</label>
+              <DateRangePicker
+                initialSettings={{
+                  startDate: filterValue?.created_at_from
+                    ? moment(filterValue?.created_at_from).toDate()
+                    : new Date(),
+                  endDate: filterValue?.created_at_from
+                    ? moment(filterValue?.created_at_to).toDate()
+                    : new Date(),
+                  ranges: {
+                    Today: [moment().toDate(), moment().toDate()],
+                    Yesterday: [
+                      moment().subtract(1, 'days').toDate(),
+                      moment().subtract(1, 'days').toDate(),
+                    ],
+                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                    'This Month': [
+                      moment().startOf('month').toDate(),
+                      moment().endOf('month').toDate(),
+                    ],
+                    'Last Month': [
+                      moment().subtract(1, 'month').startOf('month').toDate(),
+                      moment().subtract(1, 'month').endOf('month').toDate(),
+                    ],
+                  },
+                }}
+                onCallback={handleCallback}
+              >
+                <div
+                  data-kt-daterangepicker='true'
+                  data-kt-daterangepicker-opens='left'
+                  className='p-3 rounded form-control'
+                >
+                  <div className='text-gray-600 fw-bold'>{label}</div>
+                </div>
+              </DateRangePicker>
+            </div>
             <div className='mb-10'>
               <label className='form-label fs-6 fw-bold'>Employee:</label>
               <DropdownSelectAsyncPaginate
@@ -216,5 +333,4 @@ const RawMaterialStockOpnameFilter = () => {
   )
 }
 
-export { RawMaterialStockOpnameFilter }
-
+export {RawMaterialStockOpnameFilter}
