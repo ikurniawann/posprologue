@@ -12,15 +12,15 @@ import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
-import { useAuth } from '@/app/modules/auth'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
+import {useAuth} from '@/app/modules/auth'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
 
 const RawMaterialStockTable = () => {
   const rawMaterialStocks = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
   const {page, totalCount} = useQueryResponsePagination()
   const {updateState} = useQueryRequest()
-  
+
   const data = useMemo(() => rawMaterialStocks, [rawMaterialStocks])
   const columns = useMemo(() => rawMaterialStockColumns, [])
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
@@ -36,7 +36,7 @@ const RawMaterialStockTable = () => {
   // const {currentUser} = useAuth()
 
   // useEffect(() => {
-     
+
   //   const outlet_id = currentUser?.detail_data?.outlet?.outlet_id;
 
   //   if(!outlet_id){
@@ -46,7 +46,7 @@ const RawMaterialStockTable = () => {
   //   updateState({filter: {...initialFilter.filter, outlet_id: outlet_id}, ...updateState})
 
   // }, [currentUser?.detail_data?.outlet?.outlet_id, updateState])
-  
+
   return (
     <KTCardBody className='py-4'>
       <div className='table-responsive no-padding-table'>
@@ -70,7 +70,7 @@ const RawMaterialStockTable = () => {
               })
             ) : (
               <tr>
-                <td colSpan={7}>
+                <td colSpan={7} className='py-4'>
                   <div className='d-flex text-center w-100 align-content-center justify-content-center'>
                     No matching records found
                   </div>

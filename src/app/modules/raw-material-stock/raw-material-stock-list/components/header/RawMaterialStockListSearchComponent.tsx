@@ -45,7 +45,7 @@ const RawMaterialStockListSearchComponent = () => {
         <input
           type='text'
           data-kt-user-table-filter='search'
-          className='form-control form-control-solid w-250px ps-14'
+          className='form-control form-control-solid w-250px ps-14 py-4'
           placeholder='Search'
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}

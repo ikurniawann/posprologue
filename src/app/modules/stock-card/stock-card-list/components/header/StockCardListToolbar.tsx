@@ -247,7 +247,6 @@ const StockCardListToolbar = () => {
       }
     }
 
-    console.log({filter})
     setFilterValue(filter)
 
     updateState({
