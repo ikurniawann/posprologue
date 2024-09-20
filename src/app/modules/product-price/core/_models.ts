@@ -7,8 +7,8 @@ export type FilterProduct = {
   brand_partnership_id?: string
   set_category_id?: boolean
   category_id?: string
-  set_outlet_id?: boolean,
-  outlet_id?: string,
+  set_outlet_id?: boolean
+  outlet_id?: string
   set_code_product?: boolean
   code_product?: string
   set_name?: boolean
@@ -184,7 +184,7 @@ export type ProductPrice = {
 }
 
 type ProductPriceProduct = {
-  name?: string,
+  name?: string
   category?: string
 }
 
@@ -238,7 +238,7 @@ export const initialFilter: BaseRequest<FilterProduct> = {
     set_category_id: false,
     category_id: '',
     set_outlet_id: false,
-    outlet_id: "",
+    outlet_id: '',
     set_code_product: false,
     code_product: '',
     set_name: false,
@@ -277,9 +277,9 @@ export const initialFilterProductPrice: BaseRequest<FilterProductPrice> = {
 export const initialFilterSalesType: BaseRequest<FilterSalesType> = {
   filter: {
     set_name: false,
-    name_value: "",
+    name_value: '',
     set_mdr_percentage: false,
-    mdr_percentage_value: 0
+    mdr_percentage_value: 0,
   },
   limit: 10,
   page: 1,
@@ -294,7 +294,7 @@ export const initialFilterProductByVariant: ProductTreatmentRequest = {
     set_outlet_id: false,
     outlet_id: '',
     set_sku: false,
-    sku: 'SKU-TEST-006',
+    sku: '',
     set_barcode: false,
     barcode: '',
     set_type: false,
@@ -306,7 +306,7 @@ export const initialFilterProductByVariant: ProductTreatmentRequest = {
     set_is_offline: false,
     is_offline: false,
     set_is_online: false,
-    is_online: false
+    is_online: false,
   },
   is_all_data: true,
   is_active_price: false,

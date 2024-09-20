@@ -21,25 +21,6 @@ const RawMaterialListToolbar = () => {
   const [outlets, setOutlets] = useState<Array<any>>([])
   const {swal} = useSwal()
   const updatedQuery = useMemo(() => state, [state])
-  const fetchOutlets = async () => {
-    try {
-      const res = await getOutlets(initialFilterOutlet)
-      if (res.response?.code === RESP.SUCCESS) {
-        setOutlets(
-          (res?.response?.data || []).map((x) => ({
-            label: x.name,
-            value: x.guid,
-          }))
-        )
-      }
-    } catch (error) {
-      console.error(error)
-    }
-  }
-
-  useEffect(() => {
-    fetchOutlets()
-  }, [])
 
   const getPriceSell = (price, discount, discount_type) => {
     let priceSell = 0
