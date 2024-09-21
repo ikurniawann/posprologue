@@ -1,29 +1,23 @@
-import { TableLoading } from '@/_metronic/partials/content/table-loading/TableLoading'
-import { useMemo } from 'react'
-import { ColumnInstance, Row, usePagination, useTable } from 'react-table'
-import { KTCardBody } from '../../../../../_metronic/helpers'
-import {
-  useQueryResponseData,
-  useQueryResponseLoading,
-  useQueryResponsePagination,
-} from '../core/QueryResponseProvider'
-import { ClosingShiftHistory } from '../core/_models'
-import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
-import { CustomRow } from './columns/CustomRow'
-import { closingShiftHistoryColumns } from './columns/_columns'
-import { List } from '@/app/modules/report-transaction/core/_models'
+import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
+import {List} from '@/app/modules/report-transaction/core/_models'
+import {useMemo} from 'react'
+import {ColumnInstance, Row, useTable} from 'react-table'
+import {KTCardBody} from '../../../../../_metronic/helpers'
+import {useQueryResponseData, useQueryResponseLoading} from '../core/QueryResponseProvider'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
+import {closingShiftHistoryColumns} from './columns/_columns'
+import {ShiftTransaction} from '../core/_models'
 
-const ClosingShiftHistoryTable = () => { 
+const ClosingShiftHistoryTable = () => {
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  const data = useMemo(() => products?.list ?? [], [products?.list])
+  const data = useMemo(() => products || [], [products])
   const columns = useMemo(() => closingShiftHistoryColumns, [])
-  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
-    {
-      columns,
-      data,
-    }
-  )
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
+    columns,
+    data,
+  })
 
   return (
     <KTCardBody className='py-4 shadow-wit-2'>
@@ -35,14 +29,14 @@ const ClosingShiftHistoryTable = () => {
         >
           <thead>
             <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-              {headers.map((column: ColumnInstance<List>) => (
+              {headers.map((column: ColumnInstance<ShiftTransaction>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
           <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
-              rows.map((row: Row<List>, i) => {
+              rows.map((row: Row<ShiftTransaction>, i) => {
                 prepareRow(row)
                 return <CustomRow row={row} key={`row-${i}-${row.id}`} />
               })
@@ -63,5 +57,4 @@ const ClosingShiftHistoryTable = () => {
   )
 }
 
-export { ClosingShiftHistoryTable }
-
+export {ClosingShiftHistoryTable}

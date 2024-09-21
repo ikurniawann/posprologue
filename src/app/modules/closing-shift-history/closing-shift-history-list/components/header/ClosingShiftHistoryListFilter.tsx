@@ -1,28 +1,29 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useAuth } from '@/app/modules/auth'
+import {useAuth} from '@/app/modules/auth'
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
+import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../core/QueryResponseProvider'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { initialFilterClosed } from '@/app/modules/report-transaction/core/_models'
-import { useQueryClient } from 'react-query'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../core/QueryResponseProvider'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {initialFilterClosed} from '@/app/modules/report-transaction/core/_models'
+import {useQueryClient} from 'react-query'
+import {initialFilterShiftTransaction} from '../../core/_models'
 
 const optionsClosedShift = [
-  { value: true, label: 'Yes' },
-  { value: false, label: 'No' },
+  {value: true, label: 'Yes'},
+  {value: false, label: 'No'},
 ]
 
 const ClosingShiftHistoryListFilter = () => {
-  const { updateState, state } = useQueryRequest()
-  const { currentUser } = useAuth()
-  const [filterValue, setFilterValue] = useState(initialFilterClosed)
-  const { isLoading } = useQueryResponse()
+  const {updateState, state} = useQueryRequest()
+  const {currentUser} = useAuth()
+  const [filterValue, setFilterValue] = useState(initialFilterShiftTransaction.filter)
+  const {isLoading} = useQueryResponse()
   const [selectedClosedShift, setSelectedClosedShift] = useState<any>(null)
   const [selectedOutletRequest, setSelectedOutletRequest] = useState<any>(null)
   const [startDateRequest, setStartDateRequest] = useState<moment.Moment>(moment().startOf('month'))
@@ -38,18 +39,20 @@ const ClosingShiftHistoryListFilter = () => {
     ) {
       setFilterValue({
         ...initialFilterClosed,
-        outlet_guid: [currentUser?.detail_data?.outlet?.outlet_id
+        outlet_id: currentUser?.detail_data?.outlet?.outlet_id
           ? currentUser?.detail_data?.outlet?.outlet_id
-          : ''],
-        set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+          : '',
+        set_outlet_id: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
       })
       updateState({
+        ...state,
+        filter: {
           ...initialFilterClosed,
-          outlet_guid: [currentUser?.detail_data?.outlet?.outlet_id
+          outlet_id: currentUser?.detail_data?.outlet?.outlet_id
             ? currentUser?.detail_data?.outlet?.outlet_id
-            : ''],
-          set_outlet_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
-        ...updateState,
+            : '',
+          set_outlet_id: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        },
       })
       const selected = {
         label: currentUser?.detail_data?.outlet?.outlet_name,
@@ -71,12 +74,16 @@ const ClosingShiftHistoryListFilter = () => {
     setStartDateRequest(moment().startOf('month'))
     setEndDateRequest(moment().endOf('month'))
 
-    updateState(initialFilterClosed)
+    updateState(initialFilterShiftTransaction)
   }
 
   const filterData = () => {
     queryClient.invalidateQueries()
-    updateState(filterValue)
+    updateState({
+      ...state,
+      filter: filterValue,
+      page: 1,
+    })
   }
 
   const onChangeSelected = (name: string) => (value) => {
@@ -84,7 +91,7 @@ const ClosingShiftHistoryListFilter = () => {
       setSelectedClosedShift(value)
       setFilterValue({
         ...filterValue,
-        is_invoiced: value?.value ?? false,
+        // is_invoiced: value?.value ?? false,
       })
     }
   }
@@ -94,8 +101,8 @@ const ClosingShiftHistoryListFilter = () => {
     setEndDateRequest(end)
     setFilterValue({
       ...filterValue,
-      start_date: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-      end_date: end.local().format('yyyy-MM-DD[T]23:59:59[Z]'),
+      start_date_transaction: start.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+      end_date_transaction: end.local().format('yyyy-MM-DD[T]23:59:59[Z]'),
     })
   }
 
@@ -135,8 +142,8 @@ const ClosingShiftHistoryListFilter = () => {
                       setSelectedOutletRequest(newValue)
                       setFilterValue({
                         ...filterValue,
-                        outlet_guid: [newValue ? newValue.value : ''],
-                        set_outlet_guid: Boolean(newValue),
+                        outlet_id: newValue ? newValue.value : '',
+                        set_outlet_id: Boolean(newValue),
                       })
                     }}
                     isDisabled={false}
@@ -197,12 +204,12 @@ const ClosingShiftHistoryListFilter = () => {
                         <input
                           type='text'
                           className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
-                          style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                          style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                           readOnly={true}
                         />
                         <i
                           className='bi bi-calendar fs-3 position-absolute me-5 end-0'
-                          style={{ top: 12 }}
+                          style={{top: 12}}
                         ></i>
                       </div>
                     </DateRangePicker>
@@ -239,5 +246,4 @@ const ClosingShiftHistoryListFilter = () => {
   )
 }
 
-export { ClosingShiftHistoryListFilter }
-
+export {ClosingShiftHistoryListFilter}
