@@ -6,11 +6,13 @@ import {
   ClosingShiftHistoryQueryResponse,
   FilterShiftTransaction,
   ShiftTransactionHistoryQueryResponse,
+  ShiftTransactionHistoryDetailQueryResponse,
 } from './_models'
 
 const TRANSACTION_API_URL = '/transaction-services'
 const GET_TRANSACTION_HISTORY_LIST = '/transaction/report-shift/list-transaction'
-const GET_SHIFT_TRANSACTION_LIST = '/shift/transaction/list'
+const GET_SHIFT_TRANSACTION = '/shift/transaction'
+const GET_SHIFT_TRANSACTION_LIST = `${GET_SHIFT_TRANSACTION}/list`
 
 const getClosingShiftHistory = (
   body: FilterClosingShiftHistory
@@ -28,4 +30,12 @@ const getShiftTransactionHistory = (
     .then((d: AxiosResponse<ShiftTransactionHistoryQueryResponse>) => d.data)
 }
 
-export {getClosingShiftHistory, getShiftTransactionHistory}
+const getShiftTransactionHistoryDetail = (
+  id: string
+): Promise<ShiftTransactionHistoryDetailQueryResponse> => {
+  return axios
+    .get(`${TRANSACTION_API_URL}${GET_SHIFT_TRANSACTION}/${id}`)
+    .then((d: AxiosResponse<ShiftTransactionHistoryDetailQueryResponse>) => d.data)
+}
+
+export {getClosingShiftHistory, getShiftTransactionHistory, getShiftTransactionHistoryDetail}
