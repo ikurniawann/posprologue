@@ -95,19 +95,79 @@ export type CreatedBy = {
   name?: string
 }
 
+export type ShiftTransactionDetail = {
+  guid?: string
+  start_date_transaction?: Date
+  end_date_transaction?: Date
+  outlet?: Outlet
+  transaction_detail?: TransactionDetail[]
+  summary?: Summary
+  payment_method?: PaymentMethod[]
+  total_transaction?: TotalTransaction[]
+}
+
 export type Outlet = {
   outlet_id?: string
   outlet_name?: string
+  outlet_address?: string
+  outlet_area?: string
   brand_id?: string
   brand_name?: string
   sub_brand_id?: string
   sub_brand_name?: string
-  group_id?: string
-  group_name?: string
+  group_id?: null
+  group_name?: null
+}
+
+export type PaymentMethod = {
+  payment_name?: null | string
+  total_amount?: number
+  total_amount_formatted?: string
+}
+
+export type Summary = {
+  point_of_sales?: number
+  mobile_app?: number
+  dine_in?: number
+  subscription?: number
+  total_items?: number
+  total_transaction?: number
+  total_sub_total?: number
+  total_sub_total_formatted?: string
+  total_discount?: number
+  total_discount_formatted?: string
+  total_tax?: number
+  total_tax_formatted?: string
+  total_service?: number
+  total_service_formatted?: string
+  total_revenue_exclude_tax?: number
+  total_revenue_exclude_tax_formatted?: string
+  total_grand_total?: number
+  total_grand_total_formatted?: string
+}
+
+export type TotalTransaction = {
+  sales_type?: string
+  total_grandtotal?: number
+  total_grandtotal_formatted?: string
+}
+
+export type TransactionDetail = {
+  employee?: Employee
+  products?: Product[]
+}
+
+export type Product = {
+  id?: string
+  name?: string
+  qty?: number
+  sub_total?: number
+  sub_total_formatted?: string
 }
 
 export type ClosingShiftHistoryQueryResponse = BaseResponse<Array<ClosingShiftHistory>>
 export type ShiftTransactionHistoryQueryResponse = BaseResponse<Array<ShiftTransaction>>
+export type ShiftTransactionHistoryDetailQueryResponse = BaseResponse<ShiftTransactionDetail>
 
 export const initialFilter: FilterClosingShiftHistory = {
   shift_guid: '',

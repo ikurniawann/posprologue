@@ -1,22 +1,36 @@
-import { FC, useMemo } from 'react'
-import { useTable, ColumnInstance, Row } from 'react-table'
-import { CustomHeaderColumn } from './columns/CustomHeaderColumn'
-import { CustomRow } from './columns/CustomRow'
-import { transactionItemColumns } from './columns/_columns'
-import { KTCardBody } from '@/_metronic/helpers'
-import { TransactionItem } from '@/app/modules/transaction-history/transaction-history-list/core/_models'
-import { ClosingShiftHistory } from '../../closing-shift-history-list/core/_models'
+import {FC, useMemo} from 'react'
+import {useTable, ColumnInstance, Row} from 'react-table'
+import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
+import {CustomRow} from './columns/CustomRow'
+import {transactionItemColumns} from './columns/_columns'
+import {KTCardBody} from '@/_metronic/helpers'
+import {TransactionItem} from '@/app/modules/transaction-history/transaction-history-list/core/_models'
+import {
+  ClosingShiftHistory,
+  Product,
+  TransactionDetail,
+} from '../../closing-shift-history-list/core/_models'
 
 type Props = {
-  transactionDetail: ClosingShiftHistory[]
+  transactionDetail: TransactionDetail[]
 }
 
-const ClosingShiftHistoryItemTable: FC<Props> = ({ transactionDetail }) => {
+const ClosingShiftHistoryItemTable: FC<Props> = ({transactionDetail}) => {
   const users = transactionDetail!
   // const isLoading = useQueryResponseLoading()
-  const data = useMemo(() => users, [users])
+  const data = useMemo(() => {
+    return (
+      users?.reduce<Product[]>((list: Product[], item: TransactionDetail) => {
+        item?.products?.forEach((product) => {
+          list.push(product)
+        })
+
+        return list
+      }, []) || []
+    )
+  }, [users])
   const columns = useMemo(() => transactionItemColumns, [])
-  const { getTableProps, getTableBodyProps, headers, rows, prepareRow } = useTable({
+  const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable({
     columns,
     data,
   })
@@ -29,14 +43,14 @@ const ClosingShiftHistoryItemTable: FC<Props> = ({ transactionDetail }) => {
       >
         <thead>
           <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
-            {headers.map((column: ColumnInstance<ClosingShiftHistory>) => (
+            {headers.map((column: ColumnInstance<Product>) => (
               <CustomHeaderColumn key={column.id} column={column} />
             ))}
           </tr>
         </thead>
         <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
           {rows.length > 0 ? (
-            rows.map((row: Row<ClosingShiftHistory>, i) => {
+            rows.map((row: Row<Product>, i) => {
               prepareRow(row)
               return <CustomRow row={row} key={`row-${i}-${row.id}`} />
             })
@@ -55,4 +69,4 @@ const ClosingShiftHistoryItemTable: FC<Props> = ({ transactionDetail }) => {
   )
 }
 
-export { ClosingShiftHistoryItemTable }
+export {ClosingShiftHistoryItemTable}

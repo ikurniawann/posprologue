@@ -65,7 +65,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.TRANSACTION_HISTORY_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.SHIFT_HISTORY}-${JSON.stringify(request)}`,
     () => {
       // if (request.filter?.set_outlet_request_guid)
       return getShiftTransactionHistory(request)
