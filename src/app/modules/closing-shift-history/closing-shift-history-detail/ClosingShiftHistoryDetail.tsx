@@ -1,6 +1,6 @@
 import {KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
 import {useQuery} from 'react-query'
-import {useParams} from 'react-router-dom'
+import {useNavigate, useParams} from 'react-router-dom'
 import {useEffect, useMemo, useState} from 'react'
 import moment from 'moment'
 import {IntlProvider, FormattedNumber} from 'react-intl'
@@ -20,6 +20,7 @@ import {useAuth} from '../../auth'
 const ClosingShiftHistoryDetail = () => {
   const {currentUser} = useAuth()
   const {id} = useParams()
+  const navigate = useNavigate()
   const enabledQuery: boolean = isNotEmpty(id)
 
   const {data: response} = useDetailResponse()
@@ -50,9 +51,19 @@ const ClosingShiftHistoryDetail = () => {
   //   }
   // }
 
+  const handleBack = () => {
+    navigate(-1)
+  }
+
   return (
     <>
       <KTCardBody className='py-4'>
+        <div className='pb-5'>
+          <button className='btn btn-outline' type='button' onClick={handleBack}>
+            <i className='bi bi-arrow-left me-3'></i>
+            <span>Back</span>
+          </button>
+        </div>
         <div className='card'>
           {/*begin::Body*/}
           <div className='card-body'>
