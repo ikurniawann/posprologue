@@ -57,11 +57,32 @@ const rawMaterialStockColumns: ReadonlyArray<Column<RawMaterialStock>> = [
     ),
     id: 'Sell Price',
     Cell: ({...props}) => (
-      <IntlProvider locale='id'>
-        Rp. <FormattedNumber value={props.data[props.row.index].price || 0} />
-        {' / '}
-        {props.data[props.row.index].small_unit_name}
-      </IntlProvider>
+      <div
+        className=' w-100 py-3 d-flex flex-column'
+        style={{borderColor: '#ccc', borderWidth: '1px'}}
+      >
+        <span>
+          {' '}
+          <IntlProvider locale='id'>
+            Rp.{' '}
+            <FormattedNumber
+              value={
+                props.data[props.row.index].price * props.data[props.row.index].conversion || 0
+              }
+            />
+            {' / '}
+            {props.data[props.row.index].large_unit_name}
+          </IntlProvider>
+        </span>
+        <span className='text-muted'>
+          {' '}
+          <IntlProvider locale='id'>
+            Rp. <FormattedNumber value={props.data[props.row.index].price || 0} />
+            {' / '}
+            {props.data[props.row.index].small_unit_name}
+          </IntlProvider>
+        </span>
+      </div>
     ),
   },
   {
@@ -70,12 +91,32 @@ const rawMaterialStockColumns: ReadonlyArray<Column<RawMaterialStock>> = [
     ),
     id: 'Stock',
     Cell: ({...props}) => (
-      <span>
-        {props.data[props.row.index].current_stock
-          ? props.data[props.row.index].current_stock
-          : '-'}{' '}
-        {props.data[props.row.index].small_unit_name}
-      </span>
+      <div
+        className=' w-100 py-3 d-flex flex-column'
+        style={{borderColor: '#ccc', borderWidth: '1px'}}
+      >
+        <span>
+          {props.data[props.row.index].current_stock ? (
+            <FormattedNumber
+              value={
+                props.data[props.row.index].current_stock /
+                  props.data[props.row.index].conversion || 0
+              }
+            />
+          ) : (
+            '-'
+          )}{' '}
+          {props.data[props.row.index].large_unit_name}
+        </span>
+        <span className='text-muted'>
+          {props.data[props.row.index].current_stock ? (
+            <FormattedNumber value={props.data[props.row.index].current_stock || 0} />
+          ) : (
+            '-'
+          )}{' '}
+          {props.data[props.row.index].small_unit_name}
+        </span>
+      </div>
     ),
   },
   {

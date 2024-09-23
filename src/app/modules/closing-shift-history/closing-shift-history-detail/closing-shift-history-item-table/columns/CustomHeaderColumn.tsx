@@ -1,10 +1,10 @@
 // @ts-nocheck
-import { FC } from 'react'
-import { ColumnInstance } from 'react-table'
-import { ClosingShiftHistory } from '../../../closing-shift-history-list/core/_models'
+import {FC} from 'react'
+import {ColumnInstance} from 'react-table'
+import {ClosingShiftHistory, Product} from '../../../closing-shift-history-list/core/_models'
 
 type Props = {
-  column: ColumnInstance<ClosingShiftHistory>
+  column: ColumnInstance<Product>
 }
 
 const CustomHeaderColumn: FC<Props> = ({column}) => (
@@ -17,5 +17,4 @@ const CustomHeaderColumn: FC<Props> = ({column}) => (
   </>
 )
 
-export { CustomHeaderColumn }
-
+export {CustomHeaderColumn}

@@ -5,14 +5,15 @@ import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {FilterOutlet, initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useEffect, useState} from 'react'
-import Select, {GroupBase, components} from 'react-select'
+import Select, {components} from 'react-select'
 import clsx from 'clsx'
 import moment from 'moment'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { ProductPriceListSearchComponent } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-list/components/header/ProductPriceListSearchComponent'
-import { useQueryRequest } from '@/app/modules/raw-material-stock-opname/core/QueryRequestProvider'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {ProductPriceListSearchComponent} from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-list/components/header/ProductPriceListSearchComponent'
+import {useQueryRequest} from '@/app/modules/raw-material-stock-opname/core/QueryRequestProvider'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {useAuth} from '@/app/modules/auth'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -21,24 +22,25 @@ type DatePickerProps = {
 
 const enumStatusOptions = [
   {
-    label: "Draft",
-    value: "Draft"
+    label: 'Draft',
+    value: 'Draft',
   },
   {
-    label: "Waiting For Approval",
-    value: "Waiting For Approval"
+    label: 'Waiting For Approval',
+    value: 'Waiting For Approval',
   },
   {
-    label: "Rejected",
-    value: "Rejected"
+    label: 'Rejected',
+    value: 'Rejected',
   },
   {
-    label: "Finished",
-    value: "Finished"
+    label: 'Finished',
+    value: 'Finished',
   },
 ]
 
 const ProductPriceListToolbar = () => {
+  const {currentUser} = useAuth()
   const {setItemIdForUpdate} = useListView()
   const openAddUserModal = () => {
     setItemIdForUpdate(null)
@@ -50,46 +52,46 @@ const ProductPriceListToolbar = () => {
     start: moment().subtract(29, 'days'),
     end: moment(),
   })
-  const [outletState, setOutletState] = useState<GroupBase<string>>()
+  const [outletState, setOutletState] = useState<any>()
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
-  const { start, end } = dateState
+  const {start, end} = dateState
   const dateLabel = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setDateState({ start, end })
+    setDateState({start, end})
     updateState({
-      filter:{
+      filter: {
         ...state.filter,
         set_created_at: true,
         created_at_from: start.toISOString(),
-        created_at_to: end.toISOString()
-      }
+        created_at_to: end.toISOString(),
+      },
     })
   }
 
   const handleChangeFilter = (field: string) => (e: any) => {
     console.log(e)
     switch (field) {
-      case "outlet_id":
+      case 'outlet_id':
         setOutletState(e)
         updateState({
-          filter:{
+          filter: {
             ...state.filter,
-            [`set_${field}`]: e.value !== "All" ? true : false,
-            [`${field}`]: e.value !== "All" ? e.value : ""
-          }
+            [`set_${field}`]: e.value !== 'All' ? true : false,
+            [`${field}`]: e.value !== 'All' ? e.value : '',
+          },
         })
-      break;
-      case "stock_opname_status":
+        break
+      case 'stock_opname_status':
         setOutletState(e)
         updateState({
-          filter:{
+          filter: {
             ...state.filter,
             [`set_${field}`]: e.length > 0 ? true : false,
-            [`${field}`]: e.map((item: any) => item.value)
-          }
+            [`${field}`]: e.map((item: any) => item.value),
+          },
         })
-      break;
+        break
     }
   }
 
@@ -123,7 +125,7 @@ const ProductPriceListToolbar = () => {
       console.error(error)
       return {
         options: [],
-        hasMore: false
+        hasMore: false,
       }
     }
   }
@@ -141,6 +143,22 @@ const ProductPriceListToolbar = () => {
     }
   }
 
+  useEffect(() => {
+    if (currentUser) {
+      setOutletState({
+        label: currentUser?.detail_data?.outlet?.name,
+        value: currentUser?.detail_data?.outlet?.guid,
+      })
+      updateState({
+        filter: {
+          ...state.filter,
+          set_outlet_id: Boolean(currentUser?.detail_data?.outlet?.guid),
+          outlet_id: currentUser?.detail_data?.outlet?.guid,
+        },
+      })
+    }
+  }, [currentUser])
+
   return (
     <div>
       <div className='d-flex align-items-center' data-kt-user-table-toolbar='base'>
@@ -150,48 +168,10 @@ const ProductPriceListToolbar = () => {
           key={'outlets'}
           loadOptions={loadOptions}
           value={outletState}
-          onChange={handleChangeFilter("outlet_id")}
+          onChange={handleChangeFilter('outlet_id')}
           placeholder='Select Outlets'
         />
-        <Select
-          styles={{
-            control: (provided) => ({
-              ...provided,
-              border: 'none',
-            }),
-          }}
-          components={{
-            IndicatorSeparator: null,
-            DropdownIndicator: null,
-            Control: (props) => (
-              <components.Control
-                {...props}
-                className={clsx(props.className, 'form-select form-select-solid py-1 px-1 border-0')}
-              />
-            ),
-            Placeholder: (props) => (
-              <components.Placeholder {...props} className={clsx(props.className)} />
-            ),
-            SelectContainer: (props) => (
-              <components.SelectContainer {...props} className={clsx(props.className, 'border-0')} />
-            ),
-            Input: (props) => <components.Input {...props} />,
-          }}
-          options={enumStatusOptions}
-          className='min-w-100px w-180px me-5'
-          placeholder='Select Status'
-          isMulti
-          value={state?.filter?.stock_opname_status?.map((item: string) => ({
-            label: item,
-            value: item
-          }))}
-          onChange={handleChangeFilter("stock_opname_status")}
-          // isDisabled={isDisabled}
-          // placeholder='Tipe fasilitas'
-          // options={options}
-          // onBlur={onBlur}
-        />
-        <DateRangePicker
+        {/* <DateRangePicker
           initialSettings={{
             startDate: dateState.start.toDate(),
             endDate: dateState.end.toDate(),
@@ -203,10 +183,7 @@ const ProductPriceListToolbar = () => {
               ],
               'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
               'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
-              'This Month': [
-                moment().startOf('month').toDate(),
-                moment().endOf('month').toDate(),
-              ],
+              'This Month': [moment().startOf('month').toDate(), moment().endOf('month').toDate()],
               'Last Month': [
                 moment().subtract(1, 'month').startOf('month').toDate(),
                 moment().subtract(1, 'month').endOf('month').toDate(),
@@ -226,7 +203,7 @@ const ProductPriceListToolbar = () => {
             <div className='text-gray-600 fw-bold'>{dateLabel}</div>
             <KTIcon iconName='calendar-8' className='fs-1 ms-2 me-0' />
           </div>
-        </DateRangePicker>
+        </DateRangePicker> */}
         {/* <button className='btn btn-primary btn-sm me-5' type='button'>
             Submit
           </button> */}

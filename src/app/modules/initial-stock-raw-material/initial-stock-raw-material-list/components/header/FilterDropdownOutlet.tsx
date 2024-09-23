@@ -1,5 +1,5 @@
 import {useAuth} from '@/app/modules/auth'
-import {FilterOutlet} from '@/app/modules/outlet/core/_models'
+import {FilterOutlet, initialFilterOutlet} from '@/app/modules/outlet/core/_models'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
@@ -11,15 +11,15 @@ import {MultiValue} from 'react-select'
 import {useProductPrice} from '../../../core/PriceProvider'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {initialFilter} from '../../../core/_models'
-import { initialFilterMappingOutletPic } from '@/app/modules/assistance-therapist/core/_models'
-import { getMappingOutletPic } from '@/app/modules/mapping-outlet-pic/core/_requests'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {initialFilterMappingOutletPic} from '@/app/modules/assistance-therapist/core/_models'
+import {getMappingOutletPic} from '@/app/modules/mapping-outlet-pic/core/_requests'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 
 type Props = {
   currentValue?: OptionType | MultiValue<OptionType> | null
   onValueChange?: any
   className?: string
-  isClearable?: boolean,
+  isClearable?: boolean
 }
 
 const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isClearable = true}) => {
@@ -31,30 +31,30 @@ const FilterDropdownOutlet: FC<Props> = ({currentValue, onValueChange, isClearab
 
   const loadOptionsOutlets = async () => {
     const body = {
-      ...initialFilterMappingOutletPic,
+      ...initialFilterOutlet,
       filter: {
-        ...initialFilterMappingOutletPic.filter,
-        set_employee_guid: true,
-        employee_guid: currentUser?.detail_data?.guid
-          ? currentUser?.detail_data?.guid
-          : '',
+        ...initialFilterOutlet.filter,
+        // set_employee_guid: true,
+        // employee_guid: currentUser?.detail_data?.guid
+        //   ? currentUser?.detail_data?.guid
+        //   : '',
       },
     }
- 
-    const resp = await getMappingOutletPic(body)
+
+    const resp = await getOutlets(body as any)
     if (resp?.response?.data) {
-      const values = resp?.response?.data ? resp?.response?.data[0].outlet_data : []
-      const results =  values?.map((x) => ({ label: x.name, value: x.guid }))
+      const values = resp?.response?.data ? resp?.response?.data : []
+      const results = values?.map((x) => ({label: x.name, value: x.guid}))
       setOutlets(results!)
-    }else {
+    } else {
       setOutlets([])
     }
-}
+  }
 
-useEffect(() => {
-  loadOptionsOutlets()
-// eslint-disable-next-line react-hooks/exhaustive-deps
-}, [])
+  useEffect(() => {
+    loadOptionsOutlets()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     onValueChange(currentValue)
