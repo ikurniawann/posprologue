@@ -1,7 +1,7 @@
 import {KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
 import {getTransactionById} from '../transaction-history-list/core/_requests'
 import {useQuery} from 'react-query'
-import {useParams} from 'react-router-dom'
+import {useNavigate, useParams} from 'react-router-dom'
 import {HistoryItemTable} from './history-item-table/HistoryItemTable'
 import {useEffect, useState} from 'react'
 import {TransactionDetail} from '../transaction-history-list/core/_models'
@@ -10,6 +10,7 @@ import {IntlProvider, FormattedNumber} from 'react-intl'
 
 const TransactionHistoryDetail = () => {
   const {id} = useParams()
+  const navigate = useNavigate()
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [transactionDetail, setTransactionDetail] = useState<TransactionDetail>()
@@ -34,9 +35,19 @@ const TransactionHistoryDetail = () => {
     setTransactionDetail(response?.response?.data!)
   }, [response])
 
+  const handleBack = () => {
+    navigate(-1)
+  }
+
   return (
     <>
       <KTCardBody className='py-4'>
+        <div className='pb-5'>
+          <button className='btn btn-outline' type='button' onClick={handleBack}>
+            <i className='bi bi-arrow-left me-3'></i>
+            <span>Back</span>
+          </button>
+        </div>
         <div className='card'>
           {/*begin::Body*/}
           <div className='card-body p-lg-20'>
