@@ -51,6 +51,7 @@ const PriceProvider: FC<WithChildren> = ({children}) => {
 
         forms.push(obj)
       })
+      console.log({forms})
       // console.log({forms})
       setForm(forms)
     }

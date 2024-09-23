@@ -1,7 +1,7 @@
-import { formatRupiah, removeDots } from '@/app/utils'
-import { FC, useMemo } from 'react'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { InitialStockRawMaterial } from '../../../core/_models'
+import {formatRupiah, removeDots} from '@/app/utils'
+import {FC, useMemo} from 'react'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {InitialStockRawMaterial} from '../../../core/_models'
 
 type Props = {
   index?: number
@@ -15,6 +15,8 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
     const comb = form.find((x) => x.guid === raw_material?.guid)
     return comb
   }, [form])
+
+  console.log({currentPrice})
 
   const options = [
     {
@@ -31,17 +33,17 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
     let price = e.target.value?.replaceAll('.', '')
     if (price?.length) {
       try {
-        price = parseInt(price)?.toString()
+        price = parseInt(price)
       } catch (error) {
         price = ''
       }
     }
 
-    const copyForm = form
+    const copyForm = [...form]
     setForm(
       copyForm.map((x) => {
         if (x.guid === raw_material?.guid) {
-          return {...x, price: price?.length ? formatRupiah(price) : ''}
+          return {...x, price: price ? formatRupiah(price) : ''}
         }
 
         return x
@@ -111,5 +113,4 @@ const ProductPriceCellItem: FC<Props> = ({index, raw_material}) => {
   )
 }
 
-export { ProductPriceCellItem }
-
+export {ProductPriceCellItem}

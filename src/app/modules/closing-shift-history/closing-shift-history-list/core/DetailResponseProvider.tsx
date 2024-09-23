@@ -2,11 +2,11 @@ import {isNotEmpty, QUERIES, WithChildren} from '@/_metronic/helpers'
 import {FC, createContext, useContext} from 'react'
 import {useQuery} from 'react-query'
 import {useParams} from 'react-router-dom'
-import { ClosingShiftHistory } from './_models'
-import { getClosingShiftHistory } from './_requests'
+import {ClosingShiftHistory, ShiftTransactionDetail} from './_models'
+import {getClosingShiftHistory, getShiftTransactionHistoryDetail} from './_requests'
 
 type DetailResponseContextProps = {
-  data?: ClosingShiftHistory[]
+  data?: ShiftTransactionDetail
   isFetching: boolean
   refetch: () => void
 }
@@ -26,15 +26,9 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.TRANSACTION_HISTORY_LIST}-transaction-${id}`,
+    `${QUERIES.SHIFT_HISTORY}-transaction-${id}`,
     () => {
-      return getClosingShiftHistory({
-        shift_guid: id,
-        set_transaction_number: false,
-        transaction_number: '',
-        limit_data: 100,
-        offset_page: 1
-      })
+      return getShiftTransactionHistoryDetail(id || '')
     },
     {
       cacheTime: 0,

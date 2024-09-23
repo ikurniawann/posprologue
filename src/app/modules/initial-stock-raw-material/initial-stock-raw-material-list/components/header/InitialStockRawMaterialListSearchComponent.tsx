@@ -1,15 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { KTIcon, useDebounce } from '@/_metronic/helpers'
-import { useSwal } from '@/app/core/SwalProvider'
-import { useEffect, useState } from 'react'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import {KTIcon, useDebounce} from '@/_metronic/helpers'
+import {useSwal} from '@/app/core/SwalProvider'
+import {useEffect, useState} from 'react'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {useAuth} from '@/app/modules/auth'
 
 const InitialStockRawMaterialListSearchComponent = () => {
   const {setKeyword, updateState, state} = useQueryRequest()
   const {selectedOutlet, setSelectedOutlet, setForm} = useProductPrice()
   const [searchTerm, setSearchTerm] = useState<string>('')
+  const {currentUser} = useAuth()
   const {swal} = useSwal()
   // Debounce search term so that it only gives us latest value ...
   // ... if searchTerm has not been updated within last 500ms.
@@ -31,6 +33,15 @@ const InitialStockRawMaterialListSearchComponent = () => {
     const newSearchTerm = e.target.value
     setSearchTerm(newSearchTerm)
   }
+
+  useEffect(() => {
+    if (currentUser) {
+      setSelectedOutlet({
+        label: currentUser?.detail_data?.outlet?.name,
+        value: currentUser?.detail_data?.outlet?.guid,
+      })
+    }
+  }, [currentUser])
 
   return (
     <div className='card-title'>
@@ -80,21 +91,20 @@ const InitialStockRawMaterialListSearchComponent = () => {
           }}
         />
       </div>
-      <div className='d-flex align-items-center position-relative my-1'>
+      {/* <div className='d-flex align-items-center position-relative my-1'>
         <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
         <input
           type='text'
           data-kt-user-table-filter='search'
-          className='form-control form-control-solid w-250px ps-14'
+          className='form-control form-control-solid w-250px ps-14 py-4'
           placeholder='Search Raw Material'
           value={searchTerm}
           onChange={handleSearchChange}
         />
-      </div>
+      </div> */}
       {/* end::Search */}
     </div>
   )
 }
 
-export { InitialStockRawMaterialListSearchComponent }
-
+export {InitialStockRawMaterialListSearchComponent}

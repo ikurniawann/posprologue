@@ -1,11 +1,11 @@
 // @ts-nocheck
 import clsx from 'clsx'
-import { FC } from 'react'
-import { Row } from 'react-table'
-import { ClosingShiftHistory } from '../../../closing-shift-history-list/core/_models'
+import {FC} from 'react'
+import {Row} from 'react-table'
+import {ClosingShiftHistory, Product} from '../../../closing-shift-history-list/core/_models'
 
 type Props = {
-  row: Row<ClosingShiftHistory>
+  row: Row<Product>
 }
 
 const CustomRow: FC<Props> = ({row}) => (
@@ -14,7 +14,10 @@ const CustomRow: FC<Props> = ({row}) => (
       return (
         <td
           {...cell.getCellProps()}
-          className={clsx({'text-end min-w-100px': cell.column.id === 'actions'})}
+          className={clsx({
+            'text-center': cell.column.id !== 'no' && cell.column.id !== 'name',
+            'text-end min-w-100px': cell.column.id === 'actions',
+          })}
         >
           {cell.render('Cell')}
         </td>
@@ -23,5 +26,4 @@ const CustomRow: FC<Props> = ({row}) => (
   </tr>
 )
 
-export { CustomRow }
-
+export {CustomRow}
