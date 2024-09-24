@@ -1,0 +1,39 @@
+import {PageLink, PageTitle} from '@/_metronic/layout/core'
+import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
+import TransactionSummary from './TransactionSummary'
+
+const transactionSummaryBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'Report',
+    path: '',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
+
+const TransactionSummaryPage = () => {
+  return (
+    <Routes>
+      <Route element={<Outlet />}>
+        <Route
+          path='transaction-summary'
+          element={
+            <>
+              <PageTitle breadcrumbs={transactionSummaryBreadcrumbs}>Transaction Summary</PageTitle>
+              <TransactionSummary />
+            </>
+          }
+        />
+        <Route index element={<Navigate to='/report/transaction-summary' />} />
+      </Route>
+    </Routes>
+  )
+}
+
+export default TransactionSummaryPage
