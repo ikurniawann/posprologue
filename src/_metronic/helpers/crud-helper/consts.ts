@@ -95,6 +95,7 @@ const BRAND_ID = '8e66a575-98c1-49f8-8376-369b70c951dd'
 const DATE_FORMAT = {
   BASE: 'yyyy-MM-DD[T]HH:mm:ss[Z]',
   DATE_TIME: 'yyyy-MM-DD HH:mm:ss',
+  ONLY_DATE: 'yyyy-MM-DD',
 }
 
 export {QUERIES, EMPLOYEE_JOB_ID, SUPERVISOR_JOB_ID, BRAND_ID, DATE_FORMAT}
