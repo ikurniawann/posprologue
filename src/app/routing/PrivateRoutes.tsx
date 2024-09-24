@@ -16,6 +16,7 @@ import ProductModiferPage from '@/app/modules/product-modifier/ProductModifierPa
 import SubscriptionPage from '@/app/modules/subscription/SubscriptionPage'
 import SubscriptionHistoryPage from '../modules/subscription-history/SubscriptionHistoryPage'
 import TopupHistoryPage from '../modules/topup-history/TopupHisotryPage'
+// import TransactionSummaryPage from '../modules/transaction-summary/TransactionSummaryPage'
 
 const PrivateRoutes = () => {
   const UserManagementPage = lazy(() => import('../modules/user-management/UserManagementPage'))
@@ -171,6 +172,9 @@ const PrivateRoutes = () => {
   )
   const InHouseRawMaterialPage = lazy(
     () => import('../modules/in-house-raw-material/InHouseRawMaterialPage')
+  )
+  const TransactionSummaryPage = lazy(
+    () => import('../modules/transaction-summary/TransactionSummaryPage')
   )
 
   return (
@@ -360,6 +364,7 @@ const PrivateRoutes = () => {
               <TransactionReportPage />
               <TransactionHistoryPage />
               <ClosingShiftHistoryPage />
+              <TransactionSummaryPage />
             </SuspensedView>
           }
         />
