@@ -14,9 +14,16 @@ type Props = {
   className?: string
   isDisabled?: boolean
   useBody?: boolean
+  isClearable?: boolean
 }
 
-const DropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisabled, useBody = true}) => {
+const DropdownOutlet: FC<Props> = ({
+  currentValue,
+  onValueChange,
+  isDisabled,
+  useBody = true,
+  isClearable = true,
+}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
   const loadOptionsOutlet = async (search: string, page: number) => {
@@ -90,7 +97,7 @@ const DropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisabled, use
       value={currentValue}
       className='min-w-300px'
       isDisabled={isDisabled}
-      isClearable
+      isClearable={isClearable}
       useBody={useBody}
     />
   )
