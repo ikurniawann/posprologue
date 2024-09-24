@@ -60,11 +60,11 @@ const TransactionSummary = () => {
       ...filterValue,
       outlet_id: newValue?.value,
     })
-    const body: TransactionSummaryFilter = {
-      ...filterValue,
-      outlet_id: newValue?.value,
-    }
-    fetchTransactionSummary(body)
+    // const body: TransactionSummaryFilter = {
+    //   ...filterValue,
+    //   outlet_id: newValue?.value,
+    // }
+    // fetchTransactionSummary(body)
   }
 
   const handleStatusChange = (newValue) => {
@@ -74,12 +74,12 @@ const TransactionSummary = () => {
       status_transaction: newValue?.value ? [newValue?.value] : [],
       set_status_transaction: Boolean(newValue?.value),
     })
-    const body: TransactionSummaryFilter = {
-      ...filterValue,
-      status_transaction: newValue?.value ? [newValue?.value] : [],
-      set_status_transaction: Boolean(newValue?.value),
-    }
-    fetchTransactionSummary(body)
+    // const body: TransactionSummaryFilter = {
+    //   ...filterValue,
+    //   status_transaction: newValue?.value ? [newValue?.value] : [],
+    //   set_status_transaction: Boolean(newValue?.value),
+    // }
+    // fetchTransactionSummary(body)
   }
 
   const handleSearch = () => {
@@ -107,10 +107,18 @@ const TransactionSummary = () => {
     }
   }, [data])
 
+  const categoryTotal = useMemo(() => {
+    if (!data?.category) return 0
+
+    return (
+      (data?.category?.summary?.total_product || 0) + (data?.category?.summary?.total_modifier || 0)
+    )
+  }, [data])
+
   return (
     <>
       <div className='row'>
-        <div className='col-lg-6 col-12 d-flex gap-4'>
+        <div className='col-lg-4 col-12 d-flex gap-4'>
           <DateRangePicker
             initialSettings={{
               startDate: startDate ? startDate.format('MM/DD/yyyy') : moment().format('MM/DD/yyyy'),
@@ -157,26 +165,32 @@ const TransactionSummary = () => {
               <i className='bi bi-calendar fs-3 position-absolute me-5 end-0' style={{top: 12}}></i>
             </div>
           </DateRangePicker>
-          <button className='btn btn-primary' type='button' onClick={handleSearch}>
-            Search
-          </button>
         </div>
-      </div>
-      <div className='row mt-5'>
-        <div className='col-lg-6 col-12'>
+        <div className='col-lg-4 col-12'>
           <DropdownOutlet
             currentValue={currentOutlet}
             onValueChange={handleOutletChange}
             isClearable={false}
           />
         </div>
-        <div className='col-lg-6 col-12'>
+        <div className='col-lg-3 col-12'>
           <DropdownSelect
             value={status}
             options={statuses.map((status) => ({label: status, value: status}))}
             onChange={handleStatusChange}
           />
         </div>
+        <div className='col-lg-1 col-12'>
+          <button className='btn btn-primary' type='button' onClick={handleSearch}>
+            Search
+          </button>
+        </div>
+      </div>
+      <div className='row mt-5'>
+        <span className='fw-bold fs-4'>
+          Periode: {startDate?.format(DATE_FORMAT.HUMAN_DATE)} -{' '}
+          {endDate?.format(DATE_FORMAT.HUMAN_DATE)}
+        </span>
       </div>
       <div className='row mt-5'>
         <div className='col-lg-4 col-12'>
@@ -191,39 +205,57 @@ const TransactionSummary = () => {
                   </tr>
                   <tr>
                     <td>Total Items</td>
-                    <td>{data?.transaction?.total_quantity || 0}</td>
+                    <td align='right' className='px-2'>
+                      {data?.transaction?.total_quantity || 0}
+                    </td>
                   </tr>
                   <tr>
                     <td>Total Transactions</td>
-                    <td>{data?.transaction?.total_transaction || 0}</td>
+                    <td align='right' className='px-2'>
+                      {data?.transaction?.total_transaction || 0}
+                    </td>
                   </tr>
                   <tr>
                     <td>Subtotal</td>
-                    <td>{formatRupiah(data?.transaction?.subtotal || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.transaction?.subtotal || 0)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Total Discounts</td>
-                    <td>{formatRupiah(data?.transaction?.discount_transaction || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.transaction?.discount_transaction || 0)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Revenue Exclude Tax Service</td>
-                    <td>{formatRupiah(data?.transaction?.revenue_exclude_tax_services || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.transaction?.revenue_exclude_tax_services || 0)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Tax</td>
-                    <td>{formatRupiah(data?.transaction?.tax || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.transaction?.tax || 0)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Service</td>
-                    <td>{formatRupiah(data?.transaction?.service_charge || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.transaction?.service_charge || 0)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Rounding</td>
-                    <td>{formatRupiah(data?.transaction?.rounding || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.transaction?.rounding || 0)}
+                    </td>
                   </tr>
-                  <tr className='bg-light-success'>
+                  <tr className='bg-light-success fw-bold'>
                     <td>Grand Total</td>
-                    <td>{formatRupiah(data?.transaction?.grandtotal || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.transaction?.grandtotal || 0)}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -236,26 +268,31 @@ const TransactionSummary = () => {
               <table className='table table-auto table-row-dashed mb-0'>
                 <tbody>
                   <tr className='bg-success'>
-                    <td colSpan={2} className='text-white fw-bold'>
-                      Jenis Pembayaran
+                    <td colSpan={3} className='text-white fw-bold'>
+                      Payment Channel
                     </td>
                   </tr>
                   {(!data?.payment_channel?.list || data?.payment_channel?.list?.length === 0) && (
                     <tr>
-                      <td colSpan={2} align='center'>
+                      <td colSpan={3} align='center'>
                         Data tidak tersedia
                       </td>
                     </tr>
                   )}
                   {data?.payment_channel?.list?.map((channel) => (
                     <tr>
+                      <td>{channel?.payment_method}</td>
                       <td>{channel?.payment_channel}</td>
-                      <td>{formatRupiah(channel?.total_amount || 0)}</td>
+                      <td align='right' className='px-2'>
+                        {formatRupiah(channel?.total_amount || 0)}
+                      </td>
                     </tr>
                   ))}
-                  <tr className='bg-light-success'>
-                    <td>Grand Total</td>
-                    <td>{formatRupiah(data?.payment_channel?.summary?.total_amount || 0)}</td>
+                  <tr className='bg-light-success fw-bold'>
+                    <td colSpan={2}>Grand Total</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.payment_channel?.summary?.total_amount || 0)}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -274,19 +311,27 @@ const TransactionSummary = () => {
                   </tr>
                   <tr>
                     <td>Produk</td>
-                    <td>{average?.product}</td>
+                    <td align='right' className='px-2'>
+                      {average?.product}
+                    </td>
                   </tr>
-                  <tr>
+                  <tr className='bg-light-warning'>
                     <td>Rata-Rata Produk</td>
-                    <td>{formatRupiah(average?.average_product || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(average?.average_product || 0)}
+                    </td>
                   </tr>
                   <tr>
                     <td>Transaksi</td>
-                    <td>{average?.transaction}</td>
+                    <td align='right' className='px-2'>
+                      {average?.transaction}
+                    </td>
                   </tr>
-                  <tr>
+                  <tr className='bg-light-warning'>
                     <td>Rata-Rata Transaksi</td>
-                    <td>{formatRupiah(average?.average_transaction || 0)}</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(average?.average_transaction || 0)}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -298,12 +343,12 @@ const TransactionSummary = () => {
                 <thead>
                   <tr className='bg-success'>
                     <th colSpan={4} className='text-white fw-bold'>
-                      Kategori
+                      Category
                     </th>
                   </tr>
-                  <tr>
+                  <tr className='bg-light fw-bold'>
                     <th>No.</th>
-                    <th>Kategori</th>
+                    <th>Category</th>
                     <th>Quantity</th>
                     <th>Sales</th>
                   </tr>
@@ -316,18 +361,27 @@ const TransactionSummary = () => {
                       </td>
                     </tr>
                   )}
-                  {data?.category?.list?.map((category, index) => (
-                    <tr>
-                      <td>{index + 1}</td>
-                      <td>{category?.category_name}</td>
-                      <td>{category?.summary?.total_qty || 0}</td>
-                      <td>{formatRupiah(category?.summary?.total_gross_sales || 0)}</td>
-                    </tr>
-                  ))}
-                  <tr className='bg-light-success'>
+                  {data?.category?.list?.map((category, index) => {
+                    const subtotal =
+                      (category?.summary?.total_product || 0) +
+                      (category?.summary?.total_modifier || 0)
+                    return (
+                      <tr>
+                        <td>{index + 1}</td>
+                        <td>{category?.category_name}</td>
+                        <td align='right' className='px-2'>
+                          {category?.summary?.total_qty || 0}
+                        </td>
+                        <td align='right' className='px-2'>
+                          {formatRupiah(subtotal || 0)}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                  <tr className='bg-light-success fw-bold'>
                     <td colSpan={3}>Grand Total</td>
-                    <td colSpan={2}>
-                      {formatRupiah(data?.category?.summary?.total_gross_sales || 0)}
+                    <td colSpan={2} align='right' className='px-2'>
+                      {formatRupiah(categoryTotal || 0)}
                     </td>
                   </tr>
                 </tbody>
