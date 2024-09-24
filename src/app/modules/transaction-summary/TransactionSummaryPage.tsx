@@ -25,7 +25,7 @@ const TransactionSummaryPage = () => {
           path='transaction-summary'
           element={
             <>
-              <PageTitle breadcrumbs={transactionSummaryBreadcrumbs}>Transaction Summary</PageTitle>
+              <PageTitle breadcrumbs={transactionSummaryBreadcrumbs}>Summary Sales</PageTitle>
               <TransactionSummary />
             </>
           }
