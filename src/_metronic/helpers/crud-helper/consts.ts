@@ -86,6 +86,7 @@ const QUERIES = {
   WALLET_HISTORY: 'wallet-hisory',
   INITIAL_RAW_MATERIAL_STOCK_LIST: 'initial-raw-material-stock-list',
   SHIFT_HISTORY: 'shift-transaction-history',
+  REPORT_TOP_PRODUCT: 'report-top-product',
 }
 
 const EMPLOYEE_JOB_ID = '499db2c1-bca9-46a1-b921-34a036bc0fe6'
