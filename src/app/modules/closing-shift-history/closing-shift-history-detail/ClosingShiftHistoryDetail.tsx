@@ -134,7 +134,7 @@ const ClosingShiftHistoryDetail = () => {
                         </span>
                       </div>
                       <div className='d-flex flex-column text-end'>
-                        <span className='text-muted'>Employee</span>
+                        <span className='text-muted'>Closing Date</span>
                         <span className='fs-4 fw-bold text-black'>
                           {Boolean(transactionDetail?.end_date_transaction)
                             ? moment(transactionDetail?.end_date_transaction).format('DD MMMM yyyy')
