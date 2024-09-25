@@ -21,6 +21,7 @@ const TransactionSummary = () => {
   const [endDate, setEndDate] = useState<Moment | null>(moment())
   const [currentOutlet, setCurrentOutlet] = useState<any>(null)
   const [status, setStatus] = useState<any>({label: 'Completed', value: 'Completed'})
+  const [[labelStart, labelEnd], setLabelDate] = useState<Array<Moment>>([moment(), moment()])
   const [data, setData] = useState<TTransactionSummary | undefined>()
 
   const [filterValue, setFilterValue] = useState<typeof initialFilterTransactionSummary>(
@@ -83,6 +84,7 @@ const TransactionSummary = () => {
   }
 
   const handleSearch = () => {
+    setLabelDate([startDate || moment(), endDate || moment()])
     const body: TransactionSummaryFilter = {
       ...filterValue,
       outlet_id: currentOutlet?.value || outlet?.guid,
@@ -188,8 +190,8 @@ const TransactionSummary = () => {
       </div>
       <div className='row mt-5'>
         <span className='fw-bold fs-4'>
-          Periode: {startDate?.format(DATE_FORMAT.HUMAN_DATE)} -{' '}
-          {endDate?.format(DATE_FORMAT.HUMAN_DATE)}
+          Periode: {labelStart?.format(DATE_FORMAT.HUMAN_DATE)} -{' '}
+          {labelEnd?.format(DATE_FORMAT.HUMAN_DATE)}
         </span>
       </div>
       <div className='row mt-5'>
