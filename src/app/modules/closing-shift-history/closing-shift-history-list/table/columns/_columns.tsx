@@ -6,6 +6,8 @@ import {List} from '@/app/modules/report-transaction/core/_models'
 import moment from 'moment'
 import {FormattedNumber, IntlProvider} from 'react-intl'
 import {ShiftTransaction} from '../../core/_models'
+import {ClosingShiftHistoryOutletCell} from './ClosingShiftHistoryOutletCell'
+import {ClosingShiftHistoryDateRangeCell} from './ClosingShiftHistoryDateRangeCell'
 
 const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
   {
@@ -19,48 +21,29 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
   },
   {
     Header: (props) => (
-      <ClosingShiftHistoryCustomHeader tableProps={props} title='Outlet' className='min-w-125px' />
+      <ClosingShiftHistoryCustomHeader
+        tableProps={props}
+        title='Employee'
+        className='min-w-125px'
+      />
     ),
     id: 'outlet_name',
     Cell: ({...props}: CellProps<ShiftTransaction>) => (
-      <label className='text-nowrap'>{props.row.original?.outlet?.outlet_name || '-'}</label>
+      <ClosingShiftHistoryOutletCell data={props.row.original} />
     ),
   },
   {
     Header: (props) => (
       <ClosingShiftHistoryCustomHeader
         tableProps={props}
-        title='Start Date'
+        title='Date Range'
         className='min-w-125px'
       />
     ),
     id: 'start_date',
     Cell: ({...props}: CellProps<ShiftTransaction>) => (
-      <label className='text-nowrap'>
-        {moment(props.row.original?.start_date_transaction).format('DD MMMM yyyy hh:mm A') || '-'}
-      </label>
+      <ClosingShiftHistoryDateRangeCell data={props.row.original} />
     ),
-  },
-  {
-    Header: (props) => (
-      <ClosingShiftHistoryCustomHeader
-        tableProps={props}
-        title='End Date'
-        className='min-w-125px'
-      />
-    ),
-    id: 'end_date',
-    Cell: ({...props}: CellProps<ShiftTransaction>) => {
-      if (props.row.original?.end_date_transaction) {
-        return (
-          <label className='text-nowrap'>
-            {moment(props.row.original?.end_date_transaction).format('DD MMMM yyyy hh:mm A') || '-'}
-          </label>
-        )
-      }
-
-      return <></>
-    },
   },
   {
     Header: (props) => (
@@ -72,7 +55,7 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
     ),
     id: 'closing_shift_date',
     Cell: ({...props}: CellProps<ShiftTransaction>) => (
-      <label className='text-nowrap'>
+      <label className='text-nowrap text-primary fw-bold'>
         {moment(props.row.original?.created_at).format('DD MMMM yyyy') || '-'}
       </label>
     ),
@@ -87,7 +70,7 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
     ),
     id: 'transactions',
     Cell: ({...props}: CellProps<ShiftTransaction>) => (
-      <label>{props.row.original?.total_transaction || '0'}</label>
+      <label className='w-100 text-center'>{props.row.original?.total_transaction || '0'}</label>
     ),
   },
   // {
