@@ -176,6 +176,9 @@ const PrivateRoutes = () => {
   const TransactionSummaryPage = lazy(
     () => import('../modules/transaction-summary/TransactionSummaryPage')
   )
+  const ReportTopProductPage = lazy(
+    () => import('../modules/report-top-product/ReportTopProductPage')
+  )
 
   return (
     <Routes>
@@ -365,6 +368,7 @@ const PrivateRoutes = () => {
               <TransactionHistoryPage />
               <ClosingShiftHistoryPage />
               <TransactionSummaryPage />
+              <ReportTopProductPage />
             </SuspensedView>
           }
         />
