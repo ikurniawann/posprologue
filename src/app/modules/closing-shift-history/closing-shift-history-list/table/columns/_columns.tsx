@@ -8,6 +8,7 @@ import {FormattedNumber, IntlProvider} from 'react-intl'
 import {ShiftTransaction} from '../../core/_models'
 import {ClosingShiftHistoryOutletCell} from './ClosingShiftHistoryOutletCell'
 import {ClosingShiftHistoryDateRangeCell} from './ClosingShiftHistoryDateRangeCell'
+import {DATE_FORMAT} from '@/_metronic/helpers'
 
 const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
   {
@@ -57,8 +58,9 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
     Cell: ({...props}: CellProps<ShiftTransaction>) => {
       if (props.row.original?.end_date_transaction) {
         return (
-          <label className='text-nowrap text-danger fw-bold'>
-            {moment(props.row.original?.end_date_transaction).format('DD MMMM yyyy') || '-'}
+          <label className='text-nowrap text-danger'>
+            {moment(props.row.original?.end_date_transaction).format(DATE_FORMAT.HUMAN_DATE)}{' '}
+            <b>{moment(props.row.original?.end_date_transaction).format(DATE_FORMAT.ONLY_TIME)}</b>
           </label>
         )
       }

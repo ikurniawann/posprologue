@@ -97,6 +97,7 @@ const DATE_FORMAT = {
   BASE: 'yyyy-MM-DD[T]HH:mm:ss[Z]',
   DATE_TIME: 'yyyy-MM-DD HH:mm:ss',
   ONLY_DATE: 'yyyy-MM-DD',
+  ONLY_TIME: 'HH:mm',
   HUMAN_DATE: 'DD MMMM yyyy',
 }
 
