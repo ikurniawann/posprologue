@@ -8,6 +8,7 @@ import {FormattedNumber, IntlProvider} from 'react-intl'
 import {ShiftTransaction} from '../../core/_models'
 import {ClosingShiftHistoryOutletCell} from './ClosingShiftHistoryOutletCell'
 import {ClosingShiftHistoryDateRangeCell} from './ClosingShiftHistoryDateRangeCell'
+import {DATE_FORMAT} from '@/_metronic/helpers'
 
 const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
   {
@@ -36,7 +37,7 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
     Header: (props) => (
       <ClosingShiftHistoryCustomHeader
         tableProps={props}
-        title='Date Range'
+        title='Open Shift'
         className='min-w-125px'
       />
     ),
@@ -49,16 +50,23 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
     Header: (props) => (
       <ClosingShiftHistoryCustomHeader
         tableProps={props}
-        title='Closing Shift Date'
+        title='Close Shift'
         className='min-w-125px'
       />
     ),
     id: 'closing_shift_date',
-    Cell: ({...props}: CellProps<ShiftTransaction>) => (
-      <label className='text-nowrap text-primary fw-bold'>
-        {moment(props.row.original?.created_at).format('DD MMMM yyyy') || '-'}
-      </label>
-    ),
+    Cell: ({...props}: CellProps<ShiftTransaction>) => {
+      if (props.row.original?.end_date_transaction) {
+        return (
+          <label className='text-nowrap text-danger'>
+            {moment(props.row.original?.end_date_transaction).format(DATE_FORMAT.HUMAN_DATE)}{' '}
+            <b>{moment(props.row.original?.end_date_transaction).format(DATE_FORMAT.ONLY_TIME)}</b>
+          </label>
+        )
+      }
+
+      return null
+    },
   },
   {
     Header: (props) => (
