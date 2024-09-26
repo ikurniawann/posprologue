@@ -62,7 +62,7 @@ const ReportTopProductTable = () => {
                 <td className='fw-bold'>
                   {summary?.total_qty || 0}
                 </td>
-                <td className='fw-bold'>{formatIntl({num: summary?.total_discount || 0, fraction: 2})}</td>
+                {/* <td className='fw-bold'>{formatIntl({num: summary?.total_discount || 0, fraction: 2})}</td> */}
                 <td className='fw-bold'>
                   {formatIntl({num: (summary?.total_product + summary?.total_modifier) || 0, showSign: true, fraction: 2})}
                 </td>
