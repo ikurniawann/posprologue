@@ -36,7 +36,7 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
     Header: (props) => (
       <ClosingShiftHistoryCustomHeader
         tableProps={props}
-        title='Date Range'
+        title='Open Shift'
         className='min-w-125px'
       />
     ),
@@ -49,16 +49,22 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
     Header: (props) => (
       <ClosingShiftHistoryCustomHeader
         tableProps={props}
-        title='Closing Shift Date'
+        title='Close Shift'
         className='min-w-125px'
       />
     ),
     id: 'closing_shift_date',
-    Cell: ({...props}: CellProps<ShiftTransaction>) => (
-      <label className='text-nowrap text-primary fw-bold'>
-        {moment(props.row.original?.created_at).format('DD MMMM yyyy') || '-'}
-      </label>
-    ),
+    Cell: ({...props}: CellProps<ShiftTransaction>) => {
+      if (props.row.original?.end_date_transaction) {
+        return (
+          <label className='text-nowrap text-danger fw-bold'>
+            {moment(props.row.original?.end_date_transaction).format('DD MMMM yyyy') || '-'}
+          </label>
+        )
+      }
+
+      return null
+    },
   },
   {
     Header: (props) => (
