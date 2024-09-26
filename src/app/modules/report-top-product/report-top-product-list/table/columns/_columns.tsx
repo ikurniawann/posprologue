@@ -41,22 +41,22 @@ const reportTopProductColumn: ReadonlyArray<Column<ReportTopProductList>> = [
     ),
     accessor: 'total_qty',
   },
-  {
-    Header: (props) => (
-      <ReportTopProductCustomHeader
-        tableProps={props}
-        title='Total Discount'
-        className='min-w-150px text-nowrap'
-      />
-    ),
-    id: 'total_discount',
-    Cell: (props) =>
-      <label>
-        {
-          formatIntl({ num: props.data[props.row.index]?.total_discount, showSign: true, fraction: 2 })
-        }
-      </label>
-  },
+  // {
+  //   Header: (props) => (
+  //     <ReportTopProductCustomHeader
+  //       tableProps={props}
+  //       title='Total Discount'
+  //       className='min-w-150px text-nowrap'
+  //     />
+  //   ),
+  //   id: 'total_discount',
+  //   Cell: (props) =>
+  //     <label>
+  //       {
+  //         formatIntl({ num: props.data[props.row.index]?.total_discount, showSign: true, fraction: 2 })
+  //       }
+  //     </label>
+  // },
   {
     Header: (props) => (
       <ReportTopProductCustomHeader

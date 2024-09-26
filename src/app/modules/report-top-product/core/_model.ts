@@ -46,7 +46,7 @@ export const FORMAT_DATE_ONLY = 'yyyy-MM-DD'
 
 export const initialFilterReportTopProduct: ReportTopProductFilter = {
   outlet_id: '', // mandatory
-  set_status_transaction: false,
+  set_status_transaction: true,
   status_transaction: [
     'Completed'
   ],
