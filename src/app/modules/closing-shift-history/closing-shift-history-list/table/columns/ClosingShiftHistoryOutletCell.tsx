@@ -9,10 +9,12 @@ type Props = {
 const ClosingShiftHistoryOutletCell: FC<Props> = ({data}) => {
   return (
     <>
-      <label className='text-nowrap fw-bold'>{data?.created_by?.name || ''}</label>
-      <label className='text-nowrap text-italic text-muted'>
-        {data?.outlet?.outlet_name || ''}
-      </label>
+      <div className='d-flex flex-column'>
+        <label className='text-nowrap fw-bold'>{data?.created_by?.name || ''}</label>
+        <label className='text-nowrap text-italic text-muted'>
+          {data?.outlet?.outlet_name || ''}
+        </label>
+      </div>
     </>
   )
 }
