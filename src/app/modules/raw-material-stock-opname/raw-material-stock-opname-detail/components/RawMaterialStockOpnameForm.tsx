@@ -107,6 +107,8 @@ const RawMaterialStockOpnameForm = () => {
       }
     })
 
+    const outletId = (auth as any)?.detail_data?.outlet?.guid
+    
     const body = {
       ...values,
       guid: id ? id : undefined,
@@ -116,6 +118,7 @@ const RawMaterialStockOpnameForm = () => {
     }
     console.log(status)
     console.log(data?.stock_opname_status)
+    console.log(auth)
     if (!id) {
       createRawMaterialStockOpname(body).then(({response}) => {
         if (response?.data?.stock_opname_status !== "Draft") {
