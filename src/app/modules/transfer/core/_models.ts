@@ -205,7 +205,7 @@ export const initialFilter: BaseRequest<FilterTransfer> = {
     set_receive_end_date: false,
     receive_end_date: null,
     set_status_transfer: true,
-    status_transfer: ['Draft Request', 'Request', 'Rejected', 'In Process', 'Finished'],
+    status_transfer: ['Request', 'Rejected', 'In Process', 'Finished'],
     set_remark: false,
     remark: '',
   },
