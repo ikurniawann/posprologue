@@ -19,6 +19,8 @@ const RawMaterialStockOpnameDetailList = () => {
   const outletId = auth?.employee_detail?.outlet?.outlet_id
 
   useEffect(() => {
+    const outletId = (auth as any)?.detail_data?.outlet?.guid
+
     if (outletId) {
       updateState({
         filter:{
