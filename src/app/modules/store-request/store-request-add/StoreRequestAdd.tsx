@@ -1,26 +1,26 @@
-import { RESP, WORKFLOW } from '@/_metronic/helpers/network/network-consts'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { removeDots } from '@/app/utils'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { uniqueId } from 'lodash'
+import {RESP, WORKFLOW} from '@/_metronic/helpers/network/network-consts'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {removeDots} from '@/app/utils'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {uniqueId} from 'lodash'
 import moment from 'moment'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useAuth } from '../../auth'
-import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
-import { RawMaterialFormProvider, useRawMaterialForm } from '../core/RawMaterialFormProvider'
-import { createStoreRequest, updateStoreRequest } from '../core/_requests'
-import { DropdownOutlet } from './components/DropdownOutlet'
-import { DropdownPic } from './components/DropdownPic'
-import { RowDetails } from './components/RowDetails'
-import { createApprovalLog } from '../../purchase-order/core/_requests'
-import { updateStoreRequestTransferDetail } from '../../store-request-transfer/core/_requests'
-import { useDropzone } from 'react-dropzone'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { CvSection } from './components/CvSection'
-import { KTIcon } from '@/_metronic/helpers'
+import {useAuth} from '../../auth'
+import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
+import {RawMaterialFormProvider, useRawMaterialForm} from '../core/RawMaterialFormProvider'
+import {createStoreRequest, updateStoreRequest} from '../core/_requests'
+import {DropdownOutlet} from './components/DropdownOutlet'
+import {DropdownPic} from './components/DropdownPic'
+import {RowDetails} from './components/RowDetails'
+import {createApprovalLog} from '../../purchase-order/core/_requests'
+import {updateStoreRequestTransferDetail} from '../../store-request-transfer/core/_requests'
+import {useDropzone} from 'react-dropzone'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {CvSection} from './components/CvSection'
+import {KTIcon} from '@/_metronic/helpers'
 
 const storeRequestInitialValues = {
   outlet: null,
@@ -42,10 +42,10 @@ const storeRequestInitialValues = {
 
 const storeRequestSchemes = Yup.object().shape({
   outlet: Yup.object()
-    .shape({ value: Yup.string(), label: Yup.string() })
+    .shape({value: Yup.string(), label: Yup.string()})
     .required('Outlet tidak boleh kosong'),
   pic_request: Yup.object()
-    .shape({ value: Yup.string(), label: Yup.string() })
+    .shape({value: Yup.string(), label: Yup.string()})
     .required('PIC tidak boleh kosong'),
   request_date: Yup.string().required('Tanggal permintaan tidak boleh kosong'),
   remarks: Yup.string().nullable().default(''),
@@ -67,7 +67,7 @@ const storeRequestSchemes = Yup.object().shape({
           .required('Raw Material tidak boleh kosong'),
         category: Yup.string().notRequired(),
         quantity: Yup.number().required('Quantity tidak boleh kosong'),
-        unit: Yup.object().shape({ value: Yup.string(), label: Yup.string() }).required(),
+        unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
         type: Yup.string().notRequired(),
       })
     )
@@ -78,10 +78,10 @@ const StoreRequestAdd = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
 
-  const { id } = useParams()
-  const { data } = useDetailResponse()
-  const { toDelete } = useRawMaterialForm()
-  const { currentUser } = useAuth()
+  const {id} = useParams()
+  const {data} = useDetailResponse()
+  const {toDelete} = useRawMaterialForm()
+  const {currentUser} = useAuth()
 
   const navigate = useNavigate()
   const requestDateRef = useRef<any>()
@@ -96,7 +96,6 @@ const StoreRequestAdd = () => {
     validateOnChange: true,
     onSubmit: async (values: any) => {
       try {
-
         const body = {
           outlet_id: values?.outlet?.value,
           pic_request_id: values?.pic_request?.value,
@@ -120,7 +119,8 @@ const StoreRequestAdd = () => {
             receive: 0,
             subtotal_receive: 0,
           })),
-          status_store_request: statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
+          status_store_request:
+            statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
         }
 
         if (id) {
@@ -136,7 +136,9 @@ const StoreRequestAdd = () => {
                 unit_type: 'large',
                 conversion: x.raw_material?.conversion,
                 request: parseInt(removeDots(x.quantity?.toString())),
-                subtotal_request: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity?.toString())),
+                subtotal_request:
+                  parseInt(removeDots(x.price?.toString())) *
+                  parseInt(removeDots(x.quantity?.toString())),
                 transfer: 0,
                 subtotal_transfer: 0,
                 receive: 0,
@@ -154,7 +156,9 @@ const StoreRequestAdd = () => {
               raw_material_unit: x.unit?.other,
               conversion: x.raw_material?.conversion,
               request: parseInt(removeDots(x.quantity?.toString())),
-              subtotal_request: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity?.toString())),
+              subtotal_request:
+                parseInt(removeDots(x.price?.toString())) *
+                parseInt(removeDots(x.quantity?.toString())),
               transfer: 0,
               subtotal_transfer: 0,
               receive: 0,
@@ -174,7 +178,8 @@ const StoreRequestAdd = () => {
           if (toUpdate?.length) {
             const toUpdateBody = {
               store_request_guid: id,
-              status_flag: statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
+              status_flag:
+                statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
               store_request_detail: toUpdate,
             }
 
@@ -206,12 +211,11 @@ const StoreRequestAdd = () => {
             subtotal: sumQuantity,
             remarks: values?.remarks,
             upload_file_url: values?.upload_file_url,
-            status_store_request: 'Waiting for Approval'
+            status_store_request: 'Waiting for Approval',
           }
 
           const res = await updateStoreRequest(bodyUpdate)
           if (res?.response?.code === RESP.SUCCESS) {
-
             const createApprovalLogBody = {
               outlet_id: body.outlet_id,
               workflow_id: WORKFLOW.STORE_REQUEST,
@@ -267,17 +271,14 @@ const StoreRequestAdd = () => {
   } = formik
 
   const hasOutlet = useMemo(
-    () =>
-      Boolean(
-        currentUser?.detail_data?.outlet?.outlet_id && currentUser?.detail_data?.outlet?.outlet_name
-      ),
+    () => Boolean(currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name),
     [currentUser]
   )
 
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
+      setFieldValue('outlet', {label: outlet?.name, value: outlet?.guid})
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -315,10 +316,10 @@ const StoreRequestAdd = () => {
         return
       }
       const detailData: any = {
-        outlet: { label: data?.outlet_name, value: data?.outlet_id },
-        outlet_request: { label: data?.outlet_name, value: data?.outlet_id },
-        pic: { label: data?.pic_request_name, value: data?.pic_request_id },
-        pic_request: { label: data?.pic_request_name, value: data?.pic_request_id },
+        outlet: {label: data?.outlet_name, value: data?.outlet_id},
+        outlet_request: {label: data?.outlet_name, value: data?.outlet_id},
+        pic: {label: data?.pic_request_name, value: data?.pic_request_id},
+        pic_request: {label: data?.pic_request_name, value: data?.pic_request_id},
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remark,
         upload_file_url: data?.upload_file_url,
@@ -401,7 +402,7 @@ const StoreRequestAdd = () => {
     }
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop, multiple: false, disabled: isReadOnly })
+  const {getInputProps} = useDropzone({onDrop, multiple: false, disabled: isReadOnly})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -446,8 +447,8 @@ const StoreRequestAdd = () => {
                   isValid={!Boolean(errors.outlet)}
                   isDisabled={
                     Boolean(
-                      currentUser?.detail_data?.outlet?.outlet_id &&
-                      currentUser?.detail_data?.outlet?.outlet_name
+                      currentUser?.detail_data?.outlet?.guid &&
+                        currentUser?.detail_data?.outlet?.name
                     ) || isReadOnly
                   }
                 />
@@ -511,7 +512,11 @@ const StoreRequestAdd = () => {
                     </thead>
                     <tbody className='text-dark mb-1 fs-6'>
                       <>
-                        <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} outlet={values?.outlet} />
+                        <RowDetails
+                          isReadOnly={isReadOnly}
+                          arrayHelpers={arrayHelpers}
+                          outlet={values?.outlet}
+                        />
                       </>
                     </tbody>
                   </table>
@@ -555,7 +560,7 @@ const StoreRequestAdd = () => {
                             <input
                               {...getInputProps()}
                               className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                              style={{ display: 'block' }}
+                              style={{display: 'block'}}
                               disabled={isReadOnly}
                             />
                             <div className='dropzone' id='kt_ecommerce_add_product_media'>
@@ -724,5 +729,4 @@ const StoreRequestAddWrapper = () => {
   )
 }
 
-export { StoreRequestAddWrapper }
-
+export {StoreRequestAddWrapper}

@@ -1,20 +1,25 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { DropdownSelectAsyncPaginateBody } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
-import { useFormikContext } from 'formik'
-import { FC, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
-import { FilterRawMaterialPriceHasMapping } from '../../core/_models'
-import { getRawMaterialPriceHasMapping } from '../../core/_requests'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {DropdownSelectAsyncPaginateBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
+import {useFormikContext} from 'formik'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
+import {FilterRawMaterialPriceHasMapping} from '../../core/_models'
+import {getRawMaterialPriceHasMapping} from '../../core/_requests'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
   onValueChange: any
-  outletId: string,
+  outletId: string
   key?: any
 }
 
-const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueChange, outletId, key}) => {
+const DropdownRawMaterialPriceHasMapping: FC<Props> = ({
+  currentValue,
+  onValueChange,
+  outletId,
+  key,
+}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
   const loadOptionsEmployees = async (search: string, page: number) => {
@@ -28,8 +33,8 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueCha
       const body = {
         filter: {
           outlet_id: outletId,
-          set_has_price: false,
-          has_price: false,
+          set_has_price: true,
+          has_price: true,
         },
         page: page,
         limit: 10,
@@ -98,5 +103,4 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueCha
   )
 }
 
-export { DropdownRawMaterialPriceHasMapping }
-
+export {DropdownRawMaterialPriceHasMapping}
