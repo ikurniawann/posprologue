@@ -1,17 +1,17 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
 import {
   FilterRawMaterialCategory,
   initialFilter as inititalFilterCategory,
 } from '@/app/modules/raw-material-category/core/_models'
-import { getRawMaterialCategories } from '@/app/modules/raw-material-category/core/_requests'
-import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
+import {getRawMaterialCategories} from '@/app/modules/raw-material-category/core/_requests'
+import {useEffect, useState} from 'react'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
 
 const optionsStockStatus = [
   {value: 'below minimal', label: 'Below Minimal'},
@@ -209,7 +209,7 @@ const RawMaterialStockListFilter = () => {
                 placeholder='Select Category'
               />
             </div>
-            <div className='mb-10'>
+            {/* <div className='mb-10'>
               <label className='required form-label'>Stock Status</label>
               <DropdownSelect
                 options={optionsStockStatus}
@@ -228,7 +228,7 @@ const RawMaterialStockListFilter = () => {
                   setFilterValue({...filterValue, stock_status: e.value, set_stock_status: true})
                 }
               />
-            </div>
+            </div> */}
             {/* end::Input group */}
           </PropagateWrapper>
           {/* begin::Actions */}
@@ -263,5 +263,4 @@ const RawMaterialStockListFilter = () => {
   )
 }
 
-export { RawMaterialStockListFilter }
-
+export {RawMaterialStockListFilter}
