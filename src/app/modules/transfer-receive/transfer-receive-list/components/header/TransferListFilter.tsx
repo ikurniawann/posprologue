@@ -11,7 +11,7 @@ import {useQueryRequest} from '../../../core/QueryRequestProvider'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {initialFilter} from '../../../core/_models'
 import {FilterDropdownOutlet} from './FilterDropdownOutlet'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 
 const optionsStatus = [
   // {value: 'Draft Request', label: 'Draft Request'},
@@ -41,32 +41,29 @@ const TransferListFilter = () => {
   useEffect(() => {
     MenuComponent.reinitialization()
 
-    if (
-      currentUser?.detail_data?.outlet?.outlet_id &&
-      currentUser?.detail_data?.outlet?.outlet_name
-    ) {
+    if (currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name) {
       setFilterValue({
         ...initialFilter.filter,
-        outlet_destination_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
+        outlet_destination_guid: currentUser?.detail_data?.outlet?.guid
+          ? currentUser?.detail_data?.outlet?.guid
           : '',
-        set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
       })
       updateState({
         filter: {
           ...initialFilter.filter,
-          outlet_destination_guid: currentUser?.detail_data?.outlet?.outlet_id
-            ? currentUser?.detail_data?.outlet?.outlet_id
+          outlet_destination_guid: currentUser?.detail_data?.outlet?.guid
+            ? currentUser?.detail_data?.outlet?.guid
             : '',
-          set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+          set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
           set_status_transfer: true,
-          status_transfer: ['Finished', 'In Process']
+          status_transfer: ['Finished', 'In Process'],
         },
         ...updateState,
       })
       const selected = {
-        label: currentUser?.detail_data?.outlet?.outlet_name,
-        value: currentUser?.detail_data?.outlet?.outlet_id,
+        label: currentUser?.detail_data?.outlet?.name,
+        value: currentUser?.detail_data?.outlet?.guid,
       }
       setSelectedOutletDestination(selected)
     }
@@ -74,9 +71,7 @@ const TransferListFilter = () => {
 
   const resetData = () => {
     if (
-      !Boolean(
-        currentUser?.detail_data?.outlet?.outlet_name && currentUser?.detail_data?.outlet?.outlet_id
-      )
+      !Boolean(currentUser?.detail_data?.outlet?.name && currentUser?.detail_data?.outlet?.guid)
     ) {
       setSelectedOutletDestination(null)
     }
@@ -92,21 +87,21 @@ const TransferListFilter = () => {
 
     setFilterValue({
       ...initialFilter.filter,
-      outlet_destination_guid: currentUser?.detail_data?.outlet?.outlet_id
-        ? currentUser?.detail_data?.outlet?.outlet_id
+      outlet_destination_guid: currentUser?.detail_data?.outlet?.guid
+        ? currentUser?.detail_data?.outlet?.guid
         : '',
-      set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
     })
 
     updateState({
       filter: {
         ...initialFilter.filter,
-        outlet_destination_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
+        outlet_destination_guid: currentUser?.detail_data?.outlet?.guid
+          ? currentUser?.detail_data?.outlet?.guid
           : '',
-        set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_outlet_destination_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
         set_status_transfer: true,
-        status_transfer: ['Finished', 'In Process']
+        status_transfer: ['Finished', 'In Process'],
       },
       page: 1,
       ...updateState,
@@ -389,8 +384,8 @@ const TransferListFilter = () => {
                       })
                     }}
                     isDisabled={Boolean(
-                      currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
+                      currentUser?.detail_data?.outlet?.guid &&
+                        currentUser?.detail_data?.outlet?.name
                     )}
                   />
                 </div>
