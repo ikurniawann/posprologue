@@ -9,6 +9,13 @@ import {InitialStockRawMaterialSellPriceCell} from './RawMaterialSellPriceCell'
 const rawMaterialColumns: ReadonlyArray<Column<InitialStockRawMaterial>> = [
   {
     Header: (props) => (
+      <InitialStockRawMaterialCustomHeader tableProps={props} title='No' className='min-w-125px' />
+    ),
+    id: 'no',
+    Cell: ({...props}) => <label>{props.row.index + 1}</label>,
+  },
+  {
+    Header: (props) => (
       <InitialStockRawMaterialCustomHeader
         tableProps={props}
         title='Name'
@@ -51,7 +58,7 @@ const rawMaterialColumns: ReadonlyArray<Column<InitialStockRawMaterial>> = [
       <InitialStockRawMaterialCustomHeader
         tableProps={props}
         title='Initial Stock'
-        className='min-w-400px'
+        className='min-w-300px'
       />
     ),
     id: 'quantity',
