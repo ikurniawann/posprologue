@@ -1,25 +1,25 @@
-import { isNotEmpty } from '@/_metronic/helpers'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { useSwal } from '@/app/core/SwalProvider'
-import { useAuth } from '@/app/modules/auth'
-import { removeDots } from '@/app/utils'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { uniqueId } from 'lodash'
+import {isNotEmpty} from '@/_metronic/helpers'
+import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {useSwal} from '@/app/core/SwalProvider'
+import {useAuth} from '@/app/modules/auth'
+import {removeDots} from '@/app/utils'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {uniqueId} from 'lodash'
 import moment from 'moment'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import {useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
-import { DropdownEmployee } from './DropdownEmployee'
-import { DropdownOutlet } from './DropdownOutlet'
-import { RowDetails } from './RowDetails'
-import { updateStoreRequestTransferDetail } from '../../core/_requests'
-import { updateStoreRequest } from '@/app/modules/store-request/core/_requests'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { CvSection } from './CvSection'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {DropdownEmployee} from './DropdownEmployee'
+import {DropdownOutlet} from './DropdownOutlet'
+import {RowDetails} from './RowDetails'
+import {updateStoreRequestTransferDetail} from '../../core/_requests'
+import {updateStoreRequest} from '@/app/modules/store-request/core/_requests'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {CvSection} from './CvSection'
 
 const storeTransferScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -69,7 +69,7 @@ const storeTransferScheme = Yup.object().shape({
         price: Yup.number().notRequired(),
         quantity_request: Yup.number().notRequired(),
         quantity_transfer: Yup.number().required('Quantity Transfer tidak boleh kosong'),
-        unit: Yup.object().shape({ value: Yup.string(), label: Yup.string() }).required(),
+        unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
         type: Yup.string().notRequired(),
       })
     )
@@ -101,16 +101,16 @@ const storeTransferInitialValue: any = {
 const approved_by_dummy = ['Sischa', 'Yohana Gewang']
 
 const StoreRequestTransferForm = () => {
-  const { swal } = useSwal()
+  const {swal} = useSwal()
   const location = useLocation()
   const navigate = useNavigate()
-  const { id } = useParams()
+  const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
-  const { currentUser } = useAuth()
-  const { toDelete } = useRawMaterialForm()
+  const {currentUser} = useAuth()
+  const {toDelete} = useRawMaterialForm()
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const { data, refetch } = useDetailResponse()
+  const {data, refetch} = useDetailResponse()
   const requestDateRef = useRef<any>()
   const transferDateRef = useRef<any>()
   const statusRef = useRef<string>('draft')
@@ -156,7 +156,9 @@ const StoreRequestTransferForm = () => {
               request: parseInt(removeDots(x.quantity_request?.toString())),
               subtotal_request: 0,
               transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-              subtotal_transfer: parseInt(removeDots(x.price?.toString())) * parseInt(removeDots(x.quantity_request?.toString())),
+              subtotal_transfer:
+                parseInt(removeDots(x.price?.toString())) *
+                parseInt(removeDots(x.quantity_request?.toString())),
               receive: 0,
               subtotal_receive: 0,
             })
@@ -202,13 +204,11 @@ const StoreRequestTransferForm = () => {
             subtotal: sumQuantity,
             remarks: values?.remarks,
             upload_file_url: values?.upload_file_url,
-            status_store_request: statusRef.current
+            status_store_request: statusRef.current,
           }
-
 
           const res = await updateStoreRequest(bodyUpdate)
           if (res?.response?.code === RESP.SUCCESS) {
-
             navigate('/raw-material/store-request/transfer/list')
             return
           }
@@ -357,13 +357,10 @@ const StoreRequestTransferForm = () => {
       }
       setValues(detailData)
     } else {
-      if (
-        currentUser?.detail_data?.outlet?.outlet_id &&
-        currentUser?.detail_data?.outlet?.outlet_name
-      ) {
+      if (currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name) {
         const selected = {
-          label: currentUser?.detail_data?.outlet?.outlet_name,
-          value: currentUser?.detail_data?.outlet?.outlet_id,
+          label: currentUser?.detail_data?.outlet?.name,
+          value: currentUser?.detail_data?.outlet?.guid,
         }
         setFieldValue('outlet_source', selected)
         setFieldValue('pic', {
@@ -445,8 +442,8 @@ const StoreRequestTransferForm = () => {
                     isValid={!Boolean(errors.outlet)}
                     isDisabled={
                       Boolean(
-                        currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
+                        currentUser?.detail_data?.outlet?.guid &&
+                          currentUser?.detail_data?.outlet?.name
                       ) || isReadOnly
                     }
                   />
@@ -604,7 +601,7 @@ const StoreRequestTransferForm = () => {
                         <div className='fv-row mb-2 position-relative'>
                           <input
                             className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                            style={{ display: 'block' }}
+                            style={{display: 'block'}}
                             disabled={isReadOnly}
                           />
                           <div className='dropzone' id='kt_ecommerce_add_product_media'>
@@ -699,5 +696,4 @@ const StoreRequestTransferForm = () => {
   )
 }
 
-export { StoreRequestTransferForm }
-
+export {StoreRequestTransferForm}
