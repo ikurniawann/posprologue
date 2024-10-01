@@ -1,19 +1,25 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { DropdownSelectAsyncPaginateBody } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
-import { useFormikContext } from 'formik'
-import { FC, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
-import { FilterRawMaterialPriceHasMapping } from '../../core/_models'
-import { getRawMaterialPriceHasMapping } from '../../core/_requests'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {DropdownSelectAsyncPaginateBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginateBody'
+import {useFormikContext} from 'formik'
+import {FC, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
+import {FilterRawMaterialPriceHasMapping} from '../../core/_models'
+import {getRawMaterialPriceHasMapping} from '../../core/_requests'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
   onValueChange: any
   key?: any
+  isClearable?: boolean
 }
 
-const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueChange, key}) => {
+const DropdownRawMaterialPriceHasMapping: FC<Props> = ({
+  currentValue,
+  onValueChange,
+  key,
+  isClearable = true,
+}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
   const {values} = useFormikContext<any>()
@@ -93,11 +99,10 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({currentValue, onValueCha
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
       className='min-w-250px'
-      isClearable
+      isClearable={isClearable}
       cacheUniqs={[values?.outlet_destination]}
     />
   )
 }
 
-export { DropdownRawMaterialPriceHasMapping }
-
+export {DropdownRawMaterialPriceHasMapping}

@@ -65,15 +65,8 @@ const ProductPriceMinQtyCellItem: FC<Props> = ({index, raw_material}) => {
     <div className='row'>
       <div className='d-flex col-12'>
         <input
-          type='text'
-          className='form-control py-2 w-25'
-          value={'Rp.'}
-          style={{borderRadius: '5px 0 0 5px'}}
-          disabled
-        />
-        <input
           value={getValue}
-          className='form-control py-2 border-start-0 border-end-0'
+          className='form-control py-2 border-end-0'
           onChange={onChange}
           style={{borderRadius: '0 0 0 0'}}
         />

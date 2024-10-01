@@ -47,7 +47,7 @@ const RawMaterialStockOpnameFilter = () => {
   const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter.filter)
   const [state, setState] = useState<DatePickerProps>({
-    start: moment().subtract(29, 'days'),
+    start: moment().startOf('month'),
     end: moment(),
   })
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'

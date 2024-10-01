@@ -49,7 +49,7 @@ const ProductPriceListToolbar = () => {
 
   const [outlets, setOutlets] = useState<Array<any>>([])
   const [dateState, setDateState] = useState<DatePickerProps>({
-    start: moment().subtract(29, 'days'),
+    start: moment().startOf('month'),
     end: moment(),
   })
   const [outletState, setOutletState] = useState<any>()
@@ -70,7 +70,6 @@ const ProductPriceListToolbar = () => {
   }
 
   const handleChangeFilter = (field: string) => (e: any) => {
-    console.log(e)
     switch (field) {
       case 'outlet_id':
         setOutletState(e)
@@ -168,6 +167,7 @@ const ProductPriceListToolbar = () => {
           key={'outlets'}
           loadOptions={loadOptions}
           value={outletState}
+          isDisabled={outletState?.value}
           onChange={handleChangeFilter('outlet_id')}
           placeholder='Select Outlets'
         />

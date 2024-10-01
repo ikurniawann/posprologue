@@ -1,13 +1,13 @@
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelectBody } from '@/_metronic/partials/content/dropdown-select/DropdownSelectBody'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useSwal } from '@/app/core/SwalProvider'
-import { FieldArrayRenderProps, useFormikContext } from 'formik'
-import { uniqueId } from 'lodash'
-import { FC, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
-import { DropdownRawMaterialPriceHasMapping } from './DropdownRawMaterialPriceHasMapping'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownSelectBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectBody'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useSwal} from '@/app/core/SwalProvider'
+import {FieldArrayRenderProps, useFormikContext} from 'formik'
+import {uniqueId} from 'lodash'
+import {FC, useMemo, useState} from 'react'
+import {useParams} from 'react-router-dom'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {DropdownRawMaterialPriceHasMapping} from './DropdownRawMaterialPriceHasMapping'
 
 type Props = {
   isReadOnly?: boolean
@@ -92,6 +92,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
             x.raw_material?.label
           ) : (
             <DropdownRawMaterialPriceHasMapping
+              isClearable={false}
               currentValue={x.raw_material}
               onValueChange={(newValue) => {
                 if (newValue) {
@@ -162,16 +163,16 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
                   <InputGroup
                     placeholder='Qty'
                     value={values.details[i].quantity_transfer}
-                    onChange={(e)=> {
+                    onChange={(e) => {
                       let qty = parseInt(e.target.value ?? '0')
-                      if(qty > x.quantity_request){
+                      if (qty > x.quantity_request) {
                         qty = x.quantity_request
                       }
 
-                      if(isNaN(qty)){
+                      if (isNaN(qty)) {
                         qty = 0
                       }
-                      
+
                       setFieldValue(`details.[${i}].quantity_transfer`, qty)
                     }}
                     readOnly={!Boolean(x.raw_material)}
@@ -209,5 +210,4 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
   )
 }
 
-export { RowItem }
-
+export {RowItem}

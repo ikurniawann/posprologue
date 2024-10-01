@@ -1,22 +1,22 @@
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { useSwal } from '@/app/core/SwalProvider'
-import { removeDots } from '@/app/utils'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { uniqueId } from 'lodash'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {useSwal} from '@/app/core/SwalProvider'
+import {removeDots} from '@/app/utils'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {uniqueId} from 'lodash'
 import moment from 'moment'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import {useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useAuth } from '../../auth'
-import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
-import { RawMaterialFormProvider, useRawMaterialForm } from '../core/RawMaterialFormProvider'
-import { approveStoreRequest, rejectStoreRequest } from '../core/_requests'
-import { DropdownOutlet } from './components/DropdownOutlet'
-import { DropdownPic } from './components/DropdownPic'
-import { RowDetails } from './components/RowDetails'
-import { updateStoreRequest } from '../../store-request/core/_requests'
+import {useAuth} from '../../auth'
+import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
+import {RawMaterialFormProvider, useRawMaterialForm} from '../core/RawMaterialFormProvider'
+import {approveStoreRequest, rejectStoreRequest} from '../core/_requests'
+import {DropdownOutlet} from './components/DropdownOutlet'
+import {DropdownPic} from './components/DropdownPic'
+import {RowDetails} from './components/RowDetails'
+import {updateStoreRequest} from '../../store-request/core/_requests'
 
 const storeRequestApprovalInitialValues = {
   outlet: null,
@@ -95,19 +95,18 @@ const StoreRequestApprovalAdd = () => {
     validateOnChange: true,
     onSubmit: async (values: any) => {
       try {
-
-      const body = {
-        guid: id,
-        outlet_id: values?.outlet?.value,
-        pic_request_id: values?.pic_request?.value,
-        request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
-        transfer_date: null,
-        received_date: null,
-        subtotal: sumQuantity.toString(),
-        remarks: values?.remarks,
-        upload_file_url: values?.upload_file_url,
-        status_store_request: statusRef.current === 'approved' ? 'Approved' : 'Rejected',
-      }
+        const body = {
+          guid: id,
+          outlet_id: values?.outlet?.value,
+          pic_request_id: values?.pic_request?.value,
+          request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+          transfer_date: null,
+          received_date: null,
+          subtotal: sumQuantity.toString(),
+          remarks: values?.remarks,
+          upload_file_url: values?.upload_file_url,
+          status_store_request: statusRef.current === 'approved' ? 'Approved' : 'Rejected',
+        }
 
         if (id) {
           // filter details, create or update
@@ -174,7 +173,6 @@ const StoreRequestApprovalAdd = () => {
               //   remarks: body.remarks,
               //   status: 'waiting for approval',
               // }
-
               // await createApprovalLog(createApprovalLogBody)
             }
             navigate('/raw-material/store-request/request/list')
@@ -270,7 +268,10 @@ const StoreRequestApprovalAdd = () => {
           label: data?.request_value_data?.outlet_name,
           value: data?.request_value_data?.outlet_id,
         },
-        pic_request: {label: data?.request_value_data?.pic_request_name, value: data?.request_value_data?.pic_request_id},
+        pic_request: {
+          label: data?.request_value_data?.pic_request_name,
+          value: data?.request_value_data?.pic_request_id,
+        },
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         remarks: data?.remarks,
         upload_file_url: data?.upload_file_url,
@@ -363,23 +364,24 @@ const StoreRequestApprovalAdd = () => {
       })
       .then(async (value) => {
         if (value.isConfirmed) {
-
           const res = await approveStoreRequest(id || '')
           if (res?.response?.code === RESP.SUCCESS) {
             const body = {
               guid: data?.request_value_data?.guid,
               outlet_id: data?.outlet?.id,
               pic_request_id: data?.request_value_data?.pic_request_id,
-              request_date: moment(data?.request_value_data?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+              request_date: moment(data?.request_value_data?.request_date)
+                .local()
+                .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
               transfer_date: null,
               received_date: null,
-              subtotal: sumQuantity,  
+              subtotal: sumQuantity,
               remarks: data?.remarks,
               upload_file_url: data?.request_value_data?.upload_file_url,
-              status_store_request: 'Approved'
+              status_store_request: 'Approved',
             }
-            
-            await updateStoreRequest(body)
+
+            // await updateStoreRequest(body)
             navigate('/raw-material/store-request/approval/list')
             return
           }
@@ -419,14 +421,16 @@ const StoreRequestApprovalAdd = () => {
               guid: data?.request_value_data?.guid,
               outlet_id: data?.outlet?.id,
               pic_request_id: data?.request_value_data?.pic_request_id,
-              request_date: moment(data?.request_value_data?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
+              request_date: moment(data?.request_value_data?.request_date)
+                .local()
+                .format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
               transfer_date: null,
               received_date: null,
-              subtotal: sumQuantity,  
+              subtotal: sumQuantity,
               remarks: data?.remarks,
               status_store_request: 'Rejected',
             }
-            await updateStoreRequest(body)
+            // await updateStoreRequest(body)
             navigate('/raw-material/store-request/approval/list')
             return
           }
@@ -631,5 +635,4 @@ const StoreRequestApprovalAddWrapper = () => {
   )
 }
 
-export { StoreRequestApprovalAddWrapper }
-
+export {StoreRequestApprovalAddWrapper}

@@ -11,14 +11,14 @@ import {PurchaseOrderPoNumberCell} from './PurchaseOrderPoNumberCell'
 import {PurchaseOrderReceiveNumberCell} from './PurchaseOrderReceiveNumberCell'
 import {PurchaseOrderStatusCell} from './PurchaseOrderStatusCell'
 import {PurchaseOrderSupplierCell} from './PurchaseOrderSupplierCell'
-import { PurchaseOrderInvoiceStatusCell } from './PurchaseOrderInvoiceStatusCell'
+import {PurchaseOrderInvoiceStatusCell} from './PurchaseOrderInvoiceStatusCell'
 
 const purchaseOrderColumns: ReadonlyArray<Column<ReceivePurchaseOrder>> = [
   {
     Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='No' />,
     id: 'no',
     Cell: (props) => {
-        return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
+      return <label>{props.row.index + 1 + props.initialState.pageIndex * 10}</label>
       // return <label>{props.row.index + 1}</label>
     },
   },
@@ -71,11 +71,11 @@ const purchaseOrderColumns: ReadonlyArray<Column<ReceivePurchaseOrder>> = [
       return <PurchaseOrderGrandTotalCell po={props.data[props.row.index]} />
     },
   },
-  {
-    Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='Invoice' />,
-    id: 'invoice',
-    Cell: ({ ...props }) => <PurchaseOrderInvoiceStatusCell two_steps={props.data[props.row.index]?.invoice} />,
-  },
+  // {
+  //   Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='Invoice' />,
+  //   id: 'invoice',
+  //   Cell: ({ ...props }) => <PurchaseOrderInvoiceStatusCell two_steps={props.data[props.row.index]?.invoice} />,
+  // },
   // {
   //   Header: (props) => <PurchaseOrderCustomHeader tableProps={props} title='Status' />,
   //   id: 'status',

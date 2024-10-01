@@ -7,7 +7,7 @@ import {initialFilterRawMaterialPriceHasMapping} from '@/app/modules/store-reque
 import {getRawMaterialPriceHasMapping} from '@/app/modules/store-request/core/_requests'
 import {useEffect, useState} from 'react'
 import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {API_MESSAGE, RESP} from '@/_metronic/helpers/network/network-consts'
 import {getMappingOutletPic} from '@/app/modules/mapping-outlet-pic/core/_requests'
 import {getOutlets} from '@/app/modules/outlet/core/_requests'
 // import {initialFilterMappingOutletPic} from '@/app/modules/assistance-therapist/core/_models'
@@ -59,6 +59,7 @@ const StockCardListToolbar = () => {
   const [optionsYear, setOptionsYear] = useState<any>(null)
   const [selectedYear, setSelectedYear] = useState<any>(null)
   const [outlets, setOutlets] = useState<Array<any>>([])
+  const [rawMaterials, setRawMaterials] = useState<Array<any>>()
   const {currentUser} = useAuth()
 
   const filterData = () => {
@@ -118,52 +119,59 @@ const StockCardListToolbar = () => {
     return Boolean(outlet?.outlet_id)
   }
 
-  const loadRawMaterialPrice = async (inputValue: any, page: number) => {
+  const loadRawMaterialPrice = async () => {
     try {
-      const requestBody = initialFilterRawMaterialPriceHasMapping
-      requestBody!.filter!.has_price = true
-      requestBody!.filter!.set_has_price = true
-      requestBody!.filter!.outlet_id =
-        currentUser?.detail_data?.outlet?.guid ?? 'a4f238b7-ecc7-4947-86f9-98865a36ae86'
-      // requestBody!.filter!.set_name = inputValue !== ''
-      // requestBody!.filter!.name = inputValue
-      requestBody!.limit = 10
-      requestBody!.page = page
+      const requestBody: typeof initialFilterRawMaterialPriceHasMapping = {
+        ...initialFilterRawMaterialPriceHasMapping,
+        filter: {
+          ...initialFilterRawMaterialPriceHasMapping.filter,
+          has_price: true,
+          set_has_price: true,
+          outlet_id:
+            currentUser?.detail_data?.outlet?.guid || 'a4f238b7-ecc7-4947-86f9-98865a36ae86',
+        },
+        limit: 10,
+        is_all_data: true,
+        page: 1,
+      }
+
       const data = await getRawMaterialPriceHasMapping(requestBody)
 
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.guid,
-          label: item.name,
-        })) || []
-
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
+      if (data?.response?.code === RESP.SUCCESS) {
+        // if (data?.response?.data?.length) {
+        //   updateState({
+        //     set_raw_material_id: true,
+        //     raw_material_id: data?.response?.data?.[0]?.guid,
+        //   })
+        //   setFilterValue({
+        //     ...filterValue,
+        //     raw_material_id: data?.response?.data?.[0]?.guid,
+        //     raw_material_name: data?.response?.data?.[0]?.name,
+        //   })
+        // }
+        setRawMaterials(data?.response?.data || [])
       }
+
+      // Transform data to options format expected by react-select
+      // const options: any[] =
+      //   data.response?.data?.map((item) => ({
+      //     value: item.guid,
+      //     label: item.name,
+      //   })) || []
+
+      // return {
+      //   options,
+      //   hasMore: page < (data?.response?.total_page || 1),
+      //   additional: {
+      //     page: page + 1,
+      //   },
+      // }
     } catch (error) {
       console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
-  const loadOptionsRawMaterialPrice: any = async (q, _, additional) => {
-    const {page} = additional!
-    const {options: responseOptions, hasMore} = await loadRawMaterialPrice(q, page)
-
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
+      // return {
+      //   options: [],
+      //   hasMore: false,
+      // }
     }
   }
 
@@ -246,6 +254,11 @@ const StockCardListToolbar = () => {
         setSelectedMonth(newMonth)
       }
     }
+    if (rawMaterials?.length) {
+      const first = rawMaterials?.[0]
+
+      filter = {...filter, raw_material_id: first?.guid}
+    }
 
     setFilterValue(filter)
 
@@ -257,7 +270,11 @@ const StockCardListToolbar = () => {
       set_outlet_id: Boolean(filter?.outlet_id),
       outlet_id: filter?.outlet_id,
     })
-  }, [optionsYear, optionsMonth, currentUser])
+  }, [optionsYear, optionsMonth, currentUser, rawMaterials])
+
+  useEffect(() => {
+    loadRawMaterialPrice()
+  }, [])
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
@@ -279,7 +296,6 @@ const StockCardListToolbar = () => {
       <div className='min-w-200px me-5'>
         <DropdownSelect
           options={optionsMonth}
-          isClearable
           value={selectedMonth}
           onChange={(e: any) => {
             setSelectedMonth(e)
@@ -297,11 +313,29 @@ const StockCardListToolbar = () => {
             setSelectedYear(e)
             setFilterValue({...filterValue, year: e?.value, set_year: Boolean(e?.value)})
           }}
-          isClearable
         />
       </div>
       <div className='min-w-200px me-5'>
-        <DropdownSelectAsyncPaginate
+        <DropdownSelect
+          className='min-w-250px me-5'
+          key={'raw-material'}
+          options={rawMaterials?.map((x) => ({value: x.guid, label: x.name}))}
+          value={
+            filterValue?.raw_material_id
+              ? {label: filterValue?.raw_material_name, value: filterValue?.raw_material_id}
+              : null
+          }
+          onChange={(e: any) =>
+            setFilterValue({
+              ...filterValue,
+              raw_material_name: e?.label,
+              raw_material_id: e?.value,
+              set_raw_material_id: Boolean(e?.value),
+            })
+          }
+          placeholder='Select Raw Material'
+        />
+        {/* <DropdownSelectAsyncPaginate
           loadOptions={
             currentUser?.detail_data?.outlet?.guid
               ? loadOptionsRawMaterialPrice
@@ -322,7 +356,7 @@ const StockCardListToolbar = () => {
               set_raw_material_id: Boolean(e?.value),
             })
           }
-        />
+        /> */}
       </div>
       <button className='btn btn-primary btn-sm me-5' type='button' onClick={filterData}>
         Search
