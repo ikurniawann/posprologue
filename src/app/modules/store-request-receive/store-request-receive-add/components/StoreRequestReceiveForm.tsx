@@ -1,24 +1,24 @@
-import { RESP, WORKFLOW } from '@/_metronic/helpers/network/network-consts'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { useAuth } from '@/app/modules/auth'
-import { removeDots } from '@/app/utils'
-import { FieldArray, FormikProvider, useFormik } from 'formik'
-import { uniqueId } from 'lodash'
+import {RESP, WORKFLOW} from '@/_metronic/helpers/network/network-consts'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {useAuth} from '@/app/modules/auth'
+import {removeDots} from '@/app/utils'
+import {FieldArray, FormikProvider, useFormik} from 'formik'
+import {uniqueId} from 'lodash'
 import moment from 'moment'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import {useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useNavigate, useParams} from 'react-router-dom'
 import * as Yup from 'yup'
-import { useDetailResponse } from '../../core/DetailResponseProvider'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
-import { createStoreRequestReceive } from '../../core/_requests'
-import { DropdownEmployee } from './DropdownEmployee'
-import { DropdownOutlet } from './DropdownOutlet'
-import { RowDetails } from './RowDetails'
-import { updateStoreRequest } from '@/app/modules/store-request/core/_requests'
-import { updateStoreRequestTransferDetail } from '@/app/modules/store-request-transfer/core/_requests'
-import { useSwal } from '@/app/core/SwalProvider'
-import { CvSection } from './CvSection'
+import {useDetailResponse} from '../../core/DetailResponseProvider'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {createStoreRequestReceive} from '../../core/_requests'
+import {DropdownEmployee} from './DropdownEmployee'
+import {DropdownOutlet} from './DropdownOutlet'
+import {RowDetails} from './RowDetails'
+import {updateStoreRequest} from '@/app/modules/store-request/core/_requests'
+import {updateStoreRequestTransferDetail} from '@/app/modules/store-request-transfer/core/_requests'
+import {useSwal} from '@/app/core/SwalProvider'
+import {CvSection} from './CvSection'
 
 const storeReceiveScheme = Yup.object().shape({
   outlet: Yup.object()
@@ -78,7 +78,7 @@ const storeReceiveScheme = Yup.object().shape({
         price: Yup.number().notRequired(),
         quantity_request: Yup.number().notRequired(),
         quantity_transfer: Yup.number().required('Quantity Transfer tidak boleh kosong'),
-        unit: Yup.object().shape({ value: Yup.string(), label: Yup.string() }).required(),
+        unit: Yup.object().shape({value: Yup.string(), label: Yup.string()}).required(),
         type: Yup.string().notRequired(),
       })
     )
@@ -115,11 +115,11 @@ const StoreRequestReceiveForm = () => {
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const [isApproved, setIsApproved] = useState<boolean>(false)
 
-  const { swal } = useSwal()
-  const { id } = useParams()
-  const { data } = useDetailResponse()
-  const { toDelete } = useRawMaterialForm()
-  const { currentUser } = useAuth()
+  const {swal} = useSwal()
+  const {id} = useParams()
+  const {data} = useDetailResponse()
+  const {toDelete} = useRawMaterialForm()
+  const {currentUser} = useAuth()
 
   const navigate = useNavigate()
   const requestDateRef = useRef<any>()
@@ -271,17 +271,14 @@ const StoreRequestReceiveForm = () => {
   } = formik
 
   const hasOutlet = useMemo(
-    () =>
-      Boolean(
-        currentUser?.detail_data?.outlet?.outlet_id && currentUser?.detail_data?.outlet?.outlet_name
-      ),
+    () => Boolean(currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name),
     [currentUser]
   )
 
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
+      setFieldValue('outlet', {label: outlet?.name, value: outlet?.guid})
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -346,9 +343,9 @@ const StoreRequestReceiveForm = () => {
         return
       }
       const detailData: any = {
-        outlet: { label: data?.outlet_name, value: data?.outlet_id },
-        pic_request: { label: data?.pic_request_name, value: data?.pic_request_id },
-        pic_transfer: { label: data?.pic_transfer_name, value: data?.pic_transfer_id },
+        outlet: {label: data?.outlet_name, value: data?.outlet_id},
+        pic_request: {label: data?.pic_request_name, value: data?.pic_request_id},
+        pic_transfer: {label: data?.pic_transfer_name, value: data?.pic_transfer_id},
         request_date: outputRequestDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         transfer_date: outputTransferDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
         receive_date: outputReceivedDateString || moment().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
@@ -385,13 +382,10 @@ const StoreRequestReceiveForm = () => {
 
       setValues(detailData)
     } else {
-      if (
-        currentUser?.detail_data?.outlet?.outlet_id &&
-        currentUser?.detail_data?.outlet?.outlet_name
-      ) {
+      if (currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name) {
         const selected = {
-          label: currentUser?.detail_data?.outlet?.outlet_name,
-          value: currentUser?.detail_data?.outlet?.outlet_id,
+          label: currentUser?.detail_data?.outlet?.name,
+          value: currentUser?.detail_data?.outlet?.guid,
         }
         setFieldValue('outlet_request', selected)
         setFieldValue('pic', {
@@ -404,23 +398,21 @@ const StoreRequestReceiveForm = () => {
 
   const handleProcessOrder = async () => {
     const copyValues: any = Object.assign({}, values)
-    const toUpdate = copyValues.details.map((x) => (
-      {
-        guid: x.id,
-        raw_material_id: x.raw_material?.value,
-        unit_id: x.unit?.value,
-        unit_name: x.unit?.label,
-        unit_type: x.unit?.other,
-        raw_material_unit: x.unit?.other,
-        conversion: x.raw_material?.conversion,
-        request: x.quantity_request,
-        subtotal_request: parseFloat(Number(x.price * x.quantity_request).toFixed(2)),
-        transfer: x.quantity_transfer,
-        subtotal_transfer: parseFloat(Number(x.price * x.quantity_request).toFixed(2)),
-        receive: x.quantity_transfer,
-        subtotal_receive: parseFloat(Number(x.price * x.quantity_transfer).toFixed(2)),
-      }
-    ))
+    const toUpdate = copyValues.details.map((x) => ({
+      guid: x.id,
+      raw_material_id: x.raw_material?.value,
+      unit_id: x.unit?.value,
+      unit_name: x.unit?.label,
+      unit_type: x.unit?.other,
+      raw_material_unit: x.unit?.other,
+      conversion: x.raw_material?.conversion,
+      request: x.quantity_request,
+      subtotal_request: parseFloat(Number(x.price * x.quantity_request).toFixed(2)),
+      transfer: x.quantity_transfer,
+      subtotal_transfer: parseFloat(Number(x.price * x.quantity_request).toFixed(2)),
+      receive: x.quantity_transfer,
+      subtotal_receive: parseFloat(Number(x.price * x.quantity_transfer).toFixed(2)),
+    }))
 
     if (toUpdate?.length) {
       const toUpdateBody = {
@@ -445,16 +437,14 @@ const StoreRequestReceiveForm = () => {
       subtotal: sumConversion,
       remarks: values?.remarks,
       upload_file_url: values?.upload_file_url,
-      status_store_request: statusRef.current
+      status_store_request: statusRef.current,
     }
 
     const res = await updateStoreRequest(bodyUpdate)
     if (res?.response?.code === RESP.SUCCESS) {
-
       navigate('/raw-material/store-request/receive/list')
       return
     }
-
 
     swal?.fire({
       title: res?.response?.message_id,
@@ -465,7 +455,6 @@ const StoreRequestReceiveForm = () => {
         confirmButton: 'btn fw-bold btn-primary',
       },
     })
-
   }
 
   return (
@@ -491,8 +480,8 @@ const StoreRequestReceiveForm = () => {
                   isValid={!Boolean(errors.outlet)}
                   isDisabled={
                     Boolean(
-                      currentUser?.detail_data?.outlet?.outlet_id &&
-                      currentUser?.detail_data?.outlet?.outlet_name
+                      currentUser?.detail_data?.outlet?.guid &&
+                        currentUser?.detail_data?.outlet?.name
                     ) || isReadOnly
                   }
                 />
@@ -659,56 +648,56 @@ const StoreRequestReceiveForm = () => {
 
                 <div className='row mt-10'>
                   <div className='col-6'>
-                  <div className='row'>
-                    <div className='col-12'>
-                      <label>Description</label>
-                      <textarea
-                        className='form-control'
-                        value={values.remarks}
-                        onChange={handleChange('remarks')}
-                        disabled={isReadOnly}
-                      />
-                    </div>
-                    <div className='col-12 mt-3'>
-                      <label className='form-label'>Attachment File</label>
+                    <div className='row'>
+                      <div className='col-12'>
+                        <label>Description</label>
+                        <textarea
+                          className='form-control'
+                          value={values.remarks}
+                          onChange={handleChange('remarks')}
+                          disabled={isReadOnly}
+                        />
+                      </div>
+                      <div className='col-12 mt-3'>
+                        <label className='form-label'>Attachment File</label>
 
-                      <div className='pt-0'>
-                        <div className='fv-row mb-2 position-relative'>
-                          <input
-                            className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
-                            style={{ display: 'block' }}
-                            disabled={isReadOnly}
-                          />
-                          <div className='dropzone' id='kt_ecommerce_add_product_media'>
-                            {!Boolean(values?.upload_file_url) && (
-                              <div className='dz-message needsclick'>
-                                <i className='ki-duotone ki-file-up text-primary fs-3x'>
-                                  <span className='path1' />
-                                  <span className='path2' />
-                                </i>
-                                <div className='ms-4'>
-                                  <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
-                                    Files not available.
-                                  </h3>
-                                  <span className='fs-7 fw-semibold text-gray-400'>
-                                    Empty files
-                                  </span>
+                        <div className='pt-0'>
+                          <div className='fv-row mb-2 position-relative'>
+                            <input
+                              className='opacity-0 position-absolute top-0 left-0 w-100 h-100'
+                              style={{display: 'block'}}
+                              disabled={isReadOnly}
+                            />
+                            <div className='dropzone' id='kt_ecommerce_add_product_media'>
+                              {!Boolean(values?.upload_file_url) && (
+                                <div className='dz-message needsclick'>
+                                  <i className='ki-duotone ki-file-up text-primary fs-3x'>
+                                    <span className='path1' />
+                                    <span className='path2' />
+                                  </i>
+                                  <div className='ms-4'>
+                                    <h3 className='fs-5 fw-bold text-gray-900 mb-1'>
+                                      Files not available.
+                                    </h3>
+                                    <span className='fs-7 fw-semibold text-gray-400'>
+                                      Empty files
+                                    </span>
+                                  </div>
                                 </div>
-                              </div>
-                            )}
-                            <div className='row'>
-                              {Boolean(values?.upload_file_url) && (
-                                <CvSection cv_file_url={values?.upload_file_url} />
                               )}
+                              <div className='row'>
+                                {Boolean(values?.upload_file_url) && (
+                                  <CvSection cv_file_url={values?.upload_file_url} />
+                                )}
+                              </div>
                             </div>
                           </div>
-                        </div>
-                        <div className='text-muted fs-7'>
-                          Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                          <div className='text-muted fs-7'>
+                            Only *.pdf, *.png, *.jpg and *.jpeg image files are accepted.
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
                   </div>
                   <div className='col-1'></div>
                   <div className='col-5'>
@@ -771,5 +760,4 @@ const StoreRequestReceiveForm = () => {
   )
 }
 
-export { StoreRequestReceiveForm }
-
+export {StoreRequestReceiveForm}
