@@ -82,7 +82,7 @@ const TransferListSearchComponent = () => {
           value={state.filter?.transfer_number}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <FilterDropdownOutlet
+        {/* <FilterDropdownOutlet
           placeholder='Select Outlet Destination'
           currentValue={selectedOutletDestination || null}
           onValueChange={(newValue) => {
@@ -92,7 +92,7 @@ const TransferListSearchComponent = () => {
             currentUser?.detail_data?.outlet?.outlet_id &&
               currentUser?.detail_data?.outlet?.outlet_name
           )}
-        />
+        /> */}
       </div>
     </div>
   )

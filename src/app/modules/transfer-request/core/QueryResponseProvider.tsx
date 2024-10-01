@@ -1,11 +1,12 @@
-import { QUERIES, WithChildren, WITPaginationState } from '@/_metronic/helpers'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { createContext, FC, useContext, useEffect, useMemo, useState } from 'react'
-import { useQuery } from 'react-query'
-import { FilterTransfer, initialFilter, Transfer } from './_models'
-import { getTransfers } from './_requests'
-import { useQueryRequest } from './QueryRequestProvider'
+import {QUERIES, WithChildren, WITPaginationState} from '@/_metronic/helpers'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {createContext, FC, useContext, useEffect, useMemo, useState} from 'react'
+import {useQuery} from 'react-query'
+import {FilterTransfer, initialFilter, Transfer} from './_models'
+import {getTransfers} from './_requests'
+import {useQueryRequest} from './QueryRequestProvider'
+import {useAuth} from '../../auth'
 
 /**
  * Begin: Initial Values
@@ -39,6 +40,12 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   const [request, setRequest] = useState<BaseRequest<FilterTransfer>>(state)
   const updatedQuery = useMemo(() => state, [state])
 
+  const {currentUser} = useAuth()
+
+  const outlet = useMemo(() => {
+    return currentUser?.detail_data?.outlet
+  }, [currentUser])
+
   useEffect(() => {
     if (request !== updatedQuery) {
       setRequest(updatedQuery)
@@ -50,12 +57,26 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.TRANSFER_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.TRANSFER_LIST}-${JSON.stringify({
+      ...request,
+      filter: {
+        ...request.filter,
+        outlet_request_guid: outlet?.guid,
+        set_outlet_request_guid: true,
+      },
+    })}`,
     () => {
       // if (request.filter?.set_outlet_request_guid)
-      return getTransfers(request)
+      return getTransfers({
+        ...request,
+        filter: {
+          ...request.filter,
+          outlet_request_guid: outlet?.guid,
+          set_outlet_request_guid: true,
+        },
+      })
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false, enabled: Boolean(outlet)}
   )
 
   return (
@@ -105,6 +126,5 @@ export {
   useQueryResponse,
   useQueryResponseData,
   useQueryResponseLoading,
-  useQueryResponsePagination
+  useQueryResponsePagination,
 }
-

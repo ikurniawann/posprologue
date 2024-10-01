@@ -41,32 +41,29 @@ const TransferListFilter = () => {
   useEffect(() => {
     MenuComponent.reinitialization()
 
-    if (
-      currentUser?.detail_data?.outlet?.outlet_id &&
-      currentUser?.detail_data?.outlet?.outlet_name
-    ) {
+    if (currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name) {
       setFilterValue({
         ...initialFilter.filter,
-        outlet_source_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
+        outlet_source_guid: currentUser?.detail_data?.outlet?.guid
+          ? currentUser?.detail_data?.outlet?.guid
           : '',
-        set_outlet_source_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_outlet_source_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
       })
       updateState({
         filter: {
           ...initialFilter.filter,
-          outlet_source_guid: currentUser?.detail_data?.outlet?.outlet_id
-            ? currentUser?.detail_data?.outlet?.outlet_id
+          outlet_source_guid: currentUser?.detail_data?.outlet?.guid
+            ? currentUser?.detail_data?.outlet?.guid
             : '',
-          set_outlet_source_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+          set_outlet_source_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
           set_status_transfer: true,
-          status_transfer: ['Draft Transfer', 'In Process', 'Rejected', 'Request', 'Finished']
+          status_transfer: ['Draft Transfer', 'In Process', 'Rejected', 'Request', 'Finished'],
         },
         ...updateState,
       })
       const selected = {
-        label: currentUser?.detail_data?.outlet?.outlet_name,
-        value: currentUser?.detail_data?.outlet?.outlet_id,
+        label: currentUser?.detail_data?.outlet?.name,
+        value: currentUser?.detail_data?.outlet?.guid,
       }
       setSelectedOutletSource(selected)
     }
@@ -74,9 +71,7 @@ const TransferListFilter = () => {
 
   const resetData = () => {
     if (
-      !Boolean(
-        currentUser?.detail_data?.outlet?.outlet_name && currentUser?.detail_data?.outlet?.outlet_id
-      )
+      !Boolean(currentUser?.detail_data?.outlet?.name && currentUser?.detail_data?.outlet?.guid)
     ) {
       setSelectedOutletSource(null)
     }
@@ -92,21 +87,21 @@ const TransferListFilter = () => {
 
     setFilterValue({
       ...initialFilter.filter,
-      outlet_source_guid: currentUser?.detail_data?.outlet?.outlet_id
-        ? currentUser?.detail_data?.outlet?.outlet_id
+      outlet_source_guid: currentUser?.detail_data?.outlet?.guid
+        ? currentUser?.detail_data?.outlet?.guid
         : '',
-      set_outlet_source_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      set_outlet_source_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
     })
 
     updateState({
       filter: {
         ...initialFilter.filter,
-        outlet_source_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
+        outlet_source_guid: currentUser?.detail_data?.outlet?.guid
+          ? currentUser?.detail_data?.outlet?.guid
           : '',
-        set_outlet_source_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_outlet_source_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
         set_status_transfer: true,
-        status_transfer: ['Draft Transfer', 'In Process', 'Rejected', 'Request', 'Finished']
+        status_transfer: ['Draft Transfer', 'In Process', 'Rejected', 'Request', 'Finished'],
       },
       page: 1,
       ...updateState,
@@ -320,8 +315,8 @@ const TransferListFilter = () => {
                       })
                     }}
                     isDisabled={Boolean(
-                      currentUser?.detail_data?.outlet?.outlet_id &&
-                        currentUser?.detail_data?.outlet?.outlet_name
+                      currentUser?.detail_data?.outlet?.guid &&
+                        currentUser?.detail_data?.outlet?.name
                     )}
                   />
                 </div>

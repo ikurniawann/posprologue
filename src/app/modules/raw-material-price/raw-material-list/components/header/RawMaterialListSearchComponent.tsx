@@ -48,6 +48,7 @@ const RawMaterialListSearchComponent = () => {
       <div className='card-title min-w-125px'>
         <DropdownOutlet
           currentValue={selectedOutlet}
+          isClearable={false}
           onValueChange={(newValue) => {
             if (selectedOutlet?.value !== newValue?.value) {
               swal

@@ -9,6 +9,13 @@ import {RawMaterialQuantityCell} from './RawMaterialQuantityCell'
 const rawMaterialColumns: ReadonlyArray<Column<RawMaterial>> = [
   {
     Header: (props) => (
+      <RawMaterialCustomHeader tableProps={props} title='No' className='min-w-75px' />
+    ),
+    id: 'no',
+    Cell: ({...props}) => <label>{props.row.index + 1}</label>,
+  },
+  {
+    Header: (props) => (
       <RawMaterialCustomHeader tableProps={props} title='Name' className='min-w-125px' />
     ),
     accessor: 'name',
