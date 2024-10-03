@@ -9,16 +9,30 @@ import {
 } from '@/_metronic/helpers'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import {FilterRawMaterialStockOpname, FilterRawMaterialStockOpnameDetail, initialFilterDetail, RawMaterialStockOpname, RawMaterialStockOpnameDetail} from './_models'
-import { FilterRawMaterialStock, initialFilter, RawMaterialStock } from '@/app/modules/raw-material-stock/core/_models'
-import { getRawMaterialStocks } from '@/app/modules/raw-material-stock/core/_requests'
-import { getRawMaterialStockOpnameDetailList } from '@/app/modules/raw-material-stock-opname/core/_requests'
-import { useStockOpnameDetailRequest } from '@/app/modules/raw-material-stock-opname/core/ListStockOpnameDetailRequestProvider'
+import {
+  FilterRawMaterialStockOpname,
+  FilterRawMaterialStockOpnameDetail,
+  initialFilterDetail,
+  RawMaterialStockOpname,
+  RawMaterialStockOpnameDetail,
+} from './_models'
+import {
+  FilterRawMaterialStock,
+  initialFilter,
+  RawMaterialStock,
+} from '@/app/modules/raw-material-stock/core/_models'
+import {getRawMaterialStocks} from '@/app/modules/raw-material-stock/core/_requests'
+import {getRawMaterialStockOpnameDetailList} from '@/app/modules/raw-material-stock-opname/core/_requests'
+import {useStockOpnameDetailRequest} from '@/app/modules/raw-material-stock-opname/core/ListStockOpnameDetailRequestProvider'
 
 /**
  * Begin: Initial Values
  */
-export const initialQueryResponse = {refetch: () => {}, isLoading: false, request: initialFilterDetail}
+export const initialQueryResponse = {
+  refetch: () => {},
+  isLoading: false,
+  request: initialFilterDetail,
+}
 
 /**
  * Begin: Response Context
@@ -37,7 +51,8 @@ function createResponseContext<T>(initialState: ListStockOpnameQueryResponseCont
   return createContext(initialState)
 }
 
-const QueryResponseContext = createResponseContext<RawMaterialStockOpnameDetail>(initialQueryResponse)
+const QueryResponseContext =
+  createResponseContext<RawMaterialStockOpnameDetail>(initialQueryResponse)
 
 /**
  * Begin: The Provider
@@ -62,7 +77,12 @@ const ListStockOpnameDetailProvider: FC<WithChildren> = ({children}) => {
     () => {
       return getRawMaterialStockOpnameDetailList(request)
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {
+      cacheTime: 0,
+      keepPreviousData: true,
+      refetchOnWindowFocus: false,
+      enabled: Boolean(request?.filter?.stock_opname_id),
+    }
   )
 
   return (

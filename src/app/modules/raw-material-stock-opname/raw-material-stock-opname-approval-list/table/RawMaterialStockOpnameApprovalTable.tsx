@@ -7,14 +7,18 @@ import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
-import { useQueryResponseData, useQueryResponseLoading, useQueryResponsePagination } from '@/app/modules/approval-user/core/QueryResponseProvider'
-import { initialFilterApprovalLogUser } from '@/app/modules/approval-user/core/_models'
-import { useQueryRequest } from '@/app/modules/approval-user/core/QueryRequestProvider'
+import {
+  useQueryResponseData,
+  useQueryResponseLoading,
+  useQueryResponsePagination,
+} from '@/app/modules/approval-user/core/QueryResponseProvider'
+import {initialFilterApprovalLogUser} from '@/app/modules/approval-user/core/_models'
+import {useQueryRequest} from '@/app/modules/approval-user/core/QueryRequestProvider'
 
 const RawMaterialStockOpnameApprovalTable = () => {
   const listApproval = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  const {updateState} = useQueryRequest()
+  // const {updateState} = useQueryRequest()
   const {page, totalCount} = useQueryResponsePagination()
   const data = useMemo(() => listApproval, [listApproval])
   const columns = useMemo(() => rawMaterialStockOpnameApprovalColumns, [])
@@ -29,15 +33,15 @@ const RawMaterialStockOpnameApprovalTable = () => {
     usePagination
   )
 
-  useEffect(() => {
-    updateState({
-      filter:{
-        ...initialFilterApprovalLogUser.filter,
-        set_activity_type: true,
-        activity_type: "Raw Material - Stock Opname"
-      }
-    })
-  }, [])
+  // useEffect(() => {
+  //   updateState({
+  //     filter:{
+  //       ...initialFilterApprovalLogUser.filter,
+  //       set_activity_type: true,
+  //       activity_type: "Raw Material - Stock Opname"
+  //     }
+  //   })
+  // }, [])
 
   return (
     <KTCardBody className='py-4'>
