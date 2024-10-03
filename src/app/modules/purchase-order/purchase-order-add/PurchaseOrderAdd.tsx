@@ -246,17 +246,14 @@ const PurchaseOrderAdd = () => {
     formik
 
   const hasOutlet = useMemo(
-    () =>
-      Boolean(
-        currentUser?.detail_data?.outlet?.outlet_id && currentUser?.detail_data?.outlet?.outlet_name
-      ),
+    () => Boolean(currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name),
     [currentUser]
   )
 
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      setFieldValue('outlet', {label: outlet?.name, value: outlet?.guid})
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
