@@ -11,7 +11,13 @@ import * as Yup from 'yup'
 import {useAuth} from '../../auth'
 import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
 import {RawMaterialFormProvider, useRawMaterialForm} from '../core/RawMaterialFormProvider'
-import {createStoreRequest, updateStoreRequest} from '../core/_requests'
+import {
+  createStoreRequest,
+  createStoreRequestDetail,
+  deleteStoreRequestDetail,
+  updateStoreRequest,
+  updateStoreRequestDetail,
+} from '../core/_requests'
 import {DropdownOutlet} from './components/DropdownOutlet'
 import {DropdownPic} from './components/DropdownPic'
 import {RowDetails} from './components/RowDetails'
@@ -21,6 +27,12 @@ import {useDropzone} from 'react-dropzone'
 import {mediaUpload} from '@/app/core/media/_requests'
 import {CvSection} from './components/CvSection'
 import {KTIcon} from '@/_metronic/helpers'
+
+// TODO: cleaning code
+// const statuses = {
+//   draftStoreRequest: 'Draft Store Request',
+//   waitingForApproval: 'Waiting for Approval'
+// }
 
 const storeRequestInitialValues = {
   outlet: null,
@@ -96,29 +108,36 @@ const StoreRequestAdd = () => {
     validateOnChange: true,
     onSubmit: async (values: any) => {
       try {
-        const body = {
+        const body: any = {
           outlet_id: values?.outlet?.value,
           pic_request_id: values?.pic_request?.value,
           request_date: moment(values?.request_date).local().format('yyyy-MM-DD[T]HH:mm:ss[Z]'),
           transfer_date: null,
           received_date: null,
-          subtotal: sumQuantity,
+          subtotal: 0,
           remarks: values?.remarks,
           upload_file_url: values?.upload_file_url,
-          store_request_detail: values?.details?.map((x) => ({
-            raw_material_id: x.raw_material?.value,
-            unit_id: x.unit.value,
-            unit_large_id: x.raw_material?.large_unit_id,
-            unit_name: x.unit?.label ?? '',
-            unit_type: x.unit?.other ?? '',
-            conversion: x.raw_material?.conversion,
-            request: parseInt(removeDots(x.quantity?.toString())),
-            subtotal_request: parseInt(removeDots(x.quantity?.toString())),
-            transfer: 0,
-            subtotal_transfer: 0,
-            receive: 0,
-            subtotal_receive: 0,
-          })),
+          store_request_detail: values?.details?.map((x) => {
+            let quantityConversion = parseInt(removeDots(x.quantity?.toString()))
+            if (x?.unit?.other === 'large') {
+              quantityConversion = quantityConversion * (x?.raw_material?.conversion || 0)
+            }
+            return {
+              raw_material_id: x.raw_material?.value,
+              unit_id: x.unit.value,
+              unit_large_id: x.raw_material?.large_unit_id,
+              unit_name: x.unit?.label ?? '',
+              unit_type: x.unit?.other ?? '',
+              conversion: x.raw_material?.conversion,
+              request: parseInt(removeDots(x.quantity?.toString())),
+              // subtotal_request: (x.raw_material?.price || 0) * quantityConversion,
+              subtotal_request: 0,
+              transfer: 0,
+              subtotal_transfer: 0,
+              receive: 0,
+              subtotal_receive: 0,
+            }
+          }),
           status_store_request:
             statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
         }
@@ -128,17 +147,22 @@ const StoreRequestAdd = () => {
           const toCreate: any[] = [],
             toUpdate: any[] = []
           values?.details?.forEach((x) => {
+            let quantityConversion = parseInt(removeDots(x.quantity?.toString()))
+            if (x?.unit?.other === 'large') {
+              quantityConversion = quantityConversion * (x?.raw_material?.conversion || 0)
+            }
             if (x.id?.startsWith('detail-po-')) {
               toCreate.push({
-                unit_id: x.raw_material?.value,
-                unit_large_id: x.raw_material?.unit_large_id,
-                unit_name: x.raw_material?.unit_large_name,
-                unit_type: 'large',
+                raw_material_id: x.raw_material?.value,
+                unit_id: x.unit?.value,
+                // unit_large_id: x.raw_material?.unit_large_id,
+                unit_name: x.unit?.label,
+                unit_type: x.unit?.other,
                 conversion: x.raw_material?.conversion,
                 request: parseInt(removeDots(x.quantity?.toString())),
-                subtotal_request:
-                  parseInt(removeDots(x.price?.toString())) *
-                  parseInt(removeDots(x.quantity?.toString())),
+                // subtotal_request:
+                //   parseInt(removeDots(x?.raw_material?.price?.toString())) * quantityConversion,
+                subtotal_request: 0,
                 transfer: 0,
                 subtotal_transfer: 0,
                 receive: 0,
@@ -156,9 +180,9 @@ const StoreRequestAdd = () => {
               raw_material_unit: x.unit?.other,
               conversion: x.raw_material?.conversion,
               request: parseInt(removeDots(x.quantity?.toString())),
-              subtotal_request:
-                parseInt(removeDots(x.price?.toString())) *
-                parseInt(removeDots(x.quantity?.toString())),
+              // subtotal_request:
+              //   parseInt(removeDots(x?.raw_material?.price?.toString())) * quantityConversion,
+              subtotal_request: 0,
               transfer: 0,
               subtotal_transfer: 0,
               receive: 0,
@@ -168,11 +192,11 @@ const StoreRequestAdd = () => {
 
           if (toCreate?.length) {
             const toCreateBody = {
-              purchase_order_id: id,
-              details: toCreate,
+              store_request_guid: id,
+              store_request_detail: toCreate,
             }
 
-            // await createStoreRequestDetail(toCreateBody)
+            await createStoreRequestDetail(toCreateBody)
           }
 
           if (toUpdate?.length) {
@@ -183,16 +207,16 @@ const StoreRequestAdd = () => {
               store_request_detail: toUpdate,
             }
 
-            await updateStoreRequestTransferDetail(toUpdateBody)
+            await updateStoreRequestDetail(toUpdateBody)
           }
 
-          if (toDelete?.length || toUpdate?.length) {
+          if (toDelete?.length) {
             const toUpdateDeleteBody = {
-              update: toUpdate,
-              delete: toDelete,
+              store_request_detail_guid: toDelete,
             }
 
             // await updateDeleteStoreRequestDetail(toUpdateDeleteBody)
+            await deleteStoreRequestDetail(toUpdateDeleteBody)
           }
 
           // create new details
@@ -208,25 +232,43 @@ const StoreRequestAdd = () => {
             request_date: values?.request_date,
             transfer_date: null,
             received_date: null,
-            subtotal: sumQuantity,
+            subtotal: 0,
             remarks: values?.remarks,
             upload_file_url: values?.upload_file_url,
-            status_store_request: 'Waiting for Approval',
+            status_store_request:
+              statusRef.current === 'draft' ? 'Draft Store Request' : 'Waiting for Approval',
           }
+
+          // bodyUpdate.subtotal = values?.details?.reduce((sum: number, x: any) => {
+          //   let quantityConversion = parseInt(removeDots(x.quantity?.toString()))
+          //   if (x?.unit?.other === 'large') {
+          //     quantityConversion = quantityConversion * (x?.raw_material?.conversion || 0)
+          //   }
+
+          //   sum += quantityConversion * (x?.raw_material?.price || 0)
+          //   return sum
+          // }, 0)
+
+          // if (bodyUpdate) {
+          //   console.log({bodyUpdate})
+          //   return
+          // }
 
           const res = await updateStoreRequest(bodyUpdate)
           if (res?.response?.code === RESP.SUCCESS) {
-            const createApprovalLogBody = {
-              outlet_id: body.outlet_id,
-              workflow_id: WORKFLOW.STORE_REQUEST,
-              request_value_id: res?.response?.data?.guid,
-              request_value_data: res?.response?.data,
-              reference_document: res?.response?.data?.store_request_number,
-              remarks: body.remarks,
-              status: 'waiting for approval',
-            }
+            if (statusRef.current === 'waiting for approval') {
+              const createApprovalLogBody = {
+                outlet_id: body.outlet_id,
+                workflow_id: WORKFLOW.STORE_REQUEST,
+                request_value_id: res?.response?.data?.guid,
+                request_value_data: res?.response?.data,
+                reference_document: res?.response?.data?.store_request_number,
+                remarks: body.remarks,
+                status: 'waiting for approval',
+              }
 
-            await createApprovalLog(createApprovalLogBody)
+              await createApprovalLog(createApprovalLogBody)
+            }
 
             navigate('/raw-material/store-request/request/list')
 
@@ -235,6 +277,16 @@ const StoreRequestAdd = () => {
 
           return
         }
+
+        // body.subtotal = values?.details?.reduce((sum: number, x: any) => {
+        //   let quantityConversion = parseInt(removeDots(x.quantity?.toString()))
+        //   if (x?.unit?.other === 'large') {
+        //     quantityConversion = quantityConversion * (x?.raw_material?.conversion || 0)
+        //   }
+
+        //   sum += quantityConversion * (x?.raw_material?.price || 0)
+        //   return sum
+        // }, 0)
 
         const res = await createStoreRequest(body)
         if (res?.response?.code === RESP.SUCCESS) {
@@ -334,6 +386,7 @@ const StoreRequestAdd = () => {
             small_unit_name: x.unit_type === 'small' ? x.unit_name : '',
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
+            price: x.unit_type === 'large' ? (x?.price || 0) / (x?.conversion || 0) : x?.price || 0,
           },
           category: '',
           quantity: Math.round(x.request || 0),
@@ -505,7 +558,6 @@ const StoreRequestAdd = () => {
                       <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                         <th>No</th>
                         <th>Raw Material</th>
-                        <th>Category</th>
                         <th>Request</th>
                         {!isReadOnly && <th></th>}
                       </tr>
@@ -636,7 +688,7 @@ const StoreRequestAdd = () => {
                   <div className='col-5'>
                     <div className='border-dashed border-gray-300 card-rounded p-9 bg-lighten d-flex flex-column justify-content-center w-100'>
                       <IntlProvider locale='id'>
-                        <div className='d-flex flex-row justify-content-between mb-3'>
+                        <div className='d-flex flex-row justify-content-between'>
                           <span className='fw-semibold pe-10 text-gray-600 fs-7'>Total Items</span>
                           <span className='fw-bold fs-6 text-gray-800'>
                             <FormattedNumber value={values?.details?.length || 0} />
@@ -654,12 +706,12 @@ const StoreRequestAdd = () => {
                             Rp. <FormattedNumber value={sumTax} />
                           </span>
                         </div> */}
-                        <div className='d-flex flex-row justify-content-between'>
+                        {/* <div className='d-flex flex-row justify-content-between'>
                           <span className='text-muted fs-3 fw-bold'>Total Quantity</span>
                           <span className='fs-3 fw-bold'>
                             <FormattedNumber value={sumQuantity} />
                           </span>
-                        </div>
+                        </div> */}
                       </IntlProvider>
                     </div>
                   </div>

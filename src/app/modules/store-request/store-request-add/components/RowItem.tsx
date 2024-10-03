@@ -1,18 +1,18 @@
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelectBody } from '@/_metronic/partials/content/dropdown-select/DropdownSelectBody'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useSwal } from '@/app/core/SwalProvider'
-import { FieldArrayRenderProps, useFormikContext } from 'formik'
-import { uniqueId } from 'lodash'
-import { FC, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
-import { DropdownRawMaterialPriceHasMapping } from './DropdownRawMaterialPriceHasMapping'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownSelectBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectBody'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useSwal} from '@/app/core/SwalProvider'
+import {FieldArrayRenderProps, useFormikContext} from 'formik'
+import {uniqueId} from 'lodash'
+import {FC, useMemo, useState} from 'react'
+import {useParams} from 'react-router-dom'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {DropdownRawMaterialPriceHasMapping} from './DropdownRawMaterialPriceHasMapping'
 
 type Props = {
   isReadOnly?: boolean
-  arrayHelpers: FieldArrayRenderProps,
-  outletId: string,
+  arrayHelpers: FieldArrayRenderProps
+  outletId: string
   index: number
 }
 
@@ -95,6 +95,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, outletId, index}) => {
               outletId={outletId}
               currentValue={x.raw_material}
               onValueChange={(newValue) => {
+                console.log({newValue})
                 if (newValue) {
                   arrayHelpers.replace(i, {
                     ...x,
@@ -139,12 +140,12 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, outletId, index}) => {
             />
           )}
         </td>
-        <td className='min-w-200px'>
+        {/* <td className='min-w-200px'>
           {x &&
             x?.raw_material &&
             x?.raw_material?.category &&
             `${x?.raw_material?.category?.name}`}
-        </td>
+        </td> */}
         <td className='min-w-150px w-300px'>
           <>
             <div className='row'>
@@ -191,5 +192,4 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, outletId, index}) => {
   )
 }
 
-export { RowItem }
-
+export {RowItem}

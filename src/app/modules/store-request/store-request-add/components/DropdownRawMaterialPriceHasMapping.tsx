@@ -57,6 +57,7 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({
             small_unit_name: x.small_unit_name,
             type: '',
             conversion: x.conversion,
+            price: x.price || 0,
           })),
           hasMore: page < (resp?.response?.total_page || 0),
         }
