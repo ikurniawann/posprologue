@@ -6,6 +6,7 @@ import {FC, useEffect, useState} from 'react'
 import {MultiValue} from 'react-select'
 import {FilterRawMaterialPriceHasMapping} from '../../core/_models'
 import {getRawMaterialPriceHasMapping} from '../../core/_requests'
+import {useParams} from 'react-router-dom'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -20,6 +21,7 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({
   key,
   isClearable = true,
 }) => {
+  const {id} = useParams()
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
   const {values} = useFormikContext<any>()
@@ -101,6 +103,7 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({
       className='min-w-250px'
       isClearable={isClearable}
       cacheUniqs={[values?.outlet_destination]}
+      isDisabled={Boolean(id)}
     />
   )
 }
