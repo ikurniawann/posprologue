@@ -1,17 +1,18 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterEmployee } from '@/app/core/employee/_model'
-import { getEmployeeDropdown } from '@/app/core/employee/_requests'
+import {initialFilterEmployee} from '@/app/core/employee/_model'
+import {getEmployeeDropdown} from '@/app/core/employee/_requests'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
-import { initialFilter } from '../../../core/_models'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { FilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
-import { initialFilterApprovalLogUser } from '@/app/modules/approval-user/core/_models'
-import { useQueryRequest } from '@/app/modules/approval-user/core/QueryRequestProvider'
+import {useEffect, useState} from 'react'
+import {initialFilter} from '../../../core/_models'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {FilterEmployee} from '@/app/modules/human-resources/employee/core/_models'
+import {initialFilterApprovalLogUser} from '@/app/modules/approval-user/core/_models'
+import {useQueryRequest} from '@/app/modules/approval-user/core/QueryRequestProvider'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -19,24 +20,24 @@ type DatePickerProps = {
 }
 
 const optionsStockStatus = [
-  { value: '1', label: 'Below Minimum' },
-  { value: '2', label: 'Normal' },
+  {value: '1', label: 'Below Minimum'},
+  {value: '2', label: 'Normal'},
 ]
 
 const RawMaterialStockOpnameApprovalFilter = () => {
-  const { updateState } = useQueryRequest()
+  const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilterApprovalLogUser.filter)
   const [state, setState] = useState<DatePickerProps>({
-    start: moment().subtract(29, 'days'),
+    start: moment().startOf('month'),
     end: moment(),
   })
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
-    setState({ start, end })
+    setState({start, end})
   }
 
-  const { start, end } = state
+  const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
 
   useEffect(() => {
@@ -45,8 +46,7 @@ const RawMaterialStockOpnameApprovalFilter = () => {
 
   const resetData = () => {
     setFilterValue(initialFilterApprovalLogUser.filter)
-    updateState({ filter: initialFilterApprovalLogUser.filter , 
-      page: 1,})
+    updateState({filter: initialFilterApprovalLogUser.filter, page: 1})
   }
 
   const filterData = () => {
@@ -87,7 +87,7 @@ const RawMaterialStockOpnameApprovalFilter = () => {
       console.error(error)
       return {
         options: [],
-        hasMore: false
+        hasMore: false,
       }
     }
   }
@@ -121,7 +121,7 @@ const RawMaterialStockOpnameApprovalFilter = () => {
       {/* end::Filter Button */}
       {/* begin::SubMenu */}
       <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px scroll h-500px'
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-350px scroll mh-500px'
         data-kt-menu='true'
       >
         {/* begin::Header */}
@@ -169,17 +169,62 @@ const RawMaterialStockOpnameApprovalFilter = () => {
               <DropdownSelectAsyncPaginate
                 key={'employees'}
                 loadOptions={loadOptions}
-                value={filterValue?.requester_name ? { label: filterValue?.requester_name, value: filterValue?.requester_id } : null}
-                onChange={(e: any) => setFilterValue({
-                  ...filterValue,
-                  requester_id: e.value,
-                  requester_name: e.label,
-                  set_user_requester_name: true,
-                  set_activity_type: true,
-                  activity_type: "Raw Material - Stock Opname"
-                })}
+                value={
+                  filterValue?.requester_name
+                    ? {label: filterValue?.requester_name, value: filterValue?.requester_id}
+                    : null
+                }
+                onChange={(e: any) =>
+                  setFilterValue({
+                    ...filterValue,
+                    requester_id: e.value,
+                    requester_name: e.label,
+                    set_user_requester_name: true,
+                    set_activity_type: true,
+                    activity_type: 'Raw Material - Stock Opname',
+                  })
+                }
                 placeholder='Select Employee'
               />
+            </div>
+            <div className='mb-10'>
+              <label className='form-label fs-6 fw-bold'>Date:</label>
+              <DateRangePicker
+                initialSettings={{
+                  startDate: filterValue?.created_at_from
+                    ? moment(filterValue?.created_at_from).toDate()
+                    : new Date(),
+                  endDate: filterValue?.created_at_from
+                    ? moment(filterValue?.created_at_to).toDate()
+                    : new Date(),
+                  ranges: {
+                    Today: [moment().toDate(), moment().toDate()],
+                    Yesterday: [
+                      moment().subtract(1, 'days').toDate(),
+                      moment().subtract(1, 'days').toDate(),
+                    ],
+                    'Last 7 Days': [moment().subtract(6, 'days').toDate(), moment().toDate()],
+                    'Last 30 Days': [moment().subtract(29, 'days').toDate(), moment().toDate()],
+                    'This Month': [
+                      moment().startOf('month').toDate(),
+                      moment().endOf('month').toDate(),
+                    ],
+                    'Last Month': [
+                      moment().subtract(1, 'month').startOf('month').toDate(),
+                      moment().subtract(1, 'month').endOf('month').toDate(),
+                    ],
+                  },
+                }}
+                onCallback={handleCallback}
+              >
+                <div
+                  data-kt-daterangepicker='true'
+                  data-kt-daterangepicker-opens='left'
+                  className='p-3 rounded form-control'
+                >
+                  <div className='text-gray-600 fw-bold'>{label}</div>
+                </div>
+              </DateRangePicker>
             </div>
             {/* end::Input group */}
           </PropagateWrapper>
@@ -215,4 +260,4 @@ const RawMaterialStockOpnameApprovalFilter = () => {
   )
 }
 
-export { RawMaterialStockOpnameApprovalFilter }
+export {RawMaterialStockOpnameApprovalFilter}

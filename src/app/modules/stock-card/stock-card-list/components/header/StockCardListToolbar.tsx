@@ -254,10 +254,11 @@ const StockCardListToolbar = () => {
         setSelectedMonth(newMonth)
       }
     }
+
     if (rawMaterials?.length) {
       const first = rawMaterials?.[0]
 
-      filter = {...filter, raw_material_id: first?.guid}
+      filter = {...filter, raw_material_id: first?.guid, raw_material_name: first?.name}
     }
 
     setFilterValue(filter)

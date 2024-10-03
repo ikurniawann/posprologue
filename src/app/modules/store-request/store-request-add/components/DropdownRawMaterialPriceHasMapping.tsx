@@ -97,7 +97,7 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({
       onChange={(newValues) => onValueChange(newValues)}
       value={currentValue}
       className='min-w-250px'
-      isClearable
+      isClearable={false}
       cacheUniqs={[outletId]}
     />
   )

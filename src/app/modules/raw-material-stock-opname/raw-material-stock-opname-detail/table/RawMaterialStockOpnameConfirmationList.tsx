@@ -6,20 +6,33 @@ import {
   useQueryResponsePagination,
 } from '../../core/QueryResponseProvider'
 import {RawMaterialStockOpname, RawMaterialStockOpnameDetail} from '../../core/_models'
-import {rawMaterialStockOpnameConfirmationColumns, rawMaterialStockOpnameViewColumns} from './columns/_columns'
+import {
+  rawMaterialStockOpnameConfirmationColumns,
+  rawMaterialStockOpnameViewColumns,
+} from './columns/_columns'
 import {CustomRow} from './columns/CustomRow'
 import {CustomHeaderColumn} from './columns/CustomHeaderColumn'
 import {TableLoading} from '@/_metronic/partials/content/table-loading/TableLoading'
 import {KTCardBody} from '@/_metronic/helpers'
-import { useStockOpnameDetail } from '@/app/modules/raw-material-stock-opname/core/StockOpnameDetailProvider'
+import {useStockOpnameDetail} from '@/app/modules/raw-material-stock-opname/core/StockOpnameDetailProvider'
 
 const RawMaterialStockOpnameConfirmationList = () => {
   const products = useQueryResponseData()
   const isLoading = useQueryResponseLoading()
-  const {stockOpnameData, readOnly} = useStockOpnameDetail()
+  const {stockOpnameData, stockOpnameDataConfirm, readOnly} = useStockOpnameDetail()
   const {page, totalCount} = useQueryResponsePagination()
-  const data = useMemo(() => stockOpnameData ? stockOpnameData : [], [stockOpnameData]) as RawMaterialStockOpnameDetail[]
-  const columns = useMemo(() => readOnly ? rawMaterialStockOpnameViewColumns : rawMaterialStockOpnameConfirmationColumns, [])
+  const data = useMemo(() => {
+    if (readOnly) {
+      return stockOpnameData || []
+    }
+
+    return stockOpnameDataConfirm
+  }, [stockOpnameData]) as RawMaterialStockOpnameDetail[]
+  const columns = useMemo(
+    () =>
+      readOnly ? rawMaterialStockOpnameViewColumns : rawMaterialStockOpnameConfirmationColumns,
+    []
+  )
   const {getTableProps, getTableBodyProps, headers, rows, prepareRow} = useTable(
     {
       columns,
@@ -30,6 +43,8 @@ const RawMaterialStockOpnameConfirmationList = () => {
     },
     usePagination
   )
+
+  console.log({stockOpnameData})
 
   return (
     <div className='card card-flush py-4'>
