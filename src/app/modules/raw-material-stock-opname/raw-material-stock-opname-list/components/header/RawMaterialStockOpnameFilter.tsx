@@ -13,6 +13,7 @@ import {initialFilter} from '../../../core/_models'
 import Select, {components} from 'react-select'
 import clsx from 'clsx'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
+import {useAuth} from '@/app/modules/auth'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -51,12 +52,14 @@ const RawMaterialStockOpnameFilter = () => {
     end: moment(),
   })
   const daterangepickerButtonClass = 'bg-body btn-color-gray-700 btn-active-color-primary'
+  const {currentUser} = useAuth()
 
   const handleCallback = (start: moment.Moment, end: moment.Moment) => {
     setState({start, end})
     setFilterValue({
-      created_at_from: start?.toISOString(),
-      created_at_to: end?.toISOString(),
+      ...filterValue,
+      created_at_from: start?.format(moment.HTML5_FMT.DATE),
+      created_at_to: end?.format(moment.HTML5_FMT.DATE),
     })
   }
 
@@ -74,9 +77,9 @@ const RawMaterialStockOpnameFilter = () => {
 
   const filterData = () => {
     updateState({
+      ...state,
       filter: filterValue,
       page: 1,
-      ...updateState,
     })
   }
 
@@ -127,6 +130,19 @@ const RawMaterialStockOpnameFilter = () => {
       },
     }
   }
+
+  useEffect(() => {
+    if (currentUser) {
+      const outlet = currentUser?.detail_data?.outlet
+      if (outlet) {
+        setFilterValue({
+          ...filterValue,
+          outlet_id: outlet?.guid,
+          set_outlet_id: true,
+        })
+      }
+    }
+  }, [currentUser])
 
   return (
     <>

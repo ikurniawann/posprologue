@@ -1,6 +1,6 @@
-import { FieldArrayRenderProps, useFormikContext } from 'formik'
-import { FC } from 'react'
-import { RowItem } from './RowItem'
+import {FieldArrayRenderProps, useFormikContext} from 'formik'
+import {FC} from 'react'
+import {RowItem} from './RowItem'
 
 type Props = {
   isReadOnly?: boolean
@@ -20,5 +20,4 @@ const RowDetails: FC<Props> = ({isReadOnly, arrayHelpers, data}) => {
   )
 }
 
-export { RowDetails }
-
+export {RowDetails}
