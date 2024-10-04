@@ -139,12 +139,12 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
             />
           )}
         </td>
-        <td className='min-w-200px'>
+        {/* <td className='min-w-200px'>
           {x &&
             x?.raw_material &&
             x?.raw_material?.category &&
             `${x?.raw_material?.category?.name}`}
-        </td>
+        </td> */}
         <td className='min-w-150px w-300px'>
           <>
             <div className='row'>
@@ -188,7 +188,8 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
                     value={x.unit || undefined}
                     onChange={onChangeSelected('unit')}
                     placeholder='Select Unit'
-                    isDisabled={!Boolean(x.raw_material)}
+                    // isDisabled={!Boolean(x.raw_material)}
+                    isDisabled
                   />
                 )}
               </div>

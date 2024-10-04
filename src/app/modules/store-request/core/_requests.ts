@@ -1,7 +1,7 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { axios } from '@/_metronic/helpers/network/Axios'
-import { AxiosResponse } from 'axios'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {axios} from '@/_metronic/helpers/network/Axios'
+import {AxiosResponse} from 'axios'
 import {
   FilterRawMaterialPriceHasMapping,
   FilterStoreRequest,
@@ -15,6 +15,7 @@ const GET_STORE_REQUEST_LIST = '/store-request/list'
 const GET_RAW_MATERIAL_PRICE_HAS_MAPPING_LIST = '/raw-material/price/list-has-mapping'
 const GET_STORE_REQUEST_BY_ID_URL = '/store-request'
 const GET_STORE_REQUEST_DETAIL_BY_ID_URL = '/transfer-detail-raw-material'
+const CREATE_STORE_REQUEST_DETAIL = '/store-request-detail'
 
 const getRawMaterialPriceHasMapping = (
   body: BaseRequest<FilterRawMaterialPriceHasMapping>
@@ -64,19 +65,19 @@ const deleteStoreRequestWithChild = (id: string): Promise<BaseResponse<any>> => 
 
 const createStoreRequestDetail = (body: any): Promise<BaseResponse<any>> => {
   return axios
-    .post(`${PRODUCT_API_URL}${GET_STORE_REQUEST_DETAIL_BY_ID_URL}`, body)
+    .post(`${PRODUCT_API_URL}${CREATE_STORE_REQUEST_DETAIL}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
 const updateStoreRequestDetail = (body: any): Promise<BaseResponse<any>> => {
   return axios
-    .put(`${PRODUCT_API_URL}${GET_STORE_REQUEST_DETAIL_BY_ID_URL}/update`, body)
+    .put(`${PRODUCT_API_URL}${CREATE_STORE_REQUEST_DETAIL}/update`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
 const deleteStoreRequestDetail = (body: any): Promise<BaseResponse<any>> => {
   return axios
-    .delete(`${PRODUCT_API_URL}${GET_STORE_REQUEST_DETAIL_BY_ID_URL}/delete`, {data: body})
+    .delete(`${PRODUCT_API_URL}${CREATE_STORE_REQUEST_DETAIL}/delete`, {data: body})
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
@@ -90,6 +91,5 @@ export {
   getStoreRequestById,
   getStoreRequests,
   updateStoreRequest,
-  updateStoreRequestDetail
+  updateStoreRequestDetail,
 }
-

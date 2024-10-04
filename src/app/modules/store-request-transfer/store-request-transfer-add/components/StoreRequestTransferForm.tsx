@@ -156,9 +156,10 @@ const StoreRequestTransferForm = () => {
               request: parseInt(removeDots(x.quantity_request?.toString())),
               subtotal_request: 0,
               transfer: parseInt(removeDots(x.quantity_transfer?.toString())),
-              subtotal_transfer:
-                parseInt(removeDots(x.price?.toString())) *
-                parseInt(removeDots(x.quantity_request?.toString())),
+              // subtotal_transfer:
+              //   parseInt(removeDots(x.price?.toString())) *
+              //   parseInt(removeDots(x.quantity_request?.toString())),
+              subtotal_transfer: 0,
               receive: 0,
               subtotal_receive: 0,
             })
@@ -201,7 +202,8 @@ const StoreRequestTransferForm = () => {
             request_date: values?.request_date,
             transfer_date: values?.transfer_date,
             received_date: null,
-            subtotal: sumQuantity,
+            // subtotal: sumQuantity,
+            subtotal: 0,
             remarks: values?.remarks,
             upload_file_url: values?.upload_file_url,
             status_store_request: statusRef.current,
@@ -541,7 +543,6 @@ const StoreRequestTransferForm = () => {
                         <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                           <th>No</th>
                           <th>Raw Material</th>
-                          <th>Category</th>
                           <th>Request</th>
                           <th>Transfer</th>
                           {!isReadOnly && <th></th>}
@@ -657,12 +658,12 @@ const StoreRequestTransferForm = () => {
                           Rp. <FormattedNumber value={sumTax} />
                         </span>
                       </div> */}
-                      <div className='d-flex flex-row justify-content-between'>
+                      {/* <div className='d-flex flex-row justify-content-between'>
                         <span className='text-muted fs-3 fw-bold'>Total Quantity Transfer</span>
                         <span className='fs-3 fw-bold'>
                           <FormattedNumber value={sumQuantity} />
                         </span>
-                      </div>
+                      </div> */}
                     </IntlProvider>
                   </div>
                 </div>
