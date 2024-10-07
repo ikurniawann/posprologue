@@ -387,6 +387,7 @@ const StoreRequestAdd = () => {
             conversion: Math.round(x.conversion || 0),
             type: x.unit_type,
             price: x.unit_type === 'large' ? (x?.price || 0) / (x?.conversion || 0) : x?.price || 0,
+            from_response: true,
           },
           category: '',
           quantity: Math.round(x.request || 0),

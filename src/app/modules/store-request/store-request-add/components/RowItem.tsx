@@ -170,7 +170,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, outletId, index}) => {
                     value={x.unit || undefined}
                     onChange={onChangeSelected('unit')}
                     placeholder='Select Unit'
-                    isDisabled={!Boolean(x.raw_material)}
+                    isDisabled={!Boolean(x.raw_material) || x?.raw_material?.from_response}
                   />
                 )}
               </div>
