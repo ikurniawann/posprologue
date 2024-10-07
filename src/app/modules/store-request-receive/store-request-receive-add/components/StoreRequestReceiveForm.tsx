@@ -610,7 +610,6 @@ const StoreRequestReceiveForm = () => {
                       <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
                         <th>No</th>
                         <th>Raw Material</th>
-                        <th>Category</th>
                         <th>Request</th>
                         <th>Transfer</th>
                         {!isReadOnly && <th></th>}

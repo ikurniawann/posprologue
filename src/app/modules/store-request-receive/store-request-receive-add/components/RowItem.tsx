@@ -1,9 +1,10 @@
-import { useSwal } from '@/app/core/SwalProvider'
-import { FieldArrayRenderProps, useFormikContext } from 'formik'
-import { uniqueId } from 'lodash'
-import { FC, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
+import {useSwal} from '@/app/core/SwalProvider'
+import {FieldArrayRenderProps, useFormikContext} from 'formik'
+import {uniqueId} from 'lodash'
+import {FC, useMemo, useState} from 'react'
+import {useParams} from 'react-router-dom'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {formatRupiah} from '@/app/utils'
 
 type Props = {
   isReadOnly?: boolean
@@ -82,25 +83,21 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
       <tr key={x.id}>
         <td>{i + 1}</td>
         <td className='min-w-150px'>{x.raw_material?.label}</td>
-        <td className='min-w-200px'>
-          {x &&
-            x?.raw_material &&
-            x?.raw_material?.category &&
-            `${x?.raw_material?.category?.name}`}
-        </td>
         <td className='min-w-150px w-300px'>
           <>
             <div className='row'>
-              <div className='w-125px'>{`${x.quantity_request}`}</div>
-              <div className='w-175px'>{x.unit?.label}</div>
+              <div className='w-125px'>
+                {`${formatRupiah(x.quantity_request)}`}&nbsp;{x.unit?.label}
+              </div>
             </div>
           </>
         </td>
         <td className='min-w-150px w-300px'>
           <>
             <div className='row'>
-              <div className='w-125px'>{`${x.quantity_transfer}`}</div>
-              <div className='w-175px'>{x.unit?.label}</div>
+              <div className='w-125px'>
+                {`${formatRupiah(x.quantity_transfer)}`}&nbsp;{x.unit?.label}
+              </div>
             </div>
           </>
         </td>
@@ -119,5 +116,4 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
   )
 }
 
-export { RowItem }
-
+export {RowItem}
