@@ -270,6 +270,8 @@ const StockCardListToolbar = () => {
       month: newMonth && parseInt(newMonth.value),
       set_outlet_id: Boolean(filter?.outlet_id),
       outlet_id: filter?.outlet_id,
+      set_raw_material_id: Boolean(filter?.raw_material_id),
+      raw_material_id: filter?.raw_material_id,
     })
   }, [optionsYear, optionsMonth, currentUser, rawMaterials])
 
