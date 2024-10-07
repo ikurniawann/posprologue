@@ -6,6 +6,7 @@ import {RawMaterialStockOpnameDetailActionsCell} from './RawMaterialStockOpnameD
 import {RawMaterialStockOpnameDetailActualStockCell} from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/columns/RawMaterialStockOpnameDetailActualStockCell'
 import {RawMaterialStockOpnameDetailReasonCell} from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/table/columns/RawMaterialStockOpnameDetailReasonCell'
 import {RawMaterialStockOpname} from '../../../core/_models'
+import {formatRupiah} from '@/app/utils'
 
 const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<RawMaterialStockOpname>> = [
   {
@@ -63,7 +64,7 @@ const rawMaterialStockOpnameDetailColumns: ReadonlyArray<Column<RawMaterialStock
       return (
         <div className='d-flex flex-column'>
           <label>
-            {props.data[props.row.index]?.current_stock}&nbsp;
+            {formatRupiah(props.data[props.row.index]?.current_stock)}&nbsp;
             {props.data[props.row.index]?.small_unit_name}
           </label>
           <label className='text-muted'>
@@ -164,7 +165,7 @@ const rawMaterialStockOpnameDetailEditColumns: ReadonlyArray<Column<Product>> = 
       return (
         <div className='d-flex flex-column'>
           <label>
-            {data?.qty_before}&nbsp;
+            {formatRupiah(data?.qty_before)}&nbsp;
             {small}
           </label>
           <label className='text-muted'>
@@ -246,7 +247,7 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
       return (
         <div className='d-flex flex-column'>
           <label>
-            {props.data[props.row.index]?.qty_before}&nbsp;
+            {formatRupiah(props.data[props.row.index]?.qty_before)}&nbsp;
             {props.data[props.row.index]?.unit_name}
           </label>
           <label className='text-muted'>
@@ -267,7 +268,8 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
     id: 'qty_after',
     Cell: ({...props}) => (
       <label>
-        {props.data[props.row.index]?.qty_after}&nbsp;{props.data[props.row.index]?.unit_name}
+        {formatRupiah(props.data[props.row.index]?.qty_after)}&nbsp;
+        {props.data[props.row.index]?.unit_name}
       </label>
     ),
   },
@@ -303,7 +305,10 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
         case -1:
           statusBadge = (
             <span className='badge badge-danger'>
-              {props.data[props.row.index]?.qty_difference.toString().replace('-', '')}&nbsp;
+              {formatRupiah(
+                Number(props.data[props.row.index]?.qty_difference.toString().replace('-', ''))
+              )}
+              &nbsp;
               {props.data[props.row.index]?.unit_name}
             </span>
           )
@@ -311,7 +316,10 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
         case 1:
           statusBadge = (
             <span className='badge badge-success'>
-              {props.data[props.row.index]?.qty_difference}&nbsp;
+              {formatRupiah(
+                Number(props.data[props.row.index]?.qty_difference.toString().replace('-', ''))
+              )}
+              &nbsp;
               {props.data[props.row.index]?.unit_name}
             </span>
           )
@@ -319,7 +327,10 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
         default:
           statusBadge = (
             <span className='badge badge-secondary'>
-              {props.data[props.row.index]?.qty_difference}&nbsp;
+              {formatRupiah(
+                Number(props.data[props.row.index]?.qty_difference.toString().replace('-', ''))
+              )}
+              &nbsp;
               {props.data[props.row.index]?.small_unit_name}
             </span>
           )
@@ -391,7 +402,7 @@ const rawMaterialStockOpnameViewColumns: ReadonlyArray<Column<Product>> = [
     Cell: ({...props}) => (
       <div className='d-flex flex-column'>
         <label>
-          {props.data[props.row.index]?.qty_before}&nbsp;
+          {formatRupiah(props.data[props.row.index]?.qty_before)}&nbsp;
           {props.data[props.row.index]?.unit_name}
         </label>
         <label className='text-muted'>
