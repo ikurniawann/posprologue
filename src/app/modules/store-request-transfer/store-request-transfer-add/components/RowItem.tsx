@@ -8,6 +8,7 @@ import {FC, useMemo, useState} from 'react'
 import {useParams} from 'react-router-dom'
 import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
 import {DropdownRawMaterialPriceHasMapping} from './DropdownRawMaterialPriceHasMapping'
+import {formatRupiah} from '@/app/utils'
 
 type Props = {
   isReadOnly?: boolean
@@ -148,8 +149,9 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
         <td className='min-w-150px w-300px'>
           <>
             <div className='row'>
-              <div className='w-125px'>{`${x.quantity_request}`}</div>
-              <div className='w-175px'>{x.unit?.label}</div>
+              <div className='w-125px'>
+                {`${formatRupiah(x.quantity_request)}`}&nbsp;{x.unit?.label}
+              </div>
             </div>
           </>
         </td>
@@ -158,7 +160,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
             <div className='row'>
               <div className='w-125px '>
                 {isReadOnly ? (
-                  `${x.quantity_transfer}`
+                  `${formatRupiah(x.quantity_transfer)} ${x.unit?.label}`
                 ) : (
                   <InputGroup
                     placeholder='Qty'
@@ -180,9 +182,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
                 )}
               </div>
               <div className='w-175px align-self-center'>
-                {data?.status_transfer === 'Request' || isReadOnly ? (
-                  x.unit?.label
-                ) : (
+                {data?.status_transfer === 'Request' || isReadOnly ? null : (
                   <DropdownSelectBody
                     options={unit}
                     value={x.unit || undefined}
