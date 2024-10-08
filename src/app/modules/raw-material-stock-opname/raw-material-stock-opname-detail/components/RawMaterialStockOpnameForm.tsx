@@ -78,6 +78,7 @@ const RawMaterialStockOpnameForm = () => {
             const qtyConversion = item?.unit_type === 'small' ? qtyAfter * conversionData : qtyAfter
             const updatedData = {
               ...item,
+              stock_system: currentStock || 0,
               qty_before: item.unit_type === 'large' ? currentStock / conversionData : currentStock,
               qty_conversion: item.unit_type === 'large' ? qtyConversion : qtyAfter,
               qty_difference:

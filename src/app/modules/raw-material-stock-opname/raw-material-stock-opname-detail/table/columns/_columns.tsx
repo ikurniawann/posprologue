@@ -247,11 +247,15 @@ const rawMaterialStockOpnameConfirmationColumns: ReadonlyArray<Column<Product>> 
       return (
         <div className='d-flex flex-column'>
           <label>
-            {formatRupiah(props.data[props.row.index]?.qty_before)}&nbsp;
-            {props.data[props.row.index]?.unit_name}
+            {formatRupiah(props.data[props.row.index]?.stock_system)}&nbsp;
+            {props.data[props.row.index]?.small_unit_name}
           </label>
           <label className='text-muted'>
-            Conversion:&nbsp;{props.data[props.row.index]?.conversion || 0}
+            {parseInt(
+              props.data[props.row.index]?.stock_system / props.data[props.row.index]?.conversion
+            )}
+            &nbsp;
+            {props.data[props.row.index]?.large_unit_name}
           </label>
         </div>
       )
@@ -403,10 +407,16 @@ const rawMaterialStockOpnameViewColumns: ReadonlyArray<Column<Product>> = [
       <div className='d-flex flex-column'>
         <label>
           {formatRupiah(props.data[props.row.index]?.qty_before)}&nbsp;
-          {props.data[props.row.index]?.unit_name}
+          {props.data[props.row.index]?.unit_type_selected === 'large'
+            ? props.data[props.row.index]?.unit_name
+            : props.data[props.row.index]?.unit_name_selected}
         </label>
         <label className='text-muted'>
-          Conversion:&nbsp;{props.data[props.row.index]?.conversion || 0}
+          {parseInt(
+            props.data[props.row.index]?.qty_before / props.data[props.row.index]?.conversion
+          )}
+          &nbsp;
+          {props.data[props.row.index]?.large_unit_name}
         </label>
       </div>
     ),
@@ -422,7 +432,8 @@ const rawMaterialStockOpnameViewColumns: ReadonlyArray<Column<Product>> = [
     id: 'qty_after',
     Cell: ({...props}) => (
       <label>
-        {props.data[props.row.index]?.qty_after}&nbsp;{props.data[props.row.index]?.unit_name}
+        {props.data[props.row.index]?.qty_after}&nbsp;
+        {props.data[props.row.index]?.unit_name_selected}
       </label>
     ),
   },
