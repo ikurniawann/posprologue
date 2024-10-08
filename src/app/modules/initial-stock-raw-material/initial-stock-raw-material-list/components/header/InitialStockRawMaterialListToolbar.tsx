@@ -1,16 +1,16 @@
-import { QUERIES } from '@/_metronic/helpers'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { useSwal } from '@/app/core/SwalProvider'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { removeDots } from '@/app/utils'
-import { useEffect, useMemo, useState } from 'react'
-import { QueryClient } from 'react-query'
-import { useProductPrice } from '../../../core/PriceProvider'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { InitialStockRawMaterialListFilter } from './InitialStockRawMaterialListFilter'
-import { createInitialStockRawMaterial, updateInitialStockRawMaterial } from '../../../core/_requests'
+import {QUERIES} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {useSwal} from '@/app/core/SwalProvider'
+import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {removeDots} from '@/app/utils'
+import {useEffect, useMemo, useState} from 'react'
+import {QueryClient} from 'react-query'
+import {useProductPrice} from '../../../core/PriceProvider'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {InitialStockRawMaterialListFilter} from './InitialStockRawMaterialListFilter'
+import {createInitialStockRawMaterial, updateInitialStockRawMaterial} from '../../../core/_requests'
 
 const InitialStockRawMaterialListToolbar = () => {
   const queryClient = new QueryClient()
@@ -97,10 +97,11 @@ const InitialStockRawMaterialListToolbar = () => {
               unit_small_name: x.small_unit_name,
               price: parseInt(removeDots(x.price?.toString())),
               value: parseInt(x.minimal_stock),
-              note: "",
-              action: "Stock Opname",
+              note: '',
+              action: 'Initial Stock',
             }
-          })}
+          }),
+        }
 
         const resCreate = await createInitialStockRawMaterial(createBody)
         if (resCreate?.response?.code !== RESP.SUCCESS) {
@@ -128,7 +129,7 @@ const InitialStockRawMaterialListToolbar = () => {
             }
           }),
         }
-        console.log(updateBody);
+        console.log(updateBody)
         // const resUpdate = await updateInitialStockRawMaterial(updateBody)
         // if (resUpdate?.response?.code !== RESP.SUCCESS) {
         //   isUpdateSuccess = false
@@ -246,5 +247,4 @@ const InitialStockRawMaterialListToolbar = () => {
   )
 }
 
-export { InitialStockRawMaterialListToolbar }
-
+export {InitialStockRawMaterialListToolbar}

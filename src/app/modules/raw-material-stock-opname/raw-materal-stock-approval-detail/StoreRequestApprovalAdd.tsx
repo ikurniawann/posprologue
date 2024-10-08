@@ -394,7 +394,7 @@ const StoreRequestApprovalAdd = () => {
             }
 
             // await updateStoreRequest(body)
-            navigate('/raw-material/store-request/approval/list')
+            navigate('/raw-material/stock-raw-material/approval/list')
             return
           }
 
@@ -443,7 +443,7 @@ const StoreRequestApprovalAdd = () => {
               status_store_request: 'Rejected',
             }
             // await updateStoreRequest(body)
-            navigate('/raw-material/store-request/approval/list')
+            navigate('/raw-material/stock-raw-material/approval/list')
             return
           }
 
