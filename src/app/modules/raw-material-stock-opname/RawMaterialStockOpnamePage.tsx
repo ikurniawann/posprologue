@@ -2,7 +2,8 @@ import {PageLink, PageTitle} from '@/_metronic/layout/core'
 import {Navigate, Outlet, Route, Routes} from 'react-router-dom'
 import {RawMaterialStockOpnameListWrapper} from './raw-material-stock-opname-list/RawMaterialStockOpnameList'
 import RawMaterialStockOpnameDetailWrapper from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-detail/RawMaterialStockOpnameDetail'
-import { RawMaterialStockOpnameApprovalListWrapper } from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-approval-list/RawMaterialStockOpnameApprovalList'
+import {RawMaterialStockOpnameApprovalListWrapper} from '@/app/modules/raw-material-stock-opname/raw-material-stock-opname-approval-list/RawMaterialStockOpnameApprovalList'
+import {StoreRequestApprovalAddWrapper} from './raw-materal-stock-approval-detail/StoreRequestApprovalAdd'
 
 const rawMaterialStockBreadcrumbs: Array<PageLink> = [
   {
@@ -20,7 +21,6 @@ const rawMaterialStockBreadcrumbs: Array<PageLink> = [
 ]
 
 const RawMaterialStockOpnameOpnamePage = () => {
-
   return (
     <Routes>
       <Route element={<Outlet />}>
@@ -69,6 +69,39 @@ const RawMaterialStockOpnameOpnamePage = () => {
             </>
           }
         />
+        {/* <Route
+          path='/stock-raw-material/approval/add'
+          element={
+            <>
+              <PageTitle breadcrumbs={rawMaterialStockBreadcrumbs}>
+                Add Approval Stock Opname Raw Material
+              </PageTitle>
+              <StoreRequestApprovalAddWrapper />
+            </>
+          }
+        /> */}
+        <Route
+          path='/stock-raw-material/approval/detail/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={rawMaterialStockBreadcrumbs}>
+                Approval Stock Opname Raw Material Detail
+              </PageTitle>
+              <StoreRequestApprovalAddWrapper />
+            </>
+          }
+        />
+        {/* <Route
+          path='/stock-raw-material/approval/edit/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={rawMaterialStockBreadcrumbs}>
+                Edit Approval Stock Opname Raw Material
+              </PageTitle>
+              <StoreRequestApprovalAddWrapper />
+            </>
+          }
+        /> */}
         <Route index element={<Navigate to='/raw-material/stock-raw-material/stock-opname' />} />
       </Route>
     </Routes>

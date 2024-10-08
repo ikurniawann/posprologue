@@ -1,5 +1,5 @@
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 
 export type FilterStoreRequestApproval = {
   set_outlet_id?: boolean
@@ -19,71 +19,75 @@ export type FilterStoreRequestApproval = {
 
 // PO Request Approval
 export interface StoreRequestApproval {
-  id?: string;
-  user?: User;
-  outlet?: Outlet;
-  activity_type?: string;
-  request_value_data?: RequestValueData;
-  user_requester?: Outlet;
-  reference_document?: string;
-  remarks?: string;
-  upload_file_url?: string;
-  status?: string;
-  created_at?: Date;
+  id?: string
+  user?: User
+  outlet?: Outlet
+  activity_type?: string
+  request_value_data?: RequestValueData
+  user_requester?: Outlet
+  reference_document?: string
+  remarks?: string
+  upload_file_url?: string
+  status?: string
+  created_at?: Date
 }
 
 export interface Outlet {
-  id?: string;
-  name?: string;
+  id?: string
+  name?: string
 }
 
 export interface RequestValueData {
-  guid?: string;
-  store_request_number?: string;
-  outlet_id?: string;
-  outlet_name?: string;
-  pic_request_id?: string;
-  pic_request_name?: string;
-  request_date?: Date;
-  transfer_date?: null;
-  received_date?: null;
-  subtotal?: number;
-  status_store_request?: string;
-  remark?: string;
-  upload_file_url?: string;
-  detail?: Detail[];
-  created_at?: Date;
-  created_by?: string;
-  updated_at?: null;
-  updated_by?: null;
+  guid?: string
+  store_request_number?: string
+  outlet_id?: string
+  outlet_name?: string
+  pic_request_id?: string
+  pic_request_name?: string
+  request_date?: Date
+  transfer_date?: null
+  received_date?: null
+  subtotal?: number
+  status_store_request?: string
+  remark?: string
+  upload_file_url?: string
+  detail?: Detail[]
+  created_at?: Date
+  created_by?: string
+  updated_at?: null
+  updated_by?: null
+  stock_opname_date?: string
 }
 
 export interface Detail {
-  store_request_detail_guid?: string;
-  store_request_id?: string;
-  raw_material_id?: string;
-  raw_material_name?: string;
-  unit_id?: string;
-  unit_name?: string;
-  unit_type?: string;
-  conversion?: number;
-  price?: number;
-  request?: number;
-  subtotal_request?: number;
-  transfer?: number;
-  subtotal_transfer?: number;
-  receive?: number;
-  subtotal_receive?: number;
-  created_at?: Date;
-  created_by?: string;
-  updated_at?: null;
-  updated_by?: null;
+  store_request_detail_guid?: string
+  store_request_id?: string
+  raw_material_id?: string
+  raw_material_name?: string
+  unit_id?: string
+  unit_name?: string
+  unit_type?: string
+  conversion?: number
+  price?: number
+  request?: number
+  subtotal_request?: number
+  transfer?: number
+  subtotal_transfer?: number
+  receive?: number
+  subtotal_receive?: number
+  created_at?: Date
+  created_by?: string
+  updated_at?: null
+  updated_by?: null
+  qty_before?: number
+  qty_after?: number
+  qty_difference?: number
 }
 
 export interface User {
-  id?: string;
-  name?: string;
-  job_title?: string;
+  id?: string
+  name?: string
+  job_title?: string
 }
 
 export type FilterRawMaterialPriceHasMapping = {
@@ -157,4 +161,4 @@ const initialFilter: BaseRequest<FilterStoreRequestApproval> = {
   sort: 'DESC',
 }
 
-export { initialFilter }
+export {initialFilter}
