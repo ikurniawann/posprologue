@@ -162,6 +162,7 @@ const RawMaterialStockOpnameApprovalListToolbar = () => {
           value={outletState}
           onChange={handleChangeFilter('outlet_id')}
           placeholder='Select Outlets'
+          isDisabled
         />
         {/* <Select
           styles={{

@@ -62,7 +62,7 @@ const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id, status}) => {
           <KTIcon iconName='eye' className='fs-3 text-info' />
         </a>
       </Link>
-      {status.toLowerCase() === 'waiting for approval' ? (
+      {/* {status.toLowerCase() === 'waiting for approval' ? (
         <div className='d-flex justify-content-end flex-shrink-0'>
           <button
             className='btn btn-bg-light btn-active-color-primary btn-sm me-5'
@@ -137,7 +137,7 @@ const RawMaterialStockOpnameApprovalActionsCell: FC<Props> = ({id, status}) => {
         </div>
       ) : (
         ''
-      )}
+      )} */}
       {/* end::Menu */}
     </>
   )
