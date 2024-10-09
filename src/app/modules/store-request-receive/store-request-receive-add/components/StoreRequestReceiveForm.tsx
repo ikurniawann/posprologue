@@ -735,7 +735,7 @@ const StoreRequestReceiveForm = () => {
           />
         </div>
         <div className='d-flex justify-content-end gap-3 mt-5'>
-          <Link to='/raw-material/store-request/request/list'>
+          <Link to='/raw-material/store-request/receive/list'>
             <a href='#' className='btn btn-light me-5'>
               {isReadOnly ? 'Back' : 'Cancel'}
             </a>

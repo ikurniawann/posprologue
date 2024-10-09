@@ -1,11 +1,11 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response';
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 
 export interface ApprovalLogUserRequest {
   outlet_id?: string
   workflow_id?: string
   request_value_id?: string
-  request_value_data?: any,
+  request_value_data?: any
   reference_document?: string
   remarks?: string
   status?: string
@@ -42,7 +42,7 @@ export type ApprovalLogUser = {
 }
 
 export type ApprovalLogUserUser = {
-  id?: string,
+  id?: string
   name?: string
   job_title?: string
 }
@@ -63,22 +63,22 @@ export const initialApprovalLoguser: ApprovalLogUser = {
   id: '',
   user: {
     id: '',
-    name: ''
+    name: '',
   },
   outlet: {
     id: '',
-    name: ''
+    name: '',
   },
   activity_type: '',
   request_value_data: null,
   user_requester: {
     id: '',
-    name: ''
+    name: '',
   },
   reference_document: '',
   remarks: '',
   status: '',
-  created_at: ''
+  created_at: '',
 }
 
 export const initialFilterApprovalLogUser: BaseRequest<FilterApprovalLogUser> = {
@@ -103,4 +103,3 @@ export const initialFilterApprovalLogUser: BaseRequest<FilterApprovalLogUser> = 
   order: 'created_at',
   sort: 'DESC',
 }
-
