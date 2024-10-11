@@ -337,13 +337,10 @@ const TransferRequestForm = () => {
       }
       setValues(detailData)
     } else {
-      if (
-        currentUser?.detail_data?.outlet?.outlet_id &&
-        currentUser?.detail_data?.outlet?.outlet_name
-      ) {
+      if (currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name) {
         const selected = {
-          label: currentUser?.detail_data?.outlet?.outlet_name,
-          value: currentUser?.detail_data?.outlet?.outlet_id,
+          label: currentUser?.detail_data?.outlet?.name,
+          value: currentUser?.detail_data?.outlet?.guid,
         }
         setFieldValue('outlet_request', selected)
         setFieldValue('pic', {
@@ -441,8 +438,8 @@ const TransferRequestForm = () => {
                     isValid={!Boolean(errors.outlet_request)}
                     isDisabled={
                       Boolean(
-                        currentUser?.detail_data?.outlet?.outlet_id &&
-                          currentUser?.detail_data?.outlet?.outlet_name
+                        currentUser?.detail_data?.outlet?.guid &&
+                          currentUser?.detail_data?.outlet?.name
                       ) || isReadOnly
                     }
                   />

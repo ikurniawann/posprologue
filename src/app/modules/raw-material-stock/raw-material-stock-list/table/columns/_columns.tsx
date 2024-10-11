@@ -119,28 +119,28 @@ const rawMaterialStockColumns: ReadonlyArray<Column<RawMaterialStock>> = [
       </div>
     ),
   },
-  {
-    Header: (props) => (
-      <RawMaterialStockCustomHeader
-        tableProps={props}
-        title='Status Stock'
-        className='min-w-125px pb-3'
-      />
-    ),
-    id: 'Status Stock',
-    Cell: ({...props}) => {
-      const isBelow = props.data[props.row.index].stock_status === 'Below Minimal'
-      return (
-        <div
-          className={`badge text-${isBelow ? 'danger' : 'success'} bg-light-${
-            isBelow ? 'danger' : 'success'
-          }`}
-        >
-          {props.data[props.row.index].stock_status}
-        </div>
-      )
-    },
-  },
+  // {
+  //   Header: (props) => (
+  //     <RawMaterialStockCustomHeader
+  //       tableProps={props}
+  //       title='Status Stock'
+  //       className='min-w-125px pb-3'
+  //     />
+  //   ),
+  //   id: 'Status Stock',
+  //   Cell: ({...props}) => {
+  //     const isBelow = props.data[props.row.index].stock_status === 'Below Minimal'
+  //     return (
+  //       <div
+  //         className={`badge text-${isBelow ? 'danger' : 'success'} bg-light-${
+  //           isBelow ? 'danger' : 'success'
+  //         }`}
+  //       >
+  //         {props.data[props.row.index].stock_status}
+  //       </div>
+  //     )
+  //   },
+  // },
 ]
 
 export {rawMaterialStockColumns}

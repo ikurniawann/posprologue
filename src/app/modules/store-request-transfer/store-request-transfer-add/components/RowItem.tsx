@@ -1,13 +1,14 @@
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelectBody } from '@/_metronic/partials/content/dropdown-select/DropdownSelectBody'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { useSwal } from '@/app/core/SwalProvider'
-import { FieldArrayRenderProps, useFormikContext } from 'formik'
-import { uniqueId } from 'lodash'
-import { FC, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import { useRawMaterialForm } from '../../core/RawMaterialFormProvider'
-import { DropdownRawMaterialPriceHasMapping } from './DropdownRawMaterialPriceHasMapping'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownSelectBody} from '@/_metronic/partials/content/dropdown-select/DropdownSelectBody'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {useSwal} from '@/app/core/SwalProvider'
+import {FieldArrayRenderProps, useFormikContext} from 'formik'
+import {uniqueId} from 'lodash'
+import {FC, useMemo, useState} from 'react'
+import {useParams} from 'react-router-dom'
+import {useRawMaterialForm} from '../../core/RawMaterialFormProvider'
+import {DropdownRawMaterialPriceHasMapping} from './DropdownRawMaterialPriceHasMapping'
+import {formatRupiah} from '@/app/utils'
 
 type Props = {
   isReadOnly?: boolean
@@ -92,6 +93,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
             x.raw_material?.label
           ) : (
             <DropdownRawMaterialPriceHasMapping
+              isClearable={false}
               currentValue={x.raw_material}
               onValueChange={(newValue) => {
                 if (newValue) {
@@ -138,17 +140,18 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
             />
           )}
         </td>
-        <td className='min-w-200px'>
+        {/* <td className='min-w-200px'>
           {x &&
             x?.raw_material &&
             x?.raw_material?.category &&
             `${x?.raw_material?.category?.name}`}
-        </td>
+        </td> */}
         <td className='min-w-150px w-300px'>
           <>
             <div className='row'>
-              <div className='w-125px'>{`${x.quantity_request}`}</div>
-              <div className='w-175px'>{x.unit?.label}</div>
+              <div className='w-125px'>
+                {`${formatRupiah(x.quantity_request)}`}&nbsp;{x.unit?.label}
+              </div>
             </div>
           </>
         </td>
@@ -157,21 +160,21 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
             <div className='row'>
               <div className='w-125px '>
                 {isReadOnly ? (
-                  `${x.quantity_transfer}`
+                  `${formatRupiah(x.quantity_transfer)} ${x.unit?.label}`
                 ) : (
                   <InputGroup
                     placeholder='Qty'
                     value={values.details[i].quantity_transfer}
-                    onChange={(e)=> {
+                    onChange={(e) => {
                       let qty = parseInt(e.target.value ?? '0')
-                      if(qty > x.quantity_request){
+                      if (qty > x.quantity_request) {
                         qty = x.quantity_request
                       }
 
-                      if(isNaN(qty)){
+                      if (isNaN(qty)) {
                         qty = 0
                       }
-                      
+
                       setFieldValue(`details.[${i}].quantity_transfer`, qty)
                     }}
                     readOnly={!Boolean(x.raw_material)}
@@ -179,15 +182,14 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
                 )}
               </div>
               <div className='w-175px align-self-center'>
-                {data?.status_transfer === 'Request' || isReadOnly ? (
-                  x.unit?.label
-                ) : (
+                {data?.status_transfer === 'Request' || isReadOnly ? null : (
                   <DropdownSelectBody
                     options={unit}
                     value={x.unit || undefined}
                     onChange={onChangeSelected('unit')}
                     placeholder='Select Unit'
-                    isDisabled={!Boolean(x.raw_material)}
+                    // isDisabled={!Boolean(x.raw_material)}
+                    isDisabled
                   />
                 )}
               </div>
@@ -209,5 +211,4 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, data}) => {
   )
 }
 
-export { RowItem }
-
+export {RowItem}

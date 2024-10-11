@@ -1,17 +1,17 @@
-import { MenuComponent } from '@/_metronic/assets/ts/components'
-import { KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {MenuComponent} from '@/_metronic/assets/ts/components'
+import {KTIcon} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useAuth } from '@/app/modules/auth'
+import {useAuth} from '@/app/modules/auth'
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
+import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../../core/QueryResponseProvider'
-import { initialFilter } from '../../../core/_models'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../../core/QueryResponseProvider'
+import {initialFilter} from '../../../core/_models'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 
 const optionsStatus = [
   {value: 'Draft Request', label: 'Draft Request'},
@@ -37,32 +37,29 @@ const TransferListFilter = () => {
 
   useEffect(() => {
     MenuComponent.reinitialization()
-    if (
-        currentUser?.detail_data?.outlet?.outlet_id &&
-        currentUser?.detail_data?.outlet?.outlet_name
-    ) {
+    if (currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name) {
       setFilterValue({
         ...initialFilter.filter,
-        outlet_request_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
+        outlet_request_guid: currentUser?.detail_data?.outlet?.guid
+          ? currentUser?.detail_data?.outlet?.guid
           : '',
-        set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
       })
       updateState({
         filter: {
           ...initialFilter.filter,
-          outlet_request_guid: currentUser?.detail_data?.outlet?.outlet_id
-            ? currentUser?.detail_data?.outlet?.outlet_id
+          outlet_request_guid: currentUser?.detail_data?.outlet?.guid
+            ? currentUser?.detail_data?.outlet?.guid
             : '',
-          set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+          set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
           set_status_transfer: true,
           status_transfer: ['Draft Request', 'Request', 'Rejected', 'In Process', 'Finished'],
         },
         ...updateState,
       })
       const selected = {
-        label: currentUser?.detail_data?.outlet?.outlet_name,
-        value: currentUser?.detail_data?.outlet?.outlet_id,
+        label: currentUser?.detail_data?.outlet?.name,
+        value: currentUser?.detail_data?.outlet?.guid,
       }
       setSelectedOutletRequest(selected)
     }
@@ -70,9 +67,7 @@ const TransferListFilter = () => {
 
   const resetData = () => {
     if (
-      !Boolean(
-        currentUser?.detail_data?.outlet?.outlet_name && currentUser?.detail_data?.outlet?.outlet_id
-      )
+      !Boolean(currentUser?.detail_data?.outlet?.name && currentUser?.detail_data?.outlet?.guid)
     ) {
       setSelectedOutletRequest(null)
     }
@@ -85,19 +80,19 @@ const TransferListFilter = () => {
 
     setFilterValue({
       ...initialFilter.filter,
-      outlet_request_guid: currentUser?.detail_data?.outlet?.outlet_id
-        ? currentUser?.detail_data?.outlet?.outlet_id
+      outlet_request_guid: currentUser?.detail_data?.outlet?.guid
+        ? currentUser?.detail_data?.outlet?.guid
         : '',
-      set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+      set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
     })
 
     updateState({
       filter: {
         ...initialFilter.filter,
-        outlet_request_guid: currentUser?.detail_data?.outlet?.outlet_id
-          ? currentUser?.detail_data?.outlet?.outlet_id
+        outlet_request_guid: currentUser?.detail_data?.outlet?.guid
+          ? currentUser?.detail_data?.outlet?.guid
           : '',
-        set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.outlet_id),
+        set_outlet_request_guid: Boolean(currentUser?.detail_data?.outlet?.guid),
         set_status_transfer: true,
         status_transfer: ['Draft Request', 'Request', 'Rejected', 'In Process', 'Finished'],
       },
@@ -387,5 +382,4 @@ const TransferListFilter = () => {
   )
 }
 
-export { TransferListFilter }
-
+export {TransferListFilter}

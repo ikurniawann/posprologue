@@ -1,5 +1,6 @@
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import moment from 'moment'
 
 export type FilterRawMaterialStockOpname = {
   set_stock_opname_number?: boolean
@@ -83,6 +84,8 @@ export type RawMaterialStockOpnameDetail = {
   raw_material_category?: string
   raw_category_name?: string
   unit_wording?: string
+  small_unit_name?: string
+  large_unit_name?: string
 }
 
 export type RawMaterialQueryResponse = BaseResponse<Array<RawMaterialStockOpname>>
@@ -110,7 +113,7 @@ export const initialRawMaterialStockOpname: RawMaterialStockOpname = {
       stock_opname_id: '36c532f5-0a38-4ffc-a75b-fb5015c7d0f1',
       amount_difference: -32000,
       raw_material_name: 'Raw Material 2',
-      stock_opname_detail_guid: 'afef9134-7aaa-4b7d-9f2f-bafa15977b91'
+      stock_opname_detail_guid: 'afef9134-7aaa-4b7d-9f2f-bafa15977b91',
     },
     {
       price: 16123.08,
@@ -132,8 +135,8 @@ export const initialRawMaterialStockOpname: RawMaterialStockOpname = {
       stock_opname_id: '36c532f5-0a38-4ffc-a75b-fb5015c7d0f1',
       amount_difference: 806154,
       raw_material_name: 'Raw Material 1',
-      stock_opname_detail_guid: '9a2c7204-8539-40dd-9075-0b620248df26'
-    }
+      stock_opname_detail_guid: '9a2c7204-8539-40dd-9075-0b620248df26',
+    },
   ],
   remark: 'Remark Test',
   outlet_id: '519d2dd4-617b-400d-96fd-9969b20157eb',
@@ -158,16 +161,16 @@ export const initialFilter: BaseRequest<FilterRawMaterialStockOpname> = {
     outlet_id: '',
     set_raw_material_id: false,
     raw_material_id: '',
-    set_created_at: false,
-    created_at_from: '',
-    created_at_to: '',
+    set_created_at: true,
+    created_at_from: moment().startOf('month').format(moment.HTML5_FMT.DATE),
+    created_at_to: moment().endOf('d').format(moment.HTML5_FMT.DATE),
     set_created_by: false,
     created_by_guid: '',
     created_by: '',
     set_stock_opname_status: false,
     stock_opname_status: [],
     set_remark: false,
-    remark: ''
+    remark: '',
   },
   limit: 10,
   page: 1,
@@ -178,7 +181,7 @@ export const initialFilter: BaseRequest<FilterRawMaterialStockOpname> = {
 export const initialFilterDetail: BaseRequest<FilterRawMaterialStockOpnameDetail> = {
   filter: {
     set_stock_opname_id: false,
-    stock_opname_id: "",
+    stock_opname_id: '',
     set_stock_opname_number: false,
     stock_opname_number: '',
     set_raw_material_id: false,
@@ -186,12 +189,10 @@ export const initialFilterDetail: BaseRequest<FilterRawMaterialStockOpnameDetail
     set_raw_material_name: false,
     raw_material_name: '',
     set_reason: false,
-    reason: ''
+    reason: '',
   },
   limit: 10000,
   page: 1,
   order: 'created_at',
   sort: 'DESC',
 }
-
-

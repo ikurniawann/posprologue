@@ -1,9 +1,9 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { KTIcon, useDebounce } from '@/_metronic/helpers'
-import { useAuth } from '@/app/modules/auth'
-import { useEffect, useState } from 'react'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
+import {KTIcon, useDebounce} from '@/_metronic/helpers'
+import {useAuth} from '@/app/modules/auth'
+import {useEffect, useState} from 'react'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 
 const TransferListSearchComponent = () => {
   const {updateState, state} = useQueryRequest()
@@ -77,7 +77,7 @@ const TransferListSearchComponent = () => {
           value={state.filter?.transfer_number}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <FilterDropdownOutlet
+        {/* <FilterDropdownOutlet
           placeholder='Select Outlet Request'
           currentValue={selectedOutletRequest || null}
           onValueChange={(newValue) => {
@@ -87,11 +87,10 @@ const TransferListSearchComponent = () => {
             currentUser?.detail_data?.outlet?.outlet_id &&
               currentUser?.detail_data?.outlet?.outlet_name
           )}
-        />
+        /> */}
       </div>
     </div>
   )
 }
 
-export { TransferListSearchComponent }
-
+export {TransferListSearchComponent}
