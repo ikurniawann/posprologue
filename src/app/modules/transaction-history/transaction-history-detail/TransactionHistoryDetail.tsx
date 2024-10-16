@@ -1,23 +1,23 @@
-import {KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
-import {getTransactionById} from '../transaction-history-list/core/_requests'
-import {useQuery} from 'react-query'
-import {useNavigate, useParams} from 'react-router-dom'
-import {HistoryItemTable} from './history-item-table/HistoryItemTable'
-import {useEffect, useState} from 'react'
-import {TransactionDetail} from '../transaction-history-list/core/_models'
+import { KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl } from '@/_metronic/helpers'
+import { getTransactionById } from '../transaction-history-list/core/_requests'
+import { useQuery } from 'react-query'
+import { useNavigate, useParams } from 'react-router-dom'
+import { HistoryItemTable } from './history-item-table/HistoryItemTable'
+import { useEffect, useState } from 'react'
+import { TransactionDetail } from '../transaction-history-list/core/_models'
 import moment from 'moment'
-import {IntlProvider, FormattedNumber} from 'react-intl'
-import {capitalizeEachWord} from '@/app/utils'
+import { IntlProvider, FormattedNumber } from 'react-intl'
+import { capitalizeEachWord } from '@/app/utils'
 import clsx from 'clsx'
 
 const TransactionHistoryDetail = () => {
-  const {id} = useParams()
+  const { id } = useParams()
   const navigate = useNavigate()
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [transactionDetail, setTransactionDetail] = useState<TransactionDetail>()
 
-  const {data: response} = useQuery(
+  const { data: response } = useQuery(
     `${QUERIES.TRANSACTION_HISTORY_LIST}-transaction-${id}`,
     () => {
       return getTransactionById(id)
@@ -190,8 +190,8 @@ const TransactionHistoryDetail = () => {
                     {/*begin::Sidebar*/}
                     <div className='m-0 mt-12'>
                       {/*begin::Section*/}
-                      <div className='row gap-5'>
-                        <div className='col-lg-8'>
+                      <div className='row'>
+                        <div className='col-md-8'>
                           {/*end::Label*/}
                           <div className='fw-semibold fs-6 text-gray-600 mb-1'>Notes:</div>
                           {/*end::Label*/}
@@ -201,7 +201,7 @@ const TransactionHistoryDetail = () => {
                           </div>
                           {/*end::Col*/}
                         </div>
-                        <div className='col-lg-4'>
+                        <div className='col-md-4'>
                           <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten'>
                             {/*begin::Item*/}
                             <div className='d-flex flex-stack mb-3'>
