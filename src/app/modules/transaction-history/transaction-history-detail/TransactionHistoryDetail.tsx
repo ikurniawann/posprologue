@@ -1,4 +1,4 @@
-import {KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
+import {DATE_FORMAT, KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
 import {getTransactionById} from '../transaction-history-list/core/_requests'
 import {useQuery} from 'react-query'
 import {useNavigate, useParams} from 'react-router-dom'
@@ -286,7 +286,9 @@ const TransactionHistoryDetail = () => {
                               <div className='text-end fw-bold fs-3 text-gray-800'>
                                 {transactionDetail?.transaction_payment
                                   ?.reduce((list: any[], item) => {
-                                    list.push(item?.payment_channel_name)
+                                    const methodName = item?.payment_method_name
+                                    const method = `${methodName} - ${item?.payment_channel_name}`
+                                    list.push(method)
                                     return list
                                   }, [])
                                   .join(', ')}
@@ -294,6 +296,22 @@ const TransactionHistoryDetail = () => {
                               {/*end::Label*/}
                             </div>
                             {/*end::Item*/}
+                            {transactionDetail?.transaction_payment?.map((x) => {
+                              if (x?.payment_at) {
+                                return (
+                                  <div
+                                    className='d-flex flex-column'
+                                    key={`payment-${x.payment_at}`}
+                                  >
+                                    <p className='mb-0'>
+                                      {moment(x?.payment_at).format(DATE_FORMAT.FULL_HUMAN_DATE)}
+                                    </p>
+                                  </div>
+                                )
+                              }
+
+                              return null
+                            })}
                           </div>
                         </div>
                       </div>
