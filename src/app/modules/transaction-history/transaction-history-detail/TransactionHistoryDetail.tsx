@@ -190,8 +190,8 @@ const TransactionHistoryDetail = () => {
                     {/*begin::Sidebar*/}
                     <div className='m-0 mt-12'>
                       {/*begin::Section*/}
-                      <div className='row gap-5'>
-                        <div className='col-lg-8'>
+                      <div className='row'>
+                        <div className='col-md-8'>
                           {/*end::Label*/}
                           <div className='fw-semibold fs-6 text-gray-600 mb-1'>Notes:</div>
                           {/*end::Label*/}
@@ -201,7 +201,7 @@ const TransactionHistoryDetail = () => {
                           </div>
                           {/*end::Col*/}
                         </div>
-                        <div className='col-lg-4'>
+                        <div className='col-md-4'>
                           <div className='d-print-none border border-dashed border-gray-300 card-rounded min-w-md-350px p-9 bg-lighten'>
                             {/*begin::Item*/}
                             <div className='d-flex flex-stack mb-3'>
