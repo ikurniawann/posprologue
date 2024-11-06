@@ -9,14 +9,18 @@ import {
 } from '@/_metronic/helpers'
 import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
 import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
-import { FilterProductPrice, initialFilterProductPrice, ProductPrice } from './_models'
-import { useProductPriceRequest } from './ProductPriceRequestProvider'
-import { getProductPrices } from './_requests'
+import {FilterProductPrice, initialFilterProductPrice, ProductPrice} from './_models'
+import {useProductPriceRequest} from './ProductPriceRequestProvider'
+import {getProductPrices} from './_requests'
 
 /**
  * Begin: Initial Values
  */
-export const initialProductPriceResponse = {refetch: () => {}, isLoading: false, request: initialFilterProductPrice}
+export const initialProductPriceResponse = {
+  refetch: () => {},
+  isLoading: false,
+  request: initialFilterProductPrice,
+}
 
 /**
  * Begin: Response Context
@@ -60,11 +64,18 @@ const ProductPriceResponseProvider: FC<WithChildren> = ({children}) => {
     () => {
       return getProductPrices(request)
     },
-    {cacheTime: 0, keepPreviousData: true, refetchOnWindowFocus: false}
+    {
+      cacheTime: 0,
+      keepPreviousData: true,
+      refetchOnWindowFocus: false,
+      enabled: Boolean(request?.filter?.outlet_id),
+    }
   )
 
   return (
-    <ProductPriceResponseContext.Provider value={{isLoading: isFetching, refetch, response, request}}>
+    <ProductPriceResponseContext.Provider
+      value={{isLoading: isFetching, refetch, response, request}}
+    >
       {children}
     </ProductPriceResponseContext.Provider>
   )
