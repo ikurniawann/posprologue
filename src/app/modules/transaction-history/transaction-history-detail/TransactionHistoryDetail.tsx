@@ -1,23 +1,23 @@
-import { KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl } from '@/_metronic/helpers'
-import { getTransactionById } from '../transaction-history-list/core/_requests'
-import { useQuery } from 'react-query'
-import { useNavigate, useParams } from 'react-router-dom'
-import { HistoryItemTable } from './history-item-table/HistoryItemTable'
-import { useEffect, useState } from 'react'
-import { TransactionDetail } from '../transaction-history-list/core/_models'
+import {DATE_FORMAT, KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
+import {getTransactionById} from '../transaction-history-list/core/_requests'
+import {useQuery} from 'react-query'
+import {useNavigate, useParams} from 'react-router-dom'
+import {HistoryItemTable} from './history-item-table/HistoryItemTable'
+import {useEffect, useState} from 'react'
+import {TransactionDetail} from '../transaction-history-list/core/_models'
 import moment from 'moment'
-import { IntlProvider, FormattedNumber } from 'react-intl'
-import { capitalizeEachWord } from '@/app/utils'
+import {IntlProvider, FormattedNumber} from 'react-intl'
+import {capitalizeEachWord} from '@/app/utils'
 import clsx from 'clsx'
 
 const TransactionHistoryDetail = () => {
-  const { id } = useParams()
+  const {id} = useParams()
   const navigate = useNavigate()
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [transactionDetail, setTransactionDetail] = useState<TransactionDetail>()
 
-  const { data: response } = useQuery(
+  const {data: response} = useQuery(
     `${QUERIES.TRANSACTION_HISTORY_LIST}-transaction-${id}`,
     () => {
       return getTransactionById(id)
@@ -283,17 +283,33 @@ const TransactionHistoryDetail = () => {
                               <div className='fw-semibold pe-10 text-gray-600 fs-4'>Method</div>
                               {/*end::Code*/}
                               {/*begin::Label*/}
-                              <div className='text-end fw-bold fs-3 text-gray-800'>
+                              {/* <div className='text-end fw-bold fs-3 text-gray-800'>
                                 {transactionDetail?.transaction_payment
                                   ?.reduce((list: any[], item) => {
-                                    list.push(item?.payment_channel_name)
+                                    const methodName = item?.payment_method_name
+                                    const method = `${methodName} - ${item?.payment_channel_name}`
+                                    list.push(method)
                                     return list
                                   }, [])
                                   .join(', ')}
-                              </div>
+                              </div> */}
                               {/*end::Label*/}
                             </div>
                             {/*end::Item*/}
+                            {transactionDetail?.transaction_payment?.map((x) => {
+                              return (
+                                <div className='d-flex flex-stack fs-4'>
+                                  <span className='fw-bold text-primary'>
+                                    {x?.payment_method_name} - {x?.payment_method_name}
+                                  </span>
+                                  <span className='fw-bold text-end'>
+                                    {moment(x?.payment_at).format(DATE_FORMAT.HUMAN_DATE)}
+                                    <br />
+                                    {moment(x.payment_at).format(DATE_FORMAT.TIME_FULL)}
+                                  </span>
+                                </div>
+                              )
+                            })}
                           </div>
                         </div>
                       </div>
