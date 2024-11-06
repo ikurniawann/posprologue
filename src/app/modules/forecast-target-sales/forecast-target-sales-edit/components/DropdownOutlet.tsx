@@ -1,12 +1,12 @@
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
 import {
   DropdownSelectAsyncPaginate,
   OptionType,
 } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterOutlet } from '@/app/modules/outlet/core/_models'
-import { getOutlets } from '@/app/modules/outlet/core/_requests'
-import { FC, FocusEventHandler, useEffect, useState } from 'react'
-import { MultiValue } from 'react-select'
+import {FilterOutlet} from '@/app/modules/outlet/core/_models'
+import {getOutlets} from '@/app/modules/outlet/core/_requests'
+import {FC, FocusEventHandler, useEffect, useState} from 'react'
+import {MultiValue} from 'react-select'
 
 type Props = {
   currentValue: OptionType | MultiValue<OptionType> | null
@@ -16,6 +16,7 @@ type Props = {
   isDisabled?: boolean
   errorMessage?: string
   label?: string
+  showLabel?: boolean
 }
 
 const DropdownOutlet: FC<Props> = ({
@@ -26,6 +27,7 @@ const DropdownOutlet: FC<Props> = ({
   errorMessage,
   label,
   isDisabled = false,
+  showLabel = true,
 }) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
 
@@ -79,9 +81,11 @@ const DropdownOutlet: FC<Props> = ({
 
   return (
     <div className='col-12'>
-      <label htmlFor='category-select' className='required form-label'>
-        {label}
-      </label>
+      {showLabel && (
+        <label htmlFor='category-select' className='required form-label'>
+          {label}
+        </label>
+      )}
       <DropdownSelectAsyncPaginate
         key={'outlet'}
         placeholder={`Select ${label}`}
@@ -96,5 +100,4 @@ const DropdownOutlet: FC<Props> = ({
   )
 }
 
-export { DropdownOutlet }
-
+export {DropdownOutlet}
