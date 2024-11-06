@@ -283,7 +283,7 @@ const TransactionHistoryDetail = () => {
                               <div className='fw-semibold pe-10 text-gray-600 fs-4'>Method</div>
                               {/*end::Code*/}
                               {/*begin::Label*/}
-                              <div className='text-end fw-bold fs-3 text-gray-800'>
+                              {/* <div className='text-end fw-bold fs-3 text-gray-800'>
                                 {transactionDetail?.transaction_payment
                                   ?.reduce((list: any[], item) => {
                                     const methodName = item?.payment_method_name
@@ -292,25 +292,23 @@ const TransactionHistoryDetail = () => {
                                     return list
                                   }, [])
                                   .join(', ')}
-                              </div>
+                              </div> */}
                               {/*end::Label*/}
                             </div>
                             {/*end::Item*/}
                             {transactionDetail?.transaction_payment?.map((x) => {
-                              if (x?.payment_at) {
-                                return (
-                                  <div
-                                    className='d-flex flex-column'
-                                    key={`payment-${x.payment_at}`}
-                                  >
-                                    <p className='mb-0'>
-                                      {moment(x?.payment_at).format(DATE_FORMAT.FULL_HUMAN_DATE)}
-                                    </p>
-                                  </div>
-                                )
-                              }
-
-                              return null
+                              return (
+                                <div className='d-flex flex-stack fs-4'>
+                                  <span className='fw-bold text-primary'>
+                                    {x?.payment_method_name} - {x?.payment_method_name}
+                                  </span>
+                                  <span className='fw-bold text-end'>
+                                    {moment(x?.payment_at).format(DATE_FORMAT.HUMAN_DATE)}
+                                    <br />
+                                    {moment(x.payment_at).format(DATE_FORMAT.TIME_FULL)}
+                                  </span>
+                                </div>
+                              )
                             })}
                           </div>
                         </div>

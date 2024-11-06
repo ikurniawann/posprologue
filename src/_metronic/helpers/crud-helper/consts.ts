@@ -98,6 +98,7 @@ const DATE_FORMAT = {
   DATE_TIME: 'yyyy-MM-DD HH:mm:ss',
   ONLY_DATE: 'yyyy-MM-DD',
   ONLY_TIME: 'HH:mm',
+  TIME_FULL: 'HH:mm:ss',
   HUMAN_DATE: 'DD MMMM yyyy',
   FULL_HUMAN_DATE: 'DD MMMM yyyy HH:mm:ss',
 }
