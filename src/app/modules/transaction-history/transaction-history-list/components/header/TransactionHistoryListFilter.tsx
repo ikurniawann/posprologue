@@ -1,18 +1,19 @@
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { useAuth } from '@/app/modules/auth'
+import {useAuth} from '@/app/modules/auth'
 import clsx from 'clsx'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
+import {useEffect, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../core/QueryRequestProvider'
-import { useQueryResponse } from '../../core/QueryResponseProvider'
-import { initialFilter } from '../../core/_models'
-import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { TransactionHistoryListExport } from './TransactionHistoryListExport'
+import {MenuComponent} from '../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../core/QueryRequestProvider'
+import {useQueryResponse} from '../../core/QueryResponseProvider'
+import {initialFilter} from '../../core/_models'
+import {FilterDropdownOutlet} from './FilterDropdownOutlet'
+import {TransactionHistoryListExport} from './TransactionHistoryListExport'
+import {DropdownOutlet} from '@/app/modules/forecast-target-sales/forecast-target-sales-edit/components/DropdownOutlet'
 
 const optionsStatus = [
   {value: 'Awaiting Payment', label: 'Awaiting Payment'},
@@ -181,7 +182,7 @@ const TransactionHistoryListFilter = () => {
         Filter
       </button>
       {/* Export Button */}
-      <TransactionHistoryListExport filter={filterValue!}/>
+      <TransactionHistoryListExport filter={filterValue!} />
       <div
         className='menu menu-sub menu-sub-dropdown w-300px w-md-325px w-lg-600px'
         data-kt-menu='true'
@@ -194,10 +195,10 @@ const TransactionHistoryListFilter = () => {
         <div className='px-7 py-5' data-kt-user-table-filter='form'>
           <PropagateWrapper>
             <div className='row'>
-               <div className='col-6'>
+              <div className='col-6'>
                 <div className='mb-10'>
                   <label className='form-label fs-6 fw-bold'>Outlet:</label>
-                  <FilterDropdownOutlet
+                  {/* <FilterDropdownOutlet
                     placeholder='Select Outlet'
                     currentValue={selectedOutletRequest || null}
                     onValueChange={(newValue) => {
@@ -206,9 +207,22 @@ const TransactionHistoryListFilter = () => {
                         ...filterValue,
                         param_outlet_guid: newValue ? newValue.value : '',
                       })
-                    } } 
-                    isDisabled={false}                 
-                     />
+                    }}
+                    isDisabled={false}
+                  /> */}
+                  <DropdownOutlet
+                    label='Outlet'
+                    showLabel={false}
+                    currentValue={selectedOutletRequest || null}
+                    onBlur={() => {}}
+                    onValueChange={(newValue) => {
+                      setSelectedOutletRequest(newValue)
+                      setFilterValue({
+                        ...filterValue,
+                        param_outlet_guid: newValue ? newValue.value : '',
+                      })
+                    }}
+                  />
                 </div>
               </div>
 
@@ -408,5 +422,4 @@ const TransactionHistoryListFilter = () => {
   )
 }
 
-export { TransactionHistoryListFilter }
-
+export {TransactionHistoryListFilter}

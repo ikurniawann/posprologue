@@ -8,6 +8,7 @@ import {FilterDropdownOutlet} from './FilterDropdownOutlet'
 import {useSwal} from '@/app/core/SwalProvider'
 import {useAuth} from '@/app/modules/auth'
 import {useQueryClient} from 'react-query'
+import {DropdownOutlet} from '@/app/modules/forecast-target-sales/forecast-target-sales-edit/components/DropdownOutlet'
 
 const ProductPriceListSearchComponent = () => {
   const queryClient = useQueryClient()
@@ -57,9 +58,10 @@ const ProductPriceListSearchComponent = () => {
     <>
       <div className='card-title'>
         <div className='card-title min-w-125px'>
-          <FilterDropdownOutlet
+          <DropdownOutlet
+            showLabel={false}
+            onBlur={() => {}}
             currentValue={selectedOutlet}
-            isClearable={false}
             onValueChange={(newValue) => {
               setSelectedOutlet(newValue)
               setForm([])
@@ -67,7 +69,11 @@ const ProductPriceListSearchComponent = () => {
                 queryClient.invalidateQueries()
                 ref.current = null
                 updateState({
-                  filter: {...state.filter, set_outlet_id: newValue?.value ? true : false, outlet_id: newValue?.value ? newValue?.value : ''},
+                  filter: {
+                    ...state.filter,
+                    set_outlet_id: newValue?.value ? true : false,
+                    outlet_id: newValue?.value ? newValue?.value : '',
+                  },
                   ...updateState,
                 })
               }, 500)
