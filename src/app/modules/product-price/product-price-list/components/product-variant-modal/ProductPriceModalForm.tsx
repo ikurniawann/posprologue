@@ -240,7 +240,14 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
 
   useEffect(() => {
     if (selectedOutlet) {
-      updateState({...state, filter: {...state.filter, outlet_id: selectedOutlet?.value}})
+      updateState({
+        ...state,
+        filter: {
+          ...state.filter,
+          set_outlet_id: Boolean(selectedOutlet?.value),
+          outlet_id: selectedOutlet?.value,
+        },
+      })
     }
   }, [selectedOutlet])
 
