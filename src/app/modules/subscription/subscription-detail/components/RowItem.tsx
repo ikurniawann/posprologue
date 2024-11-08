@@ -7,19 +7,19 @@ import {uniqueId} from 'lodash'
 import {FC, useEffect, useMemo} from 'react'
 import {useParams} from 'react-router-dom'
 import {DropdownRawMaterial} from './DropdownRawMaterial'
-import { useProductProviderForm } from '@/app/modules/product-modifier/core/ProductModifierFormProvider'
-import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
-import { DropdownProductPrice } from '@/app/modules/subscription/subscription-detail/components/DropdownProductPrice'
+import {useProductProviderForm} from '@/app/modules/product-modifier/core/ProductModifierFormProvider'
+import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
+import {DropdownProductPrice} from '@/app/modules/subscription/subscription-detail/components/DropdownProductPrice'
 
 type ValueRange = {
-  minimum: number,
+  minimum: number
   maximum: number
 }
 
 type Props = {
   isReadOnly?: boolean
   arrayHelpers: FieldArrayRenderProps
-  index: number,
+  index: number
 }
 const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
@@ -69,7 +69,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
         product_variant_sku: '',
         sell_price: 0,
         qty: 0,
-        action: "create"
+        action: 'create',
       })
     }
     arrayHelpers.replace(i, {
@@ -77,7 +77,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
       product_variant_sku: x.product_variant_sku,
       sell_price: x.sell_price,
       qty: x.qty,
-      action: "delete"
+      action: 'delete',
     })
   }
 
@@ -93,6 +93,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
               <div className='d-flex'>
                 <div className='input-group'>
                   <DropdownProductPrice
+                    currentKey={`product-price-${i + 1}`}
                     onValueChange={(newValue) => {
                       if (newValue) {
                         setFieldValue(`details.[${i}].product_variant_sku`, newValue)
@@ -127,7 +128,10 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
                     onChange={(e) => {
                       try {
                         const numberQty = parseInt(removeDots(e.target.value?.toString()))
-                        setFieldValue(`details.[${i}].sell_price`, isNaN(numberQty) ? '' : numberQty)
+                        setFieldValue(
+                          `details.[${i}].sell_price`,
+                          isNaN(numberQty) ? '' : numberQty
+                        )
                       } catch (error) {
                         setFieldValue(`details.[${i}].sell_price`, '')
                       }
@@ -151,7 +155,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index}) => {
                     type='text'
                     name={`details.[${i}].qty`}
                     className={clsx('form-control', {
-                      'is-invalid': Boolean(errors?.details?.[i]?.qty)
+                      'is-invalid': Boolean(errors?.details?.[i]?.qty),
                     })}
                     aria-label='Quantity'
                     aria-describedby='qty'

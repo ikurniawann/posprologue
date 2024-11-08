@@ -21,9 +21,16 @@ type Props = {
   className?: string
   isDisabled?: boolean
   label?: string
+  currentKey?: string
 }
 
-const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisabled, label}) => {
+const DropdownProductPrice: FC<Props> = ({
+  currentValue,
+  onValueChange,
+  isDisabled,
+  label,
+  currentKey,
+}) => {
   const [_, onChange] = useState<OptionType | MultiValue<OptionType> | null>(currentValue || null)
   const {values} = useFormikContext<any>()
 
@@ -31,6 +38,10 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
 
   const loadOptionsProductPrice = async () => {
     try {
+      if (!values.sales_type || !values?.outlet) {
+        setOptions([])
+        return
+      }
       const body = {
         ...initialFilterProductPrice,
         filter: {
@@ -89,8 +100,9 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
 
   useEffect(() => {
     onValueChange(currentValue)
+    setOptions([])
     loadOptionsProductPrice()
-  }, [currentValue])
+  }, [currentValue, values?.sales_type, values?.outlet])
 
   return (
     <div className='col-12 mb-10'>
@@ -98,7 +110,8 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
         {label}
       </label>
       <DropdownSelect
-        key={'product'}
+        key={currentKey}
+        selectKey={currentKey}
         placeholder='Select Product'
         // loadOptions={loadOptions}
         options={options}
@@ -108,7 +121,7 @@ const DropdownProductPrice: FC<Props> = ({currentValue, onValueChange, isDisable
         isDisabled={isDisabled}
         isClearable
         menuPortalTarget={document.body}
-        // cacheUniqs={[values]}
+        // cacheUniqs={[values.sales_type]}
       />
     </div>
   )

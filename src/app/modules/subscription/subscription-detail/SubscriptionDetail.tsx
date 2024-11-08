@@ -157,17 +157,14 @@ const SubsscriptionDetail = () => {
     formik
 
   const hasOutlet = useMemo(
-    () =>
-      Boolean(
-        currentUser?.detail_data?.outlet?.outlet_id && currentUser?.detail_data?.outlet?.outlet_name
-      ),
+    () => Boolean(currentUser?.detail_data?.outlet?.guid && currentUser?.detail_data?.outlet?.name),
     [currentUser]
   )
 
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
+      setFieldValue('outlet', {label: outlet?.name, value: outlet?.guid})
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -244,6 +241,9 @@ const SubsscriptionDetail = () => {
                       label='Outlet'
                       onValueChange={(newValue) => {
                         setFieldValue('outlet', newValue)
+                        if (newValue?.value !== values?.outlet?.value) {
+                          setFieldValue('details', productModifierInitialValues?.details)
+                        }
                       }}
                       currentValue={values.outlet}
                       isDisabled={isReadOnly}
@@ -309,7 +309,7 @@ const SubsscriptionDetail = () => {
                         theme='snow'
                         value={values.body}
                         onChange={handleChange('body')}
-                        readOnly={isReadOnly}
+                        // readOnly={isReadOnly}
                         className='subscription-quill'
                         // onBlur={handleBlur('description')}
                       />
