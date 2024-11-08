@@ -1,35 +1,35 @@
-import { KTCard, KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { uniqueId, values } from 'lodash'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { DropdownOutlet } from './components/DropdownOutlet'
-import { DropdownSalesType } from './components/DropdownSalesType'
-import { DropdownRawMaterial } from './components/DropdownRawMaterial'
-import { DropdownSupplier } from './components/DropdownSupplier'
+import {KTCard, KTIcon} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {uniqueId, values} from 'lodash'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import {DropdownOutlet} from './components/DropdownOutlet'
+import {DropdownSalesType} from './components/DropdownSalesType'
+import {DropdownRawMaterial} from './components/DropdownRawMaterial'
+import {DropdownSupplier} from './components/DropdownSupplier'
 import * as Yup from 'yup'
-import { FieldArray, Form, Formik, FormikContext, FormikProvider, useFormik } from 'formik'
+import {FieldArray, Form, Formik, FormikContext, FormikProvider, useFormik} from 'formik'
 import moment from 'moment'
-import { formatRupiah, removeDots } from '@/app/utils'
-import { RowDetails } from './components/RowDetails'
-import { RESP, WORKFLOW } from '@/_metronic/helpers/network/network-consts'
-import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
+import {formatRupiah, removeDots} from '@/app/utils'
+import {RowDetails} from './components/RowDetails'
+import {RESP, WORKFLOW} from '@/_metronic/helpers/network/network-consts'
+import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
 import clsx from 'clsx'
-import { useAuth } from '../../auth'
-import { useSwal } from '@/app/core/SwalProvider'
-import { toast } from 'react-toastify'
-import { useDropzone } from 'react-dropzone'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { CvSection } from './components/CvSection'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
-import { format, resolve } from 'path'
+import {useAuth} from '../../auth'
+import {useSwal} from '@/app/core/SwalProvider'
+import {toast} from 'react-toastify'
+import {useDropzone} from 'react-dropzone'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {CvSection} from './components/CvSection'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
+import {format, resolve} from 'path'
 import ReactQuill from 'react-quill'
-import { createSubscription, updateSubscription } from '../core/_requests'
-import { watch } from 'fs'
-import { SubscriptionDetail } from '../core/_models'
+import {createSubscription, updateSubscription} from '../core/_requests'
+import {watch} from 'fs'
+import {SubscriptionDetail} from '../core/_models'
 
 const productModifierInitialValues = {
   outlet: null,
@@ -48,37 +48,37 @@ const productModifierInitialValues = {
     {
       product_variant_sku: '',
       sell_price: 0,
-      qty: 0
-    }
-  ]
+      qty: 0,
+    },
+  ],
 }
 
 const productModifierSchemes = Yup.object().shape({
   outlet: Yup.object().shape({
     label: Yup.string().required(),
-    value: Yup.string().required()
+    value: Yup.string().required(),
   }),
   name: Yup.string().required('Nama tidak boleh kosong'),
   images: Yup.string(),
-  body: Yup.string().required("Body tidak boleh kosong"),
-  benefit: Yup.string().required("Benefit tidak boleh kosong"),
-  price: Yup.number().required("Price tidak boleh kosong"),
-  discount: Yup.number().required("Discount tidak boleh kosong"),
-  sell_price: Yup.number().required("Sell Price tidak boleh kosong"),
-  expired_days: Yup.number().required("Expired Days tidak boleh kosong"),
-  is_include_tax: Yup.boolean().required("Is Include Tax tidak boleh kosong"),
-  is_include_service: Yup.boolean().required("Is Include Service tidak boleh kosong"),
-  is_active: Yup.boolean().required("Is Active tidak boleh kosong"),
+  body: Yup.string().required('Body tidak boleh kosong'),
+  benefit: Yup.string().required('Benefit tidak boleh kosong'),
+  price: Yup.number().required('Price tidak boleh kosong'),
+  discount: Yup.number().required('Discount tidak boleh kosong'),
+  sell_price: Yup.number().required('Sell Price tidak boleh kosong'),
+  expired_days: Yup.number().required('Expired Days tidak boleh kosong'),
+  is_include_tax: Yup.boolean().required('Is Include Tax tidak boleh kosong'),
+  is_include_service: Yup.boolean().required('Is Include Service tidak boleh kosong'),
+  is_active: Yup.boolean().required('Is Active tidak boleh kosong'),
   details: Yup.array()
     .of(
       Yup.object().shape({
         product_variant_sku: Yup.object().shape({
           label: Yup.string().required(),
           value: Yup.string().required(),
-          sell_price: Yup.number().required()
+          sell_price: Yup.number().required(),
         }),
-        sell_price: Yup.number().required("Sell price tidak boleh kosong"),
-        qty: Yup.number().required("Qty tidak boleh kosong")
+        sell_price: Yup.number().required('Sell price tidak boleh kosong'),
+        qty: Yup.number().required('Qty tidak boleh kosong'),
       })
     )
     .required(),
@@ -92,11 +92,10 @@ const SubsscriptionDetail = () => {
   const [isMaxQtyValid, setIsMaxQtyValid] = useState<any>([])
   const [selectedFile, setSelectedFile] = useState<any>(null)
 
-  const { id } = useParams()
-  const {data, refetch, file, uploadLoading, setUploadLoading, setFileUrl} =
-    useDetailResponse()
-  const { currentUser } = useAuth()
-  const { swal } = useSwal()
+  const {id} = useParams()
+  const {data, refetch, file, uploadLoading, setUploadLoading, setFileUrl} = useDetailResponse()
+  const {currentUser} = useAuth()
+  const {swal} = useSwal()
 
   const navigate = useNavigate()
   const statusRef = useRef<string>('draft')
@@ -128,12 +127,12 @@ const SubsscriptionDetail = () => {
               guid: id ? item.guid : undefined,
               product_variant_sku: item.product_variant_sku.sku,
               qty: item.qty,
-              action: id ? item.action : undefined
+              action: id ? item.action : undefined,
             }
-          })
+          }),
         }
 
-        if(id) {
+        if (id) {
           const res = await updateSubscription(id, body)
           if (res?.response?.code === RESP.SUCCESS) {
             toast.success('Subscription berhasil diupdate')
@@ -143,7 +142,7 @@ const SubsscriptionDetail = () => {
           return
         }
 
-        body.details = body.details.filter((item) => item.action !== "delete")
+        body.details = body.details.filter((item) => item.action !== 'delete')
         const res = await createSubscription(body)
         if (res?.response?.code === RESP.SUCCESS) {
           toast.success('Subscription berhasil dibuat')
@@ -154,7 +153,7 @@ const SubsscriptionDetail = () => {
       }
     },
   })
-  const { values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues } =
+  const {values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues} =
     formik
 
   const hasOutlet = useMemo(
@@ -168,7 +167,7 @@ const SubsscriptionDetail = () => {
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
+      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -184,7 +183,7 @@ const SubsscriptionDetail = () => {
       const detailData: any = {
         outlet: {
           label: data.outlet?.name,
-          value: data.outlet?.id
+          value: data.outlet?.id,
         },
         name: data.name,
         images: data.images,
@@ -204,13 +203,13 @@ const SubsscriptionDetail = () => {
               label: item.detail_product?.name,
               value: item?.id,
               sell_price: item.sell_price,
-              sku: item.product_variant_sku
+              sku: item.product_variant_sku,
             },
             qty: item.qty,
             sell_price: 0,
-            action: "update"
+            action: 'update',
           }
-        })
+        }),
       }
 
       setValues(detailData)
@@ -224,7 +223,7 @@ const SubsscriptionDetail = () => {
   }, [location])
 
   useEffect(() => {
-    setFieldValue("sell_price", values.price - values.discount)
+    setFieldValue('sell_price', values.price - values.discount)
   }, [values.price, values.discount])
 
   return (
@@ -305,7 +304,7 @@ const SubsscriptionDetail = () => {
                   </div>
                   <div className='col-6'>
                     <div className='col-12'>
-                      <label className='form-label'>Body</label>
+                      <label className='form-label required'>Body</label>
                       <ReactQuill
                         theme='snow'
                         value={values.body}
@@ -429,10 +428,7 @@ const SubsscriptionDetail = () => {
                         </thead>
                         <tbody className='text-dark mb-1 fs-6'>
                           <>
-                            <RowDetails
-                              isReadOnly={isReadOnly}
-                              arrayHelpers={arrayHelpers}
-                            />
+                            <RowDetails isReadOnly={isReadOnly} arrayHelpers={arrayHelpers} />
                           </>
                         </tbody>
                       </table>
@@ -446,7 +442,7 @@ const SubsscriptionDetail = () => {
                             product_variant_sku: '',
                             sell_price: 0,
                             qty: 0,
-                            action: "create"
+                            action: 'create',
                           })
                         }}
                       >
@@ -511,7 +507,12 @@ const SubsscriptionDetail = () => {
             <>
               <button
                 className='btn btn-primary'
-                disabled={!isValid || isMaxQtyValid.find((item) => !item.valid) || (values.minimum_quantity < values.details.reduce((acc, val) => acc + val.min_quantity, 0))}
+                disabled={
+                  !isValid ||
+                  isMaxQtyValid.find((item) => !item.valid) ||
+                  values.minimum_quantity <
+                    values.details.reduce((acc, val) => acc + val.min_quantity, 0)
+                }
                 onClick={() => {
                   statusRef.current = 'waiting for approval'
                   handleSubmit()
@@ -537,4 +538,4 @@ const SubscriptionDetailWrapper = () => {
   )
 }
 
-export { SubscriptionDetailWrapper }
+export {SubscriptionDetailWrapper}
