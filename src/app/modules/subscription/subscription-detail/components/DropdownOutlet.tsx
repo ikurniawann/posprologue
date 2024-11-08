@@ -94,7 +94,7 @@ const DropdownOutlet: FC<Props> = ({currentValue, onValueChange, isDisabled, lab
         value={currentValue}
         className='min-w-300px'
         isDisabled={isDisabled}
-        isClearable
+        isClearable={false}
         useBody
       />
     </div>

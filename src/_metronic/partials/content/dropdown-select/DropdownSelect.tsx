@@ -21,6 +21,7 @@ type Props = {
   type?: 'filled' | 'default'
   isLoading?: boolean
   selectKey?: string
+  menuPortalTarget?: HTMLElement
 }
 
 const DropdownSelect: FC<Props> = ({
@@ -41,6 +42,7 @@ const DropdownSelect: FC<Props> = ({
   type = 'default',
   isLoading,
   selectKey,
+  menuPortalTarget,
 }) => {
   if (type === 'filled') {
     return (
@@ -95,6 +97,7 @@ const DropdownSelect: FC<Props> = ({
           value={value}
           isClearable={isClearable}
           isDisabled={isDisabled}
+          menuPortalTarget={menuPortalTarget}
         />
         {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
       </>
@@ -131,6 +134,7 @@ const DropdownSelect: FC<Props> = ({
         isLoading={isLoading}
         isClearable={isClearable}
         isDisabled={isDisabled}
+        menuPortalTarget={menuPortalTarget}
       />
       {!isValid && errorMessage && <span className='text-danger mt-2'>{errorMessage}</span>}
     </>
