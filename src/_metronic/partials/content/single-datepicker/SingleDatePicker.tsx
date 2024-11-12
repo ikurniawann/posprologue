@@ -1,9 +1,9 @@
 import moment from 'moment'
-import { FC, ReactNode } from 'react'
+import {FC, ReactNode} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 
 type Props = {
-  startDate?: string | undefined
+  startDate?: any
   onCallback?: (start: any) => void
   placeholder?: string | undefined
   pickerRef?: React.LegacyRef<DateRangePicker> | undefined
@@ -57,4 +57,4 @@ const SingleDatePicker: FC<Props> = ({
   )
 }
 
-export { SingleDatePicker }
+export {SingleDatePicker}
