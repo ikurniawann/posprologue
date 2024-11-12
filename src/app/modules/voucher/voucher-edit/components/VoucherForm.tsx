@@ -38,7 +38,7 @@ const voucherScheme = Yup.object().shape({
 
 const voucherInitialValue: Voucher = {
   voucher_category_id: '',
-  voucher_type: '',
+  voucher_type: 'Claim',
   name: '',
   code_master: '',
   code_voucher: '',
@@ -92,8 +92,8 @@ const VoucherForm = () => {
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
-  const [fromDate, setFromDate] = useState<moment.Moment>()
-  const [toDate, setToDate] = useState<moment.Moment>()
+  const [fromDate, setFromDate] = useState<moment.Moment>(moment().startOf('D'))
+  const [toDate, setToDate] = useState<moment.Moment>(moment().endOf('D'))
   const [expiredDate, setExpiredDate] = useState<moment.Moment>()
 
   const [ruleTermsCondition, setRuleTermsCondition] = useState<any>([])
@@ -225,7 +225,7 @@ const VoucherForm = () => {
     useFormik({
       validationSchema: voucherScheme,
       initialValues: voucherInitialValue,
-      onSubmit: async (values) => {
+      onSubmit: async (values: any) => {
         if (selectedFile) {
           try {
             const preview = selectedFile.file
@@ -332,7 +332,7 @@ const VoucherForm = () => {
         description: data?.description || '',
         start_claim_date: data?.start_claim_date || '',
         end_claim_date: data?.end_claim_date || '',
-        expired_date: data?.expired_date || '',
+        expired_date: data?.end_claim_date || '',
         limit_user: data?.limit_user || 0,
         rule_days: data?.rule_days || [],
         rule_terms_condition: data?.rule_terms_condition || [],
@@ -521,8 +521,8 @@ const VoucherForm = () => {
                       options={optionsVoucherType}
                       placeholder='Voucher Type'
                       isValid={!Boolean(errors?.voucher_type)}
-                      errorMessage={errors?.voucher_type}
-                      isDisabled={isReadOnly}
+                      errorMessage={errors?.voucher_type?.toString()}
+                      isDisabled={true}
                       value={
                         values.voucher_type
                           ? {label: values.voucher_type, value: values.voucher_type}
@@ -535,7 +535,7 @@ const VoucherForm = () => {
                     <InputGroup
                       label='Name'
                       isValid={!Boolean(errors?.name)}
-                      errorMessage={errors?.name}
+                      errorMessage={errors?.name?.toString()}
                       value={values.name}
                       onChange={handleChange('name')}
                       onBlur={handleBlur('name')}
@@ -603,7 +603,7 @@ const VoucherForm = () => {
                     <InputGroup
                       label='Code Voucher'
                       isValid={!Boolean(errors?.code_voucher)}
-                      errorMessage={errors?.code_voucher}
+                      errorMessage={errors?.code_voucher?.toString()}
                       value={values.code_voucher}
                       onChange={handleChange('code_voucher')}
                       onBlur={handleBlur('code_voucher')}
@@ -611,20 +611,10 @@ const VoucherForm = () => {
                     />
                   </div>
                   <div className='col-4 mb-10'>
-                    <InputGroup
-                      type='number'
-                      label='Exchange Point'
-                      value={values.exchange_point}
-                      onChange={handleChange('exchange_point')}
-                      readOnly={isReadOnly}
-                      required={false}
-                    />
-                  </div>
-                  <div className='col-4 mb-10'>
                     <InputTextAreaGroup
                       label='Description'
                       isValid={!Boolean(errors?.description)}
-                      errorMessage={errors?.description}
+                      errorMessage={errors?.description?.toString()}
                       disabled={isReadOnly}
                       value={values.description}
                       onChange={(e: any) => setValues({...values, description: e.target.value})}
@@ -646,7 +636,7 @@ const VoucherForm = () => {
                     <label className='form-label'>Start Claim Date</label>
                     <div className='d-flex align-items-center position-relative w-100'>
                       <SingleDatePicker
-                        startDate={moment().format('MM/DD/yyyy HH:mm')}
+                        startDate={fromDate || moment()}
                         placeholder='Select Date From'
                         timePicker
                         onCallback={(start) => {
@@ -675,7 +665,7 @@ const VoucherForm = () => {
                     <label className='form-label'>End Claim Date</label>
                     <div className='d-flex align-items-center position-relative w-100'>
                       <SingleDatePicker
-                        startDate={moment().format('MM/DD/yyyy HH:mm')}
+                        startDate={toDate || moment()}
                         placeholder='Select Date To'
                         timePicker
                         onCallback={(to) => {
@@ -701,38 +691,9 @@ const VoucherForm = () => {
                     </div>
                   </div>
                   <div className='col-4 mb-10'>
-                    <label className='form-label'>Expired Date</label>
-                    <div className='d-flex align-items-center position-relative w-100'>
-                      <SingleDatePicker
-                        startDate={moment().format('MM/DD/yyyy HH:mm')}
-                        placeholder='Select Date To'
-                        timePicker
-                        onCallback={(to) => {
-                          setExpiredDate(to)
-                        }}
-                        customInput={
-                          <div className='position-relative w-100'>
-                            <span className={clsx('form-control w-100 pe-10')} style={{zIndex: 1}}>
-                              {expiredDate
-                                ? expiredDate.format('DD MMMM yyyy hh:mm A')
-                                : moment().local().format('DD MMMM yyyy 23:59') + ' PM'}
-                            </span>
-                            <input
-                              type='text'
-                              className='position-absolute form-control w-100 h-100 pe-10'
-                              style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
-                              readOnly={true}
-                            />
-                          </div>
-                        }
-                      />
-                      <i className='bi bi-calendar fs-3 position-absolute me-5 end-0'></i>
-                    </div>
-                  </div>
-                  <div className='col-4 mb-10'>
                     <InputGroup
                       type='number'
-                      label='Limit User'
+                      label='User Usage Limit'
                       value={values.limit_user}
                       onChange={handleChange('limit_user')}
                       readOnly={isReadOnly}
@@ -744,7 +705,7 @@ const VoucherForm = () => {
                       type='number'
                       label='Stock'
                       isValid={!Boolean(errors?.stock)}
-                      errorMessage={errors?.stock}
+                      errorMessage={errors?.stock?.toString()}
                       value={values.stock}
                       onChange={handleChange('stock')}
                       onBlur={handleBlur('stock')}
@@ -757,7 +718,7 @@ const VoucherForm = () => {
                       options={typeValue}
                       placeholder='Type Value'
                       isValid={!Boolean(errors?.type_value)}
-                      errorMessage={errors?.type_value}
+                      errorMessage={errors?.type_value?.toString()}
                       isDisabled={isReadOnly}
                       value={
                         values.type_value
@@ -771,7 +732,7 @@ const VoucherForm = () => {
                     <InputGroup
                       label='Voucher Value'
                       isValid={!Boolean(errors?.voucher_value)}
-                      errorMessage={errors?.voucher_value}
+                      errorMessage={errors?.voucher_value?.toString()}
                       value={values.type_value === 'Nominal' ? getValue : values.voucher_value}
                       onChange={
                         values.type_value === 'Nominal'
