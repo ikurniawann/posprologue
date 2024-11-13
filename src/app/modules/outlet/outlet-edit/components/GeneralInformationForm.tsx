@@ -1,13 +1,24 @@
-import {mediaUpload} from '@/app/core/media/_requests'
 import {NETWORK_ERROR, RESP} from '@/_metronic/helpers/network/network-consts'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {isAxiosError} from 'axios'
 import {useFormik} from 'formik'
+import html2canvas from 'html2canvas'
+import QRCode from 'qrcode.react'
 import {useEffect, useRef, useState} from 'react'
+import ReactQuill from 'react-quill'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import {toast} from 'react-toastify'
 import * as Yup from 'yup'
-import {KTCard, KTSVG, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {
+  KTCard,
+  KTSVG,
+  isNotEmpty,
+  toAbsoluteUrl,
+  validateImage1250_11,
+} from '../../../../../_metronic/helpers'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {useQueryRequest} from '../../core/QueryRequestProvider'
 import {
@@ -25,16 +36,11 @@ import {
   updateOutletConfiguration,
   updateOutletOrganization,
 } from '../../core/_requests'
-import QRCode from 'qrcode.react'
 import {useOutletForm} from '../core/OutletFormProvider'
 import {DropdownBrand} from './DropdownBrand'
 import {DropdownCity} from './DropdownCity'
 import {DropdownProvince} from './DropdownProvince'
 import {DropdownSubBrand} from './DropdownSubBrand'
-import html2canvas from 'html2canvas'
-import ReactQuill from 'react-quill'
-import {toast} from 'react-toastify'
-import {isAxiosError} from 'axios'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
@@ -636,7 +642,18 @@ const GeneralInformationFormPage = () => {
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0]
-    handleUploadFile(file)
+
+    if (
+      file &&
+      (await validateImage1250_11({
+        file,
+        onError: (msg) => {
+          toast.error(msg)
+        },
+      }))
+    ) {
+      handleUploadFile(file)
+    }
   }
 
   const handleUploadFile = async (file: any) => {

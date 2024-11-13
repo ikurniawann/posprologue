@@ -1,4 +1,4 @@
-import {isNotEmpty, KTIcon, QUERIES} from '@/_metronic/helpers'
+import {isNotEmpty, KTIcon, QUERIES, validateImage1250_169} from '@/_metronic/helpers'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {initialFilterProvince} from '@/app/core/commons/province/_models'
@@ -201,9 +201,17 @@ const VoucherForm = () => {
 
   const [selectedFile, setSelectedFile] = useState<any>()
 
-  const handleFileChange = (event) => {
+  const handleFileChange = async (event) => {
     const file = event.target.files[0]
-    if (file) {
+    if (
+      file &&
+      (await validateImage1250_169({
+        file,
+        onError: (msg) => {
+          toast.error(msg)
+        },
+      }))
+    ) {
       const reader = new FileReader()
       reader.onload = (e) => {
         setSelectedFile({file, preview: e?.target?.result})
