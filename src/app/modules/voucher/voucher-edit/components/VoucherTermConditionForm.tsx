@@ -17,7 +17,7 @@ type initialType = {
 
 const initialForm: initialType = {
   type: '',
-  value: '',
+  value: '0',
 }
 
 const objRuleTerm = {
@@ -63,8 +63,8 @@ const VoucherTermConditionForm: React.FC<Props> = ({readOnly, currents, onChange
     if (name === 'type') {
       updatedItems[index] = {
         ...current,
-        type: value.value,
-        value: '',
+        type: value ? value.value : '',
+        value: '0',
       } // Update the value at the specified index
     } else if (isSaleType) {
       updatedItems[index] = {

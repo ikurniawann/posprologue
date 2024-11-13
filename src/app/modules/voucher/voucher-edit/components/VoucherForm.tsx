@@ -70,7 +70,6 @@ const optionsVoucherType = [
 const typeValue = [
   {value: 'Nominal', label: 'Nominal'},
   {value: 'Percentage', label: 'Percentage'},
-  {value: 'Text', label: 'Text'},
 ]
 
 const optionsRuleDays = [
@@ -245,9 +244,7 @@ const VoucherForm = () => {
         values.end_claim_date = toDate
           ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
           : end_init
-        values.expired_date = expiredDate
-          ? expiredDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-          : end_init
+        values.expired_date = toDate ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
 
         values.outlet_id = values?.temp_outlet?.map((item: {outlet_guid: any}) => item.outlet_guid)
         const outlet_id = values?.outlet_data?.map((item) => item?.guid!)! ?? []
