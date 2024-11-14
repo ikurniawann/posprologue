@@ -1,6 +1,7 @@
-import { createContext, Dispatch, SetStateAction, useEffect, useState } from 'react'
+import {createContext, Dispatch, SetStateAction, useEffect, useState} from 'react'
 import qs from 'qs'
-import { ID, QueryResponseContextProps, QueryState } from './models'
+import {ID, QueryResponseContextProps, QueryState} from './models'
+import {ASPECT_RATIO_16_9, ASPECT_RATIO_1_1, SIZE_KB250, SIZE_MB1} from './consts'
 
 function createResponseContext<T>(initialState: QueryResponseContextProps<T>) {
   return createContext(initialState)
@@ -12,19 +13,19 @@ function isNotEmpty(obj: unknown) {
 
 // Example: page=1&items_per_page=10&sort=id&order=desc&search=a&filter_name=a&filter_online=false
 function stringifyRequestQuery(state: QueryState): string {
-  const pagination = qs.stringify(state, { filter: ['page', 'items_per_page'], skipNulls: true })
-  const sort = qs.stringify(state, { filter: ['sort', 'order'], skipNulls: true })
+  const pagination = qs.stringify(state, {filter: ['page', 'items_per_page'], skipNulls: true})
+  const sort = qs.stringify(state, {filter: ['sort', 'order'], skipNulls: true})
   const search = isNotEmpty(state.search)
-    ? qs.stringify(state, { filter: ['search'], skipNulls: true })
+    ? qs.stringify(state, {filter: ['search'], skipNulls: true})
     : ''
 
   const filter = state.filter
     ? Object.entries(state.filter as Object)
-      .filter((obj) => isNotEmpty(obj[1]))
-      .map((obj) => {
-        return `filter_${obj[0]}=${obj[1]}`
-      })
-      .join('&')
+        .filter((obj) => isNotEmpty(obj[1]))
+        .map((obj) => {
+          return `filter_${obj[0]}=${obj[1]}`
+        })
+        .join('&')
     : ''
 
   return [pagination, sort, search, filter]
@@ -75,7 +76,7 @@ function groupingOnSelect(
 function groupingOnSelectAll<T>(
   isAllSelected: boolean,
   setSelected: Dispatch<SetStateAction<Array<ID>>>,
-  data?: Array<T & { id?: ID }>
+  data?: Array<T & {id?: ID}>
 ) {
   if (isAllSelected) {
     setSelected([])
@@ -92,7 +93,7 @@ function groupingOnSelectAll<T>(
 function groupingOnSelectAllV2<T>(
   isAllSelected: boolean,
   setSelected: Dispatch<SetStateAction<Array<ID>>>,
-  data?: Array<T & { id: any }>
+  data?: Array<T & {id: any}>
 ) {
   if (isAllSelected) {
     setSelected([])
@@ -173,6 +174,111 @@ function generateRandomString(length: number) {
   return result
 }
 
+/**
+ * validate image size < 1mb, size > 250kb with ratio 16/9
+ * @function validateImage1250_169
+ */
+function validateImage1250_169({file, onError}: {file: File; onError: (msg: string) => void}) {
+  if (file.size > SIZE_MB1) {
+    onError('Ukuran gambar tidak boleh lebih dari 1 MB.')
+    return false
+  } else if (file.size < SIZE_KB250) {
+    onError('Ukuran gambar minimal 250 KB.')
+    return false
+  }
+
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = function () {
+      const width = img.width
+      const height = img.height
+      const ratio = width / height
+
+      if (Math.abs(ratio - ASPECT_RATIO_16_9) < 0.01) {
+        resolve(true)
+      } else {
+        onError('Gambar harus memiliki rasio 16:9.')
+        resolve(false)
+      }
+    }
+    img.onerror = function () {
+      onError('Gagal memuat gambar.')
+      reject(false)
+    }
+    img.src = URL.createObjectURL(file)
+  })
+}
+
+/**
+ * validate image size < 1mb, size > 250kb with ratio 1/1
+ * @function validateImage1250_169
+ */
+function validateImage250250_11({file, onError}: {file: File; onError: (msg: string) => void}) {
+  if (file.size > SIZE_MB1) {
+    onError('Ukuran gambar tidak boleh lebih dari 1 MB.')
+    return false
+  } else if (file.size < SIZE_KB250) {
+    onError('Ukuran gambar minimal 250 KB.')
+    return false
+  }
+
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = function () {
+      const width = img.width
+      const height = img.height
+      const ratio = width / height
+
+      if (Math.abs(ratio - ASPECT_RATIO_1_1) < 0.01) {
+        resolve(true)
+      } else {
+        onError('Gambar harus memiliki rasio 1:1.')
+        resolve(false)
+      }
+    }
+    img.onerror = function () {
+      onError('Gagal memuat gambar.')
+      reject(false)
+    }
+    img.src = URL.createObjectURL(file)
+  })
+}
+
+/**
+ * validate image size < 250kb, size > 250kb with ratio 1/1
+ * @function validateImage1250_169
+ */
+function validateImage1250_11({file, onError}: {file: File; onError: (msg: string) => void}) {
+  if (file.size > SIZE_MB1) {
+    onError('Ukuran gambar tidak boleh lebih dari 1 MB.')
+    return false
+  } else if (file.size < SIZE_KB250) {
+    onError('Ukuran gambar minimal 250 KB.')
+    return false
+  }
+
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = function () {
+      const width = img.width
+      const height = img.height
+      const ratio = width / height
+
+      if (Math.abs(ratio - ASPECT_RATIO_1_1) < 0.01) {
+        resolve(true)
+      } else {
+        onError('Gambar harus memiliki rasio 1:1.')
+        resolve(false)
+      }
+    }
+    img.onerror = function () {
+      onError('Gagal memuat gambar.')
+      reject(false)
+    }
+    img.src = URL.createObjectURL(file)
+  })
+}
+
 export {
   createResponseContext,
   stringifyRequestQuery,
@@ -186,4 +292,7 @@ export {
   isNotEmpty,
   groupMenusByLevelAndOrder,
   generateRandomString,
+  validateImage1250_169,
+  validateImage1250_11,
+  validateImage250250_11,
 }

@@ -1,31 +1,37 @@
+import {KTIcon, toAbsoluteUrl, validateImage250250_11} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
 import {useSwal} from '@/app/core/SwalProvider'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {useProductProviderForm} from '@/app/modules/product-modifier/core/ProductModifierFormProvider'
 import {formatRupiah, removeDots} from '@/app/utils'
-import {KTIcon, toAbsoluteUrl} from '@/_metronic/helpers'
 import clsx from 'clsx'
 import {FieldArrayRenderProps, useFormikContext} from 'formik'
-import {uniqueId} from 'lodash'
 import {FC, useEffect, useMemo, useState} from 'react'
 import {useParams} from 'react-router-dom'
-import {DropdownRawMaterial} from './DropdownRawMaterial'
-import { useProductProviderForm } from '@/app/modules/product-modifier/core/ProductModifierFormProvider'
-import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
+import {toast} from 'react-toastify'
 
 type ValueRange = {
-  minimum: number,
+  minimum: number
   maximum: number
 }
 
 type Props = {
   isReadOnly?: boolean
   arrayHelpers: FieldArrayRenderProps
-  index: number,
-  valueRange: ValueRange,
+  index: number
+  valueRange: ValueRange
   setIsMaxQtyValid: any
   isMaxQtyValid: any
 }
-const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsMaxQtyValid, isMaxQtyValid}) => {
+const RowItem: FC<Props> = ({
+  isReadOnly,
+  arrayHelpers,
+  index,
+  valueRange,
+  setIsMaxQtyValid,
+  isMaxQtyValid,
+}) => {
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
   const [selectedFile, setSelectedFile] = useState<any>()
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
@@ -80,7 +86,7 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
         price: 0,
         sold_out: false,
         active: false,
-        action: 'create'
+        action: 'create',
       })
     }
     arrayHelpers.replace(i, {
@@ -93,37 +99,49 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
       price: x.price,
       sold_out: x.sold_out,
       active: x.active,
-      action: 'delete'
+      action: 'delete',
     })
   }
 
   useEffect(() => {
     const listItem = isMaxQtyValid
     if (!listItem.find((item) => item.index === i)) {
-      setIsMaxQtyValid((prevState) => ([
+      setIsMaxQtyValid((prevState) => [
         ...prevState,
         {
           index: i,
-          valid: values.details[i].max_quantity <= valueRange.maximum
-        }
-      ]))
+          valid: values.details[i].max_quantity <= valueRange.maximum,
+        },
+      ])
     } else {
-      setIsMaxQtyValid(listItem.map((item, index) => {
-        if (index === i) {
-          return {
-            index: i,
-            valid: values.details[i].max_quantity <= valueRange.maximum
+      setIsMaxQtyValid(
+        listItem.map((item, index) => {
+          if (index === i) {
+            return {
+              index: i,
+              valid: values.details[i].max_quantity <= valueRange.maximum,
+            }
+          } else {
+            return item
           }
-        } else {
-          return item
-        }
-      }))
+        })
+      )
     }
   }, [values.details[i].max_quantity])
 
   const handleFileChange = (index: number) => async (event) => {
     const file = event.target.files?.[0]
-    handleUploadFile(file, index)
+    if (
+      file &&
+      (await validateImage250250_11({
+        file,
+        onError: (msg) => {
+          toast.error(msg)
+        },
+      }))
+    ) {
+      handleUploadFile(file, index)
+    }
   }
 
   const handleUploadFile = async (file: any, index: number) => {
@@ -312,7 +330,10 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
                     onChange={(e) => {
                       try {
                         const numberQty = parseInt(removeDots(e.target.value?.toString()))
-                        setFieldValue(`details.[${i}].min_quantity`, isNaN(numberQty) ? '' : numberQty)
+                        setFieldValue(
+                          `details.[${i}].min_quantity`,
+                          isNaN(numberQty) ? '' : numberQty
+                        )
                       } catch (error) {
                         setFieldValue(`details.[${i}].min_quantity`, '')
                       }
@@ -335,7 +356,9 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
                     type='text'
                     name={`details.[${i}].max_quantity`}
                     className={clsx('form-control', {
-                      'is-invalid': Boolean(errors?.details?.[i]?.max_quantity) || values.details[i].max_quantity > valueRange.maximum
+                      'is-invalid':
+                        Boolean(errors?.details?.[i]?.max_quantity) ||
+                        values.details[i].max_quantity > valueRange.maximum,
                     })}
                     aria-label='Maximum Quantity'
                     aria-describedby='max_quantity'
@@ -344,7 +367,10 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
                     onChange={(e) => {
                       try {
                         const numberQty = parseInt(removeDots(e.target.value?.toString()))
-                        setFieldValue(`details.[${i}].max_quantity`, isNaN(numberQty) ? '' : numberQty)
+                        setFieldValue(
+                          `details.[${i}].max_quantity`,
+                          isNaN(numberQty) ? '' : numberQty
+                        )
                       } catch (error) {
                         setFieldValue(`details.[${i}].max_quantity`, '')
                       }
@@ -353,11 +379,11 @@ const RowItem: FC<Props> = ({isReadOnly, arrayHelpers, index, valueRange, setIsM
                 </div>
               </div>
               <span className='text-danger mt-1'>{errors?.details?.[i]?.max_quantity}</span>
-              {
-                values.details[i].max_quantity > valueRange.maximum && (
-                  <span className='text-danger mt-1'>Max Quantity tidak boleh lebih besar dari Max quantity di atas</span>
-                )
-              }
+              {values.details[i].max_quantity > valueRange.maximum && (
+                <span className='text-danger mt-1'>
+                  Max Quantity tidak boleh lebih besar dari Max quantity di atas
+                </span>
+              )}
             </>
           )}
         </td>

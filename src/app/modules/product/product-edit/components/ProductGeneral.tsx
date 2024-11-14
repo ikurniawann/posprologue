@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {useDropzone} from 'react-dropzone'
-import {BRAND_ID, KTIcon} from '@/_metronic/helpers'
+import {BRAND_ID, KTIcon, validateImage1250_169} from '@/_metronic/helpers'
 import ReactQuill from 'react-quill'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {ProductCategory} from './ProductCategory'
@@ -178,27 +178,31 @@ const ProductGeneral = () => {
 
         //   return obj
         // })
-        
+
         // GET LAST SKU NUMBER
         const lastSku = await getProductLastSkuNumber()
-        const currentSku =  lastSku?.response?.data?.barcode_number ? lastSku?.response?.data?.barcode_number + 1 : 0
-        const currentBarcode = lastSku?.response?.data?.barcode_number ? lastSku?.response?.data?.barcode_number + 1 : 0
+        const currentSku = lastSku?.response?.data?.barcode_number
+          ? lastSku?.response?.data?.barcode_number + 1
+          : 0
+        const currentBarcode = lastSku?.response?.data?.barcode_number
+          ? lastSku?.response?.data?.barcode_number + 1
+          : 0
 
         const productVariants = [
           {
             barcode: `BARCODE-${currentBarcode}`,
             combination: [
               {
-                type: "Type",
-                variant: "-"
-              }
+                type: 'Type',
+                variant: '-',
+              },
             ],
             height: 0,
             length: 0,
             sku: `SKU-${currentSku}`,
             weight: 0,
-            width: 0
-          }
+            width: 0,
+          },
         ]
 
         body.product_variant = productVariants as any
@@ -246,7 +250,7 @@ const ProductGeneral = () => {
         tags: data?.tags?.map((x) => ({label: x, value: x})) || [],
         image_thumbnail_url: data?.image_thumbnail_url,
         images_url: data?.images_url,
-        variant: data?.variant
+        variant: data?.variant,
       })
       updateCollections(data?.collection?.map((x) => ({value: x.id, label: x.name})) as any[])
     }
@@ -283,7 +287,17 @@ const ProductGeneral = () => {
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0]
-    handleUploadFile(file)
+    if (
+      file &&
+      (await validateImage1250_169({
+        file,
+        onError: (msg) => {
+          toast.error(msg)
+        },
+      }))
+    ) {
+      handleUploadFile(file)
+    }
   }
 
   const handleUploadFile = async (file: any) => {

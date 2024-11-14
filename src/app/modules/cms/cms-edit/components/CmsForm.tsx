@@ -1,4 +1,4 @@
-import {isNotEmpty, KTIcon, QUERIES} from '@/_metronic/helpers'
+import {isNotEmpty, KTIcon, QUERIES, validateImage1250_11} from '@/_metronic/helpers'
 import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
@@ -15,6 +15,7 @@ import * as Yup from 'yup'
 import {createCms, getCmsById, updateCms} from '../../core/_requests'
 import {DropdownCategory} from './DropdownCategory'
 import {DropdownTags} from './DropdownTags'
+import {toast} from 'react-toastify'
 
 const cmsScheme = Yup.object().shape({
   // tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
@@ -261,12 +262,24 @@ const CmsForm = () => {
     loadTags()
   }, [])
 
-  const onDrop = useCallback((acceptedFiles) => {
-    processFile(acceptedFiles)
-  }, [])
-
-  const onDropFile = useCallback((acceptedFiles) => {
-    processFileUpload(acceptedFiles)
+  const onDrop = useCallback(async (acceptedFiles) => {
+    let isApproved = true
+    for (let file of acceptedFiles) {
+      if (
+        file &&
+        !(await validateImage1250_11({
+          file,
+          onError: (msg) => {
+            toast.error(msg)
+          },
+        }))
+      ) {
+        // handleUploadFile(file)
+        isApproved = false
+      }
+    }
+    // processFile([])
+    if (isApproved) processFile(acceptedFiles)
   }, [])
 
   const {getInputProps} = useDropzone({
@@ -274,15 +287,6 @@ const CmsForm = () => {
     accept: {
       'image/png': ['.png'],
       'image/jpg': ['.jpg', '.jpeg'],
-    },
-  })
-
-  const {getInputProps: getInputFileProps} = useDropzone({
-    onDrop: onDropFile,
-    accept: {
-      'application/pdf': ['.pdf'],
-      'application/xlsx': ['.xlsx'],
-      'application/mp4': ['.mp4'],
     },
   })
 
