@@ -188,6 +188,7 @@ const GeneralInformationFormPage = () => {
     handleSubmit,
     setValues,
     setFieldValue,
+    setFieldError,
     values,
     errors,
     touched,
@@ -648,7 +649,8 @@ const GeneralInformationFormPage = () => {
       (await validateImage1250_11({
         file,
         onError: (msg) => {
-          toast.error(msg)
+          // toast.error(msg)
+          setFieldError('image_url', msg)
         },
       }))
     ) {
@@ -697,9 +699,14 @@ const GeneralInformationFormPage = () => {
             <div className='card-body border-top p-9'>
               <div className='row col-lg-12 mb-6'>
                 <div className='row col-lg-6'>
-                  <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
-                    <span className=''>Profile Picture</span>
-                  </label>
+                  <div className='col-lg-4 col-form-label d-flex flex-column'>
+                    <label className='fw-bold fs-6 required'>
+                      <span className=''>Profile Picture</span>
+                    </label>
+                    {errors.image_url && (
+                      <span className='fs-7 text-danger'>{errors.image_url?.toString() || ''}</span>
+                    )}
+                  </div>
                   <div className='col-lg-8'>
                     <style
                       dangerouslySetInnerHTML={{

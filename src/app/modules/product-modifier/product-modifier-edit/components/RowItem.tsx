@@ -34,6 +34,7 @@ const RowItem: FC<Props> = ({
 }) => {
   const [uploadLoading, setUploadLoading] = useState<boolean>(false)
   const [selectedFile, setSelectedFile] = useState<any>()
+  const [errorMessage, setErrorMessage] = useState('')
   const {values, handleChange, handleBlur, touched, errors, setFieldValue} = useFormikContext<any>()
 
   const x = useMemo(() => {
@@ -136,7 +137,8 @@ const RowItem: FC<Props> = ({
       (await validateImage250250_11({
         file,
         onError: (msg) => {
-          toast.error(msg)
+          // toast.error(msg)
+          setErrorMessage(msg)
         },
       }))
     ) {
@@ -169,7 +171,7 @@ const RowItem: FC<Props> = ({
     <>
       <tr key={x.id}>
         <td>{i + 1}</td>
-        <td>
+        <td className='min-w-250px'>
           <style
             dangerouslySetInnerHTML={{
               __html:
@@ -177,7 +179,7 @@ const RowItem: FC<Props> = ({
             }}
           />
           <div
-            className='image-input image-input-empty image-input-outline image-input-placeholder input-image-wrapper w-65px h-65px position-relative'
+            className='image-input image-input-empty image-input-outline image-input-placeholder input-image-wrapper w-100px h-100px position-relative'
             data-kt-image-input='true'
             style={{
               backgroundImage: `url(${values.details[i].images})`,
@@ -195,7 +197,7 @@ const RowItem: FC<Props> = ({
               <img
                 src={toAbsoluteUrl(`/media/svg/files/blank-image.svg`)}
                 alt={'No Photo'}
-                className='image-input-wrapper w-65px h-65px'
+                className='image-input-wrapper w-100px h-100px'
               />
             )}
             {/*end::Preview existing avatar*/}
@@ -262,8 +264,9 @@ const RowItem: FC<Props> = ({
             )}
             {/*end::Remove*/}
           </div>
+          {errorMessage && <div className='fs-7 text-danger'>{errorMessage}</div>}
         </td>
-        <td className='min-w-150px'>
+        <td className='min-w-200px'>
           {isReadOnly ? (
             `${x.name}`
           ) : (
