@@ -97,6 +97,7 @@ const ProductGeneral = () => {
     handleChange,
     handleSubmit,
     setFieldValue,
+    setFieldError,
     setValues,
     values,
     errors,
@@ -292,7 +293,8 @@ const ProductGeneral = () => {
       (await validateImage1250_169({
         file,
         onError: (msg) => {
-          toast.error(msg)
+          // toast.error(msg)
+          setFieldError('image_thumbnail_url', msg)
         },
       }))
     ) {
@@ -483,6 +485,11 @@ const ProductGeneral = () => {
                 <div className='text-muted fs-7'>
                   Set the thumbnail image, only *.png, *.jpg and *.jpeg image files are accepted
                 </div>
+                {errors.image_thumbnail_url && (
+                  <div className='text-danger fs-7'>
+                    {errors.image_thumbnail_url?.toString() || ''}
+                  </div>
+                )}
               </div>
             </div>
           </div>

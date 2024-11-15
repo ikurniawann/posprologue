@@ -208,7 +208,8 @@ const VoucherForm = () => {
       (await validateImage1250_169({
         file,
         onError: (msg) => {
-          toast.error(msg)
+          // toast.error(msg)
+          setFieldError('image_url', msg)
         },
       }))
     ) {
@@ -228,67 +229,57 @@ const VoucherForm = () => {
     return all_selected
   }
 
-  const {handleChange, handleBlur, values, errors, handleSubmit, setValues, setFieldValue} =
-    useFormik({
-      validationSchema: voucherScheme,
-      initialValues: voucherInitialValue,
-      onSubmit: async (values: any) => {
-        if (selectedFile) {
-          try {
-            const preview = selectedFile.file
-            const data = await mediaUpload(preview)
-            values.image_url = data.data.url!
-          } catch (error) {
-            console.log(error)
-          }
+  const {
+    handleChange,
+    handleBlur,
+    values,
+    errors,
+    handleSubmit,
+    setValues,
+    setFieldValue,
+    setFieldError,
+  } = useFormik({
+    validationSchema: voucherScheme,
+    initialValues: voucherInitialValue,
+    onSubmit: async (values: any) => {
+      if (selectedFile) {
+        try {
+          const preview = selectedFile.file
+          const data = await mediaUpload(preview)
+          values.image_url = data.data.url!
+        } catch (error) {
+          console.log(error)
         }
+      }
 
-        const start_init = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
-        const end_init = moment().format('YYYY-MM-DD') + 'T23:59:59.000Z'
+      const start_init = moment().format('YYYY-MM-DD') + 'T00:00:00.000Z'
+      const end_init = moment().format('YYYY-MM-DD') + 'T23:59:59.000Z'
 
-        values.start_claim_date = fromDate
-          ? fromDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-          : start_init
-        values.end_claim_date = toDate
-          ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
-          : end_init
-        values.expired_date = toDate ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
+      values.start_claim_date = fromDate
+        ? fromDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]')
+        : start_init
+      values.end_claim_date = toDate ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
+      values.expired_date = toDate ? toDate?.local().format('yyyy-MM-DD[T]HH:mm:ss[Z]') : end_init
 
-        values.outlet_id = values?.temp_outlet?.map((item: {outlet_guid: any}) => item.outlet_guid)
-        const outlet_id = values?.outlet_data?.map((item) => item?.guid!)! ?? []
-        const unique_add_outlet_guids = Array.from(
-          new Set(values?.add_outlet_id?.map((item) => item))
-        )
-        const unique_remove_outlet_guids = Array.from(
-          new Set(values?.remove_outlet_id?.map((item) => item))
-        )
-        const unique_outlet_id = Array.from(new Set(outlet_id))
+      values.outlet_id = values?.temp_outlet?.map((item: {outlet_guid: any}) => item.outlet_guid)
+      const outlet_id = values?.outlet_data?.map((item) => item?.guid!)! ?? []
+      const unique_add_outlet_guids = Array.from(
+        new Set(values?.add_outlet_id?.map((item) => item))
+      )
+      const unique_remove_outlet_guids = Array.from(
+        new Set(values?.remove_outlet_id?.map((item) => item))
+      )
+      const unique_outlet_id = Array.from(new Set(outlet_id))
 
-        values.add_outlet_id = unique_add_outlet_guids
-        values.remove_outlet_id =
-          values?.temp_outlet?.length === 0 ? unique_outlet_id : unique_remove_outlet_guids
-        // values.remove_outlet_id = unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
-        // values.remove_outlet_id = values?.temp_outlet?.length === 0? unique_outlet_id : unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
+      values.add_outlet_id = unique_add_outlet_guids
+      values.remove_outlet_id =
+        values?.temp_outlet?.length === 0 ? unique_outlet_id : unique_remove_outlet_guids
+      // values.remove_outlet_id = unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
+      // values.remove_outlet_id = values?.temp_outlet?.length === 0? unique_outlet_id : unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
 
-        console.log(values)
-        if (!id) {
-          createVoucher(values)
-            .then((data) => {
-              if (data?.response?.code === RESP.SUCCESS) {
-                navigate('/crm/voucher/list')
-                return
-              }
-
-              toast.error(data?.response?.message_en)
-            })
-            .catch((err) => {
-              console.error(err)
-              toast.error(err?.response?.data?.message)
-            })
-          return
-        }
-
-        updateVoucher(id, values)
+      console.log(values)
+      if (!id) {
+        createVoucher(values)
           .then((data) => {
             if (data?.response?.code === RESP.SUCCESS) {
               navigate('/crm/voucher/list')
@@ -301,8 +292,24 @@ const VoucherForm = () => {
             console.error(err)
             toast.error(err?.response?.data?.message)
           })
-      },
-    })
+        return
+      }
+
+      updateVoucher(id, values)
+        .then((data) => {
+          if (data?.response?.code === RESP.SUCCESS) {
+            navigate('/crm/voucher/list')
+            return
+          }
+
+          toast.error(data?.response?.message_en)
+        })
+        .catch((err) => {
+          console.error(err)
+          toast.error(err?.response?.data?.message)
+        })
+    },
+  })
 
   const getValue = useMemo(() => {
     const inNum = parseInt(removeDots(values.voucher_value?.toString() || '0'))
@@ -485,6 +492,9 @@ const VoucherForm = () => {
                   Set the category thumbnail image. Only *.png, *.jpg and *.jpeg image files are
                   accepted
                 </div>
+                {errors.image_url && (
+                  <div className='text-danger fs-7'>{errors.image_url?.toString() || ''}</div>
+                )}
               </div>
             </div>
           </div>

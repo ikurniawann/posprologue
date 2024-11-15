@@ -1,37 +1,40 @@
-import { KTCard, KTIcon } from '@/_metronic/helpers'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import { uniqueId, values } from 'lodash'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FormattedNumber, IntlProvider } from 'react-intl'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { DropdownOutlet } from './components/DropdownOutlet'
-import { DropdownPic } from './components/DropdownPic'
-import { DropdownRawMaterial } from './components/DropdownRawMaterial'
-import { DropdownSupplier } from './components/DropdownSupplier'
+import {KTCard, KTIcon} from '@/_metronic/helpers'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import {uniqueId, values} from 'lodash'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import {DropdownOutlet} from './components/DropdownOutlet'
+import {DropdownPic} from './components/DropdownPic'
+import {DropdownRawMaterial} from './components/DropdownRawMaterial'
+import {DropdownSupplier} from './components/DropdownSupplier'
 import * as Yup from 'yup'
-import { FieldArray, Form, Formik, FormikContext, FormikProvider, useFormik } from 'formik'
+import {FieldArray, Form, Formik, FormikContext, FormikProvider, useFormik} from 'formik'
 import moment from 'moment'
-import { formatRupiah, removeDots } from '@/app/utils'
-import { RowDetails } from './components/RowDetails'
+import {formatRupiah, removeDots} from '@/app/utils'
+import {RowDetails} from './components/RowDetails'
 import {
   createProductModifier,
   createProductModifierWithChild,
   updateProductModifierWithChild,
 } from '../core/_requests'
-import { RESP, WORKFLOW } from '@/_metronic/helpers/network/network-consts'
-import { DetailResponseProvider, useDetailResponse } from '../core/DetailResponseProvider'
-import { ProductModifierFormProvider, useProductProviderForm } from '../core/ProductModifierFormProvider'
+import {RESP, WORKFLOW} from '@/_metronic/helpers/network/network-consts'
+import {DetailResponseProvider, useDetailResponse} from '../core/DetailResponseProvider'
+import {
+  ProductModifierFormProvider,
+  useProductProviderForm,
+} from '../core/ProductModifierFormProvider'
 import clsx from 'clsx'
-import { useAuth } from '../../auth'
-import { useSwal } from '@/app/core/SwalProvider'
-import { toast } from 'react-toastify'
-import { useDropzone } from 'react-dropzone'
-import { mediaUpload } from '@/app/core/media/_requests'
-import { CvSection } from './components/CvSection'
-import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
-import { resolve } from 'path'
+import {useAuth} from '../../auth'
+import {useSwal} from '@/app/core/SwalProvider'
+import {toast} from 'react-toastify'
+import {useDropzone} from 'react-dropzone'
+import {mediaUpload} from '@/app/core/media/_requests'
+import {CvSection} from './components/CvSection'
+import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
+import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
+import {resolve} from 'path'
 
 const productModifierInitialValues = {
   name: '',
@@ -45,20 +48,20 @@ const productModifierInitialValues = {
       max_quantity: 0,
       price: 0,
       sold_out: false,
-      active: false
-    }
-  ]
+      active: false,
+    },
+  ],
 }
 
 const productModifierSchemes = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
   isActive: Yup.boolean().default(false),
-  minimum_quantity: Yup.number().required("Min Quantity tidak boleh kosong"),
-  maximum_quantity: Yup.number().required("Max Quantity tidak boleh kosong"),
+  minimum_quantity: Yup.number().required('Min Quantity tidak boleh kosong'),
+  maximum_quantity: Yup.number().required('Max Quantity tidak boleh kosong'),
   details: Yup.array()
     .of(
       Yup.object().shape({
-        name: Yup.string().required("Nama tidak boleh kosong"),
+        name: Yup.string().required('Nama tidak boleh kosong'),
         min_quantity: Yup.number().required('Min Quantity tidak boleh kosong'),
         max_quantity: Yup.number().required('Max Quantity tidak boleh kosong'),
         price: Yup.number().required('Price tidak boleh kosong'),
@@ -75,11 +78,11 @@ const ProductModifierEdit = () => {
   const [valueRange, setValueRange] = useState<any>({minimum: 0, maximum: 0})
   const [isMaxQtyValid, setIsMaxQtyValid] = useState<any>([])
 
-  const { id } = useParams()
-  const { data } = useDetailResponse()
-  const { toDelete } = useProductProviderForm()
-  const { currentUser } = useAuth()
-  const { swal } = useSwal()
+  const {id} = useParams()
+  const {data} = useDetailResponse()
+  const {toDelete} = useProductProviderForm()
+  const {currentUser} = useAuth()
+  const {swal} = useSwal()
 
   const navigate = useNavigate()
   const statusRef = useRef<string>('draft')
@@ -89,7 +92,7 @@ const ProductModifierEdit = () => {
   const formik = useFormik({
     validationSchema: productModifierSchemes,
     initialValues: productModifierInitialValues,
-    validateOnMount: true,
+    validateOnMount: false,
     validateOnChange: true,
     onSubmit: async (values: any) => {
       try {
@@ -108,12 +111,12 @@ const ProductModifierEdit = () => {
               maximum_quantity: item.max_quantity,
               is_sold_out: item.sold_out,
               status: item.active,
-              action: item.action
+              action: item.action,
             }
-          })
+          }),
         }
 
-        if(id) {
+        if (id) {
           const res = await updateProductModifierWithChild(id, body)
           if (res?.response?.code === RESP.SUCCESS) {
             toast.success('Product modifier berhasil diupdate')
@@ -123,7 +126,7 @@ const ProductModifierEdit = () => {
           return
         }
 
-        body.modifier_detail = body.modifier_detail.filter((item) => item.action !== "delete")
+        body.modifier_detail = body.modifier_detail.filter((item) => item.action !== 'delete')
         const res = await createProductModifierWithChild(body)
         if (res?.response?.code === RESP.SUCCESS) {
           toast.success('Product modifier berhasil dibuat')
@@ -134,7 +137,7 @@ const ProductModifierEdit = () => {
       }
     },
   })
-  const { values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues } =
+  const {values, handleChange, errors, setFieldValue, isValid, handleSubmit, touched, setValues} =
     formik
 
   const hasOutlet = useMemo(
@@ -148,7 +151,7 @@ const ProductModifierEdit = () => {
   useEffect(() => {
     if (!isReadOnly && hasOutlet) {
       const outlet = currentUser?.detail_data?.outlet
-      setFieldValue('outlet', { label: outlet?.outlet_name, value: outlet?.outlet_id })
+      setFieldValue('outlet', {label: outlet?.outlet_name, value: outlet?.outlet_id})
       // setOutletReadOnly(true)
     }
   }, [hasOutlet, isReadOnly])
@@ -165,7 +168,7 @@ const ProductModifierEdit = () => {
     }
   }, [])
 
-  const { getInputProps } = useDropzone({ onDrop, multiple: false, disabled: isReadOnly })
+  const {getInputProps} = useDropzone({onDrop, multiple: false, disabled: isReadOnly})
 
   const processFile = async (acceptedFiles) => {
     const arrFiles: any = await Promise.all(
@@ -204,15 +207,15 @@ const ProductModifierEdit = () => {
             price: item.sell_price,
             sold_out: item.is_sold_out,
             active: item.status,
-            action: 'update'
+            action: 'update',
           }
-        })
+        }),
       }
 
       setValues(detailData)
       setValueRange({
         minimum: data.minimum_quantity,
-        maximum: data.maximum_quantity
+        maximum: data.maximum_quantity,
       })
     }
   }, [data])
@@ -246,17 +249,24 @@ const ProductModifierEdit = () => {
               <div className='col-4'>
                 <InputGroup
                   label='Minimum Quantity'
-                  isValid={!(values.minimum_quantity < values.details.reduce((acc, val) => acc + val.min_quantity, 0))}
-                  errorMessage={'Total minimum quantity below must be lower than this minimum quantity'}
+                  isValid={
+                    !(
+                      values.minimum_quantity <
+                      values.details.reduce((acc, val) => acc + val.min_quantity, 0)
+                    )
+                  }
+                  errorMessage={
+                    'Total minimum quantity below must be lower than this minimum quantity'
+                  }
                   name='minimum_quantity'
                   type='number'
                   value={values.minimum_quantity}
                   // onChange={handleChange('conversion')}
                   onChange={(e) => {
-                    setFieldValue("minimum_quantity", parseInt(e.target.value))
+                    setFieldValue('minimum_quantity', parseInt(e.target.value))
                     setValueRange((prevState) => ({
                       ...prevState,
-                      minimum: e.target.value
+                      minimum: e.target.value,
                     }))
                   }}
                   readOnly={isReadOnly}
@@ -270,10 +280,10 @@ const ProductModifierEdit = () => {
                   value={values.maximum_quantity}
                   // onChange={handleChange('conversion')}
                   onChange={(e) => {
-                    setFieldValue("maximum_quantity", parseInt(e.target.value))
+                    setFieldValue('maximum_quantity', parseInt(e.target.value))
                     setValueRange((prevState) => ({
                       ...prevState,
-                      maximum: e.target.value
+                      maximum: e.target.value,
                     }))
                   }}
                   readOnly={isReadOnly}
@@ -336,7 +346,7 @@ const ProductModifierEdit = () => {
                         price: 0,
                         sold_out: false,
                         active: false,
-                        action: 'create'
+                        action: 'create',
                       })
                     }}
                   >
@@ -399,7 +409,12 @@ const ProductModifierEdit = () => {
             <>
               <button
                 className='btn btn-primary'
-                disabled={!isValid || isMaxQtyValid.find((item) => !item.valid) || (values.minimum_quantity < values.details.reduce((acc, val) => acc + val.min_quantity, 0))}
+                disabled={
+                  !isValid ||
+                  isMaxQtyValid.find((item) => !item.valid) ||
+                  values.minimum_quantity <
+                    values.details.reduce((acc, val) => acc + val.min_quantity, 0)
+                }
                 onClick={() => {
                   statusRef.current = 'waiting for approval'
                   handleSubmit()
@@ -427,4 +442,4 @@ const ProductModifierEditWrapper = () => {
   )
 }
 
-export { ProductModifierEditWrapper }
+export {ProductModifierEditWrapper}

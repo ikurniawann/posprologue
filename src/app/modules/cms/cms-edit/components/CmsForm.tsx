@@ -69,6 +69,7 @@ const CmsForm = () => {
   const [thumbnailImages, setThumbnailImages] = useState<any>([])
   const [fileUploads, setFileUploads] = useState([])
   const [tags, setTags] = useState<any>([])
+  const [errorMedia, setErrorMedia] = useState('')
 
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
 
@@ -270,7 +271,8 @@ const CmsForm = () => {
         !(await validateImage1250_11({
           file,
           onError: (msg) => {
-            toast.error(msg)
+            // toast.error(msg)
+            setErrorMedia(msg)
           },
         }))
       ) {
@@ -279,7 +281,10 @@ const CmsForm = () => {
       }
     }
     // processFile([])
-    if (isApproved) processFile(acceptedFiles)
+    if (isApproved) {
+      processFile(acceptedFiles)
+      setErrorMedia('')
+    }
   }, [])
 
   const {getInputProps} = useDropzone({
@@ -462,6 +467,7 @@ const CmsForm = () => {
                         </div>
                       </div>
                       <div className='text-muted fs-7'>Set the thumbnail media gallery.</div>
+                      {Boolean(errorMedia) && <div className='text-danger fs-7'>{errorMedia}</div>}
                     </div>
                   </div>
                   <div className='col-6 mb-10'>
