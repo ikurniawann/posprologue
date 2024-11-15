@@ -277,7 +277,12 @@ const VoucherForm = () => {
       // values.remove_outlet_id = unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
       // values.remove_outlet_id = values?.temp_outlet?.length === 0? unique_outlet_id : unique_remove_outlet_guids.filter((item) => item !== '' && ([values?.add_outlet_id ?? []].length === 0 || (values?.add_outlet_id ?? []).find((itemAdd) => itemAdd !== item)))
 
-      console.log(values)
+      if (values?.rule_terms_condition?.length) {
+        values.rule_terms_condition = values.rule_terms_condition?.filter((x) => {
+          return Boolean(x.type)
+        })
+      }
+
       if (!id) {
         createVoucher(values)
           .then((data) => {
