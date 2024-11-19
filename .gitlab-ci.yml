@@ -1,6 +1,5 @@
 stages:
   - build-docker
-  - deploy-dev
   - prod-build
 
 variables:
@@ -32,28 +31,6 @@ Build Docker:
     - docker build -t $IMAGE_TAG --cache-from $IMAGE_TAG .
   after_script:
     - docker push $IMAGE_TAG
-  only:
-    - Development
-
-Deploy DEV Env:
-  stage: deploy-dev
-  image: alpine:3.7
-  before_script:
-    - apk add openssh-client # Add SSH client for alpine
-    - eval $(ssh-agent -s) # Run the SSH client
-    # Adding environment's variable SSH_PRIVATE_KEY to the SSH client's agent that manages the private keys
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    # Create the SSH directory and give it the right permissions
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-  script:
-    # Connecting to the server using SSH and executing commands like pulling updates to the cloned repo
-    #- ssh -o StrictHostKeyChecking=no blade@192.53.175.254 "cd /project && git pull"
-    # -o StrictHostKeyCheking=no is to disable strict host key checking in SSH
-    - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker pull $IMAGE_TAG"
-    - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker stop twothrds-dashboard || true && docker rm twothrds-dashboard || true"
-    - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker run -p 3000:3000 -d --name twothrds-dashboard --restart=always registry.gitlab.com/wit-id/twothrds/frontend/dashboard:development"
-    - ssh -o StrictHostKeyChecking=no stealth@103.250.11.134 "docker system prune -f"
   only:
     - Development
 
