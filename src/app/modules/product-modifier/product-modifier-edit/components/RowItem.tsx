@@ -264,7 +264,14 @@ const RowItem: FC<Props> = ({
             )}
             {/*end::Remove*/}
           </div>
-          {errorMessage && <div className='fs-7 text-danger'>{errorMessage}</div>}
+          <div
+            className={clsx('fs-7 mt-2', {
+              'text-danger fw-bold': !!errorMessage,
+              'text-muted': !errorMessage,
+            })}
+          >
+            file type .jpg .png with min:250KB max:1MB and ration 1:1
+          </div>
         </td>
         <td className='min-w-200px'>
           {isReadOnly ? (

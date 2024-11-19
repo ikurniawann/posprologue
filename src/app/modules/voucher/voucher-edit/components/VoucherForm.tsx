@@ -493,13 +493,15 @@ const VoucherForm = () => {
                     </i>
                   </span>
                 </div>
-                <div className='text-muted fs-7'>
-                  Set the category thumbnail image. Only *.png, *.jpg and *.jpeg image files are
-                  accepted
+
+                <div
+                  className={clsx('fs-7', {
+                    'text-danger fw-bold': !!errors.image_url,
+                    'text-muted': !errors.image_url,
+                  })}
+                >
+                  file type .jpg .png with min:250KB max:1MB and ration 16:9
                 </div>
-                {errors.image_url && (
-                  <div className='text-danger fs-7'>{errors.image_url?.toString() || ''}</div>
-                )}
               </div>
             </div>
           </div>
