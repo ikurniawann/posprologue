@@ -41,6 +41,7 @@ import {DropdownBrand} from './DropdownBrand'
 import {DropdownCity} from './DropdownCity'
 import {DropdownProvince} from './DropdownProvince'
 import {DropdownSubBrand} from './DropdownSubBrand'
+import clsx from 'clsx'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
@@ -703,9 +704,14 @@ const GeneralInformationFormPage = () => {
                     <label className='fw-bold fs-6 required'>
                       <span className=''>Profile Picture</span>
                     </label>
-                    {errors.image_url && (
-                      <span className='fs-7 text-danger'>{errors.image_url?.toString() || ''}</span>
-                    )}
+                    <div
+                      className={clsx('fs-7', {
+                        'text-danger fw-bold': !!errors.image_url,
+                        'text-muted': !errors.image_url,
+                      })}
+                    >
+                      file type .jpg .png with min:250KB max:1MB and ration 1:1
+                    </div>
                   </div>
                   <div className='col-lg-8'>
                     <style

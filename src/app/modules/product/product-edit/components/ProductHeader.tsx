@@ -161,7 +161,14 @@ const ProductHeader: React.FC = () => {
                 </div>
               </div>
             </div>
-            {errorMessage && <div className='text-danger fs-7'>{errorMessage}</div>}
+            <div
+              className={clsx('fs-7', {
+                'text-danger fw-bold': !!errorMessage,
+                'text-muted': !errorMessage,
+              })}
+            >
+              file type .jpg .png with min:250KB max:1MB and ration 16:9
+            </div>
           </>
         )}
 

@@ -28,6 +28,7 @@ import {isAxiosError} from 'axios'
 import {toast} from 'react-toastify'
 import {Spinner} from 'react-bootstrap'
 import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
+import clsx from 'clsx'
 
 const productScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -482,14 +483,14 @@ const ProductGeneral = () => {
                     </i>
                   </span>
                 </div>
-                <div className='text-muted fs-7'>
-                  Set the thumbnail image, only *.png, *.jpg and *.jpeg image files are accepted
+                <div
+                  className={clsx('fs-7', {
+                    'text-danger fw-bold': !!errors.image_thumbnail_url,
+                    'text-muted': !errors.image_thumbnail_url,
+                  })}
+                >
+                  file type .jpg .png with min:250KB max:1MB and ration 16:9
                 </div>
-                {errors.image_thumbnail_url && (
-                  <div className='text-danger fs-7'>
-                    {errors.image_thumbnail_url?.toString() || ''}
-                  </div>
-                )}
               </div>
             </div>
           </div>

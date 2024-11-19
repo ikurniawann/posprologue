@@ -16,6 +16,7 @@ import {createCms, getCmsById, updateCms} from '../../core/_requests'
 import {DropdownCategory} from './DropdownCategory'
 import {DropdownTags} from './DropdownTags'
 import {toast} from 'react-toastify'
+import clsx from 'clsx'
 
 const cmsScheme = Yup.object().shape({
   // tags: Yup.array().min(1, 'Tag tidak boleh kosong'),
@@ -466,8 +467,14 @@ const CmsForm = () => {
                           )}
                         </div>
                       </div>
-                      <div className='text-muted fs-7'>Set the thumbnail media gallery.</div>
-                      {Boolean(errorMedia) && <div className='text-danger fs-7'>{errorMedia}</div>}
+                      <div
+                        className={clsx('fs-7', {
+                          'text-danger fw-bold': !!errorMedia,
+                          'text-muted': !errorMedia,
+                        })}
+                      >
+                        file type .jpg .png with min:250KB max:1MB and ration 1:1
+                      </div>
                     </div>
                   </div>
                   <div className='col-6 mb-10'>
