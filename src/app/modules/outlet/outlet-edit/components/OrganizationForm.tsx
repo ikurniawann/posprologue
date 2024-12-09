@@ -148,7 +148,7 @@ const OrganizationFormPage = () => {
         value: item.guid,
         label: item.organization_name,
       }))
-      setOrganizationList(options)
+      setOrganizationList(options || [])
 
       return options
     } catch (error) {
