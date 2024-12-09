@@ -236,7 +236,7 @@ const GeneralInformationFormPage = () => {
           createOutlet(body)
             .then((data) => {
               // navigate('/master-data/outlet/list')
-              if (data?.response?.message_en === RESP.MSG_SUCCESS) {
+              if (data?.response?.message_en?.toLowerCase() === RESP.MSG_SUCCESS) {
                 if (data.response?.data) {
                   if (organizationFormValid) {
                     const bodyOrganization = {
@@ -356,7 +356,7 @@ const GeneralInformationFormPage = () => {
           }
           updateOutlet(id, body)
             .then((data) => {
-              if (data?.response?.message_en === RESP.MSG_SUCCESS_CAPITALIZE) {
+              if (data?.response?.message_en?.toLowerCase() === RESP.MSG_SUCCESS) {
                 if (organizationFormValid) {
                   const bodyOrganization = {
                     bank_account: organizationFormValue?.bank_account?.toString() || '',
