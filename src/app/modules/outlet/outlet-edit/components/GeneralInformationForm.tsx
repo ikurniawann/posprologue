@@ -356,7 +356,7 @@ const GeneralInformationFormPage = () => {
           }
           updateOutlet(id, body)
             .then((data) => {
-              if (data?.response?.message_en === RESP.MSG_SUCCESS) {
+              if (data?.response?.message_en === RESP.MSG_SUCCESS_CAPITALIZE) {
                 if (organizationFormValid) {
                   const bodyOrganization = {
                     bank_account: organizationFormValue?.bank_account?.toString() || '',
