@@ -220,6 +220,7 @@ const TransactionHistoryListFilter = () => {
                       setFilterValue({
                         ...filterValue,
                         param_outlet_guid: newValue ? newValue.value : '',
+                        set_outlet_guid: Boolean(newValue),
                       })
                     }}
                   />

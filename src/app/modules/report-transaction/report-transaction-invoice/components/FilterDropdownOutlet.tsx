@@ -31,7 +31,7 @@ const FilterDropdownOutlet: FC<Props> = ({
         ...initialFilterMappingOutletPic,
         filter: {
           ...initialFilterMappingOutletPic.filter,
-          set_employee_guid: true,
+          set_employee_guid: Boolean(currentUser?.detail_data?.guid),
           employee_guid: currentUser?.detail_data?.guid
             ? currentUser?.detail_data?.guid
             : '',
