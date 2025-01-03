@@ -9,6 +9,7 @@ import {ShiftTransaction} from '../../core/_models'
 import {ClosingShiftHistoryOutletCell} from './ClosingShiftHistoryOutletCell'
 import {ClosingShiftHistoryDateRangeCell} from './ClosingShiftHistoryDateRangeCell'
 import {DATE_FORMAT} from '@/_metronic/helpers'
+import { EndDateClosingShiftHistoryDateRangeCell } from './EndDateClosingShiftHistoryDateRangeCell'
 
 const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
   {
@@ -55,18 +56,9 @@ const closingShiftHistoryColumns: ReadonlyArray<Column<ShiftTransaction>> = [
       />
     ),
     id: 'closing_shift_date',
-    Cell: ({...props}: CellProps<ShiftTransaction>) => {
-      if (props.row.original?.end_date_transaction) {
-        return (
-          <label className='text-nowrap text-danger'>
-            {moment(props.row.original?.end_date_transaction).format(DATE_FORMAT.HUMAN_DATE)}{' '}
-            <b>{moment(props.row.original?.end_date_transaction).format(DATE_FORMAT.ONLY_TIME)}</b>
-          </label>
-        )
-      }
-
-      return null
-    },
+    Cell: ({...props}: CellProps<ShiftTransaction>) => (
+      <EndDateClosingShiftHistoryDateRangeCell data={props.row.original} />
+    ),
   },
   {
     Header: (props) => (

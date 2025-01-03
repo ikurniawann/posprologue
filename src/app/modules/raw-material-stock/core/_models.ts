@@ -73,7 +73,7 @@ export const initialFilter: BaseRequest<FilterRawMaterialStock> = {
     set_has_price: true,
     has_price: true,
   },
-  limit: 25,
+  limit: 1000,
   page: 1,
   order: 'name',
   sort: 'ASC',

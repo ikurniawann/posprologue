@@ -1,9 +1,9 @@
-import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
+import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
 import clsx from 'clsx'
-import {snakeCase} from 'lodash'
-import {FC, useCallback, useMemo} from 'react'
-import {useUserManagementForm} from '../core/UserManagementFormProvider'
-import {MenuAccess} from '../core/_model'
+import { snakeCase } from 'lodash'
+import { FC, useCallback } from 'react'
+import { useUserManagementForm } from '../core/UserManagementFormProvider'
+import { MenuAccess } from '../core/_model'
 
 type Props = {
   sub?: MenuAccess
@@ -131,47 +131,51 @@ const MenuAccessSubItem: FC<Props> = ({sub}) => {
           {!sub?.sub_menu && sub?.has_access && (
             <div className='col d-flex flex-row justify-content-end mt-4'>
               <div className='row'>
-                <div className='col-auto'>
-                  <Toggle
-                    name='Has Access'
-                    id={`has_access_${snakeCase(sub?.text)}`}
-                    checked={
-                        sub?.has_access?.is_read
-                    }
-                    onChange={(e) => {
-                      onCheckedChange(sub, {
-                        ...sub.has_access,
-                        is_read: e.target.checked,
-                      })
-                    }}
-                  />
-                </div>
-                <div className='col-auto'>
-                  <Toggle
-                    name='Create'
-                    checked={sub?.has_access?.is_create || false}
-                    id={`create_${snakeCase(sub?.text)}`}
-                    onChange={(e) => {
-                      onCheckedChange(sub, {
-                        ...sub.has_access,
-                        is_create: e.target.checked,
-                      })
-                    }}
-                  />
-                </div>
-                <div className='col-auto'>
-                  <Toggle
-                    name='Update'
-                    checked={sub?.has_access?.is_update || false}
-                    id={`update_${snakeCase(sub?.text)}`}
-                    onChange={(e) => {
-                      onCheckedChange(sub, {
-                        ...sub.has_access,
-                        is_update: e.target.checked,
-                      })
-                    }}
-                  />
-                </div>
+                {sub.id !== '5f24f421-d351-4685-915a-9d48b7e516b5' && (
+                  <div className='col-auto'>
+                    <Toggle
+                      name='Has Access'
+                      id={`has_access_${snakeCase(sub?.text)}`}
+                      checked={sub?.has_access?.is_read}
+                      onChange={(e) => {
+                        onCheckedChange(sub, {
+                          ...sub.has_access,
+                          is_read: e.target.checked,
+                        })
+                      }}
+                    />
+                  </div>
+                )}
+                {sub.id !== '5f24f421-d351-4685-915a-9d48b7e516b5' && (
+                  <div className='col-auto'>
+                    <Toggle
+                      name='Create'
+                      checked={sub?.has_access?.is_create || false}
+                      id={`create_${snakeCase(sub?.text)}`}
+                      onChange={(e) => {
+                        onCheckedChange(sub, {
+                          ...sub.has_access,
+                          is_create: e.target.checked,
+                        })
+                      }}
+                    />
+                  </div>
+                )}
+                {sub.id !== '5f24f421-d351-4685-915a-9d48b7e516b5' && (
+                  <div className='col-auto'>
+                    <Toggle
+                      name='Update'
+                      checked={sub?.has_access?.is_update || false}
+                      id={`update_${snakeCase(sub?.text)}`}
+                      onChange={(e) => {
+                        onCheckedChange(sub, {
+                          ...sub.has_access,
+                          is_update: e.target.checked,
+                        })
+                      }}
+                    />
+                  </div>
+                )}
                 <div className='col-auto'>
                   <Toggle
                     name='Delete'
@@ -194,4 +198,5 @@ const MenuAccessSubItem: FC<Props> = ({sub}) => {
   )
 }
 
-export {MenuAccessSubItem}
+export { MenuAccessSubItem }
+

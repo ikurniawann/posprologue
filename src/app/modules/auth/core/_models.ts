@@ -82,6 +82,8 @@ export type Job = {
   job_name?: string
   department_id?: string
   department_name?: string
+  guid?: string
+  name?: string
 }
 
 export type Outlet = {
@@ -109,6 +111,7 @@ export type URLSocialMedia = {
 export type Role = {
   guid?: string
   roles?: string
+  name?: string
 }
 
 export interface UserAddressModel {

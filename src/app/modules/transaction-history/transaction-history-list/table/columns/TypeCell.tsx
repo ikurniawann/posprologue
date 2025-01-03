@@ -9,7 +9,7 @@ type Props = {
 const TypeCell: FC<Props> = ({data}) => {
   return (
     <div className='d-flex align-data-center'>
-      {capitalizeEachWord(data?.booking_data?.type_order || 'Point of Sales')}
+      {capitalizeEachWord(data?.transaction_type || '')}
     </div>
   )
 }

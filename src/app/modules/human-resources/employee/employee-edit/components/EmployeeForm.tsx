@@ -1,6 +1,5 @@
 import {isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES} from '@/_metronic/helpers'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
@@ -26,6 +25,7 @@ import {createEmployee, getEmployeeById, updateEmployee} from '../../core/_reque
 import {CvSection} from './CvSection'
 import {DropdownOutlet} from './DropdownOutlet'
 import {EmployeeFormSocmed} from './EmployeeFormSocmed'
+import { DropdownAsyncSelectBody } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelectBody'
 
 const employeeScheme = Yup.object().shape({
   fullname: Yup.string().required('Fullname tidak boleh kosong'),
@@ -695,7 +695,7 @@ const EmployeeForm = () => {
                   <div className='row'>
                     <div className='col-4 mb-10'>
                       <label className='required form-label'>Brand</label>
-                      <DropdownAsyncSelect
+                      <DropdownAsyncSelectBody
                         loadOptions={loadBrand}
                         placeholder='Select Brand'
                         isValid={!Boolean(errors?.brand_id)}
@@ -713,7 +713,7 @@ const EmployeeForm = () => {
                     </div>
                     <div className='col-4 mb-10'>
                       <label className='required form-label'>Sub Brand</label>
-                      <DropdownAsyncSelect
+                      <DropdownAsyncSelectBody
                         loadOptions={loadSubBrand}
                         placeholder='Select Sub Brand'
                         isValid={!Boolean(errors?.sub_brand_id)}
@@ -807,7 +807,7 @@ const EmployeeForm = () => {
                     </div>
                     <div className='col-4 mb-10'>
                       <label className='required form-label'>Job Title</label>
-                      <DropdownAsyncSelect
+                      <DropdownAsyncSelectBody
                         loadOptions={loadJobs}
                         placeholder='Select Job Title'
                         isValid={!Boolean(errors?.job_id)}

@@ -9,6 +9,7 @@ import {GrandTotalCell} from './GrandTotalCell'
 import {IdTransactionCell} from './IdTransactionCell'
 import {PaymentCell} from './PaymentCell'
 import {StatusCell} from './StatusCell'
+import {RemarkCell} from './RemarkCell'
 import {TherapistCell} from './TherapistCell'
 import {UserActionsCell} from './TransactionHistoryActionsCell'
 import {UserCustomHeader} from './TransactionHistoryCustomHeader'
@@ -83,6 +84,13 @@ const transactionHistoryColumns: ReadonlyArray<Column<User>> = [
     ),
     id: 'payment',
     Cell: ({...props}) => <PaymentCell data={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
+      <UserCustomHeader tableProps={props} title='Remarks' className='min-w-125px' />
+    ),
+    id: 'remarks',
+    Cell: ({...props}) => <RemarkCell data={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

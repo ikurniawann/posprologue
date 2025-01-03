@@ -1,6 +1,6 @@
-import { capitalizeEachWord } from '@/app/utils'
-import { FC } from 'react'
-import { TransactionHistory } from '../../core/_models'
+import {capitalizeEachWord} from '@/app/utils'
+import {FC} from 'react'
+import {TransactionHistory} from '../../core/_models'
 
 type Props = {
   data: TransactionHistory
@@ -20,6 +20,9 @@ const StatusCell: FC<Props> = ({data}) => {
       case 'completed':
         className = 'badge badge-success'
         break
+      case 'canceled':
+        className = 'badge badge-danger'
+        break
       default:
         break
     }
@@ -29,5 +32,4 @@ const StatusCell: FC<Props> = ({data}) => {
   return <div className='d-flex align-items-center text-nowrap'>{renderStatus()}</div>
 }
 
-export { StatusCell }
-
+export {StatusCell}
