@@ -11,7 +11,7 @@ import {useNavigate, useParams} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import {TransactionDetail} from '../transaction-history-list/core/_models'
-import {getTransactionById, voidTransaction} from '../transaction-history-list/core/_requests'
+import {getIamAccessById, getTransactionById, voidTransaction} from '../transaction-history-list/core/_requests'
 import {HistoryItemTable} from './history-item-table/HistoryItemTable'
 
 const TransactionHistoryDetail = () => {
@@ -21,6 +21,7 @@ const TransactionHistoryDetail = () => {
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [transactionDetail, setTransactionDetail] = useState<TransactionDetail>()
+  const [iamAccess, setIamAccess] = useState<any>()
 
   const {swal} = useSwal()
   const queryClient = useQueryClient()
@@ -51,6 +52,17 @@ const TransactionHistoryDetail = () => {
     }
   )
 
+  const {data: responseIamAccess} = useQuery(
+    `${QUERIES.TRANSACTION_HISTORY_LIST}-iam-access`,
+    () => {
+      return getIamAccessById('5f24f421-d351-4685-915a-9d48b7e516b5')
+    },
+    {
+      cacheTime: 0,
+      enabled: enabledQuery,
+    }
+  )
+
   const sumPayment = transactionDetail?.transaction_payment?.reduce(
     (accumulator, currentValue) => accumulator + currentValue?.amount!,
     0
@@ -59,6 +71,10 @@ const TransactionHistoryDetail = () => {
   useEffect(() => {
     setTransactionDetail(response?.response?.data!)
   }, [response])
+
+  useEffect(() => {
+    setIamAccess(responseIamAccess?.response?.data?.has_access?.is_delete ?? false)
+  }, [responseIamAccess])
 
   const handleBack = () => {
     navigate(-1)
@@ -99,7 +115,7 @@ const TransactionHistoryDetail = () => {
             <i className='bi bi-arrow-left me-3'></i>
             <span>Back</span>
           </button>
-          {currentUser?.detail_data?.job?.name?.toLowerCase() === 'manager' &&
+          {iamAccess &&
           transactionDetail?.status_transaction?.toLowerCase() !== 'canceled' ? (
             <Button
               className='btn btn-danger'

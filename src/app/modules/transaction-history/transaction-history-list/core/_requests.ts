@@ -13,6 +13,7 @@ const GET_TRANSACTION_HISTORY_LIST = '/transaction/list'
 const GET_TRANSACTION_HISTORY_BY_ID_URL = '/transaction'
 const GET_TRANSACTION_CANCEL_BY_ID_URL = '/transaction/cancel'
 const GET_TRANSACTION_HISTORY_EXPORT_URL = '/excel/export/transaction'
+const IAM_USER_DETAIL_URL = `/authorization/authentication/iam-access/menu`
 
 const getTransactionHistory = (body: BaseRequest<FilterTransactionHistory>): Promise<TransactionHistoryQueryResponse> => {
   return axios
@@ -24,6 +25,12 @@ const getTransactionById = (id: string | undefined): Promise<BaseResponse<Transa
   return axios
     .get(`${TRANSACTION_API_URL}${GET_TRANSACTION_HISTORY_BY_ID_URL}/${id}`)
     .then((d: AxiosResponse<BaseResponse<TransactionDetail>>) => d.data)
+}
+
+const getIamAccessById = (id: string | undefined): Promise<BaseResponse<any>> => {
+  return axios
+    .get(`${IAM_USER_DETAIL_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
 // axios with rsponse blob
@@ -57,5 +64,6 @@ export {
   getTransactionHistory,
   getTransactionById,
   exportTransaction,
-  voidTransaction
+  voidTransaction,
+  getIamAccessById
 }
