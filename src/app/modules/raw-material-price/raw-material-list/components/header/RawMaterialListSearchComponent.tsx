@@ -80,7 +80,6 @@ const RawMaterialListSearchComponent = () => {
               return
             }
             setSelectedOutlet(newValue)
-            setForm([])
             setTimeout(() => {
               updateState({
                 filter: {...state.filter, outlet_id: newValue?.value},

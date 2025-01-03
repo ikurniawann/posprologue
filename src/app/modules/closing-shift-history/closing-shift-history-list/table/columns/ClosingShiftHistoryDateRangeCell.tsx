@@ -15,16 +15,14 @@ const DATE_FORMAT = {
 const ClosingShiftHistoryDateRangeCell: FC<Props> = ({data}) => {
   return (
     <>
-      <label className='text-nowrap text-success'>
-        {moment(data?.start_date_transaction).format(DATE_FORMAT.ONLY_DATE)}{' '}
-        <b>{moment(data?.start_date_transaction).format(DATE_FORMAT.ONLY_TIME)}</b>
-      </label>
-      {/* {Boolean(data?.end_date_transaction) && (
-        <label className='text-nowrap'>
-          {moment(data?.end_date_transaction).format(DATE_FORMAT.ONLY_DATE)}{' '}
-          <b>{moment(data?.end_date_transaction).format(DATE_FORMAT.ONLY_TIME)}</b>
+      <div className='d-flex flex-column min-w-125px'>
+        <label className='text-nowrap text-success'>
+          {moment(data?.start_date_transaction).format(DATE_FORMAT.ONLY_DATE)}{' '}
         </label>
-      )} */}
+        <label className='text-nowrap text-success'>
+          <b>{moment(data?.start_date_transaction).format(DATE_FORMAT.ONLY_TIME)}</b>
+        </label>
+      </div>
     </>
   )
 }

@@ -11,6 +11,7 @@ import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response
 const TRANSACTION_API_URL = '/transaction-services'
 const GET_TRANSACTION_HISTORY_LIST = '/transaction/list'
 const GET_TRANSACTION_HISTORY_BY_ID_URL = '/transaction'
+const GET_TRANSACTION_CANCEL_BY_ID_URL = '/transaction/cancel'
 const GET_TRANSACTION_HISTORY_EXPORT_URL = '/excel/export/transaction'
 
 const getTransactionHistory = (body: BaseRequest<FilterTransactionHistory>): Promise<TransactionHistoryQueryResponse> => {
@@ -40,9 +41,21 @@ const exportTransaction = (body: any): Promise<any> => {
 //     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 // }
 
+const voidTransaction = (id: string): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${TRANSACTION_API_URL}${GET_TRANSACTION_CANCEL_BY_ID_URL}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+// const updateTransfer = (body: any): Promise<BaseResponse<any>> => {
+//   return axios
+//     .put(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/update`, body)
+//     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+// }
+
 export {
   getTransactionHistory,
   getTransactionById,
-  exportTransaction
+  exportTransaction,
+  voidTransaction
 }
-

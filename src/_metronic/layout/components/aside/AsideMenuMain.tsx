@@ -1,12 +1,10 @@
 /* eslint-disable react/jsx-no-target-blank */
-import {useAuth} from '@/app/modules/auth'
-import {useIntl} from 'react-intl'
-import {AsideMenuItem} from './AsideMenuItem'
-import {AsideMenuItemWithSub} from './AsideMenuItemWithSub'
-import {AsideMenuItemWrapper} from './AsideMenuItemWrapper'
-import {useMemo} from 'react'
-import {MenuAccess} from '@/app/modules/user-management/user-management-edit/core/_model'
-import {useAsideMenu} from '../../core/AsideMenuProvider'
+import { useAuth } from '@/app/modules/auth'
+import { MenuAccess } from '@/app/modules/user-management/user-management-edit/core/_model'
+import { useMemo } from 'react'
+import { useIntl } from 'react-intl'
+import { useAsideMenu } from '../../core/AsideMenuProvider'
+import { AsideMenuItemWrapper } from './AsideMenuItemWrapper'
 
 const findMenu = (access: MenuAccess, search: string): any => {
   if (access?.sub_menu && access?.sub_menu?.length) {
@@ -39,7 +37,7 @@ export function AsideMenuMain() {
           const result = findMenu(e.sub_menu || [], value)
           if (result.length) object.sub_menu = result
           if (e.text?.toLowerCase().includes(value?.toLowerCase()) || result.length) r.push(object)
-          return r
+          return r.filter(menu => menu.id !== "5f24f421-d351-4685-915a-9d48b7e516b5")
         }, [])
       }
 

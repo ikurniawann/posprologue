@@ -30,7 +30,7 @@ const customerScheme = Yup.object().shape({
 const customerInitialValue = {
   outlet_guid: '',
   outlet_name: '',
-  customer_type_guid: '62574c19-c2aa-41c7-886d-83264aed70cf',
+  customer_type_guid: '92ddab48-52d1-4076-b847-ef30542c12cd',
   // customer_type_guid: '1',
   full_name: '',
   phone_number: '',
@@ -46,10 +46,10 @@ const customerInitialValue = {
   ],
   province: '',
   city: '',
-  membership_status: 'Non Active',
-  membership_level: 'Gold',
-  referal_code: 'EXAMPLE001',
-  downline: 'jhon doe',
+  membership_status: '',
+  membership_level: '',
+  referal_code: '',
+  downline: '',
   point: 0,
 }
 
@@ -289,9 +289,9 @@ const CustomerForm = () => {
         additional_address: data?.additional_address || [],
         province: data?.province || '',
         city: data?.city || '',
-        membership_status: 'Non Active',
-        membership_level: 'silver',
-        referal_code: 'EXAMPLE001',
+        membership_status: '',
+        membership_level: '',
+        referal_code: '',
         downline: '',
         point: 0,
       })

@@ -35,6 +35,8 @@ const DropdownRawMaterialPriceHasMapping: FC<Props> = ({
           outlet_id: outletId,
           set_has_price: true,
           has_price: true,
+          set_name: Boolean(search),
+          name: search,
         },
         page: page,
         limit: 10,

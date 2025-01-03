@@ -1,21 +1,44 @@
 import {DATE_FORMAT, KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
-import {getTransactionById} from '../transaction-history-list/core/_requests'
-import {useQuery} from 'react-query'
-import {useNavigate, useParams} from 'react-router-dom'
-import {HistoryItemTable} from './history-item-table/HistoryItemTable'
-import {useEffect, useState} from 'react'
-import {TransactionDetail} from '../transaction-history-list/core/_models'
-import moment from 'moment'
-import {IntlProvider, FormattedNumber} from 'react-intl'
+import {useSwal} from '@/app/core/SwalProvider'
 import {capitalizeEachWord} from '@/app/utils'
 import clsx from 'clsx'
+import moment from 'moment'
+import {useEffect, useState} from 'react'
+import {Button} from 'react-bootstrap'
+import {FormattedNumber, IntlProvider} from 'react-intl'
+import {useMutation, useQuery, useQueryClient} from 'react-query'
+import {useNavigate, useParams} from 'react-router-dom'
+import {toast} from 'react-toastify'
+import {useAuth} from '../../auth'
+import {TransactionDetail} from '../transaction-history-list/core/_models'
+import {getTransactionById, voidTransaction} from '../transaction-history-list/core/_requests'
+import {HistoryItemTable} from './history-item-table/HistoryItemTable'
 
 const TransactionHistoryDetail = () => {
+  const {currentUser} = useAuth()
   const {id} = useParams()
   const navigate = useNavigate()
   const enabledQuery: boolean = isNotEmpty(id)
 
   const [transactionDetail, setTransactionDetail] = useState<TransactionDetail>()
+
+  const {swal} = useSwal()
+  const queryClient = useQueryClient()
+
+  const voidItem = useMutation(() => voidTransaction(id ?? ''), {
+    // 💡 response of the mutation is passed to onSuccess
+    onSuccess: () => {
+      // ✅ update detail view directly
+      queryClient.invalidateQueries([`${QUERIES.TRANSACTION_HISTORY_LIST}-transaction-${id}`])
+      toast.update('voidTransaction', {
+        type: toast.TYPE.SUCCESS,
+        isLoading: false,
+        render: 'Transaksi berhasil dibatalkan',
+        hideProgressBar: false,
+        autoClose: 3000,
+      })
+    },
+  })
 
   const {data: response} = useQuery(
     `${QUERIES.TRANSACTION_HISTORY_LIST}-transaction-${id}`,
@@ -54,6 +77,9 @@ const TransactionHistoryDetail = () => {
       case 'completed':
         className = 'badge badge-success'
         break
+      case 'canceled':
+        className = 'badge badge-danger'
+        break
       default:
         break
     }
@@ -68,11 +94,51 @@ const TransactionHistoryDetail = () => {
   return (
     <>
       <KTCardBody className='py-4'>
-        <div className='pb-5'>
+        <div className='d-flex flex-stack pb-5'>
           <button className='btn btn-outline' type='button' onClick={handleBack}>
             <i className='bi bi-arrow-left me-3'></i>
             <span>Back</span>
           </button>
+          {currentUser?.detail_data?.job?.name?.toLowerCase() === 'manager' &&
+          transactionDetail?.status_transaction?.toLowerCase() !== 'canceled' ? (
+            <Button
+              className='btn btn-danger'
+              onClick={() => {
+                swal
+                  ?.fire({
+                    html: 'Apakah anda yakin ingin membatalkan transaksi ini?',
+                    icon: 'warning',
+                    buttonsStyling: false,
+                    confirmButtonText: 'Ya, batalkan!',
+                    cancelButtonText: 'Tidak',
+                    showCancelButton: true,
+                    customClass: {
+                      confirmButton: 'btn fw-bold btn-danger',
+                      cancelButton: 'btn fw-bold btn-active-light-primary',
+                    },
+                  })
+                  .then(async (value) => {
+                    if (value.isConfirmed) {
+                      toast.loading('Loading...', {toastId: 'voidTransaction'})
+                      await voidItem.mutateAsync()
+                      // swal.fire({
+                      //   title: 'Data berhasil dihapus',
+                      //   icon: 'success',
+                      //   buttonsStyling: false,
+                      //   confirmButtonText: 'Ok, mengerti!',
+                      //   customClass: {
+                      //     confirmButton: 'btn fw-bold btn-primary',
+                      //   },
+                      // })
+                    }
+                  })
+              }}
+            >
+              VOID
+            </Button>
+          ) : (
+            <></>
+          )}
         </div>
         <div className='card'>
           {/*begin::Body*/}
@@ -91,7 +157,7 @@ const TransactionHistoryDetail = () => {
                         <img
                           alt='Logo'
                           src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
-                          className='w-150px'
+                          className='w-100px mb-3'
                         />
                       </a>
                       <span className='fs-5 fw-semibold text-muted'>
