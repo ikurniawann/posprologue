@@ -1,24 +1,13 @@
+import {mediaUpload} from '@/app/core/media/_requests'
 import {NETWORK_ERROR, RESP} from '@/_metronic/helpers/network/network-consts'
 import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
 import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {isAxiosError} from 'axios'
 import {useFormik} from 'formik'
-import html2canvas from 'html2canvas'
-import QRCode from 'qrcode.react'
 import {useEffect, useRef, useState} from 'react'
-import ReactQuill from 'react-quill'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import {toast} from 'react-toastify'
 import * as Yup from 'yup'
-import {
-  KTCard,
-  KTSVG,
-  isNotEmpty,
-  toAbsoluteUrl,
-  validateImage1250_11,
-} from '../../../../../_metronic/helpers'
+import {KTCard, KTSVG, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {useDetailResponse} from '../../core/DetailResponseProvider'
 import {useQueryRequest} from '../../core/QueryRequestProvider'
 import {
@@ -36,12 +25,16 @@ import {
   updateOutletConfiguration,
   updateOutletOrganization,
 } from '../../core/_requests'
+import QRCode from 'qrcode.react'
 import {useOutletForm} from '../core/OutletFormProvider'
 import {DropdownBrand} from './DropdownBrand'
 import {DropdownCity} from './DropdownCity'
 import {DropdownProvince} from './DropdownProvince'
 import {DropdownSubBrand} from './DropdownSubBrand'
-import clsx from 'clsx'
+import html2canvas from 'html2canvas'
+import ReactQuill from 'react-quill'
+import {toast} from 'react-toastify'
+import {isAxiosError} from 'axios'
 
 const generalInformationScheme = Yup.object().shape({
   name: Yup.string().required('Nama Outlet tidak boleh kosong').default(''),
@@ -189,7 +182,6 @@ const GeneralInformationFormPage = () => {
     handleSubmit,
     setValues,
     setFieldValue,
-    setFieldError,
     values,
     errors,
     touched,
@@ -289,12 +281,22 @@ const GeneralInformationFormPage = () => {
                   }
 
                   if (configurationFormValid) {
-                    const createRequestBody = initialCreateOutletConfiguration
+                    const createRequestBody: CreateConfigurationRequest = {
+                      outlet_guid: '',
+                      email: [],
+                      tax_amount: '',
+                      tax_order_number: 1,
+                      service_amount: '',
+                      buffer_time: 0,
+                      expired_time: 0,
+                    }
 
                     createRequestBody.outlet_guid = data.response?.data?.guid
                     createRequestBody.tax_order_number = configurationFormValue.tax_order_number
-                    createRequestBody.service_amount = configurationFormValue.service_amount
-                    createRequestBody.tax_amount = configurationFormValue.tax_amount
+                    createRequestBody.service_amount =
+                      (Number.parseFloat(configurationFormValue.service_amount) / 100)?.toFixed(2) ?? '0'
+                    createRequestBody.tax_amount =
+                      (Number.parseFloat(configurationFormValue.tax_amount) / 100)?.toFixed(2) ?? '0'
                     createRequestBody.buffer_time = configurationFormValue.buffer_time
                     createRequestBody.expired_time = configurationFormValue.expired_time
 
@@ -455,8 +457,14 @@ const GeneralInformationFormPage = () => {
 
                     createRequestBody.outlet_guid = data.response?.data?.guid
                     createRequestBody.tax_order_number = configurationFormValue.tax_order_number
-                    createRequestBody.service_amount = configurationFormValue.service_amount
-                    createRequestBody.tax_amount = configurationFormValue.tax_amount
+                    createRequestBody.service_amount =
+                      (
+                        Number.parseFloat(configurationFormValue?.service_amount ?? 0) / 100
+                      )?.toFixed(2) ?? '0'
+                    createRequestBody.tax_amount =
+                      (Number.parseFloat(configurationFormValue?.tax_amount ?? 0) / 100)?.toFixed(
+                        2
+                      ) ?? '0'
                     createRequestBody.buffer_time = configurationFormValue.buffer_time
                     createRequestBody.expired_time = configurationFormValue.expired_time
 
@@ -471,7 +479,8 @@ const GeneralInformationFormPage = () => {
                       })
                     }
 
-                    console.log(createRequestBody)
+                    console.log("configurationFormValue General", configurationFormValue)
+                    console.log("createRequestBody General", createRequestBody)
 
                     createOutletConfiguration(createRequestBody)
                       .then((data) => {})
@@ -487,8 +496,14 @@ const GeneralInformationFormPage = () => {
                     }
 
                     updateRequestBody.tax_order_number = configurationFormValue.tax_order_number
-                    updateRequestBody.service_amount = configurationFormValue.service_amount
-                    updateRequestBody.tax_amount = configurationFormValue.tax_amount
+                    updateRequestBody.service_amount =
+                      (
+                        Number.parseFloat(configurationFormValue?.service_amount ?? 0) / 100
+                      )?.toFixed(2) ?? '0'
+                    updateRequestBody.tax_amount =
+                      (Number.parseFloat(configurationFormValue?.tax_amount ?? 0) / 100)?.toFixed(
+                        2
+                      ) ?? '0'
                     updateRequestBody.buffer_time = configurationFormValue.buffer_time
                     updateRequestBody.expired_time = configurationFormValue.expired_time
 
@@ -644,19 +659,7 @@ const GeneralInformationFormPage = () => {
 
   const handleFileChange = async (event) => {
     const file = event.target.files?.[0]
-
-    if (
-      file &&
-      (await validateImage1250_11({
-        file,
-        onError: (msg) => {
-          // toast.error(msg)
-          setFieldError('image_url', msg)
-        },
-      }))
-    ) {
-      handleUploadFile(file)
-    }
+    handleUploadFile(file)
   }
 
   const handleUploadFile = async (file: any) => {
@@ -700,19 +703,9 @@ const GeneralInformationFormPage = () => {
             <div className='card-body border-top p-9'>
               <div className='row col-lg-12 mb-6'>
                 <div className='row col-lg-6'>
-                  <div className='col-lg-4 col-form-label d-flex flex-column'>
-                    <label className='fw-bold fs-6 required'>
-                      <span className=''>Profile Picture</span>
-                    </label>
-                    <div
-                      className={clsx('fs-7', {
-                        'text-danger fw-bold': !!errors.image_url,
-                        'text-muted': !errors.image_url,
-                      })}
-                    >
-                      file type .jpg .png with min:250KB max:1MB and ration 1:1
-                    </div>
-                  </div>
+                  <label className='col-lg-4 col-form-label fw-bold fs-6 required'>
+                    <span className=''>Profile Picture</span>
+                  </label>
                   <div className='col-lg-8'>
                     <style
                       dangerouslySetInnerHTML={{

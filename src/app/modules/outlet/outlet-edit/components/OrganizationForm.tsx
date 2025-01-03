@@ -148,7 +148,7 @@ const OrganizationFormPage = () => {
         value: item.guid,
         label: item.organization_name,
       }))
-      setOrganizationList(options || [])
+      setOrganizationList(options)
 
       return options
     } catch (error) {
@@ -234,12 +234,22 @@ const OrganizationFormPage = () => {
                 }
 
                 if (configurationFormValid) {
-                  const createRequestBody = initialCreateOutletConfiguration
+                  const createRequestBody: CreateConfigurationRequest = {
+                    outlet_guid: '',
+                    email: [],
+                    tax_amount: '',
+                    tax_order_number: 1,
+                    service_amount: '',
+                    buffer_time: 0,
+                    expired_time: 0,
+                  }
 
                   createRequestBody.outlet_guid = data.response?.data?.guid
                   createRequestBody.tax_order_number = configurationFormValue.tax_order_number
-                  createRequestBody.service_amount = configurationFormValue.service_amount
-                  createRequestBody.tax_amount = configurationFormValue.tax_amount
+                  createRequestBody.service_amount =
+                  (Number.parseFloat(configurationFormValue.service_amount) / 100)?.toFixed(2) ?? '0'
+                createRequestBody.tax_amount =
+                  (Number.parseFloat(configurationFormValue.tax_amount) / 100)?.toFixed(2) ?? '0'
                   createRequestBody.buffer_time = configurationFormValue.buffer_time
                   createRequestBody.expired_time = configurationFormValue.expired_time
 
@@ -400,8 +410,10 @@ const OrganizationFormPage = () => {
 
                   createRequestBody.outlet_guid = data.response?.data?.guid
                   createRequestBody.tax_order_number = configurationFormValue.tax_order_number
-                  createRequestBody.service_amount = configurationFormValue.service_amount
-                  createRequestBody.tax_amount = configurationFormValue.tax_amount
+                  createRequestBody.service_amount =
+                  (Number.parseFloat(configurationFormValue.service_amount) / 100)?.toFixed(2) ?? '0'
+                createRequestBody.tax_amount =
+                  (Number.parseFloat(configurationFormValue.tax_amount) / 100)?.toFixed(2) ?? '0'
                   createRequestBody.buffer_time = configurationFormValue.buffer_time
                   createRequestBody.expired_time = configurationFormValue.expired_time
 
@@ -432,8 +444,10 @@ const OrganizationFormPage = () => {
                   }
 
                   updateRequestBody.tax_order_number = configurationFormValue.tax_order_number
-                  updateRequestBody.service_amount = configurationFormValue.service_amount
-                  updateRequestBody.tax_amount = configurationFormValue.tax_amount
+                  updateRequestBody.service_amount =
+                  (Number.parseFloat(configurationFormValue.service_amount) / 100)?.toFixed(2) ?? '0'
+                  updateRequestBody.tax_amount =
+                  (Number.parseFloat(configurationFormValue.tax_amount) / 100)?.toFixed(2) ?? '0'
                   updateRequestBody.buffer_time = configurationFormValue.buffer_time
                   updateRequestBody.expired_time = configurationFormValue.expired_time
 

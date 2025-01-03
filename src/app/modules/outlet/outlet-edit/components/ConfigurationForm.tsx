@@ -246,7 +246,15 @@ const ConfigurationFormPage = () => {
                   }
                 }
 
-                const createRequestBody = initialCreateOutletConfiguration
+                const createRequestBody: CreateConfigurationRequest = {
+                  outlet_guid: '',
+                  email: [],
+                  tax_amount: '',
+                  tax_order_number: 1,
+                  service_amount: '',
+                  buffer_time: 0,
+                  expired_time: 0,
+                }
 
                 createRequestBody.outlet_guid = data.response?.data?.guid
                 createRequestBody.tax_order_number = values.tax_order_number
