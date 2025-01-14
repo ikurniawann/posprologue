@@ -17,6 +17,7 @@ import moment from 'moment'
 import {useEffect, useRef, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import Select, {components} from 'react-select'
+import { SalesByProductListExport } from './SalesByProductListExport'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -495,6 +496,8 @@ const SalesByProductListFilter = () => {
             <KTIcon iconName='filter' className='fs-2' />
             Filter
           </button>
+            {/* Export Button */}
+            <SalesByProductListExport filter={filterValue!} />
         </div>
         {/* end::Filter Button */}
         {/* begin::SubMenu */}
