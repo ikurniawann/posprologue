@@ -302,13 +302,13 @@ const TransactionHistoryDetail = () => {
                             {/*begin::Item*/}
                             <div className='d-flex flex-stack mb-3'>
                               {/*begin::Accountnumber*/}
-                              <div className='fw-semibold pe-10 text-gray-600 fs-5'>Subtotal</div>
+                              <div className='fw-semibold pe-10 text-gray-600 fs-5'>Disc. Product</div>
                               {/*end::Accountnumber*/}
                               {/*begin::Number*/}
-                              <div className='text-end fw-bold fs-5 text-gray-800'>
+                              <div className='text-end fw-bold fs-5 text-danger'>
                                 <IntlProvider locale='id'>
                                   Rp{' '}
-                                  <FormattedNumber value={transactionDetail?.total_subtotal || 0} />
+                                  <FormattedNumber value={transactionDetail?.total_product_discount || 0} />
                                 </IntlProvider>
                               </div>
                               {/*end::Number*/}
@@ -317,13 +317,58 @@ const TransactionHistoryDetail = () => {
                             {/*begin::Item*/}
                             <div className='d-flex flex-stack mb-3'>
                               {/*begin::Accountname*/}
-                              <div className='fw-semibold pe-10 text-gray-600 fs-5'>Discount</div>
+                              <div className='fw-semibold pe-10 text-gray-600 fs-5'>Disc. Transaction</div>
+                              {/*end::Accountname*/}
+                              {/*begin::Label*/}
+                              <div className='text-end fw-bold fs-5 text-danger'>
+                                <IntlProvider locale='id'>
+                                  Rp{' '}
+                                  <FormattedNumber value={transactionDetail?.total_discount || 0} />
+                                </IntlProvider>
+                              </div>
+                              {/*end::Label*/}
+                            </div>
+                            {/*end::Item*/}
+                            {/*begin::Item*/}
+                            <div className='d-flex flex-stack mb-3'>
+                              {/*begin::Accountname*/}
+                              <div className='fw-semibold pe-10 text-gray-600 fs-5'>Subtotal</div>
                               {/*end::Accountname*/}
                               {/*begin::Label*/}
                               <div className='text-end fw-bold fs-5 text-gray-800'>
                                 <IntlProvider locale='id'>
                                   Rp{' '}
-                                  <FormattedNumber value={transactionDetail?.total_discount || 0} />
+                                  <FormattedNumber value={transactionDetail?.revenue_exlcude_tax_service || 0} />
+                                </IntlProvider>
+                              </div>
+                              {/*end::Label*/}
+                            </div>
+                            {/*end::Item*/}
+                            {/*begin::Item*/}
+                            <div className='d-flex flex-stack mb-3'>
+                              {/*begin::Accountname*/}
+                              <div className='fw-semibold pe-10 text-gray-600 fs-5'>Tax</div>
+                              {/*end::Accountname*/}
+                              {/*begin::Label*/}
+                              <div className='text-end fw-bold fs-5 text-gray-800'>
+                                <IntlProvider locale='id'>
+                                  Rp{' '}
+                                  <FormattedNumber value={transactionDetail?.additional_amount_tax || 0} />
+                                </IntlProvider>
+                              </div>
+                              {/*end::Label*/}
+                            </div>
+                            {/*end::Item*/}
+                            {/*begin::Item*/}
+                            <div className='d-flex flex-stack mb-3'>
+                              {/*begin::Accountname*/}
+                              <div className='fw-semibold pe-10 text-gray-600 fs-5'>Service</div>
+                              {/*end::Accountname*/}
+                              {/*begin::Label*/}
+                              <div className='text-end fw-bold fs-5 text-gray-800'>
+                                <IntlProvider locale='id'>
+                                  Rp{' '}
+                                  <FormattedNumber value={transactionDetail?.additional_amount_service || 0} />
                                 </IntlProvider>
                               </div>
                               {/*end::Label*/}
@@ -353,7 +398,21 @@ const TransactionHistoryDetail = () => {
                               {/*begin::Label*/}
                               <div className='text-end fw-bold fs-3 text-primary'>
                                 <IntlProvider locale='id'>
-                                  Rp <FormattedNumber value={sumPayment || 0} />
+                                  Rp <FormattedNumber value={transactionDetail?.total_amount || 0} />
+                                </IntlProvider>
+                              </div>
+                              {/*end::Label*/}
+                            </div>
+                            {/*end::Item*/}
+                            {/*begin::Item*/}
+                            <div className='d-flex flex-stack mb-3'>
+                              {/*begin::Code*/}
+                              <div className='fw-semibold pe-10 text-gray-600 fs-4'>Charge</div>
+                              {/*end::Code*/}
+                              {/*begin::Label*/}
+                              <div className='text-end fw-bold fs-3 text-gray-800'>
+                                <IntlProvider locale='id'>
+                                  Rp <FormattedNumber value={transactionDetail?.outstanding || 0} />
                                 </IntlProvider>
                               </div>
                               {/*end::Label*/}

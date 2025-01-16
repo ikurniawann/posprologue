@@ -1,16 +1,15 @@
-import {useEffect, useMemo, useState} from 'react'
-import {useAuth} from '../auth'
-import {TransactionSummaryFilter, initialFilterTransactionSummary} from './core/_model'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
-import moment, {Moment} from 'moment'
-import {DATE_FORMAT} from '@/_metronic/helpers'
+import { DATE_FORMAT } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { formatRupiah } from '@/app/utils'
 import clsx from 'clsx'
-import {getTransactionSummary} from './core/_requests'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {TransactionSummary as TTransactionSummary} from './core/_model'
-import {formatRupiah} from '@/app/utils'
-import {DropdownOutlet} from '../purchase-order/purchase-order-add/components/DropdownOutlet'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import moment, { Moment } from 'moment'
+import { useEffect, useMemo, useState } from 'react'
+import DateRangePicker from 'react-bootstrap-daterangepicker'
+import { useAuth } from '../auth'
+import { DropdownOutlet } from '../purchase-order/purchase-order-add/components/DropdownOutlet'
+import { TransactionSummary as TTransactionSummary, TransactionSummaryFilter, initialFilterTransactionSummary } from './core/_model'
+import { getTransactionSummary } from './core/_requests'
 
 const statuses = ['Awaiting Payment', 'Completed', 'Canceled']
 
@@ -218,13 +217,25 @@ const TransactionSummary = () => {
                     </td>
                   </tr>
                   <tr>
+                    <td>Gross Revenue</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah((data?.transaction?.subtotal || 0) + (data?.transaction?.total_product_discount || 0))}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Disc. Product</td>
+                    <td align='right' className='px-2'>
+                      {formatRupiah(data?.transaction?.total_product_discount || 0)}
+                    </td>
+                  </tr>
+                  <tr>
                     <td>Subtotal</td>
                     <td align='right' className='px-2'>
                       {formatRupiah(data?.transaction?.subtotal || 0)}
                     </td>
                   </tr>
                   <tr>
-                    <td>Total Discounts</td>
+                    <td>Disc. Transaction</td>
                     <td align='right' className='px-2'>
                       {formatRupiah(data?.transaction?.discount_transaction || 0)}
                     </td>
