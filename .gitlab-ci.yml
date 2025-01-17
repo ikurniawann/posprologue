@@ -28,7 +28,7 @@ Build Docker:
     #     --build-arg TURBO_TOKEN="GoLfzAPRYs5NakmQSzvoA27r"
     #     --build-arg BUILDKIT_INLINE_CACHE=1
     #     "."
-    - docker build -t $IMAGE_TAG --cache-from $IMAGE_TAG .
+    - docker build -t $IMAGE_TAG .
   after_script:
     - docker push $IMAGE_TAG
   only:
