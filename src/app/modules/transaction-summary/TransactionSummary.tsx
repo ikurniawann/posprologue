@@ -224,7 +224,7 @@ const TransactionSummary = () => {
                   </tr>
                   <tr>
                     <td>Disc. Product</td>
-                    <td align='right' className='px-2'>
+                    <td align='right' className='px-2 text-danger'>
                       {formatRupiah(data?.transaction?.total_product_discount || 0)}
                     </td>
                   </tr>
@@ -242,7 +242,7 @@ const TransactionSummary = () => {
                   </tr>
                   <tr>
                     <td>Revenue Exclude Tax Service</td>
-                    <td align='right' className='px-2 text-danger'>
+                    <td align='right' className='px-2'>
                       {formatRupiah(data?.transaction?.revenue_exclude_tax_services || 0)}
                     </td>
                   </tr>
