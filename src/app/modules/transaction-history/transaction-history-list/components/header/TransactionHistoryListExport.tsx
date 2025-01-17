@@ -19,7 +19,7 @@ const TransactionHistoryListExport: FC<Props> = ({ filter }) => {
       from_date: filter?.param_start_transaction_date,
       end_date: filter?.param_end_transaction_date,
       set_status: filter?.set_status,
-      status: [filter?.param_status],
+      param_status: filter?.param_status,
       set_status_closed_shift: filter?.set_is_closed,
       status_closed_shift: filter?.is_closed
     }
