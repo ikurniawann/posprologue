@@ -204,13 +204,13 @@ const TransactionSummary = () => {
                       Sales
                     </td>
                   </tr>
-                  <tr>
+                  <tr className='fw-bold'>
                     <td>Total Items</td>
                     <td align='right' className='px-2'>
                       {data?.transaction?.total_quantity || 0}
                     </td>
                   </tr>
-                  <tr>
+                  <tr className='fw-bold'>
                     <td>Total Transactions</td>
                     <td align='right' className='px-2'>
                       {data?.transaction?.total_transaction || 0}
@@ -228,7 +228,7 @@ const TransactionSummary = () => {
                       {formatRupiah(data?.transaction?.total_product_discount || 0)}
                     </td>
                   </tr>
-                  <tr>
+                  <tr className='bg-light-warning'>
                     <td>Subtotal</td>
                     <td align='right' className='px-2'>
                       {formatRupiah(data?.transaction?.subtotal || 0)}
@@ -236,13 +236,13 @@ const TransactionSummary = () => {
                   </tr>
                   <tr>
                     <td>Disc. Transaction</td>
-                    <td align='right' className='px-2'>
+                    <td align='right' className='px-2 text-danger'>
                       {formatRupiah(data?.transaction?.discount_transaction || 0)}
                     </td>
                   </tr>
                   <tr>
                     <td>Revenue Exclude Tax Service</td>
-                    <td align='right' className='px-2'>
+                    <td align='right' className='px-2 text-danger'>
                       {formatRupiah(data?.transaction?.revenue_exclude_tax_services || 0)}
                     </td>
                   </tr>

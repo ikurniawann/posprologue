@@ -376,6 +376,21 @@ const TransactionHistoryDetail = () => {
                             {/*end::Item*/}
                             {/*begin::Item*/}
                             <div className='d-flex flex-stack mb-3'>
+                              {/*begin::Accountname*/}
+                              <div className='fw-semibold pe-10 text-gray-600 fs-5'>Rounding</div>
+                              {/*end::Accountname*/}
+                              {/*begin::Label*/}
+                              <div className='text-end fw-bold fs-5 text-gray-800'>
+                                <IntlProvider locale='id'>
+                                  Rp{' '}
+                                  <FormattedNumber value={transactionDetail?.rounding || 0} />
+                                </IntlProvider>
+                              </div>
+                              {/*end::Label*/}
+                            </div>
+                            {/*end::Item*/}
+                            {/*begin::Item*/}
+                            <div className='d-flex flex-stack mb-3'>
                               {/*begin::Code*/}
                               <div className='fw-semibold pe-10 text-gray-600 fs-4'>
                                 Grand Total
