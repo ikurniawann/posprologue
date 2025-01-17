@@ -21,7 +21,7 @@ Build Docker:
     - echo "$DEV_ENV" > .env
     - cat .env
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker pull $IMAGE_TAG
+    # - docker pull $IMAGE_TAG
     # - docker build -t $IMAGE_TAG
     #     --cache-from $IMAGE_TAG
     #     --build-arg TURBO_TEAM="nctrn" 
