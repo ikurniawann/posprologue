@@ -1,11 +1,11 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {KTIcon, validateImage1250_169} from '@/_metronic/helpers'
+import { KTIcon, validateImage1250_169 } from '@/_metronic/helpers'
 import clsx from 'clsx'
-import React, {useEffect, useState} from 'react'
-import {useLocation, useParams} from 'react-router-dom'
-import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {useProductForm} from '../core/ProductFormProvider'
-import {useProductTab} from '../core/TabProvider'
+import React, { useEffect, useState } from 'react'
+import { useLocation, useParams } from 'react-router-dom'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import { useProductForm } from '../core/ProductFormProvider'
+import { useProductTab } from '../core/TabProvider'
 
 const ProductHeader: React.FC = () => {
   const {id} = useParams()
@@ -78,7 +78,8 @@ const ProductHeader: React.FC = () => {
                         <input
                           type='file'
                           name='avatar'
-                          accept='.png, .jpg, .jpeg'
+                          // accept='.png, .jpg, .jpeg'
+                          accept='.jpg'
                           onChange={async (e) => {
                             const file = e.target.files?.[0]
                             if (
@@ -205,4 +206,5 @@ const ProductHeader: React.FC = () => {
   )
 }
 
-export {ProductHeader}
+export { ProductHeader }
+

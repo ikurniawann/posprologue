@@ -1,33 +1,29 @@
-import {isNotEmpty, KTSVG} from '@/_metronic/helpers'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useFormik} from 'formik'
-import {useCallback, useEffect, useState} from 'react'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { isNotEmpty } from '@/_metronic/helpers'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
+import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { FilterRawMaterialCategory, initialFilter as inititalFilterCategory } from '@/app/modules/raw-material-category/core/_models'
+import {
+    createRawMaterialCategory,
+    getRawMaterialCategories
+} from '@/app/modules/raw-material-category/core/_requests'
+import { FilterRawMaterialUnit, initialFilterUnit } from '@/app/modules/raw-material/core/_models'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
 import {
-  createRawMaterial,
-  createRawMaterialUnit,
-  getRawMaterialById,
-  getRawMaterialUnits,
-  updateRawMaterial,
+    createRawMaterial,
+    createRawMaterialUnit,
+    getRawMaterialById,
+    getRawMaterialUnits,
+    updateRawMaterial,
 } from '../../core/_requests'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {useAuth} from '@/app/modules/auth'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {
-  createRawMaterialCategory,
-  getRawMaterialCategories,
-  getRawMaterialCategoryById,
-} from '@/app/modules/raw-material-category/core/_requests'
-import {mediaUpload} from '@/app/core/media/_requests'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { FilterRawMaterialCategory } from '@/app/modules/raw-material-category/core/_models'
-import {initialFilter as inititalFilterCategory } from '@/app/modules/raw-material-category/core/_models'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import { FilterRawMaterialUnit, initialFilterUnit } from '@/app/modules/raw-material/core/_models'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
 
 const rawMaterialScheme = Yup.object().shape({
   category_id: Yup.string().required('Category tidak boleh kosong'),
@@ -430,7 +426,7 @@ const RawMaterialForm = () => {
                       <input
                         type='file'
                         name='avatar'
-                        accept='.png, .jpg, .jpeg'
+                        accept='.jpg'
                         onChange={handleFileChange}
                       />
                       <input type='hidden' name='avatar_remove' />
@@ -645,4 +641,5 @@ const RawMaterialForm = () => {
   )
 }
 
-export {RawMaterialForm}
+export { RawMaterialForm }
+

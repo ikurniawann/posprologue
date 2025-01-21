@@ -1,30 +1,28 @@
-import {isNotEmpty, KTIcon, QUERIES, validateImage1250_169} from '@/_metronic/helpers'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {initialFilterProvince} from '@/app/core/commons/province/_models'
-import {getProvince} from '@/app/core/commons/province/_requests'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {useFormik} from 'formik'
-import moment from 'moment'
-import {useCallback, useEffect, useMemo, useState} from 'react'
-import {useDropzone} from 'react-dropzone'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import * as Yup from 'yup'
-import {createVoucher, getVoucherById, updateVoucher} from '../../core/_requests'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { isNotEmpty, QUERIES, validateImage1250_169 } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { initialFilterVoucherCategory } from '@/app/modules/voucher-category/core/_models'
+import { getVoucherCategorys } from '@/app/modules/voucher-category/core/_requests'
+import { formatRupiah, removeDots } from '@/app/utils'
 import clsx from 'clsx'
-import {Voucher} from '../../core/_models'
-import {getVoucherCategorys} from '@/app/modules/voucher-category/core/_requests'
-import {initialFilterVoucherCategory} from '@/app/modules/voucher-category/core/_models'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import {VoucherTermConditionForm} from './VoucherTermConditionForm'
-import {toast} from 'react-toastify'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {formatRupiah, removeDots} from '@/app/utils'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
+import { useFormik } from 'formik'
+import moment from 'moment'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useDropzone } from 'react-dropzone'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import * as Yup from 'yup'
+import { Voucher } from '../../core/_models'
+import { createVoucher, getVoucherById, updateVoucher } from '../../core/_requests'
+import { VoucherTermConditionForm } from './VoucherTermConditionForm'
 
 const voucherScheme = Yup.object().shape({
   voucher_category_id: Yup.string().required('Voucher Category tidak boleh kosong'),
@@ -464,7 +462,7 @@ const VoucherForm = () => {
                     <input
                       type='file'
                       name='avatar'
-                      accept='.png, .jpg, .jpeg'
+                      accept='.jpg'
                       disabled={isReadOnly}
                       onChange={handleFileChange}
                     />
@@ -884,4 +882,5 @@ const VoucherForm = () => {
   )
 }
 
-export {VoucherForm}
+export { VoucherForm }
+

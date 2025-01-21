@@ -1,6 +1,6 @@
 import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { initialFilterCity } from '@/app/core/commons/city/_models'
 import { getCity } from '@/app/core/commons/city/_requests'
@@ -17,9 +17,8 @@ import { useDropzone } from 'react-dropzone'
 import { useQuery } from 'react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import * as Yup from 'yup'
-import { createCustomer, getCustomerById, updateCustomer } from '../../core/_requests'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { initialCustomerHistory } from '../../core/_models'
+import { createCustomer, getCustomerById, updateCustomer } from '../../core/_requests'
 
 const customerScheme = Yup.object().shape({
   outlet_guid: Yup.string().required('Outlet tidak boleh kosong'),
@@ -376,7 +375,7 @@ const CustomerForm = () => {
                     <input
                       type='file'
                       name='avatar'
-                      accept='.png, .jpg, .jpeg'
+                      accept='.jpg'
                       disabled={isReadOnly}
                       onChange={handleFileChange}
                     />

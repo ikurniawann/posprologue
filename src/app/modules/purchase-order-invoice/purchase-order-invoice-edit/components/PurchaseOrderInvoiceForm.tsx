@@ -1,5 +1,6 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
@@ -11,8 +12,6 @@ import { Link, useParams } from 'react-router-dom'
 import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
 import { PurchaseOrderInvoiceFormAdditionalData } from './PurchaseOrderInvoiceFormAdditionalData'
 import { PurchaseOrderInvoiceFormDiscount } from './PurchaseOrderInvoiceFormDiscount'
-import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 
 const optionsStatusInvoice = [
   { value: 'Draft', label: 'Draft' },
@@ -365,7 +364,7 @@ const PurchaseOrderInvoiceForm: FC = () => {
                           <span className='path2' />
                         </i>
                         {/*begin::Inputs*/}
-                        <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+                        <input type='file' name='avatar' accept='.jpg' />
                         <input type='hidden' name='avatar_remove' />
                         {/*end::Inputs*/}
                       </label>

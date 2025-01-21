@@ -1,26 +1,16 @@
-import { isNotEmpty, KTIcon, QUERIES } from '@/_metronic/helpers'
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterCity } from '@/app/core/commons/city/_models'
-import { getCity } from '@/app/core/commons/city/_requests'
-import { initialFilterProvince } from '@/app/core/commons/province/_models'
-import { getProvince } from '@/app/core/commons/province/_requests'
-import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
 import { mediaUpload } from '@/app/core/media/_requests'
-import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import { useFormik } from 'formik'
-import moment from 'moment'
 import { useCallback, useEffect, useState } from 'react'
-import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useDropzone } from 'react-dropzone'
 import { useQuery } from 'react-query'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import * as Yup from 'yup'
 import { createVoucherCategory, getVoucherCategoryById, updateVoucherCategory } from '../../core/_requests'
-import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { toast } from 'react-toastify'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
 
 const voucherCategoryScheme = Yup.object().shape({
   name: Yup.string().required('Name tidak boleh kosong'),
@@ -205,7 +195,7 @@ const VoucherCategoryForm = () => {
                     <input
                       type='file'
                       name='avatar'
-                      accept='.png, .jpg, .jpeg'
+                      accept='.jpg'
                       disabled={isReadOnly}
                       onChange={handleFileChange}
                     />
