@@ -1,13 +1,13 @@
-import {FC, useState} from 'react'
-import * as Yup from 'yup'
-import {useFormik} from 'formik'
-import {isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
-import {initialUser, User} from '../core/_models'
 import clsx from 'clsx'
-import {useListView} from '../core/ListViewProvider'
-import {UsersListLoading} from '../components/loading/UsersListLoading'
-import {createUser, updateUser} from '../core/_requests'
-import {useQueryResponse} from '../core/QueryResponseProvider'
+import { useFormik } from 'formik'
+import { FC, useState } from 'react'
+import * as Yup from 'yup'
+import { isNotEmpty, toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import { UsersListLoading } from '../components/loading/UsersListLoading'
+import { initialUser, User } from '../core/_models'
+import { createUser, updateUser } from '../core/_requests'
+import { useListView } from '../core/ListViewProvider'
+import { useQueryResponse } from '../core/QueryResponseProvider'
 
 type Props = {
   isUserLoading: boolean
@@ -111,7 +111,7 @@ const UserEditModalForm: FC<Props> = ({user, isUserLoading}) => {
             >
               <i className='bi bi-pencil-fill fs-7'></i>
 
-              <input type='file' name='avatar' accept='.png, .jpg, .jpeg' />
+              <input type='file' name='avatar' accept='.jpg' />
               <input type='hidden' name='avatar_remove' />
             </label> */}
               {/* end::Label */}
@@ -404,4 +404,5 @@ const UserEditModalForm: FC<Props> = ({user, isUserLoading}) => {
   )
 }
 
-export {UserEditModalForm}
+export { UserEditModalForm }
+

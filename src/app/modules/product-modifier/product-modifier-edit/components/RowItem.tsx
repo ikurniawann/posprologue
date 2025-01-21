@@ -1,15 +1,14 @@
-import {KTIcon, toAbsoluteUrl, validateImage250250_11} from '@/_metronic/helpers'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
-import {useSwal} from '@/app/core/SwalProvider'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {useProductProviderForm} from '@/app/modules/product-modifier/core/ProductModifierFormProvider'
-import {formatRupiah, removeDots} from '@/app/utils'
+import { KTIcon, toAbsoluteUrl, validateImage250250_11 } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
+import { useSwal } from '@/app/core/SwalProvider'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { useProductProviderForm } from '@/app/modules/product-modifier/core/ProductModifierFormProvider'
+import { formatRupiah, removeDots } from '@/app/utils'
 import clsx from 'clsx'
-import {FieldArrayRenderProps, useFormikContext} from 'formik'
-import {FC, useEffect, useMemo, useState} from 'react'
-import {useParams} from 'react-router-dom'
-import {toast} from 'react-toastify'
+import { FieldArrayRenderProps, useFormikContext } from 'formik'
+import { FC, useEffect, useMemo, useState } from 'react'
+import { useParams } from 'react-router-dom'
 
 type ValueRange = {
   minimum: number
@@ -219,7 +218,7 @@ const RowItem: FC<Props> = ({
                 <input
                   type='file'
                   name='avatar'
-                  accept='.png, .jpg, .jpeg'
+                  accept='.jpg'
                   onChange={handleFileChange(i)}
                 />
                 <input type='hidden' name='avatar_remove' />
@@ -471,4 +470,5 @@ const RowItem: FC<Props> = ({
   )
 }
 
-export {RowItem}
+export { RowItem }
+

@@ -1,34 +1,34 @@
-import {useCallback, useEffect, useRef, useState} from 'react'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {useDropzone} from 'react-dropzone'
-import {BRAND_ID, KTIcon, validateImage1250_169} from '@/_metronic/helpers'
-import ReactQuill from 'react-quill'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {ProductCategory} from './ProductCategory'
-import {OptionType} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import * as Yup from 'yup'
-import {useFormik} from 'formik'
-import {Link, useNavigate, useParams} from 'react-router-dom'
-import {useDetailResponse} from '../../core/DetailResponseProvider'
-import {
-  addProductToCollection,
-  createProduct,
-  getProductLastSkuNumber,
-  removeProductFromCollection,
-  updateProduct,
-} from '../../core/_requests'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {useProductForm} from '../core/ProductFormProvider'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {ProductCollection} from './ProductCollection'
-import {useAuth} from '@/app/modules/auth'
-import {getCoaDropdown} from '@/app/core/accounting/coa/_requests'
-import {initialFilterCOA} from '@/app/core/accounting/coa/_model'
-import {isAxiosError} from 'axios'
-import {toast} from 'react-toastify'
-import {Spinner} from 'react-bootstrap'
-import {CreatableDropdownSelect} from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
+import { BRAND_ID, KTIcon, validateImage1250_169 } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { CreatableDropdownSelect } from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
+import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { useAuth } from '@/app/modules/auth'
+import { isAxiosError } from 'axios'
 import clsx from 'clsx'
+import { useFormik } from 'formik'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Spinner } from 'react-bootstrap'
+import { useDropzone } from 'react-dropzone'
+import ReactQuill from 'react-quill'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import * as Yup from 'yup'
+import { useDetailResponse } from '../../core/DetailResponseProvider'
+import {
+    addProductToCollection,
+    createProduct,
+    getProductLastSkuNumber,
+    removeProductFromCollection,
+    updateProduct,
+} from '../../core/_requests'
+import { useProductForm } from '../core/ProductFormProvider'
+import { ProductCategory } from './ProductCategory'
+import { ProductCollection } from './ProductCollection'
 
 const productScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -455,7 +455,7 @@ const ProductGeneral = () => {
                     <input
                       type='file'
                       name='avatar'
-                      accept='.png, .jpg, .jpeg'
+                      accept='.jpg'
                       onChange={handleFileChange}
                     />
                     <input type='hidden' name='avatar_remove' />
@@ -697,4 +697,5 @@ const ProductGeneral = () => {
   )
 }
 
-export {ProductGeneral}
+export { ProductGeneral }
+

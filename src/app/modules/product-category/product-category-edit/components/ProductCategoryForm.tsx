@@ -1,19 +1,19 @@
-import {mediaUpload} from '@/app/core/media/_requests'
-import {isNotEmpty, QUERIES} from '@/_metronic/helpers'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {useQuery} from 'react-query'
+import { isNotEmpty, QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { useQuery } from 'react-query'
 import ReactQuill from 'react-quill'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import * as Yup from 'yup'
 import {
-  createProductCategory,
-  getProductCategoryById,
-  updateProductCategory,
+    createProductCategory,
+    getProductCategoryById,
+    updateProductCategory,
 } from '../../core/_requests'
-import {toast} from 'react-toastify'
 
 const categoryScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
@@ -168,7 +168,7 @@ const ProductCategoryForm = () => {
                   <input
                     type='file'
                     name='avatar'
-                    accept='.png, .jpg, .jpeg'
+                    accept='.jpg'
                     disabled={isReadOnly}
                     onChange={handleFileChange}
                   />
@@ -266,4 +266,5 @@ const ProductCategoryForm = () => {
   )
 }
 
-export {ProductCategoryForm}
+export { ProductCategoryForm }
+

@@ -1,31 +1,31 @@
-import {isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES} from '@/_metronic/helpers'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {InputTextAreaGroup} from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import {SingleDatePicker} from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {initialFilterJob} from '@/app/core/master-data/job/_models'
-import {getJobDropdown} from '@/app/core/master-data/job/_requests'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {mediaUpload} from '@/app/core/media/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import clsx from 'clsx'
-import {FormikProvider, useFormik} from 'formik'
-import moment from 'moment'
-import {useCallback, useEffect, useState} from 'react'
-import {Spinner} from 'react-bootstrap'
-import {useDropzone} from 'react-dropzone'
-import {useQuery} from 'react-query'
-import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import {toast} from 'react-toastify'
-import * as Yup from 'yup'
-import {createEmployee, getEmployeeById, updateEmployee} from '../../core/_requests'
-import {CvSection} from './CvSection'
-import {DropdownOutlet} from './DropdownOutlet'
-import {EmployeeFormSocmed} from './EmployeeFormSocmed'
+import { isNotEmpty, KTCard, KTIcon, KTSVG, QUERIES } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { DropdownAsyncSelectBody } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelectBody'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
+import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
+import { SingleDatePicker } from '@/_metronic/partials/content/single-datepicker/SingleDatePicker'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { initialFilterJob } from '@/app/core/master-data/job/_models'
+import { getJobDropdown } from '@/app/core/master-data/job/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { mediaUpload } from '@/app/core/media/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import clsx from 'clsx'
+import { FormikProvider, useFormik } from 'formik'
+import moment from 'moment'
+import { useCallback, useEffect, useState } from 'react'
+import { Spinner } from 'react-bootstrap'
+import { useDropzone } from 'react-dropzone'
+import { useQuery } from 'react-query'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import * as Yup from 'yup'
+import { createEmployee, getEmployeeById, updateEmployee } from '../../core/_requests'
+import { CvSection } from './CvSection'
+import { DropdownOutlet } from './DropdownOutlet'
+import { EmployeeFormSocmed } from './EmployeeFormSocmed'
 
 const employeeScheme = Yup.object().shape({
   fullname: Yup.string().required('Fullname tidak boleh kosong'),
@@ -480,7 +480,7 @@ const EmployeeForm = () => {
                         <input
                           type='file'
                           name='avatar'
-                          accept='.png, .jpg, .jpeg'
+                          accept='.jpg'
                           disabled={isReadOnly}
                           onChange={handleFileChange}
                         />
@@ -647,7 +647,7 @@ const EmployeeForm = () => {
                         <input
                           type='file'
                           name='avatar'
-                          accept='.png, .jpg, .jpeg'
+                          accept='.jpg'
                           disabled={isReadOnly}
                           onChange={handleFileChange}
                         />
@@ -1167,4 +1167,5 @@ const EmployeeForm = () => {
   )
 }
 
-export {EmployeeForm}
+export { EmployeeForm }
+
