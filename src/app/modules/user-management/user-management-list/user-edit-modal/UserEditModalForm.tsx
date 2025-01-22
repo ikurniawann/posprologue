@@ -111,7 +111,7 @@ const UserEditModalForm: FC<Props> = ({user, isUserLoading}) => {
             >
               <i className='bi bi-pencil-fill fs-7'></i>
 
-              <input type='file' name='avatar' accept='.jpg' />
+              <input type='file' name='avatar' accept='.jpg, .png, .jpeg' />
               <input type='hidden' name='avatar_remove' />
             </label> */}
               {/* end::Label */}
