@@ -168,7 +168,7 @@ const ProductCollectionForm = () => {
                   <input
                     type='file'
                     name='avatar'
-                    accept='.jpg'
+                    accept='.jpg, .png, .jpeg'
                     disabled={isReadOnly}
                     onChange={handleFileChange}
                   />

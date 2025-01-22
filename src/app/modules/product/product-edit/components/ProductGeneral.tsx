@@ -455,7 +455,7 @@ const ProductGeneral = () => {
                     <input
                       type='file'
                       name='avatar'
-                      accept='.jpg'
+                      accept='.jpg, .png, .jpeg'
                       onChange={handleFileChange}
                     />
                     <input type='hidden' name='avatar_remove' />

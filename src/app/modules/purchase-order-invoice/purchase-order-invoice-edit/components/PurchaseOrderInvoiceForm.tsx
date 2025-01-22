@@ -364,7 +364,7 @@ const PurchaseOrderInvoiceForm: FC = () => {
                           <span className='path2' />
                         </i>
                         {/*begin::Inputs*/}
-                        <input type='file' name='avatar' accept='.jpg' />
+                        <input type='file' name='avatar' accept='.jpg, .png, .jpeg' />
                         <input type='hidden' name='avatar_remove' />
                         {/*end::Inputs*/}
                       </label>

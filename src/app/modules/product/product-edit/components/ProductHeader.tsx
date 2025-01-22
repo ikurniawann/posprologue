@@ -79,7 +79,7 @@ const ProductHeader: React.FC = () => {
                           type='file'
                           name='avatar'
                           // accept='.png, .jpg, .jpeg'
-                          accept='.jpg'
+                          accept='.jpg, .png, .jpeg'
                           onChange={async (e) => {
                             const file = e.target.files?.[0]
                             if (

@@ -218,7 +218,7 @@ const RowItem: FC<Props> = ({
                 <input
                   type='file'
                   name='avatar'
-                  accept='.jpg'
+                  accept='.jpg, .png, .jpeg'
                   onChange={handleFileChange(i)}
                 />
                 <input type='hidden' name='avatar_remove' />
