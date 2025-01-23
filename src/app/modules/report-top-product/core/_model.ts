@@ -33,6 +33,7 @@ export type ReportTopProductFilter = {
   set_status_transaction?: boolean;
   status_transaction?: string[];
   set_date?: boolean;
+  with_modifier?: boolean;
   date_from?: string;
   date_to?: string;
   order?: string;
@@ -51,6 +52,7 @@ export const initialFilterReportTopProduct: ReportTopProductFilter = {
     'Completed'
   ],
   set_date: true,
+  with_modifier: true,
   date_from: moment().format(FORMAT_DATE_ONLY),
   date_to: moment().format(FORMAT_DATE_ONLY),
   order: 'total_qty', // product_name, total_qty, total_product
