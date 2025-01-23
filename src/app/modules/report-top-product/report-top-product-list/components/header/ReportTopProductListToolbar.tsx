@@ -1,26 +1,31 @@
 import { DATE_FORMAT } from '@/_metronic/helpers'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { useAuth } from '@/app/modules/auth'
+import { DropdownOutlet } from '@/app/modules/purchase-order/purchase-order-add/components/DropdownOutlet'
 import clsx from 'clsx'
 import moment, { Moment } from 'moment'
 import { useEffect, useMemo, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { useAuth } from '@/app/modules/auth'
 import { initialFilterReportTopProduct } from '../../../core/_model'
-import { DropdownOutlet } from '@/app/modules/purchase-order/purchase-order-add/components/DropdownOutlet'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
 
 const statuses = ['Awaiting Payment', 'Completed', 'Canceled']
 const orderStatus = ['Total Qty', 'Total Product']
+const modifiers = ['With Modifier', 'Without Modifier']
 
 const ReportTopProductListToolbar = () => {
-  const { updateState } = useQueryRequest()
-  const { currentUser } = useAuth()
+  const {updateState} = useQueryRequest()
+  const {currentUser} = useAuth()
 
   const [startDate, setStartDate] = useState<Moment | null>(moment())
   const [endDate, setEndDate] = useState<Moment | null>(moment())
   const [currentOutlet, setCurrentOutlet] = useState<any>(null)
-  const [status, setStatus] = useState<any>({ label: 'Completed', value: 'Completed' })
-  const [orders, setOrders] = useState<any>({ label: 'Total Qty', value: 'total_qty' })
+  const [status, setStatus] = useState<any>({label: 'Completed', value: 'Completed'})
+  const [orders, setOrders] = useState<any>({label: 'Total Qty', value: 'total_qty'})
+  const [modifierFilter, setModifierFilter] = useState<any>({
+    label: 'With Modifier',
+    value: 'With Modifier',
+  })
   const [[labelStart, labelEnd], setLabelDate] = useState<Array<Moment>>([moment(), moment()])
 
   const [filterValue, setFilterValue] = useState<typeof initialFilterReportTopProduct>(
@@ -48,6 +53,14 @@ const ReportTopProductListToolbar = () => {
     })
   }
 
+  const handleModifierChange = (newValue) => {
+    setModifierFilter(newValue)
+    setFilterValue({
+      ...filterValue,
+      with_modifier: newValue?.value.toLowerCase() === 'with modifier' ? true : false,
+    })
+  }
+
   const handleOrderChange = (newValue) => {
     setOrders(newValue)
     setFilterValue({
@@ -66,7 +79,7 @@ const ReportTopProductListToolbar = () => {
 
   useEffect(() => {
     if (Boolean(outlet) && !currentOutlet) {
-      setCurrentOutlet({ label: outlet?.name, value: outlet?.guid })
+      setCurrentOutlet({label: outlet?.name, value: outlet?.guid})
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [outlet])
@@ -74,7 +87,7 @@ const ReportTopProductListToolbar = () => {
   return (
     <>
       <div className='row col-12 pt-6 px-4'>
-        <div className='col-lg-3 col-12 d-flex gap-4'>
+        <div className='col-lg-6 col-12 d-flex gap-4'>
           <DateRangePicker
             initialSettings={{
               startDate: startDate ? startDate.format('MM/DD/yyyy') : moment().format('MM/DD/yyyy'),
@@ -115,38 +128,50 @@ const ReportTopProductListToolbar = () => {
               <input
                 type='text'
                 className='position-absolute form-control form-control-solid w-100 h-100 pe-10'
-                style={{ opacity: 0, zIndex: 2, left: 0, top: 0 }}
+                style={{opacity: 0, zIndex: 2, left: 0, top: 0}}
                 readOnly={true}
               />
-              <i className='bi bi-calendar fs-3 position-absolute me-5 end-0' style={{ top: 12 }}></i>
+              <i className='bi bi-calendar fs-3 position-absolute me-5 end-0' style={{top: 12}}></i>
             </div>
           </DateRangePicker>
         </div>
-        <div className='col-lg-3 col-12'>
+        <div className='col-lg-5 col-12'>
           <DropdownOutlet
             currentValue={currentOutlet}
             onValueChange={handleOutletChange}
             isClearable={false}
           />
         </div>
-        <div className='col-lg-3 col-12'>
-          <DropdownSelect
-            value={status}
-            options={statuses.map((status) => ({ label: status, value: status }))}
-            onChange={handleStatusChange}
-          />
-        </div>
-        <div className='col-lg-2 col-12'>
-          <DropdownSelect
-            value={orders}
-            options={orderStatus.map((status) => ({ label: status, value: status.replaceAll(' ', '_').toLowerCase() }))}
-            onChange={handleOrderChange}
-          />
-        </div>
         <div className='col-lg-1 col-12'>
           <button className='btn btn-primary' type='button' onClick={handleSearch}>
             Search
           </button>
+        </div>
+      </div>
+      <div className='row col-12 pt-6 px-4'>
+        <div className='col-lg-4 col-12'>
+          <DropdownSelect
+            value={status}
+            options={statuses.map((status) => ({label: status, value: status}))}
+            onChange={handleStatusChange}
+          />
+        </div>
+        <div className='col-lg-4 col-12'>
+          <DropdownSelect
+            value={modifierFilter}
+            options={modifiers.map((value) => ({label: value, value: value}))}
+            onChange={handleModifierChange}
+          />
+        </div>
+        <div className='col-lg-3 col-12'>
+          <DropdownSelect
+            value={orders}
+            options={orderStatus.map((status) => ({
+              label: status,
+              value: status.replaceAll(' ', '_').toLowerCase(),
+            }))}
+            onChange={handleOrderChange}
+          />
         </div>
       </div>
       <div className='row pt-6 px-4'>
@@ -160,4 +185,3 @@ const ReportTopProductListToolbar = () => {
 }
 
 export { ReportTopProductListToolbar }
-
