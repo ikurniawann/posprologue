@@ -1,15 +1,20 @@
-import { DATE_FORMAT } from '@/_metronic/helpers'
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import { formatRupiah } from '@/app/utils'
+import {DATE_FORMAT, generateRandomString} from '@/_metronic/helpers'
+import {RESP} from '@/_metronic/helpers/network/network-consts'
+import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import {formatRupiah} from '@/app/utils'
 import clsx from 'clsx'
-import moment, { Moment } from 'moment'
-import { useEffect, useMemo, useState } from 'react'
+import moment, {Moment} from 'moment'
+import {useEffect, useMemo, useState} from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import { useAuth } from '../auth'
-import { DropdownOutlet } from '../purchase-order/purchase-order-add/components/DropdownOutlet'
-import { TransactionSummary as TTransactionSummary, TransactionSummaryFilter, initialFilterTransactionSummary } from './core/_model'
-import { getTransactionSummary } from './core/_requests'
+import {useAuth} from '../auth'
+import {DropdownOutlet} from '../purchase-order/purchase-order-add/components/DropdownOutlet'
+import {
+  TransactionSummary as TTransactionSummary,
+  TransactionSummaryFilter,
+  initialFilterTransactionSummary,
+} from './core/_model'
+import {exportTransactionSummary, getTransactionSummary} from './core/_requests'
+import saveAs from 'file-saver'
 
 const statuses = ['Awaiting Payment', 'Completed', 'Canceled']
 
@@ -82,6 +87,25 @@ const TransactionSummary = () => {
     // fetchTransactionSummary(body)
   }
 
+  const handleExport = async () => {
+    setLabelDate([startDate || moment(), endDate || moment()])
+    const body: TransactionSummaryFilter = {
+      ...filterValue,
+      outlet_id: currentOutlet?.value || outlet?.guid,
+    }
+
+    try {
+      const response = await exportTransactionSummary(body)
+      // response to blob
+      const blob = new Blob([response.data], {type: response.headers['content-type']})
+      // save to file
+      saveAs(blob, generateRandomString(7) + '.xlsx') // Replace filename.ext with desired name
+    } catch (error) {
+      console.error('Error downloading file:', error)
+      // Handle errors gracefully, e.g., display user-friendly messages
+    }
+  }
+
   const handleSearch = () => {
     setLabelDate([startDate || moment(), endDate || moment()])
     const body: TransactionSummaryFilter = {
@@ -118,8 +142,8 @@ const TransactionSummary = () => {
 
   return (
     <>
-      <div className='row'>
-        <div className='col-lg-4 col-12 d-flex gap-4'>
+      <div className='row align-items-center gx-3'>
+        <div className='col-md-4'>
           <DateRangePicker
             initialSettings={{
               startDate: startDate ? startDate.format('MM/DD/yyyy') : moment().format('MM/DD/yyyy'),
@@ -167,23 +191,26 @@ const TransactionSummary = () => {
             </div>
           </DateRangePicker>
         </div>
-        <div className='col-lg-4 col-12'>
+        <div className='col-md-3'>
           <DropdownOutlet
             currentValue={currentOutlet}
             onValueChange={handleOutletChange}
             isClearable={false}
           />
         </div>
-        <div className='col-lg-3 col-12'>
+        <div className='col-md-3'>
           <DropdownSelect
             value={status}
             options={statuses.map((status) => ({label: status, value: status}))}
             onChange={handleStatusChange}
           />
         </div>
-        <div className='col-lg-1 col-12'>
+        <div className='col-md-2 d-flex justify-content-end gap-2'>
           <button className='btn btn-primary' type='button' onClick={handleSearch}>
             Search
+          </button>
+          <button type='button' className='btn btn-secondary' onClick={handleExport}>
+            Export
           </button>
         </div>
       </div>
@@ -219,7 +246,10 @@ const TransactionSummary = () => {
                   <tr>
                     <td>Gross Revenue</td>
                     <td align='right' className='px-2'>
-                      {formatRupiah((data?.transaction?.subtotal || 0) + (data?.transaction?.total_product_discount || 0))}
+                      {formatRupiah(
+                        (data?.transaction?.subtotal || 0) +
+                          (data?.transaction?.total_product_discount || 0)
+                      )}
                     </td>
                   </tr>
                   <tr>
