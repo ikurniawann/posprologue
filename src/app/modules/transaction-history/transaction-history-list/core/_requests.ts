@@ -14,6 +14,7 @@ const GET_TRANSACTION_HISTORY_BY_ID_URL = '/transaction'
 const GET_TRANSACTION_CANCEL_BY_ID_URL = '/transaction/cancel'
 const GET_TRANSACTION_HISTORY_EXPORT_URL = '/excel/export/transaction'
 const IAM_USER_DETAIL_URL = `/authorization/authentication/iam-access/menu`
+const GET_TRANSACTION_HISTORY_WITH_PRODUCT_EXPORT_URL = `/report-services/dashboard/transactions`
 
 const getTransactionHistory = (body: BaseRequest<FilterTransactionHistory>): Promise<TransactionHistoryQueryResponse> => {
   return axios
@@ -42,6 +43,15 @@ const exportTransaction = (body: any): Promise<any> => {
     .then((d: AxiosResponse<any>) => d)
 }
 
+// axios with rsponse blob
+const exportTransactionWithProduct = (body: any): Promise<any> => {
+  return axios
+    .post(`${GET_TRANSACTION_HISTORY_WITH_PRODUCT_EXPORT_URL}`, body, {
+			responseType: 'blob',
+		  })
+    .then((d: AxiosResponse<any>) => d)
+}
+
 // const updateTransfer = (body: any): Promise<BaseResponse<any>> => {
 //   return axios
 //     .put(`${PRODUCT_API_URL}${GET_TRANSFER_BY_ID_URL}/update`, body)
@@ -64,6 +74,7 @@ export {
   getTransactionHistory,
   getTransactionById,
   exportTransaction,
+  exportTransactionWithProduct,
   voidTransaction,
   getIamAccessById
 }
