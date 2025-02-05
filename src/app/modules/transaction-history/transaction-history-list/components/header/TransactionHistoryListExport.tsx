@@ -1,9 +1,9 @@
-import {generateRandomString} from '@/_metronic/helpers'
+import { generateRandomString } from '@/_metronic/helpers'
 import saveAs from 'file-saver'
-import {FC, useState} from 'react'
-import {Modal} from 'react-bootstrap'
-import {FilterTransactionHistory} from '../../core/_models'
-import {exportTransaction, exportTransactionWithProduct} from '../../core/_requests'
+import { FC, useState } from 'react'
+import { Dropdown } from 'react-bootstrap'
+import { FilterTransactionHistory } from '../../core/_models'
+import { exportTransaction, exportTransactionWithProduct } from '../../core/_requests'
 
 type Props = {
   filter: FilterTransactionHistory
@@ -37,7 +37,7 @@ const TransactionHistoryListExport: FC<Props> = ({filter}) => {
       console.error('Error downloading file:', error)
       // Handle errors gracefully, e.g., display user-friendly messages
     }
-    
+
     setShowExportModal(false)
   }
 
@@ -71,39 +71,50 @@ const TransactionHistoryListExport: FC<Props> = ({filter}) => {
   }
 
   return (
+    // <>
+    //   <button
+    //     type='button'
+    //     className='btn btn-secondary ms-3'
+    //     onClick={() => setShowExportModal(true)}
+    //   >
+    //     Export
+    //   </button>
+    //   <Modal show={showExportModal} onHide={() => setShowExportModal(false)} centered>
+    //     <div className='modal-content d-flex justify-content-center align-items-center'>
+    //     <div className='modal-header d-flex align-items-center d-flex flex-column text-dark fw-semibold fs-3'>
+    //       <span>Export</span>
+    //     </div>
+    //       <div className='modal-body d-flex flex-row align-items-center'>
+    //         <button
+    //           type='button'
+    //           className='btn btn-light-primary btn-active-primary me-5'
+    //           onClick={handleExportTransaction}
+    //         >
+    //           Transaction
+    //         </button>
+    //         <button
+    //           type='button'
+    //           className='btn btn-light-primary btn-active-primary'
+    //           onClick={handleExportWithProduct}
+    //         >
+    //           Transaction with Product
+    //         </button>
+    //       </div>
+    //     </div>
+    //   </Modal>
+    // </>
     <>
-      <button
-        type='button'
-        className='btn btn-secondary ms-3'
-        onClick={() => setShowExportModal(true)}
-      >
-        Export
-      </button>
-      <Modal show={showExportModal} onHide={() => setShowExportModal(false)} centered>
-        <div className='modal-content d-flex justify-content-center align-items-center'>
-        <div className='modal-header d-flex align-items-center d-flex flex-column text-dark fw-semibold fs-3'>
-          <span>Export</span>
-        </div>
-          <div className='modal-body d-flex flex-row align-items-center'>
-            <button
-              type='button'
-              className='btn btn-light-primary btn-active-primary me-5'
-              onClick={handleExportTransaction}
-            >
-              Transaction
-            </button>
-            <button
-              type='button'
-              className='btn btn-light-primary btn-active-primary'
-              onClick={handleExportWithProduct}
-            >
-              Transaction with Product
-            </button>
-          </div>
-        </div>
-      </Modal>
+      <Dropdown>
+        <Dropdown.Toggle className='btn btn-secondary ms-3'>Export</Dropdown.Toggle>
+
+        <Dropdown.Menu>
+          <Dropdown.Item onClick={handleExportTransaction}>Transaction</Dropdown.Item>
+          <Dropdown.Item onClick={handleExportWithProduct}>Transaction with Product</Dropdown.Item>
+        </Dropdown.Menu>
+      </Dropdown>
     </>
   )
 }
 
-export {TransactionHistoryListExport}
+export { TransactionHistoryListExport }
+
