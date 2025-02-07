@@ -8,6 +8,8 @@ export interface FilterVoucherCategory {
   name?: string;
   set_status?: boolean;
   status?: boolean;
+  set_platform?: boolean;
+  platform?: string;
 }
 
 export interface VoucherCategory {
@@ -15,6 +17,7 @@ export interface VoucherCategory {
   name?: string;
   description?: string;
   image_url?: string;
+  platform?: string;
   status?: boolean;
   created_at?: Date;
   created_by?: string;
@@ -31,7 +34,9 @@ export const initialFilterVoucherCategory: BaseRequest<FilterVoucherCategory> = 
     set_name: false,
     name: "",
     set_status: false,
-    status: false
+    status: false,
+    set_platform: false,
+    platform: "",
   },
   limit: 10,
   page: 1,

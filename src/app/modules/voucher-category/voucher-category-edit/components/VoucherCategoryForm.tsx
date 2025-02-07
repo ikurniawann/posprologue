@@ -11,6 +11,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import * as Yup from 'yup'
 import { createVoucherCategory, getVoucherCategoryById, updateVoucherCategory } from '../../core/_requests'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 
 const voucherCategoryScheme = Yup.object().shape({
   name: Yup.string().required('Name tidak boleh kosong'),
@@ -20,8 +21,14 @@ const voucherCategoryInitialValue = {
   name: '',
   description: '',
   image_url: '',
+  platform: '',
   status: true
 }
+
+const typeValue = [
+  {value: 'pos', label: 'POS'},
+  {value: 'mobile', label: 'Mobile'},
+]
 
 const VoucherCategoryForm = () => {
   const location = useLocation()
@@ -112,6 +119,7 @@ const VoucherCategoryForm = () => {
         name: data?.name || '',
         description: data?.description || '',
         image_url: data?.image_url || '',
+        platform: data?.platform || 'POS',
         status: data?.status || false
       })
     }
@@ -252,6 +260,31 @@ const VoucherCategoryForm = () => {
                     />
                   </div>
                   <div className='col-6 mb-10'>
+                    <label className='form-label'>Platform</label>
+                    <DropdownSelect
+                      options={typeValue}
+                      placeholder='Type Value'
+                      isValid={!Boolean(errors?.platform)}
+                      errorMessage={errors?.platform?.toString()}
+                      isDisabled={isReadOnly}
+                      value={
+                        values.platform
+                          ? {label: values.platform, value: values.platform}
+                          : {label: 'POS', value: 'POS'}
+                      }
+                      onChange={(e: any) => setValues({...values, platform: e.label})}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
+                    <InputTextAreaGroup
+                      label='Description'
+                      required={false}
+                      disabled={isReadOnly}
+                      value={values.description}
+                      onChange={(e: any) => setValues({ ...values, description: e.target.value })}
+                    />
+                  </div>
+                  <div className='col-6 mb-10'>
                     <label className={'required form-label'}>Status</label>
                     <div className='switch switch-icon'>
                       <div className='form-check form-check-custom form-check-solid form-switch mb-2'>
@@ -265,16 +298,6 @@ const VoucherCategoryForm = () => {
                       </div>
                     </div>
                   </div>
-                  <div className='col-6 mb-10'>
-                    <InputTextAreaGroup
-                      label='Description'
-                      required={false}
-                      disabled={isReadOnly}
-                      value={values.description}
-                      onChange={(e: any) => setValues({ ...values, description: e.target.value })}
-                    />
-                  </div>
-
                 </div>
               </div>
             </div>

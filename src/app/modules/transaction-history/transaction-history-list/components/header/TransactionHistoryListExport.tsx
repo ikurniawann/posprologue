@@ -1,9 +1,9 @@
-import { generateRandomString } from '@/_metronic/helpers'
+import {generateRandomString} from '@/_metronic/helpers'
 import saveAs from 'file-saver'
-import { FC, useState } from 'react'
-import { Dropdown } from 'react-bootstrap'
-import { FilterTransactionHistory } from '../../core/_models'
-import { exportTransaction, exportTransactionWithProduct } from '../../core/_requests'
+import {FC, useState} from 'react'
+import {Dropdown} from 'react-bootstrap'
+import {FilterTransactionHistory} from '../../core/_models'
+import {exportTransaction, exportTransactionWithProduct} from '../../core/_requests'
 
 type Props = {
   filter: FilterTransactionHistory
@@ -108,13 +108,18 @@ const TransactionHistoryListExport: FC<Props> = ({filter}) => {
         <Dropdown.Toggle className='btn btn-secondary ms-3'>Export</Dropdown.Toggle>
 
         <Dropdown.Menu>
-          <Dropdown.Item onClick={handleExportTransaction}>Transaction</Dropdown.Item>
-          <Dropdown.Item onClick={handleExportWithProduct}>Transaction with Product</Dropdown.Item>
+          <Dropdown.Item onClick={handleExportTransaction}>
+            <i className='fa fa-download me-2'></i> {/* Font Awesome icon */}
+            Transaction
+          </Dropdown.Item>
+          <Dropdown.Item onClick={handleExportWithProduct}>
+            <i className='fa fa-download me-2'></i> {/* Font Awesome icon */}
+            Transaction with Product
+          </Dropdown.Item>
         </Dropdown.Menu>
       </Dropdown>
     </>
   )
 }
 
-export { TransactionHistoryListExport }
-
+export {TransactionHistoryListExport}
