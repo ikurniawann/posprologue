@@ -206,10 +206,10 @@ const TransactionSummary = () => {
           />
         </div>
         <div className='col-md-2 d-flex justify-content-end gap-2'>
-          <button className='btn btn-primary' type='button' onClick={handleSearch}>
+          <button className='btn btn-primary flex-grow-1' type='button' onClick={handleSearch}>
             Search
           </button>
-          <button type='button' className='btn btn-secondary' onClick={handleExport}>
+          <button type='button' className='btn btn-secondary flex-grow-1' onClick={handleExport}>
             Export
           </button>
         </div>
