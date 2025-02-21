@@ -26,6 +26,10 @@ const voucherCategoryColumns: ReadonlyArray<Column<VoucherCategory>> = [
     accessor: 'name',
   },
   {
+    Header: (props) => <VoucherCategoryCustomHeader tableProps={props} title='Platform' className='min-w-150px' />,
+    accessor: 'platform',
+  },
+  {
     Header: (props) => <VoucherCategoryCustomHeader tableProps={props} title='Status' className='min-w-50px' />,
     id: 'status',
     Cell: ({ ...props }) => <VoucherCategoryStatusCell data={props.data[props.row.index]} />,
