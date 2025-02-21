@@ -5,9 +5,10 @@ import {useSwal} from '@/app/core/SwalProvider'
 import {FC, useEffect} from 'react'
 import {useMutation, useQueryClient} from 'react-query'
 import {Link} from 'react-router-dom'
+import {toast} from 'react-toastify'
 import {useQueryResponse} from '../../../core/QueryResponseProvider'
 import {deleteOutlet} from '../../../core/_requests'
-import {toast} from 'react-toastify'
+import { useListView } from '../../../core/ListViewProvider'
 
 type Props = {
   id: string
@@ -17,6 +18,8 @@ const OutletActionsCell: FC<Props> = ({id}) => {
   // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
+
+  const {setItemId, setItemIdForUpdate} = useListView()
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -42,6 +45,20 @@ const OutletActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
+        {/* <button
+          className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
+          onClick={() => {
+            setItemId!(id)
+            setItemIdForUpdate(1)
+          }}
+        >
+          <KTIcon iconName='printer' className='fs-3 text-warning' />
+        </button> */}
+        {/* <Link to={`/master-data/outlet/printer/${id}`} className='link-primary'>
+          <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
+            <KTIcon iconName='printer' className='fs-3 text-warning' />
+          </a>
+        </Link> */}
         <Link to={`/master-data/outlet/detail/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='eye' className='fs-3 text-info' />

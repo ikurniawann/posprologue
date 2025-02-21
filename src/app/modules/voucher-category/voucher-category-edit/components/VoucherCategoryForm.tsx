@@ -303,7 +303,7 @@ const VoucherCategoryForm = () => {
             </div>
             {!isReadOnly && (
               <div className='d-flex justify-content-end'>
-                <Link to='/sales-marketing/voucherCategory/list'>
+                <Link to='/crm/voucher/category/list'>
                   <a href='#' className='btn btn-light me-5'>
                     Cancel
                   </a>
