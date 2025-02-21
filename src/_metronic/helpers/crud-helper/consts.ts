@@ -21,6 +21,7 @@ const QUERIES = {
   EMPLOYEE_LIST: 'employee-list',
   CONTRACT_EMPLOYEE_LIST: 'contract-employee-list',
   OUTLET_LIST: 'outlets-list',
+  PRINTER_LIST: 'printer-list',
   OUTLET_CONTRACT_LIST: 'outlet-contract-list',
   ASSISTANCE_THERAPIST_LIST: 'assistance-therapist-list',
   ATTENDANCE_REPORT_MONTHLY: 'attendance-report-monthly',

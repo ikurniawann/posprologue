@@ -132,13 +132,11 @@ export {
   createJoinOutletAndOrganization, createOutlet,
   createOutletConfiguration,
   createOutletOrganization,
-  deleteOutlet,
-  getOutletById,
+  deleteOutlet, exportOutlet, getOutletById,
   getOutletOrganizations,
   getOutlets,
   getPartnerOrganizations, updateJoinOutletAndOrganization, updateOutlet,
   updateOutletConfiguration,
-  updateOutletOrganization,
-  exportOutlet
+  updateOutletOrganization
 }
 

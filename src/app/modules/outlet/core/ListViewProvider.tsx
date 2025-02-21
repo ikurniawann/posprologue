@@ -20,6 +20,7 @@ const ListViewProvider: FC<WithChildren> = ({children}) => {
   const data = useQueryResponseData()
   const disabled = useMemo(() => calculatedGroupingIsDisabled(isLoading, data), [isLoading, data])
   const isAllSelected = useMemo(() => calculateIsAllDataSelected(data, selected), [data, selected])
+  const [itemId, setItemId] = useState<string>(initialListView.itemId!)
 
   return (
     <ListViewContext.Provider
@@ -38,6 +39,8 @@ const ListViewProvider: FC<WithChildren> = ({children}) => {
         clearSelected: () => {
           setSelected([])
         },
+        itemId,
+        setItemId
       }}
     >
       {children}

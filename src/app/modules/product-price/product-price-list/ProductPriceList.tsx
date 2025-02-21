@@ -13,6 +13,7 @@ import {ProductTable} from './table/ProductListTable'
 
 const ProductPriceList = () => {
   const {itemId, setItemId} = useListView()
+  console.log("itemId", itemId)
   return (
     <>
       <KTCard className='shadow-wit-2'>

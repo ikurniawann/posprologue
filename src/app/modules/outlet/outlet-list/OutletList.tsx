@@ -19,7 +19,7 @@ const OutletListPage: FC = () => {
 
 const OutletListWrapper: FC = () => {
   return (
-    <QueryRequestProvider>
+     <QueryRequestProvider>
       <QueryResponseProvider>
         <ListViewProvider>
           <OutletListPage />
