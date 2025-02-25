@@ -5,6 +5,8 @@ import { MainStatusCell } from './MainStatusCell'
 import { PrinterActionsCell } from './PrinterActionsCell'
 import { PrinterCustomHeader } from './PrinterCustomHeader'
 import { PrinterStatusCell } from './PrinterStatusCell'
+import { PrinterIsMainCell } from './PrinterIsMainCell'
+import { PrinterCategoryProductCell } from './PrinterCategoryProductCell'
 
 const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   {
@@ -26,10 +28,17 @@ const outletColumns: ReadonlyArray<Column<IOutlet>> = [
   },
   {
     Header: (props) => (
+      <PrinterCustomHeader tableProps={props} title='Category Product' className='min-w-125px' />
+    ),
+    id: 'category_product',
+    Cell: ({...props}) => <PrinterCategoryProductCell product={props.data[props.row.index]} />,
+  },
+  {
+    Header: (props) => (
       <PrinterCustomHeader tableProps={props} title='Main Printer' className='min-w-125px' />
     ),
     id: 'is_main',
-    Cell: ({...props}) => <MainStatusCell data={props.data[props.row.index]} />,
+    Cell: ({...props}) => <PrinterIsMainCell product={props.data[props.row.index]} />,
   },
   {
     Header: (props) => (

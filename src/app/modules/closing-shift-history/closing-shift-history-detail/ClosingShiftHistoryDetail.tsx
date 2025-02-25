@@ -195,7 +195,7 @@ const ClosingShiftHistoryDetail = () => {
                             </div>
                             <div className='d-flex flex-stack mb-3'>
                               <div className='fw-semibold pe-10 text-gray-600 fs-7'>
-                                Discount Transaction
+                                Total Discount
                               </div>
                               <div className='text-end fw-bold fs-6 text-gray-800'>
                                 <IntlProvider locale='id'>

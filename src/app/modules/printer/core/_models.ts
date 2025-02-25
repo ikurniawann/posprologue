@@ -36,7 +36,7 @@ export interface Printer {
   ip_address?:            string;
   is_main?:               boolean;
   status?:                boolean;
-  category_product_guid?: string[];
+  category_product?: CreatedBy[];
   created_at?:            string;
   created_by?:            CreatedBy;
   updated_at?:            string;
@@ -54,7 +54,7 @@ export interface CreatePrinter {
   ip_address?:            string;
   is_main?:               boolean;
   status?:                boolean;
-  category_product_guid?: string[];
+  category_product_guid?: any[];
 }
 
 

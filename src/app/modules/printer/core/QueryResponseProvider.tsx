@@ -62,7 +62,7 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.OUTLET_LIST}-${JSON.stringify(request)}`,
+    `${QUERIES.PRINTER_LIST}-${JSON.stringify(request)}`,
     () => {
       setRequest(prevRequest => ({
         ...prevRequest,

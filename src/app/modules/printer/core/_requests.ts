@@ -11,6 +11,7 @@ import {
 
 const GET_PRINTER_LIST = '/transaction-services/printer-config/list'
 const UPDATE_PRINTER_STATUS = '/transaction-services/printer-config/is-active'
+const UPDATE_PRINTER_IS_MAIN = '/transaction-services/printer-config/is-main'
 const CREATE_PRINTER = '/transaction-services/printer-config'
 const UPDATE_PRINTER = '/transaction-services/printer-config'
 const GET_DETAIL_PRINTER = '/transaction-services/printer-config'
@@ -25,6 +26,12 @@ const getPrinters = (body: BaseRequest<FilterPrinter>): Promise<BaseResponse<Arr
 const updatePrinterStatus = (id: string): Promise<BaseResponse<any>> => {
   return axios
     .put(`${UPDATE_PRINTER_STATUS}/${id}`)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
+const updatePrinterIsMain = (id: string): Promise<BaseResponse<any>> => {
+  return axios
+    .put(`${UPDATE_PRINTER_IS_MAIN}/${id}`)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
@@ -57,6 +64,7 @@ export {
   updatePrinterStatus,
   getPrinterById,
   createPrinter,
-  updatePrinter
+  updatePrinter,
+  updatePrinterIsMain
 }
 
