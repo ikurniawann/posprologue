@@ -8,7 +8,20 @@ type Props = {
 const PrinterCategoryProductCell: FC<Props> = ({product}) => {
   return (
     <div className='d-flex flex-column justify-content-center min-w-200px'>
-      <span>{product.category_product ? product?.category_product.map((item) => item.name + ", ") : '-'}</span>
+      {product.category_product?.length ? (
+        <div className="d-flex flex-wrap gap-1">
+          {product.category_product.map((item, index) => (
+            <span 
+              key={index}
+              className="badge bg-success me-1 text-white"
+            >
+              {item.name}
+            </span>
+          ))}
+        </div>
+      ) : (
+        <span>-</span>
+      )}
     </div>
   )
 }
