@@ -26,7 +26,7 @@ const DetailResponseProvider: FC<WithChildren> = ({children}) => {
     refetch,
     data: response,
   } = useQuery(
-    `${QUERIES.PRINTER_LIST}-product-${id}`,
+    `${QUERIES.PRINTER_LIST}-printer-${id}`,
     () => {
       return getPrinterById(id)
     },

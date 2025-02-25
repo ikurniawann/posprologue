@@ -1,18 +1,21 @@
 import { isNotEmpty } from '@/_metronic/helpers'
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
 import { useProductPrice } from '@/app/modules/product-price/core/PriceProvider'
-import { useProductPriceResponseData } from '@/app/modules/product-price/core/ProductPriceResponseProvider'
 import { useFormik } from 'formik'
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import * as Yup from 'yup'
-import { useProductPriceRequest } from '../../product-price/core/ProductPriceRequestProvider'
-import { useQueryResponse } from '../../product-price/core/QueryResponseProvider'
-import { Printer } from '../core/_models'
+import { FilterProductCategory } from '../../product-category/core/_models'
+import { getProductCategories } from '../../product-category/core/_requests'
+import { CreatedBy, Printer } from '../core/_models'
 import { createPrinter, updatePrinter } from '../core/_requests'
 import { useListView } from '../core/ListViewProvider'
+import { useQueryRequest } from '../core/QueryRequestProvider'
+import { useQueryResponse } from '../core/QueryResponseProvider'
 
 type Props = {
   isLoading?: boolean
@@ -25,7 +28,7 @@ const printerScheme = Yup.object().shape({
   outlet_id: Yup.string().nullable().default(''),
   is_main: Yup.bool().nullable().default(false),
   status: Yup.bool().nullable().default(false),
-  category_product_guid: Yup.array().nullable().default([]),
+  category_product: Yup.array().nullable().default([]),
 })
 
 const printerInitialValue = {
@@ -34,21 +37,17 @@ const printerInitialValue = {
   ip_address: '',
   is_main: false,
   status: false,
-  category_product_guid: [''],
+  category_product: [''],
 }
 
 const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
-  console.log('SetupPrinterModalForm', data)
   const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
-  const [listPrice, setListPrice] = useState<any>([printerInitialValue])
-  const {itemId, setItemId} = useListView()
-  const navigate = useNavigate()
-  const priceList = useProductPriceResponseData()
+  const {itemId, setItemId, itemIdForUpdate, outletGuid} = useListView()
   const {selectedOutlet, itemSku} = useProductPrice()
   const {refetch} = useQueryResponse()
-  const {state, updateState} = useProductPriceRequest()
+  const {state, updateState} = useQueryRequest()
 
   const {
     handleChange,
@@ -63,8 +62,15 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
     validationSchema: printerScheme,
     initialValues: printerInitialValue,
     onSubmit: (values) => {
+      console.log('values', values)
       if (!data) {
-        createPrinter(values)
+
+        const transformedObject = {
+          ...values,
+          category_product_guid: values.category_product.map((item: any) => item.value)
+        };
+        console.log('createPrinter', transformedObject)
+        createPrinter(transformedObject)
           .then((data) => {
             toast.success('Printer berhasil dibuat')
             // navigate(`/master-data/outlet/printer/${id}`)
@@ -75,7 +81,12 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
         return
       }
 
-      updatePrinter(data.guid ?? '', values)
+      const transformedObject = {
+        ...values,
+        category_product_guid: values.category_product.map((item: any) => item.value)
+      };
+      console.log('updatePrinter', transformedObject)
+      updatePrinter(data.guid ?? '', transformedObject)
         .then((data) => {
           toast.success('Printer berhasil diubah')
           // navigate(`/master-data/outlet/printer/${id}`)
@@ -87,18 +98,83 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
   })
 
   const handleChangeForm = (field: string, data: any) => (e: any) => {
-    const updatedData = listPrice.map((item) => {
-      if (item === data) {
-        if (field === 'status' || field === 'is_main') {
-          setFieldValue(field, !data)
-        } else {
-          setFieldValue(field, data)
-        }
-      } else {
-        return item
+    setFieldValue(field, e.target.checked)
+  }
+
+  const loadProductCategory = async (inputValue: any, page: number) => {
+    try {
+      const requestBody = {
+        filter: {
+          name: '',
+          set_name: false,
+          set_code_category: false,
+          code_category: '',
+          set_description: false,
+          description: '',
+          set_order_number: false,
+          order_number: 0,
+        },
+        page: page,
+        limit: 10,
+        sort: 'ASC',
+        order: 'name',
+      } as BaseRequest<FilterProductCategory>
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 10
+      requestBody!.page = page
+      const data = await getProductCategories(requestBody)
+
+      // Transform data to options format expected by react-select
+      let options =
+        data.response?.data?.map((item) => ({
+          value: item.id || '',
+          label: item.name || '',
+        })) || []
+
+      options = options.filter(
+        (itemParent) =>
+          !Boolean(values.category_product.find((item: any) => itemParent.value === item.value))
+      )
+
+      if (page === 1 && options.length > 1 && !requestBody!.filter!.set_name) {
+        options = [
+          ...options,
+        ]
       }
-    })
-    setListPrice(updatedData)
+
+      return {
+        options,
+        hasMore: options.length > 9 && page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsCatgoryProduct: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadProductCategory(q, page)
+
+    const filteredList = responseOptions?.filter(
+      (itemParent) =>
+        !Boolean(values.category_product.find((item: any) => itemParent.value === item.guid))
+    )
+
+    return {
+      options: filteredList,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
   }
 
   useEffect(() => {
@@ -109,69 +185,26 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
         is_main: data?.is_main || false,
         status: data?.status || false,
         outlet_id: data.outlet_id?.guid || '',
-        category_product_guid: data.category_product_guid || []
+        category_product: data?.category_product?.map((x: CreatedBy) => ({value: x.guid, label: x.name})) as any[] || [],
+      })
+      
+      if (itemIdForUpdate === 1) {
+        setIsReadOnly(false)
+      } else {
+        setIsReadOnly(true)
+      }
+    } else {
+      setValues({
+        name: '',
+        ip_address: '',
+        is_main: false,
+        status: false,
+        outlet_id: outletGuid || '',
+        category_product: [],
       })
     }
+
   }, [])
-
-  // const handleSubmit = async () => {
-  //   const updatePricedata = listPrice.map((item) => {
-  //     if (item.sales_type.value !== '') {
-  //       return {
-  //         sales_type: undefined,
-  //         sales_type_id: item.sales_type.value,
-  //         additional_amount: parseFloat(item.additional_amount),
-  //         discount_outlet: parseFloat(item.discount_outlet),
-  //         discount_platform: parseFloat(item.discount_platform),
-  //         hpp: 0,
-  //         price: parseFloat(item.price),
-  //         sell_price: parseFloat(item.sell_price),
-  //         outlet_id: selectedOutlet.value,
-  //         product_variant_sku: itemSku,
-  //         product_price_id: item.product_price_id,
-  //         discount: 0,
-  //         discount_type: 'decimal',
-  //         minimal_stock: 0,
-  //         base_price: 0,
-  //         is_active: item.is_active,
-  //         action: item.action,
-  //       }
-  //     }
-  //   })
-  //   const body = {
-  //     data: updatePricedata,
-  //   }
-
-  //   const res = await updateProductPrice(body)
-
-  //   if (res?.response?.code === RESP.SUCCESS) {
-  //     toast.success('Printer berhasil diupdate')
-  //     refetch()
-  //     setItemId!(undefined!)
-  //   }
-
-  //   return
-  // }
-
-  useEffect(() => {
-    if (priceList.length > 0) {
-      setListPrice(
-        priceList.map((item) => {
-          return {
-            ...item,
-            sales_type: {
-              label: item.sales_type?.name,
-              value: item.sales_type?.id,
-            },
-            is_active: item.status,
-            outlet_id: item.outlet_id,
-            product_price_id: item.id,
-            action: 'update',
-          }
-        })
-      )
-    }
-  }, [priceList])
 
   useEffect(() => {
     if (selectedOutlet) {
@@ -180,7 +213,7 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
         filter: {
           ...state.filter,
           set_outlet_id: Boolean(selectedOutlet?.value),
-          outlet_id: selectedOutlet?.value,
+          outlet_id_value: selectedOutlet?.value,
         },
       })
     }
@@ -189,107 +222,79 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
   return (
     <form className='form d-flex flex-column flex-lg-row' onSubmit={handleSubmit}>
       <div className='d-flex flex-column flex-row-fluid gap-7 gap-lg-10'>
-        <div className='card card-flush'>
-          <div className='card-body pt-0'>
-            <table className='w-100'>
-              <thead>
-                <th className='px-4'>
-                  <label className='fw-bold'>Name</label>
-                </th>
-                <th className='px-4'>
-                  <label className='fw-bold'>IP Address</label>
-                </th>
-                <th className='px-4'>
-                  <label className='fw-bold'>Status</label>
-                </th>
-                {/* <th className='px-4'>
-                  <label className='fw-bold'></label>
-                </th> */}
-              </thead>
-              <tbody>
-                {listPrice
-                  .filter((item) => item.action !== 'delete')
-                  .map((form, ix) => (
-                    <tr key={ix} data-repeater-item='' className='border-bottom'>
-                      <td className='p-4'>
-                        {/* <input
-                          value={form.name}
-                          className='form-control py-2'
-                          onChange={handleChangeForm('name', form)}
-                          style={{borderRadius: '0 0 0 0'}}
-                          onBlur={() => calculateSellPrice(form)}
-                        /> */}
-                        <InputGroup
-                          isValid={!(Boolean(errors?.name) && Boolean(touched.name))}
-                          errorMessage={errors?.name}
-                          value={values.name}
-                          onChange={handleChange('name')}
-                          onBlur={handleBlur('name')}
-                          disabled={isReadOnly}
-                        />
-                      </td>
-                      <td className='p-4'>
-                        {/* <input
-                          value={form.ip_address}
-                          className='form-control py-2'
-                          onChange={handleChangeForm('ip_address', form)}
-                          style={{borderRadius: '0 0 0 0'}}
-                          onBlur={() => calculateSellPrice(form)}
-                        /> */}
-                        <InputGroup
-                          isValid={!(Boolean(errors?.ip_address) && Boolean(touched.ip_address))}
-                          errorMessage={errors?.ip_address}
-                          value={values.ip_address}
-                          onChange={handleChange('ip_address')}
-                          onBlur={handleBlur('ip_address')}
-                          disabled={isReadOnly}
-                        />
-                      </td>
-                      <td className='p-4'>
-                        <Toggle
-                          // label="Is Active"
-                          id={`status`}
-                          checked={values.status}
-                          onChange={handleChangeForm('status', values.status)}
-                        />
-                      </td>
-                      {/* <td>
-                          <button
-                            type='button'
-                            data-repeater-delete=''
-                            onClick={() => handleRemoveData(form)}
-                            className='btn btn-sm btn-bg-light'
-                          >
-                            <KTIcon iconName='trash' className='fs-3 text-danger' />
-                          </button>
-                        </td> */}
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-            {/* {!isReadOnly && (
-              <>
-                <div className='form-group mt-5'>
-                  <button
-                    type='button'
-                    data-repeater-create=''
-                    className='btn btn-sm btn-light-primary'
-                    onClick={() => handleAddData()}
-                    disabled={isReadOnly || listPrice.find((item) => item.name === '' && item.ip_address === '')}
-                  >
-                    <i className='ki-duotone ki-plus fs-2'></i>Add another price
-                  </button>
-                </div>
-              </>
-            )} */}
-          </div>
-          <div className='card-footer'>
-            <div className='d-flex justify-content-end'>
-              <div onClick={() => setItemId!(undefined!)} className='btn btn-light me-5'>
-                {isReadOnly ? 'Back' : 'Cancel'}
-              </div>
-              {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
+        <div className='card card-flush shadow-wit-2 py-4'>
+          <div className='card-header'>
+            <div className='card-title'>
+              <h2>General</h2>
             </div>
+          </div>
+          <div className='card-body pt-0'>
+            <div className='row'>
+              <div className='col-12 col-lg-5 mb-10'>
+                <InputGroup
+                  label='Name'
+                  isValid={!(Boolean(errors?.name) && Boolean(touched.name))}
+                  errorMessage={errors?.name}
+                  value={values.name}
+                  onChange={handleChange('name')}
+                  onBlur={handleBlur('name')}
+                  disabled={isReadOnly}
+                />
+              </div>
+              <div className='col-12 col-lg-5 mb-10'>
+                <InputGroup
+                  label='IP Address'
+                  isValid={!(Boolean(errors?.ip_address) && Boolean(touched.ip_address))}
+                  errorMessage={errors?.ip_address}
+                  value={values.ip_address}
+                  onChange={handleChange('ip_address')}
+                  onBlur={handleBlur('ip_address')}
+                  disabled={isReadOnly}
+                />
+              </div>
+              <div className='col-12 col-lg-1 mb-10'>
+                <label className='form-label'>Status</label>
+                <Toggle
+                  id={`status`}
+                  checked={values.status}
+                  disabled={isReadOnly}
+                  onChange={handleChangeForm('status', values.status)}
+                />
+              </div>
+              <div className='col-12 col-lg-1 mb-10'>
+                <label className='form-label'>Main</label>
+                <Toggle
+                  id={`is_main`}
+                  checked={values.is_main}
+                  disabled={isReadOnly}
+                  onChange={handleChangeForm('is_main', values.is_main)}
+                />
+              </div>
+            </div>
+            <div className='row'>
+              <div className='col-12 col-lg-5 mb-10'>
+                <label className='form-label'>Category</label>
+                <DropdownSelectAsyncPaginate
+                  loadOptions={loadOptionsCatgoryProduct}
+                  placeholder='Select Product Category'
+                  isMulti
+                  isDisabled={isReadOnly}
+                  value={values?.category_product}
+                  cacheUniqs={values?.category_product}
+                  onChange={(e: any) => {
+                    setFieldValue('category_product', e);
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className='card-footer'>
+          <div className='d-flex justify-content-end'>
+            <div onClick={() => setItemId!(undefined!)} className='btn btn-light me-5'>
+              {isReadOnly ? 'Back' : 'Cancel'}
+            </div>
+            {!isReadOnly && <button className='btn btn-primary'>Save Changes</button>}
           </div>
         </div>
       </div>

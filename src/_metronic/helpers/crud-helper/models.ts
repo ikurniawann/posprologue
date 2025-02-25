@@ -83,6 +83,8 @@ export type ListViewContextProps = {
   disabled: boolean
   itemId?: string
   setItemId?: Dispatch<SetStateAction<string>>
+  outletGuid?: string
+  setOutletGuid?: Dispatch<SetStateAction<string>>
 }
 
 export const initialListView: ListViewContextProps = {
@@ -94,4 +96,5 @@ export const initialListView: ListViewContextProps = {
   isAllSelected: false,
   disabled: false,
   setItemId: () => {},
+  setOutletGuid: () => {},
 }

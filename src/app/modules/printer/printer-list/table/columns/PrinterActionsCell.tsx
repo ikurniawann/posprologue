@@ -15,7 +15,6 @@ type Props = {
 }
 
 const PrinterActionsCell: FC<Props> = ({id}) => {
-  // const {setItemIdForUpdate} = useListView()
   const {request} = useQueryResponse()
   const queryClient = useQueryClient()
 
@@ -54,6 +53,7 @@ const PrinterActionsCell: FC<Props> = ({id}) => {
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
           onClick={() => {
             setItemId!(id)
+            setItemIdForUpdate(0)
           }}
         >
           <KTIcon iconName='eye' className='fs-3 text-info' />
@@ -67,6 +67,7 @@ const PrinterActionsCell: FC<Props> = ({id}) => {
           className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'
           onClick={() => {
             setItemId!(id)
+            setItemIdForUpdate(1)
           }}
         >
           <KTIcon iconName='pencil' className='fs-3 text-primary' />
@@ -90,17 +91,8 @@ const PrinterActionsCell: FC<Props> = ({id}) => {
               })
               .then(async (value) => {
                 if (value.isConfirmed) {
-                  toast.loading('Deleting...', {toastId: 'deleteOutlet'})
+                  toast.loading('Deleting...', {toastId: 'deletePrinter'})
                   await deleteItem.mutateAsync()
-                  // swal.fire({
-                  //   title: 'Data berhasil dihapus',
-                  //   icon: 'success',
-                  //   buttonsStyling: false,
-                  //   confirmButtonText: 'Ok, mengerti!',
-                  //   customClass: {
-                  //     confirmButton: 'btn fw-bold btn-primary',
-                  //   },
-                  // })
                 }
               })
           }}
