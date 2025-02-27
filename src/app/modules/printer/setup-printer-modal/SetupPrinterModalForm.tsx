@@ -26,7 +26,7 @@ const printerScheme = Yup.object().shape({
   name: Yup.string().required('Nama tidak boleh kosong'),
   ip_address: Yup.string().required('Kode tidak boleh kosong'),
   outlet_id: Yup.string().nullable().default(''),
-  is_main: Yup.bool().nullable().default(false),
+  // is_main: Yup.bool().nullable().default(false),
   status: Yup.bool().nullable().default(false),
   category_product: Yup.array().nullable().default([]),
 })
@@ -273,7 +273,7 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
               }}
             />
           </div>
-          <div className='col-lg-1'>
+          <div className='col-lg-2'>
             <label className='form-label'>Status</label>
             <Toggle
               id={`status`}
@@ -282,7 +282,7 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
               onChange={handleChangeForm('status', values.status)}
             />
           </div>
-          <div className='col-lg-1'>
+          {/* <div className='col-lg-1'>
             <label className='form-label'>Main Printer</label>
             <Toggle
               id={`is_main`}
@@ -290,7 +290,7 @@ const SetupPrinterModalForm: React.FC<Props> = ({data}) => {
               disabled={isReadOnly}
               onChange={handleChangeForm('is_main', values.is_main)}
             />
-          </div>
+          </div> */}
         </div>
         <div className='card-footer'>
           <div className='d-flex justify-content-end'>

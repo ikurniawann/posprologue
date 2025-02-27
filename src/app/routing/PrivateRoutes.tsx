@@ -42,6 +42,7 @@ const PrivateRoutes = () => {
     () => import('../modules/human-resources/contract-employee/ContractEmployeePage')
   )
   const OutletPage = lazy(() => import('../modules/outlet/OutletPage'))
+  const TableManagementGroupPage = lazy(() => import('../modules/table-management-group/TableManagementGroupPage'))
   const PartnershipContractPage = lazy(
     () => import('../modules/partnership-contract/PartnershipContractPage')
   )
@@ -252,6 +253,14 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <OutletPage />
               <PartnershipContractPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='master-data/table-management/*'
+          element={
+            <SuspensedView>
+              <TableManagementGroupPage />
             </SuspensedView>
           }
         />

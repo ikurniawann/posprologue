@@ -13,7 +13,7 @@ const PrinterCategoryProductCell: FC<Props> = ({product}) => {
           {product.category_product.map((item, index) => (
             <span 
               key={index}
-              className="badge bg-success me-1 text-white"
+              className="badge text-info bg-light-info me-1"
             >
               {item.name}
             </span>
