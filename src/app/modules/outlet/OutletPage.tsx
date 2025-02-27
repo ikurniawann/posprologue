@@ -1,8 +1,9 @@
 import { PageLink, PageTitle } from '@/_metronic/layout/core'
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import PrinterListWrapper from '../printer/printer-list/PrinterList'
+import TableManagementOutletListWrapper from '../table-management-outlet/table-management-outlet-list/TableManagementOutletList'
 import EditOutletWrapper from './outlet-edit/EditOutlet'
 import OutletListWrapper from './outlet-list/OutletList'
-import PrinterListWrapper from '../printer/printer-list/PrinterList'
 
 const outletBreadcrumbs: Array<PageLink> = [
   {
@@ -80,6 +81,15 @@ const OutletPage = () => {
             <>
               <PageTitle breadcrumbs={addOutletBreadcrumbs}>Printer</PageTitle>
               <PrinterListWrapper />
+            </>
+          }
+        />
+        <Route
+          path='/table-management/:id'
+          element={
+            <>
+              <PageTitle breadcrumbs={addOutletBreadcrumbs}>Table Management</PageTitle>
+              <TableManagementOutletListWrapper />
             </>
           }
         />
