@@ -1,32 +1,18 @@
-import {KTIcon, isNotEmpty} from '@/_metronic/helpers'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
-import {getEmployeeDropdown} from '@/app/core/employee/_requests'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {initialFilter} from '@/app/modules/human-resources/employee/core/_models'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {initialFilter as initialFilterProduct} from '@/app/modules/product/core/_models'
-import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {useLocation, useNavigate, useParams} from 'react-router-dom'
-import * as Yup from 'yup'
-import {useListView} from '../../../core/ListViewProvider'
-import {useQueryResponse, useQueryResponseData} from '../../../core/QueryResponseProvider'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {forIn} from 'lodash'
-import {Spinner} from 'react-bootstrap'
-import {RESP} from '@/_metronic/helpers/network/network-consts'
-import {toast} from 'react-toastify'
-import {getProducts} from '@/app/modules/product/core/_requests'
-import {InputGroup} from '@/_metronic/partials/content/input-group/InputGroup'
-import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
-import {Product, initialFilterSalesType} from '../../../core/_models'
-import {createProductPrice, getSalesTypes, updateProductPrice} from '../../../core/_requests'
-import {useDetailResponse} from '@/app/modules/product-price/core/DetailResponseProvider'
-import {useProductPriceResponseData} from '@/app/modules/product-price/core/ProductPriceResponseProvider'
-import {useProductPrice} from '@/app/modules/product-price/core/PriceProvider'
-import {formatRupiah, removeDots} from '@/app/utils'
-import {useProductPriceRequest} from '../../../core/ProductPriceRequestProvider'
+import { KTIcon, isNotEmpty } from '@/_metronic/helpers'
+import { RESP } from '@/_metronic/helpers/network/network-consts'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
+import { useProductPrice } from '@/app/modules/product-price/core/PriceProvider'
+import { useProductPriceResponseData } from '@/app/modules/product-price/core/ProductPriceResponseProvider'
+import { formatRupiah, removeDots } from '@/app/utils'
+import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
+import { Product, initialFilterSalesType } from '../../../core/_models'
+import { getSalesTypes, updateProductPrice } from '../../../core/_requests'
+import { useListView } from '../../../core/ListViewProvider'
+import { useProductPriceRequest } from '../../../core/ProductPriceRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
 
 type Props = {
   isLoading?: boolean
@@ -406,4 +392,5 @@ const ProductPriceModalForm: React.FC<Props> = ({data}) => {
   )
 }
 
-export {ProductPriceModalForm}
+export { ProductPriceModalForm }
+

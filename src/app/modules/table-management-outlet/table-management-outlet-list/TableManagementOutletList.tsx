@@ -1,7 +1,5 @@
 import { FC } from 'react'
 import { KTCard } from '../../../../_metronic/helpers'
-import { ProductPriceRequestProvider } from '../../product-price/core/ProductPriceRequestProvider'
-import { ProductPriceResponseProvider } from '../../product-price/core/ProductPriceResponseProvider'
 import { DetailResponseProvider } from '../core/DetailResponseProvider'
 import { ListViewProvider, useListView } from '../core/ListViewProvider'
 import { QueryRequestProvider } from '../core/QueryRequestProvider'
@@ -19,11 +17,7 @@ const TableManagementOutletListPage: FC = () => {
         <TableManagementOutletTable />
         {itemId !== undefined && (
           <DetailResponseProvider>
-            <ProductPriceRequestProvider>
-              <ProductPriceResponseProvider>
-                <SetupTableOutletModal />
-              </ProductPriceResponseProvider>
-            </ProductPriceRequestProvider>
+             <SetupTableOutletModal />
           </DetailResponseProvider>
         )}
       </KTCard>

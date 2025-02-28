@@ -1,6 +1,7 @@
 import { KTIcon } from '@/_metronic/helpers'
 import { useListView } from '../../../core/ListViewProvider'
 import { useParams } from 'react-router-dom'
+import { TableManagementOutletListFilter } from './TableManagementOutletListFilter'
 
 const TableManagementOutletListToolbar = () => {
 
@@ -10,7 +11,7 @@ const TableManagementOutletListToolbar = () => {
 
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-
+      <TableManagementOutletListFilter />
         <button type='button' className='btn btn-primary ms-5'
              onClick={() => {
               setItemId!('')
@@ -18,7 +19,7 @@ const TableManagementOutletListToolbar = () => {
               setOutletGuid!(id || '')
             }}>
           <KTIcon iconName='plus' className='fs-2' />
-          Add Table Outlet
+          Add Table
         </button>
     </div>
   )

@@ -19,11 +19,7 @@ const PrinterListPage: FC = () => {
         <PrinterTable />
         {itemId !== undefined && (
           <DetailResponseProvider>
-            <ProductPriceRequestProvider>
-              <ProductPriceResponseProvider>
-                <SetupPrinterModal />
-              </ProductPriceResponseProvider>
-            </ProductPriceRequestProvider>
+             <SetupPrinterModal />
           </DetailResponseProvider>
         )}
       </KTCard>

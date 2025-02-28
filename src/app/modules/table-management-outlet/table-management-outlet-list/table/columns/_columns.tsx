@@ -1,11 +1,11 @@
 // @ts-nocheck
 import { Column } from 'react-table'
+import { TableOutlet } from '../../../core/_models'
 import { TableOutletActionsCell } from './TableOutletActionsCell'
 import { TableOutletCustomHeader } from './TableOutletCustomHeader'
-import { TableManagementOutletStatusCell } from './TableGroupManagementStatusCell'
-import { TableOutlet } from '../../../core/_models'
+import { TableOutletGroupTableCell } from './TableOutletGroupTableCell'
 
-const outletColumns: ReadonlyArray<Column<TableGroup>> = [
+const outletColumns: ReadonlyArray<Column<TableOutlet>> = [
   {
     Header: (props) => (
       <TableOutletCustomHeader tableProps={props} title='No' className='min-w-50px' />
@@ -15,9 +15,21 @@ const outletColumns: ReadonlyArray<Column<TableGroup>> = [
   },
   {
     Header: (props) => (
+      <TableOutletCustomHeader tableProps={props} title='Group' className='min-w-125px' />
+    ),
+    accessor: 'table_group.name',
+  },
+  {
+    Header: (props) => (
       <TableOutletCustomHeader tableProps={props} title='Name' className='min-w-125px' />
     ),
     accessor: 'name',
+  },
+  {
+    Header: (props) => (
+      <TableOutletCustomHeader tableProps={props} title='Pax' className='min-w-125px' />
+    ),
+    accessor: 'pax',
   },
   {
     Header: (props) => (
@@ -27,10 +39,10 @@ const outletColumns: ReadonlyArray<Column<TableGroup>> = [
   },
   // {
   //   Header: (props) => (
-  //     <TableGroupCustomHeader tableProps={props} title='Status' className='min-w-125px' />
+  //     <TableOutletCustomHeader tableProps={props} title='Category Product' className='min-w-125px' />
   //   ),
   //   id: 'status',
-  //   Cell: ({...props}) => <TableManagementGroupStatusCell id={props.data[props.row.index]} />,
+  //   Cell: ({...props}) => <TableManagementOutletStatusCell product={props.data[props.row.index]} />,
   // },
   {
     Header: (props) => (
