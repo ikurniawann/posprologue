@@ -1,5 +1,5 @@
-import {BaseResponse} from '@/_metronic/helpers/crud-helper/base-list-response'
-import {BaseRequest} from '@/_metronic/helpers/crud-helper/base-request'
+import { BaseResponse } from '@/_metronic/helpers/crud-helper/base-list-response';
+import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request';
 
 export interface FilterTableOutlet {
   set_name?:      boolean;

@@ -39,7 +39,7 @@ const createTableOutlet = (body: CreateTableOutlet): Promise<BaseResponse<any>> 
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
-const updateTableOutlet = (id: string, body: CreateTableOutlet): Promise<BaseResponse<any>> => {
+const updateTableOutlet = (id: string, body: any): Promise<BaseResponse<any>> => {
   return axios
     .put(`${UPDATE_TABLE_OUTLET}/${id}`, body)
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)

@@ -1,5 +1,4 @@
-import {FC} from 'react'
-import {Product, ProductByVariant} from '../../../core/_models'
+import { FC } from 'react'
 
 type Props = {
   product: any
@@ -14,7 +13,7 @@ const ProductFavoriteCell: FC<Props> = ({product}) => {
           {product.collection.map((item, index) => (
             <span 
               key={index}
-              className="badge bg-success me-1 text-white"
+              className="badge text-info bg-light-info me-1"
             >
               {item.name}
             </span>
@@ -27,4 +26,5 @@ const ProductFavoriteCell: FC<Props> = ({product}) => {
   )
 }
 
-export {ProductFavoriteCell}
+export { ProductFavoriteCell }
+
