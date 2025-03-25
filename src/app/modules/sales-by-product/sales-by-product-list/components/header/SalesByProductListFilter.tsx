@@ -1,22 +1,23 @@
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon, KTSVG} from '@/_metronic/helpers'
-import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {initialFilterCity} from '@/app/core/commons/city/_models'
-import {getCity} from '@/app/core/commons/city/_requests'
-import {initialFilterProvince} from '@/app/core/commons/province/_models'
-import {getProvince} from '@/app/core/commons/province/_requests'
-import {initialFilterMasterData} from '@/app/core/master-data/_models'
-import {getMasterDataDropdown} from '@/app/core/master-data/_requests'
-import {getOutletDropdown} from '@/app/core/master-data/outlet/_requests'
-import {initialFilterOutlet} from '@/app/modules/outlet/core/_models'
-import {useQueryRequest} from '@/app/modules/sales-by-product/sales-by-product-list/core/QueryRequestProvider'
-import {initialFilterReportByProduct} from '@/app/modules/sales-by-product/sales-by-product-list/core/_models'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon, KTSVG } from '@/_metronic/helpers'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { initialFilterCity } from '@/app/core/commons/city/_models'
+import { getCity } from '@/app/core/commons/city/_requests'
+import { initialFilterProvince } from '@/app/core/commons/province/_models'
+import { getProvince } from '@/app/core/commons/province/_requests'
+import { initialFilterMasterData } from '@/app/core/master-data/_models'
+import { getMasterDataDropdown } from '@/app/core/master-data/_requests'
+import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
+import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
+import { getProductCategories } from '@/app/modules/product-category/core/_requests'
+import { initialFilter } from '@/app/modules/product/core/_models'
+import { useQueryRequest } from '@/app/modules/sales-by-product/sales-by-product-list/core/QueryRequestProvider'
+import { initialFilterReportByProduct } from '@/app/modules/sales-by-product/sales-by-product-list/core/_models'
 import clsx from 'clsx'
 import moment from 'moment'
-import {useEffect, useRef, useState} from 'react'
+import { useEffect, useRef, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
-import Select, {components} from 'react-select'
+import Select, { components } from 'react-select'
 import { SalesByProductListExport } from './SalesByProductListExport'
 
 type DatePickerProps = {
@@ -71,6 +72,7 @@ const SalesByProductListFilter = () => {
       region_id: filterValue.region_id?.map((item) => item.value),
       city_id: filterValue.city_id?.map((item) => item.value),
       outlet_id: filterValue.outlet_id?.map((item) => item.value),
+      param_product_category_id: filterValue.param_product_category_id?.map((item) => item.value),
       view_by: viewBy,
     })
 
@@ -114,6 +116,51 @@ const SalesByProductListFilter = () => {
   const loadOptionsOutlet: any = async (q, _, additional) => {
     const {page} = additional!
     const {options: responseOptions, hasMore} = await loadOutlet(q, page)
+
+    return {
+      options: responseOptions,
+      hasMore,
+      additional: {
+        page: page + 1,
+      },
+    }
+  }
+
+  const loadCategory = async (inputValue: any, page: number) => {
+    try {
+      const requestBody = initialFilter
+      requestBody!.filter!.set_name = inputValue !== ''
+      requestBody!.filter!.name = inputValue
+      requestBody!.limit = 10
+      requestBody!.page = page
+      const data = await getProductCategories(requestBody)
+
+      // Transform data to options format expected by react-select
+      const options =
+        data.response?.data?.map((item) => ({
+          value: item.id,
+          label: item.name,
+        })) || []
+
+      return {
+        options,
+        hasMore: page < (data?.response?.total_page || 1),
+        additional: {
+          page: page + 1,
+        },
+      }
+    } catch (error) {
+      console.error(error)
+      return {
+        options: [],
+        hasMore: false,
+      }
+    }
+  }
+
+  const loadOptionsCategory: any = async (q, _, additional) => {
+    const {page} = additional!
+    const {options: responseOptions, hasMore} = await loadCategory(q, page)
 
     return {
       options: responseOptions,
@@ -496,8 +543,8 @@ const SalesByProductListFilter = () => {
             <KTIcon iconName='filter' className='fs-2' />
             Filter
           </button>
-            {/* Export Button */}
-            <SalesByProductListExport filter={filterValue!} />
+          {/* Export Button */}
+          <SalesByProductListExport filter={filterValue!} />
         </div>
         {/* end::Filter Button */}
         {/* begin::SubMenu */}
@@ -691,6 +738,20 @@ const SalesByProductListFilter = () => {
                     />
                   </div>
                 </div>
+                <div className='d-flex align-items-center mb-2'>
+                  <div className='col-2'>
+                    <h5 className='modal-title'>Category</h5>
+                  </div>
+                  <div className='col-10'>
+                    <DropdownSelectAsyncPaginate
+                      loadOptions={loadOptionsCategory}
+                      value={filterValue.param_product_category_id}
+                      onChange={handleChangeFilter('param_product_category_id')}
+                      placeholder='All Category'
+                      isMulti
+                    />
+                  </div>
+                </div>
                 <div className='d-flex align-items-center'>
                   <div className='col-2'>
                     <h5 className='modal-title'>Date</h5>
@@ -762,4 +823,5 @@ const SalesByProductListFilter = () => {
   )
 }
 
-export {SalesByProductListFilter}
+export { SalesByProductListFilter }
+

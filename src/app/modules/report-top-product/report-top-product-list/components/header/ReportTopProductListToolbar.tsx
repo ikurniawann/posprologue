@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { initialFilterReportTopProduct } from '../../../core/_model'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { ReportTopProductListExport } from './ReportTopProductListExport'
 
 const statuses = ['Awaiting Payment', 'Completed', 'Canceled']
 const orderStatus = ['Total Qty', 'Total Product']
@@ -172,6 +173,9 @@ const ReportTopProductListToolbar = () => {
             }))}
             onChange={handleOrderChange}
           />
+        </div>
+        <div className='col-lg-1 col-12'>
+        <ReportTopProductListExport filter={filterValue!} />
         </div>
       </div>
       <div className='row pt-6 px-4'>

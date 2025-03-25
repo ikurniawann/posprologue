@@ -1,15 +1,14 @@
-import {MenuComponent} from '@/_metronic/assets/ts/components'
-import {KTIcon} from '@/_metronic/helpers'
+import { MenuComponent } from '@/_metronic/assets/ts/components'
+import { KTIcon } from '@/_metronic/helpers'
+import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import {FilterDropdownCategory} from '@/app/modules/product-stock/product-stock-list/components/header/FilterDropdownCategory'
-import {useEffect, useState} from 'react'
-import {useQueryRequest} from '../../../core/QueryRequestProvider'
-import {useQueryResponse} from '../../../core/QueryResponseProvider'
-import {initialFilterTableOutlet} from '../../../core/_models'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {initialFilterTableGroup} from '@/app/modules/table-management-group/core/_models'
-import {getTableGroup} from '@/app/modules/table-management-group/core/_requests'
-import {DropdownSelect} from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
+import { initialFilterTableGroup } from '@/app/modules/table-management-group/core/_models'
+import { getTableGroup } from '@/app/modules/table-management-group/core/_requests'
+import { useEffect, useState } from 'react'
+import { useQueryRequest } from '../../../core/QueryRequestProvider'
+import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { initialFilterTableOutlet } from '../../../core/_models'
 
 const optionsStatus = [
   {value: 'active', label: 'Active'},
@@ -198,4 +197,5 @@ const TableManagementOutletListFilter = () => {
   )
 }
 
-export {TableManagementOutletListFilter}
+export { TableManagementOutletListFilter }
+
