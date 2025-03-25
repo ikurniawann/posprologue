@@ -8716,6 +8716,11 @@ pkg-up@^3.1.0:
   dependencies:
     find-up "^3.0.0"
 
+pnpm@^10.6.2:
+  version "10.6.2"
+  resolved "https://registry.yarnpkg.com/pnpm/-/pnpm-10.6.2.tgz#7f417eb782bab712a1a9bd0206887dcee502d03e"
+  integrity sha512-R4cHFr6hVytT3zSthke0KWK8eQziv0Viug9kMjfXMCo9ao7O+eS9/AHSOvGWmqkEhdTOuwuWOPpe8drvZW9sGw==
+
 possible-typed-array-names@^1.0.0:
   version "1.0.0"
   resolved "https://registry.npmjs.org/possible-typed-array-names/-/possible-typed-array-names-1.0.0.tgz"

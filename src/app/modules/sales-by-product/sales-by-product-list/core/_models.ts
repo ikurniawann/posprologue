@@ -63,6 +63,8 @@ export type FilterReportByProduct = {
   city_id?: any[]
   set_outlet_id?: boolean
   outlet_id?: any[]
+  set_product_category_id?: boolean
+  param_product_category_id?: any[]
   start_date?: string
   end_date?: string
   view_by?: string
@@ -81,6 +83,8 @@ export const initialFilterReportByProduct: FilterReportByProduct = {
   city_id: [],
   set_outlet_id: false,
   outlet_id: [],
+  set_product_category_id: false,
+  param_product_category_id: [],
   start_date: moment().local().startOf('month').format('yyyy-MM-DD'),
   end_date: moment().local().format('yyyy-MM-DD'),
   view_by: 'outlet', // outlet, brand, subbrand, area, region, city
