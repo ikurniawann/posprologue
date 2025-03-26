@@ -27,8 +27,6 @@ const initialQueryRequest = {
 const QueryRequestContext = createContext<ProductQueryRequestContextProps>(initialQueryRequest)
 
 const QueryRequestProvider: FC<WithChildren> = ({children}) => {
-  const {id} = useParams()
-  console.log('id request', id)
   const [state, setState] = useState<BaseRequest<FilterPrinter>>(initialQueryRequest.state)
 
   const updateState = (updates: Partial<BaseRequest<FilterPrinter>>) => {

@@ -1,20 +1,20 @@
-import {isNotEmpty, KTIcon} from '@/_metronic/helpers'
-import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
-import {Toggle} from '@/_metronic/partials/content/toggle/Toggle'
-import {useProductPrice} from '@/app/modules/product-price/core/PriceProvider'
-import {formatRupiah, removeDots} from '@/app/utils'
-import {useFormik} from 'formik'
-import {useEffect, useState} from 'react'
-import {useParams} from 'react-router-dom'
-import {toast} from 'react-toastify'
+import { isNotEmpty, KTIcon } from '@/_metronic/helpers'
+import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
+import { useProductPrice } from '@/app/modules/product-price/core/PriceProvider'
+import { formatRupiah, removeDots } from '@/app/utils'
+import { useFormik } from 'formik'
+import { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import * as Yup from 'yup'
-import {initialFilterTableGroup} from '../../table-management-group/core/_models'
-import {getTableGroup} from '../../table-management-group/core/_requests'
-import {useListView} from '../core/ListViewProvider'
-import {useQueryRequest} from '../core/QueryRequestProvider'
-import {useQueryResponse} from '../core/QueryResponseProvider'
-import {TableOutlet} from '../core/_models'
-import {createTableOutlet, updateTableOutlet} from '../core/_requests'
+import { initialFilterTableGroup } from '../../table-management-group/core/_models'
+import { getTableGroup } from '../../table-management-group/core/_requests'
+import { useListView } from '../core/ListViewProvider'
+import { useQueryRequest } from '../core/QueryRequestProvider'
+import { useQueryResponse } from '../core/QueryResponseProvider'
+import { TableOutlet } from '../core/_models'
+import { createTableOutlet, updateTableOutlet } from '../core/_requests'
 
 type Props = {
   isLoading?: boolean
@@ -311,7 +311,7 @@ const SetupTableOutletModalForm: React.FC<Props> = ({data}) => {
               ))}
           </tbody>
         </table>
-        {!isReadOnly && (
+        {!isReadOnly && itemIdForUpdate !== 1 && (
           <>
             <div className='form-group mt-5'>
               <button
@@ -348,4 +348,5 @@ const SetupTableOutletModalForm: React.FC<Props> = ({data}) => {
   )
 }
 
-export {SetupTableOutletModalForm}
+export { SetupTableOutletModalForm }
+
