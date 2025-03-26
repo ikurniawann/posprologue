@@ -10,6 +10,7 @@ import { BaseRequest } from '../../../../_metronic/helpers/crud-helper/base-requ
 import { FilterTableOutlet, initialFilterTableOutlet, TableOutlet } from './_models'
 import { getTableOutlet } from './_requests'
 import { useQueryRequest } from './QueryRequestProvider'
+import { useParams } from 'react-router-dom'
 
 /**
  * Begin: Initial Values
@@ -43,8 +44,8 @@ const QueryResponseContext = createResponseContext<TableOutlet>(initialQueryResp
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  // const {id} = useParams()
-  // console.log("id response", id)
+  const {id} = useParams()
+  console.log("id response", id)
   const {state, updateState} = useQueryRequest()
   const [request, setRequest] = useState<BaseRequest<FilterTableOutlet>>(state)
   const updatedQuery = useMemo(() => state, [state])
@@ -63,14 +64,14 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.TABLE_OUTLET_LIST}-${JSON.stringify(request)}`,
     () => {
-      // setRequest(prevRequest => ({
-      //   ...prevRequest,
-      //   filter: {
-      //     ...prevRequest.filter,
-      //     set_outlet_id: Boolean(id),
-      //     outlet_id_value: id
-      //   }
-      // }));
+      setRequest(prevRequest => ({
+        ...prevRequest,
+        filter: {
+          ...prevRequest.filter,
+          set_outlet_id: Boolean(id),
+          outlet_id_value: id
+        }
+      }));
 
       return getTableOutlet(request)
     },

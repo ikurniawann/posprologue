@@ -6,6 +6,8 @@ export interface FilterTableOutlet {
   name_value?:    string;
   set_table_group_guid?:      boolean;
   value_table_group_guid?:    string;
+  set_outlet_id?:      boolean;
+  outlet_id_value?:    string;
   set_status?:    boolean;
   status_value?:  boolean;
 }
@@ -16,6 +18,8 @@ export const initialFilterTableOutlet: BaseRequest<FilterTableOutlet> = {
     name_value: '',
     set_table_group_guid: false,
     value_table_group_guid: '',
+    set_outlet_id: false,
+    outlet_id_value: '',
     set_status: false,
     status_value: false,
   },
