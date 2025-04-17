@@ -4,6 +4,7 @@ import { TableOutlet } from '../../../core/_models'
 import { TableOutletActionsCell } from './TableOutletActionsCell'
 import { TableOutletCustomHeader } from './TableOutletCustomHeader'
 import { TableOutletGroupTableCell } from './TableOutletGroupTableCell'
+import { TableOutletStatusCell } from './TableOutletStatusCell'
 
 const outletColumns: ReadonlyArray<Column<TableOutlet>> = [
   {
@@ -27,23 +28,21 @@ const outletColumns: ReadonlyArray<Column<TableOutlet>> = [
   },
   {
     Header: (props) => (
-      <TableOutletCustomHeader tableProps={props} title='Pax' className='min-w-125px' />
+      <TableOutletCustomHeader tableProps={props} title='Person' className='min-w-125px' />
     ),
     accessor: 'pax',
   },
-  {
-    Header: (props) => (
-      <TableOutletCustomHeader tableProps={props} title='Status' className='min-w-125px' />
-    ),
-    accessor: 'status',
-  },
   // {
   //   Header: (props) => (
-  //     <TableOutletCustomHeader tableProps={props} title='Category Product' className='min-w-125px' />
+  //     <TableOutletCustomHeader tableProps={props} title='Status' className='min-w-125px' />
   //   ),
-  //   id: 'status',
-  //   Cell: ({...props}) => <TableManagementOutletStatusCell product={props.data[props.row.index]} />,
+  //   accessor: 'status',
   // },
+  {
+    Header: (props) => <TableOutletCustomHeader tableProps={props} title='Status' className='min-w-50px' />,
+    id: 'status',
+    Cell: ({ ...props }) => <TableOutletStatusCell data={props.data[props.row.index]} />,
+  },
   {
     Header: (props) => (
       <TableOutletCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />

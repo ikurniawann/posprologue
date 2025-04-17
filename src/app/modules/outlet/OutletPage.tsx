@@ -84,15 +84,6 @@ const OutletPage = () => {
             </>
           }
         />
-        <Route
-          path='/table-management/:id'
-          element={
-            <>
-              <PageTitle breadcrumbs={addOutletBreadcrumbs}>Table Management</PageTitle>
-              <TableManagementOutletListWrapper />
-            </>
-          }
-        />
         <Route index element={<Navigate to='/master-data/outlet/list' />} />
       </Route>
     </Routes>

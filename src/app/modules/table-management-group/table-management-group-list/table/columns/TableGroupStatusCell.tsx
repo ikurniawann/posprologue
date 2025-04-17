@@ -1,38 +1,49 @@
-import { RESP } from '@/_metronic/helpers/network/network-consts'
-import { Toggle } from '@/_metronic/partials/content/toggle/Toggle'
-import { FC } from 'react'
-import { toast } from 'react-toastify'
-import { TableGroup } from '../../../core/_models'
-import { updateTableGroupStatus } from '../../../core/_requests'
+/* eslint-disable jsx-a11y/anchor-is-valid */
+import { QUERIES } from '@/_metronic/helpers'
+import { FC, useEffect } from 'react'
+import { useMutation, useQueryClient } from 'react-query'
+import { MenuComponent } from '../../../../../../_metronic/assets/ts/components'
 import { useQueryResponse } from '../../../core/QueryResponseProvider'
+import { TableGroup } from '../../../core/_models'
+import { updateTableStatusGroup } from '../../../core/_requests'
+import { useParams } from 'react-router-dom'
 
 type Props = {
-  product: TableGroup
+  data: TableGroup
 }
 
-const PrinterStatusCell: FC<Props> = ({product}) => {
-  const {refetch} = useQueryResponse()
-  const handleChange = async () => {
-    if (product.guid) {
-      try {
-        const res = await updateTableGroupStatus(product.guid ?? '')
-        if (res.response?.status === RESP.MSG_SUCCESS) {
-          toast.success(`${product.name} successfully updated`)
-          refetch()
-        }
-      } catch (error) {
-        toast.error("There's problem for this request")
-      }
-    }
-  }
+const TableGroupStatusCell: FC<Props> = ({ data }) => {
 
-  return <Toggle
-  // label="Is Active"
-  id={`${product.guid}`}
-  checked={product.status?.toLowerCase() === 'active'}
-  onChange={() => handleChange()}
-/>
+  const { request } = useQueryResponse()
+  const queryClient = useQueryClient()
+
+  useEffect(() => {
+    MenuComponent.reinitialization()
+  }, [])
+
+  const updateStatus = useMutation(() => updateTableStatusGroup(request.filter?.outlet_guid_value ?? '', data), {
+    // 💡 response of the mutation is passed to onSuccess
+    onSuccess: () => {
+      // ✅ update detail view directly
+      queryClient.invalidateQueries([`${QUERIES.TABLE_GROUP_LIST}-${JSON.stringify(request)}`])
+    },
+  })
+
+  return (
+    <>
+      <div className='switch switch-icon'>
+        <div className='form-check form-check-custom form-check-solid form-switch mb-2'>
+          <input
+            className='form-check-input'
+            type='checkbox'
+            name='layout-builder[layout][aside][minimize]'
+            checked={data.status?.toLowerCase() === 'active' ? true : false}
+            onChange={() => updateStatus.mutateAsync()}
+          />
+        </div>
+      </div>
+    </>
+  )
 }
 
-export { PrinterStatusCell }
-
+export { TableGroupStatusCell }

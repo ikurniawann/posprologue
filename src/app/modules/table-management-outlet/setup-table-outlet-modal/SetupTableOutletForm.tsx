@@ -112,6 +112,7 @@ const SetupTableOutletModalForm: React.FC<Props> = ({data}) => {
       if (!data) {
         const request = {
           table_group_guid: values.table_group.value,
+          outlet_guid: outletGuid,
           table_master: listTable.map((table) => ({
             name: table.name,
             status: table.status,

@@ -4,7 +4,7 @@ import TableManagementGroupListWrapper from './table-management-group-list/Table
 
 const tableManagementGroupBreadcrumbs: Array<PageLink> = [
   {
-    title: 'Table Management',
+    title: 'Table Group',
     path: '/master-data/table-management/list',
     isSeparator: false,
     isActive: false,
@@ -25,7 +25,7 @@ const TableManagementGroupPage = () => {
           path='/list'
           element={
             <>
-              <PageTitle breadcrumbs={tableManagementGroupBreadcrumbs}>Table Management List</PageTitle>
+              <PageTitle breadcrumbs={tableManagementGroupBreadcrumbs}>Table Group List</PageTitle>
               <TableManagementGroupListWrapper />
             </>
           }

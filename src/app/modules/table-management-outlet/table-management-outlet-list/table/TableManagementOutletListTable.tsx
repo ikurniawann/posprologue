@@ -59,7 +59,7 @@ const TableManagementOutletTable = () => {
           </tbody>
         </table>
       </div>
-      <TableManagementOutletListPagination />
+      {/* <TableManagementOutletListPagination /> */}
       {isLoading && <TableLoading />}
     </KTCardBody>
   )

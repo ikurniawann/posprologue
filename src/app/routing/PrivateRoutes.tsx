@@ -42,6 +42,8 @@ const PrivateRoutes = () => {
     () => import('../modules/human-resources/contract-employee/ContractEmployeePage')
   )
   const OutletPage = lazy(() => import('../modules/outlet/OutletPage'))
+  const OutletTablePage = lazy(() => import('../modules/outlet-table/OutletTablePage'))
+  const OutletTableGroupPage = lazy(() => import('../modules/outlet-table-group/OutletTableGroupPage'))
   const TableManagementGroupPage = lazy(() => import('../modules/table-management-group/TableManagementGroupPage'))
   const PartnershipContractPage = lazy(
     () => import('../modules/partnership-contract/PartnershipContractPage')
@@ -253,6 +255,22 @@ const PrivateRoutes = () => {
             <SuspensedView>
               <OutletPage />
               <PartnershipContractPage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='master-data/outlet-table/*'
+          element={
+            <SuspensedView>
+              <OutletTablePage />
+            </SuspensedView>
+          }
+        />
+        <Route
+          path='master-data/outlet-table-group/*'
+          element={
+            <SuspensedView>
+              <OutletTableGroupPage />
             </SuspensedView>
           }
         />

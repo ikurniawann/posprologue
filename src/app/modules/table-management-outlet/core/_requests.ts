@@ -39,6 +39,19 @@ const createTableOutlet = (body: CreateTableOutlet): Promise<BaseResponse<any>> 
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
+const updateStatusTableOutlet = (id: string, body: any): Promise<BaseResponse<any>> => {
+  const request = {
+    table_group_guid: body.table_group.guid,
+    outlet_guid: id,
+    name: body.name,
+    pax: body.pax,
+    status: body.status.toLowerCase() === 'active' ? 'nonactive' : 'active',
+  }
+  return axios
+    .put(`${UPDATE_TABLE_OUTLET}/${body.guid}`, request)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 const updateTableOutlet = (id: string, body: any): Promise<BaseResponse<any>> => {
   return axios
     .put(`${UPDATE_TABLE_OUTLET}/${id}`, body)
@@ -56,6 +69,7 @@ export {
   getTableOutletById,
   createTableOutlet,
   updateTableOutlet,
-  updateTableOutletStatus
+  updateTableOutletStatus,
+  updateStatusTableOutlet
 }
 

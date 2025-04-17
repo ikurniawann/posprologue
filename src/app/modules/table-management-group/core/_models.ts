@@ -6,12 +6,16 @@ export interface FilterTableGroup {
   name_value?:    string;
   set_status?:    boolean;
   status_value?:  boolean;
+  set_outlet_guid?:      boolean;
+  outlet_guid_value?:    string;
 }
 
 export const initialFilterTableGroup: BaseRequest<FilterTableGroup> = {
   filter: {
     set_name: false,
     name_value: '',
+    set_outlet_guid: false,
+    outlet_guid_value: '',
     set_status: false,
     status_value: false,
   },

@@ -138,6 +138,7 @@ const TableManagementOutletListFilter = () => {
                 loadOptions={loadOptionsGroupTable}
                 placeholder='Select Group'
                 value={groupValue}
+                isClearable
                 onChange={(e: any) => {
                   setGroupValue(e)
                   setFilterValue({
@@ -156,6 +157,7 @@ const TableManagementOutletListFilter = () => {
                 options={statusList}
                 placeholder='Select Status'
                 value={statusValue}
+                isClearable
                 onChange={(e: any) => {
                   setStatusValue(e)
                   setFilterValue({
