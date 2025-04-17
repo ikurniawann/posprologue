@@ -44,7 +44,7 @@ const QueryResponseContext = createResponseContext<TableGroup>(initialQueryRespo
  * Begin: The Provider
  */
 const QueryResponseProvider: FC<WithChildren> = ({children}) => {
-  // const {id} = useParams()
+  const {id} = useParams()
   // console.log("id response", id)
   const {state, updateState} = useQueryRequest()
   const [request, setRequest] = useState<BaseRequest<FilterTableGroup>>(state)
@@ -64,14 +64,14 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
   } = useQuery(
     `${QUERIES.TABLE_GROUP_LIST}-${JSON.stringify(request)}`,
     () => {
-      // setRequest(prevRequest => ({
-      //   ...prevRequest,
-      //   filter: {
-      //     ...prevRequest.filter,
-      //     set_outlet_id: Boolean(id),
-      //     outlet_id_value: id
-      //   }
-      // }));
+      setRequest(prevRequest => ({
+        ...prevRequest,
+        filter: {
+          ...prevRequest.filter,
+          set_outlet_guid: Boolean(id),
+          outlet_guid_value: id
+        }
+      }));
 
       return getTableGroup(request)
     },

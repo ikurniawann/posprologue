@@ -68,8 +68,8 @@ const QueryResponseProvider: FC<WithChildren> = ({children}) => {
         ...prevRequest,
         filter: {
           ...prevRequest.filter,
-          set_outlet_id: Boolean(id),
-          outlet_id_value: id
+          set_outlet_guid: Boolean(id),
+          outlet_guid_value: id
         }
       }));
 

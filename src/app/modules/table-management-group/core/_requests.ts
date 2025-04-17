@@ -7,6 +7,7 @@ import {
   FilterTableGroup,
   TableGroup
 } from './_models'
+import { useParams } from 'react-router-dom'
 
 const GET_TABLE_GROUP_LIST = '/transaction-services/table-management/group/list'
 const CREATE_TABLE_GROUP = '/transaction-services/table-management/group'
@@ -45,6 +46,17 @@ const updateTableGroup = (id: string, body: CreateTableGroup): Promise<BaseRespo
     .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
 }
 
+const updateTableStatusGroup = (id: string, body: any): Promise<BaseResponse<any>> => {
+  const request = {
+    outlet_guid: id,
+    name: body.name,
+    status: body.status.toLowerCase() === 'active' ? 'nonactive' : 'active',
+  }
+  return axios
+    .put(`${UPDATE_TABLE_GROUP}/${body.guid}`, request)
+    .then((d: AxiosResponse<BaseResponse<any>>) => d.data)
+}
+
 const updateTableGroupStatus = (id: string): Promise<BaseResponse<any>> => {
   return axios
     .put(`${UPDATE_TABLE_GROUP_STATUS}/${id}`)
@@ -56,6 +68,7 @@ export {
   getTableGroupById,
   createTableGroup,
   updateTableGroup,
-  updateTableGroupStatus
+  updateTableGroupStatus,
+  updateTableStatusGroup
 }
 

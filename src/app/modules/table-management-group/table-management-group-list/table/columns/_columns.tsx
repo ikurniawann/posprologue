@@ -3,6 +3,7 @@ import { Column } from 'react-table'
 import { TableGroup } from '../../../core/_models'
 import { TableGroupCustomHeader } from './TableGroupCustomHeader'
 import { TableGroupActionsCell } from './TableGroupActionsCell'
+import { TableGroupStatusCell } from './TableGroupStatusCell'
 
 const outletColumns: ReadonlyArray<Column<TableGroup>> = [
   {
@@ -18,19 +19,17 @@ const outletColumns: ReadonlyArray<Column<TableGroup>> = [
     ),
     accessor: 'name',
   },
-  {
-    Header: (props) => (
-      <TableGroupCustomHeader tableProps={props} title='Status' className='min-w-125px' />
-    ),
-    accessor: 'status',
-  },
   // {
   //   Header: (props) => (
   //     <TableGroupCustomHeader tableProps={props} title='Status' className='min-w-125px' />
   //   ),
-  //   id: 'status',
-  //   Cell: ({...props}) => <TableManagementGroupStatusCell id={props.data[props.row.index]} />,
+  //   accessor: 'status',
   // },
+  {
+    Header: (props) => <TableGroupCustomHeader tableProps={props} title='Status' className='min-w-50px' />,
+    id: 'status',
+    Cell: ({ ...props }) => <TableGroupStatusCell data={props.data[props.row.index]} />,
+  },
   {
     Header: (props) => (
       <TableGroupCustomHeader tableProps={props} title='Actions' className='text-end min-w-100px' />

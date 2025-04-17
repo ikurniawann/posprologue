@@ -45,11 +45,11 @@ const OutletActionsCell: FC<Props> = ({id}) => {
   return (
     <>
       <div className='d-flex justify-content-end flex-shrink-0'>
-        <Link to={`/master-data/outlet/table-management/${id}`} className='link-primary'>
+        {/* <Link to={`/master-data/outlet/table-management/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='element-1' className='fs-3 text-success' />
           </a>
-        </Link>
+        </Link> */}
         {/* <Link to={`/master-data/outlet/printer/${id}`} className='link-primary'>
           <a href='#' className='btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-5'>
             <KTIcon iconName='printer' className='fs-3 text-warning' />
