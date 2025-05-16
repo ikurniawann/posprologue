@@ -267,7 +267,7 @@ const PrivateRoutes = () => {
           }
         />
         <Route
-          path='master-data/outlet-table-group/*'
+          path='master-data/table-group/*'
           element={
             <SuspensedView>
               <OutletTableGroupPage />
