@@ -7,7 +7,7 @@ import TableManagementGroupListWrapper from '../table-management-group/table-man
 const outletBreadcrumbs: Array<PageLink> = [
   {
     title: 'Table Management',
-    path: '/master-data/outlet-table-group/list',
+    path: '/master-data/table-group/list',
     isSeparator: false,
     isActive: false,
   },
@@ -22,7 +22,7 @@ const outletBreadcrumbs: Array<PageLink> = [
 const addOutletBreadcrumbs: Array<PageLink> = [
   {
     title: 'Table Management List',
-    path: '/master-data/outlet-table-group/list',
+    path: '/master-data/table-group/list',
     isSeparator: false,
     isActive: false,
   },
@@ -56,7 +56,7 @@ const OutletTableGroupPage = () => {
             </>
           }
         />
-        <Route index element={<Navigate to='/master-data/outlet-table-group/list' />} />
+        <Route index element={<Navigate to='/master-data/table-group/list' />} />
       </Route>
     </Routes>
   )
