@@ -26,13 +26,15 @@ const tableGroupScheme = Yup.object().shape({
 const tableGroupInitialValue = {
   name: '',
   status: '',
+  outlet_guid: '',
 }
 
 const SetupTableGroupModalForm: React.FC<Props> = ({data}) => {
-  const {id} = useParams()
+ const {id} = useParams()
   const enabledQuery: boolean = isNotEmpty(id)
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false)
   const {itemId, setItemId, itemIdForUpdate, outletGuid} = useListView()
+ console.log("outletGuid", outletGuid)
   const {selectedOutlet, itemSku} = useProductPrice()
   const {refetch} = useQueryResponse()
   const {state, updateState} = useQueryRequest()
@@ -84,6 +86,7 @@ const SetupTableGroupModalForm: React.FC<Props> = ({data}) => {
       setValues({
         name: data?.name || '',
         status: data?.status || '',
+        outlet_guid: outletGuid || '',
       })
 
       if (itemIdForUpdate === 1) {
@@ -95,6 +98,7 @@ const SetupTableGroupModalForm: React.FC<Props> = ({data}) => {
       setValues({
         name: '',
         status: '',
+        outlet_guid: outletGuid || '',
       })
     }
   }, [])
