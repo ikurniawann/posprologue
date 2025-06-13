@@ -14,7 +14,7 @@ import {AuthModel, GenerateTokenRequest, ProfileModel, UserModel} from './_model
 import * as authHelper from './AuthHelpers'
 import {doLogout, generateToken, getIamUserAccess, getUserByToken} from './_requests'
 import {findSingleMenu, groupMenusByLevelAndOrder, WithChildren} from '@/_metronic/helpers'
-import {useLocation} from 'react-router-dom'
+import {useLocation, useNavigate} from 'react-router-dom'
 import {uniqBy} from 'lodash'
 import {MenuAccess} from '../../user-management/user-management-edit/core/_model'
 import {menus} from '@/_metronic/layout/core/_menu'
@@ -54,6 +54,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [token, setToken] = useState<string | null>(authHelper.getToken())
   const [currentUser, setCurrentUser] = useState<ProfileModel | undefined>()
   const [menuAccess, setMenuAccess] = useState<Array<MenuAccess>>([])
+  // const navigate = useNavigate()
   const saveAuth = (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
@@ -67,6 +68,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     doLogout().catch((err) => console.error(err))
     saveAuth(undefined)
     setCurrentUser(undefined)
+    // navigate('/auth')
   }
 
   useEffect(() => {

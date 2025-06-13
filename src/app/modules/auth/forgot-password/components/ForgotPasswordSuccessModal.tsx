@@ -25,11 +25,11 @@ const ForgotPasswordSuccessModal: FC<Props> = ({onLogin}) => {
             <div className='col-12'>
               <b>Silahkan login kembali</b>
             </div>
-            <div className='col-12'>
+            {/* <div className='col-12'>
               <button className='btn btn-primary btn-sm mt-4 w-75' type='button' onClick={onLogin}>
                 Login
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

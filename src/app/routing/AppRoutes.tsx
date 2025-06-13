@@ -12,10 +12,11 @@ import {AuthPage, Logout, useAuth} from '../modules/auth'
 import ForgotPasswordWrapper from '../modules/auth/forgot-password/ForgotPasswordPage'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import OrderWrapper from '../modules/order/Order'
-import RatingWrapper from '../modules/rating/Rating'
-import {PrivateRoutes} from './PrivateRoutes'
 import OrderSelectOutletWrapper from '../modules/order/OrderSelectOutlet'
 import PrivacyPolicyPage from '../modules/privacy-policy/PrivacyPolicyPage'
+import RatingWrapper from '../modules/rating/Rating'
+import {PrivateRoutes} from './PrivateRoutes'
+import {PrivateRoutesCustomer} from './PrivateRoutesCustomer'
 
 const MapsView = lazy(() => import('@/app/modules/maps/Maps'))
 
@@ -27,7 +28,16 @@ const MapsView = lazy(() => import('@/app/modules/maps/Maps'))
 const {PUBLIC_URL} = process.env
 
 const AppRoutes: FC = () => {
-  const {currentUser, token} = useAuth()
+  const {currentUser, token, menuAccess} = useAuth()
+
+  console.log(
+    'menuAccess',
+    menuAccess?.length &&
+      menuAccess.find(
+        (menu) => menu.id === '8c2990e4-5774-4598-92b2-15081193ad88' && menu.has_access?.is_read
+      )
+  )
+
   return (
     <BrowserRouter basename={PUBLIC_URL}>
       <Routes>
@@ -41,11 +51,31 @@ const AppRoutes: FC = () => {
           <Route path='map-view' element={<MapsView />} />
           <Route path='rating/:id' element={<RatingWrapper />} />
 
-          {currentUser && token ? (
+          {currentUser &&
+          currentUser?.role?.guid === 'e31fa37b-5b08-40d2-80b9-db6c710217ff' &&
+          token ? (
             <>
-              <Route path='/*' element={<PrivateRoutes />} />
-              <Route index element={<Navigate to='/dashboard' />} />
+              <Route path='/*' element={<PrivateRoutesCustomer />} />
+              <Route path='*' element={<Navigate to='/error/not-found' />} />
             </>
+          ) : currentUser &&
+            currentUser?.role?.guid !== 'e31fa37b-5b08-40d2-80b9-db6c710217ff' &&
+            token ? (
+            menuAccess?.length &&
+            menuAccess.find(
+              (menu) =>
+                menu.id === '8c2990e4-5774-4598-92b2-15081193ad88' && menu.has_access?.is_read
+            ) ? (
+              <>
+                <Route path='/*' element={<PrivateRoutes />} />
+                <Route path='*' element={<Navigate to='/dashboard' />} />
+              </>
+            ) : (
+              <>
+                <Route path='/*' element={<PrivateRoutesCustomer />} />
+                <Route path='*' element={<Navigate to='/error/not-found' />} />
+              </>
+            )
           ) : (
             <>
               <Route path='auth/*' element={<AuthPage />} />

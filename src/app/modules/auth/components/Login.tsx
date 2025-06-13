@@ -42,12 +42,12 @@ export function Login() {
       setLoading(true)
       try {
         const {data: auth} = await login(values.email, values.password)
-        saveAuth(auth.response?.data)
-        const {data: user} = await getUserByToken(token || '')
-        setCurrentUser(user?.response?.data)
         const {data: iamAccess} = await getIamUserAccess()
         const menuAccess = groupMenusByLevelAndOrder(iamAccess?.response?.data?.menu_access)
         saveMenuAccess(menuAccess)
+        saveAuth(auth.response?.data)
+        const {data: user} = await getUserByToken(token || '')
+        setCurrentUser(user?.response?.data)
       } catch (error) {
         console.error(error)
         saveAuth(undefined)

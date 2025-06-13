@@ -149,8 +149,8 @@ const ForgotPasswordForm: FC<Props> = ({handleSubmit}) => {
         </div>
         <ForgotPasswordSuccessModal
           onLogin={() => {
-            navigate('/auth')
-            closeSuccessModal()
+            // navigate('/auth')
+            // closeSuccessModal()
           }}
         />
       </form>
