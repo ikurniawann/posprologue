@@ -29,9 +29,11 @@ type AuthContextProps = {
   saveMenuAccess: (accesses: Array<MenuAccess>) => void
   logout: () => void
   hasAccess: any
+  loading: boolean
+  setLoading: Dispatch<SetStateAction<boolean>>
 }
 
-const initAuthContextPropsState = {
+const initAuthContextPropsState: AuthContextProps = {
   auth: authHelper.getAuth(),
   token: authHelper.getToken(),
   saveAuth: () => {},
@@ -41,6 +43,8 @@ const initAuthContextPropsState = {
   menuAccess: [],
   saveMenuAccess: () => {},
   hasAccess: null,
+  loading: true,
+  setLoading: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -54,6 +58,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [token, setToken] = useState<string | null>(authHelper.getToken())
   const [currentUser, setCurrentUser] = useState<ProfileModel | undefined>()
   const [menuAccess, setMenuAccess] = useState<Array<MenuAccess>>([])
+  const [loading, setLoading] = useState<boolean>(true)
   // const navigate = useNavigate()
   const saveAuth = (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -68,6 +73,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     doLogout().catch((err) => console.error(err))
     saveAuth(undefined)
     setCurrentUser(undefined)
+    setMenuAccess([])
     // navigate('/auth')
   }
 
@@ -95,16 +101,18 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   return (
     <AuthContext.Provider
       value={{
-        auth,
-        token,
-        saveAuth,
-        currentUser,
-        setCurrentUser,
-        logout,
-        menuAccess,
-        saveMenuAccess: setMenuAccess,
-        hasAccess,
-      }}
+    auth,
+    token,
+    saveAuth,
+    currentUser,
+    setCurrentUser,
+    logout,
+    menuAccess,
+    saveMenuAccess: setMenuAccess,
+    hasAccess,
+    loading,
+    setLoading,
+  }}
     >
       {children}
     </AuthContext.Provider>
@@ -112,7 +120,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
 }
 
 const AuthInit: FC<WithChildren> = ({children}) => {
-  const {token, logout, setCurrentUser, saveMenuAccess} = useAuth()
+  const {token, logout, setCurrentUser, saveMenuAccess, setLoading} = useAuth()
   const didRequest = useRef(false)
   const [showSplashScreen, setShowSplashScreen] = useState(true)
   const location = useLocation()
@@ -128,67 +136,53 @@ const AuthInit: FC<WithChildren> = ({children}) => {
 
   // We should request user by authToken (IN OUR EXAMPLE IT'S API_TOKEN) before rendering the application
   useEffect(() => {
-    const requestIam = async () => {
-      let hasAccessToThisPage = false
-      try {
-        const {data} = await getIamUserAccess()
-        const menuAccess = groupMenusByLevelAndOrder(data?.response?.data?.menu_access)
-        saveMenuAccess(menuAccess)
-        // const accessThisPage = menuAccess?.find((x) => x.url_path.includes(location.pathname))
-        // if (accessThisPage) {
-        //   const hasAccess = accessThisPage?.has_access
-        //   if (hasAccess?.is_create || hasAccess?.is_update || hasAccess?.is_delete) {
-        //     hasAccessToThisPage = true
-        //   }
-        // }
-
-        // if (!hasAccessToThisPage) {
-        //   window.location.href = '/404'
-        // }
-      } catch (error) {
-        console.error(error)
-      }
+  const requestIam = async () => {
+    try {
+      const {data} = await getIamUserAccess()
+      const menuAccess = groupMenusByLevelAndOrder(data?.response?.data?.menu_access)
+      saveMenuAccess(menuAccess)
+    } catch (error) {
+      console.error(error)
     }
+  }
 
-    // const menuAccess = groupMenusByLevelAndOrder(menus)
-    // saveMenuAccess(menuAccess)
-
-    const requestUser = async (apiToken: string) => {
-      try {
-        if (!didRequest.current) {
-          const {data} = await getUserByToken(apiToken)
-          if (data) {
-            setCurrentUser(data?.response?.data)
-            if (notForbiddenRoutes && location.pathname !== '/error/404') {
-              requestIam()
-            }
+  const requestUser = async (apiToken: string) => {
+    try {
+      setLoading(true)
+      if (!didRequest.current) {
+        const {data} = await getUserByToken(apiToken)
+        if (data) {
+          setCurrentUser(data?.response?.data)
+          if (notForbiddenRoutes && location.pathname !== '/error/404') {
+            await requestIam()
           }
         }
-      } catch (error) {
-        console.error(error)
-        if (!didRequest.current) {
-          logout()
-        }
-      } finally {
-        setShowSplashScreen(false)
       }
-
-      return () => (didRequest.current = true)
-    }
-
-    if (notForbiddenRoutes) {
-      if (token) {
-        requestUser(token)
-      } else {
+    } catch (error) {
+      console.error(error)
+      if (!didRequest.current) {
         logout()
-        setShowSplashScreen(false)
       }
-    } else {
-      // didRequest.current = true
+    } finally {
       setShowSplashScreen(false)
+      setLoading(false)
     }
-    // eslint-disable-next-line
-  }, [])
+    return () => (didRequest.current = true)
+  }
+
+  if (notForbiddenRoutes) {
+    if (token) {
+      requestUser(token)
+    } else {
+      logout()
+      setShowSplashScreen(false)
+      setLoading(false)
+    }
+  } else {
+    setShowSplashScreen(false)
+    setLoading(false)
+  }
+}, [])
 
   return showSplashScreen ? <LayoutSplashScreen /> : <>{children}</>
 }
