@@ -31,7 +31,7 @@ const AppRoutes: FC = () => {
   const {currentUser, token, menuAccess} = useAuth()
 
   console.log(
-    'menuAccess',
+    'APP ROUTES',
     menuAccess?.length &&
       menuAccess.find(
         (menu) => menu.id === '8c2990e4-5774-4598-92b2-15081193ad88' && menu.has_access?.is_read
