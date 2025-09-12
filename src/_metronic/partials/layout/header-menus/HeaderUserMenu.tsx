@@ -1,12 +1,14 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC, useState} from 'react'
-import {ThemeModeSwitcher} from '../..'
-import {useAuth} from '../../../../app/modules/auth'
-import {ChangePasswordModal} from '../change-password/ChangePasswordModal'
+import { FC, useState } from 'react'
+import { Modal } from 'react-bootstrap'
+import { ThemeModeSwitcher } from '../..'
+import { useAuth } from '../../../../app/modules/auth'
+import { ChangePasswordModal } from '../change-password/ChangePasswordModal'
 
 const HeaderUserMenu: FC = () => {
   const {currentUser, logout} = useAuth()
 
+  const [showProfile, setShowProfile] = useState<boolean>(false)
   const [showChangePasswordModal, setShowChangePasswordModal] = useState<boolean>(false)
 
   return (
@@ -19,11 +21,26 @@ const HeaderUserMenu: FC = () => {
         <div className='menu-item px-3'>
           <div className='menu-content d-flex align-items-center px-3'>
             <div className='symbol symbol-50px me-5'>
-              <img
-                alt='Logo'
-                src={currentUser?.detail_data?.url_profile_picture}
-                className='object-fit-cover'
-              />
+              <div className='symbol symbol-circle symbol-50px overflow-hidden me-3'>
+                {currentUser?.detail_data?.url_profile_picture ? (
+                  <img
+                    src={currentUser?.detail_data?.url_profile_picture}
+                    alt={'No Photo'}
+                    className='cursor-pointer'
+                    style={{objectFit: 'cover'}}
+                    onClick={() => setShowProfile(true)}
+                  />
+                ) : (
+                  <div className='symbol-label'>
+                    <img
+                      src={'/media/avatars/dummy_user.png'}
+                      alt={'No Photo'}
+                      className='w-100 cursor-pointer'
+                      onClick={() => setShowProfile(true)}
+                    />
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className='d-flex flex-column'>
@@ -148,7 +165,22 @@ const HeaderUserMenu: FC = () => {
           <ThemeModeSwitcher toggleBtnClass='btn btn-icon-muted btn-active-icon-primary' />
         </div>
       </div>
-
+      <Modal
+        show={showProfile}
+        dialogClassName='modal-sm modal-dialog-centered'
+        onHide={() => setShowProfile(false)}
+      >
+        <div className='modal-content'>
+          <div className='modal-body'>
+            <img
+              src={currentUser?.detail_data?.url_profile_picture}
+              alt='no picture'
+              width='100%'
+              height='100%'
+            />
+          </div>
+        </div>
+      </Modal>
       <ChangePasswordModal
         id={''}
         show={showChangePasswordModal}
@@ -158,4 +190,5 @@ const HeaderUserMenu: FC = () => {
   )
 }
 
-export {HeaderUserMenu}
+export { HeaderUserMenu }
+
