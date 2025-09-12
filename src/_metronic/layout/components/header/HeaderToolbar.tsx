@@ -1,12 +1,12 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useAuth} from '@/app/modules/auth'
-import {useEffect} from 'react'
-import {useLocation} from 'react-router-dom'
-import {MenuComponent} from '../../../assets/ts/components'
-import {KTIcon} from '../../../helpers'
-import {HeaderUserMenu, ThemeModeSwitcher} from '../../../partials'
-import {useLayout} from '../../core'
-import {DefaultTitle} from './page-title/DefaultTitle'
+import { useAuth } from '@/app/modules/auth'
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+import { MenuComponent } from '../../../assets/ts/components'
+import { KTIcon } from '../../../helpers'
+import { HeaderUserMenu } from '../../../partials'
+import { useLayout } from '../../core'
+import { DefaultTitle } from './page-title/DefaultTitle'
 
 const HeaderToolbar = () => {
   const {classes} = useLayout()
@@ -70,11 +70,26 @@ const HeaderToolbar = () => {
                 data-kt-menu-placement='bottom-end'
                 data-kt-menu-overflow='false'
               >
-                <img
-                  src={currentUser?.detail_data?.url_profile_picture}
-                  alt=''
-                  style={{objectFit: 'cover'}}
-                />
+                <div className='symbol symbol-circle symbol-50px overflow-hidden me-3'>
+                  {currentUser?.detail_data?.url_profile_picture ? (
+                    <img
+                      src={currentUser?.detail_data?.url_profile_picture}
+                      alt={'No Photo'}
+                      className='object-fit-cover'
+                      style={{objectFit: 'cover'}}
+                      // onClick={() => setShowProfile(true)}
+                    />
+                  ) : (
+                    <div className='symbol-label'>
+                      <img
+                        src={'/media/avatars/dummy_user.png'}
+                        alt={'No Photo'}
+                        className='w-100 object-fit-cover'
+                        // onClick={() => setShowProfile(true)}
+                      />
+                    </div>
+                  )}
+                </div>
               </a>
               <HeaderUserMenu />
             </div>
@@ -88,4 +103,5 @@ const HeaderToolbar = () => {
   )
 }
 
-export {HeaderToolbar}
+export { HeaderToolbar }
+
