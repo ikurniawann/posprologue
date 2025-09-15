@@ -186,6 +186,8 @@ const PrivateRoutes = () => {
   return (
     <Routes>
       <Route element={<MasterLayout />}>
+        {/* Redirect root path to Dashboard */}
+        <Route path='' element={<Navigate to='/dashboard' replace />} />
         {/* Redirect to Dashboard after success login/registartion */}
         <Route path='auth/*' element={<Navigate to='/dashboard' />} />
         {/* Pages */}
