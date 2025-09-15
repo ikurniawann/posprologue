@@ -188,8 +188,8 @@ const SalesPaymentChannelTable = () => {
                 </td>
                 {availablePaymentChannel.map((pc, i) => {
                   const percentage = paymentChannels?.summary?.[pc.percent] || 0
-                  const rawPercent = percentage * 100
-                  const percent = rawPercent.toFixed(2)
+                  // const rawPercent = percentage * 100
+                  // const percent = rawPercent.toFixed(2)
                   if (i === 0) {
                     return (
                       <td
@@ -200,12 +200,12 @@ const SalesPaymentChannelTable = () => {
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {percent}%
+                        {percentage}%
                       </td>
                     )
                   }
 
-                  return <td className='min-w-200px bg-light-secondary fs-4'>{percent}%</td>
+                  return <td className='min-w-200px bg-light-secondary fs-4'>{percentage}%</td>
                 })}
               </tr>
 
@@ -226,8 +226,8 @@ const SalesPaymentChannelTable = () => {
                 </td>
                 {availablePaymentChannel.map((pc, i) => {
                   const percentage = paymentChannels?.summary?.[pc.percent] || 0
-                  const rawPercent = percentage * 100
-                  const percent = rawPercent.toFixed(2)
+                  // const rawPercent = percentage * 100
+                  // const percent = rawPercent.toFixed(2)
                   if (i === 0) {
                     return (
                       <td
@@ -238,12 +238,12 @@ const SalesPaymentChannelTable = () => {
                           whiteSpace: 'nowrap',
                         }}
                       >
-                        {percent}%
+                        {percentage}%
                       </td>
                     )
                   }
 
-                  return <td className='min-w-200px bg-light-secondary'>{percent}%</td>
+                  return <td className='min-w-200px bg-light-secondary'>{percentage}%</td>
                 })}
               </tr>
               <tr>
