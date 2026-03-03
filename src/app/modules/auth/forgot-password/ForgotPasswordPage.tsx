@@ -1,4 +1,4 @@
-import {toAbsoluteUrl} from '@/_metronic/helpers'
+import {getAppLogoUrl} from '@/_metronic/helpers'
 import {FC} from 'react'
 import {useParams} from 'react-router-dom'
 import ForgotPasswordForm from './components/ForgotPasswordForm'
@@ -30,7 +30,7 @@ const ForgotPasswordPage: FC = () => {
         <div className='row justify-content-center my-5 gap-5'>
           <div className='col-12 d-flex justify-content-center'>
             <img
-              src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+              src={getAppLogoUrl()}
               className='w-200px img-fluid'
             />
           </div>

@@ -1,5 +1,5 @@
 import {FC, useEffect, useRef, useState} from 'react'
-import {KTCardBody, toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {getAppLogoUrl, KTCardBody, toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useReportTransaction} from '../core/RequestProvider'
 import {useAuth} from '../../auth'
 import {FilterReportTransaction, ReportTransaction, initialFilter} from '../core/_models'
@@ -90,7 +90,7 @@ const TransactionReportInvoice = () => {
                       <a href='#'>
                         <img
                           alt='Logo'
-                          src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+                          src={getAppLogoUrl()}
                           className='w-150px'
                         />
                       </a>

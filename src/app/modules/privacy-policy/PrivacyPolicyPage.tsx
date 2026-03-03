@@ -1,4 +1,4 @@
-import {toAbsoluteUrl} from '@/_metronic/helpers'
+import {getAppLogoUrl, toAbsoluteUrl} from '@/_metronic/helpers'
 import {useQuery} from 'react-query'
 import {getCmsById} from '../cms/core/_requests'
 import parse from 'html-react-parser'
@@ -20,7 +20,7 @@ const PrivacyPolicyPage = () => {
         <div className='row justify-content-center my-5 gap-5'>
           <div className='col-12 d-flex justify-content-center'>
             <img
-              src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+              src={getAppLogoUrl()}
               className='w-200px img-fluid'
             />
           </div>

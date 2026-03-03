@@ -1,4 +1,4 @@
-import {DATE_FORMAT, KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
+import {DATE_FORMAT, getAppLogoUrl, KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
 import {useSwal} from '@/app/core/SwalProvider'
 import {capitalizeEachWord} from '@/app/utils'
 import clsx from 'clsx'
@@ -172,7 +172,7 @@ const TransactionHistoryDetail = () => {
                       <a href='#'>
                         <img
                           alt='Logo'
-                          src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+                          src={getAppLogoUrl()}
                           className='w-100px mb-3'
                         />
                       </a>

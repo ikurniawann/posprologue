@@ -2,7 +2,7 @@ import { FC } from 'react'
 import { useQueryRequest } from '../../product-list/core/QueryRequestProvider'
 import { initialFilter } from '../../product-list/core/_models'
 import { useAuth } from '@/app/modules/auth/core/Auth'
-import { KTSVG, toAbsoluteUrl } from '@/_metronic/helpers'
+import { getAppLogoUrl, KTSVG, toAbsoluteUrl } from '@/_metronic/helpers'
 import { usePaymentContext } from '../../core/PaymentProvider'
 
 type Props = {
@@ -52,12 +52,12 @@ const capitalizeFirstLetter = (str: string) => {
         <div className='nav-icon me-2'>
           {row.image_thumbnail_url ? (
             <img
-              src={row.image_thumbnail_url || toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+              src={row.image_thumbnail_url || getAppLogoUrl()}
               className='w-50px'
               alt=''
               onError={({ currentTarget }) => {
                 currentTarget.onerror = null
-                currentTarget.src = toAbsoluteUrl('/media/logos/logo-twothirds.png')
+                currentTarget.src = getAppLogoUrl()
               }}
             />
           ) : (

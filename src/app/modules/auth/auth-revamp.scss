@@ -1,0 +1,209 @@
+// Auth revamp layout – body #1e1e2d, geo-bg rgba(44,44,65,0.25), shape rgba(255,255,255,0.25)
+// Lapisan: bg solid paling belakang, lalu geo, lalu shape (kotak), lalu card.
+.auth-revamp {
+  .auth-revamp-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  // Lapisan paling belakang agar kotak tidak tertutup
+  .auth-revamp-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-color: #1e1e2d;
+  }
+
+  .auth-revamp-geo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 20% 30%, rgba(44, 44, 65, 0.25), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(44, 44, 65, 0.25), transparent 50%);
+  }
+
+  // Kotak di atas geo, di bawah card – opacity dinaikkan agar terlihat di background gelap
+  .auth-revamp-shape {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 20px;
+    transform-style: preserve-3d;
+    z-index: 0;
+    animation: authRotateShape 20s linear infinite;
+  }
+
+  .auth-revamp-shape--slow {
+    animation-duration: 16s;
+  }
+
+  @keyframes authRotateShape {
+    0% { transform: rotateX(0deg) rotateY(0deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg); }
+  }
+
+  .auth-revamp-card {
+    position: relative;
+    z-index: 1;
+    width: 900px;
+    height: 520px;
+    background: rgba(19, 26, 38, 0.9);
+    backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    display: flex;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .auth-revamp-left {
+    width: 50%;
+    position: relative;
+  }
+
+  .auth-revamp-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 1s ease-in-out;
+    opacity: 0;
+  }
+
+  .auth-revamp-slide.active {
+    opacity: 1;
+  }
+
+  .auth-revamp-form-panel {
+    width: 50%;
+    padding: 2.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: authFadeSlide 0.7s ease forwards;
+  }
+
+  @keyframes authFadeSlide {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .auth-revamp-form-panel {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+// Login form (rendered inside .auth-revamp-form-panel)
+.auth-login {
+  .auth-login-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .auth-login-logo {
+    height: 72px;
+    object-fit: contain;
+    width: 250px;
+  }
+
+  .auth-login-title {
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    border-bottom: 2px solid #ff3b30;
+    padding-bottom: 0.5rem;
+  }
+
+  .auth-login-field {
+    margin-bottom: 1.25rem;
+  }
+
+  .auth-login-label {
+    color: #d1d5db;
+    font-size: 0.875rem;
+    display: block;
+  }
+
+  .auth-login-input {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.75rem 1rem;
+    background: #1b2331;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+  }
+
+  .auth-login-input:focus {
+    outline: none;
+    border-color: rgba(255, 59, 48, 0.5);
+  }
+
+  .auth-login-input.is-invalid {
+    border-color: rgba(239, 68, 68, 0.5);
+  }
+
+  .auth-login-error {
+    color: #fca5a5;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  .auth-login-status {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: rgba(239, 68, 68, 0.2);
+    color: #fecaca;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+
+  .auth-login-forgot {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+  }
+
+  .auth-login-forgot-link {
+    font-size: 0.875rem;
+    color: #9ca3af;
+    text-decoration: none;
+  }
+
+  .auth-login-forgot-link:hover {
+    color: #fff;
+  }
+
+  .auth-login-submit {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #ff3b30;
+    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .auth-login-submit:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  .auth-login-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

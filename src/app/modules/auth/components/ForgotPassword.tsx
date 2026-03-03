@@ -5,6 +5,7 @@ import {Link, useNavigate} from 'react-router-dom'
 import {useFormik} from 'formik'
 import {requestPassword} from '../core/_requests'
 import {requestResetPassword} from '../forgot-password/core/_requests'
+import {getAppLogoUrl} from '@/_metronic/helpers'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {toast} from 'react-toastify'
 import {isAxiosError} from 'axios'
@@ -83,7 +84,7 @@ export function ForgotPassword() {
       <div className='mb-10'>
         <img
           alt='Logo'
-          src={'/media/logos/logo-twothirds.png'}
+          src={getAppLogoUrl()}
           className='h-75px object-fit-contain'
           width={'250'}
         />
