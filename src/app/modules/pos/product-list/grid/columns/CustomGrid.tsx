@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { toAbsoluteUrl } from '../../../../../../_metronic/helpers'
+import { APP_LOGO_PATH, getAppLogoUrl, toAbsoluteUrl } from '../../../../../../_metronic/helpers'
 import { useCartContext } from '../../../cart-list/core/CartProvider'
 import { IntlProvider, FormattedNumber } from 'react-intl'
 
@@ -30,10 +30,10 @@ const CustomGrid: FC<Props> = ({ row, index }) => {
             <div style={{ flex: 1 }}>
               <div className=''>
                 <img
-                  src={toAbsoluteUrl(row.image_thumbnail_url || '/media/logos/logo-twothirds.png')}
+                  src={toAbsoluteUrl(row.image_thumbnail_url || APP_LOGO_PATH)}
                   onError={({ currentTarget }) => {
                     currentTarget.onerror = null
-                    currentTarget.src = toAbsoluteUrl('/media/logos/logo-twothirds.png')
+                    currentTarget.src = getAppLogoUrl()
                   }}
                   className='rounded-top-3 w-100 h-100'
                   alt=''

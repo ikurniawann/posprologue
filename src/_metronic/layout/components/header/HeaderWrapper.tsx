@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import {useEffect, useState} from 'react'
 import {Link, useLocation} from 'react-router-dom'
 import {MenuComponent} from '../../../assets/ts/components'
-import {KTIcon, toAbsoluteUrl} from '../../../helpers'
+import {getAppLogoUrl, KTIcon} from '../../../helpers'
 import {useLayout} from '../../core'
 import {HeaderToolbar} from './HeaderToolbar'
 import {MenuInner} from './MenuInner'
@@ -48,7 +48,7 @@ export function HeaderWrapper() {
           <Link to='/dashboard'>
             <img
               alt='Logo'
-              src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+              src={getAppLogoUrl()}
               className='h-5px h-lg-15px app-sidebar-logo-default'
             />
           </Link>
@@ -90,7 +90,7 @@ export function HeaderWrapper() {
         <Link to='/'>
           <img
             alt='Logo'
-            src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+            src={getAppLogoUrl()}
             className='h-15px h-lg-15px'
             style={{filter: 'brightness(0) invert(1)'}}
           />

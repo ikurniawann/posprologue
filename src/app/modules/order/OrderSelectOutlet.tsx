@@ -2,7 +2,7 @@ import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {FC, useEffect, useState} from 'react'
 import SVG from 'react-inlinesvg'
 import {Link, useParams} from 'react-router-dom'
-import {toAbsoluteUrl} from '../../../_metronic/helpers'
+import {getAppLogoUrl, toAbsoluteUrl} from '../../../_metronic/helpers'
 import {Outlet, initialFilterOutlet} from '../outlet/core/_models'
 import {getOutletById, getOutlets} from '../outlet/core/_requests'
 import BookingForm from './components/BookingForm'
@@ -89,7 +89,7 @@ const OrderSelectOutletPage: FC = () => {
         <div className='row justify-content-center my-5 gap-5'>
           <div className='col-12 d-flex justify-content-center'>
             <img
-              src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+              src={getAppLogoUrl()}
               className='w-200px img-fluid'
             />
           </div>

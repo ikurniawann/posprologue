@@ -1,4 +1,4 @@
-import {KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
+import {getAppLogoUrl, KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '@/_metronic/helpers'
 import {useQuery} from 'react-query'
 import {useNavigate, useParams} from 'react-router-dom'
 import {useEffect, useMemo, useState} from 'react'
@@ -80,7 +80,7 @@ const ClosingShiftHistoryDetail = () => {
                       <a href='#'>
                         <img
                           alt='Logo'
-                          src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+                          src={getAppLogoUrl()}
                           className='w-150px'
                         />
                       </a>

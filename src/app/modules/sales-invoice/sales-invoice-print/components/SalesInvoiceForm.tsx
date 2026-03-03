@@ -1,6 +1,6 @@
 import {FC, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {Link, useLocation, useNavigate, useParams} from 'react-router-dom'
-import {KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {getAppLogoUrl, KTCardBody, QUERIES, isNotEmpty, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import moment from 'moment'
 import {useAuth} from '@/app/modules/auth'
@@ -114,7 +114,7 @@ const SalesInvoiceForm: FC = () => {
                     <a href='#'>
                       <img
                         alt='Logo'
-                        src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+                        src={getAppLogoUrl()}
                         className='w-150px'
                       />
                     </a>

@@ -1,4 +1,4 @@
-import {toAbsoluteUrl} from '@/_metronic/helpers/AssetHelpers'
+import {getAppLogoUrl} from '@/_metronic/helpers/AssetHelpers'
 import {RESP} from '@/_metronic/helpers/network/network-consts'
 import {useEffect, useState} from 'react'
 import {useParams} from 'react-router-dom'
@@ -98,7 +98,7 @@ const Rating = () => {
       <div className='row justify-content-center my-5 gap-5'>
         <div className='col-12 d-flex justify-content-center'>
           <img
-            src={toAbsoluteUrl('/media/logos/logo-twothirds.png')}
+            src={getAppLogoUrl()}
             className='w-200px img-fluid'
           />
         </div>
