@@ -1,14 +1,19 @@
 //
-// To make future updates easier consider overriding the global variables from _variables.bootstrap.scss and _variables.custom.scss for current demo in this file.
-// Note that this file is included first and variables defined in _variables.bootstrap.scss and _variables.custom.scss
-// are not accessible in this file but you can override any global variable as shown below:
+// Theme color overrides – change here to update the app theme globally.
+// This file is loaded first; variables below override core/_variables.scss.
+//
+// • Main theme (buttons, links, primary UI): edit $theme-primary below.
+// • Header/sidebar/page backgrounds: edit layout/_variables.scss.
 //
 
-// Theme colors
-// Primary
-$primary: #009ef7;
-$primary-active: #0095e8;
-$primary-light: #f1faff;
+// ========== Main theme color (change this to rebrand) ==========
+$theme-primary: #e70188;
+// ===============================================================
+
+// Primary (derived from $theme-primary)
+$primary: $theme-primary;
+$primary-active: darken($theme-primary, 4%);
+$primary-light: lighten($theme-primary, 42%);
 $primary-light-dark: #212e48;
 $primary-inverse: #ffffff;
 

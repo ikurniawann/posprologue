@@ -1,12 +1,14 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import {useEffect, useState} from 'react'
 import {Outlet, Link} from 'react-router-dom'
-import './auth-revamp.scss'
+import './components/styles/auth-revamp.scss'
 
 const SLIDER_IMAGES = [
-  'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80',
-  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80',
+  '/media/auth/onboard-1.png',
+  '/media/auth/onboard-5.png',
+  '/media/auth/onboard-2.png',
+  // '/media/auth/onboard-3.png',
+  // '/media/auth/onboard-4.png',
 ]
 
 const AuthLayout = () => {
@@ -52,7 +54,7 @@ const AuthLayout = () => {
                 className={`auth-revamp-slide ${i === slideIndex ? 'active' : ''}`}
               />
             ))}
-            <div
+            {/* <div
               style={{
                 position: 'absolute',
                 bottom: '2.5rem',
@@ -62,7 +64,7 @@ const AuthLayout = () => {
             >
               <h1 style={{fontSize: '1.875rem', fontWeight: 700}}>Capturing Moments,</h1>
               <p style={{fontSize: '1.125rem', opacity: 0.8}}>Creating Memories</p>
-            </div>
+            </div> */}
             <div
               style={{
                 position: 'absolute',
@@ -84,7 +86,7 @@ const AuthLayout = () => {
                     border: 'none',
                     padding: 0,
                     cursor: 'pointer',
-                    background: i === slideIndex ? '#fff' : 'rgba(255,255,255,0.5)',
+                    background: i === slideIndex ? '#0000009E' : 'rgba(118, 118, 118, 0.27)',
                   }}
                   aria-label={`Slide ${i + 1}`}
                 />

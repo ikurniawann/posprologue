@@ -60,20 +60,14 @@ export function Login() {
       id='kt_login_signin_form'
     >
       <div className='auth-login-head'>
-        <img
-          alt='Logo'
-          src={getAppLogoUrl()}
-          className='auth-login-logo'
-        />
+        <img alt='Logo' src={getAppLogoUrl()} className='auth-login-logo' />
         <h2 className='auth-login-title'>Login</h2>
       </div>
 
-      {formik.status && (
-        <div className='auth-login-status'>{formik.status}</div>
-      )}
+      {formik.status && <div className='auth-login-status'>{formik.status}</div>}
 
       <div className='auth-login-field'>
-        <label className='auth-login-label' htmlFor='auth-email'>
+        <label className='form-label' htmlFor='auth-email'>
           Email
         </label>
         <input
@@ -83,7 +77,7 @@ export function Login() {
           placeholder='you@example.com'
           {...formik.getFieldProps('email')}
           className={clsx(
-            'auth-login-input',
+            'form-control',
             formik.touched.email && formik.errors.email && 'is-invalid'
           )}
         />
@@ -95,7 +89,7 @@ export function Login() {
       </div>
 
       <div className='auth-login-field'>
-        <label className='auth-login-label' htmlFor='auth-password'>
+        <label className='form-label' htmlFor='auth-password'>
           Password
         </label>
         <input
@@ -105,7 +99,7 @@ export function Login() {
           placeholder='••••••••'
           {...formik.getFieldProps('password')}
           className={clsx(
-            'auth-login-input',
+            'form-control',
             formik.touched.password && formik.errors.password && 'is-invalid'
           )}
         />
@@ -125,7 +119,7 @@ export function Login() {
       <button
         type='submit'
         id='kt_sign_in_submit'
-        className='auth-login-submit'
+        className='btn btn-primary w-100'
         disabled={formik.isSubmitting || !formik.isValid}
       >
         {!loading ? 'Login' : 'Please wait...'}
