@@ -1,8 +1,6 @@
 import { MenuComponent } from '@/_metronic/assets/ts/components'
 import { KTIcon } from '@/_metronic/helpers'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 import { getEmployeeDropdown } from '@/app/core/employee/_requests'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilter as initialFilterEmployee } from '@/app/modules/human-resources/employee/core/_models'
@@ -13,7 +11,6 @@ import { useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
-import { FilterDropdownCoa } from './FilterDropdownCoa'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { useAuth } from '@/app/modules/auth'
 
@@ -39,7 +36,6 @@ const JournalHistoryListFilter = () => {
   const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
-  const [selectedCoa, setSelectedCoa] = useState<any>(null)
 
   useEffect(() => {
     MenuComponent.reinitialization()
@@ -52,7 +48,6 @@ const JournalHistoryListFilter = () => {
 
   const resetData = () => {
     setSelectedOutlet(null)
-    setSelectedCoa(null)
     setFilterValue(initialFilter.filter)
     updateState({filter: initialFilter.filter, page: 1})
   }
@@ -103,28 +98,6 @@ const JournalHistoryListFilter = () => {
       const options = data.response?.data?.map((item) => ({
         value: item.guid,
         label: item.fullname,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
-  const loadCoa = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterCOA
-      requestBody!.filter!.set_account_name = inputValue !== ''
-      requestBody!.filter!.account_name = inputValue
-      requestBody!.limit = 10000
-      const data = await getCoaDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.id,
-        label: item?.account_name?.en,
-        // label: item.account_name?.en,
       }))
 
       return options
@@ -197,38 +170,6 @@ const JournalHistoryListFilter = () => {
                     outlet_id: newValue.value,
                     outlet_name: newValue.label,
                     set_outlet_id: true,
-                  })
-                }}
-                isDisabled={false}
-              />
-            </div>
-            <div className='mb-10'>
-              <label className='form-label fs-6 fw-bold'>Accounts:</label>
-              {/* <DropdownAsyncSelect
-                loadOptions={loadCoa}
-                value={
-                  filterValue?.actor_outlet_id
-                    ? {label: filterValue?.actor_outlet_name, value: filterValue?.actor_outlet_id}
-                    : null
-                }
-                onChange={(e: any) =>
-                  setFilterValue({
-                    ...filterValue,
-                    actor_outlet_id: e?.value,
-                    actor_outlet_name: e?.label,
-                  })
-                }
-                placeholder='Select Accounts'
-              /> */}
-              <FilterDropdownCoa
-                placeholder='Select Account'
-                currentValue={selectedCoa}
-                onValueChange={(newValue) => {
-                  setSelectedCoa(newValue)
-                  setFilterValue({
-                    ...filterValue,
-                    actor_outlet_id: newValue.value,
-                    actor_outlet_name: newValue.label,
                   })
                 }}
                 isDisabled={false}

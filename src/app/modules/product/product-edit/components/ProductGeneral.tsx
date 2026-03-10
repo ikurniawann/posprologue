@@ -1,13 +1,10 @@
-import { BRAND_ID, KTIcon, validateImage1250_169 } from '@/_metronic/helpers'
+import {KTIcon, validateImage1250_169} from '@/_metronic/helpers'
 import { RESP } from '@/_metronic/helpers/network/network-consts'
 import { CreatableDropdownSelect } from '@/_metronic/partials/content/dropdown-select/CreatableDropdownSelect'
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { OptionType } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 import { mediaUpload } from '@/app/core/media/_requests'
-import { useAuth } from '@/app/modules/auth'
 import { isAxiosError } from 'axios'
 import clsx from 'clsx'
 import { useFormik } from 'formik'
@@ -56,7 +53,6 @@ type ProductInitialValue = {
   code_product: string
   description: string
   tags: any[]
-  coa: any
   category: any
   image_thumb_nail_url: string
   images_url: string[]
@@ -70,15 +66,11 @@ const productInitialValue: ProductInitialValue = {
   category: null,
   image_thumb_nail_url: '',
   images_url: [],
-  coa: null,
 }
 
 const ProductGeneral = () => {
   const [selectedFile, setSelectedFile] = useState<any>()
   const [tags, setTags] = useState<OptionType[]>([])
-  const [coa, setCoa] = useState<any>([])
-
-  const {currentUser} = useAuth()
   const {id} = useParams()
   const {data, refetch, file, uploadLoading, setUploadLoading, setFileUrl, isReadOnly} =
     useDetailResponse()
@@ -120,7 +112,6 @@ const ProductGeneral = () => {
         images_url: values?.images_url,
         tags: values?.tags?.map((x) => x.value),
         description: values?.description,
-        coa_id: values?.coa?.value,
         collections: collections?.map((x) => x.value),
         product_variant: values?.variant ? values?.variant : [],
       }
@@ -236,19 +227,12 @@ const ProductGeneral = () => {
   }, [id])
 
   useEffect(() => {
-    if (currentUser) {
-      fetchCoaBrands(1)
-    }
-  }, [currentUser])
-
-  useEffect(() => {
     if (id && data) {
       setValues({
         name: data?.name || '',
         code_product: data?.code_product || '',
         category: {label: data?.category?.name, value: data?.category?.id},
         description: data?.description || '',
-        coa: {label: data?.coa?.account_name, value: data?.coa?.id},
         tags: data?.tags?.map((x) => ({label: x, value: x})) || [],
         image_thumbnail_url: data?.image_thumbnail_url,
         images_url: data?.images_url,
@@ -355,29 +339,6 @@ const ProductGeneral = () => {
     },
     [values]
   )
-
-  const fetchCoaBrands = (limit = 1) => {
-    const body: typeof initialFilterCOA = {
-      ...initialFilterCOA,
-      filter: {
-        ...initialFilterCOA.filter,
-        set_brand_id: true,
-        brand_id: currentUser?.detail_data?.brand?.guid || BRAND_ID,
-      },
-      limit,
-    }
-
-    getCoaDropdown(body).then((res) => {
-      if (res?.response?.code === RESP.SUCCESS) {
-        if ((res?.response?.data || []).length < (res?.response?.total_data || 0)) {
-          fetchCoaBrands(res?.response?.total_data)
-          return
-        }
-
-        setCoa(res?.response?.data?.map((x) => ({label: x.account_name?.en, value: x.id})))
-      }
-    })
-  }
 
   const isGeneratedVariantsValid = useCallback(() => {
     if (!generatedVariants) {
@@ -568,20 +529,6 @@ const ProductGeneral = () => {
                     <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
                   )}
                 </div>
-                <div className='col-6 mb-10'>
-                  <label className='form-label required'>Chart of Account</label>
-                  <DropdownSelect
-                    options={coa}
-                    onChange={(newValue) => setFieldValue('coa', newValue)}
-                    onBlur={handleBlur('coa')}
-                    value={values.coa}
-                    placeholder='Select chart of account'
-                    isDisabled={isReadOnly}
-                  />
-                  {/* {touched.tags && errors?.tags && (
-                    <span className='text-danger mt-2'>{errors?.tags?.toString()}</span>
-                  )} */}
-                </div>
               </div>
               <div className='row'>
                 <div className='col-12'>
@@ -684,7 +631,7 @@ const ProductGeneral = () => {
             {!isReadOnly && (
               <button
                 className='btn btn-primary'
-                disabled={!isValid || !isGeneratedVariantsValid() || !values.coa}
+                disabled={!isValid || !isGeneratedVariantsValid()}
                 type='submit'
               >
                 Save Changes

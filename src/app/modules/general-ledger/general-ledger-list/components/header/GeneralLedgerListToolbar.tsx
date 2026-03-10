@@ -1,7 +1,5 @@
 import { KTIcon } from '@/_metronic/helpers'
 import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
@@ -11,7 +9,6 @@ import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
-import { FilterDropdownCoa } from './FilterDropdownCoa'
 import { useAuth } from '@/app/modules/auth'
 import { useQueryClient } from 'react-query'
 
@@ -24,7 +21,6 @@ const GeneralLedgerListToolbar = () => {
   const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter)
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
-  const [selectedCoa, setSelectedCoa] = useState<any>(null)
   const {currentUser} = useAuth()
 
   const [state, setState] = useState<DatePickerProps>({
@@ -74,29 +70,6 @@ const GeneralLedgerListToolbar = () => {
     }
   }
 
-  const loadCoa = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterCOA
-      requestBody!.filter!.set_account_name = inputValue !== ''
-      requestBody!.filter!.account_name = inputValue
-      requestBody!.filter!.set_account_code = inputValue !== ''
-      requestBody!.filter!.account_code = inputValue
-      requestBody!.limit = 10000
-      const data = await getCoaDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.id,
-        label: '(' + item?.account_code + ') ' + item?.account_name?.en,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
   useEffect(() => {
     
     const outlet = currentUser?.detail_data?.outlet
@@ -124,22 +97,6 @@ const GeneralLedgerListToolbar = () => {
               outlet_name: newValue?.label,
               outlet_id: newValue?.value,
               set_outlet_id: Boolean(newValue?.value),
-            })
-          }}
-          isDisabled={false}
-        />
-      </div>
-      <div className='min-w-200px me-5'>
-        <FilterDropdownCoa
-          placeholder='Select Account'
-          currentValue={selectedCoa}
-          onValueChange={(newValue) => {
-            setSelectedCoa(newValue)
-            setFilterValue({
-              ...filterValue,
-              account_name: newValue?.label,
-              account_id: newValue?.value,
-              set_account_id: Boolean(newValue?.value),
             })
           }}
           isDisabled={false}

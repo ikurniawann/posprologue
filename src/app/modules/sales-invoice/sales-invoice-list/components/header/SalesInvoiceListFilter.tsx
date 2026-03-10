@@ -19,7 +19,7 @@ const optionsStatusInvoice = [
   { value: 'deleted', label: 'Deleted' },
 ]
 
-const ChartOfAccountListFilter = () => {
+const SalesInvoiceListFilter = () => {
 
   const { updateState } = useQueryRequest()
 
@@ -216,4 +216,4 @@ const ChartOfAccountListFilter = () => {
   )
 }
 
-export { ChartOfAccountListFilter }
+export {SalesInvoiceListFilter}

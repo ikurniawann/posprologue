@@ -81,7 +81,7 @@ const PurchaseOrderInvoicePage = () => {
           path='/purchase-order-invoice/detail/:id'
           element={
             <>
-              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}> Chart Of Account Detail</PageTitle>
+              <PageTitle breadcrumbs={addProductCategoriesBreadcrumbs}>Purchase Order Invoice Detail</PageTitle>
               <PurchaseOrderInvoiceEditWrapper />
             </>
           }

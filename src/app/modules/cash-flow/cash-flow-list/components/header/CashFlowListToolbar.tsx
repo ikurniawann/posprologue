@@ -1,6 +1,4 @@
 import { KTIcon } from '@/_metronic/helpers'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { useAuth } from '@/app/modules/auth'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
@@ -10,7 +8,6 @@ import { useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
-import { FilterDropdownCoa } from './FilterDropdownCoa'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 
 type DatePickerProps = {
@@ -22,7 +19,6 @@ const CashFlowListToolbar = () => {
   const {updateState} = useQueryRequest()
   const [filterValue, setFilterValue] = useState(initialFilter)
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
-  const [selectedCoa, setSelectedCoa] = useState<any>(null)
   const {currentUser} = useAuth()
 
   const [state, setState] = useState<DatePickerProps>({
@@ -69,63 +65,8 @@ const CashFlowListToolbar = () => {
     }
   }
 
-  const loadCoa = async (inputValue: any) => {
-    try {
-      const requestBody = initialFilterCOA
-      requestBody!.filter!.set_account_name = inputValue !== ''
-      requestBody!.filter!.account_name = inputValue
-      requestBody!.filter!.set_account_code = inputValue !== ''
-      requestBody!.filter!.account_code = inputValue
-      requestBody!.limit = 10000
-      const data = await getCoaDropdown(requestBody)
-
-      // Transform data to options format expected by react-select
-      const options = data.response?.data?.map((item) => ({
-        value: item.id,
-        label: '(' + item?.account_code + ') ' + item?.account_name?.en,
-      }))
-
-      return options
-    } catch (error) {
-      console.error(error)
-      return []
-    }
-  }
-
   return (
     <div className='d-flex justify-content-end' data-kt-user-table-toolbar='base'>
-      {/* <div className='min-w-200px me-5'>
-        <FilterDropdownOutlet
-          placeholder='Select Outlet'
-          currentValue={selectedOutlet || null}
-          onValueChange={(newValue) => {
-            setSelectedOutlet(newValue)
-            setFilterValue({
-              ...filterValue,
-              outlet_name: newValue && newValue?.label,
-              outlet_id: newValue && newValue?.value,
-              set_outlet_id: Boolean(newValue),
-            })
-          }}
-          isDisabled={false}
-        />
-      </div>
-      <div className='min-w-200px me-5'>
-        <FilterDropdownCoa
-          placeholder='Select Account'
-          currentValue={selectedCoa || null}
-          onValueChange={(newValue) => {
-            setSelectedCoa(newValue)
-            setFilterValue({
-              ...filterValue,
-              account_name: newValue?.label,
-              account_id: newValue?.value,
-              set_account_id: Boolean(newValue?.value),
-            })
-          }}
-          isDisabled={false}
-        />
-      </div> */}
       <DateRangePicker
         initialSettings={{
           startDate: state.start.toDate(),

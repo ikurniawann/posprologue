@@ -168,7 +168,6 @@ export type RawMaterial = {
   large_unit_name?: string
   small_unit_name?: string
   status_raw_material?: string
-  coa?: Coa
   price?: number
 }
 
@@ -184,11 +183,6 @@ type Category = {
   code_category?: string
 }
 
-type Coa = {
-  id?: string
-  account_code?: string
-  account_name?: string
-}
 export interface InHousePayload {
   production_raw_material_in_house_detail_id: string
   production_raw_material_in_house_id: string
