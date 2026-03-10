@@ -42,9 +42,7 @@ export function HeaderWrapper() {
         id='kt_header'
         className={clsx('header', classes.header.join(' '), 'align-items-stretch', 'px-10')}
       >
-        <div
-          className='d-flex align-items-center flex-grow-1 flex-lg-grow-0 me-5'
-        >
+        <div className='d-flex align-items-center flex-grow-1 flex-lg-grow-0 me-5'>
           <Link to='/dashboard'>
             <img
               alt='Logo'
@@ -87,11 +85,11 @@ export function HeaderWrapper() {
       {/* begin::Brand */}
       <div className='header-brand'>
         {/* begin::Logo */}
-        <Link to='/'>
+        <Link to='/' className='w-100 text-center'>
           <img
             alt='Logo'
             src={getAppLogoUrl()}
-            className='h-15px h-lg-15px'
+            className='h-35px h-lg-50px'
             style={{filter: 'brightness(0) invert(1)'}}
           />
         </Link>
