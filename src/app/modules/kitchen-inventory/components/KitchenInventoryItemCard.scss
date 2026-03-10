@@ -1,0 +1,64 @@
+.kitchen-item-card {
+  background-color: #fff;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+
+  &__name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e1e2d;
+    margin-bottom: 0.5rem;
+  }
+
+  &__stock-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+
+    &--sufficient {
+      color: #b8860b;
+    }
+
+    &--low {
+      color: #dc3545;
+    }
+  }
+
+  &__progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  &__progress {
+    flex: 1;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: #f1f1f4;
+    overflow: hidden;
+
+    &-bar {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.2s ease;
+
+      &--sufficient {
+        background-color: #ffc107;
+      }
+
+      &--low {
+        background-color: #dc3545;
+      }
+    }
+  }
+
+  &__quantity {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    flex-shrink: 0;
+  }
+}

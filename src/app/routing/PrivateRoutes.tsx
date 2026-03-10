@@ -182,9 +182,21 @@ const PrivateRoutes = () => {
   const ReportTopProductPage = lazy(
     () => import('../modules/report-top-product/ReportTopProductPage')
   )
+  const KitchenInventoryWrapper = lazy(
+    () => import('../modules/kitchen-inventory/KitchenInventoryWrapper')
+  )
 
   return (
     <Routes>
+      {/* Full-screen without sidebar/topbar */}
+      <Route
+        path='dashboard/inventory'
+        element={
+          <SuspensedView>
+            <KitchenInventoryWrapper />
+          </SuspensedView>
+        }
+      />
       <Route element={<MasterLayout />}>
         {/* Redirect root path to Dashboard */}
         <Route path='' element={<Navigate to='/dashboard' replace />} />
