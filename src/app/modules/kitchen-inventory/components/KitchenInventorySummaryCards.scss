@@ -1,0 +1,53 @@
+.kitchen-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kitchen-summary-card {
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  min-height: 100px;
+  background-color: #fff;
+  box-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  &--yellow {
+    border-bottom: 4px solid #ffc107;
+  }
+
+  &--red {
+    border-bottom: 4px solid #dc3545;
+  }
+
+  &--green {
+    border-bottom: 4px solid #198754;
+  }
+
+  &__icon {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    opacity: 0.9;
+    font-size: 1.5rem;
+  }
+
+  &__title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1e1e2d;
+    margin-bottom: 0.5rem;
+    padding-right: 2rem;
+  }
+
+  &__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e1e2d;
+  }
+}
