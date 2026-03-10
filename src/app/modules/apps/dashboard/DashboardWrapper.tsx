@@ -56,7 +56,7 @@ const DashboardPage: FC = () => {
             isLoading={isLoading}
           />
 
-          <div className='row g-5 g-xl-10 mb-5 mb-xl-10'>
+          <div className='row g-5 g-xl-5 mb-5 mb-xl-10'>
             <SalesByMonthlyChart
               trendTransaction={data?.trend_transaction ?? null}
               trendProduct={data?.trend_product ?? null}
@@ -67,10 +67,7 @@ const DashboardPage: FC = () => {
               noResult={noResult}
             />
 
-            <SalesByOutletChart
-              outletData={outletData ?? null}
-              isLoading={outletLoading}
-            />
+            <SalesByOutletChart outletData={outletData ?? null} isLoading={outletLoading} />
           </div>
         </>
       )}
