@@ -56,7 +56,6 @@ const PrivateRoutes = () => {
   const ProductStockOpnamePage = lazy(
     () => import('../modules/product-stock-opname/ProductStockOpnamePage')
   )
-  const ChartOfAccountPage = lazy(() => import('../modules/chart-of-account/ChartOfAccountPage'))
   const SalesInvoicePage = lazy(() => import('../modules/sales-invoice/SalesInvoicePage'))
   const SalesPaymentChannelPage = lazy(
     () => import('../modules/sales-payment-channel/SalesPaymentChannelPage')
@@ -354,7 +353,6 @@ const PrivateRoutes = () => {
           path='finance-of-accounting/*'
           element={
             <SuspensedView>
-              <ChartOfAccountPage />
               <JournalEntryPage />
               <JournalHistoryPage />
               <GeneralLedgerPage />

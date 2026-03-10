@@ -1,6 +1,4 @@
 import { KTIcon } from '@/_metronic/helpers'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { initialFilterOutlet } from '@/app/modules/outlet/core/_models'
 import clsx from 'clsx'
@@ -9,7 +7,6 @@ import { useEffect, useState } from 'react'
 import DateRangePicker from 'react-bootstrap-daterangepicker'
 import { useQueryRequest } from '../../../core/QueryRequestProvider'
 import { initialFilter } from '../../../core/_models'
-import { FilterDropdownCoa } from './FilterDropdownCoa'
 import { FilterDropdownOutlet } from './FilterDropdownOutlet'
 import { useAuth } from '@/app/modules/auth'
 import { useQueryClient } from 'react-query'
@@ -39,7 +36,7 @@ const JournalHistoryListToolbar = () => {
   const {start, end} = state
   const label = start.format('MMMM D, YYYY') + ' - ' + end.format('MMMM D, YYYY')
   const [selectedOutlet, setSelectedOutlet] = useState<any>(null)
-  const [selectedCoa, setSelectedCoa] = useState<any>(null)
+  // COA filter removed
  
   const filterData = () => {
     queryClient.invalidateQueries()
@@ -90,23 +87,6 @@ const JournalHistoryListToolbar = () => {
           isDisabled={false}
         />
       </div>
-      {/* <div className='min-w-200px me-5'>
-        <FilterDropdownCoa
-          placeholder='All Accounts'
-          currentValue={selectedCoa}
-          onValueChange={(newValue) => {
-            setSelectedCoa(newValue)
-            setFilterValue({
-              ...filterValue,
-              actor_outlet_name: newValue && newValue.label,
-              actor_outlet_id: newValue && newValue.value,
-              set_outlet_id: Boolean(newValue),
-              set_outlet_name: Boolean(newValue),
-            })
-          }}
-          isDisabled={false}
-        />
-      </div> */}
       <DateRangePicker
         initialSettings={{
           startDate: state.start.toDate(),

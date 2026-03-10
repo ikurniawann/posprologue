@@ -352,7 +352,6 @@ const ProductVariant = () => {
       description: generalFormValue?.description,
       product_variant: [],
       collections: collections?.map((x) => x.value),
-      coa_id: generalFormValue?.coa?.value,
     }
 
     if (id) {

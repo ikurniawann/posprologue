@@ -145,7 +145,7 @@ const BarChart: React.FC<Props> = ({
                               useFormatter = true
                             }
                             return (
-                              <td key={item[key]}>
+                              <td key={`${index}-${key}`}>
                                 <div className='d-flex align-items-center'>
                                   <div className='d-flex justify-content-start flex-column'>
                                     <span className='text-dark fw-bold fs-6'>

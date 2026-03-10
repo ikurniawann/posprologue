@@ -3,8 +3,6 @@ import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-selec
 import { DropdownSelect } from '@/_metronic/partials/content/dropdown-select/DropdownSelect'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 import { getOutletDropdown } from '@/app/core/master-data/outlet/_requests'
 import { useAuth } from '@/app/modules/auth'
 import {
@@ -78,8 +76,6 @@ interface SalesInvoiceRequest {
   outlet_name?: string
   partner_id?: string
   partner_name?: string
-  account_id?: string
-  account_name?: string
   invoice_date?: string
   invoice_due_date?: string
   transaction_start_date?: string
@@ -109,8 +105,6 @@ const salesInvoiceInitialValue: SalesInvoiceRequest = {
   outlet_name: '',
   partner_id: '',
   partner_name: '',
-  account_id: '',
-  account_name: '',
   invoice_date: '0001-01-01T00:00:00Z',
   invoice_due_date: '0001-01-01T00:00:00Z',
   transaction_start_date: '0001-01-01T00:00:00Z',
@@ -137,7 +131,6 @@ const salesInvoiceInitialValue: SalesInvoiceRequest = {
 
 const paymentInvoiceInitialValue = {
   invoice_id: '',
-  account_id: '',
   Amount: 0,
   Memo: '',
 }
@@ -232,108 +225,6 @@ const loadOptionsPartnerOrganization: any = async (q: any, _: any, additional: {
   }
 }
 
-const loadCoa = async (inputValue: any, page: number) => {
-  try {
-
-    // const bodyCategory = {
-    //   filter: {
-    //     set_is_child_category: true,
-    //     is_child_category: false,
-    //     set_order_point: false,
-    //     order_point: '',
-    //     set_category_name: true,
-    //     category_name: 'Assets',
-    //     set_normal_balance: false,
-    //     normal_balance: 1, // 1 = DEBET, 2 = CREDIT
-    //     set_assets_liabilities: false,
-    //     assets_liabilities: 1, // 1 AKTIVA, 2 = PASIVA
-    //   },
-    //   limit: 10,
-    //   page: page,
-    //   order: 'created_at',
-    //   sort: 'DESC',
-    // } as BaseRequest<FilterCOACategory>
-
-    // const respCoaCategory = await getCoaCategoryDropdown(bodyCategory)
-    // let category_id = ''
-
-    // const dataCategory = respCoaCategory?.response?.data
-
-    // if (dataCategory) {
-    //   const filterCategory = dataCategory.find((item) =>
-    //     item.category_name?.en === 'Assets'
-    //   )
-    //   category_id = filterCategory?.id ?? ''
-    // }
-
-    const bodyBrand = initialFilterMasterData
-    bodyBrand!.filter!.set_value = true
-    bodyBrand!.filter!.value = 'Alaya'
-    bodyBrand!.filter!.set_category = true
-    bodyBrand!.filter!.category = 'Brand'
-
-    const responseBrand = await getMasterDataDropdown(bodyBrand)
-    let brand_id = ''
-
-    const dataBrand = responseBrand?.response?.data
-
-    if (dataBrand) {
-      const filterBrand = dataBrand.find((item) =>
-        item.value === 'Alaya'
-      )
-      brand_id = filterBrand?.guid ?? ''
-    }
-
-    const requestBody = initialFilterCOA
-    requestBody!.filter!.set_account_name = inputValue !== ''
-    requestBody!.filter!.account_name = inputValue
-    requestBody!.filter!.set_account_code = true
-    requestBody!.filter!.account_code = '1001'
-    requestBody!.filter!.set_account_category_id = false
-    requestBody!.filter!.account_category_id = ''
-    requestBody!.filter!.set_brand_id = false
-    // requestBody!.filter!.set_brand_id = Boolean(brand_id)
-    requestBody!.filter!.brand_id = brand_id!
-    requestBody!.limit = 10
-    requestBody!.page = page
-    const data = await getCoaDropdown(requestBody)
-
-    // Transform data to options format expected by react-select
-    const options =
-      data.response?.data?.map((item) => ({
-        value: item.id,
-        label: '(' + item?.account_code + ') ' + item?.account_name?.en,
-      })) || []
-
-    return {
-      options,
-      hasMore: page < (data?.response?.total_page || 1),
-      additional: {
-        page: page + 1,
-      },
-    }
-  } catch (error) {
-    console.error(error)
-    return {
-      options: [],
-      hasMore: false,
-    }
-  }
-}
-
-const loadOptionsCoa: any = async (q: any, _: any, additional: { page: any }) => {
-  const { page } = additional!
-  const { options: responseOptions, hasMore } = await loadCoa(q, page)
-
-  return {
-    options: responseOptions,
-    hasMore,
-    additional: {
-      page: page + 1,
-    },
-  }
-}
-
 function replaceSymbolsToString(str, parse?: boolean) {
   // Match any non-alphanumeric character (including spaces)
   const regex = /\W/g
@@ -394,7 +285,6 @@ const SalesInvoiceForm: FC = () => {
 
       if (isPayment) {
         valuePayment.invoice_id = id!
-        valuePayment.account_id = values.account_id!
         createSalesInvoicePayment(valuePayment)
           .then((data) => {
             if (data?.response?.code === RESP.SUCCESS) {
@@ -1264,22 +1154,6 @@ const SalesInvoiceForm: FC = () => {
                           label='Amount' 
                           value={paymentAmount} 
                           onChange={handleAmount} />
-                        </div>
-                        <div className='col-6 mb-10'>
-                          <label className='required form-label'>Chart of Account</label>
-                          <DropdownSelectAsyncPaginate
-                            loadOptions={loadOptionsCoa}
-                            placeholder='Select Chart of Account'
-                            isClearable
-                            value={
-                              values?.account_id
-                                ? { label: values?.account_name, value: values?.account_id }
-                                : null
-                            }
-                            onChange={(e: any) =>
-                              setValues({ ...values, account_name: e?.label, account_id: e?.value })
-                            }
-                          />
                         </div>
                       </div>
                       <div className='col-12 mb-5'>

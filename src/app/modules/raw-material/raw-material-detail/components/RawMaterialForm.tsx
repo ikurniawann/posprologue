@@ -3,8 +3,6 @@ import { BaseRequest } from '@/_metronic/helpers/crud-helper/base-request'
 import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import { InputGroup } from '@/_metronic/partials/content/input-group/InputGroup'
 import { InputTextAreaGroup } from '@/_metronic/partials/content/input-group/InputTextAreaGroup'
-import { initialFilterCOA } from '@/app/core/accounting/coa/_model'
-import { getCoaDropdown } from '@/app/core/accounting/coa/_requests'
 import { mediaUpload } from '@/app/core/media/_requests'
 import { FilterRawMaterialCategory, initialFilter as inititalFilterCategory } from '@/app/modules/raw-material-category/core/_models'
 import {
@@ -47,7 +45,6 @@ const rawMaterialInitialValue = {
   description: '',
   order_number: 1,
   status_raw_material: 'non-active',
-  coa_id: '',
 }
 
 const RawMaterialForm = () => {
@@ -58,7 +55,6 @@ const RawMaterialForm = () => {
   const [categoryLabel, setCategoryLabel] = useState('')
   const [smallUnitLabel, setSmallUnitLabel] = useState('')
   const [largeUnitLabel, setLargeUnitLabel] = useState('')
-  const [coaLabel, setCoaLabel] = useState('')
   const [categoryOptions, setCategoryOptions] = useState<any>([])
   const [unitOptions, setUnitOptions] = useState<any>([])
   const [selectedFile, setSelectedFile] = useState<any>(null)
@@ -110,60 +106,10 @@ const RawMaterialForm = () => {
     }
   }
 
-  const loadCoa = async (inputValue: any, page: number) => {
-    try {
-  
-      const requestBody = initialFilterCOA
-      requestBody!.filter!.set_account_code = inputValue !== ''
-      requestBody!.filter!.account_code = inputValue ? inputValue : 'empty'
-      requestBody!.filter!.set_account_name = inputValue !== ''
-      requestBody!.filter!.account_name = inputValue
-      requestBody!.filter!.order_point = []
-      requestBody!.filter!.set_order_point = false
-      requestBody!.limit = 10
-      requestBody!.page = page
-      const data = await getCoaDropdown(requestBody)
-  
-      // Transform data to options format expected by react-select
-      const options =
-        data.response?.data?.map((item) => ({
-          value: item.id,
-          label: '(' + item?.account_code + ') ' + item?.account_name?.en,
-        })) || []
-  
-      return {
-        options,
-        hasMore: page < (data?.response?.total_page || 1),
-        additional: {
-          page: page + 1,
-        },
-      }
-    } catch (error) {
-      console.error(error)
-      return {
-        options: [],
-        hasMore: false,
-      }
-    }
-  }
-
   const loadCategoryOptions: any = async (q, _, additional) => {
     const {page} = additional!
     const {options: responseOptions, hasMore} = await loadCategory(q, page)
 
-    return {
-      options: responseOptions,
-      hasMore,
-      additional: {
-        page: page + 1,
-      },
-    }
-  }
-
-  const loadOptionsCoa: any = async (q: any, _: any, additional: { page: any }) => {
-    const { page } = additional!
-    const { options: responseOptions, hasMore } = await loadCoa(q, page)
-  
     return {
       options: responseOptions,
       hasMore,
@@ -359,12 +305,10 @@ const RawMaterialForm = () => {
         description: data?.description || '',
         order_number: data?.order_number || 1,
         status_raw_material: data?.status_raw_material || 'non-active',
-        coa_id: data?.coa?.id || '',
       })
       setSmallUnitLabel(data?.small_unit_name ?? '')
       setLargeUnitLabel(data?.large_unit_name ?? '')
       setCategoryLabel(data?.category_data?.name ?? '')
-      setCoaLabel(data?.coa?.account_name ?? '')
     }
   }, [response])
 
@@ -502,19 +446,6 @@ const RawMaterialForm = () => {
                       onCreateOption={(inputValue) => {
                         handleCreateCategory(inputValue)
                       }}
-                    />
-                  </div>
-                  <div className='col-md-4 mb-10'>
-                    <label className='required form-label'>Chart of Account</label>
-                    <DropdownSelectAsyncPaginate
-                      key={'chart_of_accunt'}
-                      loadOptions={loadOptionsCoa}
-                      value={values.coa_id ? {label: coaLabel, value: values.coa_id} : ''}
-                      onChange={(e: any) => {
-                        setValues({...values, coa_id: e.value})
-                        setCoaLabel(e.label)
-                      }}
-                      placeholder='Select Chart of Account'
                     />
                   </div>
                   <div className='col-md-4 mb-10'>
