@@ -1,7 +1,6 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {FC} from 'react'
+import {FC, useMemo} from 'react'
 import {FormattedNumber, IntlProvider} from 'react-intl'
-import {KTIcon} from '@/_metronic/helpers'
 import clsx from 'clsx'
 import './DashboardScoreCards.scss'
 
@@ -11,8 +10,7 @@ type CardConfig = {
   key: Metric
   title: string
   value: number
-  icon: string
-  accentClass: string
+  previousValue?: number
   isCurrency: boolean
 }
 
@@ -21,7 +19,16 @@ type Props = {
   transaction?: number
   item?: number
   customer?: number
+  previousRevenue?: number
+  previousTransaction?: number
+  previousItem?: number
+  previousCustomer?: number
   isLoading?: boolean
+}
+
+function percentChange(current: number, previous: number): number | null {
+  if (previous === 0) return current > 0 ? 100 : null
+  return ((current - previous) / previous) * 100
 }
 
 const DashboardScoreCards: FC<Props> = ({
@@ -29,84 +36,122 @@ const DashboardScoreCards: FC<Props> = ({
   transaction = 0,
   item = 0,
   customer = 0,
+  previousRevenue,
+  previousTransaction,
+  previousItem,
+  previousCustomer,
   isLoading = false,
 }) => {
-  const cards: CardConfig[] = [
-    {
-      key: 'revenue',
-      title: 'Revenue',
-      value: revenue,
-      icon: 'dollar',
-      accentClass: 'success',
-      isCurrency: true,
-    },
-    {
-      key: 'transaction',
-      title: 'Transaction',
-      value: transaction,
-      icon: 'receipt-square',
-      accentClass: 'primary',
-      isCurrency: false,
-    },
-    {
-      key: 'item',
-      title: 'Item',
-      value: item,
-      icon: 'basket',
-      accentClass: 'info',
-      isCurrency: false,
-    },
-    {
-      key: 'customer',
-      title: 'Customer',
-      value: customer,
-      icon: 'people',
-      accentClass: 'warning',
-      isCurrency: false,
-    },
-  ]
+  const cards: CardConfig[] = useMemo(
+    () => [
+      {
+        key: 'revenue',
+        title: 'Revenue',
+        value: revenue,
+        previousValue: previousRevenue,
+        isCurrency: true,
+      },
+      {
+        key: 'transaction',
+        title: 'Transaction',
+        value: transaction,
+        previousValue: previousTransaction,
+        isCurrency: false,
+      },
+      {
+        key: 'item',
+        title: 'Item',
+        value: item,
+        previousValue: previousItem,
+        isCurrency: false,
+      },
+      {
+        key: 'customer',
+        title: 'Customer',
+        value: customer,
+        previousValue: previousCustomer,
+        isCurrency: false,
+      },
+    ],
+    [
+      revenue,
+      transaction,
+      item,
+      customer,
+      previousRevenue,
+      previousTransaction,
+      previousItem,
+      previousCustomer,
+    ]
+  )
 
   return (
     <div className='row g-5 g-xl-4 mb-5 mb-xl-6'>
-      {cards.map((c) => (
-        <div key={c.key} className='col-6 col-lg-3'>
-          <div
-            className={clsx(
-              'card h-100 border-0 shadow-sm overflow-hidden',
-              `dashboard-score-card dashboard-score-card--${c.accentClass}`
-            )}
-          >
-            <div className='card-body position-relative pt-5 pb-4'>
-              <KTIcon
-                iconName={c.icon}
-                className={`position-absolute top-0 end-0 mt-4 me-4 fs-2x text-${c.accentClass} opacity-90`}
-              />
-              <div>
-                <span className={`fw-semibold fs-7 d-block mb-1 text-${c.accentClass}`}>
-                  {c.title}
-                </span>
-                {isLoading ? (
-                  <span className='text-gray-900 fw-bold fs-2x'>...</span>
-                ) : c.isCurrency ? (
-                  <span className='text-gray-900 fw-bold fs-2x'>
-                    Rp.{' '}
-                    <IntlProvider locale='id'>
-                      <FormattedNumber value={c.value} />
-                    </IntlProvider>
+      {cards.map((c) => {
+        const prev = c.previousValue ?? 0
+        const hasComparison = typeof c.previousValue === 'number'
+        const pct = hasComparison ? percentChange(c.value, prev) : null
+
+        return (
+          <div key={c.key} className='col-6 col-lg-3'>
+            <div className='card h-100 border-0 dashboard-score-card'>
+              <div className='card-body pt-5 pb-4 px-5'>
+                <div className='dashboard-score-card__header'>
+                  <span className='dashboard-score-card__title'>{c.title}</span>
+                  <span
+                    className={clsx(
+                      'dashboard-score-card__badge',
+                      hasComparison && pct !== null
+                        ? pct >= 0
+                          ? 'dashboard-score-card__badge--up'
+                          : 'dashboard-score-card__badge--down'
+                        : 'dashboard-score-card__badge--neutral'
+                    )}
+                  >
+                    {hasComparison && pct !== null
+                      ? `${pct >= 0 ? '↑' : '↓'} ${Math.abs(pct).toFixed(1)}%`
+                      : '—'}
                   </span>
-                ) : (
-                  <span className='text-gray-900 fw-bold fs-2x'>
+                </div>
+                <div className='dashboard-score-card__value-wrap'>
+                  {isLoading ? (
+                    <span className='dashboard-score-card__value'>...</span>
+                  ) : (
+                    <>
+                      {c.isCurrency && (
+                        <span className='dashboard-score-card__currency'>Rp.</span>
+                      )}
+                      <span className='dashboard-score-card__value'>
+                        <IntlProvider locale='id'>
+                          <FormattedNumber
+                            value={c.value}
+                            minimumFractionDigits={0}
+                            maximumFractionDigits={0}
+                          />
+                        </IntlProvider>
+                      </span>
+                    </>
+                  )}
+                </div>
+                <div className='dashboard-score-card__last-month'>
+                  Last month: {hasComparison ? (c.isCurrency ? 'Rp. ' : '') : ''}
+                  {hasComparison ? (
                     <IntlProvider locale='id'>
-                      <FormattedNumber value={c.value} />
+                      <FormattedNumber
+                        value={prev}
+                        minimumFractionDigits={0}
+                        maximumFractionDigits={0}
+                      />
                     </IntlProvider>
-                  </span>
-                )}
+                  ) : (
+                    '—'
+                  )}
+                </div>
               </div>
             </div>
-            <div className={`dashboard-score-card__bar bg-${c.accentClass}`} />
           </div>
-        </div>
-      ))}
+        )
+      })}
     </div>
   )
 }

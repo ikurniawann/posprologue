@@ -66,10 +66,30 @@ const SalesByOutletChart: FC<Props> = ({
   }, [metric, outletData])
 
   const isCurrency = metric === 'revenue'
-  const dataForTable =
-    metric === 'revenue' || metric === 'transaction'
-      ? outletData ?? undefined
-      : undefined
+
+  // Table: only Outlet name + single metric column so BarChart doesn't render raw ids or multiple numbers
+  const dataForTable = useMemo(() => {
+    if (!outletData?.length) return undefined
+    if (metric === 'revenue') {
+      return outletData.map((o) => ({
+        Outlet: o.outlet_name ?? '-',
+        Revenue: o.total_transaction_value ?? 0,
+      }))
+    }
+    if (metric === 'transaction') {
+      return outletData.map((o) => ({
+        Outlet: o.outlet_name ?? '-',
+        Transaction: o.total_transaction ?? 0,
+      }))
+    }
+    return outletData.map((o) => ({
+      Outlet: o.outlet_name ?? '-',
+      [METRIC_LABELS[metric]]: 0,
+    }))
+  }, [metric, outletData])
+
+  const formatCurrencyKeys =
+    metric === 'revenue' ? ['Revenue'] : metric === 'transaction' ? [] : []
 
   return (
     <div className='col-12 col-xl-6 mb-5 mb-xl-10'>
@@ -108,7 +128,7 @@ const SalesByOutletChart: FC<Props> = ({
                   ? ['Outlet', 'Transaction']
                   : ['Outlet', METRIC_LABELS[metric]]
             }
-            formatCurrency={metric === 'revenue' ? ['total_transaction_value'] : []}
+            formatCurrency={formatCurrencyKeys}
             series={series}
             categories={categories}
             total={total}
