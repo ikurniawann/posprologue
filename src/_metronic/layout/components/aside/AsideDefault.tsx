@@ -37,7 +37,7 @@ const AsideDefault: FC = () => {
       </AsideMenuProvider>
 
       {/* begin::Footer */}
-      <div className='aside-footer flex-column-auto py-5' id='kt_aside_footer'></div>
+      {/* <div className='aside-footer flex-column-auto py-5' id='kt_aside_footer'></div> */}
       {/* end::Footer */}
     </div>
   )

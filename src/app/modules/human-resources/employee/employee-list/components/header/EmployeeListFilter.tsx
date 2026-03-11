@@ -1,18 +1,18 @@
-import { DropdownAsyncSelect } from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
-import { DropdownSelectAsyncPaginate } from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
+import {DropdownAsyncSelect} from '@/_metronic/partials/content/dropdown-select/DropdownAsyncSelect'
+import {DropdownSelectAsyncPaginate} from '@/_metronic/partials/content/dropdown-select/DropdownSelectAsyncPaginate'
 import PropagateWrapper from '@/_metronic/partials/content/propagate/PropagateWrapper'
-import { initialFilterJob } from '@/app/core/master-data/job/_models'
-import { getJobDropdown } from '@/app/core/master-data/job/_requests'
-import { FilterDropdownOutlet } from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
-import { FilterDropdownBrand } from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
+import {initialFilterJob} from '@/app/core/master-data/job/_models'
+import {getJobDropdown} from '@/app/core/master-data/job/_requests'
+import {FilterDropdownOutlet} from '@/app/modules/purchase-order/purchase-order-list/components/header/FilterDropdownOutlet'
+import {FilterDropdownBrand} from '@/app/modules/rating-by-order/rating-by-order-list/components/header/FilterDropdownBrand'
 import moment from 'moment'
-import { useEffect, useState } from 'react'
-import { MenuComponent } from '../../../../../../../_metronic/assets/ts/components'
-import { KTIcon } from '../../../../../../../_metronic/helpers'
-import { useQueryRequest } from '../../../core/QueryRequestProvider'
-import { initialFilter } from '../../../core/_models'
-import { EmployeeListExport } from './EmployeeListExport'
-import { FilterDropdownJobTitle } from '@/app/modules/human-resources/employee/employee-list/components/header/FilterDropdownJobTitle'
+import {useEffect, useState} from 'react'
+import {MenuComponent} from '../../../../../../../_metronic/assets/ts/components'
+import {KTIcon} from '../../../../../../../_metronic/helpers'
+import {useQueryRequest} from '../../../core/QueryRequestProvider'
+import {initialFilter} from '../../../core/_models'
+import {EmployeeListExport} from './EmployeeListExport'
+import {FilterDropdownJobTitle} from '@/app/modules/human-resources/employee/employee-list/components/header/FilterDropdownJobTitle'
 
 type DatePickerProps = {
   start: moment.Moment
@@ -80,23 +80,20 @@ const EmployeeListFilter = () => {
 
   return (
     <>
-      {/* begin::Filter Button */}
+      {/* begin::Filter Button - icon only */}
       <button
-        // disabled={isLoading}
         type='button'
-        className='btn btn-light-primary'
+        className='btn btn-icon btn-outline'
+        title='Filter'
         data-kt-menu-trigger='click'
         data-kt-menu-placement='bottom-end'
       >
         <KTIcon iconName='filter' className='fs-2' />
-        Filter
       </button>
       {/* end::Filter Button */}
-      {/* Export Button */}
-        <EmployeeListExport filter={filterValue!}/>
       {/* begin::SubMenu */}
       <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px h-500px h-lg-auto w-lg-600px scroll '
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px h-500px h-lg-auto w-lg-600px scroll'
         data-kt-menu='true'
       >
         {/* begin::Header */}
@@ -289,5 +286,4 @@ const EmployeeListFilter = () => {
   )
 }
 
-export { EmployeeListFilter }
-
+export {EmployeeListFilter}

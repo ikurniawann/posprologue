@@ -1,7 +1,7 @@
-// Dashboard score cards – white card, title top-left, value + optional comparison
+// Dashboard score cards – theme-aware: uses CSS variables so colors follow app theme
 .dashboard-score-card {
   border-radius: 0.75rem !important;
-  background-color: #fff !important;
+  background-color: var(--bs-card-bg, var(--bs-body-bg, #fff)) !important;
   box-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.02);
 
   &__header {
@@ -15,7 +15,7 @@
   &__title {
     font-size: 0.95rem;
     font-weight: 500;
-    color: #1e1e2d;
+    color: var(--bs-gray-900, var(--bs-body-color, #1e1e2d));
   }
 
   &__badge {
@@ -27,18 +27,18 @@
     line-height: 1.2;
 
     &--up {
-      background-color: rgba(25, 135, 84, 0.15);
-      color: #198754;
+      background-color: rgba(var(--bs-success-rgb), 0.15);
+      color: var(--bs-success);
     }
 
     &--down {
-      background-color: rgba(220, 53, 69, 0.15);
-      color: #dc3545;
+      background-color: rgba(var(--bs-danger-rgb), 0.15);
+      color: var(--bs-danger);
     }
 
     &--neutral {
-      background-color: rgba(161, 165, 183, 0.2);
-      color: #a1a5b7;
+      background-color: var(--bs-tertiary-bg, rgba(161, 165, 183, 0.2));
+      color: var(--bs-secondary-color, var(--bs-gray-500, #a1a5b7));
     }
   }
 
@@ -49,19 +49,19 @@
   &__currency {
     font-size: 1rem;
     font-weight: 400;
-    color: #a1a5b7;
+    color: var(--bs-secondary-color, var(--bs-gray-500, #a1a5b7));
     margin-right: 0.25rem;
   }
 
   &__value {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #1e1e2d;
+    color: var(--bs-gray-900, var(--bs-body-color, #1e1e2d));
   }
 
   &__last-month {
     font-size: 0.8rem;
     font-weight: 400;
-    color: #a1a5b7;
+    color: var(--bs-secondary-color, var(--bs-gray-500, #a1a5b7));
   }
 }
