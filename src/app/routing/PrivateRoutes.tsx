@@ -78,6 +78,7 @@ const PrivateRoutes = () => {
   )
 
   const CustomerPage = lazy(() => import('../modules/sales-marketing/customer/CustomerPage'))
+  const CustomerV2Page = lazy(() => import('../modules/sales-marketing/customer-v2/CustomerV2Page'))
 
   const CmsPage = lazy(() => import('../modules/cms/CmsPage'))
 
@@ -375,7 +376,7 @@ const PrivateRoutes = () => {
           path='sales-marketing/*'
           element={
             <SuspensedView>
-              <CustomerPage />
+              <CustomerV2Page />
               <ForcaseTargetSalesPage />
               <CmsPage />
               <SubscriptionPage />

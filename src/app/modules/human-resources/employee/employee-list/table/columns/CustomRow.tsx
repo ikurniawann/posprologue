@@ -15,6 +15,7 @@ const CustomRow: FC<Props> = ({row}) => (
         <td
           {...cell.getCellProps()}
           className={clsx({'text-end min-w-100px': cell.column.id === 'actions'})}
+          style={cell.column.id === 'no' ? {width: 60, minWidth: 60} : undefined}
         >
           {cell.render('Cell')}
         </td>

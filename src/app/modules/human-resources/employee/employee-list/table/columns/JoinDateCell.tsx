@@ -7,12 +7,8 @@ type Props = {
 }
 
 const JoinDateCell: FC<Props> = ({employee}) => {
-  return (
-    <div className='d-flex flex-column min-w-150px'>
-    <span className='fw-bold'>{employee.outlet?.outlet_name || ''}</span>
-    <span className='text-muted fst-italic'>{moment(employee?.job?.join_date).format('DD MMMM yyyy') || '-'}</span>
-  </div>
-  )
+  const date = employee?.job?.join_date ? moment(employee.job.join_date).format('D MMMM YYYY') : '-'
+  return <span className='text-gray-800'>{date}</span>
 }
 
 export {JoinDateCell}

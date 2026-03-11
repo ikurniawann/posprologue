@@ -20,7 +20,7 @@ const EmployeeCustomHeader: FC<Props> = ({className, title, tableProps}) => {
 
   const sortColumn = () => {
     // avoid sorting for these columns
-    if (id === 'actions' || id === 'selection') {
+    if (id === 'actions' || id === 'selection' || id === 'no') {
       return
     }
 
@@ -49,7 +49,7 @@ const EmployeeCustomHeader: FC<Props> = ({className, title, tableProps}) => {
         className,
         isSelectedForSorting && sort !== undefined && `table-sort-${sort}`
       )}
-      style={{cursor: 'pointer'}}
+      style={id === 'no' ? {width: 60, minWidth: 60, cursor: 'pointer'} : {cursor: 'pointer'}}
       onClick={sortColumn}
     >
       {title}

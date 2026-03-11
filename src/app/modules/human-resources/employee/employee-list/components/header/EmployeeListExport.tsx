@@ -34,7 +34,7 @@ const EmployeeListExport: FC<Props> = ({ filter }) => {
     <>
       <button
         type='button'
-        className='btn btn-secondary ms-5'
+        className='btn btn-light-primary'
         onClick={handleExport}
       >
         {/* <KTIcon iconName='filter' className='fs-2' /> */}
