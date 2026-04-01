@@ -46,7 +46,7 @@ const DashboardScoreCards: FC<Props> = ({
     () => [
       {
         key: 'revenue',
-        title: 'Revenue',
+        title: 'Sales',
         value: revenue,
         previousValue: previousRevenue,
         isCurrency: true,
@@ -94,25 +94,28 @@ const DashboardScoreCards: FC<Props> = ({
 
         return (
           <div key={c.key} className='col-6 col-lg-3'>
-            <div className='card h-100 border-0 dashboard-score-card'>
-              <div className='card-body pt-5 pb-4 px-5'>
-                <div className='dashboard-score-card__header'>
-                  <span className='dashboard-score-card__title'>{c.title}</span>
-                  <span
-                    className={clsx(
-                      'dashboard-score-card__badge',
-                      hasComparison && pct !== null
-                        ? pct >= 0
+            <div className='card h-100 border-0 shadow-sm dashboard-score-card'>
+              <div className='card-header border-0 pt-5'>
+                <div className='d-flex align-items-start justify-content-between gap-2'>
+                  <h3 className='card-title align-items-start flex-column mb-0'>
+                    <span className='card-label fw-bold text-gray-900'>{c.title}</span>
+                    <span className='text-muted mt-1 fw-semibold fs-7'>This Month</span>
+                  </h3>
+                  {hasComparison && pct !== null && (
+                    <span
+                      className={clsx(
+                        'dashboard-score-card__badge',
+                        pct >= 0
                           ? 'dashboard-score-card__badge--up'
                           : 'dashboard-score-card__badge--down'
-                        : 'dashboard-score-card__badge--neutral'
-                    )}
-                  >
-                    {hasComparison && pct !== null
-                      ? `${pct >= 0 ? '↑' : '↓'} ${Math.abs(pct).toFixed(1)}%`
-                      : '—'}
-                  </span>
+                      )}
+                    >
+                      {`${pct >= 0 ? '↑' : '↓'} ${Math.abs(pct).toFixed(1)}%`}
+                    </span>
+                  )}
                 </div>
+              </div>
+              <div className='card-body pt-0 pb-4 px-5'>
                 <div className='dashboard-score-card__value-wrap'>
                   {isLoading ? (
                     <span className='dashboard-score-card__value'>...</span>

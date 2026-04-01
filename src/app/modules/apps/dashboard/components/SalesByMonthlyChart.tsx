@@ -1,12 +1,13 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import {FC, useMemo, useState} from 'react'
-import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
+import {LineChart} from '@/_metronic/partials/content/chart/LineChart'
 import {
   TrendProduct,
   TrendTransaction,
 } from '@/app/modules/report-trend-analysis/core/_models'
+import {DashboardChartCardHeader, type DashboardChartMetric} from './DashboardChartCardHeader'
 
-export type MonthlyMetric = 'revenue' | 'transaction' | 'item' | 'customer'
+export type MonthlyMetric = DashboardChartMetric
 
 type Props = {
   trendTransaction?: TrendTransaction[] | null
@@ -16,13 +17,6 @@ type Props = {
   summaryProduct?: number
   isLoading?: boolean
   noResult?: boolean
-}
-
-const METRIC_LABELS: Record<MonthlyMetric, string> = {
-  revenue: 'Revenue',
-  transaction: 'Transaction',
-  item: 'Item',
-  customer: 'Customer',
 }
 
 const SalesByMonthlyChart: FC<Props> = ({
@@ -92,49 +86,18 @@ const SalesByMonthlyChart: FC<Props> = ({
 
   return (
     <div className='col-12 col-xl-6 mb-5 mb-xl-10'>
-      <div className='card area-wib shadow-wit h-100'>
-        <div className='card-header border-0 pt-5 flex-wrap'>
-          <h3 className='card-title align-items-start flex-column'>
-            <span className='card-label fw-bold fs-3 mb-1'>
-              Sales by Monthly
-            </span>
-          </h3>
-          <div className='card-toolbar d-flex flex-wrap gap-2'>
-            {(['revenue', 'transaction', 'item', 'customer'] as const).map(
-              (m) => (
-                <button
-                  key={m}
-                  type='button'
-                  className={`btn btn-sm ${metric === m ? 'btn-primary' : 'btn-light-primary'}`}
-                  onClick={() => setMetric(m)}
-                >
-                  {METRIC_LABELS[m]}
-                </button>
-              )
-            )}
-          </div>
-        </div>
+      <div className='card border-0 shadow-sm h-100'>
+        <DashboardChartCardHeader
+          subtitle='Monthly'
+          metric={metric}
+          onMetricChange={setMetric}
+        />
         <div className='card-body'>
-          <BarChart
-            className='border-0 shadow-none'
+          <LineChart
             color={metric === 'revenue' ? 'primary' : 'success'}
-            title=''
-            data={metric === 'revenue' || metric === 'transaction' ? trendTransaction ?? undefined : trendProduct ?? undefined}
-            headers={
-              metric === 'revenue'
-                ? ['Bulan', 'Total Sales']
-                : metric === 'transaction'
-                  ? ['Bulan', 'Total Transaction']
-                  : metric === 'item'
-                    ? ['Bulan', 'Total Qty']
-                    : ['Bulan', 'Customer']
-            }
-            formatCurrency={metric === 'revenue' ? ['total_sales'] : []}
             series={series}
             categories={categories}
-            total={total}
             isCurrency={isCurrency}
-            isTotal={true}
             isLoading={isLoading || noResult}
           />
         </div>

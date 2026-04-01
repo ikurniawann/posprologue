@@ -33,12 +33,12 @@ const EmployeeSearchComponent = () => {
   )
 
   return (
-    <div className='d-flex align-items-center position-relative flex-grow-1' style={{maxWidth: 400}}>
-      <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6 text-gray-500' />
+    <div className='d-flex align-items-center position-relative flex-grow-1' style={{maxWidth: 250}}>
+      <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-4 text-gray-500' />
       <input
         type='text'
         data-kt-user-table-filter='search'
-        className='form-control form-control-solid w-100 ps-14'
+        className='form-control ps-12'
         placeholder='Search Name'
           // placeholder='Search Fullname/Nickname/Email/Phone Number'
           value={searchTerm}

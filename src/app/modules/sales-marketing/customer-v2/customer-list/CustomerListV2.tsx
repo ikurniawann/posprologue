@@ -253,14 +253,14 @@ const CustomerListV2: FC = () => {
             >
               <KTIcon iconName='filter' className='fs-2' />
             </button>
-            <div className='position-relative flex-grow-1' style={{maxWidth: 320}}>
+            <div className='d-flex align-items-center position-relative flex-grow-1' style={{maxWidth: 250}}>
               <KTIcon
                 iconName='magnifier'
-                className='fs-2 position-absolute top-50 translate-middle-y ms-4 text-gray-500'
+                className='fs-1 position-absolute ms-4 text-gray-500'
               />
               <input
                 type='text'
-                className='form-control form-control-solid ps-13'
+                className='form-control ps-12'
                 placeholder='Search by name or phone...'
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

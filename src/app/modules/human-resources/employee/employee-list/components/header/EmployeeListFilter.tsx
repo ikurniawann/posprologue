@@ -86,7 +86,7 @@ const EmployeeListFilter = () => {
         className='btn btn-icon btn-outline'
         title='Filter'
         data-kt-menu-trigger='click'
-        data-kt-menu-placement='bottom-end'
+        data-kt-menu-placement='bottom-start'
       >
         <KTIcon iconName='filter' className='fs-2' />
       </button>

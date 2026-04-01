@@ -1,21 +1,10 @@
-// Dashboard score cards – theme-aware: uses CSS variables so colors follow app theme
+// Dashboard score cards – theme-aware (card uses Bootstrap shadow-sm + border-0)
 .dashboard-score-card {
   border-radius: 0.75rem !important;
   background-color: var(--bs-card-bg, var(--bs-body-bg, #fff)) !important;
-  box-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.02);
 
-  &__header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-  }
-
-  &__title {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--bs-gray-900, var(--bs-body-color, #1e1e2d));
+  .card-header {
+    padding-bottom: 0;
   }
 
   &__badge {
