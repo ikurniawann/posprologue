@@ -28,20 +28,16 @@ const OutletListSearchComponent = () => {
   )
 
   return (
-    <div className='card-title'>
-      {/* begin::Search */}
-      <div className='d-flex align-items-center position-relative my-1'>
-        <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-6' />
-        <input
-          type='text'
-          data-kt-user-table-filter='search'
-          className='form-control form-control-solid w-250px ps-14'
-          placeholder='Search Outlet Name'
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-      </div>
-      {/* end::Search */}
+    <div className='d-flex align-items-center position-relative flex-grow-1' style={{maxWidth: 250}}>
+      <KTIcon iconName='magnifier' className='fs-1 position-absolute ms-4 text-gray-500' />
+      <input
+        type='text'
+        data-kt-user-table-filter='search'
+        className='form-control ps-12'
+        placeholder='Search Name'
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
     </div>
   )
 }

@@ -1,9 +1,8 @@
 import ApexCharts, {ApexOptions} from 'apexcharts'
-import React, {useEffect, useMemo, useRef} from 'react'
-import {FormattedNumber, IntlProvider} from 'react-intl'
+import React, {useEffect, useId, useMemo, useRef} from 'react'
+import {FormattedNumber} from 'react-intl'
 import {getCSS, getCSSVariableValue} from '../../../../_metronic/assets/ts/_utils'
 import {useThemeMode} from '../../../../_metronic/partials/layout/theme-mode/ThemeModeProvider'
-import {TrendTransaction} from '@/app/modules/report-trend-analysis/core/_models'
 import clsx from 'clsx'
 import LoadingChart from '@/app/modules/apps/dashboard/components/LoadingChart'
 
@@ -25,10 +24,25 @@ type Props = {
   formatCurrency?: any[]
   layout?: 'vertical' | 'horizontal'
   isLoading?: boolean
+  showTable?: boolean
 }
 
-function numberWithCommas(x) {
-  return x.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, '.')
+/** Rounds axis/tooltip values so floating-point noise (e.g. 1.2000000000000002) never appears as labels */
+function formatChartAxisValue(val: unknown, isCurrency: boolean): string {
+  const n = typeof val === 'number' ? val : parseFloat(String(val))
+  if (!Number.isFinite(n)) return isCurrency ? 'Rp. 0' : '0'
+  if (isCurrency) {
+    const rounded = Math.abs(n) >= 100 ? Math.round(n) : Math.round(n * 100) / 100
+    return (
+      'Rp. ' +
+      new Intl.NumberFormat('id-ID', {
+        maximumFractionDigits: Math.abs(rounded) >= 100 ? 0 : 2,
+        minimumFractionDigits: 0,
+      }).format(rounded)
+    )
+  }
+  const rounded = Number.isInteger(n) ? n : Math.round(n * 100) / 100
+  return String(rounded)
 }
 
 const BarChart: React.FC<Props> = ({
@@ -47,8 +61,10 @@ const BarChart: React.FC<Props> = ({
   formatCurrency = [],
   layout = 'vertical',
   isLoading = false,
+  showTable = false,
 }) => {
   const chartRef = useRef<HTMLDivElement | null>(null)
+  const chartDomId = useId().replace(/:/g, '')
   const {mode} = useThemeMode()
 
   useEffect(() => {
@@ -59,7 +75,7 @@ const BarChart: React.FC<Props> = ({
         chart.destroy()
       }
     }
-  }, [chartRef, mode, series])
+  }, [chartRef, mode, series, categories, isCurrency, chartDomId])
 
   const refreshChart = () => {
     if (!chartRef.current) {
@@ -106,105 +122,55 @@ const BarChart: React.FC<Props> = ({
             {isLoading && <LoadingChart />}
             {data === null && <label className='form-label'>no result data</label>}
             {!isLoading && (
-              <div ref={chartRef} id='kt_charts_widget_1_chart' style={{height: height}} />
+              <div ref={chartRef} id={`dashboard-bar-chart-${chartDomId}`} style={{height: height}} />
             )}
           </div>
-          {data && headers && (
-            <div className={columnLayout}>
-              <div className='table-responsive mt-5 px-5'>
-                {/* begin::Table */}
-                <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
-                  {/* begin::Table head */}
-                  <thead>
-                    <tr className='fw-bold text-muted'>
-                      <th className='min-w-30px'>No</th>
-                      {headers.map((x) => (
-                        <th className='min-w-30px' key={x}>
-                          {x}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  {/* end::Table head */}
-                  {/* begin::Table body */}
-                  <tbody className='text-dark mb-1 fs-6'>
-                    {data && data?.length > 0 ? (
-                      data?.map((item, index) => (
+          {showTable &&
+            Array.isArray(data) &&
+            data.length > 0 &&
+            Array.isArray(headers) &&
+            headers.length > 0 && (
+              <div className={columnLayout}>
+                <div className='table-responsive mt-5 px-5'>
+                  <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
+                    <thead>
+                      <tr className='fw-bold text-muted'>
+                        <th className='min-w-30px'>No</th>
+                        {headers.map((x) => (
+                          <th className='min-w-30px' key={x}>
+                            {x}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className='text-dark mb-1 fs-6'>
+                      {data.map((item, index) => (
                         <tr key={index}>
                           <td>
-                            <a
-                              href='#'
-                              className='text-dark fw-semibold text-hover-primary d-block fs-6'
-                            >
-                              {index + 1}
-                            </a>
+                            <span className='text-dark fw-semibold d-block fs-6'>{index + 1}</span>
                           </td>
                           {Object.keys(item).map((key) => {
-                            let useFormatter = false
-                            if (formatCurrency.includes(key)) {
-                              useFormatter = true
-                            }
+                            const useFormatter = formatCurrency.includes(key)
+                            const value = item[key] ?? 0
                             return (
                               <td key={`${index}-${key}`}>
-                                <div className='d-flex align-items-center'>
-                                  <div className='d-flex justify-content-start flex-column'>
-                                    <span className='text-dark fw-bold fs-6'>
-                                      {!useFormatter ? (
-                                        item[key]
-                                      ) : (
-                                        <>
-                                          Rp.{' '}
-                                          <IntlProvider locale='id'>
-                                            <FormattedNumber
-                                              value={item[key] || 0}
-                                              maximumFractionDigits={2}
-                                            />
-                                          </IntlProvider>{' '}
-                                        </>
-                                      )}
-                                    </span>
-                                  </div>
-                                </div>
+                                <span className='text-dark fw-bold fs-6'>
+                                  {useFormatter
+                                    ? `Rp. ${new Intl.NumberFormat('id-ID', {
+                                        maximumFractionDigits: 2,
+                                      }).format(value)}`
+                                    : item[key]}
+                                </span>
                               </td>
                             )
                           })}
-                          {/* <td className='text-end'>
-                      <div className='d-flex flex-column w-100 me-2'>
-                        <div className='d-flex flex-stack mb-2'>
-                          <span className='text-dark me-2 fs-7 fw-semibold'>
-                            {item.total_transaction || 0}
-                          </span>
-                        </div>
-                      </div>
-                    </td>
-                    <td className='text-end'>
-                      <div className='d-flex flex-column w-100 me-2'>
-                        <div className='d-flex flex-stack mb-2'>
-                          <span className='text-dark me-2 fs-7 fw-semibold'>
-                            Rp.{' '}
-                            <IntlProvider locale='id'>
-                              <FormattedNumber value={item.total_sales || 0} />
-                            </IntlProvider>{' '}
-                          </span>
-                        </div>
-                      </div>
-                    </td> */}
                         </tr>
-                      ))
-                    ) : (
-                      <tr>
-                        <td colSpan={headers.length + 1}>
-                          <div className='w-100 text-center'>Belum ada data</div>
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                  {/* end::Table body */}
-                </table>
-                {/* end::Table */}
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-            </div>
-          )}
+            )}
         </div>
       </div>
     </div>
@@ -276,7 +242,7 @@ function getChartOptions(
           fontSize: '12px',
         },
         formatter: function (val) {
-          return isCurrency ? 'Rp. ' + numberWithCommas(val) : '' + numberWithCommas(val)
+          return formatChartAxisValue(val, isCurrency)
         },
       },
     },
@@ -310,7 +276,7 @@ function getChartOptions(
       },
       y: {
         formatter: function (val) {
-          return isCurrency ? 'Rp. ' + numberWithCommas(val) : '' + numberWithCommas(val)
+          return formatChartAxisValue(val, isCurrency)
         },
       },
     },

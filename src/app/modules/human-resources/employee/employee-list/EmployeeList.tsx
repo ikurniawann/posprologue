@@ -16,12 +16,12 @@ const EmployeeListPage: FC = () => {
   return (
     <>
       <ModalProvider>
-        <KTCard className='py-4 shadow-wit-2'>
-          <div className='card-header border-0 pt-5'>
-            <div className='card-toolbar w-100 d-flex flex-wrap align-items-center gap-2'>
+        <KTCard>
+          <div className='card-header border-0 pt-6'>
+            <div className='card-toolbar w-100 d-flex flex-wrap align-items-center gap-4 m-0'>
               <EmployeeListFilter />
               <EmployeeSearchComponent />
-              <div className='d-flex align-items-center gap-2 ms-auto'>
+              <div className='d-flex align-items-center gap-4 ms-auto'>
                 <EmployeeListExport filter={state.filter!} />
                 <Link to='/human-resources/employee/add' className='link-primary'>
                   <button type='button' className='btn btn-primary'>

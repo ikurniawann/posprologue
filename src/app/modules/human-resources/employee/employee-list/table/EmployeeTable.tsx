@@ -24,11 +24,11 @@ const EmployeeTable = () => {
       <div className='table-responsive'>
         <table
           id='kt_table_users'
-          className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+          className='table align-middle table-row-bordered table-hover fs-6 gy-4 dataTable no-footer'
           {...getTableProps()}
         >
           <thead>
-            <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+            <tr className='text-start table-active text-muted fw-bold fs-7 text-uppercase'>
               {headers.map((column: ColumnInstance<Employee>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
@@ -52,7 +52,9 @@ const EmployeeTable = () => {
           </tbody>
         </table>
       </div>
-      <EmployeeListPagination />
+      <div className='mt-4'>
+        <EmployeeListPagination />
+      </div>
       {isLoading && <EmployeeListLoading />}
     </KTCardBody>
   )

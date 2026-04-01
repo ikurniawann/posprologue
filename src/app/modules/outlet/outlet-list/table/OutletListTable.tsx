@@ -27,21 +27,21 @@ const OutletTable = () => {
   )
 
   return (
-    <KTCardBody className='py-4 shadow-wit-2'>
+    <KTCardBody className='py-4'>
       <div className='table-responsive'>
         <table
           id='kt_table_transaction_history'
-          className='table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer'
+          className='table align-middle table-row-bordered table-hover fs-6 gy-4 dataTable no-footer'
           {...getTableProps()}
         >
           <thead>
-            <tr className='text-start text-muted fw-bolder fs-7 text-uppercase gs-0'>
+            <tr className='text-start table-active text-muted fw-bold fs-7 text-uppercase'>
               {headers.map((column: ColumnInstance<Outlet>) => (
                 <CustomHeaderColumn key={column.id} column={column} />
               ))}
             </tr>
           </thead>
-          <tbody className='text-dark mb-1 fs-6' {...getTableBodyProps()}>
+          <tbody className='text-dark fs-6' {...getTableBodyProps()}>
             {rows.length > 0 ? (
               rows.map((row: Row<Outlet>, i) => {
                 prepareRow(row)
@@ -59,7 +59,9 @@ const OutletTable = () => {
           </tbody>
         </table>
       </div>
-      <OutletListPagination />
+      <div className='mt-4'>
+        <OutletListPagination />
+      </div>
       {isLoading && <TableLoading />}
     </KTCardBody>
   )

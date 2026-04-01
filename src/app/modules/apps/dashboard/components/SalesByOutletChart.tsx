@@ -2,8 +2,9 @@
 import {FC, useMemo, useState} from 'react'
 import {BarChart} from '@/_metronic/partials/content/chart/BarChart'
 import {RevenueStreamOutlet} from '../core/_models'
+import {DashboardChartCardHeader, type DashboardChartMetric} from './DashboardChartCardHeader'
 
-export type OutletMetric = 'revenue' | 'transaction' | 'item' | 'customer'
+export type OutletMetric = DashboardChartMetric
 
 type Props = {
   outletData?: RevenueStreamOutlet[] | null
@@ -67,73 +68,24 @@ const SalesByOutletChart: FC<Props> = ({
 
   const isCurrency = metric === 'revenue'
 
-  // Table: only Outlet name + single metric column so BarChart doesn't render raw ids or multiple numbers
-  const dataForTable = useMemo(() => {
-    if (!outletData?.length) return undefined
-    if (metric === 'revenue') {
-      return outletData.map((o) => ({
-        Outlet: o.outlet_name ?? '-',
-        Revenue: o.total_transaction_value ?? 0,
-      }))
-    }
-    if (metric === 'transaction') {
-      return outletData.map((o) => ({
-        Outlet: o.outlet_name ?? '-',
-        Transaction: o.total_transaction ?? 0,
-      }))
-    }
-    return outletData.map((o) => ({
-      Outlet: o.outlet_name ?? '-',
-      [METRIC_LABELS[metric]]: 0,
-    }))
-  }, [metric, outletData])
-
-  const formatCurrencyKeys =
-    metric === 'revenue' ? ['Revenue'] : metric === 'transaction' ? [] : []
-
   return (
     <div className='col-12 col-xl-6 mb-5 mb-xl-10'>
-      <div className='card area-wib shadow-wit h-100'>
-        <div className='card-header border-0 pt-5 flex-wrap'>
-          <h3 className='card-title align-items-start flex-column'>
-            <span className='card-label fw-bold fs-3 mb-1'>
-              Sales by Outlet
-            </span>
-          </h3>
-          <div className='card-toolbar d-flex flex-wrap gap-2'>
-            {(['revenue', 'transaction', 'item', 'customer'] as const).map(
-              (m) => (
-                <button
-                  key={m}
-                  type='button'
-                  className={`btn btn-sm ${metric === m ? 'btn-primary' : 'btn-light-primary'}`}
-                  onClick={() => setMetric(m)}
-                >
-                  {METRIC_LABELS[m]}
-                </button>
-              )
-            )}
-          </div>
-        </div>
+      <div className='card border-0 shadow-sm h-100'>
+        <DashboardChartCardHeader
+          subtitle='Outlet'
+          metric={metric}
+          onMetricChange={setMetric}
+        />
         <div className='card-body'>
           <BarChart
             className='border-0 shadow-none bg-transparent'
             color={metric === 'revenue' ? 'primary' : 'success'}
             title=''
-            data={dataForTable}
-            headers={
-              metric === 'revenue'
-                ? ['Outlet', 'Revenue']
-                : metric === 'transaction'
-                  ? ['Outlet', 'Transaction']
-                  : ['Outlet', METRIC_LABELS[metric]]
-            }
-            formatCurrency={formatCurrencyKeys}
             series={series}
             categories={categories}
             total={total}
             isCurrency={isCurrency}
-            isTotal={true}
+            isTotal={false}
             isLoading={isLoading}
           />
         </div>

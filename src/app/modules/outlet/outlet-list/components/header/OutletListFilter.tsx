@@ -12,7 +12,6 @@ import { FilterDropdownBrand } from './FilterDropdownBrand'
 import { FilterDropdownCity } from './FilterDropdownCity'
 import { FilterDropdownProvince } from './FilterDropdownProvince'
 import { FilterDropdownSubBrand } from './FilterDropdownSubBrand'
-import { OutletListExport } from './OutletListExport'
 
 const optionsArea = [
   { value: 'WIB', label: 'WIB' },
@@ -101,19 +100,19 @@ const OutletListFilter = () => {
     <>
       <button
         type='button'
-        className='btn btn-light-primary'
+        className='btn btn-icon btn-outline'
+        title='Filter'
         data-kt-menu-trigger='click'
         data-kt-menu-placement='bottom-end'
       >
         <KTIcon iconName='filter' className='fs-2' />
-        Filter
       </button>
       <div
-        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px w-lg-900px'
+        className='menu menu-sub menu-sub-dropdown w-300px w-md-325px'
         data-kt-menu='true'
       >
         <div className='px-7 py-5'>
-          <div className='fs-5 text-dark fw-bolder'>Advanced Filter</div>
+          <div className='fs-5 text-muted fw-bold'>Filter</div>
         </div>
 
         <div className='separator border-gray-200'></div>
@@ -252,19 +251,6 @@ const OutletListFilter = () => {
           </div>
         </div>
       </div>
-      <OutletListExport filter={{
-        ...initialFilterOutlet.filter,
-        name: outletName,
-        set_name: Boolean(outletName),
-        set_brand_id: Boolean(selectedBrand),
-        brand_id: selectedBrand && selectedBrand.value,
-        set_sub_brand_id: Boolean(selectedSubBrand),
-        sub_brand_id: selectedSubBrand && selectedSubBrand.value,
-        set_region_id: Boolean(selectedRegion),
-        region_id: selectedRegion && selectedRegion.value,
-        set_city_id: Boolean(selectedCity),
-        city_id: selectedCity && selectedCity.value,
-      }} />
     </>
   )
 }
